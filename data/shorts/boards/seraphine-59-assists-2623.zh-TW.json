@@ -1,0 +1,141 @@
+{
+  "header": [
+    "16 分鐘 *59 助攻* [[c:sr-game]]",
+    "無限循環＋大法師＋煉獄使者 [[c:sr-augments]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/infinite-recursion",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "clip_starts": {
+    "clips/sr-t176-196.webm": 176.0,
+    "clips/sr-t359-373.webm": 359.0,
+    "clips/sr-t648-666.webm": 648.0,
+    "clips/sr-t749-772.webm": 749.0,
+    "clips/sr-t982-996.webm": 982.0
+  },
+  "kills": {
+    "claim": "sr-kills",
+    "times": [
+      160.5,
+      183.8,
+      188.4,
+      365.6,
+      365.6,
+      396.8,
+      425.6,
+      594.0,
+      704.2,
+      755.0,
+      764.7
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/sr-t359-373.webm",
+      "from": 3.5,
+      "seconds": 9.1,
+      "zoom": {
+        "scale": 2.2,
+        "focus": [
+          0.5,
+          0.21
+        ],
+        "at": 5.0
+      },
+      "say": "十六分鐘，五十九次助攻，十個人裡最多，第二名只有三十三 [[c:sr-game]]",
+      "sub": "*59 助攻*｜第二名只有 *33* [[c:sr-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sr-t176-196.webm",
+      "from": 1.0,
+      "seconds": 6.0,
+      "transition": "whip",
+      "graphic": {
+        "image": "img/infiniterecursion_large.png",
+        "text": "技能加速 +60 每次參與擊殺 +3 [[c:sr-recursion]]",
+        "at": 0.5
+      },
+      "say": "因為無限循環：技能加速先加六十，每參與一次擊殺再加三 [[c:sr-recursion]]",
+      "sub": "*無限循環*：技能加速 *+60*，每次參與擊殺 *+3* [[c:sr-recursion]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sr-t176-196.webm",
+      "from": 7.0,
+      "seconds": 11.5,
+      "graphic": {
+        "image": "img/eureka_large.png",
+        "text": "放技能 返還另一技能 30% 冷卻 [[c:sr-archmage]]",
+        "at": 0.5
+      },
+      "say": "再加大法師：每放一個技能，另一個技能的冷卻返還百分之三十。第三分鐘，五秒內拿下兩殺 [[c:sr-archmage]] [[c:sr-kills]]",
+      "sub": "*大法師*：放技能，返還另一技能 *30%* 冷卻 [[c:sr-archmage]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sr-t648-666.webm",
+      "from": 5.0,
+      "seconds": 12.5,
+      "transition": "whip",
+      "graphic": {
+        "image": "img/infernalconduit_large.png",
+        "text": "燃燒每跳 基礎技能冷卻 -0.08 秒 [[c:sr-conduit]]",
+        "at": 0.5
+      },
+      "say": "還有煉獄使者：燃燒每跳一次，基礎技能冷卻少零點零八秒。這一波，六秒內參與五次擊殺 [[c:sr-conduit]] [[c:sr-fights]]",
+      "sub": "*煉獄使者*：燃燒每跳，冷卻 *-0.08 秒*｜*6 秒*參與 *5 次*擊殺 [[c:sr-conduit]] [[c:sr-fights]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sr-t749-772.webm",
+      "from": 3.0,
+      "seconds": 19.9,
+      "transition": "flash",
+      "say": "十二分半先拿一殺；十秒後她被終止擊殺，倒下零點四秒後再拿一殺，畫面照樣跳出雙殺 [[c:sr-kills]] [[c:sr-footage]]",
+      "sub": "倒下 *0.4 秒*後，還拿到*雙殺* [[c:sr-kills]] [[c:sr-footage]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sr-t982-996.webm",
+      "from": 8.5,
+      "seconds": 5.4,
+      "transition": "whip"
+    },
+    {
+      "kind": "cards",
+      "tag": "依 Riot 說明重繪",
+      "transition": "zoom",
+      "seconds": 4.5,
+      "cards": [
+        {
+          "image": "img/infiniterecursion_large.png",
+          "rarity": "prismatic",
+          "name": "無限循環",
+          "text": "增加60技能加速，每次參與擊殺則額外增加3技能加速。 [[c:sr-recursion]]"
+        },
+        {
+          "image": "img/eureka_large.png",
+          "rarity": "prismatic",
+          "name": "大法師",
+          "text": "施放技能時，會返還另一個隨機技能的費用，數值為原始技能冷卻時間的30%。 [[c:sr-archmage]]"
+        },
+        {
+          "image": "img/infernalconduit_large.png",
+          "rarity": "prismatic",
+          "name": "煉獄使者",
+          "text": "技能附加可累加的燃燒；燃燒傷害敵方英雄時，基礎技能冷卻縮短0.08秒。 [[c:sr-conduit]]"
+        }
+      ],
+      "say": "三個減冷卻的增幅疊在一起，你會先拿哪個？留言告訴我 [[c:sr-recursion]] [[c:sr-archmage]] [[c:sr-conduit]]",
+      "sub": "三個減冷卻，你*先拿哪個*？ [[c:sr-recursion]] [[c:sr-archmage]] [[c:sr-conduit]]"
+    }
+  ]
+}

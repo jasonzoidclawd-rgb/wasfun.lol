@@ -3294,5 +3294,117 @@
     "source_ref": "Recorded 2026-12-01 in the en_US client copy (same fixed cameras as gn-footage: 1152-1192 --at 3300,3400; 1294-1306 --at 10750,10650), files .shorts-review/nautilus-2623/media/clips/gn-t1152-1192-en.webm (39.96 s) and gn-t1294-1306-en.webm (12.06 s). Alignment checked 2026-12-01 from frames: game clock 19:41 at clip 29.5 s and 19:48 at clip 36 s (first clip), 21:37 at clip 3 s (second clip); banners read from frames at clip 30, 31, 36, 37 s and 4 s.",
     "checked_at": "2026-12-01",
     "patch": "26.23"
+  },
+  {
+    "id": "sr-game",
+    "text": "26.23 大混戰（遊戲 466513477），瑟菈紛 11 殺 4 死 59 助攻，18 級，獲勝；遊戲長度 16 分 36 秒。59 助攻是十人最多，第二名 33。參與擊殺共 70 次（11＋59）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/games/466513477 saved as .shorts-review/extreme3/detail-466513477.json (gameMode KIWI, gameDuration 996, gameVersion 16.23.841.8428), read 2026-12-01: participant 4 championId 147 teamId 100, kills 11, deaths 4, assists 59, champLevel 18, win true; assists of all ten sorted: 59 (147), 33 (876), 29 (55). zh-TW name 瑟菈紛 (147) from CommunityDragon.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sr-augments",
+    "text": "同一場（466513477），瑟菈紛的四個增幅裝置：大法師、無限循環、藍色屏障、煉獄使者（選擇順序不明）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/games/466513477 saved as .shorts-review/extreme3/detail-466513477.json (gameMode KIWI, gameDuration 996, gameVersion 16.23.841.8428), read 2026-12-01: participant 4 playerAugment1-4 = 2087, 1388, 3051, 1045, matched through data/internal/augments.json cdragon.rosterId (2087 archmage, 1388 infinite-recursion, 3051 blue-barrier, 1045 infernal-conduit) and public/data/augments.json name_zh_TW, all confirmed_live. Field order is not shown to be pick order.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sr-recursion",
+    "text": "無限循環（稜彩增幅，Riot 說明）：增加 60 技能加速，每次參與擊殺再加 3 技能加速。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.InfiniteRecursion read 2026-12-01 (16.23 game files): StartingHaste 60, HastePerStack 3; rarity prismatic from public/data/augments.json infinite-recursion. Whether every takedown in this game added a stack is not in the data, so the video states no total.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sr-archmage",
+    "text": "大法師（稜彩增幅，Riot 說明）：施放技能時，返還另一個隨機技能的冷卻，數值是原技能冷卻時間的 30%。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.ARAM_Archmage read 2026-12-01 (16.23 game files): RefundPercent 30; Riot zh-TW wording 施放技能時，會返還另一個隨機技能的費用，數值為原始技能冷卻時間的30%。 Rarity prismatic from public/data/augments.json archmage.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sr-conduit",
+    "text": "煉獄使者（稜彩增幅，Riot 說明）：技能附加可無限累加的燃燒；燃燒傷害敵方英雄時，基礎技能冷卻縮短 0.08 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.ARAM_InfernalConduit read 2026-12-01 (16.23 game files): BleedDuration 3, FlatCooldownRefundPerTick 0.08 (per burn tick on an enemy champion). Rarity prismatic from public/data/augments.json infernal-conduit.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sr-fights",
+    "text": "同一場（466513477），瑟菈紛在 365.6 秒同時擊殺兩人（雙殺）；656.1 到 662.1 秒（6 秒）參與 5 次擊殺，全是助攻；901.3 到 909.5 秒（8.2 秒）參與 5 次擊殺，全是助攻。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/game-timelines/466513477 saved as .shorts-review/extreme3/timeline-466513477.json, read 2026-12-01: CHAMPION_KILL killerId 4 victims 10 and 8 both at 365.6 s; assists by 4 at 656.1, 656.4, 657.3, 659.7, 662.1 s and at 901.3, 906.0, 906.1, 908.7, 909.5 s (no kill by 4 in either span).",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sr-kills",
+    "text": "同一場（466513477），瑟菈紛自己的擊殺在遊戲 160.5、183.8、188.4、365.6（兩人）、396.8、425.6、594.0、704.2、755.0、764.7 秒；764.3 秒陣亡，764.7 秒（陣亡後 0.4 秒）仍記為她的擊殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/game-timelines/466513477 saved as .shorts-review/extreme3/timeline-466513477.json, read 2026-12-01: CHAMPION_KILL killerId 4 at the listed seconds (11 events, matching kills 11 in the match record); victimId 4 at 130.1, 326.5, 492.3, 764.3 s (4 deaths). What landed the 764.7 s kill (a burn or a projectile) is not in the data.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "sr-footage",
+    "text": "遊戲 466513477 的 zh_TW 重播錄影，畫面所見：sr-t359-373 片段約 8.5 秒出現瑟菈紛頭像的「雙殺！」橫幅；sr-t648-666 片段約 12 秒出現「終止擊殺！」橫幅；sr-t749-772 片段約 18.5–20.5 秒為吉茵珂絲擊殺瑟菈紛的「終止擊殺！」橫幅，約 21.0–22.9 秒為瑟菈紛擊殺吉茵珂絲的「雙殺！」橫幅；sr-t982-996 片段（鏡頭固定在紅方主堡）約 12–13.9 秒紅方主堡開始爆炸。玩家名稱已關閉。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Recorded 2026-12-01 with scripts/replay_follow.py (zh_TW client copy ~/wasfun-replay-16.23.841), files .shorts-review/seraphine-2623/media/clips/sr-t359-373.webm, sr-t648-666.webm, sr-t749-772.webm (22.99 s). Banners read 2026-12-01 from frames cropped 760x110 at 580,160 (accurate seek) at the listed clip seconds; clip clocks align with window starts within 1 s. sr-t982-996.webm (13.90 s, salvaged after the replay froze at the end) recorded 2026-12-01 with --at 10750,10650; its HUD clock is not readable, so its alignment rests on the game ending at 996 s and the nexus exploding at the clip's end.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "as-game",
+    "text": "26.23 大混戰（遊戲 464663233），翱銳龍獸 26 殺 7 死 42 助攻，18 級，獲勝；遊戲長度 18 分 14 秒。對英雄傷害 66,873，十人最高，第二名 57,864。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/games/464663233 saved as .shorts-review/extreme3/detail-464663233.json (gameMode KIWI, gameDuration 1094, gameVersion 16.23.839.6405), read 2026-12-01: participant 6 championId 136 teamId 200, kills 26, deaths 7, assists 42, champLevel 18, win true, totalDamageDealtToChampions 66873; damage of all ten sorted: 66873 (136), 57864 (222), 45975 (145). zh-TW name 翱銳龍獸 (136) from CommunityDragon.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "as-augments",
+    "text": "同一場（464663233），翱銳龍獸的四個增幅裝置：無限循環、魔法導彈、術士果汁盒、縮小引擎（選擇順序不明）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/games/464663233 saved as .shorts-review/extreme3/detail-464663233.json (gameMode KIWI, gameDuration 1094, gameVersion 16.23.839.6405), read 2026-12-01: participant 6 playerAugment1-4 = 1388, 1133, 2132, 1373, matched through data/internal/augments.json cdragon.rosterId (1388 infinite-recursion, 1133 magic-missile, 2132 warlock-juicebox, 1373 shrink-engine) and public/data/augments.json name_zh_TW, all confirmed_live. Field order is not shown to be pick order.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "as-shrink",
+    "text": "縮小引擎（金色增幅，Riot 說明）：參與擊殺時獲得堆層，每層體型縮小 4%，並獲得 8 技能加速與 1% 跑速；死亡時失去 65% 堆層。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.ShrinkEngine read 2026-12-01 (16.23 game files): SizeReductionPerStack 4, HastePerStack 8, MoveSpeedAmpPerStack 1, PercentOfStacksLost 65; rarity gold from public/data/augments.json shrink-engine. His stack count at any moment is not in the data, so the video states no size.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "as-missile",
+    "text": "魔法導彈（金色增幅，Riot 說明）：造成技能傷害時對命中的敵軍發射 3 枚飛彈，每枚依飛行距離造成最高 1% 最大生命的真實傷害。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json augments.ARAM_MagicMissile read 2026-12-01 (16.23 game files): NumberOfMissiles 3, MaxHealthDamageTooltip 1; rarity gold from public/data/augments.json magic-missile.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "as-kills",
+    "text": "同一場（464663233），翱銳龍獸自己的擊殺在遊戲 191.4、338.2、373.7、381.0、383.7、414.2、435.2、485.8、489.1、498.4、541.9、594.6、631.8、657.1、684.3、811.7、892.2、914.4、916.6、976.8、978.8、999.0、1026.3、1042.6、1071.2、1086.4 秒；陣亡在 134.4、203.6、309.7、385.6、462.2、543.4、838.2 秒。373.7–383.7 秒 10 秒內三殺，1.9 秒後（385.6）陣亡；485.8–498.4 秒 12.6 秒內三殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Client /lol-match-history/v1/game-timelines/464663233 saved as .shorts-review/extreme3/timeline-464663233.json, read 2026-12-01: CHAMPION_KILL killerId 6 at the listed seconds (26 events, matching kills 26 in the match record); victimId 6 at the listed 7 seconds (matching deaths 7).",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
+  },
+  {
+    "id": "as-footage",
+    "text": "遊戲 464663233 的 zh_TW 重播錄影，畫面所見：as-t367-391 片段約 7–8.5 秒翱銳龍獸的「終止擊殺！」橫幅，約 15–16.5 秒「雙殺！」，約 19.5–21.5 秒「三連殺！」，約 22.5 秒敵方英雄對翱銳龍獸的「終止擊殺！」；as-t478-506 片段約 10–11.5 秒「翱銳龍獸 擊殺了 珍娜！」，約 12.5–13.5 秒「雙殺！」，約 21–23 秒「三連殺！」，約 24–26 秒翱銳龍獸的「終止擊殺！」。玩家名稱已關閉。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Recorded with scripts/replay_follow.py (zh_TW), files .shorts-review/asol-2623/media/clips/as-t367-391.webm (23.96 s) and as-t478-506.webm (27.97 s), copied from .shorts-review/extreme3/clips-follow/464663233. Alignment checked 2026-12-01: game clock 06:12 and 08:03 at clip 5 s. Banners read 2026-12-01 from frames cropped 760x110 at 580,160 (accurate seek) at the listed clip seconds.",
+    "checked_at": "2026-12-01",
+    "patch": "26.23"
   }
 ]
