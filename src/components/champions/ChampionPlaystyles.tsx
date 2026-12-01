@@ -39,11 +39,13 @@ export function ChampionPlaystyles({
       <div className="mt-6 grid gap-x-8 gap-y-8 lg:grid-cols-2">
         {view.routes.map((route) => {
           const shown = augments ? route.augments.filter((a) => augments.has(a.slug)) : [];
+          // an augment the catalog cannot name is left out rather than shown by slug
+          const routing = augments ? route.routing.filter((a) => augments.has(a.slug)) : [];
           return (
             <article key={route.id} aria-labelledby={`playstyle-${route.id}`} className="min-w-0">
               <header className="flex flex-wrap items-baseline justify-between gap-x-3 border-b border-[var(--color-border-hover)] pb-[7px]">
                 <h3 id={`playstyle-${route.id}`} className="font-display text-[18px] font-extrabold leading-tight text-[var(--color-text-primary)]">
-                  {route.name}
+                  {labels.direction(route.id)}・{route.name}
                 </h3>
                 <span className="text-[12.5px] font-medium text-[var(--color-text-muted)] tabular">
                   {labels.share(String(route.rows), pct(route.share, 1))}
@@ -77,16 +79,57 @@ export function ChampionPlaystyles({
                 })}
               </ul>
 
-              {route.points.length > 0 && (
+              <h4 className="mt-5 font-display text-[11.5px] font-bold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]">
+                {labels.points}
+              </h4>
+              {route.points.length > 0 ? (
+                <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[14.5px] leading-normal text-[var(--color-text-secondary)]">
+                  {route.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-2 text-[13px] leading-normal text-[var(--color-text-muted)]">{labels.noPoints}</p>
+              )}
+
+              {augments && (
                 <>
                   <h4 className="mt-5 font-display text-[11.5px] font-bold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]">
-                    {labels.points}
+                    {labels.routing}
                   </h4>
-                  <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[14.5px] leading-normal text-[var(--color-text-secondary)]">
-                    {route.points.map((point) => (
-                      <li key={point}>{point}</li>
-                    ))}
-                  </ul>
+                  {routing.length > 0 ? (
+                    <>
+                      <ul className="mt-1">
+                        {routing.map((a) => {
+                          const info = augments.get(a.slug)!;
+                          return (
+                            <li key={a.slug}>
+                              <Link
+                                href={`/augments/${a.slug}`}
+                                className="grid min-h-11 grid-cols-[30px_minmax(0,1fr)] items-center gap-x-2.5 border-b border-[var(--color-border-row)] py-1 hover:bg-[var(--color-bg-card-hover)]"
+                              >
+                                <AugmentIcon src={info.icon} name={info.name} rarity={info.rarity} label="" size={30} />
+                                <span className="min-w-0">
+                                  <span className="block truncate text-[15px] font-bold text-[var(--color-text-primary)]">{info.name}</span>
+                                  <span className="block text-[12.5px] font-medium leading-[1.3] text-[var(--color-text-muted)] tabular">
+                                    {labels.routingLine({
+                                      onRoute: a.onRoute,
+                                      routeRows: a.routeRows,
+                                      share: pct(a.onRoute / a.routeRows, 1),
+                                      runnerUp: a.runnerUp && { ...a.runnerUp, share: pct(a.runnerUp.rows / a.runnerUp.routeRows, 1) },
+                                    })}
+                                  </span>
+                                </span>
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                      <p className="mt-2 text-[12.5px] leading-normal text-[var(--color-text-muted)]">{labels.routingNote}</p>
+                    </>
+                  ) : (
+                    <p className="mt-2 text-[13px] leading-normal text-[var(--color-text-muted)]">{labels.noRouting}</p>
+                  )}
                 </>
               )}
 

@@ -20,6 +20,7 @@ type SnapshotRoute = {
   rows: number;
   coreItems: { id: string; rowsOnRoute: number; shareOnRoute: number }[];
   augments: { slug: string; rowsOnRoute: number; championRows: number }[];
+  routing: { slug: string; rows: number; championRows: number; runnerUpRows: number | null; runnerUpRouteId: number | null }[];
 };
 type SnapshotChampion = {
   totalRows: number;
@@ -74,6 +75,17 @@ export function basisContext(locale: string, profile: AbilityProfile | undefined
 
 export type PlaystyleItem = { id: string; name: string; icon: string | null; href: string | null; share: number };
 export type PlaystyleAugment = { slug: string; onRoute: number; all: number };
+/**
+ * An augment that turns up more among this route's matches than among another's:
+ * its matches on this route (of the route's matches) against the runner-up route's
+ * (null when no other route had 5 matches with it).
+ */
+export type PlaystyleRouting = {
+  slug: string;
+  onRoute: number;
+  routeRows: number;
+  runnerUp: { route: number; rows: number; routeRows: number } | null;
+};
 export type PlaystyleRouteView = {
   id: number;
   name: string;
@@ -83,6 +95,7 @@ export type PlaystyleRouteView = {
   items: PlaystyleItem[];
   points: string[];
   augments: PlaystyleAugment[];
+  routing: PlaystyleRouting[];
 };
 export type PlaystyleView = {
   labels: PlaystyleLabels;
@@ -119,8 +132,8 @@ export async function loadPlaystyles(slug: string, locale: string, currentPatch:
       const info = itemInfo[core.id];
       if (info) coreItems.push({ id: core.id, name: info.name, icon: info.icon, href: info.href, share: core.shareOnRoute });
     }
-    // an item the catalog cannot name would leave the route half described
-    if (coreItems.length !== route.coreItems.length) continue;
+    // an item the catalog cannot name would leave the route half described, and the shares of the others would no longer add up
+    if (coreItems.length !== route.coreItems.length) return null;
     routes.push({
       id: route.id,
       name: text.name,
@@ -129,8 +142,18 @@ export async function loadPlaystyles(slug: string, locale: string, currentPatch:
       items: coreItems,
       points,
       augments: route.augments.slice(0, MAX_AUGMENTS).map((a) => ({ slug: a.slug, onRoute: a.rowsOnRoute, all: a.championRows })),
+      routing: route.routing.map((a) => {
+        const other = champion.routes.find((r) => r.id === a.runnerUpRouteId);
+        return {
+          slug: a.slug,
+          onRoute: a.rows,
+          routeRows: route.rows,
+          runnerUp: a.runnerUpRows !== null && other ? { route: other.id, rows: a.runnerUpRows, routeRows: other.rows } : null,
+        };
+      }),
     });
   }
-  if (!routes.length) return null;
+  // the routes are the champion's whole picture: one without text would leave the shares incomplete
+  if (routes.length !== champion.routes.length) return null;
   return { labels, patch: SNAPSHOT.patch, eligible: champion.eligibleRows, routed: champion.routedRows, other: champion.otherBuildsRows, routes };
 }

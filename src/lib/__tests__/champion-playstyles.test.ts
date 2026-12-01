@@ -43,6 +43,23 @@ describe("champion playstyles: the counted routes", () => {
           expect(a.championRows).toBeGreaterThanOrEqual(a.rowsOnRoute);
           expect(a.championRows).toBeLessThanOrEqual(c.eligibleRows);
         }
+        for (const g of route.routing) {
+          // routes.sql assigns an augment to a route from 15 matches on it; the runner-up needs 5 or is absent
+          expect(g.rows, `${slug}/${route.id}/${g.slug} routing`).toBeGreaterThanOrEqual(15);
+          expect(g.rows).toBeLessThanOrEqual(route.rows);
+          expect(g.championRows).toBeGreaterThanOrEqual(g.rows + (g.runnerUpRows ?? 0));
+          expect(g.championRows).toBeLessThanOrEqual(c.eligibleRows);
+          if (g.runnerUpRows === null) expect(g.runnerUpRouteId).toBeNull();
+          else {
+            const other = c.routes.find((r) => r.id === g.runnerUpRouteId);
+            expect(other, `${slug}/${route.id}/${g.slug} runner-up route`).toBeDefined();
+            expect(other!.id).not.toBe(route.id);
+            expect(g.runnerUpRows).toBeGreaterThanOrEqual(5);
+            expect(g.runnerUpRows).toBeLessThanOrEqual(other!.rows);
+            // the share of the route's matches with the augment is at least 1.15x the runner-up route's (routes.sql's rule)
+            expect(g.rows / route.rows / (g.runnerUpRows / other!.rows)).toBeGreaterThanOrEqual(1.15);
+          }
+        }
       }
     }
   });
@@ -59,6 +76,10 @@ describe("champion playstyles: the written notes", () => {
     }
   });
 
+  test("the batch covers 25 champions, the pilot five and 20 more, each with a route count of 2 or more", () => {
+    expect(playstyleChampionSlugs()).toHaveLength(25);
+  });
+
   test("every point states only what Riot's text in its language says (each citation holds today)", () => {
     for (const [slug, routes] of written) {
       for (const [routeId, byLocale] of Object.entries(routes)) {
@@ -72,6 +93,15 @@ describe("champion playstyles: the written notes", () => {
         }
       }
     }
+  });
+
+  test("the page names a route the way the overlay does: 方向 N", () => {
+    expect(PLAYSTYLE_LABELS["zh-TW"]!.direction(2)).toBe("方向 2");
+    const labels = PLAYSTYLE_LABELS["zh-TW"]!;
+    expect(labels.routingLine({ onRoute: 30, routeRows: 300, share: "10%", runnerUp: { route: 2, rows: 6, routeRows: 200, share: "3%" } })).toBe(
+      "這個方向 300 筆中 30 筆有此增幅（10%）；方向 2 的 200 筆中 6 筆（3%）",
+    );
+    expect(labels.routingLine({ onRoute: 30, routeRows: 300, share: "10%", runnerUp: null })).toContain("各不到 5 筆");
   });
 
   test("a citation that no longer holds is not accepted", () => {
@@ -112,6 +142,11 @@ describe("champion playstyles: the written notes", () => {
         labels!.lead({ champion: "X", patch: "26.1", eligible: 1, routed: 1, other: 0 }),
         labels!.augmentsLead("1%"),
         labels!.augmentsNote,
+        labels!.noPoints,
+        labels!.routing,
+        labels!.routingNote,
+        labels!.noRouting,
+        labels!.routingLine({ onRoute: 30, routeRows: 300, share: "10%", runnerUp: { route: 2, rows: 6, routeRows: 200, share: "3%" } }),
       ].join(" ");
       expect(text).not.toMatch(/win rate|owner|擁有者|管線|未驗證|最強|最佳/i);
     }
@@ -134,6 +169,7 @@ describe("champion playstyles: when the section shows", () => {
     const view = await loadPlaystyles("missfortune", "zh-TW", PLAYSTYLE_SNAPSHOT_PATCH, abilities.missfortune);
     expect(view).not.toBeNull();
     expect(view!.routes.map((r) => r.id)).toEqual([1, 2, 3]);
+    for (const route of view!.routes) for (const g of route.routing) expect(g.onRoute).toBeLessThanOrEqual(g.routeRows);
     expect(view!.routes[0].items.map((i) => i.name)).toEqual(["無盡之刃", "蒐集者", "多明尼克的問候", "嗜血者"]);
     for (const route of view!.routes) expect(route.points.length, route.name).toBeGreaterThan(0);
   });
@@ -151,6 +187,13 @@ describe("champion playstyles: when the section shows", () => {
     const route1 = view!.routes.find((r) => r.id === 1)!;
     expect(route1.points.some((p) => p.includes("大絕彈幕"))).toBe(false);
     expect(route1.points.some((p) => p.includes("25% 暴擊率"))).toBe(true);
+  });
+
+  test("a route item the catalog cannot name hides the whole champion, not one route", async () => {
+    // routes would no longer add up to the counted matches
+    const view = await loadPlaystyles("kaisa", "zh-TW", PLAYSTYLE_SNAPSHOT_PATCH, abilities.kaisa);
+    expect(view).not.toBeNull();
+    expect(view!.routes.length).toBe(playstyleSnapshot("kaisa")!.routes.length);
   });
 
   test("while the game patch has not moved, the counted patch is the current one", () => {
