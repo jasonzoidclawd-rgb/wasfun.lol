@@ -862,7 +862,7 @@ async fn tick(state: &CollectorState) -> Result<(), String> {
         let token = device_token(state).await?;
         let report = state
             .queue
-            .upload_due(&endpoint, &token, chrono::Utc::now().timestamp())
+            .upload_due(&endpoint, &token, &state.app_version, chrono::Utc::now().timestamp())
             .await?;
         if report.token_rejected {
             // Revoked or unknown: forget it so the next tick registers a new one.

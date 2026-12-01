@@ -9,6 +9,9 @@ use serde::{Deserialize, Serialize};
 pub const CONTENT_TYPE: &str = "application/json";
 pub const CONTENT_ENCODING: &str = "gzip";
 pub const SCHEMA_VERSION_HEADER: &str = "x-mayhem-schema-version";
+/// The released app version. The User-Agent cannot carry it: it is built from
+/// Cargo.toml's version, which the release build leaves at 0.3.0.
+pub const OVERLAY_VERSION_HEADER: &str = "x-wasfun-overlay-version";
 
 #[derive(Clone, Debug)]
 pub struct UploadQueue {
@@ -93,6 +96,7 @@ impl UploadQueue {
         &self,
         endpoint: &str,
         device_token: &str,
+        app_version: &str,
         now_epoch_seconds: i64,
     ) -> Result<UploadReport, String> {
         let client = reqwest::Client::builder()
@@ -109,6 +113,7 @@ impl UploadQueue {
                 .header(reqwest::header::CONTENT_TYPE, CONTENT_TYPE)
                 .header(reqwest::header::CONTENT_ENCODING, CONTENT_ENCODING)
                 .header(SCHEMA_VERSION_HEADER, "1")
+                .header(OVERLAY_VERSION_HEADER, app_version)
                 .body(body)
                 .send()
                 .await;
