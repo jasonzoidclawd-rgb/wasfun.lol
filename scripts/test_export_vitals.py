@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from export_vitals import export, read_token
+from export_vitals import export, read_token, validate_base
 
 TOKEN = "t" * 48
 
@@ -32,6 +32,41 @@ class ReadToken(unittest.TestCase):
             os.chmod(path, 0o600)
             with self.assertRaises(SystemExit):
                 read_token(path)
+
+
+class ValidateBase(unittest.TestCase):
+    def test_accepts_only_the_production_origin(self):
+        self.assertEqual(validate_base("https://wasfun.lol"), "https://wasfun.lol")
+        self.assertEqual(validate_base("https://wasfun.lol/"), "https://wasfun.lol")
+        self.assertEqual(validate_base("https://WASFUN.LOL:443"), "https://wasfun.lol")
+
+    def test_rejects_other_origins_and_url_components(self):
+        for base in (
+            "http://wasfun.lol",
+            "https://example.com",
+            "https://wasfun.lol.attacker.example",
+            "https://user:pass@wasfun.lol",
+            "https://wasfun.lol:444",
+            "https://wasfun.lol/path",
+            "https://wasfun.lol?token=leak",
+            "https://wasfun.lol#fragment",
+            "//wasfun.lol",
+            "https://wasfun.lol:invalid",
+        ):
+            with self.subTest(base=base):
+                with self.assertRaises(SystemExit):
+                    validate_base(base)
+
+    def test_export_rejects_untrusted_base_before_writing_or_sending_token(self):
+        calls = []
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(SystemExit):
+                export(
+                    "https://attacker.example", 30, TOKEN, Path(tmp), "2026-12-01",
+                    lambda url, token: calls.append((url, token)),
+                )
+            self.assertEqual(calls, [])
+            self.assertEqual(list(Path(tmp).iterdir()), [])
 
 
 class Export(unittest.TestCase):
