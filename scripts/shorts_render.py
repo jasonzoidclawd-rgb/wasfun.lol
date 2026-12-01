@@ -27,7 +27,7 @@ the footage for that scene, and "build": {"title", "items": [{"image", "name"}],
 eases in a row of item icons over the top of the footage, and "zoom": {"at", "scale",
 "focus": [x, y]} pushes into the footage at "at" seconds (to make the game's own
 "五連殺" announcement big) and holds; "punches": [{"at", "scale"}] bump into the footage for
-0.4 s with a small shake (a kill landing). "transition": "whip" | "zoom" | "flash" (or
+0.4 s with a small shake (a kill landing). "transition": "whip" | "zoom" | "flash" | "dissolve" (or
 {"kind", "seconds"}) carries the scene in from the scene before's last frame. "sticker": {"image", "at"} pops a sticker (a Riot
 emote, owner decision 2026-11-22) onto the footage's upper-right corner, over a hook card. "music": {"file", "volume", "under_voice", "fade_out"} lays a
 looped bed under the whole film (scripts/shorts_sounds.py makes one), at "volume",
@@ -483,8 +483,8 @@ def banner_look(t: float, at: float) -> tuple[float, float] | None:
     return scale, alpha
 
 
-TRANSITION_SECONDS = 0.3  # a scene's "transition" (whip / zoom / flash) runs over its first 0.3 s
-TRANSITIONS = ("whip", "zoom", "flash")
+TRANSITION_SECONDS = 0.3  # a scene's "transition" (whip / zoom / flash / dissolve) runs over its first 0.3 s
+TRANSITIONS = ("whip", "zoom", "flash", "dissolve")
 
 
 def transition_progress(scene: dict, t: float) -> tuple[str, float] | None:
@@ -503,7 +503,7 @@ def transition_frame(prev, new, kind: str, k: float):
     """One frame of a transition `k` (0..1) of the way from the scene before's last frame `prev` to the new
     scene's frame `new`, both RGB and the same size. whip: the old picture slides out left as the new one
     comes in from the right, smeared sideways mid-move; zoom: the old picture pushes in and dissolves into the
-    new one through a light flash; flash: a dip to white."""
+    new one through a light flash; flash: a dip to white; dissolve: a plain cross-fade."""
     from PIL import Image
 
     if k <= 0:
@@ -529,6 +529,8 @@ def transition_frame(prev, new, kind: str, k: float):
         left, top = (w - width) // 2, (h - height) // 2
         pushed = prev.resize((w, h), Image.BILINEAR).crop((left, top, left + width, top + height))
         return Image.blend(Image.blend(pushed, new, s), white, 0.45 * math.sin(math.pi * k))
+    if kind == "dissolve":
+        return Image.blend(prev, new, s)
     if kind == "flash":
         return Image.blend(prev, white, s * 2) if k < 0.5 else Image.blend(white, new, ease((k - 0.5) * 2))
     raise SystemExit(f"unknown transition {kind!r}")

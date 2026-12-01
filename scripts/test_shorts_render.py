@@ -187,6 +187,7 @@ class ShortsRenderTests(unittest.TestCase):
         # Jason 2026-11-25: the switch between gameplay (A-roll) and the card/build overlays (B-roll) needs transitions
         self.assertIsNone(render.transition_progress({"kind": "clip"}, 0.0))  # old boards render unchanged
         self.assertEqual(render.transition_progress({"transition": "whip"}, 0.0), ("whip", 0.0))
+        self.assertEqual(render.transition_progress({"transition": {"kind": "dissolve", "seconds": 0.5}}, 0.25), ("dissolve", 0.5))
         kind, k = render.transition_progress({"transition": {"kind": "zoom", "seconds": 0.4}}, 0.2)
         self.assertEqual((kind, round(k, 3)), ("zoom", 0.5))
         self.assertIsNone(render.transition_progress({"transition": "whip"}, render.TRANSITION_SECONDS))
@@ -196,7 +197,7 @@ class ShortsRenderTests(unittest.TestCase):
     def test_a_transition_starts_on_the_last_frame_and_ends_on_the_new_one(self):
         from PIL import Image
         prev, new = Image.new("RGB", (40, 20), (255, 0, 0)), Image.new("RGB", (40, 20), (0, 0, 255))
-        for kind in ("whip", "zoom", "flash"):
+        for kind in ("whip", "zoom", "flash", "dissolve"):
             self.assertEqual(render.transition_frame(prev, new, kind, 0.0).tobytes(), prev.tobytes(), kind)
             self.assertEqual(render.transition_frame(prev, new, kind, 1.0).tobytes(), new.tobytes(), kind)
         # a whip slides the old picture out to the left while the new one comes in from the right
@@ -205,6 +206,9 @@ class ShortsRenderTests(unittest.TestCase):
         self.assertGreater(mid.getpixel((37, 10))[2], mid.getpixel((37, 10))[0])
         # a flash dips to white halfway
         self.assertTrue(all(value > 200 for value in render.transition_frame(prev, new, "flash", 0.5).getpixel((20, 10))))
+        # a dissolve blends the two pictures with no flash or slide (Jason 2026-12-01: the cuts felt abrupt)
+        red, green, blue = render.transition_frame(prev, new, "dissolve", 0.5).getpixel((20, 10))
+        self.assertTrue(100 < red < 155 and green == 0 and 100 < blue < 155, (red, green, blue))
 
     def test_sound_effects_land_at_their_scene_time_in_the_film(self):
         # Jason 2026-11-21 docked v6 for having no sound effects or music
