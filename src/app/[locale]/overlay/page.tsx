@@ -9,7 +9,7 @@ import { LATEST_RELEASE, createOverlayDownloadDeps } from "@/lib/api/deps";
 import { availableOverlayPlatforms } from "@/lib/api/downloads";
 import { fetchLatestOverlayRelease } from "@/lib/overlay/latest-release";
 import { changelogFor } from "@/lib/overlay/changelog";
-import { OVERLAY_BADGE_SIZE, OVERLAY_CARDS_SHOT, OVERLAY_REAL_SHOT, OVERLAY_SHOT_SIZE, overlayShot } from "@/lib/overlay/shots";
+import { OVERLAY_BADGE_SIZE, OVERLAY_CARDS_SHOT, OVERLAY_REAL_SHOT, OVERLAY_REAL_SHOT_SIZE, OVERLAY_SHOT_SIZE, overlayShot } from "@/lib/overlay/shots";
 import { deviceLinkEnabled, overlayDownloadEnabled } from "@/lib/plans/flags";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import { createClient } from "@/lib/supabase/server";
@@ -96,7 +96,7 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
           <div className="bc-card overflow-hidden">
             {/* A real in-game screenshot, see public/overlay/real */}
             {/* eslint-disable-next-line @next/next/no-img-element -- a fixed screenshot, not a user upload */}
-            <img src={OVERLAY_REAL_SHOT} alt={t("realShotAlt")} width={1920} height={1080} className="block h-auto w-full" />
+            <img src={OVERLAY_REAL_SHOT} alt={t("realShotAlt")} {...OVERLAY_REAL_SHOT_SIZE} className="block h-auto w-full" />
           </div>
           <figcaption className="mt-2.5 text-[12.5px] leading-normal text-[var(--color-text-muted)]">{t("realShotCaption")}</figcaption>
         </figure>

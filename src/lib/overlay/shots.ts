@@ -24,7 +24,9 @@ export function overlayShot(locale: string, kind: keyof typeof FILES): string {
 
 /**
  * A real in-game screenshot (public/overlay/real/): the build card over the
- * game, 1920x1080, with other players' chat blurred. Not rendered: unlike the
- * pictures above it is the game itself.
+ * game, cut from a 1920x1080 frame down to the card and the fight beside it so
+ * the card reads at the hero's size. Not rendered: unlike the pictures above it
+ * is the game itself.
  */
-export const OVERLAY_REAL_SHOT = "/overlay/real/build-card-in-game.webp";
+export const OVERLAY_REAL_SHOT = "/overlay/real/build-card-in-game-crop.webp";
+export const OVERLAY_REAL_SHOT_SIZE = { width: 740, height: 460 } as const;
