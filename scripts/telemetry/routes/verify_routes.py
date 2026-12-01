@@ -22,9 +22,10 @@ ap.add_argument('--patch', required=True)
 ap.add_argument('--psql', default='psql')
 ap.add_argument('--rows', help='TSV: champion, augments (space-separated), items (space-separated)')
 ap.add_argument('--canonical', action='store_true', help='match items by canonical id instead of item id')
-ap.add_argument('--rule', choices=['spec', 'sql'], default='spec',
-                help='row with 2+ route matches: spec = mean 1/share over hit items (method.md step 4); '
-                     'sql = sum of 1/share over hit items divided by core size, then more hits (routes.sql)')
+ap.add_argument('--rule', choices=['spec', 'sql'], default='sql',
+                help='row with 2+ route matches: sql (default) = sum of 1/share over hit core items divided by '
+                     'core size, then more hits (routes.sql, and method.md step 4 since 2026-12-01); '
+                     'spec = mean 1/share over hit items (method.md wording before 2026-12-01)')
 a = ap.parse_args()
 
 cat = {}
