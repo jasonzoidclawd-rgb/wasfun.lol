@@ -966,8 +966,11 @@ def build_base_catalog(
 
     `kiwi_pool` is `kiwi_pool_roster_ids(kiwi.bin)`. Registry rows it lists
     join with kiwi presence even without a readable kiwi_ key; rows it does not
-    list are only reported (`reports.kiwiPool`), never demoted: a removal is
-    Riot's to announce, and the release manifest carries it.
+    list are only reported here (`reports.kiwiPool`) and carry `kiwi.pool`
+    false, never demoted: a removal is Riot's to announce, and the release
+    manifest carries it. The assembler reads that flag together with the
+    provider's play on the current patch to call such a row disabled, never
+    removed (`assemble_augments.resolve_availability`).
 
     `release_manifest` is the reviewed manifest, or a list of manifests (the
     reviewed one, then Riot's own lists); each admits its listed rows in turn.

@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, test } from "vitest";
-import { isNewThisPatch } from "@/lib/augments/availability";
+import { isNewThisPatch, noCurrentStatsKey } from "@/lib/augments/availability";
 import type { AugmentStat, AugmentStats } from "@/lib/augments/broadcast-stats";
 import { noDataRows, type TierCatalogAugment } from "@/lib/score/tier-rows";
 
@@ -53,5 +55,20 @@ describe("noDataRows", () => {
   test("an augment with a feed row is data, even when untiered", () => {
     const withRow = { ...stats, byId: new Map([["x", { ...stat, tier: null }]]) };
     expect(noDataRows(withRow, [aug("x")], "gold", "en", icons, "26.22")).toEqual([]);
+  });
+});
+
+describe("noCurrentStatsKey", () => {
+  test("a disabled augment is never described as removed", () => {
+    expect(noCurrentStatsKey(true)).toBe("metaDisabled");
+    expect(noCurrentStatsKey(false)).toBe("synRetired");
+  });
+
+  test("the augment page and the list both ask it instead of printing the retired line themselves", () => {
+    for (const file of ["src/app/[locale]/augments/[slug]/page.tsx", "src/components/augments/BroadcastAugmentList.tsx"]) {
+      const source = readFileSync(path.join(process.cwd(), file), "utf8");
+      expect(source, file).toMatch(/noCurrentStatsKey\(/);
+      expect(source, file).not.toMatch(/\("synRetired"\)/);
+    }
   });
 });

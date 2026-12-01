@@ -882,5 +882,159 @@ class ProviderGamesStaleWikiDisableTests(unittest.TestCase):
         self.assertEqual(row["availability"]["signals"]["provider"], {"games": 70_540, "releasedTombstone": True})
 
 
+class KiwiPoolUnplayedTests(unittest.TestCase):
+    """26.23: 25 augments (Shark Tempest, Orbital Laser, the ten 26.18 additions
+    Riot never listed, ...) kept a registry entry and a Mayhem name key while
+    kiwi.bin's AugmentList no longer offered them (Snap Back: listed with
+    Enabled false), and the provider's 26.23 statistics had no game with any of
+    them. A name key says the augment exists, not that the mode offers it, so
+    they stayed live in champion pool counts and the overlay's pool. Riot's list
+    not offering it plus no real play on the patch being played is "disabled";
+    never "removed", which is Riot's to announce."""
+
+    LIVE_WIKI_ROW = {"wikiDescription": "A wiki row.", "wikiAvailabilityNotes": []}
+
+    def resolve(self, **overrides):
+        args = dict(
+            augment_id="ARAM_OrbitalLaser_Active",
+            slug="orbitallaser",
+            cdragon_present=True,
+            kiwi_present=True,
+            kiwi_keys=["kiwi_aram_orbitallaser_active_name"],
+            wiki_row=None,
+            definition_placeholder=False,
+            tombstone_removed=False,
+            kiwi_pool=False,
+            provider_unplayed=True,
+        )
+        args.update(overrides)
+        return resolve_availability(**args)
+
+    def test_unlisted_and_unplayed_is_disabled_never_removed(self):
+        availability = self.resolve()
+
+        self.assertEqual(availability["status"], "disabled")
+        self.assertEqual(availability["signals"]["resolution"]["disabledSources"], ["kiwi_pool"])
+        self.assertEqual(availability["signals"]["resolution"]["removedSources"], [])
+        self.assertIs(availability["signals"]["kiwi"]["pool"], False)
+        self.assertFalse(availability["signals"]["tombstone"]["removed"])
+
+    def test_a_wiki_or_tencent_live_row_does_not_keep_it_offerable(self):
+        # Six of the 25 (Yowch, My Coins!; Shark Tempest; ...) still had one.
+        availability = self.resolve(wiki_row=self.LIVE_WIKI_ROW, tencent_status="live")
+
+        self.assertEqual(availability["status"], "disabled")
+
+    def test_real_play_keeps_an_unlisted_augment_live(self):
+        availability = self.resolve(provider_unplayed=False)
+
+        self.assertEqual(availability["status"], "confirmed_live")
+        self.assertEqual(availability["signals"]["resolution"]["disabledSources"], [])
+
+    def test_an_unreadable_pool_list_changes_nothing(self):
+        availability = self.resolve(kiwi_pool=None)
+
+        self.assertEqual(availability["status"], "confirmed_live")
+        self.assertNotIn("pool", availability["signals"]["kiwi"])
+
+    def test_a_listed_augment_nobody_played_stays_live(self):
+        # Reload on 26.23: Riot's list offers it, no game has it. Reported, not demoted.
+        availability = self.resolve(kiwi_pool=True)
+
+        self.assertEqual(availability["status"], "confirmed_live")
+        self.assertIs(availability["signals"]["kiwi"]["pool"], True)
+
+    def test_a_removal_stays_a_removal(self):
+        for removal in ({"release_removed": True}, {"tencent_status": "removed"}, {"tombstone_removed": True}):
+            with self.subTest(removal=removal):
+                availability = self.resolve(**removal)
+                self.assertEqual(availability["status"], "removed")
+                self.assertNotIn("kiwi_pool", availability["signals"]["resolution"]["disabledSources"])
+
+    def test_a_row_that_was_never_live_is_not_called_disabled(self):
+        availability = self.resolve(kiwi_present=False)
+
+        self.assertEqual(availability["status"], "candidate_registry_present")
+
+    def test_observed_play_against_the_list_is_a_conflict(self):
+        availability = self.resolve(telemetry_status="observed_live")
+
+        self.assertEqual(availability["status"], "conflict")
+
+    def assemble(self, *, existing=None, pool=False, stats_patch="26.23", rows=None, structural="26.23"):
+        base = base_row("ARAM_OrbitalLaser_Active", "Orbital Laser")
+        base["cdragon"]["kiwi"] = {
+            "present": True,
+            "tokens": ["orbitallaseractive"],
+            "keys": ["kiwi_aram_orbitallaser_active_name"],
+            "kinds": ["name"],
+            "pool": pool,
+        }
+        return assemble_catalog(
+            existing_catalog=existing or {"augments": []},
+            base_catalog={"generated_at": "2026-11-30T03:04:46+00:00", "augments": [base]},
+            wiki_feed={"augments": {}},
+            winrate_feed={"win_rates": {}},
+            identity_map={"mappings": []},
+            structural_patch=structural,
+            stats_feed={
+                "patch": stats_patch,
+                "rows": [{"augmentId": "ARAM_WindspeakersBlessing", "games": 417_759}] if rows is None else rows,
+            },
+        )
+
+    def test_assembled_row_is_disabled_with_the_non_live_lifecycle(self):
+        output = self.assemble()
+        row = output["augments"][0]
+
+        self.assertEqual(row["availability"]["status"], "disabled")
+        self.assertEqual(row["flags"]["lifecycle"], "removed")
+        self.assertEqual(output["counts"]["availability"]["disabled"], 1)
+        self.assertEqual(output["counts"]["availability"]["removed"], 0)
+
+    def test_statistics_a_patch_behind_disable_nothing(self):
+        # Release day: the provider has not counted the new patch, so its silence says nothing.
+        row = self.assemble(stats_patch="26.22")["augments"][0]
+        self.assertEqual(row["availability"]["status"], "confirmed_live")
+
+    def test_a_feed_with_no_rows_disables_nothing(self):
+        row = self.assemble(rows=[])["augments"][0]
+        self.assertEqual(row["availability"]["status"], "confirmed_live")
+
+    def test_without_a_structural_patch_nothing_is_disabled(self):
+        row = self.assemble(structural=None)["augments"][0]
+        self.assertEqual(row["availability"]["status"], "confirmed_live")
+
+    def test_real_games_on_the_played_patch_keep_it_live(self):
+        row = self.assemble(
+            rows=[{"augmentId": "ARAM_OrbitalLaser_Active", "games": 52_000}],
+        )["augments"][0]
+        self.assertEqual(row["availability"]["status"], "confirmed_live")
+
+    def test_a_handful_of_games_do_not_count_as_play(self):
+        row = self.assemble(
+            rows=[
+                {"augmentId": "ARAM_WindspeakersBlessing", "games": 417_759},
+                {"augmentId": "ARAM_OrbitalLaser_Active", "games": 999},
+            ],
+        )["augments"][0]
+        self.assertEqual(row["availability"]["status"], "disabled")
+
+    def test_it_returns_when_riot_lists_it_again(self):
+        # No latch: the disable holds only while its two sources say so.
+        disabled = self.assemble()
+        self.assertEqual(disabled["augments"][0]["availability"]["status"], "disabled")
+
+        again = self.assemble(existing=disabled, pool=True)["augments"][0]
+        self.assertEqual(again["availability"]["status"], "confirmed_live")
+        self.assertEqual(again["flags"]["lifecycle"], "active")
+
+        played = self.assemble(
+            existing=disabled,
+            rows=[{"augmentId": "ARAM_OrbitalLaser_Active", "games": 52_000}],
+        )["augments"][0]
+        self.assertEqual(played["availability"]["status"], "confirmed_live")
+
+
 if __name__ == "__main__":
     unittest.main()

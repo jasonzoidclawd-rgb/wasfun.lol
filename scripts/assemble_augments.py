@@ -26,6 +26,7 @@ from release_manifest import (
     RIOT_RELEASES_PATH,
     ReleaseManifests,
     as_manifest_list,
+    provider_covers_patch,
     provider_games as provider_games_on_patch,
 )
 
@@ -158,6 +159,7 @@ def resolve_availability(
     kiwi_present: bool = False,
     kiwi_keys: list[str] | None = None,
     kiwi_tokens: list[str] | None = None,
+    kiwi_pool: bool | None = None,
     wiki_row: dict | None,
     definition_placeholder: bool,
     tombstone_removed: bool,
@@ -170,6 +172,7 @@ def resolve_availability(
     diff_needs_second_source: bool = False,
     release_added: bool = False,
     provider_games: int | None = None,
+    provider_unplayed: bool = False,
 ) -> dict:
     """Resolve availability.status according to the spec's ordering.
 
@@ -185,6 +188,14 @@ def resolve_availability(
     earlier run left behind (26.21: Pursuit of Power, Pat On The Back), and it
     overrides a "currently disabled" note that only the wiki carries. An
     official removal or disable still wins, and it makes no row live by itself.
+
+    `kiwi_pool` is whether kiwi.bin's AugmentList offers the augment (None when
+    the list could not be read); `provider_unplayed` is true when the provider's
+    statistics cover the patch being played and count no real play with it. A
+    row every other rule would call live is "disabled" when Riot's list does not
+    offer it and nobody played it (26.23: 25 augments kept by a name key alone).
+    Never "removed": that is Riot's to announce. It leaves no tombstone, so the
+    row is live again as soon as the list offers it or the provider counts play.
     """
 
     wiki = wiki_signal(wiki_row, definition_placeholder)
@@ -267,7 +278,11 @@ def resolve_availability(
         # stringtable entry is sufficient live evidence. Wiki/Tencent and a
         # reviewed manifest addition remain additive corroboration signals and
         # every removal/disable/tombstone branch above still wins.
-        status = "confirmed_live"
+        if kiwi_pool is False and provider_unplayed:
+            disabled_sources.append("kiwi_pool")
+            status = "conflict" if observed_live_sources else "disabled"
+        else:
+            status = "confirmed_live"
     elif cdragon_present:
         status = "candidate_registry_present"
     elif wiki["status"] == "live":
@@ -285,6 +300,7 @@ def resolve_availability(
             "present": kiwi_present,
             "keys": kiwi_keys or [],
             "tokens": kiwi_tokens or [],
+            **({} if kiwi_pool is None else {"pool": kiwi_pool}),
         },
         "wiki": wiki,
         "tencent": {"status": tencent_status},
@@ -585,15 +601,27 @@ def build_legacy_row(
     return row
 
 
+def provider_unplayed_on_patch(stats_feed: dict | None, augment_id: str | None, structural_patch: object) -> bool:
+    """The provider's statistics cover the patch being played and count no real play with the augment."""
+
+    return (
+        provider_covers_patch(stats_feed, structural_patch)
+        and provider_games_on_patch(stats_feed, augment_id, structural_patch) is None
+    )
+
+
 def kiwi_signal_from_base(base: dict | None) -> dict:
     if not isinstance(base, dict):
-        return {"present": False, "keys": [], "tokens": []}
+        return {"present": False, "keys": [], "tokens": [], "pool": None}
     cdragon = base.get("cdragon") if isinstance(base.get("cdragon"), dict) else {}
     kiwi = cdragon.get("kiwi") if isinstance(cdragon.get("kiwi"), dict) else {}
+    pool = kiwi.get("pool")
     return {
         "present": bool(kiwi.get("present")),
         "keys": list(kiwi.get("keys") or []),
         "tokens": list(kiwi.get("tokens") or []),
+        # In kiwi.bin's AugmentList (scrape_mayhem_augments_cdragon.kiwi_pool_roster_ids); None when unread.
+        "pool": pool if isinstance(pool, bool) else None,
     }
 
 
@@ -666,6 +694,7 @@ def assemble_catalog(
             if slug in REMOVED_TOMBSTONES
             else provider_games_on_patch(stats_feed, augment_id, structural_patch)
         )
+        release_kwargs["provider_unplayed"] = provider_unplayed_on_patch(stats_feed, augment_id, structural_patch)
         tombstone_removed = existing_removed_is_tombstone(
             existing_row,
             slug,
@@ -683,6 +712,7 @@ def assemble_catalog(
                 kiwi_present=kiwi_signal["present"],
                 kiwi_keys=kiwi_signal["keys"],
                 kiwi_tokens=kiwi_signal["tokens"],
+                kiwi_pool=kiwi_signal["pool"],
                 wiki_row=wiki_row,
                 definition_placeholder=bool(base.get("definitionPlaceholder")),
                 tombstone_removed=tombstone_removed,
@@ -711,6 +741,7 @@ def assemble_catalog(
             kiwi_present=kiwi_signal["present"],
             kiwi_keys=kiwi_signal["keys"],
             kiwi_tokens=kiwi_signal["tokens"],
+            kiwi_pool=kiwi_signal["pool"],
             wiki_row=wiki_row,
             definition_placeholder=bool(base.get("definitionPlaceholder")) if base else False,
             tombstone_removed=tombstone_removed,
@@ -746,6 +777,8 @@ def assemble_catalog(
             kiwi_present=kiwi_signal["present"],
             kiwi_keys=kiwi_signal["keys"],
             kiwi_tokens=kiwi_signal["tokens"],
+            kiwi_pool=kiwi_signal["pool"],
+            provider_unplayed=provider_unplayed_on_patch(stats_feed, augment_id, structural_patch),
             wiki_row=wiki_row,
             definition_placeholder=bool(base.get("definitionPlaceholder")),
             tombstone_removed=False,
