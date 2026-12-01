@@ -99,6 +99,17 @@ describe("overlay pictures", () => {
     expect(html).toContain("realShotCaptionMasked");
   });
 
+  test("in every language the screenshot's caption names where its numbers come from", () => {
+    // its badges show the provider's grades and rates of 2026-11-23 (ARAMKit was the live provider
+    // that day, public/data/pipeline-status.json), not our own measurement
+    for (const locale of routing.locales) {
+      const overlay = JSON.parse(read(`messages/${locale}.json`)).overlay;
+      expect(overlay.realShotCaption, locale).toContain("ARAMKit");
+      expect(overlay.realShotCaption, locale).toMatch(/2026/);
+      expect(overlay.realShotCaptionMasked, locale).toMatch(/2026/);
+    }
+  });
+
   test("the home strip says its picture is a rendering", () => {
     const home = read("src/app/[locale]/page.tsx");
     expect(home).toMatch(/overlayDownloadEnabled\(\) && \([\s\S]*data-track-from="home"[\s\S]*to\("shotCaption"\)/);
