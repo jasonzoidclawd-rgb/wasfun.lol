@@ -166,31 +166,35 @@ export function Badge({
       {(shown || combo || direction || items?.length) && (
         <div className="badge-stats">
           {shown && (
-            <span className="stat">
+            <span className="stat stat-wr">
               <span className="stat-label">{localizedWinRateLabel(navigator.language, shown.pick)}</span>{" "}
-              {formatRate(shown.wr, navigator.language)}
-              {wrMove !== null && (
-                <Change
-                  direction={directionOf(wrMove)}
-                  points={wrMove}
-                  quiet={Math.abs(wrMove) < NOTABLE_WR_MOVE}
-                  className="stat-change"
-                />
-              )}
+              <span className="stat-value">
+                {formatRate(shown.wr, navigator.language)}
+                {wrMove !== null && (
+                  <Change
+                    direction={directionOf(wrMove)}
+                    points={wrMove}
+                    quiet={Math.abs(wrMove) < NOTABLE_WR_MOVE}
+                    className="stat-change"
+                  />
+                )}
+              </span>
             </span>
           )}
           {shown && shownPr && (
             <span className="stat pr">
               <span className="stat-label">{localizedPickRateLabel(navigator.language, shownPr.pick)}</span>{" "}
-              {formatRate(shownPr.pr, navigator.language)}
-              {prMove !== null && (
-                <Change
-                  direction={directionOf(prMove)}
-                  points={prMove}
-                  quiet={Math.abs(prMove) < NOTABLE_PR_MOVE}
-                  className="stat-change"
-                />
-              )}
+              <span className="stat-value">
+                {formatRate(shownPr.pr, navigator.language)}
+                {prMove !== null && (
+                  <Change
+                    direction={directionOf(prMove)}
+                    points={prMove}
+                    quiet={Math.abs(prMove) < NOTABLE_PR_MOVE}
+                    className="stat-change"
+                  />
+                )}
+              </span>
             </span>
           )}
           {combo && (
@@ -217,7 +221,7 @@ export function Badge({
           {shown && reroll && (
             <span className="stat reroll">
               <span className="stat-label">{localizedRerollLabel(navigator.language)}</span>{" "}
-              {formatChance(reroll.up, navigator.language)}
+              <span className="stat-value">{formatChance(reroll.up, navigator.language)}</span>
             </span>
           )}
         </div>

@@ -51,6 +51,11 @@ html, body, #root {
   align-items: stretch;
   gap: 6px;
   z-index: 50;
+  /* One plate behind the frame and its figures, with a short tight shadow. */
+  border-radius: 12px;
+  border: 1px solid var(--g-face);
+  background: rgba(10, 9, 16, 0.86);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
 }
 
 .badge-frame {
@@ -61,9 +66,7 @@ html, body, #root {
   border-radius: 12px;
   overflow: hidden;
   isolation: isolate;
-  box-shadow:
-    0 0 18px var(--g-glow),
-    0 6px 16px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 18px var(--g-glow);
 }
 
 .badge.g-splus {
@@ -181,11 +184,9 @@ html, body, #root {
   flex-direction: column;
   justify-content: center;
   gap: 2px;
-  padding: 4px 10px;
+  padding: 4px 10px 4px 4px;
   border-radius: 10px;
-  border: 1px solid var(--g-face);
-  background: rgba(10, 9, 16, 0.86);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+  border: 1px solid transparent;
   font-family: "Oswald", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 17px;
   font-weight: 500;
@@ -199,6 +200,24 @@ html, body, #root {
   font-weight: 600;
   letter-spacing: 0.04em;
   color: #9ca3af;
+}
+/* Rates and the reroll estimate: label on the left, the figure in a right-aligned column of even-width digits. */
+.badge-stats :is(.stat-wr, .pr, .reroll) {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.badge-stats .stat-value {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+/* A hairline between the rates and the lines that say what to pair or build. */
+.badge-stats :is(.stat-wr, .pr) + :is(.combo, .direction, .items) {
+  margin-top: 2px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
 }
 .badge-stats .pending-note {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -506,8 +525,8 @@ html, body, #root {
     background: rgba(38, 34, 54, 0.95);
   }
   100% {
-    border-color: var(--g-face);
-    background: rgba(10, 9, 16, 0.86);
+    border-color: transparent;
+    background: transparent;
   }
 }
 @keyframes badge-swap-chip {

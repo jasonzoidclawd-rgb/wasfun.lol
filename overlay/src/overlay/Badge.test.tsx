@@ -35,7 +35,7 @@ describe("Badge", () => {
 
   it("falls back to the overall pick rate, labelled plainly", () => {
     const markup = html({ rate: rate({ prPicks: {} }) });
-    expect(markup).toContain(">PR</span> 11.5%");
+    expect(markup).toContain('>PR</span> <span class="stat-value">11.5%');
   });
 
   it("leaves the pick rate out when the site has none", () => {
@@ -52,7 +52,7 @@ describe("Badge", () => {
     // The pick rate falls back to all picks while the win rate stays round 2's: only the pick rate gets its arrow.
     const mixed = html({ rate: rate({ prPicks: {}, wrChange: 1.2, prChange: 0.4 }) });
     expect(mixed.match(/stat-change/g)).toHaveLength(1);
-    expect(mixed).toMatch(/PR<\/span> 11\.5%<span class="chg up stat-change">/);
+    expect(mixed).toMatch(/PR<\/span> <span class="stat-value">11\.5%<span class="chg up stat-change">/);
   });
 
   it("shows the win rate's move next to the win rate, coloured when it is big enough to read", () => {
@@ -73,7 +73,7 @@ describe("Badge", () => {
 
   it("shows the pick rate's move next to the pick rate, with its own bar for what is small", () => {
     const markup = html({ rate: allPicks({ prChange: 0.4 }) });
-    expect(markup).toMatch(/PR<\/span> 11\.5%<span class="chg up stat-change">/);
+    expect(markup).toMatch(/PR<\/span> <span class="stat-value">11\.5%<span class="chg up stat-change">/);
     expect(markup).not.toContain("quiet");
     expect(html({ rate: allPicks({ prChange: -0.04 }) })).toMatch(/chg flat quiet stat-change/);
     // Rounds to 0.1, as the number beside the arrow reads, yet is under the 0.1 line, so grey.
