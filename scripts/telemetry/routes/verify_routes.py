@@ -27,6 +27,8 @@ ap.add_argument('--rule', choices=['spec', 'sql'], default='sql',
                      'core size, then more hits (routes.sql, and method.md step 4 since 2026-12-01); '
                      'spec = mean 1/share over hit items (method.md wording before 2026-12-01)')
 a = ap.parse_args()
+if not re.fullmatch(r'\d{2}\.\d{1,2}', a.patch):
+    sys.exit(f'--patch must look like 26.23, got {a.patch!r}')
 
 cat = {}
 pat = re.compile(r"^\s*\('(\d+)', '(?:[^']|'')*', (true|false), '(\d+)'\)")
@@ -47,7 +49,9 @@ else:
          "coalesce(array_to_string(p.item_ids, ' '), '') FROM telemetry_participants p "
          "JOIN telemetry_matches m ON m.game_hash = p.game_hash "
          f"WHERE m.patch = '{a.patch}') TO STDOUT")
-    src = subprocess.run(shlex.split(a.psql) + ['-At', '-c', q], check=True,
+    # read-only session, so the recount can never write to the database it reads
+    src = subprocess.run(shlex.split(a.psql) + ['-Atq', '-v', 'ON_ERROR_STOP=1',
+                         '-c', 'SET default_transaction_read_only = on', '-c', q], check=True,
                          capture_output=True, text=True).stdout.splitlines()
 
 champ_rows = collections.defaultdict(list)  # champ -> [(fin_keys frozenset, augs frozenset, eligible)]
