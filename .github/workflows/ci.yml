@@ -27,13 +27,6 @@ jobs:
     runs-on: ${{ startsWith(github.head_ref, 'claude/lead-') && fromJSON('["self-hosted","macOS","wasfun-ci-pr"]') || fromJSON('["self-hosted","macOS","wasfun-ci"]') }}
 
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v5.0.1
-        with:
-          # Two commits: the base of a pull request's merge commit, or the
-          # previous head of a push, is what the next step diffs against.
-          fetch-depth: 2
-
       # This is a persistent self-hosted runner. Discard prior build outputs
       # before installing/testing so stale Next/Rust artifacts cannot fill SSD.
       - name: Reclaim stale build space
@@ -46,6 +39,13 @@ jobs:
           npm cache clean --force || true
           echo "Disk after cleanup:"
           df -h "$GITHUB_WORKSPACE"
+
+      - name: Check out repository
+        uses: actions/checkout@v5.0.1
+        with:
+          # Two commits: the base of a pull request's merge commit, or the
+          # previous head of a push, is what the next step diffs against.
+          fetch-depth: 2
 
       # Docs-, workflow- and script-only changes cannot alter the built site, so
       # they skip the web build and its two checks (a `next build` writes 4-6 GB
