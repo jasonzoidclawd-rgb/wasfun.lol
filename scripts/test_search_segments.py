@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""search_segments over a fake Search Console that answers by dimension."""
+
+import unittest
+from datetime import date
+
+import search_segments as ss
+
+
+def fake_query(body):
+    dims = body["dimensions"]
+    if dims == ["page"]:
+        return [
+            {"page": "https://wasfun.lol/augments/weapon-of-destiny", "clicks": 2, "impressions": 100, "position": 9.0},
+            {"page": "https://wasfun.lol/ko/augments/one-hit-wonder", "clicks": 6, "impressions": 300, "position": 5.0},
+            {"page": "https://wasfun.lol/ko", "clicks": 0, "impressions": 100, "position": 13.0},
+        ]
+    if dims == ["country"]:
+        return [{"country": "kor", "clicks": 6, "impressions": 400, "position": 7.0}]
+    if dims in (["query"], ["page"]) and body.get("dimensionFilterGroups"):
+        key = dims[0]
+        return [{key: "a", "clicks": 1, "impressions": 2, "position": 3.0},
+                {key: "b", "clicks": 0, "impressions": 90, "position": 9.0}]
+    if dims == ["date", "country"]:
+        return [{"date": "2026-11-28", "country": "usa", "clicks": 1, "impressions": 50, "position": 9.0}]
+    return []
+
+
+class SearchSegments(unittest.TestCase):
+    def test_windows_are_two_adjacent_28_day_spans_ending_at_the_lag(self):
+        spans = ss.windows(date(2026, 12, 2))
+        self.assertEqual(spans["current"], (date(2026, 11, 2), date(2026, 11, 29)))
+        self.assertEqual(spans["previous"], (date(2026, 10, 5), date(2026, 11, 1)))
+
+    def test_site_language_reads_the_locale_prefix_and_defaults_to_english(self):
+        self.assertEqual(ss.site_language("https://wasfun.lol/ko/augments/x"), "ko")
+        self.assertEqual(ss.site_language("https://wasfun.lol/zh-CN"), "zh-CN")
+        self.assertEqual(ss.site_language("https://wasfun.lol/augments/x"), "en")
+        self.assertEqual(ss.site_language("https://wasfun.lol/"), "en")
+
+    def test_position_is_impression_weighted(self):
+        self.assertEqual(ss.total([{"clicks": 1, "impressions": 100, "position": 4},
+                                   {"clicks": 0, "impressions": 300, "position": 8}]),
+                         {"clicks": 1, "impressions": 400, "position": 7.0})
+        self.assertIsNone(ss.total([])["position"])
+
+    def test_languages_group_pages_and_render_lists_them(self):
+        gsc = ss.collect_gsc(fake_query, date(2026, 12, 2), date(2026, 11, 1))
+        self.assertEqual(gsc["current"]["languages"]["ko"], {"clicks": 6, "impressions": 400, "position": 7.0})
+        self.assertEqual(gsc["current"]["languages"]["en"], {"clicks": 2, "impressions": 100, "position": 9.0})
+        text = ss.render(gsc, None)
+        self.assertIn("- ko: 6 / 400 / 7.0 | 6 / 400 / 7.0", text)
+        self.assertIn("- 2026-11-28: 1/50/9.0 | 1/50/9.0 | 0/0", text)
+        # a country's queries and pages rank by impressions, not by Search Console's click order
+        self.assertEqual([r["query"] for r in gsc["current"]["focus"]["usa"]["query"]], ["b", "a"])
+        self.assertIn("## USA top queries (current)\n\n- b: 0 / 90 / 9.0", text)
+
+    def test_bing_sums_each_key_over_the_28_days_before_its_latest_day(self):
+        def fetch(url, headers):
+            if "GetUserSites" in url:
+                return {"d": [{"Url": "https://wasfun.lol/", "IsVerified": True}]}
+            day = lambda ms: f"/Date({ms})/"
+            return {"d": [
+                {"Query": "aram mayhem", "Date": day(1795996800000), "Clicks": 1, "Impressions": 30, "AvgImpressionPosition": 6},
+                {"Query": "aram mayhem", "Date": day(1795910400000), "Clicks": 0, "Impressions": 10, "AvgImpressionPosition": 10},
+                {"Query": "old", "Date": day(1790812800000), "Clicks": 5, "Impressions": 5, "AvgImpressionPosition": 1},
+            ]}
+        bing = ss.collect_bing("key", date(2026, 12, 2), fetch)
+        block = bing["GetQueryStats"]
+        self.assertEqual(block["latest_day"], "2026-11-30")
+        self.assertEqual(block["current"]["rows"], [{"key": "aram mayhem", "clicks": 1, "impressions": 40, "position": 7.0}])
+
+
+if __name__ == "__main__":
+    unittest.main()

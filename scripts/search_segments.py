@@ -1,0 +1,229 @@
+#!/usr/bin/env python3
+"""Search traffic by country, site language and page, latest 28 days against the 28 before.
+
+    python3 scripts/search_segments.py --out out/search-segments.json
+
+Read-only: Google Search Console (GSC_SERVICE_ACCOUNT_JSON, webmasters.readonly)
+and Bing Webmaster (BING_WEBMASTER_API_KEY). Prints a Markdown summary and,
+with --out, writes every row it read. The daily traffic report keeps only the
+top 8 countries and queries of one day and no positions, which cannot answer
+"which country or language is falling, and at what position"; this can.
+Run by .github/workflows/search-segments.yml (manual).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import urllib.parse
+from datetime import date, timedelta
+from typing import Any, Callable, Iterable
+
+from locale_registry import CODES  # type: ignore[import-not-found]
+from traffic_report import BING_API, as_number, bing_date, bing_rows, bing_site, http_json  # type: ignore[import-not-found]
+
+GSC_SITE = "sc-domain:wasfun.lol"
+GSC_LAG_DAYS = 3  # Search Console's final data trails by about three days
+WINDOW = 28
+FOCUS_COUNTRIES = ("usa", "kor", "twn", "chn")
+Query = Callable[[dict[str, Any]], list[dict[str, Any]]]
+
+
+def windows(today: date) -> dict[str, tuple[date, date]]:
+    end = today - timedelta(days=GSC_LAG_DAYS)
+    return {
+        "current": (end - timedelta(days=WINDOW - 1), end),
+        "previous": (end - timedelta(days=2 * WINDOW - 1), end - timedelta(days=WINDOW)),
+    }
+
+
+def site_language(url: str) -> str:
+    """The site language a URL serves: its first path segment when that is a locale, else English."""
+    first = urllib.parse.urlparse(url).path.strip("/").split("/")[0]
+    return first if first in CODES and first != "en" else "en"
+
+
+def total(rows: Iterable[dict[str, Any]]) -> dict[str, Any]:
+    """Sum clicks and impressions; position is the impression-weighted mean, as Search Console averages it."""
+    clicks = impressions = weighted = 0.0
+    for row in rows:
+        shown = as_number(row.get("impressions"))
+        clicks += as_number(row.get("clicks"))
+        impressions += shown
+        weighted += as_number(row.get("position")) * shown
+    return {
+        "clicks": int(clicks),
+        "impressions": int(impressions),
+        "position": round(weighted / impressions, 1) if impressions else None,
+    }
+
+
+def grouped(rows: Iterable[dict[str, Any]], key: Callable[[dict[str, Any]], str]) -> dict[str, dict[str, Any]]:
+    groups: dict[str, list[dict[str, Any]]] = {}
+    for row in rows:
+        groups.setdefault(key(row), []).append(row)
+    return {name: total(members) for name, members in groups.items()}
+
+
+def flat(rows: list[dict[str, Any]], dimensions: list[str]) -> list[dict[str, Any]]:
+    return [
+        {**dict(zip(dimensions, row.get("keys") or [])), "clicks": int(row.get("clicks", 0)),
+         "impressions": int(row.get("impressions", 0)), "position": round(float(row.get("position", 0)), 1)}
+        for row in rows
+    ]
+
+
+def gsc_query(credentials_json: str, site: str = GSC_SITE) -> Query:
+    from google.auth.transport.requests import AuthorizedSession  # type: ignore[import-not-found]
+    from google.oauth2 import service_account  # type: ignore[import-not-found]
+
+    credentials = service_account.Credentials.from_service_account_info(
+        json.loads(credentials_json), scopes=["https://www.googleapis.com/auth/webmasters.readonly"])
+    session = AuthorizedSession(credentials)
+    endpoint = ("https://searchconsole.googleapis.com/webmasters/v3/sites/"
+                f"{urllib.parse.quote(site, safe='')}/searchAnalytics/query")
+
+    def query(body: dict[str, Any]) -> list[dict[str, Any]]:
+        response = session.post(endpoint, json=body, timeout=120)
+        response.raise_for_status()
+        return flat(response.json().get("rows") or [], body.get("dimensions") or [])
+
+    return query
+
+
+def collect_gsc(query: Query, today: date, since: date) -> dict[str, Any]:
+    spans = windows(today)
+
+    def ask(span: tuple[date, date], dimensions: list[str], limit: int, country: str | None = None) -> list[dict[str, Any]]:
+        body: dict[str, Any] = {"startDate": span[0].isoformat(), "endDate": span[1].isoformat(),
+                                "dimensions": dimensions, "rowLimit": limit, "dataState": "final"}
+        if country:
+            body["dimensionFilterGroups"] = [{"filters": [
+                {"dimension": "country", "operator": "equals", "expression": country}]}]
+        return query(body)
+
+    result: dict[str, Any] = {"windows": {k: [a.isoformat(), b.isoformat()] for k, (a, b) in spans.items()}}
+    for name, span in spans.items():
+        pages = ask(span, ["page"], 25000)
+        result[name] = {
+            "total": total(pages),
+            "countries": ask(span, ["country"], 250),
+            "languages": grouped(pages, lambda row: site_language(row["page"])),
+            "pages": pages,
+            # Search Console orders rows by clicks and breaks ties by key, so a short
+            # limit keeps zero-click rows alphabetically; read them all and rank by impressions
+            "focus": {country: {dimension: sorted(ask(span, [dimension], 25000, country), key=lambda r: -r["impressions"])
+                                for dimension in ("query", "page")}
+                      for country in FOCUS_COUNTRIES},
+        }
+    result["daily"] = ask((since, spans["current"][1]), ["date", "country"], 25000)
+    return result
+
+
+def collect_bing(api_key: str, today: date, fetch: Callable[[str, dict[str, str]], Any] = http_json) -> dict[str, Any]:
+    def call(method: str, site: str | None = None) -> list[dict[str, Any]]:
+        params = {"apikey": api_key, **({"siteUrl": site} if site else {})}
+        return bing_rows(fetch(BING_API + method + "?" + urllib.parse.urlencode(params), {}))
+
+    site = bing_site(call("GetUserSites"))
+    if not site:
+        return {"status": "error", "error": "no verified wasfun.lol site for this key"}
+    result: dict[str, Any] = {"status": "ok", "site": site}
+    for method, field in (("GetQueryStats", "Query"), ("GetPageStats", "Query")):
+        rows = [{"key": str(row.get(field) or "").strip(), "day": bing_date(row.get("Date")),
+                 "clicks": as_number(row.get("Clicks")), "impressions": as_number(row.get("Impressions")),
+                 # Bing's own field; kept raw so its scale is read from the data, not assumed
+                 "position": as_number(row.get("AvgImpressionPosition"))} for row in call(method, site)]
+        latest = max((row["day"] for row in rows if row["day"]), default=today)
+        spans = {"current": (latest - timedelta(days=WINDOW - 1), latest),
+                 "previous": (latest - timedelta(days=2 * WINDOW - 1), latest - timedelta(days=WINDOW))}
+        result[method] = {"latest_day": latest.isoformat()}
+        for name, (start, end) in spans.items():
+            inside = [row for row in rows if row["day"] and start <= row["day"] <= end]
+            by_key = grouped(inside, lambda row: row["key"])
+            result[method][name] = {"total": total(inside), "rows": sorted(
+                ({"key": k, **v} for k, v in by_key.items()), key=lambda r: -r["impressions"])}
+    return result
+
+
+def change(current: dict[str, Any] | None, previous: dict[str, Any] | None) -> str:
+    cur, prev = current or {}, previous or {}
+    return (f"{cur.get('clicks', 0)} / {cur.get('impressions', 0)} / {cur.get('position') or '—'}"
+            f" | {prev.get('clicks', 0)} / {prev.get('impressions', 0)} / {prev.get('position') or '—'}")
+
+
+def render(gsc: dict[str, Any] | None, bing: dict[str, Any] | None) -> str:
+    out: list[str] = ["# Search segments (clicks / impressions / position)"]
+    if gsc:
+        cur, prev = gsc["current"], gsc["previous"]
+        out.append(f"\nGoogle, final data. Current {gsc['windows']['current']}, previous {gsc['windows']['previous']}.")
+        out.append(f"\nTotal: {change(cur['total'], prev['total'])}")
+        out.append("\n## Countries (current | previous)\n")
+        previous = {row["country"]: row for row in prev["countries"]}
+        for row in sorted(cur["countries"], key=lambda r: -r["impressions"])[:20]:
+            out.append(f"- {row['country']}: {change(row, previous.get(row['country']))}")
+        out.append("\n## Site language from URL (current | previous)\n")
+        for name, numbers in sorted(cur["languages"].items(), key=lambda kv: -kv[1]["impressions"]):
+            out.append(f"- {name}: {change(numbers, prev['languages'].get(name))}")
+        for country in FOCUS_COUNTRIES:
+            focus = cur["focus"][country]
+            out.append(f"\n## {country.upper()} top queries (current)\n")
+            out += [f"- {r['query']}: {change(r, None).split(' |')[0]}" for r in focus["query"][:30]]
+            out.append(f"\n## {country.upper()} top pages (current)\n")
+            out += [f"- {r['page']}: {change(r, None).split(' |')[0]}" for r in focus["page"][:30]]
+        by_day = grouped(gsc["daily"], lambda r: f"{r['date']}|{r['country']}")
+        days = sorted({key.split("|")[0] for key in by_day})
+        out.append("\n## Daily (all | usa | kor | twn | chn)\n")
+        for day in days:
+            everyone = total(r for r in gsc["daily"] if r["date"] == day)
+            cells = [f"{everyone['clicks']}/{everyone['impressions']}/{everyone['position']}"]
+            for country in FOCUS_COUNTRIES:
+                row = by_day.get(f"{day}|{country}")
+                cells.append(f"{row['clicks']}/{row['impressions']}/{row['position']}" if row else "0/0")
+            out.append(f"- {day}: " + " | ".join(cells))
+    if bing and bing.get("status") == "ok":
+        for method in ("GetQueryStats", "GetPageStats"):
+            block = bing[method]
+            out.append(f"\n## Bing {method}, latest day {block['latest_day']} (current | previous total)\n")
+            out.append(f"Total: {change(block['current']['total'], block['previous']['total'])}\n")
+            out += [f"- {r['key']}: {r['clicks']} / {r['impressions']} / {r['position']}" for r in block["current"]["rows"][:40]]
+    elif bing:
+        out.append(f"\nBing: {bing.get('error')}")
+    return "\n".join(out) + "\n"
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--out", help="write every row read as JSON here")
+    parser.add_argument("--since", default=None, help="first day of the daily series (default: 56 days back)")
+    args = parser.parse_args(argv)
+    today = date.today()
+    since = date.fromisoformat(args.since) if args.since else windows(today)["previous"][0]
+    gsc = bing = None
+    errors: list[str] = []
+    if os.environ.get("GSC_SERVICE_ACCOUNT_JSON"):
+        try:
+            gsc = collect_gsc(gsc_query(os.environ["GSC_SERVICE_ACCOUNT_JSON"]), today, since)
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"Search Console: {type(exc).__name__}: {exc}")
+    else:
+        errors.append("Search Console: GSC_SERVICE_ACCOUNT_JSON not set")
+    if os.environ.get("BING_WEBMASTER_API_KEY"):
+        try:
+            bing = collect_bing(os.environ["BING_WEBMASTER_API_KEY"], today)
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"Bing: {type(exc).__name__}")
+    else:
+        errors.append("Bing: BING_WEBMASTER_API_KEY not set")
+    if args.out:
+        os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
+        with open(args.out, "w", encoding="utf-8") as handle:
+            json.dump({"google": gsc, "bing": bing, "errors": errors}, handle, ensure_ascii=False, indent=1, default=str)
+    print(render(gsc, bing) + "".join(f"\n- {e}" for e in errors))
+    return 0 if gsc or bing else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
