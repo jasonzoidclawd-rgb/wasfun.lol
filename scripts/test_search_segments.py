@@ -17,6 +17,10 @@ def fake_query(body):
         ]
     if dims == ["country"]:
         return [{"country": "kor", "clicks": 6, "impressions": 400, "position": 7.0}]
+    if dims in (["query"], ["page"]) and body.get("dimensionFilterGroups"):
+        key = dims[0]
+        return [{key: "a", "clicks": 1, "impressions": 2, "position": 3.0},
+                {key: "b", "clicks": 0, "impressions": 90, "position": 9.0}]
     if dims == ["date", "country"]:
         return [{"date": "2026-11-28", "country": "usa", "clicks": 1, "impressions": 50, "position": 9.0}]
     return []
@@ -47,6 +51,9 @@ class SearchSegments(unittest.TestCase):
         text = ss.render(gsc, None)
         self.assertIn("- ko: 6 / 400 / 7.0 | 6 / 400 / 7.0", text)
         self.assertIn("- 2026-11-28: 1/50/9.0 | 1/50/9.0 | 0/0", text)
+        # a country's queries and pages rank by impressions, not by Search Console's click order
+        self.assertEqual([r["query"] for r in gsc["current"]["focus"]["usa"]["query"]], ["b", "a"])
+        self.assertIn("## USA top queries (current)\n\n- b: 0 / 90 / 9.0", text)
 
     def test_bing_sums_each_key_over_the_28_days_before_its_latest_day(self):
         def fetch(url, headers):

@@ -112,8 +112,10 @@ def collect_gsc(query: Query, today: date, since: date) -> dict[str, Any]:
             "countries": ask(span, ["country"], 250),
             "languages": grouped(pages, lambda row: site_language(row["page"])),
             "pages": pages,
-            "focus": {country: {"queries": ask(span, ["query"], 100, country),
-                                "pages": ask(span, ["page"], 100, country)}
+            # Search Console orders rows by clicks and breaks ties by key, so a short
+            # limit keeps zero-click rows alphabetically; read them all and rank by impressions
+            "focus": {country: {dimension: sorted(ask(span, [dimension], 25000, country), key=lambda r: -r["impressions"])
+                                for dimension in ("query", "page")}
                       for country in FOCUS_COUNTRIES},
         }
     result["daily"] = ask((since, spans["current"][1]), ["date", "country"], 25000)
@@ -168,9 +170,9 @@ def render(gsc: dict[str, Any] | None, bing: dict[str, Any] | None) -> str:
         for country in FOCUS_COUNTRIES:
             focus = cur["focus"][country]
             out.append(f"\n## {country.upper()} top queries (current)\n")
-            out += [f"- {r['query']}: {change(r, None).split(' |')[0]}" for r in focus["queries"][:30]]
+            out += [f"- {r['query']}: {change(r, None).split(' |')[0]}" for r in focus["query"][:30]]
             out.append(f"\n## {country.upper()} top pages (current)\n")
-            out += [f"- {r['page']}: {change(r, None).split(' |')[0]}" for r in focus["pages"][:30]]
+            out += [f"- {r['page']}: {change(r, None).split(' |')[0]}" for r in focus["page"][:30]]
         by_day = grouped(gsc["daily"], lambda r: f"{r['date']}|{r['country']}")
         days = sorted({key.split("|")[0] for key in by_day})
         out.append("\n## Daily (all | usa | kor | twn | chn)\n")
