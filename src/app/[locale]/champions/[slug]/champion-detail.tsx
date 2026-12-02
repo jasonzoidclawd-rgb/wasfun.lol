@@ -21,7 +21,8 @@ import { PRERENDERED_LOCALES } from "@/i18n/locales";
 import { ChampionAbilities } from "@/components/champions/ChampionAbilities";
 import { ChampionModeBalance } from "@/components/champions/ChampionModeBalance";
 import { ChampionPlaystyles, type PlaystyleAugmentInfo } from "@/components/champions/ChampionPlaystyles";
-import { loadPlaystyles } from "@/lib/champions/playstyles";
+import { ChampionPlaystylesGate } from "@/components/champions/ChampionPlaystylesGate";
+import { loadPlaystyles, playstyleAccess } from "@/lib/champions/playstyles";
 import { EntityHotfixes } from "@/components/patch-notes/EntityHotfixes";
 import { abilityChangesByKey, loadModeBalance } from "@/lib/champions/mode-balance";
 import {
@@ -547,7 +548,12 @@ export async function ChampionDetail({
         deltaTitle={augmentStats?.previousDate ? tb("deltaSince", { date: shortMonthDay(augmentStats.previousDate, locale) }) : null}
       />
 
-      {playstyles && <ChampionPlaystyles championName={champName} view={playstyles} augments={playstyleAugments} locale={locale} />}
+      {playstyles &&
+        (playstyleAccess({ session: !!session, isAuthenticated }) === "full" ? (
+          <ChampionPlaystyles championName={champName} view={playstyles} augments={playstyleAugments} locale={locale} />
+        ) : (
+          <ChampionPlaystylesGate championName={champName} labels={playstyles.labels} signInNextPath={`/champions/${slug}/pool`} />
+        ))}
 
       {statsDetail.performance && (
         <ChampionPerformance

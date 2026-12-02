@@ -8,6 +8,7 @@ import {
   basisContext,
   basisHolds,
   loadPlaystyles,
+  playstyleAccess,
   playstyleChampionSlugs,
   playstyleSnapshot,
 } from "@/lib/champions/playstyles";
@@ -76,8 +77,8 @@ describe("champion playstyles: the written notes", () => {
     }
   });
 
-  test("the batch covers 25 champions, the pilot five and 20 more, each with a route count of 2 or more", () => {
-    expect(playstyleChampionSlugs()).toHaveLength(25);
+  test("the section covers 45 champions (the pilot five and two batches of 20), each with 2 or more routes", () => {
+    expect(playstyleChampionSlugs()).toHaveLength(45);
   });
 
   test("every point states only what Riot's text in its language says (each citation holds today)", () => {
@@ -146,6 +147,9 @@ describe("champion playstyles: the written notes", () => {
         labels!.routing,
         labels!.routingNote,
         labels!.noRouting,
+        labels!.gateTitle("X"),
+        labels!.gateDescription,
+        labels!.gateSignIn,
         labels!.routingLine({ onRoute: 30, routeRows: 300, share: "10%", runnerUp: { route: 2, rows: 6, routeRows: 200, share: "3%" } }),
       ].join(" ");
       expect(text).not.toMatch(/win rate|owner|擁有者|管線|未驗證|最強|最佳/i);
@@ -199,6 +203,22 @@ describe("champion playstyles: when the section shows", () => {
   test("while the game patch has not moved, the counted patch is the current one", () => {
     // a new game patch hides the section until the routes are counted again
     expect(PLAYSTYLE_SNAPSHOT_PATCH === patch || patch > PLAYSTYLE_SNAPSHOT_PATCH).toBe(true);
+  });
+
+  test("only a signed-in visitor on the session-rendered page gets the routes; everything else gets the closed card", () => {
+    expect(playstyleAccess({ session: true, isAuthenticated: true })).toBe("full");
+    expect(playstyleAccess({ session: true, isAuthenticated: false })).toBe("gate");
+    // the static page never reads the session, so it never carries the routes
+    expect(playstyleAccess({ session: false, isAuthenticated: true })).toBe("gate");
+    expect(playstyleAccess({ session: false, isAuthenticated: false })).toBe("gate");
+  });
+
+  test("the page renders the section only through the access check, and the gate card carries no counts", () => {
+    const page = readFileSync(path.join(ROOT, "src/app/[locale]/champions/[slug]/champion-detail.tsx"), "utf8");
+    expect(page).toMatch(/playstyleAccess\(\{ session: !!session, isAuthenticated \}\) === "full"/);
+    expect(page).toContain('signInNextPath={`/champions/${slug}/pool`}');
+    const gate = readFileSync(path.join(ROOT, "src/components/champions/ChampionPlaystylesGate.tsx"), "utf8");
+    expect(gate).not.toMatch(/view\.|routes|share|eligible/);
   });
 
   test("the page puts the augment lists behind the augment-statistics kill switch", () => {

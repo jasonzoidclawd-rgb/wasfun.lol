@@ -157,3 +157,11 @@ export async function loadPlaystyles(slug: string, locale: string, currentPatch:
   if (routes.length !== champion.routes.length) return null;
   return { labels, patch: SNAPSHOT.patch, eligible: champion.eligibleRows, routed: champion.routedRows, other: champion.otherBuildsRows, routes };
 }
+
+/**
+ * Who sees the section: a signed-in visitor on the page rendered with their
+ * session gets the routes; everyone else, and every static render, gets the
+ * closed card (no counts, no points in the HTML).
+ */
+export const playstyleAccess = (a: { session: boolean; isAuthenticated: boolean }): "full" | "gate" =>
+  a.session && a.isAuthenticated ? "full" : "gate";

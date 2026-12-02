@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/routing";
 import { PLAYSTYLES_BATCH_2 } from "./batch2";
+import { PLAYSTYLES_BATCH_3 } from "./batch3";
 
 /**
  * Written playstyle notes ("打法流派") for a champion's routes. The routes
@@ -364,7 +365,7 @@ const PLAYSTYLES_PILOT: PlaystyleTexts = {
 };
 
 /** champion slug → route id (snapshot.json) → text per language */
-export const PLAYSTYLES: PlaystyleTexts = { ...PLAYSTYLES_PILOT, ...PLAYSTYLES_BATCH_2 };
+export const PLAYSTYLES: PlaystyleTexts = { ...PLAYSTYLES_PILOT, ...PLAYSTYLES_BATCH_2, ...PLAYSTYLES_BATCH_3 };
 
 /** What the section says around the routes, per language it is written in. */
 export type PlaystyleLabels = {
@@ -394,6 +395,10 @@ export type PlaystyleLabels = {
   routingNote: string;
   /** no augment points to this route in our counts */
   noRouting: string;
+  /** the section is for signed-in visitors: what the closed card says */
+  gateTitle: (champion: string) => string;
+  gateDescription: string;
+  gateSignIn: string;
 };
 
 export const PLAYSTYLE_LABELS: Partial<Record<Locale, PlaystyleLabels>> = {
@@ -421,6 +426,9 @@ export const PLAYSTYLE_LABELS: Partial<Record<Locale, PlaystyleLabels>> = {
     routingNote:
       "這是我們蒐集的對戰裡的數量對照，只列在這個方向至少 15 筆、佔比明顯高於其他方向的增幅；同時出現不代表因果。",
     noRouting: "我們蒐集的對戰裡，還沒有增幅明顯偏向這個方向（需在這個方向至少 15 筆）。",
+    gateTitle: (champion) => `${champion}的打法流派`,
+    gateDescription: "這個英雄有哪幾套出裝、各佔多少筆，以及每套的重點與常一起出現的增幅。註冊並登入後即可查看。",
+    gateSignIn: "登入查看打法流派",
   },
 };
 
