@@ -9,11 +9,9 @@ on:
       - main
   pull_request:
 
-# All workflows share the persistent Mac runner. Serialize across PRs and
-# workflow files so concurrent builds cannot exhaust its SSD.
 concurrency:
-  group: wasfun-mac-runner-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: false
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
