@@ -28,6 +28,8 @@ new MSIX itself (`overlay/scripts/store-submit.mjs`, Microsoft Store submission
 API): it copies the last published submission, swaps the package, empties each
 listing's "What's new" text (a copy would repeat the last version's), uploads,
 commits. Certification and publishing then run as for a hand-made submission.
+The app is on Pricing Version 2 ("Review price per market" in Partner Center),
+so the script never sends pricing; pricing stays as set in Partner Center.
 With `OVERLAY_AUTO_RELEASE` on, that means every patch release goes to the
 Store with no click: setting the secrets is the opt-in.
 

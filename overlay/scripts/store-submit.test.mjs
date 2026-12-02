@@ -78,6 +78,20 @@ describe("planSubmission", () => {
   });
 });
 
+test("planSubmission never sends pricing (Pricing Version 2) and keeps the other fields", () => {
+  const created = {
+    pricing: { trialPeriod: "NoFreeTrial", marketSpecificPricings: {}, sales: [], priceId: "NotAvailable" },
+    targetPublishMode: "Immediate",
+    notesForCertification: "The overlay only appears while League of Legends runs.",
+    applicationPackages: [],
+  };
+  const after = planSubmission(created, { fileName: "new.msix" });
+  expect(after).not.toHaveProperty("pricing");
+  expect(after.targetPublishMode).toBe("Immediate");
+  expect(after.notesForCertification).toBe(created.notesForCertification);
+  expect(created.pricing.priceId).toBe("NotAvailable");
+});
+
 test("describeStatus lists error codes", () => {
   expect(describeStatus({ status: "CommitFailed", statusDetails: { errors: [{ code: "InvalidParameterValue", details: "bad" }] } })).toBe(
     "CommitFailed (InvalidParameterValue: bad)",

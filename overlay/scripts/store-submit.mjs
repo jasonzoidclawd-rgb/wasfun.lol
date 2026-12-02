@@ -53,6 +53,10 @@ export function planSubmission(submission, { fileName }) {
   for (const listing of Object.values(next.listings ?? {})) {
     if (listing?.baseListing) listing.baseListing.releaseNotes = "";
   }
+  // wasfun.app is on Pricing Version 2 (Partner Center shows "Review price per
+  // market"): the API returns an unknown tier for pricing and only updates the
+  // other modules, so pricing is never sent back; it stays as set by hand.
+  delete next.pricing;
   return next;
 }
 
