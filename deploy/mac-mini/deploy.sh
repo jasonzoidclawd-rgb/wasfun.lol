@@ -359,16 +359,60 @@ for locale in "" /zh-TW /ko /fr; do
 done
 log "warmed in $(( $(date +%s) - warm_started ))s"
 
-# Cloudflare keeps static pages for as long as Next.js says (up to a year), so
-# every switch must empty its cache. deploy.env holds a token that can only
-# purge this zone.
+# Cloudflare keeps static pages for as long as Next.js says (up to a year), but
+# flushing the entire zone on every rapid PR merge drops Googlebot back to cold
+# origin fetches (2026-11-15 profit plan step 1). Previous releases' hashed
+# .next/static chunks are carried over for 3 days above so cached HTML stays
+# valid between purges. Routine deploys purge at most once every
+# WASFUN_CF_PURGE_MIN_INTERVAL_SEC (default 6 h; set 0 to purge every deploy);
+# --force and changes to data-publish or cache/env paths always purge at once.
+CF_IMMEDIATE_PURGE_PATHS=(public/data/pipeline-status.json .env.production next.config.ts src/proxy.ts public/robots.txt public/ads.txt)
+should_purge_cf() {
+  local forced=$1 prev=$2 target=$3 last_purge=$4 now=$5 min_interval=$6 age
+  if [ "$forced" = "true" ]; then
+    echo "forced"
+    return 0
+  fi
+  case "$min_interval" in
+    ''|*[!0-9]*) min_interval=21600 ;;
+  esac
+  if [ "$min_interval" -le 0 ]; then
+    echo "cooldown-off"
+    return 0
+  fi
+  if [ -n "$prev" ] && git cat-file -e "$prev^{commit}" 2>/dev/null \
+    && ! git diff --quiet "$prev" "$target" -- "${CF_IMMEDIATE_PURGE_PATHS[@]}"; then
+    echo "immediate-path"
+    return 0
+  fi
+  case "$last_purge" in
+    ''|*[!0-9]*)
+      echo "first-purge"
+      return 0
+      ;;
+  esac
+  age=$((now - last_purge))
+  if [ "$age" -ge "$min_interval" ]; then
+    echo "interval-elapsed"
+    return 0
+  fi
+  return 1
+}
 if [ -n "${CF_API_TOKEN:-}" ] && [ -n "${CF_ZONE_ID:-}" ]; then
-  if curl -fsS -X POST "https://api.cloudflare.com/client/v4/zones/$CF_ZONE_ID/purge_cache" \
-    -H "Authorization: Bearer $CF_API_TOKEN" -H "Content-Type: application/json" \
-    --data '{"purge_everything":true}' > /dev/null; then
-    log "Cloudflare cache purged"
+  cf_now=$(date +%s)
+  cf_last=$(cat "$STATE/last-cf-purge" 2>/dev/null || true)
+  cf_min_interval=${WASFUN_CF_PURGE_MIN_INTERVAL_SEC:-21600}
+  if cf_reason=$(should_purge_cf "$force" "$deployed" "$head" "$cf_last" "$cf_now" "$cf_min_interval"); then
+    if curl -fsS -X POST "https://api.cloudflare.com/client/v4/zones/$CF_ZONE_ID/purge_cache" \
+      -H "Authorization: Bearer $CF_API_TOKEN" -H "Content-Type: application/json" \
+      --data '{"purge_everything":true}' > /dev/null; then
+      echo "$cf_now" > "$STATE/last-cf-purge"
+      log "Cloudflare cache purged ($cf_reason)"
+    else
+      log "WARNING: Cloudflare purge failed; visitors may see the previous release until it expires"
+    fi
   else
-    log "WARNING: Cloudflare purge failed; visitors may see the previous release until it expires"
+    log "Cloudflare cache purge skipped (last purge $((cf_now - cf_last))s ago < ${cf_min_interval}s; no immediate-purge path changed)"
   fi
 else
   log "WARNING: CF_API_TOKEN / CF_ZONE_ID not set; Cloudflare cache was not purged"
