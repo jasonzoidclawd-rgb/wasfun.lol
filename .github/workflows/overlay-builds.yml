@@ -28,9 +28,10 @@ on:
       - "data/internal/**"
       - "overlay/**"
 
+# Share the same lock as CI: both workflows use one persistent Mac runner.
 concurrency:
-  group: overlay-builds-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: wasfun-mac-runner
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -52,6 +53,19 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v5.0.1
+
+      # CI and overlay builds share persistent storage. Remove stale outputs
+      # from earlier jobs before cross-compiling the Windows and macOS targets.
+      - name: Reclaim stale build space
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Disk before cleanup:"
+          df -h "$GITHUB_WORKSPACE"
+          rm -rf "$GITHUB_WORKSPACE/.next" "$GITHUB_WORKSPACE/overlay/src-tauri/target"
+          npm cache clean --force || true
+          echo "Disk after cleanup:"
+          df -h "$GITHUB_WORKSPACE"
 
       - name: Check build toolchain
         shell: bash
