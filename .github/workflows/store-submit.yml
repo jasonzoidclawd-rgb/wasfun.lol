@@ -1,0 +1,54 @@
+name: Store Submit
+
+# Microsoft Store by hand, for a release that already exists. "check" signs in
+# and reads the app (no writes): run it once after adding the MS_STORE_*
+# secrets. "submit" downloads that version's MSIX from the public
+# wasfun.lol-releases and submits it, as Release Overlay does after every
+# release (overlay/scripts/store-submit.mjs, docs/operations/microsoft-store.md).
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: check (read only) or submit
+        type: choice
+        options: [check, submit]
+        default: check
+      version:
+        description: Overlay version to submit, e.g. 0.3.17 (submit only)
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-overlay
+  cancel-in-progress: false
+
+jobs:
+  store:
+    runs-on: [self-hosted, macOS, wasfun-ci]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5.0.1
+      - name: Check or submit
+        shell: bash
+        env:
+          MS_STORE_TENANT_ID: ${{ secrets.MS_STORE_TENANT_ID }}
+          MS_STORE_CLIENT_ID: ${{ secrets.MS_STORE_CLIENT_ID }}
+          MS_STORE_CLIENT_SECRET: ${{ secrets.MS_STORE_CLIENT_SECRET }}
+          MS_STORE_APP_ID: ${{ secrets.MS_STORE_APP_ID }}
+          MODE: ${{ github.event.inputs.mode }}
+          VERSION: ${{ github.event.inputs.version }}
+        run: |
+          set -euo pipefail
+          if [ "$MODE" = check ]; then
+            node overlay/scripts/store-submit.mjs --check
+            exit 0
+          fi
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::version must look like 0.3.17"; exit 1; }
+          dir="$(mktemp -d)"
+          trap 'rm -rf "$dir"' EXIT
+          msix="$dir/wasfun.app_${VERSION}_x64.msix"
+          curl -fsSL -o "$msix" \
+            "https://github.com/jasonzoidclawd-rgb/wasfun.lol-releases/releases/download/overlay-v${VERSION}/wasfun.app_${VERSION}_x64.msix"
+          node overlay/scripts/store-submit.mjs --version "$VERSION" --msix "$msix"

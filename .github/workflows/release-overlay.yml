@@ -1,7 +1,8 @@
 # Release the overlay with auto-update artifacts, for Windows (NSIS installer)
 # and macOS (Apple silicon .app archive) in one release and one latest.json,
 # so "Check for updates" finds a build on both. The release also carries the
-# Windows build as a Microsoft Store package (.msix) to upload in Partner Center.
+# Windows build as a Microsoft Store package (.msix), submitted to the Store
+# once the MS_STORE_* secrets exist (docs/operations/microsoft-store.md).
 #
 # One-time owner setup (nothing here works until all of it exists):
 #
@@ -450,3 +451,21 @@ jobs:
             release-assets/wasfun.lol_aarch64.zip
             release-assets/wasfun.app_${{ steps.release.outputs.version }}_x64.msix
             release-assets/latest.json
+
+      # Hands the MSIX to the Microsoft Store (overlay/scripts/store-submit.mjs,
+      # docs/operations/microsoft-store.md "Automatic submission"). Skipped with
+      # a notice until the four MS_STORE_* secrets exist; some but not all fails.
+      # Runs after publishing, so a Store problem never holds back the release.
+      - name: Submit to Microsoft Store
+        if: steps.release.outputs.release == 'true'
+        shell: bash
+        env:
+          MS_STORE_TENANT_ID: ${{ secrets.MS_STORE_TENANT_ID }}
+          MS_STORE_CLIENT_ID: ${{ secrets.MS_STORE_CLIENT_ID }}
+          MS_STORE_CLIENT_SECRET: ${{ secrets.MS_STORE_CLIENT_SECRET }}
+          MS_STORE_APP_ID: ${{ secrets.MS_STORE_APP_ID }}
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          set -euo pipefail
+          node overlay/scripts/store-submit.mjs --version "$RELEASE_VERSION" \
+            --msix "release-assets/wasfun.app_${RELEASE_VERSION}_x64.msix"

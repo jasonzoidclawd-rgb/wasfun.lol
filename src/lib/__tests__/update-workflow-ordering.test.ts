@@ -139,6 +139,8 @@ describe("data publishers run normal CI before they push", () => {
     "Reclaim stale build space",
     "Clean build outputs after run",
   ]);
+  // The overlay-builds workflow has the same runner housekeeping step.
+  const HOUSEKEEPING_ONLY = new Set(["Reclaim stale build space"]);
   // Paused pipelines' tests (scripts/run_unit_tests.py): their own CI job,
   // which neither a publish nor a deploy waits on.
   const PAUSED_ONLY = new Set(["Install paused-pipeline Python dependencies", "Run paused-pipeline script tests", "Run model tests"]);
@@ -149,7 +151,7 @@ describe("data publishers run normal CI before they push", () => {
     // Runs for every push that touches data/internal/**.
     ...parseJobs(read("overlay-builds.yml"))
       .flat()
-      .filter((step) => !PACKAGING_ONLY.has(step.name)),
+      .filter((step) => !PACKAGING_ONLY.has(step.name) && !HOUSEKEEPING_ONLY.has(step.name)),
   ];
   const required = [...new Set(normalCi.flatMap((step) => commands(step).map((c) => checkKey(step, c))))];
 
