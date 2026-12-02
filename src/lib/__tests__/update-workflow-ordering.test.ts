@@ -126,12 +126,15 @@ describe("data publishers run normal CI before they push", () => {
     "Keep test builds",
     "Upload test builds",
   ]);
-  // ci.yml's change detection only decides whether CI may skip the site build.
-  // A data publish always changes public/data, so it never skips and has
-  // nothing to detect.
-  // Recording a green push for the deploy: publishers record their own data
-  // commit after the push instead (scripts/push_data_commit.sh).
-  const CI_ONLY = new Set(["Detect what changed", "Record green CI for the deploy"]);
+  // Change detection, runner housekeeping and green-marker bookkeeping are
+  // CI-only steps, not validation checks that data publishers must repeat.
+  // A data publish always changes public/data, so change detection is moot;
+  // publishers record their own data commit after the push instead.
+  const CI_ONLY = new Set([
+    "Detect what changed",
+    "Record green CI for the deploy",
+    "Reclaim stale build space",
+  ]);
   // Paused pipelines' tests (scripts/run_unit_tests.py): their own CI job,
   // which neither a publish nor a deploy waits on.
   const PAUSED_ONLY = new Set(["Install paused-pipeline Python dependencies", "Run paused-pipeline script tests", "Run model tests"]);
