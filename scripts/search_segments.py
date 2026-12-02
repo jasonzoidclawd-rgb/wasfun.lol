@@ -8,7 +8,7 @@ and Bing Webmaster (BING_WEBMASTER_API_KEY). Prints a Markdown summary and,
 with --out, writes every row it read. The daily traffic report keeps only the
 top 8 countries and queries of one day and no positions, which cannot answer
 "which country or language is falling, and at what position"; this can.
-Run by .github/workflows/search-segments.yml (manual, or on a PR that touches it).
+Run by .github/workflows/search-segments.yml (manual).
 """
 
 from __future__ import annotations

@@ -5,12 +5,10 @@ name: Search segments
 # (scripts/search_segments.py). The answer is the job log and a
 # `search-segments` artifact; nothing is committed, posted or changed. Clarity
 # is not called, so the nightly traffic report's daily Clarity quota is untouched.
+# Manual only: pull requests run only ci.yml and overlay-builds.yml
+# (workflow-lead-pr-runner.test.ts, workflow-token-permissions.test.ts).
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - scripts/search_segments.py
-      - .github/workflows/search-segments.yml
 
 permissions:
   contents: read
