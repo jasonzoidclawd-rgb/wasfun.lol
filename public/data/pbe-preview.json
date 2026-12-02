@@ -3,8 +3,8 @@
   "branch": "pbe",
   "lane": "preview",
   "status": "fresh",
-  "source_patch_label": "pbe-cycle-16.24.8427975+branch.main.content.beta",
-  "observed_at": "2026-12-01T10:36:36.988890Z",
+  "source_patch_label": "pbe-cycle-16.24.8435017+branch.main.content.beta",
+  "observed_at": "2026-12-02T09:55:47.961843Z",
   "events": [
     {
       "entity_type": "augment",
@@ -46,11 +46,111 @@
         }
       },
       "after": {},
-      "detected_at": "2026-12-01T10:36:36.988890Z",
-      "source_patch_label": "pbe-cycle-16.24.8427975+branch.main.content.beta",
+      "detected_at": "2026-12-02T09:55:47.961843Z",
+      "source_patch_label": "pbe-cycle-16.24.8435017+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": false
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "BigShot",
+      "slug": "big-shot",
+      "names": {
+        "de": "Big Shot",
+        "en": "Big Shot",
+        "es": "Pez Gordo",
+        "fr": "Super critique",
+        "ja": "ビッグショット",
+        "ko": "묵직한 한 방",
+        "pl": "Gruba Ryba",
+        "pt-BR": "Estouro",
+        "ru": "Могучий удар",
+        "tr": "İtibarlı",
+        "vi": "Tai To Mặt Lớn",
+        "zh-CN": "大腕",
+        "zh-TW": "狂暴一擊"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "text",
+      "fields_changed": [
+        "formulas.{cdab7380}.0.Number",
+        "tooltip",
+        "values.FlatAD"
+      ],
+      "before": {
+        "formulas.{cdab7380}.0.Number": 0.25,
+        "tooltip": "Gain <crit>@Calc_Bonus_Crit_Damage@ Critical Strike Damage</crit> and <scaleAD>@Calc_Bonus_AD@ bonus Attack Damage</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ of your Attack Speed</attackSpeed> is converted into <crit>Critical Strike Damage</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Attack Speed</attackSpeed> to <crit>@Calc_Crit_Damage_Per_AS@ Critical Strike Damage</crit>)<br><br><rules>Current bonus Critical Strike Damage: @f1.1@%</rules>",
+        "values.FlatAD": null
+      },
+      "after": {
+        "formulas.{cdab7380}.0.Number": 0.1,
+        "tooltip": "Gain <crit>@Calc_Bonus_Crit_Damage@ Critical Strike Damage</crit>, <scaleAD>@Calc_Bonus_AD@ bonus Attack Damage</scaleAD>, and <scaleAD>@FlatAD@ bonus Attack Damage</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ of your Attack Speed</attackSpeed> is converted into <crit>Critical Strike Damage</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Attack Speed</attackSpeed> to <crit>@Calc_Crit_Damage_Per_AS@ Critical Strike Damage</crit>)<br><br><rules>Current bonus Critical Strike Damage: @f1.1@%</rules>",
+        "values.FlatAD": 40.0
+      },
+      "detected_at": "2026-12-02T09:55:47.961843Z",
+      "source_patch_label": "pbe-cycle-16.24.8435017+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/augments/big-shot"
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "BrassBlast",
+      "slug": "brass-blast",
+      "names": {
+        "de": "Messing-Explosion",
+        "en": "Brass Blast",
+        "es": "Estallido de Latón",
+        "fr": "Atomisation cuivrée",
+        "ja": "ブラス ブラスト",
+        "ko": "트럼펫 폭발",
+        "pl": "Mosiężny Wybuch",
+        "pt-BR": "Explosão Musical",
+        "ru": "Взрыв трубы",
+        "tr": "Zattıri Zort",
+        "vi": "Cú Thổi Chấn Động",
+        "zh-CN": "黄铜爆音",
+        "zh-TW": "銅管爆破"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "formulas.{24319826}.0.EndValue",
+        "formulas.{24319826}.0.StartValue",
+        "formulas.{24319826}.1.Coefficient",
+        "formulas.{24319826}.2.Coefficient",
+        "formulas.{3646cf34}.0.EndValue",
+        "formulas.{3646cf34}.1.Coefficient",
+        "formulas.{3646cf34}.2.Coefficient"
+      ],
+      "before": {
+        "formulas.{24319826}.0.EndValue": 140.0,
+        "formulas.{24319826}.0.StartValue": 120.0,
+        "formulas.{24319826}.1.Coefficient": 0.5,
+        "formulas.{24319826}.2.Coefficient": 0.7,
+        "formulas.{3646cf34}.0.EndValue": 600.0,
+        "formulas.{3646cf34}.1.Coefficient": 0.8,
+        "formulas.{3646cf34}.2.Coefficient": 1.15
+      },
+      "after": {
+        "formulas.{24319826}.0.EndValue": 160.0,
+        "formulas.{24319826}.0.StartValue": 90.0,
+        "formulas.{24319826}.1.Coefficient": 0.6,
+        "formulas.{24319826}.2.Coefficient": 0.8,
+        "formulas.{3646cf34}.0.EndValue": 700.0,
+        "formulas.{3646cf34}.1.Coefficient": 0.9,
+        "formulas.{3646cf34}.2.Coefficient": 1.25
+      },
+      "detected_at": "2026-12-02T09:55:47.961843Z",
+      "source_patch_label": "pbe-cycle-16.24.8435017+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/augments/brass-blast"
     },
     {
       "entity_type": "augment",
@@ -92,13 +192,88 @@
           "DelayTime": 0.25
         }
       },
-      "detected_at": "2026-12-01T10:36:36.988890Z",
-      "source_patch_label": "pbe-cycle-16.24.8427975+branch.main.content.beta",
+      "detected_at": "2026-12-02T09:55:47.961843Z",
+      "source_patch_label": "pbe-cycle-16.24.8435017+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_prismatic.png",
       "known": true,
       "href": "/augments/echo-cast"
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "HandsOffTheTalent",
+      "slug": "hands-off-the-talent",
+      "names": {
+        "de": "Finger weg vom Talent",
+        "en": "Hands off the Talent",
+        "es": "No Toques al Artista",
+        "fr": "Pas touche",
+        "ja": "タレントに触れないで",
+        "ko": "아티스트 보호",
+        "pl": "Łapy Precz od Talentów",
+        "pt-BR": "Não Encosta no Talento",
+        "ru": "Руки прочь от исполнителя",
+        "tr": "Sanatçılara Dokunma!",
+        "vi": "Đừng Đụng Vào Tài Năng",
+        "zh-CN": "远射天资",
+        "zh-TW": "讓專業的來"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "values.IncreasedDamage"
+      ],
+      "before": {
+        "values.IncreasedDamage": 0.15
+      },
+      "after": {
+        "values.IncreasedDamage": 0.22
+      },
+      "detected_at": "2026-12-02T09:55:47.961843Z",
+      "source_patch_label": "pbe-cycle-16.24.8435017+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/augments/hands-off-the-talent"
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "ARAM_ImTheJuggernaut",
+      "slug": "im-the-juggernaut",
+      "names": {
+        "en": "Titan's Resolve",
+        "zh-TW": "泰坦的決意",
+        "zh-CN": "泰坦的坚决",
+        "ja": "巨人の誓い",
+        "ko": "거인의 결의",
+        "es": "Valor del Titán",
+        "pt-BR": "Determinação Titânica",
+        "de": "Entschlossenheit des Titanen",
+        "fr": "Détermination du titan",
+        "ru": "Решимость титана",
+        "vi": "Quyền Năng Khổng Lồ",
+        "tr": "Titanın Azmi",
+        "pl": "Determinacja Kolosa"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "values.Stacks_Max"
+      ],
+      "before": {
+        "values.Stacks_Max": 7.0
+      },
+      "after": {
+        "values.Stacks_Max": 8.0
+      },
+      "detected_at": "2026-12-02T09:55:47.961843Z",
+      "source_patch_label": "pbe-cycle-16.24.8435017+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": false
     },
     {
       "entity_type": "augment",
@@ -134,12 +309,1163 @@
         "pool.enabled": true,
         "pool.listed": true
       },
-      "detected_at": "2026-12-01T10:36:36.988890Z",
-      "source_patch_label": "pbe-cycle-16.24.8427975+branch.main.content.beta",
+      "detected_at": "2026-12-02T09:55:47.961843Z",
+      "source_patch_label": "pbe-cycle-16.24.8435017+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
       "known": true,
       "href": "/augments/surge-field"
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "TakeemDownDownDown",
+      "slug": "takeem-down-down-down",
+      "names": {
+        "de": "Mach sie alle fertig",
+        "en": "Take'em Down Down Down",
+        "es": "Take'em Down Down Down",
+        "fr": "Guerre d'usure",
+        "ja": "敵まっしぐら",
+        "ko": "전부 다 무너뜨려",
+        "pl": "Miażdż, Miażdż, Miażdż Ich",
+        "pt-BR": "Derruba, Derruba, Derruba",
+        "ru": "Одолеть всех",
+        "tr": "İndir İndir İndir Onları",
+        "vi": "Take'em Down Down Down",
+        "zh-CN": "将他们放倒倒倒",
+        "zh-TW": "全面擊潰"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "text",
+      "fields_changed": [
+        "formulas.{0c0f49f5}.0.Number",
+        "formulas.{0c0f49f5}.1.EndValue",
+        "formulas.{0c0f49f5}.1.StartValue"
+      ],
+      "before": {
+        "formulas.{0c0f49f5}.0.Number": 0.17,
+        "formulas.{0c0f49f5}.1.EndValue": null,
+        "formulas.{0c0f49f5}.1.StartValue": null
+      },
+      "after": {
+        "formulas.{0c0f49f5}.0.Number": 0.1,
+        "formulas.{0c0f49f5}.1.EndValue": 275.0,
+        "formulas.{0c0f49f5}.1.StartValue": 75.0
+      },
+      "detected_at": "2026-12-02T09:55:47.961843Z",
+      "source_patch_label": "pbe-cycle-16.24.8435017+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/augments/takeem-down-down-down"
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "245",
+      "slug": "ekko",
+      "names": {
+        "en": "Ekko",
+        "zh-TW": "艾克",
+        "zh-CN": "时间刺客",
+        "ja": "エコー",
+        "ko": "에코",
+        "es": "Ekko",
+        "pt-BR": "Ekko",
+        "de": "Ekko",
+        "fr": "Ekko",
+        "ru": "Экко",
+        "vi": "Ekko",
+        "tr": "Ekko",
+        "pl": "Ekko"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "base_stats.healthRegen"
+      ],
+      "before": {
+        "base_stats.healthRegen": 1.7999999523162842
+      },
+      "after": {
+        "base_stats.healthRegen": 1.600000023841858
+      },
+      "detected_at": "2026-12-02T09:55:47.961843Z",
+      "source_patch_label": "pbe-cycle-16.24.8435017+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/champions/ekko"
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "145",
+      "slug": "kaisa",
+      "names": {
+        "en": "Kai'Sa",
+        "zh-TW": "凱莎",
+        "zh-CN": "虚空之女",
+        "ja": "カイ＝サ",
+        "ko": "카이사",
+        "es": "Kai'Sa",
+        "pt-BR": "Kai'Sa",
+        "de": "Kai'Sa",
+        "fr": "Kai'Sa",
+        "ru": "Кай'Са",
+        "vi": "Kai'Sa",
+        "tr": "Kai'Sa",
+        "pl": "Kai'Sa"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.Q.coefficients.coefficient2",
+        "abilities.Q.effect_amounts.Effect1Amount"
+      ],
+      "before": {
+        "abilities.Q.coefficients.coefficient2": 0.2,
+        "abilities.Q.effect_amounts.Effect1Amount": [
+          40.0,
+          40.0,
+          55.0,
+          70.0,
+          85.0,
+          100.0,
+          115.0
+        ]
+      },
+      "after": {
+        "abilities.Q.coefficients.coefficient2": 0.16,
+        "abilities.Q.effect_amounts.Effect1Amount": [
+          30.0,
+          30.0,
+          45.0,
+          60.0,
+          75.0,
+          90.0,
+          105.0
+        ]
+      },
+      "detected_at": "2026-12-02T09:55:47.961843Z",
+      "source_patch_label": "pbe-cycle-16.24.8435017+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/champions/kaisa"
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "85",
+      "slug": "kennen",
+      "names": {
+        "en": "Kennen",
+        "zh-TW": "凱能",
+        "zh-CN": "狂暴之心",
+        "ja": "ケネン",
+        "ko": "케넨",
+        "es": "Kennen",
+        "pt-BR": "Kennen",
+        "de": "Kennen",
+        "fr": "Kennen",
+        "ru": "Кеннен",
+        "vi": "Kennen",
+        "tr": "Kennen",
+        "pl": "Kennen"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.E.effect_amounts.Effect1Amount",
+        "abilities.E.effect_amounts.Effect2Amount",
+        "abilities.E.effect_amounts.Effect3Amount",
+        "abilities.E.effect_amounts.Effect4Amount",
+        "abilities.E.effect_amounts.Effect5Amount",
+        "abilities.E.effect_amounts.Effect7Amount"
+      ],
+      "before": {
+        "abilities.E.effect_amounts.Effect1Amount": [
+          85.0,
+          85.0,
+          125.0,
+          165.0,
+          205.0,
+          245.0,
+          285.0
+        ],
+        "abilities.E.effect_amounts.Effect2Amount": [
+          40.0,
+          40.0,
+          40.0,
+          40.0,
+          40.0,
+          40.0,
+          40.0
+        ],
+        "abilities.E.effect_amounts.Effect3Amount": [
+          10.0,
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0
+        ],
+        "abilities.E.effect_amounts.Effect4Amount": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "abilities.E.effect_amounts.Effect5Amount": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "abilities.E.effect_amounts.Effect7Amount": [
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ]
+      },
+      "after": {
+        "abilities.E.effect_amounts.Effect1Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "abilities.E.effect_amounts.Effect2Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "abilities.E.effect_amounts.Effect3Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "abilities.E.effect_amounts.Effect4Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "abilities.E.effect_amounts.Effect5Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "abilities.E.effect_amounts.Effect7Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "detected_at": "2026-12-02T09:55:47.961843Z",
+      "source_patch_label": "pbe-cycle-16.24.8435017+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/champions/kennen"
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "89",
+      "slug": "leona",
+      "names": {
+        "en": "Leona",
+        "zh-TW": "雷歐娜",
+        "zh-CN": "曙光女神",
+        "ja": "レオナ",
+        "ko": "레오나",
+        "es": "Leona",
+        "pt-BR": "Leona",
+        "de": "Leona",
+        "fr": "Leona",
+        "ru": "Леона",
+        "vi": "Leona",
+        "tr": "Leona",
+        "pl": "Leona"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "base_stats.armor"
+      ],
+      "before": {
+        "base_stats.armor": 43.0
+      },
+      "after": {
+        "base_stats.armor": 38.0
+      },
+      "detected_at": "2026-12-02T09:55:47.961843Z",
+      "source_patch_label": "pbe-cycle-16.24.8435017+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/champions/leona"
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "62",
+      "slug": "monkeyking",
+      "names": {
+        "en": "Wukong",
+        "zh-TW": "悟空",
+        "zh-CN": "齐天大圣",
+        "ja": "ウーコン",
+        "ko": "오공",
+        "es": "Wukong",
+        "pt-BR": "Wukong",
+        "de": "Wukong",
+        "fr": "Wukong",
+        "ru": "Вуконг",
+        "vi": "Ngộ Không",
+        "tr": "Wukong",
+        "pl": "Wukong"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.R.coefficients.coefficient1",
+        "abilities.R.cooldown_coefficients",
+        "abilities.R.cost_coefficients"
+      ],
+      "before": {
+        "abilities.R.coefficients.coefficient1": 1.1,
+        "abilities.R.cooldown_coefficients": [
+          130.0,
+          110.0,
+          90.0,
+          90.0,
+          90.0,
+          10.0
+        ],
+        "abilities.R.cost_coefficients": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          0.0
+        ]
+      },
+      "after": {
+        "abilities.R.coefficients.coefficient1": 0.0,
+        "abilities.R.cooldown_coefficients": [
+          130.0,
+          120.0,
+          110.0,
+          100.0,
+          90.0,
+          80.0
+        ],
+        "abilities.R.cost_coefficients": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "detected_at": "2026-12-02T09:55:47.961843Z",
+      "source_patch_label": "pbe-cycle-16.24.8435017+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/champions/monkeyking"
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "518",
+      "slug": "neeko",
+      "names": {
+        "en": "Neeko",
+        "zh-TW": "妮可",
+        "zh-CN": "万花通灵",
+        "ja": "ニーコ",
+        "ko": "니코",
+        "es": "Neeko",
+        "pt-BR": "Neeko",
+        "de": "Neeko",
+        "fr": "Neeko",
+        "ru": "Нико",
+        "vi": "Neeko",
+        "tr": "Neeko",
+        "pl": "Neeko"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "base_stats.attackSpeedRatio"
+      ],
+      "before": {
+        "base_stats.attackSpeedRatio": 0.6700000166893005
+      },
+      "after": {
+        "base_stats.attackSpeedRatio": 0.699999988079071
+      },
+      "detected_at": "2026-12-02T09:55:47.961843Z",
+      "source_patch_label": "pbe-cycle-16.24.8435017+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/champions/neeko"
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "56",
+      "slug": "nocturne",
+      "names": {
+        "en": "Nocturne",
+        "zh-TW": "夜曲",
+        "zh-CN": "永恒梦魇",
+        "ja": "ノクターン",
+        "ko": "녹턴",
+        "es": "Nocturne",
+        "pt-BR": "Nocturne",
+        "de": "Nocturne",
+        "fr": "Nocturne",
+        "ru": "Ноктюрн",
+        "vi": "Nocturne",
+        "tr": "Nocturne",
+        "pl": "Nocturne"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "base_stats.armorPerLevel",
+        "base_stats.attackDamagePerLevel"
+      ],
+      "before": {
+        "base_stats.armorPerLevel": 4.199999809265137,
+        "base_stats.attackDamagePerLevel": 2.5999999046325684
+      },
+      "after": {
+        "base_stats.armorPerLevel": 4.599999904632568,
+        "base_stats.attackDamagePerLevel": 3.0
+      },
+      "detected_at": "2026-12-02T09:55:47.961843Z",
+      "source_patch_label": "pbe-cycle-16.24.8435017+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/champions/nocturne"
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "13",
+      "slug": "ryze",
+      "names": {
+        "en": "Ryze",
+        "zh-TW": "雷茲",
+        "zh-CN": "符文法师",
+        "ja": "ライズ",
+        "ko": "라이즈",
+        "es": "Ryze",
+        "pt-BR": "Ryze",
+        "de": "Ryze",
+        "fr": "Ryze",
+        "ru": "Райз",
+        "vi": "Ryze",
+        "tr": "Ryze",
+        "pl": "Ryze"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.E.coefficients.coefficient1",
+        "abilities.E.coefficients.coefficient2",
+        "abilities.E.effect_amounts.Effect1Amount",
+        "abilities.E.effect_amounts.Effect2Amount",
+        "abilities.E.effect_amounts.Effect3Amount",
+        "abilities.E.effect_amounts.Effect4Amount",
+        "abilities.E.effect_amounts.Effect5Amount",
+        "abilities.E.effect_amounts.Effect6Amount",
+        "abilities.E.effect_amounts.Effect7Amount",
+        "abilities.E.effect_amounts.Effect8Amount",
+        "abilities.Q.coefficients.coefficient1",
+        "abilities.Q.coefficients.coefficient2",
+        "abilities.Q.effect_amounts.Effect1Amount",
+        "abilities.Q.effect_amounts.Effect2Amount",
+        "abilities.Q.effect_amounts.Effect3Amount",
+        "abilities.Q.effect_amounts.Effect4Amount",
+        "abilities.Q.effect_amounts.Effect5Amount",
+        "abilities.Q.effect_amounts.Effect6Amount",
+        "abilities.Q.effect_amounts.Effect7Amount",
+        "abilities.Q.effect_amounts.Effect8Amount",
+        "abilities.Q.effect_amounts.Effect9Amount"
+      ],
+      "before": {
+        "abilities.E.coefficients.coefficient1": 0.35,
+        "abilities.E.coefficients.coefficient2": 2.0,
+        "abilities.E.effect_amounts.Effect1Amount": [
+          80.0,
+          80.0,
+          90.0,
+          100.0,
+          110.0,
+          120.0,
+          130.0
+        ],
+        "abilities.E.effect_amounts.Effect2Amount": [
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0
+        ],
+        "abilities.E.effect_amounts.Effect3Amount": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "abilities.E.effect_amounts.Effect4Amount": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "abilities.E.effect_amounts.Effect5Amount": [
+          1.5,
+          1.5,
+          1.5,
+          1.5,
+          1.5,
+          1.5,
+          1.5
+        ],
+        "abilities.E.effect_amounts.Effect6Amount": [
+          1.5,
+          1.5,
+          1.5,
+          1.5,
+          1.5,
+          1.5,
+          1.5
+        ],
+        "abilities.E.effect_amounts.Effect7Amount": [
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ],
+        "abilities.E.effect_amounts.Effect8Amount": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "abilities.Q.coefficients.coefficient1": 0.5,
+        "abilities.Q.coefficients.coefficient2": 0.3,
+        "abilities.Q.effect_amounts.Effect1Amount": [
+          70.0,
+          70.0,
+          110.0,
+          150.0,
+          190.0,
+          230.0,
+          270.0
+        ],
+        "abilities.Q.effect_amounts.Effect2Amount": [
+          25.0,
+          25.0,
+          40.0,
+          55.0,
+          70.0,
+          85.0,
+          100.0
+        ],
+        "abilities.Q.effect_amounts.Effect3Amount": [
+          50.0,
+          50.0,
+          75.0,
+          100.0,
+          125.0,
+          150.0,
+          175.0
+        ],
+        "abilities.Q.effect_amounts.Effect4Amount": [
+          25.0,
+          25.0,
+          28.0,
+          31.0,
+          24.0,
+          37.0,
+          40.0
+        ],
+        "abilities.Q.effect_amounts.Effect5Amount": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "abilities.Q.effect_amounts.Effect6Amount": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "abilities.Q.effect_amounts.Effect7Amount": [
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "abilities.Q.effect_amounts.Effect8Amount": [
+          0.015,
+          0.015,
+          0.015,
+          0.015,
+          0.015,
+          0.015,
+          0.015
+        ],
+        "abilities.Q.effect_amounts.Effect9Amount": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ]
+      },
+      "after": {
+        "abilities.E.coefficients.coefficient1": 0.0,
+        "abilities.E.coefficients.coefficient2": 0.0,
+        "abilities.E.effect_amounts.Effect1Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "abilities.E.effect_amounts.Effect2Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "abilities.E.effect_amounts.Effect3Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "abilities.E.effect_amounts.Effect4Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "abilities.E.effect_amounts.Effect5Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "abilities.E.effect_amounts.Effect6Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "abilities.E.effect_amounts.Effect7Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "abilities.E.effect_amounts.Effect8Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "abilities.Q.coefficients.coefficient1": 0.0,
+        "abilities.Q.coefficients.coefficient2": 0.0,
+        "abilities.Q.effect_amounts.Effect1Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "abilities.Q.effect_amounts.Effect2Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "abilities.Q.effect_amounts.Effect3Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "abilities.Q.effect_amounts.Effect4Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "abilities.Q.effect_amounts.Effect5Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "abilities.Q.effect_amounts.Effect6Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "abilities.Q.effect_amounts.Effect7Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "abilities.Q.effect_amounts.Effect8Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "abilities.Q.effect_amounts.Effect9Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "detected_at": "2026-12-02T09:55:47.961843Z",
+      "source_patch_label": "pbe-cycle-16.24.8435017+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/champions/ryze"
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "35",
+      "slug": "shaco",
+      "names": {
+        "en": "Shaco",
+        "zh-TW": "薩科",
+        "zh-CN": "恶魔小丑",
+        "ja": "シャコ",
+        "ko": "샤코",
+        "es": "Shaco",
+        "pt-BR": "Shaco",
+        "de": "Shaco",
+        "fr": "Shaco",
+        "ru": "Шако",
+        "vi": "Shaco",
+        "tr": "Shaco",
+        "pl": "Shaco"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.W.coefficients.coefficient1",
+        "abilities.W.effect_amounts.Effect1Amount",
+        "abilities.W.effect_amounts.Effect2Amount",
+        "abilities.W.effect_amounts.Effect3Amount",
+        "abilities.W.effect_amounts.Effect4Amount",
+        "abilities.W.effect_amounts.Effect5Amount"
+      ],
+      "before": {
+        "abilities.W.coefficients.coefficient1": 0.2,
+        "abilities.W.effect_amounts.Effect1Amount": [
+          20.0,
+          35.0,
+          50.0,
+          65.0,
+          80.0,
+          95.0,
+          110.0
+        ],
+        "abilities.W.effect_amounts.Effect2Amount": [
+          100.0,
+          200.0,
+          300.0,
+          400.0,
+          500.0,
+          600.0,
+          700.0
+        ],
+        "abilities.W.effect_amounts.Effect3Amount": [
+          0.25,
+          0.5,
+          0.75,
+          1.0,
+          1.25,
+          1.5,
+          1.75
+        ],
+        "abilities.W.effect_amounts.Effect4Amount": [
+          40.0,
+          40.0,
+          40.0,
+          40.0,
+          40.0,
+          40.0,
+          40.0
+        ],
+        "abilities.W.effect_amounts.Effect5Amount": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ]
+      },
+      "after": {
+        "abilities.W.coefficients.coefficient1": 0.0,
+        "abilities.W.effect_amounts.Effect1Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "abilities.W.effect_amounts.Effect2Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "abilities.W.effect_amounts.Effect3Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "abilities.W.effect_amounts.Effect4Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "abilities.W.effect_amounts.Effect5Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "detected_at": "2026-12-02T09:55:47.961843Z",
+      "source_patch_label": "pbe-cycle-16.24.8435017+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/champions/shaco"
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "498",
+      "slug": "xayah",
+      "names": {
+        "en": "Xayah",
+        "zh-TW": "剎雅",
+        "zh-CN": "逆羽",
+        "ja": "ザヤ",
+        "ko": "자야",
+        "es": "Xayah",
+        "pt-BR": "Xayah",
+        "de": "Xayah",
+        "fr": "Xayah",
+        "ru": "Шая",
+        "vi": "Xayah",
+        "tr": "Xayah",
+        "pl": "Xayah"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "base_stats.attackDamagePerLevel"
+      ],
+      "before": {
+        "base_stats.attackDamagePerLevel": 3.5
+      },
+      "after": {
+        "base_stats.attackDamagePerLevel": 3.0
+      },
+      "detected_at": "2026-12-02T09:55:47.961843Z",
+      "source_patch_label": "pbe-cycle-16.24.8435017+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/champions/xayah"
+    },
+    {
+      "entity_type": "champion",
+      "canonical_id": "115",
+      "slug": "ziggs",
+      "names": {
+        "en": "Ziggs",
+        "zh-TW": "希格斯",
+        "zh-CN": "爆破鬼才",
+        "ja": "ジグス",
+        "ko": "직스",
+        "es": "Ziggs",
+        "pt-BR": "Ziggs",
+        "de": "Ziggs",
+        "fr": "Ziggs",
+        "ru": "Зиггс",
+        "vi": "Ziggs",
+        "tr": "Ziggs",
+        "pl": "Ziggs"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "numeric",
+      "fields_changed": [
+        "abilities.W.coefficients.coefficient1",
+        "abilities.W.effect_amounts.Effect1Amount"
+      ],
+      "before": {
+        "abilities.W.coefficients.coefficient1": 0.5,
+        "abilities.W.effect_amounts.Effect1Amount": [
+          0.0,
+          70.0,
+          105.0,
+          140.0,
+          175.0,
+          210.0,
+          245.0
+        ]
+      },
+      "after": {
+        "abilities.W.coefficients.coefficient1": 0.0,
+        "abilities.W.effect_amounts.Effect1Amount": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "detected_at": "2026-12-02T09:55:47.961843Z",
+      "source_patch_label": "pbe-cycle-16.24.8435017+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/champions/ziggs"
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "226662",
+      "slug": "iceborn-gauntlet",
+      "names": {
+        "en": "Iceborn Gauntlet",
+        "zh-TW": "寒冰霸拳",
+        "zh-CN": "冰脉护手",
+        "ja": "アイスボーン ガントレット",
+        "ko": "얼어붙은 건틀릿",
+        "es": "Guantelete del Hijo del Hielo",
+        "pt-BR": "Manopla dos Glacinatas",
+        "de": "Eisgeborenen-Handschuh",
+        "fr": "Gantelet givrant",
+        "ru": "Хладорожденная рукавица",
+        "vi": "Găng Tay Băng Giá",
+        "tr": "Buzdoğan Eldiven",
+        "pl": "Lodowa Rękawica"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "text",
+      "fields_changed": [
+        "description"
+      ],
+      "before": {
+        "description": "<mainText><stats><attention> 300</attention> Health<br><attention> 45</attention> Armor<br><attention> 15</attention> Ability Haste</stats><br><br><passive>Spellblade</passive><br>After using an Ability, your next Attack deals <physicalDamage>bonus physical damage</physicalDamage>  <OnHit>On-Hit</OnHit> and creates a frost field for 2s that <status>Slows</status>.</mainText>"
+      },
+      "after": {
+        "description": "<mainText><stats><attention> 300</attention> Health<br><attention> 45</attention> Armor<br><attention> 20</attention> Ability Haste</stats><br><br><passive>Spellblade</passive><br>After using an Ability, your next Attack deals <physicalDamage>bonus physical damage</physicalDamage>  <OnHit>On-Hit</OnHit> and creates a frost field for 2s that <status>Slows</status>.</mainText>"
+      },
+      "detected_at": "2026-12-02T09:55:47.961843Z",
+      "source_patch_label": "pbe-cycle-16.24.8435017+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/items/226662"
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "6662",
+      "slug": "iceborn-gauntlet",
+      "names": {
+        "en": "Iceborn Gauntlet",
+        "zh-TW": "寒冰霸拳",
+        "zh-CN": "冰脉护手",
+        "ja": "アイスボーン ガントレット",
+        "ko": "얼어붙은 건틀릿",
+        "es": "Guantelete del Hijo del Hielo",
+        "pt-BR": "Manopla dos Glacinatas",
+        "de": "Eisgeborenen-Handschuh",
+        "fr": "Gantelet givrant",
+        "ru": "Хладорожденная рукавица",
+        "vi": "Găng Tay Băng Giá",
+        "tr": "Buzdoğan Eldiven",
+        "pl": "Lodowa Rękawica"
+      },
+      "branch": "pbe",
+      "lane": "preview",
+      "change_kind": "text",
+      "fields_changed": [
+        "description"
+      ],
+      "before": {
+        "description": "<mainText><stats><attention> 300</attention> Health<br><attention> 50</attention> Armor<br><attention> 15</attention> Ability Haste</stats><br><br><passive>Spellblade</passive><br>After using an Ability, your next Attack deals <physicalDamage>bonus physical damage</physicalDamage>  <OnHit>On-Hit</OnHit> and creates a frost field for 2s that <status>Slows</status>.</mainText>"
+      },
+      "after": {
+        "description": "<mainText><stats><attention> 300</attention> Health<br><attention> 50</attention> Armor<br><attention> 20</attention> Ability Haste</stats><br><br><passive>Spellblade</passive><br>After using an Ability, your next Attack deals <physicalDamage>bonus physical damage</physicalDamage>  <OnHit>On-Hit</OnHit> and creates a frost field for 2s that <status>Slows</status>.</mainText>"
+      },
+      "detected_at": "2026-12-02T09:55:47.961843Z",
+      "source_patch_label": "pbe-cycle-16.24.8435017+branch.main.content.beta",
+      "landed": false,
+      "is_hotfix": false,
+      "known": true,
+      "href": "/items/6662"
     }
   ]
 }
