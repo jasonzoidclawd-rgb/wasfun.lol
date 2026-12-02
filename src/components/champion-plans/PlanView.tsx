@@ -48,6 +48,9 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
         .sort((a, b) => (pick ? comparePlanRows(a, b, plan.minGames, collator) : a.r.n - b.r.n)),
     }));
   }, [plan, pick, locale]);
+  const hasDelta = columns.some((c) =>
+    c.rows.some((x) => (x.r.wrDay != null && Number.isFinite(x.r.wrDay)) || (x.r.prDay != null && Number.isFinite(x.r.prDay))),
+  );
   const chip = (active: boolean) =>
     `h-9 border px-3 font-display text-[13px] font-bold uppercase leading-none tracking-[.06em] transition-colors ${
       active
@@ -187,7 +190,7 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
                 </span>
                 <span className="flex flex-wrap items-baseline gap-x-2.5 font-display text-xs font-semibold uppercase leading-none tracking-[.1em] text-[var(--color-text-muted)]">
                   <span>{t("offered", { count: rows.length + unseen.length })}</span>
-                  <span className="hidden md:inline">{t(own ? "colHeadOwn" : "colHead")}</span>
+                  <span className="hidden md:inline">{t(hasDelta ? "colHead" : "colHeadOwn")}</span>
                 </span>
               </div>
               {rows.map(({ r: a, wr, pr, games }, i) => {
@@ -198,9 +201,9 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
                   <Link
                     key={a.augmentId}
                     href={`/augments/${a.slug}`}
-                    className={`grid grid-cols-[22px_40px_minmax(0,1fr)] items-center gap-x-3 border-b border-[var(--color-border-row)] py-3 hover:bg-[var(--color-bg-card)] md:grid-cols-[22px_40px_minmax(0,1fr)_148px] ${low ? "opacity-50" : ""}`}
+                    className={`grid grid-cols-[26px_40px_minmax(0,1fr)] items-center gap-x-3 border-b border-[var(--color-border-row)] py-3 hover:bg-[var(--color-bg-card)] md:grid-cols-[26px_40px_minmax(0,1fr)_auto] ${low ? "opacity-50" : ""}`}
                   >
-                    <span className="font-display text-xl font-extrabold leading-none text-[var(--color-text-muted)]">{n}</span>
+                    <span className="text-right font-display text-xl font-extrabold leading-none tabular text-[var(--color-text-muted)]">{n}</span>
                     <AugmentIcon src={a.icon} name={a.name} rarity={a.rarity} label={tb(`rarity.${col.rarity}`)} size={40} />
                     <span className="min-w-0">
                       <span className="bc-name block">{a.name}</span>
@@ -234,29 +237,45 @@ export function PlanView({ slug, champion, plan, provider }: { slug: string; cha
                         </span>
                       )}
                     </span>
-                    <span className="col-start-3 mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 md:col-start-4 md:mt-0 md:grid md:grid-cols-[26px_minmax(0,1fr)_40px] md:gap-x-1.5 md:gap-y-1.5">
-                      <span className="font-display text-[11px] font-bold uppercase tracking-[.08em] text-[var(--color-text-muted)]">{tb("wr")}</span>
-                      <span className="text-right font-display text-[22px] font-extrabold leading-none tabular text-[var(--color-text-primary)]">
-                        {wr != null && (
-                          <>
-                            {formatDecimal(wr, 1, locale)}
-                            <span className="text-[13px] text-[var(--color-text-muted)]">%</span>
-                          </>
+                    <span
+                      className={`col-start-3 mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 md:col-start-4 md:mt-0 md:grid md:items-baseline md:gap-y-1.5 ${
+                        hasDelta ? "md:grid-cols-[auto_68px_40px] md:gap-x-1.5" : "md:grid-cols-[auto_68px] md:gap-x-2"
+                      }`}
+                    >
+                      <span className="inline-flex items-baseline gap-x-1.5 md:contents">
+                        <span className="whitespace-nowrap font-display text-[11px] font-bold uppercase tracking-[.08em] text-[var(--color-text-muted)]">{tb("wr")}</span>
+                        <span className="whitespace-nowrap text-right font-display text-[22px] font-extrabold leading-none tabular text-[var(--color-text-primary)]">
+                          {wr != null && (
+                            <>
+                              {formatDecimal(wr, 1, locale)}
+                              <span className="text-[13px] text-[var(--color-text-muted)]">%</span>
+                            </>
+                          )}
+                        </span>
+                        {hasDelta && (
+                          <span className={a.wrDay != null && Number.isFinite(a.wrDay) ? undefined : "hidden md:block"}>
+                            <Delta value={a.wrDay} className="text-[13px]" />
+                          </span>
                         )}
                       </span>
-                      <Delta value={a.wrDay} className="text-[13px]" />
-                      <span className="ml-1.5 font-display text-[11px] font-bold uppercase tracking-[.08em] text-[var(--color-text-muted)] md:ml-0">{tb("pr")}</span>
-                      <span className="text-right font-display text-[18px] font-bold leading-none tabular text-[var(--color-text-secondary)]">
-                        {pr != null ? (
-                          <>
-                            {formatDecimal(pr, 1, locale)}
-                            <span className="text-[12px] text-[var(--color-text-muted)]">%</span>
-                          </>
-                        ) : (
-                          <span className="text-[var(--color-text-muted)]">—</span>
+                      <span className="inline-flex items-baseline gap-x-1.5 md:contents">
+                        <span className="whitespace-nowrap font-display text-[11px] font-bold uppercase tracking-[.08em] text-[var(--color-text-muted)]">{tb("pr")}</span>
+                        <span className="whitespace-nowrap text-right font-display text-[18px] font-bold leading-none tabular text-[var(--color-text-secondary)]">
+                          {pr != null ? (
+                            <>
+                              {formatDecimal(pr, 1, locale)}
+                              <span className="text-[12px] text-[var(--color-text-muted)]">%</span>
+                            </>
+                          ) : (
+                            <span className="text-[var(--color-text-muted)]">—</span>
+                          )}
+                        </span>
+                        {hasDelta && (
+                          <span className={a.prDay != null && Number.isFinite(a.prDay) ? undefined : "hidden md:block"}>
+                            <Delta value={a.prDay} className="text-[12px]" />
+                          </span>
                         )}
                       </span>
-                      <Delta value={a.prDay} className="text-[12px]" />
                     </span>
                   </Link>
                 );
