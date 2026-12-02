@@ -315,7 +315,7 @@ def comparison_crosses_cycle_boundary(comparison: object, cycle: object) -> bool
     Riot metadata), which is the whole correspondence needed here. The season
     majors (26 vs 16) are deliberately NOT compared: their difference is a
     numbering offset that a season rollover can change, and pinning it would be
-    exactly the hardcoded patch number AGENTS.md forbids. Season-rollover
+    exactly the hardcoded patch number docs/agents/data-and-contracts.md forbids. Season-rollover
     adjacency therefore keeps working unchanged — 16.24 -> 17.0 labelled "27.0"
     still matches on 0.
 

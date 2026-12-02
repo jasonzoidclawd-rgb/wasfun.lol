@@ -11,6 +11,18 @@ const eslintConfig = [
     },
   },
   {
+    // Locale-routed pages link through @/i18n/navigation (AGENTS.md). The
+    // admin pages are not locale-routed.
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/app/admin/**"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        { paths: [{ name: "next/link", message: "Use Link from @/i18n/navigation so the locale is kept." }] },
+      ],
+    },
+  },
+  {
     ignores: [
       "node_modules/**",
       ".next/**",

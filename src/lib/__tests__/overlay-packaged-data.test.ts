@@ -78,7 +78,7 @@ function loadPackagedOverlayDecisionData(championSlug: string): DecisionEngineDa
 
 describe("packaged overlay decision data", () => {
   // The installer is public (wasfun.lol-releases) and the overlay shows nothing that reads
-  // them: the full combos and the pool rules are member tier (AGENTS.md "Data Ladder").
+  // them: the full combos and the pool rules are member tier (docs/agents/data-and-contracts.md "Data Ladder").
   test("ships neither the combos nor the pool rules", () => {
     expect(existsSync(path.join(ROOT, "overlay/public/data/combos.json"))).toBe(false);
     expect(existsSync(path.join(ROOT, "overlay/public/data/pool-rules.json"))).toBe(false);

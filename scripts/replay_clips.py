@@ -12,7 +12,7 @@ client offers every player:
     `EnableReplayApi=1` in game.cfg), which moves the camera and the playback
     clock of a replay and can write the screen to a video file.
 
-Compliance (CLAUDE.md asks for explicit review of anything that automates the
+Compliance (AGENTS.md asks for explicit review of anything that automates the
 game): nothing here plays a game, reads hidden information or injects into the
 client. A replay is a finished game; the Replay API is Riot's own interface for
 filming replays. The games come from the TW crawler's local database

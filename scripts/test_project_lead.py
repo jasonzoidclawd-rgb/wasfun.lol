@@ -48,6 +48,9 @@ class GuardTests(unittest.TestCase):
         names = ["AGENTS.override.md", "overlay/AGENTS.override.md", ".cursorrules", ".agent/x.md",
                  ".agents/skills/a/SKILL.md", ".windsurfrules", "src/.clinerules", ".clinerules/a.md"]
         self.assertEqual(lead.protected_hits(names + ["src/agent/x.ts", "docs/cursorrules.md"]), names)
+        # the shared pre-tool guard and the rule detail AGENTS.md points to (2026-12-02)
+        moved = ["scripts/agent-hooks/pre-tool-guard.mjs", "docs/agents/data-and-contracts.md"]
+        self.assertEqual(lead.protected_hits(moved + ["docs/operations/x.md", "scripts/agent_tools.py"]), moved)
         # any other dot file or folder too, at any depth (an agent not named here, an editor's
         # tasks.json, a .gitattributes that hides a diff in the PR), except .gitignore
         hidden = [".windsurf/rules/a.md", ".roo/rules/a.md", ".continue/config.json", ".vscode/tasks.json",

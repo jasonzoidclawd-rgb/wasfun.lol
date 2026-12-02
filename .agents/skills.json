@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "path": ".claude/skills",
+      "include_only": [
+        "verify-wasfun",
+        "slice-contract",
+        "test-league-augment-overlay",
+        "creator-distill",
+        "shorts-cut",
+        "code-mode",
+        "project-lead"
+      ]
+    }
+  ]
+}

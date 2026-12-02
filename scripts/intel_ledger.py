@@ -10,7 +10,7 @@ does not move them, it reads them into one list with one vocabulary:
 
 and writes `data/internal/intel-ledger.json`. Every row records where it came from,
 when we first saw it, the patch, and ONE of the four verification labels of the
-owner rule 2026-11-17 (CLAUDE.md "Claims about correctness"):
+owner rule 2026-11-17 (AGENTS.md "Claims about correctness"):
 
     in_game              measured by us in the game client (a custom game, the
                          owner's own game). Third-party statistics (ARAMKit play

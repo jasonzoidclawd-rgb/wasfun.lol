@@ -83,7 +83,7 @@ describe("augment key points", () => {
     for (const [, entry] of entries) expect(entry.source).toMatch(/^[0-9a-f]{16}$/);
   });
 
-  test("every guide carries a per-point basis (CLAUDE.md: add a basis to new entries)", () => {
+  test("every guide carries a per-point basis (docs/agents/published-claims.md: add a basis to new entries)", () => {
     for (const [slug, entry] of entries) expect(entry.basis, slug).toBeDefined();
   });
 

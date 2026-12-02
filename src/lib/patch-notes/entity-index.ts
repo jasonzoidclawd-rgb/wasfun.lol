@@ -6,7 +6,7 @@ import type { PatchEntityRef } from "@/lib/types";
  * Catalog lookups for patch rows: the icon and the localized display name of
  * the champion, item or augment a change points at. CDragon diff rows carry
  * English names for champions and items in every locale slot, so names
- * resolve through the catalog first (AGENTS.md "Localization Is Data
+ * resolve through the catalog first (docs/agents/data-and-contracts.md "Localization Is Data
  * Architecture"); the row's own names are the fallback.
  */
 

@@ -16,7 +16,7 @@ const SELF = "src/lib/__tests__/brand-identity.test.ts"; // quotes the old brand
 export const ALLOWLIST: { path: string; count: number; reason: string }[] = [
   { path: "overlay/src-tauri/tauri.conf.json", count: 1, reason: "identifier com.mayhem-oracle.overlay keys OS app-data (consent/collector state) — permanent compat until a release moves app data" },
   { path: "overlay/README.md", count: 2, reason: "tester upgrade note names the old installer" },
-  { path: "CLAUDE.md", count: 1, reason: "'formerly' note in the title" },
+  { path: "AGENTS.md", count: 1, reason: "'formerly' note in the intro" },
   // docs/**: historical records and documents about the rename itself
   { path: "docs/design/2026-09-27-prototype-baseline-red-team.md", count: 3, reason: "subject matter: naming delta (canonical design contract)" },
   { path: "docs/handoffs/overlay-current-state.md", count: 1, reason: "names the retained Tauri identifier com.mayhem-oracle.overlay" },

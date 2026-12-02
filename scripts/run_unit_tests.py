@@ -6,7 +6,7 @@
 
 The data publishers (update-data.yml, update-pbe-preview.yml) and the deploy's
 green-CI record run the first group. The second runs in its own CI job that
-gates nothing: the short-video and creator pipelines are paused (CLAUDE.md,
+gates nothing: the short-video and creator pipelines are paused (AGENTS.md,
 step 4), and their storyboards read the published data, so a new patch turned
 them red and stopped the 26.23 publish (Update Data run 44196475261). A red
 paused-pipeline test still shows on every PR; it no longer holds back the
@@ -22,7 +22,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
-# Tests of paused pipelines only (CLAUDE.md "Paused (step 4)").
+# Tests of paused pipelines only (AGENTS.md "Paused (step 4)").
 PAUSED = frozenset({
     "test_shorts_ledger",
     "test_shorts_render",

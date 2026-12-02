@@ -230,7 +230,7 @@ export function issueBody(report: FeedbackReport, patches: ReportPatches, siteUr
   if (report.kind === "data") {
     lines.push(
       "",
-      "Check the number against Riot's patch notes and the CommunityDragon values for that game patch, and the provider feed for that statistics patch, before changing anything. When it is wrong, sweep the same class of number on every page (CLAUDE.md, claims rule 5).",
+      "Check the number against Riot's patch notes and the CommunityDragon values for that game patch, and the provider feed for that statistics patch, before changing anything. When it is wrong, sweep the same class of number on every page (AGENTS.md, claims rule 5).",
     );
   }
   lines.push("", "### Report", "", fenced(report.message));

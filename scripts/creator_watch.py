@@ -44,7 +44,7 @@ YT = "{http://www.youtube.com/xml/schemas/2015}"
 
 CLAIM_KINDS = {"number", "mechanic", "interaction", "build", "setting", "pool", "winrate", "opinion"}
 CLAIM_STATUS = {"verified", "official", "unverified", "partly", "wrong", "needs_test", "dropped"}
-# Owner rule 2026-11-17 (CLAUDE.md "Claims about correctness"): "verified" only when the game itself
+# Owner rule 2026-11-17 (AGENTS.md "Claims about correctness"): "verified" only when the game itself
 # was measured (a pool claim may also rest on recorded real games); Riot's notes saying the same is
 # "official"; our files or the wiki saying the same is "unverified" (ours only).
 MEASURED_EVIDENCE = {"custom_game", "owner_in_game"}
