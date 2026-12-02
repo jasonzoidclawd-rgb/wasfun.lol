@@ -30,7 +30,7 @@ on:
 
 # Share the same lock as CI: both workflows use one persistent Mac runner.
 concurrency:
-  group: wasfun-mac-runner
+  group: wasfun-mac-runner-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 
 permissions:
