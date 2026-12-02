@@ -12,7 +12,7 @@ on:
 # All workflows share the persistent Mac runner. Serialize across PRs and
 # workflow files so concurrent builds cannot exhaust its SSD.
 concurrency:
-  group: wasfun-mac-runner
+  group: wasfun-mac-runner-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 
 permissions:
