@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/routing";
+import { PLAYSTYLES_BATCH_2 } from "./batch2";
 
 /**
  * Written playstyle notes ("打法流派") for a champion's routes. The routes
@@ -28,8 +29,10 @@ export type PointBasis =
 export type PlaystylePoint = { text: string; basis: PointBasis[] };
 export type PlaystyleRoute = { name: string; points: PlaystylePoint[] };
 
-/** champion slug → route id (snapshot.json) → text per language */
-export const PLAYSTYLES: Record<string, Record<number, Partial<Record<Locale, PlaystyleRoute>>>> = {
+type PlaystyleTexts = Record<string, Record<number, Partial<Record<Locale, PlaystyleRoute>>>>;
+
+/** the pilot's five champions */
+const PLAYSTYLES_PILOT: PlaystyleTexts = {
   missfortune: {
     1: {
       "zh-TW": {
@@ -360,6 +363,9 @@ export const PLAYSTYLES: Record<string, Record<number, Partial<Record<Locale, Pl
   },
 };
 
+/** champion slug → route id (snapshot.json) → text per language */
+export const PLAYSTYLES: PlaystyleTexts = { ...PLAYSTYLES_PILOT, ...PLAYSTYLES_BATCH_2 };
+
 /** What the section says around the routes, per language it is written in. */
 export type PlaystyleLabels = {
   title: (champion: string) => string;
@@ -373,6 +379,21 @@ export type PlaystyleLabels = {
   augmentsLead: (routeShare: string) => string;
   augmentCount: (onRoute: number, all: number, share: string) => string;
   augmentsNote: string;
+  /** "方向 N": the overlay's name for a route */
+  direction: (n: number) => string;
+  /** a route with no point that Riot's text supports */
+  noPoints: string;
+  routing: string;
+  /** matches with the augment among this route's, against the runner-up route's (null: no other route had 5) */
+  routingLine: (a: {
+    onRoute: number;
+    routeRows: number;
+    share: string;
+    runnerUp: { route: number; rows: number; routeRows: number; share: string } | null;
+  }) => string;
+  routingNote: string;
+  /** no augment points to this route in our counts */
+  noRouting: string;
 };
 
 export const PLAYSTYLE_LABELS: Partial<Record<Locale, PlaystyleLabels>> = {
@@ -389,6 +410,17 @@ export const PLAYSTYLE_LABELS: Partial<Record<Locale, PlaystyleLabels>> = {
     augmentCount: (onRoute, all, share) => `${all} 筆有此增幅，${onRoute} 筆走這套（${share}）`,
     augmentsNote:
       "兩者只是同時出現：可能是拿到增幅才改走這套，也可能是已經走這套才選增幅。出現不足 30 筆的增幅不列。",
+    direction: (n) => `方向 ${n}`,
+    noPoints: "這個方向目前沒有可引用官方文字的說明。",
+    routing: "拿到哪些增幅時偏向這個方向",
+    routingLine: ({ onRoute, routeRows, share, runnerUp }) =>
+      `這個方向 ${routeRows} 筆中 ${onRoute} 筆有此增幅（${share}）；` +
+      (runnerUp
+        ? `方向 ${runnerUp.route} 的 ${runnerUp.routeRows} 筆中 ${runnerUp.rows} 筆（${runnerUp.share}）`
+        : "其他方向各不到 5 筆有此增幅"),
+    routingNote:
+      "這是我們蒐集的對戰裡的數量對照，只列在這個方向至少 15 筆、佔比明顯高於其他方向的增幅；同時出現不代表因果。",
+    noRouting: "我們蒐集的對戰裡，還沒有增幅明顯偏向這個方向（需在這個方向至少 15 筆）。",
   },
 };
 

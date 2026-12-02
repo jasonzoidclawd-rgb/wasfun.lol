@@ -19,6 +19,7 @@ a = ap.parse_args()
 if not re.fullmatch(r"\d{2}\.\d{1,2}", a.patch):
     sys.exit(f"--patch must look like 26.23, got {a.patch!r}")
 
+ROUTING_MAX = 5
 wanted = [s for s in (ROOT / "src/content/playstyles/champions.txt").read_text().split() if s]
 src = {}
 for line in (ROOT / f"data/internal/routes/{a.patch}-all.jsonl").read_text().splitlines():
@@ -47,6 +48,21 @@ for slug in wanted:
                 "augments": [
                     {"slug": k["slug"], "rowsOnRoute": k["rows_on_route"], "championRows": k["champion_eligible_rows"]}
                     for k in x["key_augments"]
+                ],
+                # augments the query assigned to this route (gap_reason null: >=15 rows on the route,
+                # lift >= 1.15, >= 1.15x the runner-up route); the strongest ROUTING_MAX by matches
+                "routing": [
+                    {
+                        "slug": k["slug"],
+                        "rows": k["top_route_rows"],
+                        "championRows": k["champion_eligible_rows"],
+                        "runnerUpRows": k["runner_up_rows"],
+                        "runnerUpRouteId": k["runner_up_route_id"],
+                    }
+                    for k in sorted(
+                        (k for k in r["augment_routing"] if k["gap_reason"] is None and k["route_id"] == x["route_id"]),
+                        key=lambda k: (-k["top_route_rows"], k["slug"]),
+                    )[:ROUTING_MAX]
                 ],
             }
             for x in r["routes"]
