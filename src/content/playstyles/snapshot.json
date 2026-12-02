@@ -4728,6 +4728,3450 @@
      ]
     }
    ]
+  },
+  "ziggs": {
+   "totalRows": 3376,
+   "eligibleRows": 3244,
+   "routedRows": 2690,
+   "otherBuildsRows": 554,
+   "fewItemsRows": 132,
+   "routes": [
+    {
+     "id": 1,
+     "rows": 1831,
+     "coreItems": [
+      {
+       "id": "4645",
+       "rowsOnRoute": 1598,
+       "shareOnRoute": 0.8727
+      },
+      {
+       "id": "6655",
+       "rowsOnRoute": 1567,
+       "shareOnRoute": 0.8558
+      },
+      {
+       "id": "3089",
+       "rowsOnRoute": 1415,
+       "shareOnRoute": 0.7728
+      }
+     ],
+     "augments": [],
+     "routing": [
+      {
+       "slug": "from-beginning-to-end",
+       "rows": 93,
+       "championRows": 133,
+       "runnerUpRows": 27,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "tooth-fairy",
+       "rows": 59,
+       "championRows": 85,
+       "runnerUpRows": 11,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "its-killing-time",
+       "rows": 53,
+       "championRows": 79,
+       "runnerUpRows": 19,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "omni-soul",
+       "rows": 51,
+       "championRows": 77,
+       "runnerUpRows": 20,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "back-to-basics",
+       "rows": 37,
+       "championRows": 57,
+       "runnerUpRows": 14,
+       "runnerUpRouteId": 2
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "rows": 859,
+     "coreItems": [
+      {
+       "id": "2503",
+       "rowsOnRoute": 859,
+       "shareOnRoute": 1.0
+      },
+      {
+       "id": "6653",
+       "rowsOnRoute": 859,
+       "shareOnRoute": 1.0
+      }
+     ],
+     "augments": [
+      {
+       "slug": "infernal-conduit",
+       "rowsOnRoute": 211,
+       "championRows": 439
+      },
+      {
+       "slug": "erosion",
+       "rowsOnRoute": 40,
+       "championRows": 97
+      },
+      {
+       "slug": "purist-caster",
+       "rowsOnRoute": 35,
+       "championRows": 104
+      },
+      {
+       "slug": "arcane-axiom",
+       "rowsOnRoute": 33,
+       "championRows": 99
+      }
+     ],
+     "routing": [
+      {
+       "slug": "infernal-conduit",
+       "rows": 211,
+       "championRows": 439,
+       "runnerUpRows": 172,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "bees",
+       "rows": 118,
+       "championRows": 383,
+       "runnerUpRows": 205,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "shrink-engine",
+       "rows": 81,
+       "championRows": 255,
+       "runnerUpRows": 146,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "transmute-prismatic",
+       "rows": 61,
+       "championRows": 198,
+       "runnerUpRows": 109,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "forged-by-the-master",
+       "rows": 57,
+       "championRows": 174,
+       "runnerUpRows": 93,
+       "runnerUpRouteId": 1
+      }
+     ]
+    }
+   ]
+  },
+  "yasuo": {
+   "totalRows": 3296,
+   "eligibleRows": 3157,
+   "routedRows": 2423,
+   "otherBuildsRows": 734,
+   "fewItemsRows": 139,
+   "routes": [
+    {
+     "id": 1,
+     "rows": 2072,
+     "coreItems": [
+      {
+       "id": "3031",
+       "rowsOnRoute": 1935,
+       "shareOnRoute": 0.9339
+      },
+      {
+       "id": "3153",
+       "rowsOnRoute": 1835,
+       "shareOnRoute": 0.8856
+      },
+      {
+       "id": "6673",
+       "rowsOnRoute": 1165,
+       "shareOnRoute": 0.5623
+      }
+     ],
+     "augments": [],
+     "routing": [
+      {
+       "slug": "its-killing-time",
+       "rows": 55,
+       "championRows": 69,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      },
+      {
+       "slug": "leg-day",
+       "rows": 49,
+       "championRows": 63,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      },
+      {
+       "slug": "ultimate-unstoppable",
+       "rows": 40,
+       "championRows": 49,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      },
+      {
+       "slug": "scoped-weapons",
+       "rows": 39,
+       "championRows": 50,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      },
+      {
+       "slug": "erosion",
+       "rows": 28,
+       "championRows": 34,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "rows": 232,
+     "coreItems": [
+      {
+       "id": "123430",
+       "rowsOnRoute": 232,
+       "shareOnRoute": 1.0
+      },
+      {
+       "id": "6333",
+       "rowsOnRoute": 232,
+       "shareOnRoute": 1.0
+      }
+     ],
+     "augments": [
+      {
+       "slug": "upgrade-deaths-dance",
+       "rowsOnRoute": 30,
+       "championRows": 183
+      },
+      {
+       "slug": "the-boom-and-the-bass",
+       "rowsOnRoute": 64,
+       "championRows": 394
+      },
+      {
+       "slug": "mystic-punch",
+       "rowsOnRoute": 38,
+       "championRows": 354
+      }
+     ],
+     "routing": [
+      {
+       "slug": "the-boom-and-the-bass",
+       "rows": 64,
+       "championRows": 394,
+       "runnerUpRows": 222,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "mystic-punch",
+       "rows": 38,
+       "championRows": 354,
+       "runnerUpRows": 221,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "upgrade-deaths-dance",
+       "rows": 30,
+       "championRows": 183,
+       "runnerUpRows": 98,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "takeem-down-down-down",
+       "rows": 27,
+       "championRows": 185,
+       "runnerUpRows": 114,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "transmute-prismatic",
+       "rows": 25,
+       "championRows": 242,
+       "runnerUpRows": 145,
+       "runnerUpRouteId": 1
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "rows": 119,
+     "coreItems": [
+      {
+       "id": "6676",
+       "rowsOnRoute": 119,
+       "shareOnRoute": 1.0
+      },
+      {
+       "id": "3031",
+       "rowsOnRoute": 119,
+       "shareOnRoute": 1.0
+      }
+     ],
+     "augments": [
+      {
+       "slug": "upgrade-collector",
+       "rowsOnRoute": 48,
+       "championRows": 64
+      }
+     ],
+     "routing": [
+      {
+       "slug": "upgrade-collector",
+       "rows": 48,
+       "championRows": 64,
+       "runnerUpRows": 7,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "upgrade-infinity-edge",
+       "rows": 28,
+       "championRows": 550,
+       "runnerUpRows": 394,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "jeweled-bracelet",
+       "rows": 21,
+       "championRows": 438,
+       "runnerUpRows": 304,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "siphon",
+       "rows": 17,
+       "championRows": 354,
+       "runnerUpRows": 245,
+       "runnerUpRouteId": 1
+      }
+     ]
+    }
+   ]
+  },
+  "lillia": {
+   "totalRows": 3280,
+   "eligibleRows": 3157,
+   "routedRows": 2430,
+   "otherBuildsRows": 727,
+   "fewItemsRows": 123,
+   "routes": [
+    {
+     "id": 1,
+     "rows": 2273,
+     "coreItems": [
+      {
+       "id": "2503",
+       "rowsOnRoute": 2273,
+       "shareOnRoute": 1.0
+      },
+      {
+       "id": "6653",
+       "rowsOnRoute": 2273,
+       "shareOnRoute": 1.0
+      }
+     ],
+     "augments": [],
+     "routing": [
+      {
+       "slug": "forged-by-the-master",
+       "rows": 89,
+       "championRows": 103,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      },
+      {
+       "slug": "ultimate-recursion",
+       "rows": 49,
+       "championRows": 57,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      },
+      {
+       "slug": "get-excited",
+       "rows": 34,
+       "championRows": 40,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      },
+      {
+       "slug": "rite-of-ascension",
+       "rows": 31,
+       "championRows": 36,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "rows": 157,
+     "coreItems": [
+      {
+       "id": "6657",
+       "rowsOnRoute": 157,
+       "shareOnRoute": 1.0
+      },
+      {
+       "id": "4633",
+       "rowsOnRoute": 157,
+       "shareOnRoute": 1.0
+      }
+     ],
+     "augments": [],
+     "routing": [
+      {
+       "slug": "recursion",
+       "rows": 27,
+       "championRows": 403,
+       "runnerUpRows": 290,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "phenomenal-evil",
+       "rows": 25,
+       "championRows": 406,
+       "runnerUpRows": 291,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "spin-to-win",
+       "rows": 22,
+       "championRows": 363,
+       "runnerUpRows": 259,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "takeem-down-down-down",
+       "rows": 22,
+       "championRows": 347,
+       "runnerUpRows": 254,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "transmute-prismatic",
+       "rows": 20,
+       "championRows": 241,
+       "runnerUpRows": 182,
+       "runnerUpRouteId": 1
+      }
+     ]
+    }
+   ]
+  },
+  "yone": {
+   "totalRows": 3124,
+   "eligibleRows": 2995,
+   "routedRows": 2157,
+   "otherBuildsRows": 838,
+   "fewItemsRows": 129,
+   "routes": [
+    {
+     "id": 1,
+     "rows": 1752,
+     "coreItems": [
+      {
+       "id": "3153",
+       "rowsOnRoute": 1752,
+       "shareOnRoute": 1.0
+      },
+      {
+       "id": "3031",
+       "rowsOnRoute": 1752,
+       "shareOnRoute": 1.0
+      }
+     ],
+     "augments": [],
+     "routing": [
+      {
+       "slug": "upgrade-infinity-edge",
+       "rows": 362,
+       "championRows": 522,
+       "runnerUpRows": 56,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "dual-wield",
+       "rows": 130,
+       "championRows": 188,
+       "runnerUpRows": 24,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "forged-by-the-master",
+       "rows": 55,
+       "championRows": 79,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      },
+      {
+       "slug": "donation",
+       "rows": 37,
+       "championRows": 54,
+       "runnerUpRows": 5,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "ocean-soul",
+       "rows": 21,
+       "championRows": 28,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "rows": 405,
+     "coreItems": [
+      {
+       "id": "3032",
+       "rowsOnRoute": 405,
+       "shareOnRoute": 1.0
+      },
+      {
+       "id": "6333",
+       "rowsOnRoute": 405,
+       "shareOnRoute": 1.0
+      }
+     ],
+     "augments": [
+      {
+       "slug": "upgrade-deaths-dance",
+       "rowsOnRoute": 62,
+       "championRows": 284
+      },
+      {
+       "slug": "the-boom-and-the-bass",
+       "rowsOnRoute": 66,
+       "championRows": 350
+      },
+      {
+       "slug": "tank-it-or-leave-it",
+       "rowsOnRoute": 58,
+       "championRows": 328
+      }
+     ],
+     "routing": [
+      {
+       "slug": "the-boom-and-the-bass",
+       "rows": 66,
+       "championRows": 350,
+       "runnerUpRows": 192,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "upgrade-deaths-dance",
+       "rows": 62,
+       "championRows": 284,
+       "runnerUpRows": 149,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "tank-it-or-leave-it",
+       "rows": 58,
+       "championRows": 328,
+       "runnerUpRows": 182,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "blunt-force",
+       "rows": 47,
+       "championRows": 294,
+       "runnerUpRows": 173,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "tooth-fairy",
+       "rows": 29,
+       "championRows": 139,
+       "runnerUpRows": 78,
+       "runnerUpRouteId": 1
+      }
+     ]
+    }
+   ]
+  },
+  "xayah": {
+   "totalRows": 3117,
+   "eligibleRows": 2990,
+   "routedRows": 2264,
+   "otherBuildsRows": 726,
+   "fewItemsRows": 127,
+   "routes": [
+    {
+     "id": 1,
+     "rows": 2024,
+     "coreItems": [
+      {
+       "id": "3031",
+       "rowsOnRoute": 1905,
+       "shareOnRoute": 0.9412
+      },
+      {
+       "id": "6675",
+       "rowsOnRoute": 1586,
+       "shareOnRoute": 0.7836
+      },
+      {
+       "id": "3036",
+       "rowsOnRoute": 1298,
+       "shareOnRoute": 0.6413
+      }
+     ],
+     "augments": [],
+     "routing": [
+      {
+       "slug": "from-beginning-to-end",
+       "rows": 46,
+       "championRows": 56,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "rows": 240,
+     "coreItems": [
+      {
+       "id": "6672",
+       "rowsOnRoute": 240,
+       "shareOnRoute": 1.0
+      },
+      {
+       "id": "3153",
+       "rowsOnRoute": 240,
+       "shareOnRoute": 1.0
+      }
+     ],
+     "augments": [],
+     "routing": [
+      {
+       "slug": "its-critical",
+       "rows": 27,
+       "championRows": 162,
+       "runnerUpRows": 90,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "vulnerability",
+       "rows": 25,
+       "championRows": 167,
+       "runnerUpRows": 101,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "double-tap",
+       "rows": 23,
+       "championRows": 226,
+       "runnerUpRows": 149,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "light-em-up",
+       "rows": 21,
+       "championRows": 160,
+       "runnerUpRows": 110,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "symphony-of-war",
+       "rows": 17,
+       "championRows": 177,
+       "runnerUpRows": 122,
+       "runnerUpRouteId": 1
+      }
+     ]
+    }
+   ]
+  },
+  "katarina": {
+   "totalRows": 3102,
+   "eligibleRows": 2993,
+   "routedRows": 2599,
+   "otherBuildsRows": 394,
+   "fewItemsRows": 109,
+   "routes": [
+    {
+     "id": 1,
+     "rows": 1601,
+     "coreItems": [
+      {
+       "id": "6672",
+       "rowsOnRoute": 1516,
+       "shareOnRoute": 0.9469
+      },
+      {
+       "id": "3153",
+       "rowsOnRoute": 1510,
+       "shareOnRoute": 0.9432
+      },
+      {
+       "id": "3302",
+       "rowsOnRoute": 1294,
+       "shareOnRoute": 0.8082
+      }
+     ],
+     "augments": [
+      {
+       "slug": "symphony-of-war",
+       "rowsOnRoute": 39,
+       "championRows": 51
+      },
+      {
+       "slug": "lonely-warrior",
+       "rowsOnRoute": 74,
+       "championRows": 99
+      },
+      {
+       "slug": "blunt-force",
+       "rowsOnRoute": 93,
+       "championRows": 127
+      },
+      {
+       "slug": "still-here",
+       "rowsOnRoute": 206,
+       "championRows": 282
+      },
+      {
+       "slug": "transmute-gold",
+       "rowsOnRoute": 64,
+       "championRows": 88
+      },
+      {
+       "slug": "third-times-the-harm",
+       "rowsOnRoute": 47,
+       "championRows": 65
+      },
+      {
+       "slug": "ethereal-weapon",
+       "rowsOnRoute": 270,
+       "championRows": 377
+      },
+      {
+       "slug": "dual-wield",
+       "rowsOnRoute": 49,
+       "championRows": 69
+      }
+     ],
+     "routing": [
+      {
+       "slug": "spin-to-win",
+       "rows": 276,
+       "championRows": 438,
+       "runnerUpRows": 117,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "ethereal-weapon",
+       "rows": 270,
+       "championRows": 377,
+       "runnerUpRows": 58,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "takeem-down-down-down",
+       "rows": 209,
+       "championRows": 331,
+       "runnerUpRows": 92,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "still-here",
+       "rows": 206,
+       "championRows": 282,
+       "runnerUpRows": 45,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "goredrink",
+       "rows": 157,
+       "championRows": 252,
+       "runnerUpRows": 70,
+       "runnerUpRouteId": 2
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "rows": 998,
+     "coreItems": [
+      {
+       "id": "4645",
+       "rowsOnRoute": 891,
+       "shareOnRoute": 0.8928
+      },
+      {
+       "id": "3089",
+       "rowsOnRoute": 711,
+       "shareOnRoute": 0.7124
+      },
+      {
+       "id": "3146",
+       "rowsOnRoute": 691,
+       "shareOnRoute": 0.6924
+      },
+      {
+       "id": "4646",
+       "rowsOnRoute": 606,
+       "shareOnRoute": 0.6072
+      }
+     ],
+     "augments": [
+      {
+       "slug": "upgrade-stormsurge",
+       "rowsOnRoute": 137,
+       "championRows": 165
+      },
+      {
+       "slug": "big-brain",
+       "rowsOnRoute": 41,
+       "championRows": 52
+      },
+      {
+       "slug": "eureka",
+       "rowsOnRoute": 34,
+       "championRows": 45
+      },
+      {
+       "slug": "witchful-thinking",
+       "rowsOnRoute": 66,
+       "championRows": 97
+      },
+      {
+       "slug": "quest-wooglets-witchcap",
+       "rowsOnRoute": 42,
+       "championRows": 69
+      },
+      {
+       "slug": "marksmage",
+       "rowsOnRoute": 128,
+       "championRows": 218
+      },
+      {
+       "slug": "upgrade-sheen",
+       "rowsOnRoute": 38,
+       "championRows": 66
+      },
+      {
+       "slug": "phenomenal-evil",
+       "rowsOnRoute": 100,
+       "championRows": 192
+      }
+     ],
+     "routing": [
+      {
+       "slug": "warlock-juicebox",
+       "rows": 173,
+       "championRows": 403,
+       "runnerUpRows": 184,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "upgrade-stormsurge",
+       "rows": 137,
+       "championRows": 165,
+       "runnerUpRows": 16,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "marksmage",
+       "rows": 128,
+       "championRows": 218,
+       "runnerUpRows": 64,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "phenomenal-evil",
+       "rows": 100,
+       "championRows": 192,
+       "runnerUpRows": 71,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "jeweled-gauntlet",
+       "rows": 91,
+       "championRows": 190,
+       "runnerUpRows": 78,
+       "runnerUpRouteId": 1
+      }
+     ]
+    }
+   ]
+  },
+  "sylas": {
+   "totalRows": 3060,
+   "eligibleRows": 2942,
+   "routedRows": 1787,
+   "otherBuildsRows": 1155,
+   "fewItemsRows": 118,
+   "routes": [
+    {
+     "id": 1,
+     "rows": 1154,
+     "coreItems": [
+      {
+       "id": "6657",
+       "rowsOnRoute": 1154,
+       "shareOnRoute": 1.0
+      },
+      {
+       "id": "4633",
+       "rowsOnRoute": 1154,
+       "shareOnRoute": 1.0
+      }
+     ],
+     "augments": [
+      {
+       "slug": "mind-to-matter",
+       "rowsOnRoute": 40,
+       "championRows": 68
+      },
+      {
+       "slug": "blue-barrier",
+       "rowsOnRoute": 68,
+       "championRows": 128
+      },
+      {
+       "slug": "titans-resolve",
+       "rowsOnRoute": 49,
+       "championRows": 97
+      },
+      {
+       "slug": "infinite-recursion",
+       "rowsOnRoute": 55,
+       "championRows": 111
+      }
+     ],
+     "routing": [
+      {
+       "slug": "goredrink",
+       "rows": 129,
+       "championRows": 265,
+       "runnerUpRows": 52,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "lich-brain",
+       "rows": 92,
+       "championRows": 193,
+       "runnerUpRows": 33,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "swift-and-safe",
+       "rows": 92,
+       "championRows": 198,
+       "runnerUpRows": 40,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "phenomenal-evil",
+       "rows": 80,
+       "championRows": 175,
+       "runnerUpRows": 31,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "sap-magic",
+       "rows": 72,
+       "championRows": 152,
+       "runnerUpRows": 28,
+       "runnerUpRouteId": 2
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "rows": 633,
+     "coreItems": [
+      {
+       "id": "3089",
+       "rowsOnRoute": 633,
+       "shareOnRoute": 1.0
+      },
+      {
+       "id": "4645",
+       "rowsOnRoute": 633,
+       "shareOnRoute": 1.0
+      }
+     ],
+     "augments": [
+      {
+       "slug": "tooth-fairy",
+       "rowsOnRoute": 49,
+       "championRows": 143
+      },
+      {
+       "slug": "eureka",
+       "rowsOnRoute": 77,
+       "championRows": 238
+      },
+      {
+       "slug": "upgrade-stormsurge",
+       "rowsOnRoute": 54,
+       "championRows": 173
+      },
+      {
+       "slug": "back-to-basics",
+       "rowsOnRoute": 44,
+       "championRows": 142
+      },
+      {
+       "slug": "marksmage",
+       "rowsOnRoute": 126,
+       "championRows": 428
+      },
+      {
+       "slug": "triggered-inferno",
+       "rowsOnRoute": 35,
+       "championRows": 123
+      },
+      {
+       "slug": "overloaded",
+       "rowsOnRoute": 36,
+       "championRows": 131
+      },
+      {
+       "slug": "spin-to-win",
+       "rowsOnRoute": 39,
+       "championRows": 142
+      }
+     ],
+     "routing": [
+      {
+       "slug": "marksmage",
+       "rows": 126,
+       "championRows": 428,
+       "runnerUpRows": 149,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "eureka",
+       "rows": 77,
+       "championRows": 238,
+       "runnerUpRows": 95,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "upgrade-stormsurge",
+       "rows": 54,
+       "championRows": 173,
+       "runnerUpRows": 42,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "jeweled-gauntlet",
+       "rows": 53,
+       "championRows": 207,
+       "runnerUpRows": 78,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "tooth-fairy",
+       "rows": 49,
+       "championRows": 143,
+       "runnerUpRows": 42,
+       "runnerUpRouteId": 1
+      }
+     ]
+    }
+   ]
+  },
+  "sivir": {
+   "totalRows": 3053,
+   "eligibleRows": 2943,
+   "routedRows": 2262,
+   "otherBuildsRows": 681,
+   "fewItemsRows": 110,
+   "routes": [
+    {
+     "id": 1,
+     "rows": 2051,
+     "coreItems": [
+      {
+       "id": "3031",
+       "rowsOnRoute": 1892,
+       "shareOnRoute": 0.9225
+      },
+      {
+       "id": "3032",
+       "rowsOnRoute": 1550,
+       "shareOnRoute": 0.7557
+      },
+      {
+       "id": "6675",
+       "rowsOnRoute": 1540,
+       "shareOnRoute": 0.7509
+      }
+     ],
+     "augments": [],
+     "routing": [
+      {
+       "slug": "upgrade-infinity-edge",
+       "rows": 395,
+       "championRows": 483,
+       "runnerUpRows": 21,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "heavy-is-the-crown",
+       "rows": 29,
+       "championRows": 36,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      },
+      {
+       "slug": "pandorasbox",
+       "rows": 27,
+       "championRows": 32,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "rows": 211,
+     "coreItems": [
+      {
+       "id": "3087",
+       "rowsOnRoute": 211,
+       "shareOnRoute": 1.0
+      },
+      {
+       "id": "3036",
+       "rowsOnRoute": 211,
+       "shareOnRoute": 1.0
+      }
+     ],
+     "augments": [],
+     "routing": [
+      {
+       "slug": "vulnerability",
+       "rows": 19,
+       "championRows": 202,
+       "runnerUpRows": 123,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "bees",
+       "rows": 15,
+       "championRows": 164,
+       "runnerUpRows": 107,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "crimson-cobalt",
+       "rows": 15,
+       "championRows": 134,
+       "runnerUpRows": 84,
+       "runnerUpRouteId": 1
+      }
+     ]
+    }
+   ]
+  },
+  "gangplank": {
+   "totalRows": 2966,
+   "eligibleRows": 2844,
+   "routedRows": 2645,
+   "otherBuildsRows": 199,
+   "fewItemsRows": 122,
+   "routes": [
+    {
+     "id": 1,
+     "rows": 2352,
+     "coreItems": [
+      {
+       "id": "3031",
+       "rowsOnRoute": 2186,
+       "shareOnRoute": 0.9294
+      },
+      {
+       "id": "6676",
+       "rowsOnRoute": 1985,
+       "shareOnRoute": 0.844
+      },
+      {
+       "id": "3508",
+       "rowsOnRoute": 1834,
+       "shareOnRoute": 0.7798
+      },
+      {
+       "id": "3036",
+       "rowsOnRoute": 1480,
+       "shareOnRoute": 0.6293
+      }
+     ],
+     "augments": [],
+     "routing": [
+      {
+       "slug": "upgrade-infinity-edge",
+       "rows": 454,
+       "championRows": 475,
+       "runnerUpRows": 9,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "back-to-basics",
+       "rows": 262,
+       "championRows": 265,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      },
+      {
+       "slug": "clown-college",
+       "rows": 183,
+       "championRows": 188,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      },
+      {
+       "slug": "siphon",
+       "rows": 171,
+       "championRows": 179,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      },
+      {
+       "slug": "bread-and-cheese",
+       "rows": 170,
+       "championRows": 175,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "rows": 293,
+     "coreItems": [
+      {
+       "id": "3118",
+       "rowsOnRoute": 283,
+       "shareOnRoute": 0.9659
+      },
+      {
+       "id": "3089",
+       "rowsOnRoute": 229,
+       "shareOnRoute": 0.7816
+      },
+      {
+       "id": "4645",
+       "rowsOnRoute": 188,
+       "shareOnRoute": 0.6416
+      }
+     ],
+     "augments": [
+      {
+       "slug": "eureka",
+       "rowsOnRoute": 46,
+       "championRows": 68
+      },
+      {
+       "slug": "purist-caster",
+       "rowsOnRoute": 36,
+       "championRows": 111
+      },
+      {
+       "slug": "its-killing-time",
+       "rowsOnRoute": 36,
+       "championRows": 114
+      },
+      {
+       "slug": "arcane-axiom",
+       "rowsOnRoute": 41,
+       "championRows": 135
+      },
+      {
+       "slug": "ultimate-recursion",
+       "rowsOnRoute": 42,
+       "championRows": 145
+      },
+      {
+       "slug": "ultimate-revolution",
+       "rowsOnRoute": 43,
+       "championRows": 158
+      },
+      {
+       "slug": "shrink-engine",
+       "rowsOnRoute": 39,
+       "championRows": 153
+      },
+      {
+       "slug": "zealot",
+       "rowsOnRoute": 30,
+       "championRows": 121
+      }
+     ],
+     "routing": [
+      {
+       "slug": "jeweled-bracelet",
+       "rows": 117,
+       "championRows": 562,
+       "runnerUpRows": 387,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "jeweled-gauntlet",
+       "rows": 64,
+       "championRows": 367,
+       "runnerUpRows": 270,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "vulnerability",
+       "rows": 62,
+       "championRows": 459,
+       "runnerUpRows": 367,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "eureka",
+       "rows": 46,
+       "championRows": 68,
+       "runnerUpRows": 12,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "ultimate-revolution",
+       "rows": 43,
+       "championRows": 158,
+       "runnerUpRows": 93,
+       "runnerUpRouteId": 1
+      }
+     ]
+    }
+   ]
+  },
+  "galio": {
+   "totalRows": 2848,
+   "eligibleRows": 2741,
+   "routedRows": 2120,
+   "otherBuildsRows": 621,
+   "fewItemsRows": 107,
+   "routes": [
+    {
+     "id": 1,
+     "rows": 1987,
+     "coreItems": [
+      {
+       "id": "3084",
+       "rowsOnRoute": 1837,
+       "shareOnRoute": 0.9245
+      },
+      {
+       "id": "3075",
+       "rowsOnRoute": 1256,
+       "shareOnRoute": 0.6321
+      },
+      {
+       "id": "2502",
+       "rowsOnRoute": 1238,
+       "shareOnRoute": 0.623
+      },
+      {
+       "id": "6664",
+       "rowsOnRoute": 1017,
+       "shareOnRoute": 0.5118
+      }
+     ],
+     "augments": [],
+     "routing": [
+      {
+       "slug": "heavy-hitter",
+       "rows": 245,
+       "championRows": 291,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      },
+      {
+       "slug": "quest-steel-your-heart",
+       "rows": 245,
+       "championRows": 285,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      },
+      {
+       "slug": "celestial-body",
+       "rows": 228,
+       "championRows": 268,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      },
+      {
+       "slug": "dawnbringers-resolve",
+       "rows": 181,
+       "championRows": 205,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      },
+      {
+       "slug": "sap-magic",
+       "rows": 156,
+       "championRows": 186,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "rows": 133,
+     "coreItems": [
+      {
+       "id": "4645",
+       "rowsOnRoute": 117,
+       "shareOnRoute": 0.8797
+      },
+      {
+       "id": "3089",
+       "rowsOnRoute": 111,
+       "shareOnRoute": 0.8346
+      },
+      {
+       "id": "4646",
+       "rowsOnRoute": 94,
+       "shareOnRoute": 0.7068
+      }
+     ],
+     "augments": [
+      {
+       "slug": "upgrade-stormsurge",
+       "rowsOnRoute": 33,
+       "championRows": 63
+      }
+     ],
+     "routing": [
+      {
+       "slug": "upgrade-stormsurge",
+       "rows": 33,
+       "championRows": 63,
+       "runnerUpRows": 15,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "marksmage",
+       "rows": 20,
+       "championRows": 56,
+       "runnerUpRows": 18,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "eureka",
+       "rows": 18,
+       "championRows": 68,
+       "runnerUpRows": 24,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "jeweled-gauntlet",
+       "rows": 16,
+       "championRows": 67,
+       "runnerUpRows": 30,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "warlock-juicebox",
+       "rows": 16,
+       "championRows": 76,
+       "runnerUpRows": 38,
+       "runnerUpRouteId": 1
+      }
+     ]
+    }
+   ]
+  },
+  "trundle": {
+   "totalRows": 2842,
+   "eligibleRows": 2706,
+   "routedRows": 1796,
+   "otherBuildsRows": 910,
+   "fewItemsRows": 136,
+   "routes": [
+    {
+     "id": 1,
+     "rows": 1228,
+     "coreItems": [
+      {
+       "id": "3084",
+       "rowsOnRoute": 990,
+       "shareOnRoute": 0.8062
+      },
+      {
+       "id": "3153",
+       "rowsOnRoute": 974,
+       "shareOnRoute": 0.7932
+      },
+      {
+       "id": "3065",
+       "rowsOnRoute": 940,
+       "shareOnRoute": 0.7655
+      }
+     ],
+     "augments": [
+      {
+       "slug": "pressure-cooker",
+       "rowsOnRoute": 37,
+       "championRows": 56
+      },
+      {
+       "slug": "quest-steel-your-heart",
+       "rowsOnRoute": 93,
+       "championRows": 144
+      },
+      {
+       "slug": "heavy-hitter",
+       "rowsOnRoute": 118,
+       "championRows": 188
+      },
+      {
+       "slug": "firebrand",
+       "rowsOnRoute": 42,
+       "championRows": 67
+      },
+      {
+       "slug": "titans-resolve",
+       "rowsOnRoute": 58,
+       "championRows": 93
+      },
+      {
+       "slug": "endless-decimation",
+       "rowsOnRoute": 75,
+       "championRows": 125
+      },
+      {
+       "slug": "final-form",
+       "rowsOnRoute": 55,
+       "championRows": 92
+      },
+      {
+       "slug": "circle-of-death",
+       "rowsOnRoute": 57,
+       "championRows": 96
+      }
+     ],
+     "routing": [
+      {
+       "slug": "still-here",
+       "rows": 236,
+       "championRows": 398,
+       "runnerUpRows": 20,
+       "runnerUpRouteId": 4
+      },
+      {
+       "slug": "crimson-cobalt",
+       "rows": 120,
+       "championRows": 226,
+       "runnerUpRows": 9,
+       "runnerUpRouteId": 4
+      },
+      {
+       "slug": "titans-resolve",
+       "rows": 58,
+       "championRows": 93,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      },
+      {
+       "slug": "dual-wield",
+       "rows": 52,
+       "championRows": 93,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      },
+      {
+       "slug": "bread-and-butter",
+       "rows": 40,
+       "championRows": 72,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "rows": 321,
+     "coreItems": [
+      {
+       "id": "6653",
+       "rowsOnRoute": 290,
+       "shareOnRoute": 0.9034
+      },
+      {
+       "id": "4005",
+       "rowsOnRoute": 262,
+       "shareOnRoute": 0.8162
+      },
+      {
+       "id": "2503",
+       "rowsOnRoute": 227,
+       "shareOnRoute": 0.7072
+      }
+     ],
+     "augments": [
+      {
+       "slug": "terraind",
+       "rowsOnRoute": 231,
+       "championRows": 390
+      },
+      {
+       "slug": "ravenous-bind",
+       "rowsOnRoute": 61,
+       "championRows": 239
+      }
+     ],
+     "routing": [
+      {
+       "slug": "terraind",
+       "rows": 231,
+       "championRows": 390,
+       "runnerUpRows": 79,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "ravenous-bind",
+       "rows": 61,
+       "championRows": 239,
+       "runnerUpRows": 99,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "bread-and-cheese",
+       "rows": 28,
+       "championRows": 78,
+       "runnerUpRows": 13,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "erosion",
+       "rows": 28,
+       "championRows": 69,
+       "runnerUpRows": 23,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "recursion",
+       "rows": 28,
+       "championRows": 123,
+       "runnerUpRows": 42,
+       "runnerUpRouteId": 1
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "rows": 124,
+     "coreItems": [
+      {
+       "id": "6333",
+       "rowsOnRoute": 124,
+       "shareOnRoute": 1.0
+      },
+      {
+       "id": "3153",
+       "rowsOnRoute": 124,
+       "shareOnRoute": 1.0
+      }
+     ],
+     "augments": [
+      {
+       "slug": "upgrade-deaths-dance",
+       "rowsOnRoute": 50,
+       "championRows": 108
+      }
+     ],
+     "routing": [
+      {
+       "slug": "upgrade-deaths-dance",
+       "rows": 50,
+       "championRows": 108,
+       "runnerUpRows": 5,
+       "runnerUpRouteId": 4
+      },
+      {
+       "slug": "siphon",
+       "rows": 18,
+       "championRows": 271,
+       "runnerUpRows": 15,
+       "runnerUpRouteId": 4
+      },
+      {
+       "slug": "mystic-punch",
+       "rows": 16,
+       "championRows": 203,
+       "runnerUpRows": 110,
+       "runnerUpRouteId": 1
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "rows": 123,
+     "coreItems": [
+      {
+       "id": "2501",
+       "rowsOnRoute": 123,
+       "shareOnRoute": 1.0
+      },
+      {
+       "id": "3084",
+       "rowsOnRoute": 123,
+       "shareOnRoute": 1.0
+      }
+     ],
+     "augments": [],
+     "routing": [
+      {
+       "slug": "goliath",
+       "rows": 21,
+       "championRows": 222,
+       "runnerUpRows": 123,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "quest-steel-your-heart",
+       "rows": 19,
+       "championRows": 144,
+       "runnerUpRows": 93,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "heavy-hitter",
+       "rows": 18,
+       "championRows": 188,
+       "runnerUpRows": 118,
+       "runnerUpRouteId": 1
+      }
+     ]
+    }
+   ]
+  },
+  "viktor": {
+   "totalRows": 2826,
+   "eligibleRows": 2698,
+   "routedRows": 2261,
+   "otherBuildsRows": 437,
+   "fewItemsRows": 128,
+   "routes": [
+    {
+     "id": 1,
+     "rows": 1422,
+     "coreItems": [
+      {
+       "id": "4645",
+       "rowsOnRoute": 1280,
+       "shareOnRoute": 0.9001
+      },
+      {
+       "id": "6655",
+       "rowsOnRoute": 1173,
+       "shareOnRoute": 0.8249
+      },
+      {
+       "id": "3089",
+       "rowsOnRoute": 1078,
+       "shareOnRoute": 0.7581
+      }
+     ],
+     "augments": [
+      {
+       "slug": "ominous-pact",
+       "rowsOnRoute": 40,
+       "championRows": 57
+      },
+      {
+       "slug": "transmute-chaos",
+       "rowsOnRoute": 50,
+       "championRows": 74
+      },
+      {
+       "slug": "pursuit-of-haste",
+       "rowsOnRoute": 78,
+       "championRows": 117
+      }
+     ],
+     "routing": [
+      {
+       "slug": "one-hit-wonder",
+       "rows": 82,
+       "championRows": 129,
+       "runnerUpRows": 8,
+       "runnerUpRouteId": 3
+      },
+      {
+       "slug": "pursuit-of-haste",
+       "rows": 78,
+       "championRows": 117,
+       "runnerUpRows": 8,
+       "runnerUpRouteId": 3
+      },
+      {
+       "slug": "ultimate-awakening",
+       "rows": 70,
+       "championRows": 112,
+       "runnerUpRows": 8,
+       "runnerUpRouteId": 3
+      },
+      {
+       "slug": "pursuit-of-power",
+       "rows": 67,
+       "championRows": 108,
+       "runnerUpRows": 24,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "quest-urfs-champion",
+       "rows": 41,
+       "championRows": 66,
+       "runnerUpRows": 11,
+       "runnerUpRouteId": 2
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "rows": 604,
+     "coreItems": [
+      {
+       "id": "2503",
+       "rowsOnRoute": 604,
+       "shareOnRoute": 1.0
+      },
+      {
+       "id": "6653",
+       "rowsOnRoute": 604,
+       "shareOnRoute": 1.0
+      }
+     ],
+     "augments": [
+      {
+       "slug": "infernal-conduit",
+       "rowsOnRoute": 92,
+       "championRows": 176
+      },
+      {
+       "slug": "forged-by-the-master",
+       "rowsOnRoute": 35,
+       "championRows": 104
+      },
+      {
+       "slug": "warlock-juicebox",
+       "rowsOnRoute": 110,
+       "championRows": 342
+      },
+      {
+       "slug": "giant-slayer",
+       "rowsOnRoute": 35,
+       "championRows": 111
+      },
+      {
+       "slug": "from-beginning-to-end",
+       "rowsOnRoute": 33,
+       "championRows": 106
+      },
+      {
+       "slug": "takeem-down-down-down",
+       "rowsOnRoute": 36,
+       "championRows": 126
+      }
+     ],
+     "routing": [
+      {
+       "slug": "warlock-juicebox",
+       "rows": 110,
+       "championRows": 342,
+       "runnerUpRows": 36,
+       "runnerUpRouteId": 3
+      },
+      {
+       "slug": "infernal-conduit",
+       "rows": 92,
+       "championRows": 176,
+       "runnerUpRows": 17,
+       "runnerUpRouteId": 3
+      },
+      {
+       "slug": "magic-missile",
+       "rows": 79,
+       "championRows": 299,
+       "runnerUpRows": 160,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "shrink-engine",
+       "rows": 45,
+       "championRows": 172,
+       "runnerUpRows": 92,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "takeem-down-down-down",
+       "rows": 36,
+       "championRows": 126,
+       "runnerUpRows": 67,
+       "runnerUpRouteId": 1
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "rows": 235,
+     "coreItems": [
+      {
+       "id": "6657",
+       "rowsOnRoute": 235,
+       "shareOnRoute": 1.0
+      },
+      {
+       "id": "3089",
+       "rowsOnRoute": 235,
+       "shareOnRoute": 1.0
+      }
+     ],
+     "augments": [
+      {
+       "slug": "no-mana-no-problem",
+       "rowsOnRoute": 48,
+       "championRows": 185
+      },
+      {
+       "slug": "phenomenal-evil",
+       "rowsOnRoute": 38,
+       "championRows": 306
+      }
+     ],
+     "routing": [
+      {
+       "slug": "no-mana-no-problem",
+       "rows": 48,
+       "championRows": 185,
+       "runnerUpRows": 84,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "phenomenal-evil",
+       "rows": 38,
+       "championRows": 306,
+       "runnerUpRows": 78,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "big-brain",
+       "rows": 18,
+       "championRows": 132,
+       "runnerUpRows": 34,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "goredrink",
+       "rows": 18,
+       "championRows": 124,
+       "runnerUpRows": 34,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "blue-barrier",
+       "rows": 16,
+       "championRows": 148,
+       "runnerUpRows": 78,
+       "runnerUpRouteId": 1
+      }
+     ]
+    }
+   ]
+  },
+  "pantheon": {
+   "totalRows": 2709,
+   "eligibleRows": 2612,
+   "routedRows": 1570,
+   "otherBuildsRows": 1042,
+   "fewItemsRows": 97,
+   "routes": [
+    {
+     "id": 1,
+     "rows": 769,
+     "coreItems": [
+      {
+       "id": "6333",
+       "rowsOnRoute": 769,
+       "shareOnRoute": 1.0
+      },
+      {
+       "id": "6692",
+       "rowsOnRoute": 769,
+       "shareOnRoute": 1.0
+      }
+     ],
+     "augments": [
+      {
+       "slug": "upgrade-deaths-dance",
+       "rowsOnRoute": 129,
+       "championRows": 275
+      },
+      {
+       "slug": "symphony-of-war",
+       "rowsOnRoute": 33,
+       "championRows": 71
+      },
+      {
+       "slug": "upgrade-sundered-sky",
+       "rowsOnRoute": 53,
+       "championRows": 120
+      },
+      {
+       "slug": "dawnbringers-resolve",
+       "rowsOnRoute": 43,
+       "championRows": 106
+      },
+      {
+       "slug": "goredrink",
+       "rowsOnRoute": 43,
+       "championRows": 109
+      }
+     ],
+     "routing": [
+      {
+       "slug": "upgrade-deaths-dance",
+       "rows": 129,
+       "championRows": 275,
+       "runnerUpRows": 56,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "ravenous-bind",
+       "rows": 101,
+       "championRows": 280,
+       "runnerUpRows": 12,
+       "runnerUpRouteId": 3
+      },
+      {
+       "slug": "endless-decimation",
+       "rows": 59,
+       "championRows": 165,
+       "runnerUpRows": 7,
+       "runnerUpRouteId": 3
+      },
+      {
+       "slug": "takeem-down-down-down",
+       "rows": 59,
+       "championRows": 169,
+       "runnerUpRows": 44,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "upgrade-sundered-sky",
+       "rows": 53,
+       "championRows": 120,
+       "runnerUpRows": 16,
+       "runnerUpRouteId": 2
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "rows": 692,
+     "coreItems": [
+      {
+       "id": "6676",
+       "rowsOnRoute": 692,
+       "shareOnRoute": 1.0
+      },
+      {
+       "id": "126697",
+       "rowsOnRoute": 692,
+       "shareOnRoute": 1.0
+      }
+     ],
+     "augments": [
+      {
+       "slug": "upgrade-collector",
+       "rowsOnRoute": 88,
+       "championRows": 161
+      },
+      {
+       "slug": "nightstalking",
+       "rowsOnRoute": 40,
+       "championRows": 88
+      },
+      {
+       "slug": "from-beginning-to-end",
+       "rowsOnRoute": 41,
+       "championRows": 93
+      },
+      {
+       "slug": "tooth-fairy",
+       "rowsOnRoute": 68,
+       "championRows": 161
+      },
+      {
+       "slug": "gift-of-the-drowned",
+       "rowsOnRoute": 41,
+       "championRows": 110
+      },
+      {
+       "slug": "thread-the-needle",
+       "rowsOnRoute": 65,
+       "championRows": 176
+      },
+      {
+       "slug": "transmute-prismatic",
+       "rowsOnRoute": 60,
+       "championRows": 165
+      },
+      {
+       "slug": "jeweled-gauntlet",
+       "rowsOnRoute": 69,
+       "championRows": 191
+      }
+     ],
+     "routing": [
+      {
+       "slug": "upgrade-collector",
+       "rows": 88,
+       "championRows": 161,
+       "runnerUpRows": 25,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "jeweled-gauntlet",
+       "rows": 69,
+       "championRows": 191,
+       "runnerUpRows": 43,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "tooth-fairy",
+       "rows": 68,
+       "championRows": 161,
+       "runnerUpRows": 33,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "thread-the-needle",
+       "rows": 65,
+       "championRows": 176,
+       "runnerUpRows": 50,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "the-boom-and-the-bass",
+       "rows": 63,
+       "championRows": 178,
+       "runnerUpRows": 48,
+       "runnerUpRouteId": 1
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "rows": 109,
+     "coreItems": [
+      {
+       "id": "2501",
+       "rowsOnRoute": 109,
+       "shareOnRoute": 1.0
+      },
+      {
+       "id": "3084",
+       "rowsOnRoute": 109,
+       "shareOnRoute": 1.0
+      }
+     ],
+     "augments": [],
+     "routing": [
+      {
+       "slug": "quest-steel-your-heart",
+       "rows": 26,
+       "championRows": 74,
+       "runnerUpRows": 6,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "tank-engine",
+       "rows": 17,
+       "championRows": 124,
+       "runnerUpRows": 42,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "goliath",
+       "rows": 16,
+       "championRows": 221,
+       "runnerUpRows": 77,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "heavy-hitter",
+       "rows": 16,
+       "championRows": 117,
+       "runnerUpRows": 32,
+       "runnerUpRouteId": 1
+      }
+     ]
+    }
+   ]
+  },
+  "alistar": {
+   "totalRows": 2707,
+   "eligibleRows": 2585,
+   "routedRows": 2181,
+   "otherBuildsRows": 404,
+   "fewItemsRows": 122,
+   "routes": [
+    {
+     "id": 1,
+     "rows": 1906,
+     "coreItems": [
+      {
+       "id": "3084",
+       "rowsOnRoute": 1808,
+       "shareOnRoute": 0.9486
+      },
+      {
+       "id": "2502",
+       "rowsOnRoute": 1181,
+       "shareOnRoute": 0.6196
+      },
+      {
+       "id": "3075",
+       "rowsOnRoute": 1100,
+       "shareOnRoute": 0.5771
+      },
+      {
+       "id": "3083",
+       "rowsOnRoute": 1011,
+       "shareOnRoute": 0.5304
+      }
+     ],
+     "augments": [
+      {
+       "slug": "quest-steel-your-heart",
+       "rowsOnRoute": 231,
+       "championRows": 250
+      }
+     ],
+     "routing": [
+      {
+       "slug": "tank-engine",
+       "rows": 307,
+       "championRows": 342,
+       "runnerUpRows": 5,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "quest-steel-your-heart",
+       "rows": 231,
+       "championRows": 250,
+       "runnerUpRows": 7,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "heavy-hitter",
+       "rows": 178,
+       "championRows": 200,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      },
+      {
+       "slug": "fortified",
+       "rows": 175,
+       "championRows": 202,
+       "runnerUpRows": 5,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "celestial-body",
+       "rows": 170,
+       "championRows": 199,
+       "runnerUpRows": 5,
+       "runnerUpRouteId": 2
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "rows": 275,
+     "coreItems": [
+      {
+       "id": "4645",
+       "rowsOnRoute": 230,
+       "shareOnRoute": 0.8364
+      },
+      {
+       "id": "4646",
+       "rowsOnRoute": 215,
+       "shareOnRoute": 0.7818
+      },
+      {
+       "id": "3089",
+       "rowsOnRoute": 197,
+       "shareOnRoute": 0.7164
+      },
+      {
+       "id": "6655",
+       "rowsOnRoute": 155,
+       "shareOnRoute": 0.5636
+      }
+     ],
+     "augments": [
+      {
+       "slug": "upgrade-stormsurge",
+       "rowsOnRoute": 44,
+       "championRows": 54
+      },
+      {
+       "slug": "eureka",
+       "rowsOnRoute": 33,
+       "championRows": 58
+      },
+      {
+       "slug": "recursion",
+       "rowsOnRoute": 41,
+       "championRows": 178
+      },
+      {
+       "slug": "cruelty",
+       "rowsOnRoute": 34,
+       "championRows": 225
+      },
+      {
+       "slug": "chain-reaction",
+       "rowsOnRoute": 32,
+       "championRows": 233
+      }
+     ],
+     "routing": [
+      {
+       "slug": "upgrade-stormsurge",
+       "rows": 44,
+       "championRows": 54,
+       "runnerUpRows": 8,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "recursion",
+       "rows": 41,
+       "championRows": 178,
+       "runnerUpRows": 118,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "cruelty",
+       "rows": 34,
+       "championRows": 225,
+       "runnerUpRows": 154,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "eureka",
+       "rows": 33,
+       "championRows": 58,
+       "runnerUpRows": 14,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "chain-reaction",
+       "rows": 32,
+       "championRows": 233,
+       "runnerUpRows": 162,
+       "runnerUpRouteId": 1
+      }
+     ]
+    }
+   ]
+  },
+  "singed": {
+   "totalRows": 2654,
+   "eligibleRows": 2557,
+   "routedRows": 1695,
+   "otherBuildsRows": 862,
+   "fewItemsRows": 97,
+   "routes": [
+    {
+     "id": 1,
+     "rows": 1537,
+     "coreItems": [
+      {
+       "id": "3116",
+       "rowsOnRoute": 1537,
+       "shareOnRoute": 1.0
+      },
+      {
+       "id": "6653",
+       "rowsOnRoute": 1537,
+       "shareOnRoute": 1.0
+      }
+     ],
+     "augments": [
+      {
+       "slug": "bees",
+       "rowsOnRoute": 102,
+       "championRows": 132
+      },
+      {
+       "slug": "nightstalking",
+       "rowsOnRoute": 38,
+       "championRows": 50
+      }
+     ],
+     "routing": [
+      {
+       "slug": "ice-cold",
+       "rows": 141,
+       "championRows": 195,
+       "runnerUpRows": 8,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "bees",
+       "rows": 102,
+       "championRows": 132,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      },
+      {
+       "slug": "kill-secured",
+       "rows": 67,
+       "championRows": 94,
+       "runnerUpRows": 5,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "bread-and-cheese",
+       "rows": 43,
+       "championRows": 60,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      },
+      {
+       "slug": "recursion",
+       "rows": 43,
+       "championRows": 60,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "rows": 158,
+     "coreItems": [
+      {
+       "id": "3084",
+       "rowsOnRoute": 158,
+       "shareOnRoute": 1.0
+      },
+      {
+       "id": "4633",
+       "rowsOnRoute": 158,
+       "shareOnRoute": 1.0
+      }
+     ],
+     "augments": [
+      {
+       "slug": "quest-steel-your-heart",
+       "rowsOnRoute": 41,
+       "championRows": 138
+      },
+      {
+       "slug": "ethereal-weapon",
+       "rowsOnRoute": 51,
+       "championRows": 223
+      }
+     ],
+     "routing": [
+      {
+       "slug": "ethereal-weapon",
+       "rows": 51,
+       "championRows": 223,
+       "runnerUpRows": 97,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "quest-steel-your-heart",
+       "rows": 41,
+       "championRows": 138,
+       "runnerUpRows": 45,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "tank-engine",
+       "rows": 24,
+       "championRows": 252,
+       "runnerUpRows": 143,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "lich-brain",
+       "rows": 18,
+       "championRows": 136,
+       "runnerUpRows": 73,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "goliath",
+       "rows": 16,
+       "championRows": 193,
+       "runnerUpRows": 99,
+       "runnerUpRouteId": 1
+      }
+     ]
+    }
+   ]
+  },
+  "jarvaniv": {
+   "totalRows": 2648,
+   "eligibleRows": 2560,
+   "routedRows": 1823,
+   "otherBuildsRows": 737,
+   "fewItemsRows": 88,
+   "routes": [
+    {
+     "id": 1,
+     "rows": 828,
+     "coreItems": [
+      {
+       "id": "6676",
+       "rowsOnRoute": 746,
+       "shareOnRoute": 0.901
+      },
+      {
+       "id": "126697",
+       "rowsOnRoute": 697,
+       "shareOnRoute": 0.8418
+      },
+      {
+       "id": "6696",
+       "rowsOnRoute": 654,
+       "shareOnRoute": 0.7899
+      }
+     ],
+     "augments": [
+      {
+       "slug": "upgrade-collector",
+       "rowsOnRoute": 81,
+       "championRows": 121
+      },
+      {
+       "slug": "tooth-fairy",
+       "rowsOnRoute": 66,
+       "championRows": 113
+      },
+      {
+       "slug": "escapade",
+       "rowsOnRoute": 50,
+       "championRows": 87
+      },
+      {
+       "slug": "arcane-axiom",
+       "rowsOnRoute": 71,
+       "championRows": 124
+      },
+      {
+       "slug": "jeweled-gauntlet",
+       "rowsOnRoute": 88,
+       "championRows": 155
+      },
+      {
+       "slug": "jeweled-bracelet",
+       "rowsOnRoute": 191,
+       "championRows": 338
+      },
+      {
+       "slug": "clown-college",
+       "rowsOnRoute": 97,
+       "championRows": 175
+      },
+      {
+       "slug": "its-killing-time",
+       "rowsOnRoute": 50,
+       "championRows": 93
+      }
+     ],
+     "routing": [
+      {
+       "slug": "jeweled-bracelet",
+       "rows": 191,
+       "championRows": 338,
+       "runnerUpRows": 67,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "blunt-force",
+       "rows": 106,
+       "championRows": 223,
+       "runnerUpRows": 17,
+       "runnerUpRouteId": 3
+      },
+      {
+       "slug": "clown-college",
+       "rows": 97,
+       "championRows": 175,
+       "runnerUpRows": 15,
+       "runnerUpRouteId": 4
+      },
+      {
+       "slug": "jeweled-gauntlet",
+       "rows": 88,
+       "championRows": 155,
+       "runnerUpRows": 12,
+       "runnerUpRouteId": 4
+      },
+      {
+       "slug": "upgrade-collector",
+       "rows": 81,
+       "championRows": 121,
+       "runnerUpRows": 9,
+       "runnerUpRouteId": 4
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "rows": 582,
+     "coreItems": [
+      {
+       "id": "6610",
+       "rowsOnRoute": 521,
+       "shareOnRoute": 0.8952
+      },
+      {
+       "id": "6333",
+       "rowsOnRoute": 475,
+       "shareOnRoute": 0.8162
+      },
+      {
+       "id": "6692",
+       "rowsOnRoute": 438,
+       "shareOnRoute": 0.7526
+      }
+     ],
+     "augments": [
+      {
+       "slug": "upgrade-sundered-sky",
+       "rowsOnRoute": 48,
+       "championRows": 75
+      },
+      {
+       "slug": "upgrade-deaths-dance",
+       "rowsOnRoute": 63,
+       "championRows": 165
+      },
+      {
+       "slug": "ravenous-bind",
+       "rowsOnRoute": 57,
+       "championRows": 159
+      },
+      {
+       "slug": "endless-decimation",
+       "rowsOnRoute": 48,
+       "championRows": 135
+      },
+      {
+       "slug": "final-form",
+       "rowsOnRoute": 35,
+       "championRows": 105
+      },
+      {
+       "slug": "sap-magic",
+       "rowsOnRoute": 42,
+       "championRows": 144
+      }
+     ],
+     "routing": [
+      {
+       "slug": "upgrade-sundered-sky",
+       "rows": 48,
+       "championRows": 75,
+       "runnerUpRows": 9,
+       "runnerUpRouteId": 3
+      },
+      {
+       "slug": "final-form",
+       "rows": 35,
+       "championRows": 105,
+       "runnerUpRows": 10,
+       "runnerUpRouteId": 4
+      },
+      {
+       "slug": "forged-by-the-master",
+       "rows": 27,
+       "championRows": 79,
+       "runnerUpRows": 23,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "triggered-inferno",
+       "rows": 27,
+       "championRows": 78,
+       "runnerUpRows": 5,
+       "runnerUpRouteId": 3
+      },
+      {
+       "slug": "fortified",
+       "rows": 24,
+       "championRows": 81,
+       "runnerUpRows": 6,
+       "runnerUpRouteId": 3
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "rows": 216,
+     "coreItems": [
+      {
+       "id": "3084",
+       "rowsOnRoute": 216,
+       "shareOnRoute": 1.0
+      },
+      {
+       "id": "6610",
+       "rowsOnRoute": 216,
+       "shareOnRoute": 1.0
+      }
+     ],
+     "augments": [
+      {
+       "slug": "quest-steel-your-heart",
+       "rowsOnRoute": 48,
+       "championRows": 127
+      },
+      {
+       "slug": "heavy-hitter",
+       "rowsOnRoute": 34,
+       "championRows": 169
+      },
+      {
+       "slug": "steadfaster-presence",
+       "rowsOnRoute": 32,
+       "championRows": 165
+      }
+     ],
+     "routing": [
+      {
+       "slug": "quest-steel-your-heart",
+       "rows": 48,
+       "championRows": 127,
+       "runnerUpRows": 5,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "heavy-hitter",
+       "rows": 34,
+       "championRows": 169,
+       "runnerUpRows": 39,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "steadfaster-presence",
+       "rows": 32,
+       "championRows": 165,
+       "runnerUpRows": 34,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "goliath",
+       "rows": 25,
+       "championRows": 177,
+       "runnerUpRows": 46,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "tank-engine",
+       "rows": 24,
+       "championRows": 167,
+       "runnerUpRows": 40,
+       "runnerUpRouteId": 2
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "rows": 197,
+     "coreItems": [
+      {
+       "id": "6333",
+       "rowsOnRoute": 197,
+       "shareOnRoute": 1.0
+      },
+      {
+       "id": "126697",
+       "rowsOnRoute": 197,
+       "shareOnRoute": 1.0
+      }
+     ],
+     "augments": [],
+     "routing": [
+      {
+       "slug": "upgrade-deaths-dance",
+       "rows": 28,
+       "championRows": 165,
+       "runnerUpRows": 63,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "crimson-cobalt",
+       "rows": 17,
+       "championRows": 160,
+       "runnerUpRows": 15,
+       "runnerUpRouteId": 3
+      }
+     ]
+    }
+   ]
+  },
+  "nasus": {
+   "totalRows": 2623,
+   "eligibleRows": 2512,
+   "routedRows": 1856,
+   "otherBuildsRows": 656,
+   "fewItemsRows": 111,
+   "routes": [
+    {
+     "id": 1,
+     "rows": 1070,
+     "coreItems": [
+      {
+       "id": "3065",
+       "rowsOnRoute": 959,
+       "shareOnRoute": 0.8963
+      },
+      {
+       "id": "3078",
+       "rowsOnRoute": 897,
+       "shareOnRoute": 0.8383
+      },
+      {
+       "id": "3075",
+       "rowsOnRoute": 681,
+       "shareOnRoute": 0.6364
+      }
+     ],
+     "augments": [
+      {
+       "slug": "escape-plan",
+       "rowsOnRoute": 69,
+       "championRows": 114
+      },
+      {
+       "slug": "scoped-weapons",
+       "rowsOnRoute": 65,
+       "championRows": 109
+      },
+      {
+       "slug": "ultimate-awakening",
+       "rowsOnRoute": 51,
+       "championRows": 88
+      },
+      {
+       "slug": "mystic-guard",
+       "rowsOnRoute": 53,
+       "championRows": 92
+      },
+      {
+       "slug": "ultimate-unstoppable",
+       "rowsOnRoute": 32,
+       "championRows": 56
+      },
+      {
+       "slug": "fortified",
+       "rowsOnRoute": 59,
+       "championRows": 105
+      },
+      {
+       "slug": "goliath",
+       "rowsOnRoute": 108,
+       "championRows": 195
+      },
+      {
+       "slug": "mystic-punch",
+       "rowsOnRoute": 77,
+       "championRows": 141
+      }
+     ],
+     "routing": [
+      {
+       "slug": "goliath",
+       "rows": 108,
+       "championRows": 195,
+       "runnerUpRows": 20,
+       "runnerUpRouteId": 3
+      },
+      {
+       "slug": "final-form",
+       "rows": 89,
+       "championRows": 164,
+       "runnerUpRows": 8,
+       "runnerUpRouteId": 4
+      },
+      {
+       "slug": "bread-and-butter",
+       "rows": 85,
+       "championRows": 157,
+       "runnerUpRows": 7,
+       "runnerUpRouteId": 4
+      },
+      {
+       "slug": "scoped-weapons",
+       "rows": 65,
+       "championRows": 109,
+       "runnerUpRows": 13,
+       "runnerUpRouteId": 3
+      },
+      {
+       "slug": "fortified",
+       "rows": 59,
+       "championRows": 105,
+       "runnerUpRows": 10,
+       "runnerUpRouteId": 3
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "rows": 414,
+     "coreItems": [
+      {
+       "id": "6653",
+       "rowsOnRoute": 398,
+       "shareOnRoute": 0.9614
+      },
+      {
+       "id": "2503",
+       "rowsOnRoute": 384,
+       "shareOnRoute": 0.9275
+      },
+      {
+       "id": "3116",
+       "rowsOnRoute": 256,
+       "shareOnRoute": 0.6184
+      }
+     ],
+     "augments": [
+      {
+       "slug": "eureka",
+       "rowsOnRoute": 42,
+       "championRows": 55
+      },
+      {
+       "slug": "bread-and-cheese",
+       "rowsOnRoute": 47,
+       "championRows": 63
+      },
+      {
+       "slug": "pursuit-of-haste",
+       "rowsOnRoute": 45,
+       "championRows": 65
+      },
+      {
+       "slug": "infernal-conduit",
+       "rowsOnRoute": 39,
+       "championRows": 59
+      },
+      {
+       "slug": "overloaded",
+       "rowsOnRoute": 51,
+       "championRows": 79
+      },
+      {
+       "slug": "pursuit-of-power",
+       "rowsOnRoute": 45,
+       "championRows": 82
+      },
+      {
+       "slug": "bees",
+       "rowsOnRoute": 53,
+       "championRows": 99
+      },
+      {
+       "slug": "twin-fire",
+       "rowsOnRoute": 31,
+       "championRows": 61
+      }
+     ],
+     "routing": [
+      {
+       "slug": "bees",
+       "rows": 53,
+       "championRows": 99,
+       "runnerUpRows": 7,
+       "runnerUpRouteId": 3
+      },
+      {
+       "slug": "overloaded",
+       "rows": 51,
+       "championRows": 79,
+       "runnerUpRows": 11,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "crimson-cobalt",
+       "rows": 48,
+       "championRows": 110,
+       "runnerUpRows": 10,
+       "runnerUpRouteId": 3
+      },
+      {
+       "slug": "recursion",
+       "rows": 48,
+       "championRows": 186,
+       "runnerUpRows": 87,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "bread-and-cheese",
+       "rows": 47,
+       "championRows": 63,
+       "runnerUpRows": 6,
+       "runnerUpRouteId": 1
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "rows": 250,
+     "coreItems": [
+      {
+       "id": "6662",
+       "rowsOnRoute": 250,
+       "shareOnRoute": 1.0
+      },
+      {
+       "id": "3084",
+       "rowsOnRoute": 250,
+       "shareOnRoute": 1.0
+      }
+     ],
+     "augments": [
+      {
+       "slug": "quest-steel-your-heart",
+       "rowsOnRoute": 54,
+       "championRows": 136
+      },
+      {
+       "slug": "steadfaster-presence",
+       "rowsOnRoute": 31,
+       "championRows": 181
+      },
+      {
+       "slug": "heavy-hitter",
+       "rowsOnRoute": 31,
+       "championRows": 186
+      },
+      {
+       "slug": "armored-impact",
+       "rowsOnRoute": 39,
+       "championRows": 266
+      }
+     ],
+     "routing": [
+      {
+       "slug": "quest-steel-your-heart",
+       "rows": 54,
+       "championRows": 136,
+       "runnerUpRows": 53,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "armored-impact",
+       "rows": 39,
+       "championRows": 266,
+       "runnerUpRows": 130,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "heavy-hitter",
+       "rows": 31,
+       "championRows": 186,
+       "runnerUpRows": 100,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "steadfaster-presence",
+       "rows": 31,
+       "championRows": 181,
+       "runnerUpRows": 79,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "tank-engine",
+       "rows": 27,
+       "championRows": 179,
+       "runnerUpRows": 87,
+       "runnerUpRouteId": 1
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "rows": 122,
+     "coreItems": [
+      {
+       "id": "3031",
+       "rowsOnRoute": 120,
+       "shareOnRoute": 0.9836
+      },
+      {
+       "id": "3508",
+       "rowsOnRoute": 96,
+       "shareOnRoute": 0.7869
+      },
+      {
+       "id": "3036",
+       "rowsOnRoute": 77,
+       "shareOnRoute": 0.6311
+      }
+     ],
+     "augments": [
+      {
+       "slug": "bonk",
+       "rowsOnRoute": 32,
+       "championRows": 372
+      }
+     ],
+     "routing": [
+      {
+       "slug": "bonk",
+       "rows": 32,
+       "championRows": 372,
+       "runnerUpRows": 175,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "scopier-weapons",
+       "rows": 21,
+       "championRows": 174,
+       "runnerUpRows": 83,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "soul-siphon",
+       "rows": 16,
+       "championRows": 87,
+       "runnerUpRows": 35,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "scopiest-weapons",
+       "rows": 15,
+       "championRows": 146,
+       "runnerUpRows": 68,
+       "runnerUpRouteId": 1
+      }
+     ]
+    }
+   ]
+  },
+  "fizz": {
+   "totalRows": 2615,
+   "eligibleRows": 2512,
+   "routedRows": 2191,
+   "otherBuildsRows": 321,
+   "fewItemsRows": 103,
+   "routes": [
+    {
+     "id": 1,
+     "rows": 2088,
+     "coreItems": [
+      {
+       "id": "3100",
+       "rowsOnRoute": 1805,
+       "shareOnRoute": 0.8645
+      },
+      {
+       "id": "4645",
+       "rowsOnRoute": 1661,
+       "shareOnRoute": 0.7955
+      },
+      {
+       "id": "3089",
+       "rowsOnRoute": 1454,
+       "shareOnRoute": 0.6964
+      },
+      {
+       "id": "4646",
+       "rowsOnRoute": 1257,
+       "shareOnRoute": 0.602
+      }
+     ],
+     "augments": [],
+     "routing": [
+      {
+       "slug": "upgrade-stormsurge",
+       "rows": 315,
+       "championRows": 329,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "rows": 103,
+     "coreItems": [
+      {
+       "id": "2502",
+       "rowsOnRoute": 103,
+       "shareOnRoute": 1.0
+      },
+      {
+       "id": "3084",
+       "rowsOnRoute": 103,
+       "shareOnRoute": 1.0
+      }
+     ],
+     "augments": [],
+     "routing": [
+      {
+       "slug": "bread-and-cheese",
+       "rows": 19,
+       "championRows": 271,
+       "runnerUpRows": 227,
+       "runnerUpRouteId": 1
+      }
+     ]
+    }
+   ]
+  },
+  "hwei": {
+   "totalRows": 2610,
+   "eligibleRows": 2523,
+   "routedRows": 2116,
+   "otherBuildsRows": 407,
+   "fewItemsRows": 87,
+   "routes": [
+    {
+     "id": 1,
+     "rows": 1618,
+     "coreItems": [
+      {
+       "id": "6653",
+       "rowsOnRoute": 1463,
+       "shareOnRoute": 0.9042
+      },
+      {
+       "id": "2503",
+       "rowsOnRoute": 1437,
+       "shareOnRoute": 0.8881
+      },
+      {
+       "id": "4645",
+       "rowsOnRoute": 1129,
+       "shareOnRoute": 0.6978
+      }
+     ],
+     "augments": [],
+     "routing": [
+      {
+       "slug": "infernal-conduit",
+       "rows": 293,
+       "championRows": 387,
+       "runnerUpRows": 62,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "giant-slayer",
+       "rows": 61,
+       "championRows": 81,
+       "runnerUpRows": 11,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "mad-scientist",
+       "rows": 57,
+       "championRows": 72,
+       "runnerUpRows": 9,
+       "runnerUpRouteId": 2
+      },
+      {
+       "slug": "ultimate-awakening",
+       "rows": 55,
+       "championRows": 69,
+       "runnerUpRows": 6,
+       "runnerUpRouteId": 2
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "rows": 498,
+     "coreItems": [
+      {
+       "id": "4646",
+       "rowsOnRoute": 498,
+       "shareOnRoute": 1.0
+      },
+      {
+       "id": "4645",
+       "rowsOnRoute": 498,
+       "shareOnRoute": 1.0
+      }
+     ],
+     "augments": [
+      {
+       "slug": "upgrade-stormsurge",
+       "rowsOnRoute": 181,
+       "championRows": 298
+      },
+      {
+       "slug": "witchful-thinking",
+       "rowsOnRoute": 62,
+       "championRows": 239
+      },
+      {
+       "slug": "weapon-of-destiny",
+       "rowsOnRoute": 40,
+       "championRows": 162
+      }
+     ],
+     "routing": [
+      {
+       "slug": "upgrade-stormsurge",
+       "rows": 181,
+       "championRows": 298,
+       "runnerUpRows": 66,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "phenomenal-evil",
+       "rows": 64,
+       "championRows": 272,
+       "runnerUpRows": 173,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "witchful-thinking",
+       "rows": 62,
+       "championRows": 239,
+       "runnerUpRows": 134,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "weapon-of-destiny",
+       "rows": 40,
+       "championRows": 162,
+       "runnerUpRows": 88,
+       "runnerUpRouteId": 1
+      },
+      {
+       "slug": "hextech-soul",
+       "rows": 33,
+       "championRows": 137,
+       "runnerUpRows": 79,
+       "runnerUpRouteId": 1
+      }
+     ]
+    }
+   ]
+  },
+  "fiddlesticks": {
+   "totalRows": 2584,
+   "eligibleRows": 2478,
+   "routedRows": 2035,
+   "otherBuildsRows": 443,
+   "fewItemsRows": 106,
+   "routes": [
+    {
+     "id": 1,
+     "rows": 1940,
+     "coreItems": [
+      {
+       "id": "3118",
+       "rowsOnRoute": 1780,
+       "shareOnRoute": 0.9175
+      },
+      {
+       "id": "4645",
+       "rowsOnRoute": 1283,
+       "shareOnRoute": 0.6613
+      },
+      {
+       "id": "3157",
+       "rowsOnRoute": 1280,
+       "shareOnRoute": 0.6598
+      },
+      {
+       "id": "3089",
+       "rowsOnRoute": 1184,
+       "shareOnRoute": 0.6103
+      }
+     ],
+     "augments": [],
+     "routing": [
+      {
+       "slug": "biggest-snowball-ever",
+       "rows": 45,
+       "championRows": 48,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      },
+      {
+       "slug": "quest-urfs-champion",
+       "rows": 28,
+       "championRows": 30,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      },
+      {
+       "slug": "snowday",
+       "rows": 26,
+       "championRows": 28,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "rows": 95,
+     "coreItems": [
+      {
+       "id": "228002",
+       "rowsOnRoute": 95,
+       "shareOnRoute": 1.0
+      },
+      {
+       "id": "3118",
+       "rowsOnRoute": 95,
+       "shareOnRoute": 1.0
+      }
+     ],
+     "augments": [
+      {
+       "slug": "quest-wooglets-witchcap",
+       "rowsOnRoute": 95,
+       "championRows": 123
+      }
+     ],
+     "routing": [
+      {
+       "slug": "quest-wooglets-witchcap",
+       "rows": 95,
+       "championRows": 123,
+       "runnerUpRows": null,
+       "runnerUpRouteId": null
+      }
+     ]
+    }
+   ]
   }
  }
 }
