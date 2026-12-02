@@ -4715,5 +4715,418 @@
   ],
   "patch": "26.23",
   "checked_at": "2026-12-01"
+ },
+ {
+  "id": "erdeng-6b0e7b3b-kaisa-bees-four-plasma",
+  "creator": "erdeng-binggan",
+  "video_id": "6b0e7b3b000000002c02b578",
+  "url": "https://www.xiaohongshu.com/explore/6b0e7b3b000000002c02b578",
+  "t": "0:09",
+  "claim": "凱莎拿小蜜蜂！！！時，蜂巢的 4 跳攻擊特效只能疊到 4 層電漿，靠蜂巢本身引爆不了被動。",
+  "champion": "kaisa",
+  "augment": "bees",
+  "kind": "interaction",
+  "patch": "26.23",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json kaisa KaisaPassive PMaxStacks 4; public/data/augments.json bees wikiDescription (on-hit at 40% every 0.5 s, 4 times)",
+    "note": "被動最多 4 層、下一次才爆裂；蜂巢 4 跳攻擊特效對得上「剛好 4 層」。缺的是：蜂巢的 40% 攻擊特效會不會疊電漿（缺口）。用 W 觸發蜂巢時 W 自己就給 2 層，會直接爆，所以測試要用 Q 觸發。待驗 V85"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "蜂巢每跳疊 1 層電漿",
+    "formula": "4 跳 × 1 層",
+    "expected": 4
+   },
+   {
+    "hypothesis": "蜂巢的攻擊特效不疊電漿",
+    "formula": "0",
+    "expected": 0
+   }
+  ],
+  "measure": "V85：凱莎不出裝，只用 Q 命中機器人觸發蜂巢，蜂巢結束後數目標身上的電漿層數",
+  "checked_at": "2026-12-02"
+ },
+ {
+  "id": "erdeng-6b0e7b3b-kaisa-bees-statikk",
+  "creator": "erdeng-binggan",
+  "video_id": "6b0e7b3b000000002c02b578",
+  "url": "https://www.xiaohongshu.com/explore/6b0e7b3b000000002c02b578",
+  "t": "0:16",
+  "claim": "凱莎小蜜蜂要先出斯塔緹克電刃：蜂巢打到人會觸發電刃，補上第 5 層電漿引爆被動。",
+  "champion": "kaisa",
+  "augment": "bees",
+  "kind": "interaction",
+  "patch": "26.23",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-latest.json 3087 Statikk Shiv (Electrospark: Energized Attacks fire chain lightning applying On-Hit)",
+    "note": "電刃寫的是「充能普攻」放閃電並附攻擊特效；蜂巢的攻擊特效跳數會不會觸發充能閃電、閃電算不算一層電漿，檔案都沒寫（缺口）。和小蜜蜂配攻擊特效的 V74 同一類。待驗 V85"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "蜂巢會觸發電刃閃電，閃電帶攻擊特效補第 5 層",
+    "formula": "4 + 1 = 5 層 → 爆裂 1 次",
+    "expected": 1
+   },
+   {
+    "hypothesis": "蜂巢不觸發電刃",
+    "formula": "停在 4 層",
+    "expected": 0
+   }
+  ],
+  "measure": "V85：同上，但先買電刃並走路充滿能量，再用 Q 觸發蜂巢，數被動爆裂次數",
+  "checked_at": "2026-12-02"
+ },
+ {
+  "id": "erdeng-6b0e7b3b-kaisa-w-ad-ratio",
+  "creator": "erdeng-binggan",
+  "video_id": "6b0e7b3b000000002c02b578",
+  "url": "https://www.xiaohongshu.com/explore/6b0e7b3b000000002c02b578",
+  "t": "0:20",
+  "claim": "凱莎 W 的物攻係數很高，所以小蜜蜂凱莎出魔切／魔劍比出大天使划算。",
+  "champion": "kaisa",
+  "augment": "bees",
+  "kind": "number",
+  "patch": "26.23",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "scripts/cdragon_formulas.py champion kaisa --slot W (TotalDamage = 30/55/80/105/130 + 1.3 × AD + 0.45 × AP)",
+    "note": "W 是 130% 總物攻 + 45% 法強，物攻係數約是法強的 2.9 倍，方向對。「比大天使划算」是意見，沒算到底（熾天使的法強隨魔力那一項 26.23 文字是空的，缺口）"
+   }
+  ],
+  "checked_at": "2026-12-02"
+ },
+ {
+  "id": "erdeng-6b0e7b3b-kaisa-q-evolve",
+  "creator": "erdeng-binggan",
+  "video_id": "6b0e7b3b000000002c02b578",
+  "url": "https://www.xiaohongshu.com/explore/6b0e7b3b000000002c02b578",
+  "t": "0:27",
+  "claim": "魔切給的物攻能讓凱莎 Q 更快進化。",
+  "champion": "kaisa",
+  "augment": null,
+  "kind": "number",
+  "patch": "26.23",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "scripts/cdragon_formulas.py champion kaisa --slot Q (effects[5] = 100 bonus AD evolve); cdragon-item-latest.json 323042 Muramana (35 AD + 2% max mana as bonus AD)",
+    "note": "Q 進化門檻是 100 額外物攻；魔劍 35 物攻 + 2% 最大魔力，算額外物攻，所以會往門檻推。凱莎 18 級約 1000 魔力時魔劍約給 75 額外物攻（我們算的）"
+   }
+  ],
+  "checked_at": "2026-12-02"
+ },
+ {
+  "id": "erdeng-6b0e7b3b-kaisa-bees-build",
+  "creator": "erdeng-binggan",
+  "video_id": "6b0e7b3b000000002c02b578",
+  "url": "https://www.xiaohongshu.com/explore/6b0e7b3b000000002c02b578",
+  "t": "0:30",
+  "claim": "小蜜蜂凱莎六神裝：斯塔緹克電刃、魔劍、黯影之炎、羅賽之帽、魔隕花、視界專注。",
+  "champion": "kaisa",
+  "augment": "bees",
+  "kind": "build",
+  "patch": "26.23",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-latest.json 3087 / 3042 / 4645 / 3089 / 3137 / 4628 cost; Data Dragon item icons 16.23.1",
+    "note": "影片只放圖示和價格，名字是我們用圖示 + 價格對的：3000 電刃、2900 魔劍、3200 黯影之炎、3500 帽子、3000 魔隕花、2700 視界專注。辨識是我們讀的；好不好用是意見，沒驗。留言多人說第一件改盧登進化 W"
+   }
+  ],
+  "checked_at": "2026-12-02"
+ },
+ {
+  "id": "fytzjy-5Qd3jJl9jIc-wod-botrk-per-upgrade",
+  "creator": "fytzjy",
+  "video_id": "5Qd3jJl9jIc",
+  "url": "https://www.youtube.com/watch?v=5Qd3jJl9jIc",
+  "t": "0:47",
+  "claim": "命定武器在破敗王者之刃上，每次升級 +2 物攻、+2.67% 攻速、+1.67% 生命偷取。",
+  "champion": null,
+  "augment": "weapon-of-destiny",
+  "kind": "number",
+  "patch": "26.23",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "scripts/cdragon_formulas.py augment weapon-of-destiny (GoldValue 200; UpgradeAD 30 / UpgradeAS 0.4 / UpgradeLifesteal 0.25 per 1000 gold)",
+    "note": "我們算的：200 金平分三種屬性各 66.7 金 → 物攻 2.0、攻速 2.67%、生命偷取 1.67%，三個數字都對得上。「平分」是我們的讀法，和 pobe-7N4EUlI-tjA 同一組假設，沒在遊戲內量過"
+   }
+  ],
+  "checked_at": "2026-12-02"
+ },
+ {
+  "id": "fytzjy-5Qd3jJl9jIc-wod-dawncore-per-upgrade",
+  "creator": "fytzjy",
+  "video_id": "5Qd3jJl9jIc",
+  "url": "https://www.youtube.com/watch?v=5Qd3jJl9jIc",
+  "t": "1:09",
+  "claim": "命定武器在黎明核心上，每次升級 +5 魔攻、+2% 治療與護盾強度。",
+  "champion": null,
+  "augment": "weapon-of-destiny",
+  "kind": "number",
+  "patch": "26.23",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "scripts/cdragon_formulas.py augment weapon-of-destiny (UpgradeAP 50 / UpgradeHSPower 0.2 per 1000 gold); cdragon-item-latest.json 6621 / 326621 Dawncore",
+    "note": "我們算的：基礎回魔不在可升級清單，所以 200 金分給魔攻和治盾強度各 100 金 → 5 魔攻、2%，和影片一致。同樣靠「平分」讀法，未在遊戲內量過"
+   }
+  ],
+  "checked_at": "2026-12-02"
+ },
+ {
+  "id": "fytzjy-5Qd3jJl9jIc-wod-stormsurge-per-upgrade",
+  "creator": "fytzjy",
+  "video_id": "5Qd3jJl9jIc",
+  "url": "https://www.youtube.com/watch?v=5Qd3jJl9jIc",
+  "t": "1:28",
+  "claim": "命定武器在風暴狂湧上，每次升級 +3 魔攻、+1.33 法穿、+1% 移速。",
+  "champion": null,
+  "augment": "weapon-of-destiny",
+  "kind": "number",
+  "patch": "26.23",
+  "status": "partly",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "scripts/cdragon_formulas.py augment weapon-of-destiny (UpgradeAP 50 / UpgradeMagicPenFlat 15 / UpgradeMSPercent 0.15 per 1000 gold); cdragon-item-latest.json 4646 Stormsurge",
+    "note": "我們算的：三種屬性各 66.7 金 → 魔攻 3.33、固定法穿 1.0、移速 1%。法穿 1.33 對不上：那是固定物穿（20／1000 金）的換算，法穿 26.22 已降到 15／1000 金。移速和魔攻大致對"
+   }
+  ],
+  "checked_at": "2026-12-02"
+ },
+ {
+  "id": "fytzjy-5Qd3jJl9jIc-dawncore-hsp-damage",
+  "creator": "fytzjy",
+  "video_id": "5Qd3jJl9jIc",
+  "url": "https://www.youtube.com/watch?v=5Qd3jJl9jIc",
+  "t": "1:17",
+  "claim": "命定黎明核心加的治盾強度，會被慈悲之擊、迷人蝶影這類增幅轉成傷害。",
+  "champion": null,
+  "augment": "weapon-of-destiny",
+  "kind": "interaction",
+  "patch": "26.23",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json mercys-strike (3% + 2% per 10% HSP max health) / enchanting-butterflies (+3 per 1% HSP)",
+    "note": "兩張卡的傷害都寫了吃治盾強度：每次升級 +2% 治盾 → 慈悲之擊 +0.4% 目標最大生命、迷人蝶影第一隻 +6 傷害（我們算的）"
+   }
+  ],
+  "checked_at": "2026-12-02"
+ },
+ {
+  "id": "fytzjy-5Qd3jJl9jIc-wod-winrate",
+  "creator": "fytzjy",
+  "video_id": "5Qd3jJl9jIc",
+  "url": "https://www.youtube.com/watch?v=5Qd3jJl9jIc",
+  "t": "0:31",
+  "claim": "命定武器只有四件裝備值得綁，裸出無盡飢渴、破敗能讓戰士／射手勝率提升 5% 以上，坦克不該拿。",
+  "champion": null,
+  "augment": "weapon-of-destiny",
+  "kind": "winrate",
+  "patch": "26.23",
+  "status": "dropped",
+  "evidence": [],
+  "checked_at": "2026-12-02"
+ },
+ {
+  "id": "fytzjy-8qCIyJrmRQc-ashe-archmage-e-refund",
+  "creator": "fytzjy",
+  "video_id": "8qCIyJrmRQc",
+  "url": "https://www.youtube.com/watch?v=8qCIyJrmRQc",
+  "t": "0:20",
+  "claim": "大法師退的是「剛放那招基礎冷卻」的 30%：艾希 E 4 級（60 秒）每次退 18 秒，E 點滿（50 秒）只退 15 秒，所以居家辦公艾希不要把 E 點滿。",
+  "champion": "ashe",
+  "augment": "archmage",
+  "kind": "number",
+  "patch": "26.23",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "scripts/cdragon_formulas.py augment archmage (RefundPercent 0.3); cdragon-champion-latest.json ashe E cooldown_coefficients 5.0 (charge recharge 90/80/70/60/50 per erdeng-6af6bec0-ashe-e3-archmage-loop)",
+    "note": "照充能時間算 18／15 秒和影片一致；但 CommunityDragon 的 E 冷卻欄是 5 秒（兩發之間），大法師用哪個當「基礎冷卻」沒寫，就是 V41 的題；退的是基礎還是急速後是 V31。「別點滿 E」只在充能時間那個讀法成立"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "用充能時間 60 秒",
+    "formula": "0.3 × 60",
+    "expected": 18
+   },
+   {
+    "hypothesis": "用 E 的 5 秒施放冷卻",
+    "formula": "0.3 × 5",
+    "expected": 1.5
+   }
+  ],
+  "measure": "V41：艾希 E 4 級、R 在冷卻中，放一次 E，被抽中的是 R 時讀 R 冷卻少了幾秒",
+  "checked_at": "2026-12-02"
+ },
+ {
+  "id": "fytzjy-8qCIyJrmRQc-ashe-archmage-haste-threshold",
+  "creator": "fytzjy",
+  "video_id": "8qCIyJrmRQc",
+  "url": "https://www.youtube.com/watch?v=8qCIyJrmRQc",
+  "t": "0:11",
+  "claim": "艾希 E 4 級 + R 3 級拿大法師，技能急速到 202 就能 E 和大絕互刷；E 點滿要到 261，多 59 點。",
+  "champion": "ashe",
+  "augment": "archmage",
+  "kind": "number",
+  "patch": "26.23",
+  "status": "partly",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "cdragon-champion-latest.json ashe R cooldown 100/80/60; archmage RefundPercent 0.3",
+    "note": "照影片自己的前提（每次退 18 秒、R 3 級 60 秒、退的冷卻都落在對方身上）我們算：60 × 100/(100+急速) ≤ 18 → 要 233 急速；E 點滿退 15 秒 → 300，不是 202／261（兩邊差距比例一樣，差的是常數）。大法師是隨機抽另一招（V32），艾希有 Q W E R 四招，實際不會穩定互刷"
+   }
+  ],
+  "checked_at": "2026-12-02"
+ },
+ {
+  "id": "xianyanbao-U1vAR1VF4zU-corki-archmage-we-loop",
+  "creator": "xianyanbao",
+  "video_id": "U1vAR1VF4zU",
+  "url": "https://www.youtube.com/watch?v=U1vAR1VF4zU",
+  "t": "0:11",
+  "claim": "庫奇拿大法師、技能急速 200 時，W 和 E 可以互相刷新，一直放。",
+  "champion": "corki",
+  "augment": "archmage",
+  "kind": "number",
+  "patch": "26.23",
+  "status": "partly",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "cdragon-champion-latest.json corki W 20/18/16/14/12, E 12; champion-mode-balance.json corki mayhem ability_haste -20; archmage RefundPercent 0.3",
+    "note": "我們算的：W 5 級、E 都是 12 秒，200 急速後 4.0 秒；對方每放一次只退 0.3 × 12 = 3.6 秒，就算每次都退到對方身上也差 0.4 秒，接近但不是無限。大混戰對庫奇另有 -20 急速，面板 200 是否已含沒確認。退到哪一招是隨機（V32），還有 Q、R 會分走"
+   }
+  ],
+  "checked_at": "2026-12-02"
+ },
+ {
+  "id": "xianyanbao-U1vAR1VF4zU-corki-blue-barrier",
+  "creator": "xianyanbao",
+  "video_id": "U1vAR1VF4zU",
+  "url": "https://www.youtube.com/watch?v=U1vAR1VF4zU",
+  "t": "0:30",
+  "claim": "庫奇大法師再拿藍色屏障，一直放技能就一直有護盾。",
+  "champion": "corki",
+  "augment": "blue-barrier",
+  "kind": "interaction",
+  "patch": "26.23",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json blue-barrier wikiDescription (shield 200%–450% of mana spent for 1.5 s, cap 300–800 per instance, stacks)",
+    "note": "卡面寫護盾 = 花掉魔力的 200–450%，可疊、每層 1.5 秒，所以連續放技能會一直有盾；藍量會不會撐住沒算"
+   }
+  ],
+  "checked_at": "2026-12-02"
+ },
+ {
+  "id": "xianyanbao-WeKFXSMOI-E-ultra-hydra-pandora",
+  "creator": "xianyanbao",
+  "video_id": "WeKFXSMOI-E",
+  "url": "https://www.youtube.com/watch?v=WeKFXSMOI-E",
+  "t": "0:05",
+  "claim": "有終極九頭蛇時，第二輪增幅先別選：趁還有它的時候買下九頭蛇系列，再選潘朵拉的盒子，買到的九頭蛇會留著。",
+  "champion": null,
+  "augment": "ultra-hydra",
+  "kind": "interaction",
+  "patch": "26.23",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json ultra-hydra (can buy all Hydras despite the limit) / pandorasbox (current augments transform into random Prismatic ones)",
+    "note": "影片幾乎沒字幕，是我們從畫面（商店開著時三選一卡還在）和留言拼的。留言有人說選增幅時不能買裝、有人說可以。缺口：三選一還沒選時能不能買裝，終極九頭蛇被盒子變掉後超出上限的九頭蛇會不會被收走。待驗 V87"
+   }
+  ],
+  "not_formula": "能不能買、裝備留不留是有或沒有，V87 看買到的九頭蛇在盒子之後還在不在",
+  "checked_at": "2026-12-02"
+ },
+ {
+  "id": "pobe-L_wsp9CeYmw-teemo-bees-dead",
+  "creator": "pobe",
+  "video_id": "L_wsp9CeYmw",
+  "url": "https://www.youtube.com/watch?v=L_wsp9CeYmw",
+  "t": "0:16",
+  "claim": "提摩拿小蜜蜂！！！，敵人踩到蘑菇也會丟蜂巢，提摩死了也照樣丟。",
+  "champion": "teemo",
+  "augment": "bees",
+  "kind": "interaction",
+  "patch": "26.23",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json bees wikiDescription (ability hit on an enemy champion tosses a beehive; 15–10 s cooldown)",
+    "note": "卡面寫技能命中敵方英雄就丟蜂巢，蘑菇是 R 的傷害所以會觸發；死後還觸發沒寫。韓文由我們讀，無母語校對；影片字幕只有短標註。待驗 V86"
+   }
+  ],
+  "not_formula": "丟不丟是有或沒有，V86 看提摩陣亡時蘑菇被踩有沒有蜂巢",
+  "checked_at": "2026-12-02"
+ },
+ {
+  "id": "aram-snowball-SrzstjAWsvA-veigar-eureka-archmage",
+  "creator": "aram-snowball",
+  "video_id": "SrzstjAWsvA",
+  "url": "https://www.youtube.com/watch?v=SrzstjAWsvA",
+  "t": "0:00",
+  "claim": "維迦拿靈光一閃（法強換急速）加大法師，E（事件視界）幾乎一直放。",
+  "champion": "veigar",
+  "augment": "eureka",
+  "kind": "interaction",
+  "patch": "26.23",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "scripts/cdragon_formulas.py augment eureka (APToHasteConversion 0.3); archmage RefundPercent 0.3",
+    "note": "靈光一閃是 30% 法強換急速，維迦疊法強會一直加急速，方向對。「幾乎一直放」要看大法師退到哪招（V32），沒算到底。韓文由我們讀，無母語校對；這條來自影片開頭的卡面標註和標題"
+   }
+  ],
+  "checked_at": "2026-12-02"
+ },
+ {
+  "id": "midu-dzg-BV1En1ezdEkm-ezreal-bouncing-bees-pool",
+  "creator": "midu-dzg",
+  "video_id": "BV1En1ezdEkm",
+  "url": "https://www.bilibili.com/video/BV1En1ezdEkm",
+  "t": "0:00",
+  "claim": "伊澤瑞爾能拿到彈跳蜜蜂（留言有人說玩十場從沒見過）。",
+  "champion": "ezreal",
+  "augment": "bouncing-bees",
+  "kind": "pool",
+  "patch": "26.23",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "aramkit",
+    "ref": "data/internal/champion-build-feed.json ezreal augments BouncingBees (26.23, data 2026-11-29: 124,989 games, appearance 3.83%)",
+    "note": "第三方統計有 124,989 筆伊澤瑞爾拿彈跳蜜蜂，所以留言「沒這張」不成立，但 ARAMKit 計數不算驗證。影片沒字幕，語音沒讀（缺口），這條來自留言"
+   }
+  ],
+  "checked_at": "2026-12-02"
  }
 ]
