@@ -1,0 +1,160 @@
+{
+  "header": [
+    "Gangplank takes",
+    "Jeweled Gauntlet [[c:gp35-augments-en]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:am_fenrir",
+  "rate": "+10%",
+  "guide": "/augments/jeweled-gauntlet",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "caption_width": 40,
+  "clip_starts": {
+    "clips/gp-home-t1326-1344.webm": 1326.6,
+    "clips/gp-victims-t1326-1344.webm": 1326.3,
+    "clips/gp-home-t1028-1040.webm": 1028.0,
+    "clips/gp-victims-t1028-1040.webm": 1027.85,
+    "clips/gp-t1338-1362.webm": 1338.0
+  },
+  "kills": {
+    "claim": "gp35-kills",
+    "times": [
+      1035.562,
+      1332.573,
+      1335.715,
+      1336.216
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/gp-home-t1326-1344.webm",
+      "from": 2.0,
+      "seconds": 2.5,
+      "say": "Gangplank is standing in his own fountain. [[c:gp35-footage]]",
+      "sub": "Standing in *fountain* [[c:gp35-footage]]",
+      "zoom": {
+        "at": 0.6,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.32
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-victims-t1326-1344.webm",
+      "from": 4.8,
+      "seconds": 3.0,
+      "say": "Over eleven thousand units away, an enemy drops. [[c:gp35-home]] [[c:gp35-footage]]",
+      "sub": "*11,000+* units away: *first kill* [[c:gp35-home]] [[c:gp35-footage]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-home-t1326-1344.webm",
+      "from": 7.5,
+      "seconds": 1.1,
+      "sub": "Still in *fountain* [[c:gp35-footage]]",
+      "zoom": {
+        "at": 0.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.32
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-victims-t1326-1344.webm",
+      "from": 8.9,
+      "seconds": 3.0,
+      "say": "Double kill. [[c:gp35-footage]]",
+      "sub": "*Double kill* [[c:gp35-footage]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-home-t1326-1344.webm",
+      "from": 11.6,
+      "seconds": 3.9,
+      "say": "Triple kill, still in the fountain. [[c:gp35-footage]]",
+      "sub": "*Triple kill*, still in *fountain* [[c:gp35-footage]]",
+      "zoom": {
+        "at": 0.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.32
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-home-t1028-1040.webm",
+      "from": 4.0,
+      "seconds": 3.0,
+      "transition": "whip",
+      "say": "Rewind to minute seventeen: already in base. [[c:gp35-running]] [[c:gp35-footage]]",
+      "sub": "17:16: standing in *fountain* [[c:gp35-running]] [[c:gp35-footage]]",
+      "zoom": {
+        "at": 1.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.32
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-victims-t1028-1040.webm",
+      "from": 7.15,
+      "seconds": 2.5,
+      "say": "Kill twenty-five, almost fifteen thousand units away. [[c:gp35-running]] [[c:gp35-home]] [[c:gp35-footage]]",
+      "sub": "Kill *25*: *14,894* units away [[c:gp35-running]] [[c:gp35-home]]",
+      "zoom": {
+        "at": 0.0,
+        "scale": 1.5,
+        "focus": [
+          0.5,
+          0.32
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-home-t1028-1040.webm",
+      "from": 8.6,
+      "seconds": 4.0,
+      "say": "The key is Jeweled Gauntlet: abilities can critically strike for forty-five percent increased damage. [[c:gp35-augments-en]]",
+      "sub": "*Jeweled Gauntlet*: abilities *crit* for *+45%* [[c:gp35-augments-en]]",
+      "zoom": {
+        "at": 0.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.32
+        ]
+      },
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/jeweledgauntlet_large.png",
+        "text": "Abilities can Critically Strike (+45%) [[c:gp35-augments-en]]",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t1338-1362.webm",
+      "from": 15.0,
+      "seconds": 8.5,
+      "transition": "whip",
+      "say": "Nexus down. Thirty-five kills, the last three from the fountain. Would you work from home on Gangplank? [[c:gp35-game]] [[c:gp35-footage]]",
+      "sub": "*35 kills*, last 3 from *fountain*. Would you? [[c:gp35-game]] [[c:gp35-footage]]"
+    }
+  ]
+}

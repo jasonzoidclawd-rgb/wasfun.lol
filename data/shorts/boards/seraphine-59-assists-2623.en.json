@@ -1,0 +1,142 @@
+{
+  "header": [
+    "*59 assists* in 16 minutes [[c:sr-game]]",
+    "Infinite Recursion + Archmage + Infernal Conduit [[c:sr-recursion-en]] [[c:sr-archmage-en]] [[c:sr-conduit-en]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:am_fenrir",
+  "rate": "+10%",
+  "guide": "/augments/infinite-recursion",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "caption_width": 40,
+  "clip_starts": {
+    "clips/sr-t176-196.webm": 176.0,
+    "clips/sr-t359-373.webm": 359.0,
+    "clips/sr-t648-666.webm": 648.0,
+    "clips/sr-t749-772.webm": 749.0,
+    "clips/sr-t982-996.webm": 982.0
+  },
+  "kills": {
+    "claim": "sr-kills",
+    "times": [
+      160.5,
+      183.8,
+      188.4,
+      365.6,
+      365.6,
+      396.8,
+      425.6,
+      594.0,
+      704.2,
+      755.0,
+      764.7
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/sr-t359-373.webm",
+      "from": 3.5,
+      "seconds": 9.1,
+      "zoom": {
+        "scale": 2.2,
+        "focus": [
+          0.5,
+          0.21
+        ],
+        "at": 5.0
+      },
+      "say": "Sixteen minutes, fifty-nine assists, most in the lobby. Second place only had thirty-three. [[c:sr-game]]",
+      "sub": "*59 assists* | Second place: *33* [[c:sr-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sr-t176-196.webm",
+      "from": 1.0,
+      "seconds": 6.0,
+      "transition": "whip",
+      "graphic": {
+        "image": "img/infiniterecursion_large.png",
+        "text": "+60 Ability Haste, +3 per takedown [[c:sr-recursion-en]]",
+        "at": 0.5
+      },
+      "say": "With Infinite Recursion: sixty Ability Haste plus three per takedown. [[c:sr-recursion-en]]",
+      "sub": "*Infinite Recursion*: *+60* Haste, *+3* per takedown [[c:sr-recursion-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sr-t176-196.webm",
+      "from": 7.0,
+      "seconds": 11.5,
+      "graphic": {
+        "image": "img/eureka_large.png",
+        "text": "Cast refunds 30% of cooldown to another spell [[c:sr-archmage-en]]",
+        "at": 0.5
+      },
+      "say": "Plus Archmage: casting a spell refunds thirty percent of its cooldown to another spell. Minute three, two kills in five seconds. [[c:sr-archmage-en]] [[c:sr-kills]]",
+      "sub": "*Archmage*: refunds *30%* cooldown to another spell [[c:sr-archmage-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sr-t648-666.webm",
+      "from": 5.0,
+      "seconds": 12.5,
+      "transition": "whip",
+      "graphic": {
+        "image": "img/infernalconduit_large.png",
+        "text": "Burn ticks cut basic CDs by 0.08 s [[c:sr-conduit-en]]",
+        "at": 0.5
+      },
+      "say": "And Infernal Conduit: every Burn tick lowers basic Ability Cooldowns by zero point zero eight seconds. Here, five takedowns in six seconds. [[c:sr-conduit-en]] [[c:sr-fights]]",
+      "sub": "*Infernal Conduit*: *-0.08 s* CD per burn | *5* takedowns in *6 s* [[c:sr-conduit-en]] [[c:sr-fights]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sr-t749-772.webm",
+      "from": 3.0,
+      "seconds": 19.9,
+      "transition": "flash",
+      "say": "At twelve thirty-five, one kill; ten seconds later shut down, yet zero point four seconds after dying another kill lands for a double kill. [[c:sr-kills]] [[c:sr-footage]]",
+      "sub": "*0.4 s* after death: still gets the *double kill* [[c:sr-kills]] [[c:sr-footage]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/sr-t982-996.webm",
+      "from": 8.5,
+      "seconds": 5.4,
+      "transition": "whip"
+    },
+    {
+      "kind": "cards",
+      "tag": "Redrawn from Riot's game files",
+      "transition": "zoom",
+      "seconds": 4.5,
+      "cards": [
+        {
+          "image": "img/infiniterecursion_large.png",
+          "rarity": "prismatic",
+          "name": "Infinite Recursion",
+          "text": "Gain 60 Ability Haste, plus 3 Ability Haste per takedown. [[c:sr-recursion-en]]"
+        },
+        {
+          "image": "img/eureka_large.png",
+          "rarity": "prismatic",
+          "name": "Archmage",
+          "text": "Casting a spell refunds another random spell's cost by 30% of the original spell's Cooldown. [[c:sr-archmage-en]]"
+        },
+        {
+          "image": "img/infernalconduit_large.png",
+          "rarity": "prismatic",
+          "name": "Infernal Conduit",
+          "text": "Abilities apply stacking Burn; Burn ticks lower basic Ability Cooldowns by 0.08 s. [[c:sr-conduit-en]]"
+        }
+      ],
+      "say": "Three cooldown augments on Seraphine. Which one are you picking first? Tell me in the comments. [[c:sr-recursion-en]] [[c:sr-archmage-en]] [[c:sr-conduit-en]]",
+      "sub": "Which cooldown augment *first*? [[c:sr-recursion-en]] [[c:sr-archmage-en]] [[c:sr-conduit-en]]"
+    }
+  ]
+}
