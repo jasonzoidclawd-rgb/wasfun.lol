@@ -113,7 +113,23 @@
         "viewed_vs_swiped_pct": null,
         "likes": null
       },
-      "notes": ""
+      "notes": "142 s+ long board ready (2b1cf15, 0 FAIL / 0 WARN); pending zh_TW re-record (or reuse en_US clips), render and upload on Mac mini."
+    },
+    {
+      "board": "boards/ezreal-bouncing-bees-short-2623.zh-TW.json",
+      "locale": "zh-TW",
+      "game_id": "467198836",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "~33 s short cut (3 clips only: 1072-1110, 1180-1218, 1200-1237); pending render and upload on Mac mini."
     },
     {
       "board": "boards/gangplank-home-office-2623.zh-TW.json",
