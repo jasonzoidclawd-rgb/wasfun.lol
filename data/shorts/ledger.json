@@ -3470,5 +3470,21 @@
     "source_ref": "Recorded 2026-12-01 with scripts/replay_follow.py (zh_TW client copy ~/wasfun-replay-16.23.841), files .shorts-review/viktor-2623/media/clips/vk-t285-307.webm, vk-t760-788.webm, vk-t817-835.webm, vk-t978-1011.webm, vk-t1052-1066.webm (13.81 s, salvaged after the replay froze), vk-t1178-1192.webm (14.30 s, salvaged, --at 10750,10650). Banners read 2026-12-01 from frames cropped 760x110 at 580,160 (accurate seek) at the listed clip seconds. HUD clocks read 04:50, 06:21, 12:45, 13:42, 16:23 at clip 5 s of the first four (aligned within 1 s); vk-t1052-1066 and vk-t1178-1192 have no readable clock, so their alignment rests on the banners (death 1058.4 / kill 1060.3 from the timeline) and on the game ending at the nexus explosion.",
     "checked_at": "2026-12-01",
     "patch": "26.23"
+  },
+  {
+    "id": "ml-kills-all",
+    "text": "In game 467444033 (patch 26.23), Mel's 34 champion kills occurred at game seconds: 224.75, 308.58, 365.37, 369.58, 483.15, 487.99, 545.3, 609.19, 653.83, 756.09, 757.55, 820.18, 883.95, 884.18, 939.65, 953.81, 1005.94, 1012.39, 1071.82, 1093.67, 1147.95, 1153.1, 1220.73, 1225.61, 1292.93, 1329.52, 1336.48, 1353.92, 1428.95, 1463.76, 1520.23, 1520.37, 1596.39, 1610.58.",
+    "source_kind": "riot_game_data",
+    "source_ref": "inputs/game-467444033.json events where killer == 'Mel' (34 rows; matches players[5] Mel kills: 34)",
+    "checked_at": "2026-12-03",
+    "patch": "26.23"
+  },
+  {
+    "id": "ml-first-legendary",
+    "text": "In game 467444033 (patch 26.23), read from the replay's live data: Mel held no Legendary item at 243.0 s; at 380.1 s and 498.1 s her only Legendary item was Luden's Echo (id 6655); she still held it at 1531.0 s and 1619.1 s. Whether she bought and sold another Legendary between 243 s and 380 s is not recorded (gap), so this row does not say which item became the Weapon of Destiny.",
+    "source_kind": "riot_game_data",
+    "source_ref": "inputs/build-by-window.json (replay_follow.py state, /liveclientdata/playerlist read about 3 s after each window end): windows 210-240, 359-377, 477-495, 1514-1528, 1588-1616; item tier from public/data/items.json",
+    "checked_at": "2026-12-03",
+    "patch": "26.23"
   }
 ]
