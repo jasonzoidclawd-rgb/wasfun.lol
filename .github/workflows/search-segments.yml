@@ -1,0 +1,53 @@
+name: Search segments
+
+# Read-only: Google Search Console and Bing Webmaster by country, site
+# language and page, the latest 28 days against the 28 before
+# (scripts/search_segments.py). The answer is the job log and a
+# `search-segments` artifact; nothing is committed, posted or changed. Clarity
+# is not called, so the nightly traffic report's daily Clarity quota is untouched.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/search_segments.py
+      - .github/workflows/search-segments.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: search-segments
+  cancel-in-progress: true
+
+jobs:
+  segments:
+    runs-on: [self-hosted, macOS, wasfun-ci]
+    if: ${{ github.repository_owner == 'jasonzoidclawd-rgb' }}
+    timeout-minutes: 15
+    env:
+      GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+      BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install the Search Console client
+        run: python3 -m pip install --quiet google-auth requests
+
+      - name: Read search segments
+        run: |
+          cd scripts
+          python3 search_segments.py --since 2026-11-01 --out ../out/search-segments.json | tee ../out-summary.md
+          cat ../out-summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: search-segments
+          path: |
+            out/search-segments.json
+            out-summary.md
+          retention-days: 30
