@@ -1,7 +1,7 @@
 # Documentation authority index
 
 Every operational-looking doc in this repo has an explicit lifecycle. Which
-source wins when two disagree is set in `CLAUDE.md` ("Source of Truth"):
+source wins when two disagree is set in `AGENTS.md` ("Source of Truth"):
 executable code, generated state and tests outrank owner decisions, which
 outrank canonical contracts, which outrank dated handoffs, which outrank
 plans, research and reviews. A filename ("current", "ready", "baseline") grants
@@ -28,6 +28,11 @@ or `docs/pipeline` must be added to the table below
 | `docs/design/2026-09-27-prototype-baseline-red-team.md` | CURRENT STANDING CONTRACT | Canonical website product/UI baseline | Owner-adopted 2026-09-27; production UI is not the spec. |
 | `docs/plans/2026-09-27-broadcast-redesign.md` | CURRENT STANDING CONTRACT | Owner product decisions of 2026-09-27 | Includes the decision that augment WR/PR may render on public pages. |
 | `docs/pipeline/lane-contract.md` | CURRENT STANDING CONTRACT | `scripts/update-data.sh` lanes, statistics providers, feeds | Header says active; providers section moved here from CLAUDE.md 2026-11-15. |
+| `docs/agents/data-and-contracts.md` | CURRENT STANDING CONTRACT | Live state, data lanes, statistics, kill switch, disclosure ladder, localization, update pipeline, champion pages | Moved verbatim from the always-on CLAUDE.md/AGENTS.md 2026-12-02; `AGENTS.md` keeps the short form and points here. |
+| `docs/agents/hosting-and-ci.md` | CURRENT STANDING CONTRACT | Mac mini hosting, self-hosted runners, releases | Moved verbatim from the always-on CLAUDE.md/AGENTS.md 2026-12-02; `AGENTS.md` keeps the short form and points here. |
+| `docs/agents/published-claims.md` | CURRENT STANDING CONTRACT | Guides, augment key points, patch and number claims | Moved verbatim from the always-on CLAUDE.md/AGENTS.md 2026-12-02; `AGENTS.md` keeps the short form and points here. |
+| `docs/agents/collaboration.md` | CURRENT STANDING CONTRACT | Agent working rules, scope, multi-agent and Codex handoffs, review gates | Moved verbatim from the always-on CLAUDE.md/AGENTS.md 2026-12-02; `AGENTS.md` keeps the short form and points here. |
+| `docs/agents/rules-enforcement.md` | CURRENT STANDING CONTRACT | Each agent rule and the check that fails when it is broken (pstack `/correct` table) | Moved verbatim from the always-on CLAUDE.md/AGENTS.md 2026-12-02; `AGENTS.md` keeps the short form and points here. |
 | `docs/operations/cdragon-patch-pipeline.md` | CURRENT STANDING CONTRACT | CDragon patch / hotfix / PBE pipeline | Describes the implemented pipeline; verify against workflows and scripts. |
 | `docs/operations/mac-mini-hosting.md` | CURRENT OPERATIONAL HANDOFF | Production hosting: the Mac mini behind a Cloudflare Tunnel (Vercel is not used; Oracle had no capacity) | Dated 2026-11-07, live since 2026-11-08; launchd daemons, deploy contract differences, owner steps (zh-TW, done); verify against `deploy/mac-mini/`. |
 | `docs/operations/site-behavior-loop.md` | CURRENT STANDING CONTRACT | Site behaviour events, the /admin/vitals behaviour and retention sections, the change ledger | 2026-11-24; verify against `src/lib/analytics.ts` and `src/lib/vitals/behavior.ts`. |

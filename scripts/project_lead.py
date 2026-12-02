@@ -51,6 +51,8 @@ PROTECTED = (
     "data/internal/",
     "supabase/",
     "scripts/project_lead.py",
+    "scripts/agent-hooks/",  # the pre-tool guard every agent runs
+    "docs/agents/",  # always-on rules moved out of AGENTS.md
     "scripts/test_project_lead.py",
     "scripts/update-data.sh",
     "package.json",

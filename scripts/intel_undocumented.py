@@ -17,7 +17,7 @@ Each CommunityDragon augment change gets `riot`, what Riot's article says about 
 - "not-listed":  the Mayhem section was read and names it nowhere;
 - "unknown":     the section was not read yet, or one of its names matched no
                  augment and could be this one. Never shown as "not listed"
-                 (CLAUDE.md "Claims about correctness" 4: a gap, not a default).
+                 (AGENTS.md "Claims about correctness" 4: a gap, not a default).
 
 Riot-listed balance changes with no file change are kept too (`listedNotInFiles`):
 either the value lives outside the client files (server-side, or CommunityDragon
