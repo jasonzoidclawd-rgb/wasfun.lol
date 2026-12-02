@@ -21,5 +21,5 @@ Moved verbatim from the always-on `CLAUDE.md` / `AGENTS.md` on 2026-12-02 so age
   builds to `/Users/Shared/wasfun-test-builds/pr-<n>/`. Players get merged
   overlay code only from the next Actions → Release Overlay run.
 - `main` has no branch protection and every green push ships to production: change it
-  only by merging a PR with green CI (AGENTS.md "Update Pipeline Is Product
-  Infrastructure").
+  only by merging a PR with green CI (`docs/agents/data-and-contracts.md` "Update Pipeline
+  Is Product Infrastructure").

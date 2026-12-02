@@ -72,15 +72,15 @@ a checked-in snapshot only drifts.
   member-gated. A champion's own augment win rates by pick, its full augment
   table and the provider's champion profile are public on champion pages
   (owner decision 2026-10-13; `src/lib/augments/pick-stages.ts`,
-  `src/lib/champions/champion-stats-detail.ts`). Details: AGENTS.md "Data
-  Ladder".
+  `src/lib/champions/champion-stats-detail.ts`). Details: "Data
+  Ladder" below.
 - Locales: the registry is `src/i18n/locales.json` (read by `src/i18n/locales.ts`
   and `scripts/locale_registry.py`; `routing.locales` must match it,
   `locale-registry.test.ts`). Every user-facing string lives in every
   `messages/<locale>.json` (`i18n-messages.test.ts`). Internal locale-routed
   links use `@/i18n/navigation`, not `next/link`. Display names resolve through
   `src/lib/i18n/localized-name.ts`; a raw `.name`/`.description` render or a
-  hardcoded `en_US` in a shared path is a bug (AGENTS.md "Localization").
+  hardcoded `en_US` in a shared path is a bug ("Localization" below).
 - Web ↔ overlay scoring parity: the cross-parity suite at budget 0 is the
   contract (`src/lib/__tests__/cross-parity.test.ts`). The scoring twins in
   `src/lib/scoring/` and `overlay/src/scoring/` differ only by their types

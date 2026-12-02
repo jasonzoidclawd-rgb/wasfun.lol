@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
 
@@ -18,15 +19,21 @@ const agy = (command: string) => run({ toolCall: { name: "run_command", args: { 
 
 const REFUSED = [
   "gh pr merge 123 --squash",
+  "gh -R o/r pr merge 1",
+  "gh pr --repo o/r merge 1",
   "gh api -X PUT repos/o/r/pulls/5/merge",
   "git push origin main",
   "git push -u origin HEAD:main",
   "git push origin HEAD:refs/heads/main",
+  "git push origin +main",
   "git -C /tmp/x push origin main",
   "git push --all origin",
   "git add -A",
   "git add --all",
   "git add .",
+  "git add -- ./",
+  "git add -u",
+  "git add -Av",
   "git add src && git add .",
   "git commit -am 'wip'",
   "git commit --all -m x",
@@ -41,6 +48,11 @@ const ALLOWED = [
   "git commit --amend --no-edit",
   "gh pr create --draft --base main",
   "npm test",
+  // quoted text and heredoc bodies are not commands
+  'git commit -m "Publishers push to main fast-forward only"',
+  'grep -n "gh pr merge" deploy',
+  "git commit -q -F - <<'EOF'\nAgents never gh pr merge or git push origin main.\nEOF",
+  "echo git push origin main",
 ];
 
 describe("agent pre-tool guard", () => {
@@ -59,12 +71,17 @@ describe("agent pre-tool guard", () => {
     expect(agy(command)).toBe("");
   });
 
-  test("a bare push is refused only when the checkout is on main", async () => {
-    // @ts-expect-error plain ESM script without type declarations
-    const { refusal } = await import("../../../scripts/agent-hooks/pre-tool-guard.mjs");
-    expect(refusal("git push", "main")).toMatch(/on main/);
-    expect(refusal("git push origin", "main")).toMatch(/on main/);
-    expect(refusal("git push", "claude/x")).toBeNull();
+  test("a bare push is refused only when the checkout is on main", () => {
+    const repo = mkdtempSync(path.join(tmpdir(), "guard-"));
+    try {
+      execFileSync("git", ["init", "-q", "-b", "main", repo]);
+      const onMain = (command: string) => run({ tool_input: { command }, cwd: repo });
+      expect(JSON.parse(onMain("git push")).hookSpecificOutput.permissionDecisionReason).toMatch(/on main/);
+      expect(JSON.parse(onMain("git push -u origin HEAD")).hookSpecificOutput.permissionDecision).toBe("deny");
+      expect(claude("git push")).toBe(""); // outside a repo: no branch to push
+    } finally {
+      rmSync(repo, { recursive: true, force: true });
+    }
   });
 
   test("both agents' hook files run this script", () => {

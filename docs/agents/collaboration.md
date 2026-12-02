@@ -15,13 +15,13 @@ Moved verbatim from the always-on `CLAUDE.md` / `AGENTS.md` on 2026-12-02 so age
 4. **Goal-driven.** Define the success criterion and verify it. Reproduce a bug
    before fixing it. For scoring changes, write the red test first and change
    web and overlay together (the cross-parity suite enforces this).
-5. **Earn the work.** Check the task against `CLAUDE.md` "Priorities" first.
+5. **Earn the work.** Check the task against `AGENTS.md` "Priorities" first.
    Paused work needs the owner's go-ahead.
 
 ## Verification Floor
 
 Run the narrowest check that proves the change, then, before handoff, the
-`CLAUDE.md` "Verification" commands (overlay build for overlay changes; Rust
+`AGENTS.md` "Verification" commands (overlay build for overlay changes; Rust
 release build plus binary timestamp for Rust). Report every skipped or blocked
 gate.
 

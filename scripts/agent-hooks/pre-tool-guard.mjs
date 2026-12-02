@@ -15,19 +15,71 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-const RULES = [
-  [/\bgh\s+pr\s+merge\b/, "Agents never merge: a merge to main deploys (AGENTS.md). The owner merges."],
-  [/\bgh\s+api\b.*\/merge\b/, "Agents never merge: a merge to main deploys (AGENTS.md). The owner merges."],
-  [/\bgit\b.*\bpush\b.*(?:\s|:|\/)main(?:\s|$)/, "Never push to main: every push to main ships (AGENTS.md). Push a claude/* branch and open a draft PR."],
-  [/\bgit\b.*\bpush\b.*\s--(?:all|mirror)\b/, "Never push every branch at once: it includes main (AGENTS.md)."],
-  [/\bgit\b.*\badd\b.*\s(?:-A|--all|\.|\*|:\/)(?:\s|$)/, "Stage explicit paths, never everything at once (AGENTS.md)."],
-  [/\bgit\b.*\bcommit\b.*\s-[a-zA-Z]*a[a-zA-Z]*(?:\s|$)/, "Stage explicit paths; `git commit -a` stages everything (AGENTS.md)."],
-  [/\bgit\b.*\bcommit\b.*\s--all\b/, "Stage explicit paths; `git commit --all` stages everything (AGENTS.md)."],
-];
+const MERGE = "Agents never merge: a merge to main deploys (AGENTS.md). The owner merges.";
+const PUSH_MAIN = "Never push to main: every push to main ships (AGENTS.md). Push a claude/* branch and open a draft PR.";
+const PUSH_ALL = "Never push every branch at once: it includes main (AGENTS.md).";
+const STAGE_ALL = "Stage explicit paths, never everything at once (AGENTS.md).";
+
+// The command words only: heredoc bodies and quoted strings are text (a commit
+// message may quote a forbidden command), not commands. A seatbelt for honest
+// mistakes, not a sandbox: `sh -c`, `$(...)` or a script file can still hide a
+// command from it.
+function segments(command) {
+  const text = command
+    .replace(/\\\n/g, " ")
+    .replace(/<<-?\s*(['"]?)(\w+)\1([^\n]*)\n[\s\S]*?\n\s*\2(?=\n|$)/g, "<<Q$3")
+    .replace(/'[^']*'/g, "Q")
+    .replace(/"(?:\\.|[^"\\])*"/g, "Q");
+  return text.split(/\n|;|&&|\|\||\||&/).map((part) => part.trim().split(/\s+/).filter(Boolean));
+}
+
+function gitArgs(words) {
+  // git [-C dir] [-c k=v] [--git-dir=...] <subcommand> args...
+  let i = 1;
+  while (i < words.length && words[i].startsWith("-")) i += words[i] === "-C" || words[i] === "-c" ? 2 : 1;
+  return { sub: words[i], args: words.slice(i + 1) };
+}
+
+function judge(words, branch) {
+  while (words.length && /^\w+=/.test(words[0])) words = words.slice(1); // VAR=x cmd
+  if (words[0] === "gh") {
+    const pr = words.indexOf("pr");
+    if (pr > 0 && words.slice(pr + 1).includes("merge")) return MERGE;
+    if (words[1] === "api" && words.some((w) => /\/merge$/.test(w))) return MERGE;
+    return null;
+  }
+  if (words[0] !== "git") return null;
+  const { sub, args } = gitArgs(words);
+  if (sub === "push") {
+    if (args.some((a) => a === "--all" || a === "--mirror")) return PUSH_ALL;
+    const plain = args.filter((a) => !a.startsWith("-"));
+    const refspecs = plain.slice(1); // plain[0] is the remote
+    for (const spec of refspecs) {
+      const dst = spec.replace(/^\+/, "").split(":").pop();
+      if (dst === "main" || dst === "refs/heads/main") return PUSH_MAIN;
+    }
+    const current = refspecs.length === 0 || refspecs.every((r) => ["HEAD", "@", "+HEAD"].includes(r));
+    if (current && branch === "main") return "Never push to main: this checkout is on main (AGENTS.md). Push a claude/* branch instead.";
+    return null;
+  }
+  if (sub === "add") {
+    for (const a of args) {
+      if (["-A", "--all", "-u", "--update", ".", "./", ":/", "*", ":/*"].includes(a)) return STAGE_ALL;
+      if (/^-[a-zA-Z]*[Au][a-zA-Z]*$/.test(a)) return STAGE_ALL;
+    }
+    return null;
+  }
+  if (sub === "commit") {
+    if (args.some((a) => a === "--all" || /^-[a-zA-Z]*a[a-zA-Z]*$/.test(a))) {
+      return "Stage explicit paths; `git commit -a` stages everything (AGENTS.md).";
+    }
+  }
+  return null;
+}
 
 function currentBranch(cwd) {
   try {
-    return execFileSync("git", ["-C", cwd || ".", "rev-parse", "--abbrev-ref", "HEAD"], {
+    return execFileSync("git", ["-C", cwd || ".", "symbolic-ref", "--short", "-q", "HEAD"], {
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
     }).trim();
@@ -38,14 +90,10 @@ function currentBranch(cwd) {
 
 /** The reason to refuse `command`, or null to let it through. */
 export function refusal(command, branch = "") {
-  // One shell command line can hold several commands; judge each one.
-  for (const part of command.split(/\n|;|&&|\|\||\|/)) {
-    const cmd = ` ${part.trim()} `;
-    for (const [re, reason] of RULES) if (re.test(cmd)) return reason;
-    // `git push` or `git push origin` with no refspec pushes the current branch.
-    if (branch === "main" && /\bgit\b.*\bpush\b(?:\s+(?:-\S+|origin))*\s*$/.test(cmd.trimEnd())) {
-      return "Never push to main: this checkout is on main (AGENTS.md). Push a claude/* branch instead.";
-    }
+  if (/\b(?:mergePullRequest|enablePullRequestAutoMerge)\b/.test(command) && /\bgh\s+api\b/.test(command)) return MERGE;
+  for (const words of segments(command)) {
+    const reason = judge(words, branch);
+    if (reason) return reason;
   }
   return null;
 }
