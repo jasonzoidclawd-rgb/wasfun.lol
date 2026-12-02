@@ -21,6 +21,45 @@ package code and workflows before trusting this page.
 - The package declares English and Traditional Chinese, so Partner Center asks
   for those two listings.
 
+## Automatic submission (added 2026-12-02)
+
+After the first submission below is done by hand, Release Overlay submits each
+new MSIX itself (`overlay/scripts/store-submit.mjs`, Microsoft Store submission
+API): it copies the last published submission, swaps the package, empties each
+listing's "What's new" text (a copy would repeat the last version's), uploads,
+commits. Certification and publishing then run as for a hand-made submission.
+With `OVERLAY_AUTO_RELEASE` on, that means every patch release goes to the
+Store with no click: setting the secrets is the opt-in.
+
+- Nothing happens until all four secrets exist (a notice says so); some but not
+  all fails the step. The step runs after the GitHub release is published.
+- A submission already open in Partner Center (a draft, or the previous version
+  still in certification) is never touched: the run warns and skips that
+  version. A draft the script itself created is deleted if its upload fails.
+- Actions → Store Submit: `check` signs in and reads the app without writing;
+  `submit` with a version (e.g. `0.3.17`) submits that release's MSIX.
+
+One-time owner setup (Microsoft's prerequisites page,
+https://learn.microsoft.com/en-us/windows/uwp/monetize/create-and-manage-submissions-using-windows-store-services):
+
+1. Make the first submission by hand (steps below), including the age ratings.
+   The API refuses an app with no completed submission.
+2. Partner Center → Account settings → User management → Microsoft Entra
+   applications: associate the account with an Entra (Azure AD) directory if
+   asked, then add or create an application and give it the **Manager** role.
+3. Open that application: copy the Tenant ID and Client ID, then Add new key
+   and copy the key (shown once).
+4. Partner Center → the app → Product identity: copy the Store ID (`9N…`).
+5. In this repo, from a terminal (each command asks for the value):
+   `gh secret set MS_STORE_TENANT_ID`, `gh secret set MS_STORE_CLIENT_ID`,
+   `gh secret set MS_STORE_CLIENT_SECRET`, `gh secret set MS_STORE_APP_ID`.
+6. Actions → Store Submit → mode `check`. It should print the app name and the
+   last published submission.
+
+The key expires (Partner Center shows the date); after a new key, update
+`MS_STORE_CLIENT_SECRET`. Not verified against the live API yet: the tests use
+a fake Partner Center.
+
 ## Owner steps in Partner Center
 
 1. Actions → Release Overlay → Run workflow on `main` (about 25 minutes).
