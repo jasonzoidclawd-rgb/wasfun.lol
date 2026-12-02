@@ -96,6 +96,13 @@ jobs:
         working-directory: overlay
         run: npm run build
 
+      # Free the 4-6 GB Next.js build output as soon as the job finishes (even on
+      # failure) so another runner on the same Mac mini does not hit ENOSPC.
+      - name: Clean build outputs after run
+        if: always()
+        shell: bash
+        run: rm -rf "$GITHUB_WORKSPACE/.next"
+
   python-pipeline-tests:
     needs: [test-and-lint]
     runs-on: ${{ startsWith(github.head_ref, 'claude/lead-') && fromJSON('["self-hosted","macOS","wasfun-ci-pr"]') || fromJSON('["self-hosted","macOS","wasfun-ci"]') }}
