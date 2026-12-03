@@ -502,8 +502,8 @@
       "text": "Mejora El Coleccionista, lo que potencia Muerte para que su umbral de ejecución aumente un 0.5% cada vez que asesinas a un campeón enemigo, hasta un umbral máximo del 12.5% de la vida máxima del objetivo, e Impuestos para que genere 25 de oro más (50 en total) por asesinato. Además, obtienes 250 de oro."
     },
     "ARAM_Upgrade_IE": {
-      "source": "4f0b4ecfaa100a90",
-      "text": "Mejora Filo del Infinito, que obtiene Excoriar de Espada de los Dioses. Además, obtienes 500 de oro. Excoriar: Obtienes una cantidad aleatoria de daño de golpe crítico adicional que escala hasta el 50% de tu probabilidad de golpe crítico; esta cantidad cambia cada 0.25 seg."
+      "source": "88bca6f35dc1595d",
+      "text": "Mejora Filo del Infinito, que obtiene Excoriar de Espada de los Dioses. Además, obtienes 500 de oro. Excoriar: Obtienes una cantidad aleatoria de daño de golpe crítico adicional que escala hasta el 50% de tu probabilidad de golpe crítico; esta cantidad cambia cada 0.25 seg. Excoriar tiene en cuenta la probabilidad de golpe crítico bruta que el usuario obtiene de todas las fuentes, no la cantidad que realmente puede tener. Esto significa que el daño de golpe crítico de Excoriar puede seguir escalando con la probabilidad de golpe crítico que supere el 100%."
     },
     "ARAM_Upgrade_Immolate": {
       "source": "9a6bd7c2cdc23107",

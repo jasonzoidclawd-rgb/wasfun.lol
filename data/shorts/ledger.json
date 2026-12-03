@@ -3470,5 +3470,93 @@
     "source_ref": "Recorded 2026-12-01 with scripts/replay_follow.py (zh_TW client copy ~/wasfun-replay-16.23.841), files .shorts-review/viktor-2623/media/clips/vk-t285-307.webm, vk-t760-788.webm, vk-t817-835.webm, vk-t978-1011.webm, vk-t1052-1066.webm (13.81 s, salvaged after the replay froze), vk-t1178-1192.webm (14.30 s, salvaged, --at 10750,10650). Banners read 2026-12-01 from frames cropped 760x110 at 580,160 (accurate seek) at the listed clip seconds. HUD clocks read 04:50, 06:21, 12:45, 13:42, 16:23 at clip 5 s of the first four (aligned within 1 s); vk-t1052-1066 and vk-t1178-1192 have no readable clock, so their alignment rests on the banners (death 1058.4 / kill 1060.3 from the timeline) and on the game ending at the nexus explosion.",
     "checked_at": "2026-12-01",
     "patch": "26.23"
+  },
+  {
+    "id": "sr-archmage-en",
+    "text": "Archmage (prismatic augment, Riot en_US text): Casting a spell refunds another random spell's cost by 30% of the original spell's Cooldown.",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/en.json (CommunityDragon 16.23) augments.ARAM_Archmage: RefundPercent 30.0.",
+    "checked_at": "2026-12-02",
+    "patch": "26.23"
+  },
+  {
+    "id": "sr-recursion-en",
+    "text": "Infinite Recursion (prismatic augment, Riot en_US text): Gain 60 Ability Haste, plus 3 Ability Haste per takedown.",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/en.json (CommunityDragon 16.23) augments.InfiniteRecursion: StartingHaste 60.0, HastePerStack 3.0.",
+    "checked_at": "2026-12-02",
+    "patch": "26.23"
+  },
+  {
+    "id": "sr-conduit-en",
+    "text": "Infernal Conduit (prismatic augment, Riot en_US text): Your Abilities apply an infinitely stacking Burn, dealing magic damage per second for 3 seconds. All your Burn effects lower your basic Ability Cooldowns by 0.08 seconds when they damage enemy champions.",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/en.json (CommunityDragon 16.23) augments.ARAM_InfernalConduit: BleedDuration 3.0, FlatCooldownRefundPerTick 0.08.",
+    "checked_at": "2026-12-02",
+    "patch": "26.23"
+  },
+  {
+    "id": "vk-purist-en",
+    "text": "Purist - Caster (silver augment, Riot en_US text): Gain 10% Cooldown Reduction and convert all of your Attack Speed into Ability Haste. Conversion Rate: 0.65 Ability Haste per 1% Attack Speed.",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/en.json (CommunityDragon 16.23) augments.ARAM_Purist_Caster: Calc_CDR 10.0%, Haste_Per_AS 0.65.",
+    "checked_at": "2026-12-02",
+    "patch": "26.23"
+  },
+  {
+    "id": "as-shrink-en",
+    "text": "Shrink Engine (gold augment, Riot en_US text): Takedowns grant a stack that makes you 4% smaller, grants 8 Ability Haste, and 1% Movement Speed. Lose 65% stacks on death.",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/en.json (CommunityDragon 16.23) augments.ShrinkEngine: SizeReductionPerStack 4.0%, HastePerStack 8.0, MoveSpeedAmpPerStack 1.0%, PercentOfStacksLost 65.0%.",
+    "checked_at": "2026-12-02",
+    "patch": "26.23"
+  },
+  {
+    "id": "as-missile-en",
+    "text": "Magic Missile (gold augment, Riot en_US text): Dealing Ability damage fires 3 missiles at each enemy hit, each dealing up to 1% max Health true damage based on distance traveled.",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/en.json (CommunityDragon 16.23) augments.ARAM_MagicMissile: NumberOfMissiles 3.0, MaxHealthDamageTooltip 1.0%.",
+    "checked_at": "2026-12-02",
+    "patch": "26.23"
+  },
+  {
+    "id": "kd-bees-en",
+    "text": "BEES!!! (gold augment, Riot en_US text): Every 15 to 10 seconds (by level), your next Ability hit against an enemy champion throws a beehive at the target. Upon arriving, the hive explodes and Bees swarm to all nearby enemy champions, Slowing them by 20% and dealing magic damage over 2 seconds. Bees apply On-Hit effects at 40% effectiveness.",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/en.json (CommunityDragon 16.23) augments.BEES: Calc_Cooldown 15.0 to 10.0, Calc_Slow 20.0%, Damage_Duration 2.0, Calc_OnHit_Efficacy 40.0%.",
+    "checked_at": "2026-12-02",
+    "patch": "26.23"
+  },
+  {
+    "id": "na-butterflies-en",
+    "text": "Enchanting Butterflies (gold augment, Riot en_US text): Healing or Shielding allied champions gathers Butterflies around you. After collecting 7 Butterflies, damaging an enemy champion fires all of them each dealing 50–100 (+10% AP) (+1% bonus Health) (scaling with Heal and Shield Power) Magic damage with subsequent hits dealing 75% damage.",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/en.json (CommunityDragon 16.23) augments.EnchantingButterflies: MaxButterfly 7.0, SingleFireDamage 50.0-100.0 + 10% AP + 1% bonus Health + Heal/Shield Power, RepeatDamageMod 75.0%.",
+    "checked_at": "2026-12-02",
+    "patch": "26.23"
+  },
+  {
+    "id": "na-mercy-en",
+    "text": "Mercy's Strike (gold augment, Riot en_US text): After healing or shielding your ally with a named ability, your next basic attack gains 300 bonus attack range, 75% attack speed and deals an additional 2.5% (scaling with Heal and Shield Power) max Health magic damage; turrets take 2.5% max health magic damage.",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/en.json (CommunityDragon 16.23) augments.MercysStrike: AttackRangeInc 300.0, ASBonus 75.0%, MaxHealthDamage 2.5% (+Heal/Shield Power), HealthPercentBase 2.5% (exact live spellName is filled in-game and not stored in the replay header).",
+    "checked_at": "2026-12-02",
+    "patch": "26.23"
+  },
+  {
+    "id": "ml-kills-all",
+    "text": "In game 467444033 (patch 26.23), Mel's 34 champion kills occurred at game seconds: 224.75, 308.58, 365.37, 369.58, 483.15, 487.99, 545.3, 609.19, 653.83, 756.09, 757.55, 820.18, 883.95, 884.18, 939.65, 953.81, 1005.94, 1012.39, 1071.82, 1093.67, 1147.95, 1153.1, 1220.73, 1225.61, 1292.93, 1329.52, 1336.48, 1353.92, 1428.95, 1463.76, 1520.23, 1520.37, 1596.39, 1610.58.",
+    "source_kind": "riot_game_data",
+    "source_ref": "inputs/game-467444033.json events where killer == 'Mel' (34 rows; matches players[5] Mel kills: 34)",
+    "checked_at": "2026-12-03",
+    "patch": "26.23"
+  },
+  {
+    "id": "ml-first-legendary",
+    "text": "In game 467444033 (patch 26.23), read from the replay's live data: Mel held no Legendary item at 243.0 s; at 380.1 s and 498.1 s her only Legendary item was Luden's Echo (id 6655); she still held it at 1531.0 s and 1619.1 s. Whether she bought and sold another Legendary between 243 s and 380 s is not recorded (gap), so this row does not say which item became the Weapon of Destiny.",
+    "source_kind": "riot_game_data",
+    "source_ref": "inputs/build-by-window.json (replay_follow.py state, /liveclientdata/playerlist read about 3 s after each window end): windows 210-240, 359-377, 477-495, 1514-1528, 1588-1616; item tier from public/data/items.json",
+    "checked_at": "2026-12-03",
+    "patch": "26.23"
   }
 ]

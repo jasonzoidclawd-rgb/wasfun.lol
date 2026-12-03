@@ -1,0 +1,154 @@
+{
+  "header": [
+    "伊澤瑞爾拿到",
+    "彈跳蜜蜂 [[c:ez30-pick]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/bouncing-bees",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "clip_starts": {
+    "clips/ez-t1072-1110.webm": 1072.0,
+    "clips/ez-t1180-1218.webm": 1180.0,
+    "clips/ez-t1200-1237.webm": 1200.0
+  },
+  "kills": {
+    "claim": "ez30-kills",
+    "times": [
+      1085.75,
+      1191.33,
+      1192.1,
+      1195.63
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t1072-1110.webm",
+      "from": 10.3,
+      "seconds": 5.0,
+      "say": "伊澤瑞爾拿到彈跳蜜蜂，連彈兩下收掉，這場三十殺？！ [[c:ez30-pick]] [[c:ez30-bounce-seen]] [[c:ez30-game]]",
+      "sub": "*彈跳蜜蜂* 連彈兩下，這場 *30 殺？！* [[c:ez30-pick]] [[c:ez30-bounce-seen]] [[c:ez30-game]]",
+      "zoom": {
+        "at": 1.2,
+        "scale": 2.0,
+        "focus": [
+          0.78,
+          0.2
+        ]
+      }
+    },
+    {
+      "kind": "cards",
+      "tag": "依 Riot 遊戲檔重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/ultimaterevolution_large.png",
+          "rarity": "prismatic",
+          "name": "終極革新",
+          "text": "施放<attention>大絕</attention>後重置其冷卻時間(冷卻時間75秒，或在死亡時重置)。 [[c:ez30-card-zh]]",
+          "tags": [
+            "速度"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/kingme_large.png",
+          "rarity": "prismatic",
+          "name": "彈跳蜜蜂",
+          "text": "施放技能後，下一次普攻會彈跳到最靠近的敵軍<br><br><font color='#F0C200'>任務：</font>將普攻彈跳到敵方英雄<br><br><font color='#F0C200'>獎勵：</font>每達成一個任務等級，獲得<physicalDamage>%i:scaleAD% 30物攻</physicalDamage>和一次額外彈跳 [[c:ez30-card-zh]]",
+          "tags": [
+            "傷害"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/ultrahydra_large.png",
+          "rarity": "prismatic",
+          "name": "究極九頭蛇",
+          "text": "合成一件九頭蛇道具時，獲得一把<attention>海神之斧</attention>。<br><br><font color='#F0C200'>任務：</font>持有狂怒九頭蛇、瀆神九頭蛇和泰坦九頭蛇。<br><br><font color='#F0C200'>獎勵：</font>獲得究極九頭蛇。 [[c:ez30-card-zh]]",
+          "tags": [
+            "任務",
+            "傷害"
+          ]
+        }
+      ],
+      "reveal": 1,
+      "say": "倒帶。第一張重骰就出彈跳蜜蜂：放技能後下一下普攻彈到最近敵人，每升一級多三十物攻再多彈一次 [[c:ez30-pick]] [[c:ez30-card-zh]]",
+      "sub": "*重骰* 出 *彈跳蜜蜂*：每級 *+30 物攻*、*多彈一次* [[c:ez30-pick]] [[c:ez30-card-zh]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t1180-1218.webm",
+      "from": 8.2,
+      "seconds": 6.2,
+      "transition": "whip",
+      "say": "祕術射擊滿等冷卻四秒半，打中退一秒半、吃百分之一百三十物攻，放完剛好接彈跳 [[c:ez30-q-zh]] [[c:ez30-card-zh]]",
+      "sub": "*祕術射擊* 命中退 *1.5 秒*、吃 *130% 物攻* [[c:ez30-q-zh]] [[c:ez30-card-zh]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/kingme_large.png",
+        "text": "獲得30物攻和一次額外彈跳 [[c:ez30-card-zh]]",
+        "at": 0.4
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t1180-1218.webm",
+      "from": 14.4,
+      "seconds": 7.0,
+      "say": "最後一波三殺，第二十八到第三十殺 [[c:ez30-kills]]",
+      "sub": "*三殺*：第 28、29、*30* 殺 [[c:ez30-kills]]",
+      "zoom": {
+        "at": 0.3,
+        "scale": 2.4,
+        "focus": [
+          0.5,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/ez-t1200-1237.webm",
+      "from": 27.5,
+      "seconds": 9.4,
+      "transition": "whip",
+      "say": "三十殺，十萬兩千傷害全場最高。第一張就拿彈跳蜜蜂，換你選不選？ [[c:ez30-game]] [[c:ez30-pick]]",
+      "sub": "*30 殺*，全場最高 *102,385* 傷害。*換你選不選？* [[c:ez30-game]] [[c:ez30-pick]]",
+      "build": {
+        "title": "最終出裝 [[c:ez30-build-zh]]",
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/16.23/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3042_marksman_t3_muramana.png",
+            "name": "終極魔劍"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3036_marksman_t3_dominikregards.png",
+            "name": "多明尼克的問候"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3508_marksman_t3_essencereaver.png",
+            "name": "奪魄之鐮"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3031_marksman_t3_infinityedge.png",
+            "name": "無盡之刃"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2517_adfighteromnivamp.png",
+            "name": "無盡飢渴"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3008_gluttonousgreaves.png",
+            "name": "貪婪護脛"
+          }
+        ],
+        "at": 0.3
+      }
+    }
+  ]
+}

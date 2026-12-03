@@ -50,6 +50,19 @@ jobs:
       LC_ALL: en_US.UTF-8
 
     steps:
+      # CI and overlay builds share persistent storage. Remove stale outputs
+      # from earlier jobs before cross-compiling the Windows and macOS targets.
+      - name: Reclaim stale build space
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Disk before cleanup:"
+          df -h "$GITHUB_WORKSPACE"
+          rm -rf "$GITHUB_WORKSPACE/.next" "$GITHUB_WORKSPACE/overlay/src-tauri/target"
+          npm cache clean --force || true
+          echo "Disk after cleanup:"
+          df -h "$GITHUB_WORKSPACE"
+
       - name: Check out repository
         uses: actions/checkout@v5.0.1
 

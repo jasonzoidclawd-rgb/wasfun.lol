@@ -1,6 +1,6 @@
 {
   "patch": "26.23",
-  "scraped_at": "2026-12-01T10:22:16.518896+00:00",
+  "scraped_at": "2026-12-02T17:10:47.757213+00:00",
   "generated_from": "internal-pool-mechanics",
   "combos": [
     {
@@ -166,13 +166,6 @@
     },
     {
       "champion": "aatrox",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "aatrox",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
       "tier": "A",
@@ -331,13 +324,6 @@
       "augmentSlug": "slap-around",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "aatrox",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
     },
     {
       "champion": "aatrox",
@@ -943,13 +929,6 @@
     },
     {
       "champion": "ahri",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "ahri",
       "augment": "Snowday",
       "augmentSlug": "snowday",
       "tier": "A",
@@ -1073,13 +1052,6 @@
       "augmentSlug": "fruitify",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "ahri",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "ahri",
@@ -1610,13 +1582,6 @@
       "champion": "akali",
       "augment": "Shadow Runner",
       "augmentSlug": "shadow-runner",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "akali",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
     },
@@ -2280,13 +2245,6 @@
     },
     {
       "champion": "akshan",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "akshan",
       "augment": "Sonata",
       "augmentSlug": "sonata",
       "tier": "C",
@@ -2345,13 +2303,6 @@
       "champion": "alistar",
       "augment": "Cruelty",
       "augmentSlug": "cruelty",
-      "tier": "S",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "alistar",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
       "tier": "S",
       "ref": "mechanical:immobilize_trigger"
     },
@@ -2854,13 +2805,6 @@
     },
     {
       "champion": "alistar",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "alistar",
       "augment": "Symphony of War",
       "augmentSlug": "symphony-of-war",
       "tier": "C",
@@ -3218,13 +3162,6 @@
     },
     {
       "champion": "ambessa",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "ambessa",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "A",
@@ -3383,13 +3320,6 @@
       "augmentSlug": "goredrink",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "ambessa",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "ambessa",
@@ -3740,13 +3670,6 @@
       "augmentSlug": "eureka",
       "tier": "A",
       "ref": "mechanical:ability_haste"
-    },
-    {
-      "champion": "amumu",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "amumu",
@@ -4198,13 +4121,6 @@
     },
     {
       "champion": "amumu",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "amumu",
       "augment": "Symphony of War",
       "augmentSlug": "symphony-of-war",
       "tier": "C",
@@ -4471,13 +4387,6 @@
     },
     {
       "champion": "anivia",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "anivia",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -4557,13 +4466,6 @@
       "champion": "anivia",
       "augment": "Siphon",
       "augmentSlug": "siphon",
-      "tier": "B",
-      "ref": "ability-fit:Q/E/R"
-    },
-    {
-      "champion": "anivia",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "B",
       "ref": "ability-fit:Q/E/R"
     },
@@ -5234,13 +5136,6 @@
     },
     {
       "champion": "annie",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "annie",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "C",
@@ -5710,13 +5605,6 @@
     },
     {
       "champion": "aphelios",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "aphelios",
       "augment": "Pin Cushion",
       "augmentSlug": "pin-cushion",
       "tier": "B",
@@ -5742,13 +5630,6 @@
       "augmentSlug": "slap-around",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "aphelios",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:R"
     },
     {
       "champion": "aphelios",
@@ -5899,13 +5780,6 @@
     },
     {
       "champion": "ashe",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "ashe",
       "augment": "Hellbent",
       "augmentSlug": "hellbent",
       "tier": "B",
@@ -5973,13 +5847,6 @@
       "augmentSlug": "slap-around",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "ashe",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:W/R"
     },
     {
       "champion": "ashe",
@@ -6265,13 +6132,6 @@
       "champion": "aurelionsol",
       "augment": "Siphon",
       "augmentSlug": "siphon",
-      "tier": "B",
-      "ref": "ability-fit:Q/E/R"
-    },
-    {
-      "champion": "aurelionsol",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "B",
       "ref": "ability-fit:Q/E/R"
     },
@@ -6809,13 +6669,6 @@
     },
     {
       "champion": "aurora",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "aurora",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "C",
@@ -7089,13 +6942,6 @@
     },
     {
       "champion": "azir",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "azir",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "A",
@@ -7170,13 +7016,6 @@
       "augmentSlug": "goredrink",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "azir",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "azir",
@@ -7677,13 +7516,6 @@
     },
     {
       "champion": "bard",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "bard",
       "augment": "Infernal Conduit",
       "augmentSlug": "infernal-conduit",
       "tier": "A",
@@ -8139,13 +7971,6 @@
     },
     {
       "champion": "bard",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "bard",
       "augment": "Symphony of War",
       "augmentSlug": "symphony-of-war",
       "tier": "C",
@@ -8405,13 +8230,6 @@
     },
     {
       "champion": "belveth",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "belveth",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "A",
@@ -8591,13 +8409,6 @@
       "augmentSlug": "fruitify",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "belveth",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "belveth",
@@ -8794,13 +8605,6 @@
       "augmentSlug": "group-hug",
       "tier": "A",
       "ref": "ability-fit:R"
-    },
-    {
-      "champion": "blitzcrank",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "blitzcrank",
@@ -9126,13 +8930,6 @@
     },
     {
       "champion": "blitzcrank",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "blitzcrank",
       "augment": "Symphony of War",
       "augmentSlug": "symphony-of-war",
       "tier": "C",
@@ -9382,13 +9179,6 @@
       "augmentSlug": "echo-cast",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "brand",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "brand",
@@ -9721,13 +9511,6 @@
     },
     {
       "champion": "brand",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "brand",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "C",
@@ -9924,13 +9707,6 @@
     },
     {
       "champion": "braum",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "braum",
       "augment": "Hellbent",
       "augmentSlug": "hellbent",
       "tier": "B",
@@ -10015,13 +9791,6 @@
     },
     {
       "champion": "braum",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/R"
-    },
-    {
-      "champion": "braum",
       "augment": "Soul Eater",
       "augmentSlug": "soul-eater",
       "tier": "B",
@@ -10103,13 +9872,6 @@
       "augmentSlug": "group-hug",
       "tier": "S",
       "ref": "ability-fit:W/E"
-    },
-    {
-      "champion": "briar",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "S",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "briar",
@@ -10591,13 +10353,6 @@
       "champion": "briar",
       "augment": "Siphon",
       "augmentSlug": "siphon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "briar",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -11051,13 +10806,6 @@
     },
     {
       "champion": "caitlyn",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "caitlyn",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -11111,13 +10859,6 @@
       "augmentSlug": "slap-around",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "caitlyn",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "caitlyn",
@@ -11520,13 +11261,6 @@
     },
     {
       "champion": "camille",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "camille",
       "augment": "Holy Snowball",
       "augmentSlug": "holy-snowball",
       "tier": "A",
@@ -11594,13 +11328,6 @@
       "augmentSlug": "slap-around",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "camille",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
     },
     {
       "champion": "camille",
@@ -12031,13 +11758,6 @@
     },
     {
       "champion": "cassiopeia",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "cassiopeia",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -12376,13 +12096,6 @@
       "champion": "cassiopeia",
       "augment": "Slime Time",
       "augmentSlug": "slime-time",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "cassiopeia",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -12766,13 +12479,6 @@
     },
     {
       "champion": "chogath",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "chogath",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -13090,13 +12796,6 @@
       "champion": "chogath",
       "augment": "Slime Time",
       "augmentSlug": "slime-time",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "chogath",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -13739,13 +13438,6 @@
     },
     {
       "champion": "corki",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "corki",
       "augment": "Stay Resolute",
       "augmentSlug": "stay-resolute",
       "tier": "B",
@@ -14208,13 +13900,6 @@
     },
     {
       "champion": "darius",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "darius",
       "augment": "Mind to Matter",
       "augmentSlug": "mind-to-matter",
       "tier": "B",
@@ -14406,13 +14091,6 @@
       "champion": "darius",
       "augment": "Slime Time",
       "augmentSlug": "slime-time",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "darius",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -14616,13 +14294,6 @@
       "champion": "diana",
       "augment": "Shadow Runner",
       "augmentSlug": "shadow-runner",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "diana",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
     },
@@ -15426,13 +15097,6 @@
     },
     {
       "champion": "draven",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "draven",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "A",
@@ -15577,13 +15241,6 @@
       "augmentSlug": "final-form",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "draven",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "draven",
@@ -15951,13 +15608,6 @@
     },
     {
       "champion": "drmundo",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E"
-    },
-    {
-      "champion": "drmundo",
       "augment": "Stay Resolute",
       "augmentSlug": "stay-resolute",
       "tier": "B",
@@ -16221,13 +15871,6 @@
       "augmentSlug": "fruitify",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "ekko",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "ekko",
@@ -16546,13 +16189,6 @@
     },
     {
       "champion": "ekko",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "ekko",
       "augment": "Symphony of War",
       "augmentSlug": "symphony-of-war",
       "tier": "C",
@@ -16784,13 +16420,6 @@
     },
     {
       "champion": "elise",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "elise",
       "augment": "Hellbent",
       "augmentSlug": "hellbent",
       "tier": "B",
@@ -16914,13 +16543,6 @@
       "augmentSlug": "slap-around",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "elise",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/R"
     },
     {
       "champion": "elise",
@@ -17316,13 +16938,6 @@
     },
     {
       "champion": "evelynn",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "evelynn",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -17661,13 +17276,6 @@
       "champion": "evelynn",
       "augment": "Slime Time",
       "augmentSlug": "slime-time",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "evelynn",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -18219,13 +17827,6 @@
     },
     {
       "champion": "ezreal",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "ezreal",
       "augment": "Stay Resolute",
       "augmentSlug": "stay-resolute",
       "tier": "B",
@@ -18492,13 +18093,6 @@
     },
     {
       "champion": "fiddlesticks",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "fiddlesticks",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -18585,13 +18179,6 @@
       "champion": "fiddlesticks",
       "augment": "Siphon",
       "augmentSlug": "siphon",
-      "tier": "B",
-      "ref": "ability-fit:W/E/R"
-    },
-    {
-      "champion": "fiddlesticks",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "B",
       "ref": "ability-fit:W/E/R"
     },
@@ -19066,13 +18653,6 @@
     },
     {
       "champion": "fiora",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "fiora",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -19133,13 +18713,6 @@
       "augmentSlug": "slap-around",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "fiora",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/R"
     },
     {
       "champion": "fiora",
@@ -19402,13 +18975,6 @@
     },
     {
       "champion": "fizz",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "fizz",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "A",
@@ -19539,13 +19105,6 @@
       "augmentSlug": "flow-of-spirit",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "fizz",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "fizz",
@@ -19845,13 +19404,6 @@
       "champion": "galio",
       "augment": "Cruelty",
       "augmentSlug": "cruelty",
-      "tier": "S",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "galio",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
       "tier": "S",
       "ref": "mechanical:immobilize_trigger"
     },
@@ -20410,13 +19962,6 @@
     },
     {
       "champion": "galio",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "galio",
       "augment": "Symphony of War",
       "augmentSlug": "symphony-of-war",
       "tier": "C",
@@ -20650,13 +20195,6 @@
       "champion": "gangplank",
       "augment": "Siphon",
       "augmentSlug": "siphon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "gangplank",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -21231,13 +20769,6 @@
       "champion": "garen",
       "augment": "Slime Time",
       "augmentSlug": "slime-time",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "garen",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -21383,13 +20914,6 @@
     },
     {
       "champion": "gnar",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "gnar",
       "augment": "Heavy Is The Crown",
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
@@ -21817,13 +21341,6 @@
     },
     {
       "champion": "gnar",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "gnar",
       "augment": "Stay Resolute",
       "augmentSlug": "stay-resolute",
       "tier": "B",
@@ -21996,13 +21513,6 @@
       "augmentSlug": "fruitify",
       "tier": "A",
       "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "gragas",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "gragas",
@@ -22573,13 +22083,6 @@
     },
     {
       "champion": "gragas",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "gragas",
       "augment": "Symphony of War",
       "augmentSlug": "symphony-of-war",
       "tier": "C",
@@ -22944,13 +22447,6 @@
     },
     {
       "champion": "graves",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "graves",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "A",
@@ -23219,13 +22715,6 @@
       "champion": "gwen",
       "augment": "Shadow Runner",
       "augmentSlug": "shadow-runner",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "gwen",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
     },
@@ -23637,13 +23126,6 @@
     },
     {
       "champion": "hecarim",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "hecarim",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
       "tier": "A",
@@ -23959,13 +23441,6 @@
     },
     {
       "champion": "hecarim",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "hecarim",
       "augment": "Stay Resolute",
       "augmentSlug": "stay-resolute",
       "tier": "B",
@@ -24145,13 +23620,6 @@
       "augmentSlug": "echo-cast",
       "tier": "B",
       "ref": "ability-fit:Q/W/E"
-    },
-    {
-      "champion": "heimerdinger",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "heimerdinger",
@@ -24514,13 +23982,6 @@
       "champion": "heimerdinger",
       "augment": "Slime Time",
       "augmentSlug": "slime-time",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "heimerdinger",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -25018,13 +24479,6 @@
       "champion": "hwei",
       "augment": "Slime Time",
       "augmentSlug": "slime-time",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "hwei",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -25674,13 +25128,6 @@
     },
     {
       "champion": "illaoi",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "illaoi",
       "augment": "Sonata",
       "augmentSlug": "sonata",
       "tier": "C",
@@ -26157,13 +25604,6 @@
     },
     {
       "champion": "irelia",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "irelia",
       "augment": "Spell Split",
       "augmentSlug": "spell-split",
       "tier": "A",
@@ -26266,13 +25706,6 @@
       "augmentSlug": "fruitify",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "irelia",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "irelia",
@@ -26514,13 +25947,6 @@
     },
     {
       "champion": "ivern",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "ivern",
       "augment": "Holy Snowball",
       "augmentSlug": "holy-snowball",
       "tier": "A",
@@ -26616,13 +26042,6 @@
       "augmentSlug": "slap-around",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "ivern",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
     },
     {
       "champion": "ivern",
@@ -27179,13 +26598,6 @@
     },
     {
       "champion": "janna",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "janna",
       "augment": "Infernal Conduit",
       "augmentSlug": "infernal-conduit",
       "tier": "A",
@@ -27636,13 +27048,6 @@
       "champion": "janna",
       "augment": "Slime Time",
       "augmentSlug": "slime-time",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "janna",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -28107,13 +27512,6 @@
       "augmentSlug": "goredrink",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "jarvaniv",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "jarvaniv",
@@ -28194,13 +27592,6 @@
     },
     {
       "champion": "jarvaniv",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "jarvaniv",
       "augment": "Soul Eater",
       "augmentSlug": "soul-eater",
       "tier": "B",
@@ -28390,13 +27781,6 @@
     },
     {
       "champion": "jax",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "jax",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -28471,13 +27855,6 @@
       "augmentSlug": "slap-around",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "jax",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "jax",
@@ -28649,13 +28026,6 @@
     },
     {
       "champion": "jayce",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "jayce",
       "augment": "Hellbent",
       "augmentSlug": "hellbent",
       "tier": "B",
@@ -28744,13 +28114,6 @@
       "augmentSlug": "slap-around",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "jayce",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/W"
     },
     {
       "champion": "jayce",
@@ -29258,13 +28621,6 @@
     },
     {
       "champion": "jhin",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "jhin",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -29353,13 +28709,6 @@
       "augmentSlug": "slap-around",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "jhin",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "jhin",
@@ -29804,13 +29153,6 @@
     },
     {
       "champion": "jinx",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "jinx",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -29864,13 +29206,6 @@
       "augmentSlug": "slap-around",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "jinx",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:W/E/R"
     },
     {
       "champion": "jinx",
@@ -30364,13 +29699,6 @@
     },
     {
       "champion": "kaisa",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "kaisa",
       "augment": "Swift and Safe",
       "augmentSlug": "swift-and-safe",
       "tier": "A",
@@ -30837,13 +30165,6 @@
       "augmentSlug": "shrink-ray",
       "tier": "A",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "kalista",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
     },
     {
       "champion": "kalista",
@@ -31222,13 +30543,6 @@
       "augmentSlug": "goredrink",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "karma",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "karma",
@@ -31582,13 +30896,6 @@
     },
     {
       "champion": "karma",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "karma",
       "augment": "Symphony of War",
       "augmentSlug": "symphony-of-war",
       "tier": "C",
@@ -31976,13 +31283,6 @@
       "champion": "karthus",
       "augment": "Siphon",
       "augmentSlug": "siphon",
-      "tier": "B",
-      "ref": "ability-fit:Q/E/R"
-    },
-    {
-      "champion": "karthus",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "B",
       "ref": "ability-fit:Q/E/R"
     },
@@ -32492,13 +31792,6 @@
     },
     {
       "champion": "kassadin",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "kassadin",
       "augment": "Symphony of War",
       "augmentSlug": "symphony-of-war",
       "tier": "C",
@@ -32802,13 +32095,6 @@
       "champion": "katarina",
       "augment": "Siphon",
       "augmentSlug": "siphon",
-      "tier": "B",
-      "ref": "ability-fit:Q/E/R"
-    },
-    {
-      "champion": "katarina",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "B",
       "ref": "ability-fit:Q/E/R"
     },
@@ -33171,13 +32457,6 @@
     },
     {
       "champion": "kayle",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "kayle",
       "augment": "Stay Resolute",
       "augmentSlug": "stay-resolute",
       "tier": "B",
@@ -33446,13 +32725,6 @@
       "champion": "kayn",
       "augment": "Shadow Runner",
       "augmentSlug": "shadow-runner",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "kayn",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
     },
@@ -34235,13 +33507,6 @@
     },
     {
       "champion": "kennen",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "kennen",
       "augment": "Stay Resolute",
       "augmentSlug": "stay-resolute",
       "tier": "B",
@@ -34907,13 +34172,6 @@
     },
     {
       "champion": "khazix",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "khazix",
       "augment": "Swift and Safe",
       "augmentSlug": "swift-and-safe",
       "tier": "A",
@@ -35529,13 +34787,6 @@
       "ref": "ability-fit:Q/W/E"
     },
     {
-      "champion": "kindred",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E"
-    },
-    {
       "champion": "kled",
       "augment": "Chain Reaction",
       "augmentSlug": "chain-reaction",
@@ -35656,13 +34907,6 @@
     },
     {
       "champion": "kled",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "kled",
       "augment": "Heavy Is The Crown",
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
@@ -35751,13 +34995,6 @@
       "augmentSlug": "slap-around",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "kled",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
     },
     {
       "champion": "kled",
@@ -36496,13 +35733,6 @@
     },
     {
       "champion": "kogmaw",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/E/R"
-    },
-    {
-      "champion": "kogmaw",
       "augment": "Stay Resolute",
       "augmentSlug": "stay-resolute",
       "tier": "B",
@@ -36682,13 +35912,6 @@
       "augmentSlug": "group-hug",
       "tier": "S",
       "ref": "ability-fit:E/R"
-    },
-    {
-      "champion": "ksante",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "S",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "ksante",
@@ -36974,13 +36197,6 @@
       "champion": "ksante",
       "augment": "Shadow Runner",
       "augmentSlug": "shadow-runner",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "ksante",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
     },
@@ -37294,13 +36510,6 @@
     },
     {
       "champion": "leblanc",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "leblanc",
       "augment": "Holy Snowball",
       "augmentSlug": "holy-snowball",
       "tier": "A",
@@ -37382,13 +36591,6 @@
       "augmentSlug": "slap-around",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "leblanc",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
     },
     {
       "champion": "leblanc",
@@ -38169,13 +37371,6 @@
     },
     {
       "champion": "leesin",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "leesin",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "A",
@@ -38344,13 +37539,6 @@
     },
     {
       "champion": "leesin",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "leesin",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -38463,13 +37651,6 @@
     },
     {
       "champion": "leona",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "S",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "leona",
       "augment": "Ravenous Bind",
       "augmentSlug": "ravenous-bind",
       "tier": "S",
@@ -38565,13 +37746,6 @@
       "augmentSlug": "searing-dawn",
       "tier": "A",
       "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "leona",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
     },
     {
       "champion": "leona",
@@ -39100,13 +38274,6 @@
     },
     {
       "champion": "lillia",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "lillia",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -39464,13 +38631,6 @@
     },
     {
       "champion": "lillia",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "lillia",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "C",
@@ -39629,13 +38789,6 @@
       "augmentSlug": "group-hug",
       "tier": "A",
       "ref": "ability-fit:R"
-    },
-    {
-      "champion": "lissandra",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "lissandra",
@@ -40103,13 +39256,6 @@
       "champion": "lissandra",
       "augment": "Slime Time",
       "augmentSlug": "slime-time",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "lissandra",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -40668,13 +39814,6 @@
     },
     {
       "champion": "locke",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "locke",
       "augment": "Symphony of War",
       "augmentSlug": "symphony-of-war",
       "tier": "C",
@@ -41025,13 +40164,6 @@
     },
     {
       "champion": "lucian",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "lucian",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "A",
@@ -41344,13 +40476,6 @@
       "augmentSlug": "fruitify",
       "tier": "A",
       "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "lulu",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "lulu",
@@ -41823,13 +40948,6 @@
     },
     {
       "champion": "lulu",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "lulu",
       "augment": "Still Here",
       "augmentSlug": "still-here",
       "tier": "C",
@@ -42100,13 +41218,6 @@
       "augmentSlug": "flow-of-spirit",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "lux",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "lux",
@@ -42427,13 +41538,6 @@
       "champion": "lux",
       "augment": "Slime Time",
       "augmentSlug": "slime-time",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "lux",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -42772,13 +41876,6 @@
       "augmentSlug": "echo-cast",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "malphite",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "malphite",
@@ -43127,13 +42224,6 @@
       "champion": "malphite",
       "augment": "Slime Time",
       "augmentSlug": "slime-time",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "malphite",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -43538,13 +42628,6 @@
     },
     {
       "champion": "malzahar",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "malzahar",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -43853,13 +42936,6 @@
     },
     {
       "champion": "malzahar",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "malzahar",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "C",
@@ -43939,13 +43015,6 @@
       "champion": "maokai",
       "augment": "Cruelty",
       "augmentSlug": "cruelty",
-      "tier": "S",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "maokai",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
       "tier": "S",
       "ref": "mechanical:immobilize_trigger"
     },
@@ -44338,13 +43407,6 @@
       "champion": "maokai",
       "augment": "Slime Time",
       "augmentSlug": "slime-time",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "maokai",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -44847,13 +43909,6 @@
     },
     {
       "champion": "masteryi",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E"
-    },
-    {
-      "champion": "masteryi",
       "augment": "Terrain'd",
       "augmentSlug": "terraind",
       "tier": "B",
@@ -45064,13 +44119,6 @@
     },
     {
       "champion": "mel",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "mel",
       "augment": "Hellbent",
       "augmentSlug": "hellbent",
       "tier": "B",
@@ -45178,13 +44226,6 @@
       "champion": "mel",
       "augment": "Siphon",
       "augmentSlug": "siphon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "mel",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -45785,13 +44826,6 @@
     },
     {
       "champion": "milio",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "milio",
       "augment": "Symphony of War",
       "augmentSlug": "symphony-of-war",
       "tier": "C",
@@ -46373,13 +45407,6 @@
     },
     {
       "champion": "missfortune",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/E"
-    },
-    {
-      "champion": "missfortune",
       "augment": "Stay Resolute",
       "augmentSlug": "stay-resolute",
       "tier": "B",
@@ -46737,13 +45764,6 @@
     },
     {
       "champion": "monkeyking",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "monkeyking",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "A",
@@ -46933,13 +45953,6 @@
     },
     {
       "champion": "monkeyking",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "monkeyking",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -47122,13 +46135,6 @@
     },
     {
       "champion": "mordekaiser",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "mordekaiser",
       "augment": "One Hit Wonder",
       "augmentSlug": "one-hit-wonder",
       "tier": "B",
@@ -47180,13 +46186,6 @@
       "champion": "mordekaiser",
       "augment": "Siphon",
       "augmentSlug": "siphon",
-      "tier": "B",
-      "ref": "ability-fit:Q/E"
-    },
-    {
-      "champion": "mordekaiser",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "B",
       "ref": "ability-fit:Q/E"
     },
@@ -47308,13 +46307,6 @@
       "augmentSlug": "fruitify",
       "tier": "A",
       "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "morgana",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "morgana",
@@ -47808,13 +46800,6 @@
     },
     {
       "champion": "morgana",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "morgana",
       "augment": "Still Here",
       "augmentSlug": "still-here",
       "tier": "C",
@@ -48125,13 +47110,6 @@
       "champion": "naafiri",
       "augment": "Shadow Runner",
       "augmentSlug": "shadow-runner",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "naafiri",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
     },
@@ -48620,13 +47598,6 @@
     },
     {
       "champion": "nami",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "nami",
       "augment": "Infernal Conduit",
       "augmentSlug": "infernal-conduit",
       "tier": "A",
@@ -49103,13 +48074,6 @@
     },
     {
       "champion": "nami",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "nami",
       "augment": "Symphony of War",
       "augmentSlug": "symphony-of-war",
       "tier": "C",
@@ -49551,13 +48515,6 @@
     },
     {
       "champion": "nasus",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/E"
-    },
-    {
-      "champion": "nasus",
       "augment": "Stay Resolute",
       "augmentSlug": "stay-resolute",
       "tier": "B",
@@ -49695,13 +48652,6 @@
       "augmentSlug": "fruitify",
       "tier": "A",
       "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "nautilus",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "nautilus",
@@ -50181,13 +49131,6 @@
     },
     {
       "champion": "nautilus",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "nautilus",
       "augment": "Still Here",
       "augmentSlug": "still-here",
       "tier": "C",
@@ -50325,13 +49268,6 @@
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
       "ref": "mechanical:execute"
-    },
-    {
-      "champion": "neeko",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "neeko",
@@ -50750,13 +49686,6 @@
       "champion": "neeko",
       "augment": "Slime Time",
       "augmentSlug": "slime-time",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "neeko",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -51175,13 +50104,6 @@
     },
     {
       "champion": "nidalee",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "nidalee",
       "augment": "Stay Resolute",
       "augmentSlug": "stay-resolute",
       "tier": "B",
@@ -51476,13 +50398,6 @@
     },
     {
       "champion": "nilah",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "nilah",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "A",
@@ -51641,13 +50556,6 @@
       "augmentSlug": "goredrink",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "nilah",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "nilah",
@@ -52323,13 +51231,6 @@
     },
     {
       "champion": "nocturne",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "nocturne",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -52397,13 +51298,6 @@
       "augmentSlug": "slap-around",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "nocturne",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/E/R"
     },
     {
       "champion": "nocturne",
@@ -52537,13 +51431,6 @@
       "augmentSlug": "fruitify",
       "tier": "A",
       "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "nunu",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "nunu",
@@ -53011,13 +51898,6 @@
       "champion": "nunu",
       "augment": "Slime Time",
       "augmentSlug": "slime-time",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "nunu",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -53655,13 +52535,6 @@
       "champion": "olaf",
       "augment": "Slime Time",
       "augmentSlug": "slime-time",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "olaf",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -54010,13 +52883,6 @@
     },
     {
       "champion": "orianna",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "orianna",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -54353,13 +53219,6 @@
     },
     {
       "champion": "orianna",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "orianna",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "C",
@@ -54476,13 +53335,6 @@
       "augmentSlug": "firebrand",
       "tier": "A",
       "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "ornn",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "ornn",
@@ -54698,13 +53550,6 @@
       "champion": "ornn",
       "augment": "Reload",
       "augmentSlug": "reload",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "ornn",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -54955,13 +53800,6 @@
     },
     {
       "champion": "pantheon",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "pantheon",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "A",
@@ -55144,13 +53982,6 @@
     },
     {
       "champion": "pantheon",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "pantheon",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
       "tier": "B",
@@ -55321,13 +54152,6 @@
       "champion": "poppy",
       "augment": "Cruelty",
       "augmentSlug": "cruelty",
-      "tier": "S",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "poppy",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
       "tier": "S",
       "ref": "mechanical:immobilize_trigger"
     },
@@ -55594,13 +54418,6 @@
       "champion": "poppy",
       "augment": "Shadow Runner",
       "augmentSlug": "shadow-runner",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "poppy",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
     },
@@ -56068,13 +54885,6 @@
     },
     {
       "champion": "pyke",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "pyke",
       "augment": "Heavy Is The Crown",
       "augmentSlug": "heavy-is-the-crown",
       "tier": "A",
@@ -56184,13 +54994,6 @@
       "augmentSlug": "slap-around",
       "tier": "A",
       "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "pyke",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
     },
     {
       "champion": "pyke",
@@ -56719,13 +55522,6 @@
     },
     {
       "champion": "qiyana",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "qiyana",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
       "tier": "A",
@@ -56905,13 +55701,6 @@
       "augmentSlug": "slap-around",
       "tier": "A",
       "ref": "mechanical:dot_synergy"
-    },
-    {
-      "champion": "qiyana",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
     },
     {
       "champion": "qiyana",
@@ -57426,13 +56215,6 @@
     },
     {
       "champion": "quinn",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "quinn",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "A",
@@ -57605,13 +56387,6 @@
       "augmentSlug": "fruitify",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "quinn",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "quinn",
@@ -57797,13 +56572,6 @@
     },
     {
       "champion": "rakan",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "rakan",
       "augment": "Holy Snowball",
       "augmentSlug": "holy-snowball",
       "tier": "A",
@@ -57885,13 +56653,6 @@
       "augmentSlug": "slap-around",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "rakan",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
     },
     {
       "champion": "rakan",
@@ -58399,13 +57160,6 @@
     },
     {
       "champion": "rammus",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "S",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "rammus",
       "augment": "Jeweled Gauntlet",
       "augmentSlug": "jeweled-gauntlet",
       "tier": "S",
@@ -58891,13 +57645,6 @@
       "champion": "rammus",
       "augment": "Slime Time",
       "augmentSlug": "slime-time",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "rammus",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -59477,13 +58224,6 @@
     },
     {
       "champion": "reksai",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "reksai",
       "augment": "Swift and Safe",
       "augmentSlug": "swift-and-safe",
       "tier": "A",
@@ -59558,13 +58298,6 @@
       "augmentSlug": "fruitify",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "reksai",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "reksai",
@@ -59670,13 +58403,6 @@
       "augmentSlug": "group-hug",
       "tier": "S",
       "ref": "ability-fit:Q/W"
-    },
-    {
-      "champion": "rell",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "S",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "rell",
@@ -60163,13 +58889,6 @@
     },
     {
       "champion": "rell",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "rell",
       "augment": "Symphony of War",
       "augmentSlug": "symphony-of-war",
       "tier": "C",
@@ -60321,13 +59040,6 @@
       "augmentSlug": "fruitify",
       "tier": "A",
       "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "renata",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "renata",
@@ -60562,13 +59274,6 @@
     },
     {
       "champion": "renata",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/E"
-    },
-    {
-      "champion": "renata",
       "augment": "Stay Resolute",
       "augmentSlug": "stay-resolute",
       "tier": "B",
@@ -60821,13 +59526,6 @@
     },
     {
       "champion": "renekton",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "renekton",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "A",
@@ -61042,13 +59740,6 @@
       "augmentSlug": "goredrink",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "renekton",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "renekton",
@@ -61626,13 +60317,6 @@
     },
     {
       "champion": "rengar",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "rengar",
       "augment": "Swift and Safe",
       "augmentSlug": "swift-and-safe",
       "tier": "A",
@@ -61707,13 +60391,6 @@
       "augmentSlug": "fruitify",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "rengar",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "rengar",
@@ -61910,13 +60587,6 @@
       "augmentSlug": "get-excited",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "riven",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "riven",
@@ -62335,13 +61005,6 @@
       "champion": "riven",
       "augment": "Slime Time",
       "augmentSlug": "slime-time",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "riven",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -62984,13 +61647,6 @@
     },
     {
       "champion": "rumble",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "rumble",
       "augment": "Symphony of War",
       "augmentSlug": "symphony-of-war",
       "tier": "C",
@@ -63303,13 +61959,6 @@
       "augmentSlug": "fruitify",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "ryze",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "ryze",
@@ -63670,13 +62319,6 @@
     },
     {
       "champion": "ryze",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "ryze",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "C",
@@ -63910,13 +62552,6 @@
       "champion": "samira",
       "augment": "Shadow Runner",
       "augmentSlug": "shadow-runner",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "samira",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
     },
@@ -64360,13 +62995,6 @@
       "augmentSlug": "from-downtown",
       "tier": "S",
       "ref": "mechanical:on_cast"
-    },
-    {
-      "champion": "sejuani",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "S",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "sejuani",
@@ -64972,13 +63600,6 @@
     },
     {
       "champion": "sejuani",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "sejuani",
       "augment": "Symphony of War",
       "augmentSlug": "symphony-of-war",
       "tier": "C",
@@ -65357,13 +63978,6 @@
     },
     {
       "champion": "senna",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "senna",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
       "tier": "B",
@@ -65487,13 +64101,6 @@
       "augmentSlug": "slap-around",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "senna",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/R"
     },
     {
       "champion": "senna",
@@ -65641,13 +64248,6 @@
       "augmentSlug": "goredrink",
       "tier": "A",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "seraphine",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "seraphine",
@@ -66071,13 +64671,6 @@
     },
     {
       "champion": "seraphine",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "seraphine",
       "augment": "Symphony of War",
       "augmentSlug": "symphony-of-war",
       "tier": "C",
@@ -66264,13 +64857,6 @@
       "augmentSlug": "get-excited",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "sett",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "sett",
@@ -66743,13 +65329,6 @@
     },
     {
       "champion": "sett",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "sett",
       "augment": "Sonata",
       "augmentSlug": "sonata",
       "tier": "C",
@@ -67163,13 +65742,6 @@
     },
     {
       "champion": "shaco",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "shaco",
       "augment": "Ominous Pact",
       "augmentSlug": "ominous-pact",
       "tier": "A",
@@ -67277,13 +65849,6 @@
       "champion": "shaco",
       "augment": "Recoil",
       "augmentSlug": "recoil",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "shaco",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -67422,13 +65987,6 @@
     },
     {
       "champion": "shen",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "shen",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "A",
@@ -67482,13 +66040,6 @@
       "augmentSlug": "flow-of-spirit",
       "tier": "B",
       "ref": "ability-fit:E/R"
-    },
-    {
-      "champion": "shen",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "shen",
@@ -67781,13 +66332,6 @@
       "champion": "shyvana",
       "augment": "Siphon",
       "augmentSlug": "siphon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "shyvana",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -68017,13 +66561,6 @@
     },
     {
       "champion": "singed",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "singed",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -68089,13 +66626,6 @@
       "champion": "singed",
       "augment": "Reload",
       "augmentSlug": "reload",
-      "tier": "B",
-      "ref": "ability-fit:Q/E"
-    },
-    {
-      "champion": "singed",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "B",
       "ref": "ability-fit:Q/E"
     },
@@ -68189,13 +66719,6 @@
       "augmentSlug": "flow-of-spirit",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "sion",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "sion",
@@ -68439,13 +66962,6 @@
       "champion": "sion",
       "augment": "Siphon",
       "augmentSlug": "siphon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "sion",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -68901,13 +67417,6 @@
       "champion": "sivir",
       "augment": "Siphon",
       "augmentSlug": "siphon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E"
-    },
-    {
-      "champion": "sivir",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "B",
       "ref": "ability-fit:Q/W/E"
     },
@@ -69263,13 +67772,6 @@
     },
     {
       "champion": "skarner",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "skarner",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
       "tier": "B",
@@ -69405,13 +67907,6 @@
       "champion": "skarner",
       "augment": "Siphon",
       "augmentSlug": "siphon",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "skarner",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
     },
@@ -70054,13 +68549,6 @@
     },
     {
       "champion": "smolder",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "smolder",
       "augment": "Stay Resolute",
       "augmentSlug": "stay-resolute",
       "tier": "B",
@@ -70348,13 +68836,6 @@
     },
     {
       "champion": "sona",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "sona",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -70443,13 +68924,6 @@
       "augmentSlug": "slap-around",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "sona",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/R"
     },
     {
       "champion": "sona",
@@ -70653,13 +69127,6 @@
       "augmentSlug": "echo-cast",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "soraka",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "soraka",
@@ -71001,13 +69468,6 @@
       "champion": "soraka",
       "augment": "Slime Time",
       "augmentSlug": "slime-time",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "soraka",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -71321,13 +69781,6 @@
     },
     {
       "champion": "swain",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "swain",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -71671,13 +70124,6 @@
     },
     {
       "champion": "swain",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "swain",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "C",
@@ -71932,13 +70378,6 @@
       "champion": "sylas",
       "augment": "Shadow Runner",
       "augmentSlug": "shadow-runner",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "sylas",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
     },
@@ -72063,13 +70502,6 @@
     },
     {
       "champion": "sylas",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "sylas",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -72581,13 +71013,6 @@
     },
     {
       "champion": "syndra",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "syndra",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -72931,13 +71356,6 @@
     },
     {
       "champion": "syndra",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "syndra",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "C",
@@ -73054,13 +71472,6 @@
       "augmentSlug": "group-hug",
       "tier": "S",
       "ref": "ability-fit:Q/E/R"
-    },
-    {
-      "champion": "tahmkench",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "S",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "tahmkench",
@@ -73589,13 +72000,6 @@
     },
     {
       "champion": "tahmkench",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "tahmkench",
       "augment": "Still Here",
       "augmentSlug": "still-here",
       "tier": "C",
@@ -73712,13 +72116,6 @@
       "augmentSlug": "from-downtown",
       "tier": "S",
       "ref": "ability-fit:Q/R"
-    },
-    {
-      "champion": "taliyah",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "S",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "taliyah",
@@ -73899,13 +72296,6 @@
       "champion": "taliyah",
       "augment": "Shadow Runner",
       "augmentSlug": "shadow-runner",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "taliyah",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
     },
@@ -74270,13 +72660,6 @@
       "champion": "talon",
       "augment": "Shadow Runner",
       "augmentSlug": "shadow-runner",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "talon",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
     },
@@ -74800,13 +73183,6 @@
     },
     {
       "champion": "taric",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "taric",
       "augment": "Hellbent",
       "augmentSlug": "hellbent",
       "tier": "B",
@@ -74874,13 +73250,6 @@
       "augmentSlug": "slap-around",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "taric",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/E"
     },
     {
       "champion": "taric",
@@ -75255,13 +73624,6 @@
     },
     {
       "champion": "teemo",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/E/R"
-    },
-    {
-      "champion": "teemo",
       "augment": "Stay Resolute",
       "augmentSlug": "stay-resolute",
       "tier": "B",
@@ -75437,13 +73799,6 @@
     },
     {
       "champion": "thresh",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "thresh",
       "augment": "Holy Snowball",
       "augmentSlug": "holy-snowball",
       "tier": "A",
@@ -75525,13 +73880,6 @@
       "augmentSlug": "slap-around",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "thresh",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
     },
     {
       "champion": "thresh",
@@ -76305,13 +74653,6 @@
     },
     {
       "champion": "tristana",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "tristana",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
       "tier": "B",
@@ -76428,13 +74769,6 @@
       "augmentSlug": "slap-around",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "tristana",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:W/E/R"
     },
     {
       "champion": "tristana",
@@ -76802,13 +75136,6 @@
     },
     {
       "champion": "trundle",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "trundle",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
       "tier": "B",
@@ -77105,13 +75432,6 @@
       "champion": "trundle",
       "augment": "Slime Time",
       "augmentSlug": "slime-time",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "trundle",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -77560,13 +75880,6 @@
       "champion": "tryndamere",
       "augment": "Siphon",
       "augmentSlug": "siphon",
-      "tier": "B",
-      "ref": "ability-fit:Q/E"
-    },
-    {
-      "champion": "tryndamere",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "B",
       "ref": "ability-fit:Q/E"
     },
@@ -78181,13 +76494,6 @@
     },
     {
       "champion": "twistedfate",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "twistedfate",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -78269,13 +76575,6 @@
       "augmentSlug": "slap-around",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "twistedfate",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E"
     },
     {
       "champion": "twistedfate",
@@ -78860,13 +77159,6 @@
     },
     {
       "champion": "twitch",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "twitch",
       "augment": "Terrain'd",
       "augmentSlug": "terraind",
       "tier": "C",
@@ -79154,13 +77446,6 @@
     },
     {
       "champion": "udyr",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "udyr",
       "augment": "Hellbent",
       "augmentSlug": "hellbent",
       "tier": "B",
@@ -79256,13 +77541,6 @@
       "augmentSlug": "slap-around",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "udyr",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/R"
     },
     {
       "champion": "udyr",
@@ -79686,13 +77964,6 @@
     },
     {
       "champion": "urgot",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "urgot",
       "augment": "Mind to Matter",
       "augmentSlug": "mind-to-matter",
       "tier": "A",
@@ -79961,13 +78232,6 @@
       "champion": "urgot",
       "augment": "Slime Time",
       "augmentSlug": "slime-time",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "urgot",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -80498,13 +78762,6 @@
     },
     {
       "champion": "varus",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "varus",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -80586,13 +78843,6 @@
       "augmentSlug": "slap-around",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "varus",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "varus",
@@ -80946,13 +79196,6 @@
     },
     {
       "champion": "vayne",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "vayne",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "A",
@@ -81125,13 +79368,6 @@
       "augmentSlug": "fruitify",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "vayne",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "vayne",
@@ -81356,13 +79592,6 @@
       "augmentSlug": "echo-cast",
       "tier": "B",
       "ref": "ability-fit:Q/W/R"
-    },
-    {
-      "champion": "veigar",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "veigar",
@@ -81709,13 +79938,6 @@
     },
     {
       "champion": "veigar",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "veigar",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "C",
@@ -82045,13 +80267,6 @@
     },
     {
       "champion": "velkoz",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "velkoz",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -82339,13 +80554,6 @@
     },
     {
       "champion": "velkoz",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "velkoz",
       "augment": "Symphony of War",
       "augmentSlug": "symphony-of-war",
       "tier": "C",
@@ -82558,13 +80766,6 @@
       "champion": "vex",
       "augment": "Shadow Runner",
       "augmentSlug": "shadow-runner",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "vex",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
     },
@@ -83200,13 +81401,6 @@
     },
     {
       "champion": "vi",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "vi",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
       "tier": "A",
@@ -83372,13 +81566,6 @@
       "augmentSlug": "slap-around",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "vi",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
     },
     {
       "champion": "vi",
@@ -83767,13 +81954,6 @@
     },
     {
       "champion": "viego",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "viego",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
       "tier": "A",
@@ -84131,13 +82311,6 @@
     },
     {
       "champion": "viego",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/R"
-    },
-    {
-      "champion": "viego",
       "augment": "Terror",
       "augmentSlug": "terror",
       "tier": "B",
@@ -84408,13 +82581,6 @@
       "augmentSlug": "goredrink",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "viktor",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "viktor",
@@ -84728,13 +82894,6 @@
       "champion": "viktor",
       "augment": "Slime Time",
       "augmentSlug": "slime-time",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "viktor",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -85274,13 +83433,6 @@
       "champion": "vladimir",
       "augment": "Slime Time",
       "augmentSlug": "slime-time",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "vladimir",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -85748,13 +83900,6 @@
     },
     {
       "champion": "volibear",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "volibear",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -85829,13 +83974,6 @@
       "augmentSlug": "slap-around",
       "tier": "B",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "volibear",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
     },
     {
       "champion": "volibear",
@@ -86039,13 +84177,6 @@
       "augmentSlug": "get-excited",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "warwick",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "warwick",
@@ -86539,13 +84670,6 @@
     },
     {
       "champion": "warwick",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "warwick",
       "augment": "Sonata",
       "augmentSlug": "sonata",
       "tier": "C",
@@ -86952,13 +85076,6 @@
     },
     {
       "champion": "xayah",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "xayah",
       "augment": "One Hit Wonder",
       "augmentSlug": "one-hit-wonder",
       "tier": "B",
@@ -87115,13 +85232,6 @@
       "champion": "xayah",
       "augment": "Slime Time",
       "augmentSlug": "slime-time",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "xayah",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "C",
       "ref": "mechanical:ap_scaling"
     },
@@ -87313,13 +85423,6 @@
       "augmentSlug": "flow-of-spirit",
       "tier": "B",
       "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "xerath",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "xerath",
@@ -87645,13 +85748,6 @@
     },
     {
       "champion": "xerath",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "xerath",
       "augment": "Symphony of War",
       "augmentSlug": "symphony-of-war",
       "tier": "C",
@@ -87852,13 +85948,6 @@
       "augmentSlug": "get-excited",
       "tier": "A",
       "ref": "mechanical:attack_speed"
-    },
-    {
-      "champion": "xinzhao",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "xinzhao",
@@ -88373,13 +86462,6 @@
     },
     {
       "champion": "xinzhao",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "B",
-      "ref": "ability-fit:Q/W/E/R"
-    },
-    {
-      "champion": "xinzhao",
       "augment": "Stay Resolute",
       "augmentSlug": "stay-resolute",
       "tier": "B",
@@ -88639,13 +86721,6 @@
     },
     {
       "champion": "yasuo",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "yasuo",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
       "tier": "A",
@@ -88790,13 +86865,6 @@
       "augmentSlug": "slap-around",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "yasuo",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
     },
     {
       "champion": "yasuo",
@@ -89220,13 +87288,6 @@
     },
     {
       "champion": "yone",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "yone",
       "augment": "Heavy Hitter",
       "augmentSlug": "heavy-hitter",
       "tier": "A",
@@ -89371,13 +87432,6 @@
       "augmentSlug": "slap-around",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "yone",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
     },
     {
       "champion": "yone",
@@ -90277,13 +88331,6 @@
     },
     {
       "champion": "yorick",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ap_scaling"
-    },
-    {
-      "champion": "yorick",
       "augment": "Sonata",
       "augmentSlug": "sonata",
       "tier": "C",
@@ -90680,13 +88727,6 @@
       "augmentSlug": "shrink-ray",
       "tier": "A",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "yunara",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
     },
     {
       "champion": "yunara",
@@ -91231,13 +89271,6 @@
       "champion": "yuumi",
       "augment": "Shadow Runner",
       "augmentSlug": "shadow-runner",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "yuumi",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
     },
@@ -91803,13 +89836,6 @@
     },
     {
       "champion": "zaahen",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "zaahen",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "A",
@@ -91975,13 +90001,6 @@
       "augmentSlug": "goredrink",
       "tier": "B",
       "ref": "mechanical:lifesteal"
-    },
-    {
-      "champion": "zaahen",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "zaahen",
@@ -92190,13 +90209,6 @@
       "champion": "zac",
       "augment": "Cruelty",
       "augmentSlug": "cruelty",
-      "tier": "S",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "zac",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
       "tier": "S",
       "ref": "mechanical:immobilize_trigger"
     },
@@ -92615,13 +90627,6 @@
     },
     {
       "champion": "zac",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "zac",
       "augment": "Still Here",
       "augmentSlug": "still-here",
       "tier": "C",
@@ -93011,13 +91016,6 @@
       "augmentSlug": "shrink-ray",
       "tier": "A",
       "ref": "mechanical:on_hit"
-    },
-    {
-      "champion": "zed",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
     },
     {
       "champion": "zed",
@@ -93574,13 +91572,6 @@
     },
     {
       "champion": "zeri",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "zeri",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "A",
@@ -93952,13 +91943,6 @@
     },
     {
       "champion": "ziggs",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "ziggs",
       "augment": "It's Go Time",
       "augmentSlug": "its-go-time",
       "tier": "B",
@@ -94295,13 +92279,6 @@
     },
     {
       "champion": "ziggs",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "ziggs",
       "augment": "Symphony of War",
       "augmentSlug": "symphony-of-war",
       "tier": "C",
@@ -94495,13 +92472,6 @@
       "augmentSlug": "echo-cast",
       "tier": "B",
       "ref": "ability-fit:Q/R"
-    },
-    {
-      "champion": "zilean",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "zilean",
@@ -94869,13 +92839,6 @@
     },
     {
       "champion": "zilean",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "zilean",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "C",
@@ -95107,13 +93070,6 @@
     },
     {
       "champion": "zoe",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
-      "tier": "A",
-      "ref": "mechanical:dash_synergy"
-    },
-    {
-      "champion": "zoe",
       "augment": "Spin Me Right Round",
       "augmentSlug": "spin-me-right-round",
       "tier": "A",
@@ -95237,13 +93193,6 @@
       "augmentSlug": "fruitify",
       "tier": "B",
       "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "zoe",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
-      "tier": "B",
-      "ref": "mechanical:immobilize_trigger"
     },
     {
       "champion": "zoe",
@@ -95473,13 +93422,6 @@
       "champion": "zyra",
       "augment": "Cruelty",
       "augmentSlug": "cruelty",
-      "tier": "A",
-      "ref": "mechanical:immobilize_trigger"
-    },
-    {
-      "champion": "zyra",
-      "augment": "Guilty Pleasure",
-      "augmentSlug": "guilty-pleasure",
       "tier": "A",
       "ref": "mechanical:immobilize_trigger"
     },
@@ -95935,13 +93877,6 @@
       "champion": "zyra",
       "augment": "Slime Time",
       "augmentSlug": "slime-time",
-      "tier": "C",
-      "ref": "mechanical:ad_scaling"
-    },
-    {
-      "champion": "zyra",
-      "augment": "Snap Back",
-      "augmentSlug": "snap-back",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },

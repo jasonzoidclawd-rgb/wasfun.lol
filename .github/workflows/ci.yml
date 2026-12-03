@@ -25,6 +25,19 @@ jobs:
     runs-on: ${{ startsWith(github.head_ref, 'claude/lead-') && fromJSON('["self-hosted","macOS","wasfun-ci-pr"]') || fromJSON('["self-hosted","macOS","wasfun-ci"]') }}
 
     steps:
+      # This is a persistent self-hosted runner. Discard prior build outputs
+      # before installing/testing so stale Next/Rust artifacts cannot fill SSD.
+      - name: Reclaim stale build space
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Disk before cleanup:"
+          df -h "$GITHUB_WORKSPACE"
+          rm -rf "$GITHUB_WORKSPACE/.next" "$GITHUB_WORKSPACE/overlay/src-tauri/target"
+          npm cache clean --force || true
+          echo "Disk after cleanup:"
+          df -h "$GITHUB_WORKSPACE"
+
       - name: Check out repository
         uses: actions/checkout@v5.0.1
         with:
@@ -82,6 +95,13 @@ jobs:
         if: steps.changes.outputs.overlay != 'false'
         working-directory: overlay
         run: npm run build
+
+      # Free the 4-6 GB Next.js build output as soon as the job finishes (even on
+      # failure) so another runner on the same Mac mini does not hit ENOSPC.
+      - name: Clean build outputs after run
+        if: always()
+        shell: bash
+        run: rm -rf "$GITHUB_WORKSPACE/.next"
 
   python-pipeline-tests:
     needs: [test-and-lint]

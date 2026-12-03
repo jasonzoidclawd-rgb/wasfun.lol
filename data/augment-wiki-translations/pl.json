@@ -502,8 +502,8 @@
       "text": "Ulepsza Kolekcjonera, wzmacniając Śmierć tak, że jej próg wykończenia zwiększa się o 0,5% za każdym razem, gdy zabijesz wrogiego bohatera, maksymalnie do progu 12,5% maksymalnego zdrowia celu, a Podatki zapewniają za zabójstwa dodatkowe 25 szt. złota (łącznie 50). Dodatkowo zyskujesz 250 szt. złota."
     },
     "ARAM_Upgrade_IE": {
-      "source": "4f0b4ecfaa100a90",
-      "text": "Ulepsza Ostrze Nieskończoności, dając mu efekt Obdzierania z Boskiego Miecza. Dodatkowo zyskujesz 500 szt. złota. Obdzieranie: Zyskujesz losową wartość dodatkowych obrażeń trafienia krytycznego, sięgającą maksymalnie 50% twojej szansy na trafienie krytyczne; wartość ta zmienia się co 0,25 sek."
+      "source": "88bca6f35dc1595d",
+      "text": "Ulepsza Ostrze Nieskończoności, dając mu efekt Obdzierania z Boskiego Miecza. Dodatkowo zyskujesz 500 szt. złota. Obdzieranie: Zyskujesz losową wartość dodatkowych obrażeń trafienia krytycznego, sięgającą maksymalnie 50% twojej szansy na trafienie krytyczne; wartość ta zmienia się co 0,25 sek. Obdzieranie uwzględnia surową szansę na trafienie krytyczne zdobywaną ze wszystkich źródeł, a nie wartość, którą użytkownik faktycznie może mieć. Oznacza to, że obrażenia trafienia krytycznego Obdzierania mogą dalej rosnąć wraz z szansą na trafienie krytyczne powyżej 100%."
     },
     "ARAM_Upgrade_Immolate": {
       "source": "9a6bd7c2cdc23107",

@@ -77,8 +77,8 @@ describe("champion playstyles: the written notes", () => {
     }
   });
 
-  test("the section covers 45 champions (the pilot five and two batches of 20), each with 2 or more routes", () => {
-    expect(playstyleChampionSlugs()).toHaveLength(45);
+  test("the section covers 65 champions (the pilot five and three batches of 20), each with 2 or more routes", () => {
+    expect(playstyleChampionSlugs()).toHaveLength(65);
   });
 
   test("every point states only what Riot's text in its language says (each citation holds today)", () => {
