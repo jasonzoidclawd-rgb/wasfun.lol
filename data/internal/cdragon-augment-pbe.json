@@ -3,9 +3,9 @@
   "entity_type": "augment",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "16.24.8435017+branch.main.content.beta",
-  "source_patch_label": "pbe-cycle-16.24.8435017+branch.main.content.beta",
-  "observed_at": "2026-12-02T17:32:16.403901Z",
+  "source_version": "16.24.8440205+branch.main.content.beta",
+  "source_patch_label": "pbe-cycle-16.24.8440205+branch.main.content.beta",
+  "observed_at": "2026-12-03T14:18:48.096102Z",
   "source_url": "",
   "entities": [
     {
@@ -8962,9 +8962,10 @@
     {
       "fields": {
         "formulas": {
-          "{0c0f49f5}.0.Number": 0.1,
-          "{0c0f49f5}.1.EndValue": 275.0,
-          "{0c0f49f5}.1.StartValue": 75.0,
+          "{0c0f49f5}.0.EndValue": 275.0,
+          "{0c0f49f5}.0.StartValue": 75.0,
+          "{0c0f49f5}.1.Coefficient": 0.1,
+          "{0c0f49f5}.1.Stat": 15.0,
           "{0c0f49f5}.RangedMultiplier.Number": 0.5,
           "{25caecdf}.ModifiedGameCalculation": "{c75ec8fe}",
           "{25caecdf}.Multiplier.Number": 0.2,

@@ -3,9 +3,9 @@
   "entity_type": "champion",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "16.24.8435017+branch.main.content.beta",
-  "source_patch_label": "pbe-cycle-16.24.8435017+branch.main.content.beta",
-  "observed_at": "2026-12-02T17:32:16.403901Z",
+  "source_version": "16.24.8440205+branch.main.content.beta",
+  "source_patch_label": "pbe-cycle-16.24.8440205+branch.main.content.beta",
+  "observed_at": "2026-12-03T14:18:48.096102Z",
   "source_url": "",
   "entities": [
     {
@@ -17427,13 +17427,13 @@
                 0.0
               ],
               "Effect1Amount": [
-                30.0,
-                30.0,
-                45.0,
-                60.0,
-                75.0,
-                90.0,
-                105.0
+                35.0,
+                35.0,
+                40.0,
+                65.0,
+                80.0,
+                95.0,
+                110.0
               ],
               "Effect2Amount": [
                 6.0,
