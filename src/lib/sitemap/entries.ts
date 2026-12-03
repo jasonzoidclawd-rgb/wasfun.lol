@@ -66,9 +66,12 @@ async function augmentSlugs(): Promise<string[]> {
 async function itemIdentifiers(): Promise<string[]> {
   try {
     const file = path.join(process.cwd(), "public", "data", "items.json");
-    // Mayhem items only: other modes' copies redirect to them (items/[identifier]).
-    const { exclusive, items } = mayhemCatalog(JSON.parse(await readFile(file, "utf-8")) as ItemsFile);
-    return [...exclusive, ...items].flatMap((item) => itemIdentifier(item) ?? []);
+    // Mayhem-exclusive items only (owner decision 2026-12-03): standard
+    // Summoner's Rift item pages stay reachable via internal build links, but
+    // leaving ~2,900 low-intent SR item URLs out of items.xml concentrates
+    // Googlebot crawl budget on augments, champions, guides and patch notes.
+    const { exclusive } = mayhemCatalog(JSON.parse(await readFile(file, "utf-8")) as ItemsFile);
+    return exclusive.flatMap((item) => itemIdentifier(item) ?? []);
   } catch {
     return [];
   }

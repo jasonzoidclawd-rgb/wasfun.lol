@@ -165,6 +165,18 @@ describe("sitemap freshness", () => {
     );
   });
 
+  test("item sitemap advertises Mayhem-exclusive items only, leaving out standard SR items to protect crawl budget", async () => {
+    const entries = await sitemap();
+    const itemUrls = entries.map((entry) => entry.url).filter((url) => new URL(url).pathname.includes("/items/"));
+    const exclusiveIds = new Set(itemsData.mayhemExclusive.map((item) => item.slug));
+    expect(exclusiveIds.size).toBeGreaterThan(0);
+    expect(itemUrls).toHaveLength(exclusiveIds.size * routing.locales.length);
+    for (const url of itemUrls) {
+      const id = new URL(url).pathname.split("/items/")[1];
+      expect(exclusiveIds.has(id), `unexpected non-exclusive item in sitemap: ${url}`).toBe(true);
+    }
+  });
+
   test("leaves out the method page, which is not shown anywhere (owner, 2026-10-28)", async () => {
     const entries = await sitemap();
     expect(entries.filter((entry) => entry.url.includes("/method"))).toEqual([]);
