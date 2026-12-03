@@ -2936,6 +2936,112 @@
    "related": []
   },
   {
+   "id": "creator:erdeng-6b0fc6d9-caitlyn-w1-purist-171",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "凱特琳拿大法師時陷阱 W 只點 1 級，再拿純粹 - 法師，技能急速 171 就能無限放大絕。",
+   "patch": "26.23",
+   "augment": "purist-caster",
+   "champion": "caitlyn",
+   "first_seen_at": "2026-12-03",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b0fc6d9000000002c03bb92",
+     "at": "0:34"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "public/data/abilities.json caitlyn W cooldown [26, 22, 18, 14, 10] (Trait_Ammo), R [90]; ARAM_Archmage RefundPercent 0.3",
+     "note": "W 1 級每放一個陷阱退 7.8 秒（26 × 0.3，點滿只退 3 秒，所以只點 1 級這點和大法師的寫法一致）。171 急速時大絕還要 24.2 秒（相加）或 29.9 秒（相乘），一個陷阱刷不回來，要連放約 4 個；舊列 fytzjy-HTHWKB-Fyjc 說 5 個。急速門檻和 V65 同一題"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "W 1 級每放一個陷阱退 7.8 秒（26 × 0.3，點滿只退 3 秒，所以只點 1 級這點和大法師的寫法一致）。171 急速時大絕還要 24.2 秒（相加）或 29.9 秒（相乘），一個陷阱刷不回來，要連放約 4 個；舊列 fytzjy-HTHWKB-Fyjc 說 5 個。急速門檻和 V65 同一題",
+   "predictions": [
+    {
+     "hypothesis": "-10% 與急速相加",
+     "formula": "90 × (100/271 − 0.10)",
+     "expected": 24.21
+    },
+    {
+     "hypothesis": "-10% 乘在急速之後",
+     "formula": "90 × 0.9 × 100/271",
+     "expected": 29.89
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6b0fc6d9-jinx-e1-purist-270",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "吉茵珂絲拿大法師時 E 只點 1 級，再拿純粹 - 法師，技能急速約 270 大絕就能一直被刷回來。",
+   "patch": "26.23",
+   "augment": "purist-caster",
+   "champion": "jinx",
+   "first_seen_at": "2026-12-03",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b0fc6d9000000002c03bb92",
+     "at": "0:46"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "public/data/abilities.json jinx E cooldown [24, 20.5, 17, 13.5, 10], R [85, 65, 45]; data/internal/cdragon-augment-latest.json ARAM_Archmage RefundPercent 0.3",
+     "note": "E 1 級每放一次退大絕 7.2 秒（24 × 0.3）。大絕 3 級 45 秒要壓到 7.2 秒以下：純粹 - 法師的 -10% 若和急速相加，要 285 急速；若相乘，要 463。影片的 270 接近相加的算法，所以這條跟 V65 同一題，量一次就定。大法師是隨機抽另一招（V32），所以「一直刷」也要看抽到誰"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "E 1 級每放一次退大絕 7.2 秒（24 × 0.3）。大絕 3 級 45 秒要壓到 7.2 秒以下：純粹 - 法師的 -10% 若和急速相加，要 285 急速；若相乘，要 463。影片的 270 接近相加的算法，所以這條跟 V65 同一題，量一次就定。大法師是隨機抽另一招（V32），所以「一直刷」也要看抽到誰",
+   "predictions": [
+    {
+     "hypothesis": "-10% 與急速相加（影片的算法）",
+     "formula": "45 × (100/370 − 0.10)",
+     "expected": 7.66
+    },
+    {
+     "hypothesis": "-10% 乘在急速之後",
+     "formula": "45 × 0.9 × 100/370",
+     "expected": 10.95
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6b0fc6d9-teemo-max-w-194",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "提摩拿大法師要把 W 點滿，再加 194 技能急速就能成型。",
+   "patch": "26.23",
+   "augment": "archmage",
+   "champion": "teemo",
+   "first_seen_at": "2026-12-03",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b0fc6d9000000002c03bb92",
+     "at": "0:42"
+    },
+    {
+     "kind": "riot_game_data",
+     "ref": "public/data/abilities.json teemo W cooldown [14, 14, 14, 14, 14], R cooldown [35, 30, 25, …] (Trait_Ammo)",
+     "note": "W 每一級都是 14 秒，點滿 W 不會讓大法師多退冷卻（每次都是 4.2 秒），所以「要滿級 W」若是為了刷冷卻就不對，若是為了移速影片沒說。194 這個門檻我們算不出：蘑菇是充能技能，大法師退不退充能時間檔案沒寫（缺口）"
+    }
+   ],
+   "label": "official",
+   "verdict": "partly",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
    "id": "creator:fytzjy-5Qd3jJl9jIc-dawncore-hsp-damage",
    "bucket": "exploit",
    "kind": "interaction",
@@ -3880,6 +3986,62 @@
    "related": []
   },
   {
+   "id": "creator:fytzjy-W-WK3uTHsLE-crown-endless-hunger",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "沉重王冠會放大額外物攻，所以居家辦公的艾希就算大絕吃法強，出無盡飢渴也能從額外物攻換到技能急速。",
+   "patch": "26.23",
+   "augment": "heavy-is-the-crown",
+   "champion": "ashe",
+   "first_seen_at": "2026-12-03",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=W-WK3uTHsLE",
+     "at": "0:53"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/items.json 222517 Endless Hunger wikiPassives Famine; public/data/augments.json heavy-is-the-crown wikiDescription",
+     "note": "無盡飢渴：5 +（近戰 13%／遠程 10%）額外物攻的技能急速；沉重王冠：+10 額外物攻並讓額外物攻 +10%，每層再加。艾希遠程，所以每 100 額外物攻約多 10 急速。兩段 wiki 文字接得起來，沒有遊戲內實測"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-W-WK3uTHsLE-flowing-water-ally-haste",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "隊友（例如索拉卡）出流水之杖，幫你補血或上盾時你也會拿到 15 技能急速，可以一起疊居家辦公。",
+   "patch": "26.23",
+   "augment": null,
+   "champion": "soraka",
+   "first_seen_at": "2026-12-03",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=W-WK3uTHsLE",
+     "at": "1:08"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/items.json 226616 Staff of Flowing Water description (Rapids)",
+     "note": "Rapids：治療或護盾隊友時，雙方各得 40 法強和 15 技能急速，持續 6 秒，數字相同；只在 6 秒內有效，影片沒提"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
    "id": "creator:fytzjy-WGmIEdTGp8w-big-shot-as-conversion",
    "bucket": "mechanism",
    "kind": "number",
@@ -4305,6 +4467,123 @@
    "gap": null,
    "test": null,
    "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-rVzTJ-F6qzw-adapt-eureka-chain",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "沉重王冠的百分比雙攻 → 靈活轉換把額外物攻換成法強 → 靈光一閃把法強換成技能急速，這些急速也會讓一片歌手的技能和裝備加傷害。",
+   "patch": "26.23",
+   "augment": "eureka",
+   "champion": "lillia",
+   "first_seen_at": "2026-12-03",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=rVzTJ-F6qzw",
+     "at": "0:49"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json heavy-is-the-crown, adapt (1 AP per 0.6 bonus AD, AP +15%), eureka (haste = 30% AP), one-hit-wonder wikiDescription",
+     "note": "前三步每張卡的 wiki 都寫了。最後一步和舊列 xianyanbao-kntYBkcK0NQ-one-hit-wonder-eureka-back-to-basics 說法相反（那支說靈光一閃的急速只減冷卻、不加傷害），同一題見 V70"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "前三步每張卡的 wiki 都寫了。最後一步和舊列 xianyanbao-kntYBkcK0NQ-one-hit-wonder-eureka-back-to-basics 說法相反（那支說靈光一閃的急速只減冷卻、不加傷害），同一題見 V70",
+   "predictions": [
+    {
+     "hypothesis": "靈光一閃的急速算進一片歌手增傷（本影片）",
+     "formula": "傷害 × (1 + 0.075 × 60/10)",
+     "expected": 1.45
+    },
+    {
+     "hypothesis": "不算（舊影片）",
+     "formula": "傷害 × 1",
+     "expected": 1
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-rVzTJ-F6qzw-liandry-500-haste",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "一片歌手的增傷也加到黎安卓的苦楚：技能急速 500 時，燒傷從最大生命 6% 變成 28.5%。",
+   "patch": "26.23",
+   "augment": "one-hit-wonder",
+   "champion": "lillia",
+   "first_seen_at": "2026-12-03",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=rVzTJ-F6qzw",
+     "at": "0:22"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "public/data/items.json 226653 Liandry's Anguish description (2% max Health per second for 3 seconds); wikiPassives Torment (4% over 4 seconds)",
+     "note": "影片的 28.5% = 6% × (1 + 0.075 × 50)，算法和描述檔一致，但前提是一片歌手加到裝備傷害（V76，未驗證）。我們自己的檔案有矛盾：描述寫每秒 2%、3 秒，wiki 被動寫 4 秒共 4%（像舊神話版），要以遊戲內為準（缺口）"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "影片的 28.5% = 6% × (1 + 0.075 × 50)，算法和描述檔一致，但前提是一片歌手加到裝備傷害（V76，未驗證）。我們自己的檔案有矛盾：描述寫每秒 2%、3 秒，wiki 被動寫 4 秒共 4%（像舊神話版），要以遊戲內為準（缺口）",
+   "predictions": [
+    {
+     "hypothesis": "裝備燒傷不吃一片歌手",
+     "formula": "2% × 3",
+     "expected": 6
+    },
+    {
+     "hypothesis": "裝備燒傷也吃（影片）",
+     "formula": "6% × (1 + 0.075 × 500/10)",
+     "expected": 28.5
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-rVzTJ-F6qzw-lillia-passive-ohw",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "莉莉婭把一片歌手綁在 E 上，E 打中後被動的最大生命百分比魔傷也一起吃增傷。",
+   "patch": "26.23",
+   "augment": "one-hit-wonder",
+   "champion": "lillia",
+   "first_seen_at": "2026-12-03",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=rVzTJ-F6qzw",
+     "at": "1:15"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json one-hit-wonder wikiDescription",
+     "note": "wiki 只說綁定的那招多傷害，由那招觸發的被動算不算檔案沒寫（缺口），和 V76 同一類。待驗 V88"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "wiki 只說綁定的那招多傷害，由那招觸發的被動算不算檔案沒寫（缺口），和 V76 同一類。待驗 V88",
+   "predictions": [
+    {
+     "hypothesis": "被動不吃增傷",
+     "formula": "1.0",
+     "expected": 1
+    },
+    {
+     "hypothesis": "被動也吃增傷",
+     "formula": "1 + 0.075 × 100/10",
+     "expected": 1.75
+    }
+   ],
    "related": []
   },
   {
@@ -9069,6 +9348,30 @@
    "verdict": "open",
    "gap": "影片示範先買九頭蛇再選盒子；留言對「選增幅時能不能買」說法相反",
    "test": "自訂大混戰：拿終極九頭蛇並買兩把九頭蛇，第二輪三選一出現後先開商店試買第三把，再選潘朵拉的盒子，看三把九頭蛇還在不在",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V88",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "一片歌手綁在莉莉婭 E 上時，E 觸發的被動百分比魔傷吃不吃增傷（creator lead fytzjy rVzTJ-F6qzw 1:15）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-03",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V88"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說 E 打中後被動跟著加傷害；wiki 只寫綁定的那招。和 V76 同一類（綁定技能以外的傷害）",
+   "test": "自訂大混戰：面板技能急速 100，莉莉婭 E 打中機器人後讀被動燒傷總傷，拿一片歌手（綁 E）前後相除：1.75 = 吃、1.00 = 不吃",
    "who": "J",
    "state": "開放",
    "lead": null,

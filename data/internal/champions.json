@@ -1,14 +1,14 @@
 {
   "patch": "26.23",
-  "scraped_at": "2026-12-01T10:38:33.455211+00:00",
+  "scraped_at": "2026-12-03T21:33:33.763425+00:00",
   "champions": [
     {
       "slug": "tahmkench",
       "name": "Tahm Kench",
       "tier": "S+",
       "rank": 6,
-      "win_rate": 55.32,
-      "pick_rate": 13.53,
+      "win_rate": 55.37,
+      "pick_rate": 13.45,
       "tags": [
         "tank",
         "support"
@@ -58,8 +58,8 @@
       "name": "Twisted Fate",
       "tier": "S+",
       "rank": 2,
-      "win_rate": 56.74,
-      "pick_rate": 12.21,
+      "win_rate": 56.78,
+      "pick_rate": 12.07,
       "tags": [
         "mage",
         "marksman"
@@ -162,8 +162,8 @@
       "name": "Teemo",
       "tier": "S+",
       "rank": 15,
-      "win_rate": 53.86,
-      "pick_rate": 13.54,
+      "win_rate": 53.85,
+      "pick_rate": 13.56,
       "tags": [
         "marksman",
         "mage"
@@ -213,8 +213,8 @@
       "name": "Master Yi",
       "tier": "S+",
       "rank": 17,
-      "win_rate": 53.6,
-      "pick_rate": 10.92,
+      "win_rate": 53.61,
+      "pick_rate": 10.94,
       "tags": [
         "fighter",
         "assassin"
@@ -265,7 +265,7 @@
       "tier": "S+",
       "rank": 12,
       "win_rate": 54.21,
-      "pick_rate": 10.14,
+      "pick_rate": 10.15,
       "tags": [
         "support",
         "mage"
@@ -317,7 +317,7 @@
       "tier": "S+",
       "rank": 7,
       "win_rate": 55.19,
-      "pick_rate": 9.6,
+      "pick_rate": 9.64,
       "tags": [
         "fighter",
         "tank"
@@ -369,8 +369,8 @@
       "name": "Lucian",
       "tier": "S",
       "rank": 32,
-      "win_rate": 52.37,
-      "pick_rate": 13.93,
+      "win_rate": 52.39,
+      "pick_rate": 13.94,
       "tags": [
         "marksman",
         "assassin"
@@ -420,8 +420,8 @@
       "name": "Yone",
       "tier": "S",
       "rank": 19,
-      "win_rate": 53.27,
-      "pick_rate": 9.85,
+      "win_rate": 53.3,
+      "pick_rate": 9.81,
       "tags": [
         "fighter",
         "assassin"
@@ -472,8 +472,8 @@
       "name": "Fiora",
       "tier": "S+",
       "rank": 3,
-      "win_rate": 56.05,
-      "pick_rate": 7.64,
+      "win_rate": 56.07,
+      "pick_rate": 7.67,
       "tags": [
         "fighter",
         "assassin"
@@ -523,9 +523,9 @@
       "slug": "ryze",
       "name": "Ryze",
       "tier": "S",
-      "rank": 31,
+      "rank": 30,
       "win_rate": 52.53,
-      "pick_rate": 10.12,
+      "pick_rate": 10.1,
       "tags": [
         "mage"
       ],
@@ -572,9 +572,9 @@
       "slug": "graves",
       "name": "Graves",
       "tier": "S",
-      "rank": 45,
-      "win_rate": 51.18,
-      "pick_rate": 11.67,
+      "rank": 43,
+      "win_rate": 51.23,
+      "pick_rate": 11.69,
       "tags": [
         "marksman"
       ],
@@ -622,8 +622,8 @@
       "name": "Ekko",
       "tier": "S+",
       "rank": 14,
-      "win_rate": 54.04,
-      "pick_rate": 8.74,
+      "win_rate": 54.05,
+      "pick_rate": 8.81,
       "tags": [
         "assassin",
         "mage"
@@ -673,8 +673,8 @@
       "name": "Lillia",
       "tier": "S+",
       "rank": 16,
-      "win_rate": 53.73,
-      "pick_rate": 7.8,
+      "win_rate": 53.72,
+      "pick_rate": 7.78,
       "tags": [
         "fighter",
         "mage"
@@ -723,9 +723,9 @@
       "slug": "caitlyn",
       "name": "Caitlyn",
       "tier": "A",
-      "rank": 75,
-      "win_rate": 49.76,
-      "pick_rate": 13.59,
+      "rank": 77,
+      "win_rate": 49.72,
+      "pick_rate": 13.63,
       "tags": [
         "marksman"
       ],
@@ -775,7 +775,7 @@
       "tier": "A",
       "rank": 56,
       "win_rate": 50.64,
-      "pick_rate": 13.52,
+      "pick_rate": 13.53,
       "tags": [
         "marksman",
         "mage"
@@ -825,9 +825,9 @@
       "slug": "sett",
       "name": "Sett",
       "tier": "S",
-      "rank": 46,
-      "win_rate": 51.14,
-      "pick_rate": 10.44,
+      "rank": 45,
+      "win_rate": 51.18,
+      "pick_rate": 10.46,
       "tags": [
         "fighter",
         "tank"
@@ -877,9 +877,9 @@
       "slug": "corki",
       "name": "Corki",
       "tier": "S",
-      "rank": 34,
-      "win_rate": 52.22,
-      "pick_rate": 8.63,
+      "rank": 35,
+      "win_rate": 52.2,
+      "pick_rate": 8.74,
       "tags": [
         "marksman",
         "mage"
@@ -929,9 +929,9 @@
       "slug": "drmundo",
       "name": "Dr. Mundo",
       "tier": "S",
-      "rank": 39,
-      "win_rate": 51.59,
-      "pick_rate": 8.55,
+      "rank": 38,
+      "win_rate": 51.65,
+      "pick_rate": 8.54,
       "tags": [
         "tank",
         "fighter"
@@ -981,8 +981,8 @@
       "name": "Kayle",
       "tier": "S+",
       "rank": 4,
-      "win_rate": 55.67,
-      "pick_rate": 6.38,
+      "win_rate": 55.7,
+      "pick_rate": 6.41,
       "tags": [
         "marksman",
         "mage"
@@ -1033,8 +1033,8 @@
       "name": "Draven",
       "tier": "S",
       "rank": 41,
-      "win_rate": 51.39,
-      "pick_rate": 9.13,
+      "win_rate": 51.4,
+      "pick_rate": 9.26,
       "tags": [
         "marksman"
       ],
@@ -1082,9 +1082,9 @@
       "slug": "aurelionsol",
       "name": "Aurelion Sol",
       "tier": "S",
-      "rank": 49,
-      "win_rate": 51.04,
-      "pick_rate": 10.78,
+      "rank": 47,
+      "win_rate": 51.08,
+      "pick_rate": 10.59,
       "tags": [
         "mage"
       ],
@@ -1133,7 +1133,7 @@
       "tier": "S",
       "rank": 33,
       "win_rate": 52.34,
-      "pick_rate": 7.9,
+      "pick_rate": 7.91,
       "tags": [
         "fighter",
         "assassin"
@@ -1181,8 +1181,8 @@
       "name": "Vayne",
       "tier": "S",
       "rank": 54,
-      "win_rate": 50.71,
-      "pick_rate": 9.59,
+      "win_rate": 50.76,
+      "pick_rate": 9.58,
       "tags": [
         "marksman",
         "assassin"
@@ -1231,9 +1231,9 @@
       "slug": "trundle",
       "name": "Trundle",
       "tier": "S",
-      "rank": 48,
-      "win_rate": 51.1,
-      "pick_rate": 9.49,
+      "rank": 49,
+      "win_rate": 51.07,
+      "pick_rate": 9.52,
       "tags": [
         "fighter",
         "tank"
@@ -1283,9 +1283,9 @@
       "slug": "smolder",
       "name": "Smolder",
       "tier": "A",
-      "rank": 73,
-      "win_rate": 49.8,
-      "pick_rate": 11.87,
+      "rank": 72,
+      "win_rate": 49.81,
+      "pick_rate": 11.9,
       "tags": [
         "marksman",
         "mage"
@@ -1335,8 +1335,8 @@
       "name": "Thresh",
       "tier": "S",
       "rank": 36,
-      "win_rate": 51.67,
-      "pick_rate": 7.52,
+      "win_rate": 51.66,
+      "pick_rate": 7.61,
       "tags": [
         "support",
         "tank"
@@ -1384,9 +1384,9 @@
       "slug": "seraphine",
       "name": "Seraphine",
       "tier": "S",
-      "rank": 37,
-      "win_rate": 51.66,
-      "pick_rate": 7.12,
+      "rank": 39,
+      "win_rate": 51.65,
+      "pick_rate": 7.22,
       "tags": [
         "support",
         "mage"
@@ -1434,9 +1434,9 @@
       "slug": "tryndamere",
       "name": "Tryndamere",
       "tier": "S",
-      "rank": 52,
+      "rank": 50,
       "win_rate": 50.9,
-      "pick_rate": 7.58,
+      "pick_rate": 7.62,
       "tags": [
         "fighter",
         "assassin"
@@ -1484,9 +1484,9 @@
       "slug": "brand",
       "name": "Brand",
       "tier": "A",
-      "rank": 82,
-      "win_rate": 49.62,
-      "pick_rate": 11.09,
+      "rank": 80,
+      "win_rate": 49.63,
+      "pick_rate": 11.1,
       "tags": [
         "mage",
         "support"
@@ -1534,9 +1534,9 @@
       "slug": "volibear",
       "name": "Volibear",
       "tier": "S",
-      "rank": 38,
-      "win_rate": 51.65,
-      "pick_rate": 6.78,
+      "rank": 40,
+      "win_rate": 51.64,
+      "pick_rate": 6.93,
       "tags": [
         "fighter",
         "tank"
@@ -1587,8 +1587,8 @@
       "name": "Bel'Veth",
       "tier": "S+",
       "rank": 5,
-      "win_rate": 55.5,
-      "pick_rate": 4.86,
+      "win_rate": 55.55,
+      "pick_rate": 4.88,
       "tags": [
         "fighter"
       ],
@@ -1636,8 +1636,8 @@
       "name": "Galio",
       "tier": "S",
       "rank": 20,
-      "win_rate": 53.09,
-      "pick_rate": 5.66,
+      "win_rate": 53.08,
+      "pick_rate": 5.64,
       "tags": [
         "tank",
         "mage"
@@ -1690,8 +1690,8 @@
       "name": "Gwen",
       "tier": "S+",
       "rank": 8,
-      "win_rate": 54.68,
-      "pick_rate": 4.71,
+      "win_rate": 54.69,
+      "pick_rate": 4.65,
       "tags": [
         "fighter"
       ],
@@ -1738,9 +1738,9 @@
       "slug": "ahri",
       "name": "Ahri",
       "tier": "S",
-      "rank": 35,
-      "win_rate": 52.19,
-      "pick_rate": 6.04,
+      "rank": 34,
+      "win_rate": 52.23,
+      "pick_rate": 5.98,
       "tags": [
         "mage",
         "assassin"
@@ -1790,8 +1790,8 @@
       "name": "Jhin",
       "tier": "A",
       "rank": 97,
-      "win_rate": 48.96,
-      "pick_rate": 12.48,
+      "win_rate": 48.99,
+      "pick_rate": 12.35,
       "tags": [
         "marksman",
         "mage"
@@ -1840,9 +1840,9 @@
       "slug": "gangplank",
       "name": "Gangplank",
       "tier": "A",
-      "rank": 101,
-      "win_rate": 48.81,
-      "pick_rate": 10.6,
+      "rank": 104,
+      "win_rate": 48.7,
+      "pick_rate": 10.72,
       "tags": [
         "fighter"
       ],
@@ -1890,8 +1890,8 @@
       "name": "Sona",
       "tier": "S+",
       "rank": 9,
-      "win_rate": 54.44,
-      "pick_rate": 4.64,
+      "win_rate": 54.39,
+      "pick_rate": 4.75,
       "tags": [
         "support",
         "mage"
@@ -1939,9 +1939,9 @@
       "slug": "kaisa",
       "name": "Kai'Sa",
       "tier": "A",
-      "rank": 102,
-      "win_rate": 48.79,
-      "pick_rate": 13.54,
+      "rank": 101,
+      "win_rate": 48.76,
+      "pick_rate": 13.56,
       "tags": [
         "marksman",
         "mage"
@@ -1990,9 +1990,9 @@
       "slug": "pantheon",
       "name": "Pantheon",
       "tier": "S",
-      "rank": 53,
-      "win_rate": 50.81,
-      "pick_rate": 6.55,
+      "rank": 52,
+      "win_rate": 50.85,
+      "pick_rate": 6.53,
       "tags": [
         "fighter",
         "assassin"
@@ -2040,8 +2040,8 @@
       "slug": "viego",
       "name": "Viego",
       "tier": "S",
-      "rank": 25,
-      "win_rate": 52.75,
+      "rank": 24,
+      "win_rate": 52.78,
       "pick_rate": 5.3,
       "tags": [
         "fighter",
@@ -2092,8 +2092,8 @@
       "name": "Ambessa",
       "tier": "S+",
       "rank": 18,
-      "win_rate": 53.53,
-      "pick_rate": 4.68,
+      "win_rate": 53.59,
+      "pick_rate": 4.66,
       "tags": [
         "fighter",
         "assassin"
@@ -2142,9 +2142,9 @@
       "slug": "alistar",
       "name": "Alistar",
       "tier": "S",
-      "rank": 28,
-      "win_rate": 52.59,
-      "pick_rate": 5.54,
+      "rank": 29,
+      "win_rate": 52.57,
+      "pick_rate": 5.55,
       "tags": [
         "tank",
         "support"
@@ -2193,9 +2193,9 @@
       "slug": "viktor",
       "name": "Viktor",
       "tier": "S",
-      "rank": 30,
+      "rank": 31,
       "win_rate": 52.54,
-      "pick_rate": 5.78,
+      "pick_rate": 5.68,
       "tags": [
         "mage"
       ],
@@ -2243,9 +2243,9 @@
       "slug": "swain",
       "name": "Swain",
       "tier": "A",
-      "rank": 89,
-      "win_rate": 49.29,
-      "pick_rate": 9.14,
+      "rank": 88,
+      "win_rate": 49.3,
+      "pick_rate": 9.23,
       "tags": [
         "mage",
         "support"
@@ -2295,8 +2295,8 @@
       "name": "Katarina",
       "tier": "A",
       "rank": 78,
-      "win_rate": 49.71,
-      "pick_rate": 7.92,
+      "win_rate": 49.68,
+      "pick_rate": 7.95,
       "tags": [
         "assassin",
         "mage"
@@ -2345,8 +2345,8 @@
       "name": "Fizz",
       "tier": "A",
       "rank": 79,
-      "win_rate": 49.7,
-      "pick_rate": 8.3,
+      "win_rate": 49.66,
+      "pick_rate": 8.41,
       "tags": [
         "assassin",
         "fighter"
@@ -2397,7 +2397,7 @@
       "name": "Zed",
       "tier": "A",
       "rank": 93,
-      "win_rate": 49.21,
+      "win_rate": 49.2,
       "pick_rate": 8.68,
       "tags": [
         "assassin"
@@ -2445,8 +2445,8 @@
       "name": "Malzahar",
       "tier": "S",
       "rank": 42,
-      "win_rate": 51.32,
-      "pick_rate": 5.76,
+      "win_rate": 51.34,
+      "pick_rate": 5.74,
       "tags": [
         "mage"
       ],
@@ -2495,7 +2495,7 @@
       "tier": "S",
       "rank": 27,
       "win_rate": 52.61,
-      "pick_rate": 4.48,
+      "pick_rate": 4.51,
       "tags": [
         "support",
         "mage"
@@ -2543,9 +2543,9 @@
       "slug": "maokai",
       "name": "Maokai",
       "tier": "A",
-      "rank": 71,
-      "win_rate": 49.9,
-      "pick_rate": 7.5,
+      "rank": 74,
+      "win_rate": 49.79,
+      "pick_rate": 7.75,
       "tags": [
         "tank",
         "support"
@@ -2593,10 +2593,10 @@
     {
       "slug": "syndra",
       "name": "Syndra",
-      "tier": "A",
-      "rank": 57,
-      "win_rate": 50.64,
-      "pick_rate": 5.86,
+      "tier": "S",
+      "rank": 55,
+      "win_rate": 50.72,
+      "pick_rate": 5.7,
       "tags": [
         "mage"
       ],
@@ -2644,7 +2644,7 @@
       "tier": "A",
       "rank": 66,
       "win_rate": 50.08,
-      "pick_rate": 6.02,
+      "pick_rate": 6.04,
       "tags": [
         "assassin",
         "fighter"
@@ -2695,7 +2695,7 @@
       "tier": "A",
       "rank": 117,
       "win_rate": 48.1,
-      "pick_rate": 9.25,
+      "pick_rate": 9.2,
       "tags": [
         "fighter",
         "tank"
@@ -2745,9 +2745,9 @@
       "slug": "ezreal",
       "name": "Ezreal",
       "tier": "B",
-      "rank": 138,
-      "win_rate": 47.17,
-      "pick_rate": 13.58,
+      "rank": 142,
+      "win_rate": 47.04,
+      "pick_rate": 13.69,
       "tags": [
         "marksman",
         "mage"
@@ -2796,9 +2796,9 @@
       "slug": "shaco",
       "name": "Shaco",
       "tier": "A",
-      "rank": 119,
-      "win_rate": 48.02,
-      "pick_rate": 10.12,
+      "rank": 118,
+      "win_rate": 48.03,
+      "pick_rate": 10.14,
       "tags": [
         "assassin"
       ],
@@ -2847,9 +2847,9 @@
       "slug": "singed",
       "name": "Singed",
       "tier": "A",
-      "rank": 61,
-      "win_rate": 50.27,
-      "pick_rate": 6.17,
+      "rank": 62,
+      "win_rate": 50.24,
+      "pick_rate": 6.21,
       "tags": [
         "tank",
         "mage"
@@ -2899,8 +2899,8 @@
       "name": "Aurora",
       "tier": "A",
       "rank": 58,
-      "win_rate": 50.64,
-      "pick_rate": 6.0,
+      "win_rate": 50.6,
+      "pick_rate": 5.97,
       "tags": [
         "mage",
         "assassin"
@@ -2949,9 +2949,9 @@
       "slug": "hwei",
       "name": "Hwei",
       "tier": "S",
-      "rank": 24,
-      "win_rate": 52.76,
-      "pick_rate": 4.54,
+      "rank": 26,
+      "win_rate": 52.63,
+      "pick_rate": 4.58,
       "tags": [
         "mage",
         "support"
@@ -2999,7 +2999,7 @@
       "tier": "A",
       "rank": 70,
       "win_rate": 49.91,
-      "pick_rate": 7.1,
+      "pick_rate": 7.16,
       "tags": [
         "fighter",
         "tank"
@@ -3049,9 +3049,9 @@
       "slug": "shyvana",
       "name": "Shyvana",
       "tier": "S",
-      "rank": 29,
-      "win_rate": 52.6,
-      "pick_rate": 3.86,
+      "rank": 28,
+      "win_rate": 52.61,
+      "pick_rate": 3.87,
       "tags": [
         "fighter",
         "tank"
@@ -3101,9 +3101,9 @@
       "slug": "veigar",
       "name": "Veigar",
       "tier": "A",
-      "rank": 72,
-      "win_rate": 49.83,
-      "pick_rate": 6.71,
+      "rank": 73,
+      "win_rate": 49.8,
+      "pick_rate": 6.79,
       "tags": [
         "mage"
       ],
@@ -3151,7 +3151,7 @@
       "tier": "S+",
       "rank": 10,
       "win_rate": 54.37,
-      "pick_rate": 3.29,
+      "pick_rate": 3.28,
       "tags": [
         "tank",
         "support"
@@ -3202,8 +3202,8 @@
       "name": "Sylas",
       "tier": "A",
       "rank": 95,
-      "win_rate": 49.08,
-      "pick_rate": 8.73,
+      "win_rate": 49.05,
+      "pick_rate": 8.75,
       "tags": [
         "mage",
         "assassin"
@@ -3252,9 +3252,9 @@
       "slug": "jax",
       "name": "Jax",
       "tier": "A",
-      "rank": 74,
-      "win_rate": 49.79,
-      "pick_rate": 6.0,
+      "rank": 75,
+      "win_rate": 49.77,
+      "pick_rate": 5.92,
       "tags": [
         "fighter"
       ],
@@ -3302,8 +3302,8 @@
       "name": "Poppy",
       "tier": "S+",
       "rank": 11,
-      "win_rate": 54.29,
-      "pick_rate": 3.37,
+      "win_rate": 54.3,
+      "pick_rate": 3.4,
       "tags": [
         "tank",
         "fighter"
@@ -3354,8 +3354,8 @@
       "name": "Malphite",
       "tier": "A",
       "rank": 115,
-      "win_rate": 48.16,
-      "pick_rate": 10.18,
+      "win_rate": 48.15,
+      "pick_rate": 10.2,
       "tags": [
         "tank",
         "mage"
@@ -3403,10 +3403,10 @@
     {
       "slug": "jayce",
       "name": "Jayce",
-      "tier": "B",
-      "rank": 121,
-      "win_rate": 47.96,
-      "pick_rate": 10.08,
+      "tier": "A",
+      "rank": 119,
+      "win_rate": 48.02,
+      "pick_rate": 9.94,
       "tags": [
         "fighter",
         "marksman"
@@ -3456,8 +3456,8 @@
       "name": "Zaahen",
       "tier": "S",
       "rank": 23,
-      "win_rate": 52.89,
-      "pick_rate": 3.46,
+      "win_rate": 52.91,
+      "pick_rate": 3.36,
       "tags": [
         "fighter"
       ],
@@ -3507,7 +3507,7 @@
       "name": "Vel'Koz",
       "tier": "A",
       "rank": 60,
-      "win_rate": 50.51,
+      "win_rate": 50.49,
       "pick_rate": 5.0,
       "tags": [
         "mage",
@@ -3558,7 +3558,7 @@
       "tier": "S",
       "rank": 21,
       "win_rate": 53.01,
-      "pick_rate": 3.16,
+      "pick_rate": 3.2,
       "tags": [
         "support",
         "mage"
@@ -3607,8 +3607,8 @@
       "name": "Xerath",
       "tier": "A",
       "rank": 83,
-      "win_rate": 49.5,
-      "pick_rate": 6.89,
+      "win_rate": 49.51,
+      "pick_rate": 6.9,
       "tags": [
         "mage",
         "support"
@@ -3656,8 +3656,8 @@
       "name": "Nautilus",
       "tier": "A",
       "rank": 63,
-      "win_rate": 50.19,
-      "pick_rate": 5.43,
+      "win_rate": 50.18,
+      "pick_rate": 5.44,
       "tags": [
         "tank",
         "support"
@@ -3706,9 +3706,9 @@
       "slug": "shen",
       "name": "Shen",
       "tier": "S",
-      "rank": 40,
-      "win_rate": 51.59,
-      "pick_rate": 4.15,
+      "rank": 37,
+      "win_rate": 51.67,
+      "pick_rate": 4.05,
       "tags": [
         "tank"
       ],
@@ -3756,8 +3756,8 @@
       "name": "Wukong",
       "tier": "A",
       "rank": 76,
-      "win_rate": 49.78,
-      "pick_rate": 5.68,
+      "win_rate": 49.77,
+      "pick_rate": 5.66,
       "tags": [
         "fighter",
         "tank"
@@ -3807,9 +3807,9 @@
       "slug": "mel",
       "name": "Mel",
       "tier": "A",
-      "rank": 85,
+      "rank": 86,
       "win_rate": 49.44,
-      "pick_rate": 6.14,
+      "pick_rate": 6.18,
       "tags": [
         "mage",
         "support"
@@ -3860,7 +3860,7 @@
       "name": "Leona",
       "tier": "S",
       "rank": 51,
-      "win_rate": 50.96,
+      "win_rate": 50.9,
       "pick_rate": 4.48,
       "tags": [
         "tank",
@@ -3909,9 +3909,9 @@
       "slug": "ziggs",
       "name": "Ziggs",
       "tier": "A",
-      "rank": 80,
-      "win_rate": 49.66,
-      "pick_rate": 6.12,
+      "rank": 81,
+      "win_rate": 49.63,
+      "pick_rate": 6.03,
       "tags": [
         "mage"
       ],
@@ -3958,7 +3958,7 @@
       "slug": "vladimir",
       "name": "Vladimir",
       "tier": "A",
-      "rank": 113,
+      "rank": 112,
       "win_rate": 48.31,
       "pick_rate": 7.04,
       "tags": [
@@ -4009,8 +4009,8 @@
       "name": "Jinx",
       "tier": "B",
       "rank": 131,
-      "win_rate": 47.57,
-      "pick_rate": 8.92,
+      "win_rate": 47.5,
+      "pick_rate": 8.84,
       "tags": [
         "marksman"
       ],
@@ -4060,7 +4060,7 @@
       "tier": "B",
       "rank": 123,
       "win_rate": 47.88,
-      "pick_rate": 9.04,
+      "pick_rate": 9.07,
       "tags": [
         "marksman",
         "mage"
@@ -4111,7 +4111,7 @@
       "name": "Sion",
       "tier": "A",
       "rank": 65,
-      "win_rate": 50.12,
+      "win_rate": 50.17,
       "pick_rate": 4.8,
       "tags": [
         "tank",
@@ -4160,8 +4160,8 @@
       "name": "Karthus",
       "tier": "B",
       "rank": 153,
-      "win_rate": 45.99,
-      "pick_rate": 11.68,
+      "win_rate": 45.93,
+      "pick_rate": 11.65,
       "tags": [
         "mage"
       ],
@@ -4206,9 +4206,9 @@
       "slug": "soraka",
       "name": "Soraka",
       "tier": "S",
-      "rank": 47,
-      "win_rate": 51.16,
-      "pick_rate": 3.6,
+      "rank": 48,
+      "win_rate": 51.1,
+      "pick_rate": 3.62,
       "tags": [
         "support",
         "mage"
@@ -4257,7 +4257,7 @@
       "tier": "S+",
       "rank": 13,
       "win_rate": 54.17,
-      "pick_rate": 2.13,
+      "pick_rate": 2.15,
       "tags": [
         "support",
         "mage"
@@ -4306,8 +4306,8 @@
       "name": "Nasus",
       "tier": "A",
       "rank": 67,
-      "win_rate": 50.05,
-      "pick_rate": 5.15,
+      "win_rate": 50.02,
+      "pick_rate": 5.13,
       "tags": [
         "fighter",
         "tank"
@@ -4357,8 +4357,8 @@
       "name": "Ashe",
       "tier": "C",
       "rank": 171,
-      "win_rate": 43.96,
-      "pick_rate": 14.52,
+      "win_rate": 43.98,
+      "pick_rate": 14.56,
       "tags": [
         "marksman",
         "support"
@@ -4405,9 +4405,9 @@
       "slug": "lux",
       "name": "Lux",
       "tier": "A",
-      "rank": 100,
-      "win_rate": 48.83,
-      "pick_rate": 6.35,
+      "rank": 99,
+      "win_rate": 48.86,
+      "pick_rate": 6.29,
       "tags": [
         "mage",
         "support"
@@ -4454,9 +4454,9 @@
       "slug": "yunara",
       "name": "Yunara",
       "tier": "A",
-      "rank": 86,
-      "win_rate": 49.44,
-      "pick_rate": 5.68,
+      "rank": 84,
+      "win_rate": 49.49,
+      "pick_rate": 5.56,
       "tags": [
         "marksman"
       ],
@@ -4504,9 +4504,9 @@
       "slug": "rumble",
       "name": "Rumble",
       "tier": "A",
-      "rank": 90,
-      "win_rate": 49.28,
-      "pick_rate": 5.84,
+      "rank": 91,
+      "win_rate": 49.26,
+      "pick_rate": 5.8,
       "tags": [
         "fighter",
         "mage"
@@ -4557,7 +4557,7 @@
       "name": "Talon",
       "tier": "A",
       "rank": 94,
-      "win_rate": 49.16,
+      "win_rate": 49.14,
       "pick_rate": 5.1,
       "tags": [
         "assassin"
@@ -4606,9 +4606,9 @@
       "slug": "twitch",
       "name": "Twitch",
       "tier": "B",
-      "rank": 134,
+      "rank": 133,
       "win_rate": 47.37,
-      "pick_rate": 8.04,
+      "pick_rate": 8.2,
       "tags": [
         "marksman",
         "assassin"
@@ -4657,8 +4657,8 @@
       "name": "Zyra",
       "tier": "A",
       "rank": 69,
-      "win_rate": 50.0,
-      "pick_rate": 4.68,
+      "win_rate": 49.99,
+      "pick_rate": 4.7,
       "tags": [
         "mage",
         "support"
@@ -4705,9 +4705,9 @@
       "slug": "khazix",
       "name": "Kha'Zix",
       "tier": "A",
-      "rank": 103,
-      "win_rate": 48.73,
-      "pick_rate": 6.26,
+      "rank": 102,
+      "win_rate": 48.74,
+      "pick_rate": 6.27,
       "tags": [
         "assassin"
       ],
@@ -4754,9 +4754,9 @@
       "slug": "nidalee",
       "name": "Nidalee",
       "tier": "B",
-      "rank": 136,
-      "win_rate": 47.31,
-      "pick_rate": 7.3,
+      "rank": 137,
+      "win_rate": 47.29,
+      "pick_rate": 7.33,
       "tags": [
         "assassin",
         "mage"
@@ -4806,9 +4806,9 @@
       "slug": "irelia",
       "name": "Irelia",
       "tier": "A",
-      "rank": 77,
-      "win_rate": 49.77,
-      "pick_rate": 3.88,
+      "rank": 71,
+      "win_rate": 49.87,
+      "pick_rate": 3.86,
       "tags": [
         "fighter",
         "assassin"
@@ -4858,9 +4858,9 @@
       "slug": "kassadin",
       "name": "Kassadin",
       "tier": "A",
-      "rank": 55,
-      "win_rate": 50.7,
-      "pick_rate": 3.34,
+      "rank": 57,
+      "win_rate": 50.66,
+      "pick_rate": 3.32,
       "tags": [
         "assassin",
         "mage"
@@ -4908,9 +4908,9 @@
       "slug": "senna",
       "name": "Senna",
       "tier": "B",
-      "rank": 142,
-      "win_rate": 47.1,
-      "pick_rate": 8.21,
+      "rank": 141,
+      "win_rate": 47.13,
+      "pick_rate": 8.23,
       "tags": [
         "support",
         "marksman"
@@ -4959,9 +4959,9 @@
       "slug": "jarvaniv",
       "name": "Jarvan IV",
       "tier": "B",
-      "rank": 157,
+      "rank": 158,
       "win_rate": 45.72,
-      "pick_rate": 8.96,
+      "pick_rate": 8.92,
       "tags": [
         "fighter",
         "tank"
@@ -5011,9 +5011,9 @@
       "slug": "taric",
       "name": "Taric",
       "tier": "S",
-      "rank": 26,
-      "win_rate": 52.76,
-      "pick_rate": 1.03,
+      "rank": 25,
+      "win_rate": 52.77,
+      "pick_rate": 1.04,
       "tags": [
         "support",
         "tank"
@@ -5062,8 +5062,8 @@
       "name": "Ivern",
       "tier": "S",
       "rank": 22,
-      "win_rate": 53.04,
-      "pick_rate": 0.78,
+      "win_rate": 53.01,
+      "pick_rate": 0.79,
       "tags": [
         "support",
         "mage"
@@ -5111,9 +5111,9 @@
       "slug": "chogath",
       "name": "Cho'Gath",
       "tier": "B",
-      "rank": 137,
-      "win_rate": 47.3,
-      "pick_rate": 7.13,
+      "rank": 136,
+      "win_rate": 47.34,
+      "pick_rate": 7.17,
       "tags": [
         "tank",
         "mage"
@@ -5161,9 +5161,9 @@
       "slug": "blitzcrank",
       "name": "Blitzcrank",
       "tier": "B",
-      "rank": 145,
-      "win_rate": 46.91,
-      "pick_rate": 7.18,
+      "rank": 146,
+      "win_rate": 46.88,
+      "pick_rate": 7.17,
       "tags": [
         "tank",
         "support"
@@ -5211,9 +5211,9 @@
       "slug": "gragas",
       "name": "Gragas",
       "tier": "A",
-      "rank": 99,
-      "win_rate": 48.84,
-      "pick_rate": 5.4,
+      "rank": 100,
+      "win_rate": 48.83,
+      "pick_rate": 5.43,
       "tags": [
         "fighter",
         "mage"
@@ -5265,8 +5265,8 @@
       "slug": "heimerdinger",
       "name": "Heimerdinger",
       "tier": "A",
-      "rank": 62,
-      "win_rate": 50.25,
+      "rank": 61,
+      "win_rate": 50.32,
       "pick_rate": 3.21,
       "tags": [
         "mage",
@@ -5316,7 +5316,7 @@
       "name": "Tristana",
       "tier": "B",
       "rank": 144,
-      "win_rate": 47.0,
+      "win_rate": 47.03,
       "pick_rate": 6.74,
       "tags": [
         "marksman",
@@ -5365,9 +5365,9 @@
       "slug": "pyke",
       "name": "Pyke",
       "tier": "B",
-      "rank": 125,
-      "win_rate": 47.73,
-      "pick_rate": 5.63,
+      "rank": 127,
+      "win_rate": 47.67,
+      "pick_rate": 5.58,
       "tags": [
         "support",
         "assassin"
@@ -5415,9 +5415,9 @@
       "slug": "sivir",
       "name": "Sivir",
       "tier": "A",
-      "rank": 110,
-      "win_rate": 48.38,
-      "pick_rate": 4.96,
+      "rank": 111,
+      "win_rate": 48.36,
+      "pick_rate": 5.04,
       "tags": [
         "marksman"
       ],
@@ -5464,9 +5464,9 @@
     {
       "slug": "samira",
       "name": "Samira",
-      "tier": "B",
-      "rank": 120,
-      "win_rate": 47.98,
+      "tier": "A",
+      "rank": 121,
+      "win_rate": 47.99,
       "pick_rate": 4.62,
       "tags": [
         "marksman",
@@ -5516,8 +5516,8 @@
       "name": "Aphelios",
       "tier": "A",
       "rank": 92,
-      "win_rate": 49.23,
-      "pick_rate": 3.84,
+      "win_rate": 49.25,
+      "pick_rate": 3.82,
       "tags": [
         "marksman"
       ],
@@ -5563,9 +5563,9 @@
       "slug": "renata",
       "name": "Renata Glasc",
       "tier": "S",
-      "rank": 50,
-      "win_rate": 51.01,
-      "pick_rate": 1.85,
+      "rank": 53,
+      "win_rate": 50.86,
+      "pick_rate": 1.91,
       "tags": [
         "support",
         "mage"
@@ -5614,9 +5614,9 @@
       "slug": "aatrox",
       "name": "Aatrox",
       "tier": "B",
-      "rank": 135,
-      "win_rate": 47.35,
-      "pick_rate": 6.44,
+      "rank": 134,
+      "win_rate": 47.36,
+      "pick_rate": 6.45,
       "tags": [
         "fighter"
       ],
@@ -5666,8 +5666,8 @@
       "name": "Karma",
       "tier": "A",
       "rank": 96,
-      "win_rate": 49.03,
-      "pick_rate": 3.6,
+      "win_rate": 49.04,
+      "pick_rate": 3.59,
       "tags": [
         "mage",
         "support"
@@ -5715,9 +5715,9 @@
       "slug": "taliyah",
       "name": "Taliyah",
       "tier": "A",
-      "rank": 81,
-      "win_rate": 49.65,
-      "pick_rate": 3.26,
+      "rank": 82,
+      "win_rate": 49.56,
+      "pick_rate": 3.24,
       "tags": [
         "mage",
         "support"
@@ -5765,9 +5765,9 @@
       "slug": "nilah",
       "name": "Nilah",
       "tier": "S",
-      "rank": 43,
-      "win_rate": 51.27,
-      "pick_rate": 1.2,
+      "rank": 44,
+      "win_rate": 51.25,
+      "pick_rate": 1.21,
       "tags": [
         "fighter",
         "assassin"
@@ -5818,8 +5818,8 @@
       "name": "Lee Sin",
       "tier": "B",
       "rank": 163,
-      "win_rate": 45.42,
-      "pick_rate": 7.42,
+      "win_rate": 45.43,
+      "pick_rate": 7.44,
       "tags": [
         "fighter",
         "assassin"
@@ -5869,8 +5869,8 @@
       "name": "Annie",
       "tier": "A",
       "rank": 68,
-      "win_rate": 50.05,
-      "pick_rate": 2.39,
+      "win_rate": 50.02,
+      "pick_rate": 2.37,
       "tags": [
         "mage",
         "support"
@@ -5919,9 +5919,9 @@
       "slug": "milio",
       "name": "Milio",
       "tier": "S",
-      "rank": 44,
-      "win_rate": 51.24,
-      "pick_rate": 1.98,
+      "rank": 46,
+      "win_rate": 51.15,
+      "pick_rate": 2.01,
       "tags": [
         "support",
         "mage"
@@ -5969,8 +5969,8 @@
       "name": "Orianna",
       "tier": "A",
       "rank": 98,
-      "win_rate": 48.91,
-      "pick_rate": 3.9,
+      "win_rate": 48.88,
+      "pick_rate": 3.84,
       "tags": [
         "mage",
         "support"
@@ -6018,9 +6018,9 @@
       "slug": "nocturne",
       "name": "Nocturne",
       "tier": "A",
-      "rank": 104,
+      "rank": 105,
       "win_rate": 48.68,
-      "pick_rate": 3.68,
+      "pick_rate": 3.66,
       "tags": [
         "fighter",
         "assassin"
@@ -6069,9 +6069,9 @@
       "slug": "briar",
       "name": "Briar",
       "tier": "A",
-      "rank": 88,
-      "win_rate": 49.33,
-      "pick_rate": 2.52,
+      "rank": 89,
+      "win_rate": 49.29,
+      "pick_rate": 2.5,
       "tags": [
         "fighter",
         "assassin"
@@ -6123,7 +6123,7 @@
       "name": "Nami",
       "tier": "A",
       "rank": 59,
-      "win_rate": 50.61,
+      "win_rate": 50.62,
       "pick_rate": 1.72,
       "tags": [
         "support",
@@ -6172,9 +6172,9 @@
       "slug": "udyr",
       "name": "Udyr",
       "tier": "B",
-      "rank": 132,
-      "win_rate": 47.56,
-      "pick_rate": 4.86,
+      "rank": 130,
+      "win_rate": 47.52,
+      "pick_rate": 4.85,
       "tags": [
         "fighter",
         "tank"
@@ -6223,8 +6223,8 @@
       "name": "Mordekaiser",
       "tier": "B",
       "rank": 162,
-      "win_rate": 45.63,
-      "pick_rate": 6.74,
+      "win_rate": 45.66,
+      "pick_rate": 6.72,
       "tags": [
         "fighter",
         "mage"
@@ -6272,9 +6272,9 @@
       "slug": "xayah",
       "name": "Xayah",
       "tier": "A",
-      "rank": 111,
-      "win_rate": 48.35,
-      "pick_rate": 4.44,
+      "rank": 110,
+      "win_rate": 48.41,
+      "pick_rate": 4.35,
       "tags": [
         "marksman"
       ],
@@ -6321,9 +6321,9 @@
       "slug": "amumu",
       "name": "Amumu",
       "tier": "A",
-      "rank": 114,
-      "win_rate": 48.26,
-      "pick_rate": 4.12,
+      "rank": 116,
+      "win_rate": 48.16,
+      "pick_rate": 4.13,
       "tags": [
         "tank",
         "support"
@@ -6371,9 +6371,9 @@
       "slug": "kogmaw",
       "name": "Kog'Maw",
       "tier": "A",
-      "rank": 116,
-      "win_rate": 48.16,
-      "pick_rate": 4.35,
+      "rank": 114,
+      "win_rate": 48.17,
+      "pick_rate": 4.34,
       "tags": [
         "marksman",
         "mage"
@@ -6421,8 +6421,8 @@
       "name": "Garen",
       "tier": "B",
       "rank": 164,
-      "win_rate": 45.37,
-      "pick_rate": 6.31,
+      "win_rate": 45.33,
+      "pick_rate": 6.32,
       "tags": [
         "fighter",
         "tank"
@@ -6472,8 +6472,8 @@
       "name": "Kled",
       "tier": "A",
       "rank": 64,
-      "win_rate": 50.2,
-      "pick_rate": 0.87,
+      "win_rate": 50.23,
+      "pick_rate": 0.85,
       "tags": [
         "fighter"
       ],
@@ -6521,9 +6521,9 @@
       "slug": "qiyana",
       "name": "Qiyana",
       "tier": "B",
-      "rank": 140,
-      "win_rate": 47.18,
-      "pick_rate": 3.39,
+      "rank": 138,
+      "win_rate": 47.21,
+      "pick_rate": 3.37,
       "tags": [
         "assassin"
       ],
@@ -6572,8 +6572,8 @@
       "name": "Riven",
       "tier": "A",
       "rank": 107,
-      "win_rate": 48.51,
-      "pick_rate": 2.99,
+      "win_rate": 48.52,
+      "pick_rate": 3.0,
       "tags": [
         "fighter",
         "assassin"
@@ -6621,9 +6621,9 @@
       "slug": "vex",
       "name": "Vex",
       "tier": "A",
-      "rank": 87,
-      "win_rate": 49.38,
-      "pick_rate": 2.29,
+      "rank": 85,
+      "win_rate": 49.47,
+      "pick_rate": 2.2,
       "tags": [
         "mage"
       ],
@@ -6672,8 +6672,8 @@
       "name": "Warwick",
       "tier": "A",
       "rank": 106,
-      "win_rate": 48.66,
-      "pick_rate": 2.3,
+      "win_rate": 48.67,
+      "pick_rate": 2.34,
       "tags": [
         "fighter",
         "tank"
@@ -6724,8 +6724,8 @@
       "name": "Ornn",
       "tier": "B",
       "rank": 126,
-      "win_rate": 47.69,
-      "pick_rate": 3.74,
+      "win_rate": 47.71,
+      "pick_rate": 3.72,
       "tags": [
         "tank"
       ],
@@ -6774,8 +6774,8 @@
       "name": "Lissandra",
       "tier": "A",
       "rank": 109,
-      "win_rate": 48.47,
-      "pick_rate": 2.77,
+      "win_rate": 48.43,
+      "pick_rate": 2.76,
       "tags": [
         "mage"
       ],
@@ -6824,8 +6824,8 @@
       "name": "Fiddlesticks",
       "tier": "B",
       "rank": 139,
-      "win_rate": 47.19,
-      "pick_rate": 3.7,
+      "win_rate": 47.21,
+      "pick_rate": 3.68,
       "tags": [
         "mage",
         "support"
@@ -6875,8 +6875,8 @@
       "name": "Sejuani",
       "tier": "A",
       "rank": 108,
-      "win_rate": 48.47,
-      "pick_rate": 2.84,
+      "win_rate": 48.5,
+      "pick_rate": 2.85,
       "tags": [
         "tank"
       ],
@@ -6924,9 +6924,9 @@
       "slug": "lulu",
       "name": "Lulu",
       "tier": "A",
-      "rank": 91,
-      "win_rate": 49.27,
-      "pick_rate": 1.71,
+      "rank": 90,
+      "win_rate": 49.31,
+      "pick_rate": 1.69,
       "tags": [
         "support",
         "mage"
@@ -6975,9 +6975,9 @@
       "slug": "camille",
       "name": "Camille",
       "tier": "A",
-      "rank": 112,
-      "win_rate": 48.36,
-      "pick_rate": 2.6,
+      "rank": 113,
+      "win_rate": 48.23,
+      "pick_rate": 2.66,
       "tags": [
         "fighter",
         "assassin"
@@ -7026,9 +7026,9 @@
       "slug": "kalista",
       "name": "Kalista",
       "tier": "A",
-      "rank": 105,
-      "win_rate": 48.67,
-      "pick_rate": 2.38,
+      "rank": 103,
+      "win_rate": 48.76,
+      "pick_rate": 2.36,
       "tags": [
         "marksman"
       ],
@@ -7076,8 +7076,8 @@
       "name": "Vi",
       "tier": "B",
       "rank": 143,
-      "win_rate": 47.06,
-      "pick_rate": 3.52,
+      "win_rate": 47.05,
+      "pick_rate": 3.54,
       "tags": [
         "fighter",
         "assassin"
@@ -7126,9 +7126,9 @@
       "slug": "reksai",
       "name": "Rek'Sai",
       "tier": "A",
-      "rank": 84,
-      "win_rate": 49.58,
-      "pick_rate": 0.77,
+      "rank": 87,
+      "win_rate": 49.38,
+      "pick_rate": 0.81,
       "tags": [
         "fighter",
         "tank"
@@ -7180,8 +7180,8 @@
       "name": "Locke",
       "tier": "B",
       "rank": 154,
-      "win_rate": 45.86,
-      "pick_rate": 4.32,
+      "win_rate": 45.87,
+      "pick_rate": 4.26,
       "tags": [
         "assassin",
         "mage"
@@ -7229,9 +7229,9 @@
       "slug": "renekton",
       "name": "Renekton",
       "tier": "B",
-      "rank": 156,
-      "win_rate": 45.76,
-      "pick_rate": 3.99,
+      "rank": 161,
+      "win_rate": 45.68,
+      "pick_rate": 4.06,
       "tags": [
         "fighter",
         "tank"
@@ -7282,8 +7282,8 @@
       "slug": "zoe",
       "name": "Zoe",
       "tier": "B",
-      "rank": 133,
-      "win_rate": 47.43,
+      "rank": 132,
+      "win_rate": 47.4,
       "pick_rate": 2.83,
       "tags": [
         "mage"
@@ -7331,9 +7331,9 @@
       "slug": "illaoi",
       "name": "Illaoi",
       "tier": "B",
-      "rank": 141,
-      "win_rate": 47.13,
-      "pick_rate": 3.36,
+      "rank": 140,
+      "win_rate": 47.18,
+      "pick_rate": 3.28,
       "tags": [
         "fighter",
         "tank"
@@ -7382,8 +7382,8 @@
       "name": "Gnar",
       "tier": "B",
       "rank": 152,
-      "win_rate": 46.28,
-      "pick_rate": 3.8,
+      "win_rate": 46.26,
+      "pick_rate": 3.78,
       "tags": [
         "fighter",
         "tank"
@@ -7433,8 +7433,8 @@
       "name": "Kindred",
       "tier": "B",
       "rank": 150,
-      "win_rate": 46.5,
-      "pick_rate": 3.51,
+      "win_rate": 46.53,
+      "pick_rate": 3.52,
       "tags": [
         "marksman"
       ],
@@ -7481,9 +7481,9 @@
       "slug": "diana",
       "name": "Diana",
       "tier": "B",
-      "rank": 148,
+      "rank": 147,
       "win_rate": 46.72,
-      "pick_rate": 3.41,
+      "pick_rate": 3.42,
       "tags": [
         "fighter",
         "assassin"
@@ -7530,9 +7530,9 @@
       "slug": "azir",
       "name": "Azir",
       "tier": "B",
-      "rank": 124,
-      "win_rate": 47.77,
-      "pick_rate": 2.64,
+      "rank": 125,
+      "win_rate": 47.74,
+      "pick_rate": 2.68,
       "tags": [
         "mage",
         "marksman"
@@ -7584,7 +7584,7 @@
       "tier": "B",
       "rank": 129,
       "win_rate": 47.67,
-      "pick_rate": 1.9,
+      "pick_rate": 1.87,
       "tags": [
         "fighter",
         "tank"
@@ -7633,9 +7633,9 @@
       "slug": "skarner",
       "name": "Skarner",
       "tier": "B",
-      "rank": 130,
-      "win_rate": 47.61,
-      "pick_rate": 2.33,
+      "rank": 135,
+      "win_rate": 47.37,
+      "pick_rate": 2.41,
       "tags": [
         "tank",
         "fighter"
@@ -7687,8 +7687,8 @@
       "name": "Akali",
       "tier": "C",
       "rank": 172,
-      "win_rate": 43.84,
-      "pick_rate": 3.77,
+      "win_rate": 43.86,
+      "pick_rate": 3.65,
       "tags": [
         "assassin"
       ],
@@ -7735,8 +7735,8 @@
       "name": "Naafiri",
       "tier": "C",
       "rank": 166,
-      "win_rate": 45.09,
-      "pick_rate": 3.67,
+      "win_rate": 45.08,
+      "pick_rate": 3.7,
       "tags": [
         "assassin",
         "fighter"
@@ -7784,9 +7784,9 @@
       "slug": "rakan",
       "name": "Rakan",
       "tier": "A",
-      "rank": 118,
-      "win_rate": 48.12,
-      "pick_rate": 1.12,
+      "rank": 120,
+      "win_rate": 48.05,
+      "pick_rate": 1.09,
       "tags": [
         "support"
       ],
@@ -7833,9 +7833,9 @@
       "slug": "urgot",
       "name": "Urgot",
       "tier": "B",
-      "rank": 161,
-      "win_rate": 45.7,
-      "pick_rate": 3.12,
+      "rank": 156,
+      "win_rate": 45.78,
+      "pick_rate": 3.05,
       "tags": [
         "fighter",
         "tank"
@@ -7886,8 +7886,8 @@
       "name": "Braum",
       "tier": "B",
       "rank": 122,
-      "win_rate": 47.95,
-      "pick_rate": 1.93,
+      "win_rate": 47.92,
+      "pick_rate": 1.96,
       "tags": [
         "tank",
         "support"
@@ -7936,7 +7936,7 @@
       "name": "Elise",
       "tier": "B",
       "rank": 128,
-      "win_rate": 47.7,
+      "win_rate": 47.71,
       "pick_rate": 1.25,
       "tags": [
         "assassin",
@@ -7986,9 +7986,9 @@
       "slug": "bard",
       "name": "Bard",
       "tier": "B",
-      "rank": 127,
-      "win_rate": 47.74,
-      "pick_rate": 1.04,
+      "rank": 124,
+      "win_rate": 47.79,
+      "pick_rate": 1.05,
       "tags": [
         "support",
         "mage"
@@ -8037,8 +8037,8 @@
       "name": "LeBlanc",
       "tier": "C",
       "rank": 173,
-      "win_rate": 43.65,
-      "pick_rate": 3.33,
+      "win_rate": 43.66,
+      "pick_rate": 3.3,
       "tags": [
         "assassin",
         "mage"
@@ -8087,8 +8087,8 @@
       "name": "Neeko",
       "tier": "B",
       "rank": 155,
-      "win_rate": 45.83,
-      "pick_rate": 2.63,
+      "win_rate": 45.78,
+      "pick_rate": 2.61,
       "tags": [
         "mage",
         "support"
@@ -8136,8 +8136,8 @@
       "name": "Nunu & Willump",
       "tier": "B",
       "rank": 160,
-      "win_rate": 45.72,
-      "pick_rate": 2.41,
+      "win_rate": 45.7,
+      "pick_rate": 2.42,
       "tags": [
         "tank",
         "mage"
@@ -8188,8 +8188,8 @@
       "name": "Quinn",
       "tier": "B",
       "rank": 149,
-      "win_rate": 46.62,
-      "pick_rate": 1.97,
+      "win_rate": 46.67,
+      "pick_rate": 1.98,
       "tags": [
         "marksman",
         "assassin"
@@ -8239,7 +8239,7 @@
       "name": "Akshan",
       "tier": "C",
       "rank": 168,
-      "win_rate": 44.77,
+      "win_rate": 44.8,
       "pick_rate": 2.95,
       "tags": [
         "marksman",
@@ -8287,9 +8287,9 @@
       "slug": "zeri",
       "name": "Zeri",
       "tier": "B",
-      "rank": 146,
-      "win_rate": 46.76,
-      "pick_rate": 1.96,
+      "rank": 148,
+      "win_rate": 46.73,
+      "pick_rate": 1.94,
       "tags": [
         "marksman"
       ],
@@ -8338,7 +8338,7 @@
       "tier": "B",
       "rank": 159,
       "win_rate": 45.73,
-      "pick_rate": 2.15,
+      "pick_rate": 2.11,
       "tags": [
         "mage"
       ],
@@ -8387,7 +8387,7 @@
       "name": "Rammus",
       "tier": "B",
       "rank": 151,
-      "win_rate": 46.37,
+      "win_rate": 46.31,
       "pick_rate": 1.69,
       "tags": [
         "tank"
@@ -8435,9 +8435,9 @@
       "slug": "evelynn",
       "name": "Evelynn",
       "tier": "B",
-      "rank": 147,
-      "win_rate": 46.77,
-      "pick_rate": 1.12,
+      "rank": 145,
+      "win_rate": 46.94,
+      "pick_rate": 1.08,
       "tags": [
         "assassin",
         "mage"
@@ -8486,9 +8486,9 @@
       "slug": "kennen",
       "name": "Kennen",
       "tier": "C",
-      "rank": 170,
-      "win_rate": 44.76,
-      "pick_rate": 2.24,
+      "rank": 167,
+      "win_rate": 44.82,
+      "pick_rate": 2.22,
       "tags": [
         "mage"
       ],
@@ -8536,9 +8536,9 @@
       "slug": "anivia",
       "name": "Anivia",
       "tier": "C",
-      "rank": 169,
-      "win_rate": 44.78,
-      "pick_rate": 2.24,
+      "rank": 170,
+      "win_rate": 44.75,
+      "pick_rate": 2.23,
       "tags": [
         "mage"
       ],
@@ -8585,9 +8585,9 @@
       "slug": "zac",
       "name": "Zac",
       "tier": "B",
-      "rank": 158,
-      "win_rate": 45.76,
-      "pick_rate": 1.68,
+      "rank": 157,
+      "win_rate": 45.8,
+      "pick_rate": 1.69,
       "tags": [
         "tank",
         "fighter"
@@ -8636,9 +8636,9 @@
       "slug": "ksante",
       "name": "K'Sante",
       "tier": "C",
-      "rank": 167,
-      "win_rate": 44.8,
-      "pick_rate": 2.25,
+      "rank": 169,
+      "win_rate": 44.78,
+      "pick_rate": 2.19,
       "tags": [
         "tank",
         "fighter"
@@ -8686,9 +8686,9 @@
     {
       "slug": "yorick",
       "name": "Yorick",
-      "tier": "C",
+      "tier": "B",
       "rank": 165,
-      "win_rate": 45.27,
+      "win_rate": 45.31,
       "pick_rate": 0.7,
       "tags": [
         "fighter",
