@@ -79,7 +79,8 @@ something new about them.
 - Bash runs what the runner allows: `git status`, `git diff`, `git log`, `git show`,
   `git branch`, `git switch`, `git checkout`, `git add`, `git commit`, `git restore`,
   `git rev-parse`, `git merge-base`, `git grep`, `ls`, `wc`, `jq`,
-  `python3 scripts/run_unit_tests.py`, `python3 -m unittest`, `python3 -m pytest`,
+  `python3 scripts/run_unit_tests.py`, `python3 scripts/augment_wiki_translations.py`,
+  `python3 -m unittest`, `python3 -m pytest`,
   `npx vitest run`, `npm test`, `npx eslint`, `npx tsc`. Other ways to run code are
   refused (`python3 -c ...`, a script not listed), and so is `git -C <path> ...`: this
   clone is already the working folder. One refused part refuses the whole call, so never
@@ -88,6 +89,12 @@ something new about them.
 - A refusal refuses that one call, not Bash. Run the listed part again on its own. Write
   that something could not be run only after its plain form was refused too, and then
   name the command, so Jason can decide whether the runner should allow it.
+- Stale wiki translations (a "翻譯過期" issue, or `python3 scripts/augment_wiki_translations.py status`
+  showing stale or missing): this is yours to fix (Jason, 2026-12-03). For each listed
+  augment and locale, keep the current translation and translate only what the English
+  wiki text added or changed. Write one draft per locale in the run folder (format at the
+  top of the script), run `check-draft`, then `import-draft`, and commit only
+  `data/augment-wiki-translations/`. The PR says the wording is unverified.
 - Tests: `python3 scripts/run_unit_tests.py` and single Python test modules run here.
   Run `npx vitest run <files>`, `npx eslint <paths>` or `npx tsc` only when
   `node_modules` exists (`ls node_modules`); otherwise say CI on the PR will run them.
