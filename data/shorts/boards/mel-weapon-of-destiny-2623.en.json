@@ -1,0 +1,152 @@
+{
+  "guide": "/augments/weapon-of-destiny",
+  "header": [
+    "How *Weapon of Destiny* works [[c:ml-destiny-en]]",
+    "Your first Legendary grows [[c:ml-destiny-en]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:af_heart",
+  "caption_width": 26,
+  "clip_starts": {
+    "mel-t477-495.webm": 477,
+    "mel-t1514-1528.webm": 1514,
+    "mel-t1588-1616.webm": 1588
+  },
+  "kills": {
+    "claim": "ml-kills-all",
+    "times": [
+      483.15,
+      487.99,
+      1520.23,
+      1520.37,
+      1610.58
+    ]
+  },
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "mel-t477-495.webm",
+      "from": 0.5,
+      "seconds": 3.6,
+      "say": "Your first Legendary Item becomes the Weapon of Destiny [[c:ml-destiny-en]].",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/game/assets/ux/kiwi/augments/icons/protagonistssignatureweapon_large.png",
+        "text": "1st Legendary = Weapon of Destiny [[c:ml-destiny-en]]",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "mel-t477-495.webm",
+      "from": 4.1,
+      "seconds": 5.4,
+      "say": "When a champion you damaged within the last 3 seconds dies, increase the Weapon of Destiny's stats [[c:ml-destiny-en]].",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/game/assets/ux/kiwi/augments/icons/protagonistssignatureweapon_large.png",
+        "text": "Damaged in 3s dies: stats increase [[c:ml-destiny-en]]",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "mel-t477-495.webm",
+      "from": 9.5,
+      "seconds": 1.9,
+      "zoom": {
+        "at": 0,
+        "scale": 2.0,
+        "focus": [
+          0.38,
+          0.75
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "mel-t477-495.webm",
+      "from": 11.4,
+      "seconds": 2.0,
+      "zoom": {
+        "at": 0,
+        "scale": 2.4,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "mel-t477-495.webm",
+      "from": 13.4,
+      "seconds": 3.1,
+      "say": "The Weapon of Destiny cannot be sold [[c:ml-destiny-en]]."
+    },
+    {
+      "kind": "clip",
+      "clip": "mel-t1514-1528.webm",
+      "from": 1.5,
+      "seconds": 4.3,
+      "say": "Mel's only Legendary at six twenty: Luden's Echo. Still there at twenty-five [[c:ml-first-legendary]].",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/game/assets/ux/kiwi/augments/icons/protagonistssignatureweapon_large.png",
+        "text": "Only Legendary at 6:20: Luden's Echo [[c:ml-first-legendary]]",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "mel-t1514-1528.webm",
+      "from": 5.8,
+      "seconds": 3.0,
+      "zoom": {
+        "at": 0,
+        "scale": 2.0,
+        "focus": [
+          0.52,
+          0.75
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "mel-t1514-1528.webm",
+      "from": 8.8,
+      "seconds": 2.6,
+      "zoom": {
+        "at": 0,
+        "scale": 2.4,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "mel-t1514-1528.webm",
+      "from": 11.4,
+      "seconds": 2.4,
+      "say": "Thirty-four kills, eleven assists by the end [[c:ml-game]]."
+    },
+    {
+      "kind": "clip",
+      "clip": "mel-t1588-1616.webm",
+      "from": 18.0,
+      "seconds": 4.6,
+      "say": "One last kill at twenty-six fifty, and Mel's team still loses [[c:ml-end]][[c:ml-game]]."
+    },
+    {
+      "kind": "clip",
+      "clip": "mel-t1588-1616.webm",
+      "from": 22.6,
+      "seconds": 4.0,
+      "say": "Which Legendary would you lock into Weapon of Destiny? Comment below [[c:ml-destiny-en]]."
+    }
+  ]
+}

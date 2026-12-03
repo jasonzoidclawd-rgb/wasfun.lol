@@ -3542,5 +3542,21 @@
     "source_ref": "public/data/game-tooltips/en.json (CommunityDragon 16.23) augments.MercysStrike: AttackRangeInc 300.0, ASBonus 75.0%, MaxHealthDamage 2.5% (+Heal/Shield Power), HealthPercentBase 2.5% (exact live spellName is filled in-game and not stored in the replay header).",
     "checked_at": "2026-12-02",
     "patch": "26.23"
+  },
+  {
+    "id": "ml-kills-all",
+    "text": "In game 467444033 (patch 26.23), Mel's 34 champion kills occurred at game seconds: 224.75, 308.58, 365.37, 369.58, 483.15, 487.99, 545.3, 609.19, 653.83, 756.09, 757.55, 820.18, 883.95, 884.18, 939.65, 953.81, 1005.94, 1012.39, 1071.82, 1093.67, 1147.95, 1153.1, 1220.73, 1225.61, 1292.93, 1329.52, 1336.48, 1353.92, 1428.95, 1463.76, 1520.23, 1520.37, 1596.39, 1610.58.",
+    "source_kind": "riot_game_data",
+    "source_ref": "inputs/game-467444033.json events where killer == 'Mel' (34 rows; matches players[5] Mel kills: 34)",
+    "checked_at": "2026-12-03",
+    "patch": "26.23"
+  },
+  {
+    "id": "ml-first-legendary",
+    "text": "In game 467444033 (patch 26.23), read from the replay's live data: Mel held no Legendary item at 243.0 s; at 380.1 s and 498.1 s her only Legendary item was Luden's Echo (id 6655); she still held it at 1531.0 s and 1619.1 s. Whether she bought and sold another Legendary between 243 s and 380 s is not recorded (gap), so this row does not say which item became the Weapon of Destiny.",
+    "source_kind": "riot_game_data",
+    "source_ref": "inputs/build-by-window.json (replay_follow.py state, /liveclientdata/playerlist read about 3 s after each window end): windows 210-240, 359-377, 477-495, 1514-1528, 1588-1616; item tier from public/data/items.json",
+    "checked_at": "2026-12-03",
+    "patch": "26.23"
   }
 ]
