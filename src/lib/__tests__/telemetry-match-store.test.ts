@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test, vi } from "vitest";
 import type { SafeMatchExport } from "../contracts/telemetry";
-import { drainStoredBatches, type DrainDeps } from "../telemetry/drain";
+import { DRAIN_RETRY_AFTER_MS, drainStoredBatches, type DrainDeps } from "../telemetry/drain";
 import { toStoreRows, type StoreRows } from "../telemetry/store-rows";
 
 const GAME_HASH = "ab12cd34".repeat(8);
@@ -224,7 +224,7 @@ function deps(overrides: Partial<DrainDeps> = {}): DrainDeps & { stored: StoreRo
   return {
     stored,
     marks,
-    listStoredBatches: vi.fn(async () => [{ id: BATCH_ID, r2Key: "batches/d/1.json" }]),
+    listStoredBatches: vi.fn(async () => [{ id: BATCH_ID, r2Key: "batches/d/1.json", createdAt: "2026-12-01T00:00:00Z" }]),
     readBatch: vi.fn(async () => JSON.stringify([match()])),
     storeRows: vi.fn(async (rows: StoreRows) => {
       stored.push(rows);
@@ -268,7 +268,12 @@ describe("drainStoredBatches", () => {
         throw new Error("R2 get failed: 503");
       }),
     });
-    expect(await drainStoredBatches(down)).toEqual({ processed: 0, quarantined: 0, failed: 1 });
+    expect(await drainStoredBatches(down)).toEqual({
+      processed: 0,
+      quarantined: 0,
+      failed: 1,
+      firstError: "R2 get failed: 503",
+    });
     expect(down.marks).toEqual([]);
 
     const refused = deps({
@@ -276,15 +281,63 @@ describe("drainStoredBatches", () => {
         throw new Error("insert failed");
       }),
     });
-    expect(await drainStoredBatches(refused)).toEqual({ processed: 0, quarantined: 0, failed: 1 });
+    expect(await drainStoredBatches(refused)).toEqual({
+      processed: 0,
+      quarantined: 0,
+      failed: 1,
+      firstError: "insert failed",
+    });
     expect(refused.marks).toEqual([]);
+  });
+
+  test("a failure says why, so the log is more than a count", async () => {
+    const d = deps({
+      storeRows: vi.fn(async () => {
+        throw new Error(`telemetry_participants write failed: Could not find the 'double_kills' column ${"x".repeat(500)}`);
+      }),
+    });
+    const result = await drainStoredBatches(d);
+    expect(result.firstError).toMatch(/^telemetry_participants write failed: Could not find the 'double_kills' column/);
+    expect(result.firstError!.length).toBeLessThanOrEqual(200);
+  });
+
+  test("batches that keep failing do not hold up the ones behind them", async () => {
+    // Four stored batches, oldest first; the two oldest fail on every try (2026-12-01: a missing column).
+    const table = ["old-1", "old-2", "new-1", "new-2"].map((id, i) => ({
+      id,
+      r2Key: `batches/d/${id}.json`,
+      createdAt: `2026-12-01T00:00:0${i}Z`,
+    }));
+    const d = deps({
+      listStoredBatches: vi.fn(async (limit: number, after?: string) =>
+        table.filter((b) => after === undefined || b.createdAt > after).slice(0, limit),
+      ),
+      storeRows: vi.fn(async (rows: StoreRows) => {
+        if (rows.matches[0].batch_id.startsWith("old")) throw new Error("telemetry_participants write failed");
+      }),
+      markBatch: vi.fn(async (id: string) => {
+        table.splice(
+          table.findIndex((b) => b.id === id),
+          1,
+        );
+      }),
+    });
+    const failedAt = new Map<string, number>();
+    const start = Date.parse("2026-12-01T01:00:00Z");
+
+    expect(await drainStoredBatches(d, 2, failedAt, start)).toMatchObject({ processed: 0, failed: 2 });
+    // The next run steps past the two that just failed.
+    expect(await drainStoredBatches(d, 2, failedAt, start + 60_000)).toMatchObject({ processed: 2, failed: 0 });
+    expect(table.map((b) => b.id)).toEqual(["old-1", "old-2"]);
+    // An hour later they are tried again, so a fix (such as a migration) reaches them without a restart.
+    expect(await drainStoredBatches(d, 2, failedAt, start + DRAIN_RETRY_AFTER_MS)).toMatchObject({ failed: 2 });
   });
 
   test("one bad batch does not stop the ones after it", async () => {
     const d = deps({
       listStoredBatches: vi.fn(async () => [
-        { id: "bad", r2Key: "batches/d/0.json" },
-        { id: BATCH_ID, r2Key: "batches/d/1.json" },
+        { id: "bad", r2Key: "batches/d/0.json", createdAt: "2026-12-01T00:00:00Z" },
+        { id: BATCH_ID, r2Key: "batches/d/1.json", createdAt: "2026-12-01T00:00:01Z" },
       ]),
       readBatch: vi.fn(async (key: string) => (key.endsWith("0.json") ? null : JSON.stringify([match()]))),
     });

@@ -7,16 +7,17 @@ export function createDrainDeps(): DrainDeps {
   const r2 = createR2Storage();
 
   return {
-    listStoredBatches: async (limit) => {
+    listStoredBatches: async (limit, after) => {
       const service = createServiceClient();
-      const { data, error } = await service
-        .from("telemetry_batches")
-        .select("id,r2_key")
-        .eq("status", "stored")
-        .order("created_at", { ascending: true })
-        .limit(limit);
+      let query = service.from("telemetry_batches").select("id,r2_key,created_at").eq("status", "stored");
+      if (after !== undefined) query = query.gt("created_at", after);
+      const { data, error } = await query.order("created_at", { ascending: true }).limit(limit);
       if (error) throw new Error(`stored batches lookup failed: ${error.message}`);
-      return (data ?? []).map((row) => ({ id: row.id as string, r2Key: row.r2_key as string }));
+      return (data ?? []).map((row) => ({
+        id: row.id as string,
+        r2Key: row.r2_key as string,
+        createdAt: row.created_at as string,
+      }));
     },
 
     readBatch: (r2Key) => r2.get(r2Key),
