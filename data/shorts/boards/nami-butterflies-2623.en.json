@@ -1,0 +1,118 @@
+{
+  "header": [
+    "Nami *28 kills* [[c:na-game]]",
+    "Enchanting Butterflies + Mercy's Strike [[c:na-butterflies-en]] [[c:na-mercy-en]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:am_fenrir",
+  "rate": "+10%",
+  "guide": "/augments/enchanting-butterflies",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "caption_width": 40,
+  "clip_starts": {
+    "clips/na-t671-709.webm": 671.0,
+    "clips/na-t1486-1524.webm": 1486.0
+  },
+  "kills": {
+    "claim": "na-footage",
+    "times": [
+      677.3,
+      683.4,
+      686.7,
+      691.6
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/na-t671-709.webm",
+      "from": 3.0,
+      "seconds": 4.5,
+      "say": "Support Nami, twenty-eight kills, most in the lobby. [[c:na-game]]",
+      "sub": "Support *28 kills* | *Most in lobby* [[c:na-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/na-t671-709.webm",
+      "from": 7.5,
+      "seconds": 5.2,
+      "say": "Enchanting Butterflies: healing allies gathers butterflies; at seven, damaging an enemy fires all of them. [[c:na-butterflies-en]]",
+      "sub": "*Enchanting Butterflies*: gather *7* -> fire all [[c:na-butterflies-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/na-t671-709.webm",
+      "from": 12.7,
+      "seconds": 2.8,
+      "zoom": {
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ],
+        "at": 1.0
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/na-t671-709.webm",
+      "from": 15.5,
+      "seconds": 5.8,
+      "say": "Mercy's Strike: after healing an ally, the next attack gets three hundred bonus range and seventy-five percent attack speed. [[c:na-mercy-en]]",
+      "sub": "*Mercy's Strike*: *+300* range, *+75%* AS [[c:na-mercy-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/na-t671-709.webm",
+      "from": 21.3,
+      "seconds": 2.7,
+      "zoom": {
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ],
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/na-t671-709.webm",
+      "from": 24.0,
+      "seconds": 3.5,
+      "say": "Plus extra max Health magic damage on hit. [[c:na-mercy-en]]",
+      "sub": "+ *max Health* magic damage [[c:na-mercy-en]]"
+    },
+    {
+      "kind": "cards",
+      "tag": "Redrawn from Riot's game files",
+      "cards": [
+        {
+          "image": "img/enchantedbuttery_large.png",
+          "rarity": "gold",
+          "name": "Enchanting Butterflies",
+          "text": "Healing or Shielding allies gathers Butterflies. After collecting 7, damaging an enemy champion fires all of them for 50–100 (+10% AP) (+1% bonus Health) Magic damage (75% on repeat hits). [[c:na-butterflies-en]]",
+          "tags": [
+            "Damage"
+          ]
+        }
+      ],
+      "transition": "zoom",
+      "say": "Thirty-eight thousand healing on allies, versus under six thousand for second place. [[c:na-heal]]",
+      "sub": "Ally healing *38,170* | Second place *5,915* [[c:na-heal]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/na-t1486-1524.webm",
+      "from": 32.0,
+      "seconds": 5.8,
+      "transition": "whip",
+      "say": "Nexus down. With Enchanting Butterflies on Nami, what item do you buy first?",
+      "sub": "First item on *Butterflies* Nami?"
+    }
+  ]
+}

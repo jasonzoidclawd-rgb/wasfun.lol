@@ -1,0 +1,519 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-02",
+  "note": "Upload and performance log for the 26.23 Shorts batch. Status is one of: board_ready, rendered, uploaded, dropped. Metrics stay null until filled in from YouTube Studio.",
+  "entries": [
+    {
+      "board": "boards/ezreal-30-kills-2623.en.json",
+      "locale": "en",
+      "game_id": "467198836",
+      "status": "uploaded",
+      "channel": "WASFUN English",
+      "uploaded_at": "2026-11-30",
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "Uploaded 2026-11-30 per taste.md; fill in URL and YouTube Studio metrics."
+    },
+    {
+      "board": "boards/nami-butterflies-2623.zh-TW.json",
+      "locale": "zh-TW",
+      "game_id": "467132901",
+      "status": "uploaded",
+      "channel": null,
+      "uploaded_at": "2026-11-30",
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "Uploaded by 2026-11-30 per taste.md (triggered Shorts safe-area layout fix); fill in URL and metrics."
+    },
+    {
+      "board": "boards/ezreal-bouncing-bees-2623.en.json",
+      "locale": "en",
+      "game_id": "467198836",
+      "status": "dropped",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "Not uploaded per owner 2026-11-30 (taste.md): English channel kept ezreal-30-kills-2623.en."
+    },
+    {
+      "board": "boards/jhin-4396-crit-2623.en.json",
+      "locale": "en",
+      "game_id": "465716874",
+      "status": "dropped",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "Dropped by owner 2026-12-02: weak pick from the start (4,396 crit never shown on screen, standard crit build, 21/29 loss)."
+    },
+    {
+      "board": "boards/jhin-4396-crit-30s-2623.en.json",
+      "locale": "en",
+      "game_id": "465716874",
+      "status": "dropped",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "Dropped by owner 2026-12-02 alongside jhin-4396-crit-2623.en."
+    },
+    {
+      "board": "boards/jhin-4396-crit-short-2623.en.json",
+      "locale": "en",
+      "game_id": "465716874",
+      "status": "dropped",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "Dropped by owner 2026-12-02 alongside jhin-4396-crit-2623.en."
+    },
+    {
+      "board": "boards/ezreal-bouncing-bees-2623.zh-TW.json",
+      "locale": "zh-TW",
+      "game_id": "467198836",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "142 s+ long board ready (2b1cf15, 0 FAIL / 0 WARN); pending zh_TW re-record (or reuse en_US clips), render and upload on Mac mini."
+    },
+    {
+      "board": "boards/ezreal-bouncing-bees-short-2623.zh-TW.json",
+      "locale": "zh-TW",
+      "game_id": "467198836",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "~33 s short cut (3 clips only: 1072-1110, 1180-1218, 1200-1237); pending render and upload on Mac mini."
+    },
+    {
+      "board": "boards/gangplank-home-office-2623.zh-TW.json",
+      "locale": "zh-TW",
+      "game_id": "466030768",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": ""
+    },
+    {
+      "board": "boards/gangplank-home-office-short-2623.zh-TW.json",
+      "locale": "zh-TW",
+      "game_id": "466030768",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": ""
+    },
+    {
+      "board": "boards/gangplank-home-office-2623.en.json",
+      "locale": "en",
+      "game_id": "466030768",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "EN board ready; render on Mac mini (re-record with --locale en_US if English kill banners desired)."
+    },
+    {
+      "board": "boards/gangplank-home-office-short-2623.en.json",
+      "locale": "en",
+      "game_id": "466030768",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "EN short board ready; render on Mac mini."
+    },
+    {
+      "board": "boards/kindred-bees-penta-2623.zh-TW.json",
+      "locale": "zh-TW",
+      "game_id": "466870071",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": ""
+    },
+    {
+      "board": "boards/kindred-bees-penta-2623.en.json",
+      "locale": "en",
+      "game_id": "466870071",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "EN board ready; render on Mac mini."
+    },
+    {
+      "board": "boards/nami-butterflies-2623.en.json",
+      "locale": "en",
+      "game_id": "467132901",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "EN board ready; render on Mac mini."
+    },
+    {
+      "board": "boards/giant-swain-2623.zh-TW.json",
+      "locale": "zh-TW",
+      "game_id": "467440521",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": ""
+    },
+    {
+      "board": "boards/giant-swain-2623.en.json",
+      "locale": "en",
+      "game_id": "467440521",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": ""
+    },
+    {
+      "board": "boards/giant-swain-30s-2623.zh-TW.json",
+      "locale": "zh-TW",
+      "game_id": "467440521",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "30 s cut for comparison with giant-swain-2623.zh-TW."
+    },
+    {
+      "board": "boards/giant-swain-30s-2623.en.json",
+      "locale": "en",
+      "game_id": "467440521",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "30 s cut for comparison with giant-swain-2623.en."
+    },
+    {
+      "board": "boards/giant-nautilus-2623.zh-TW.json",
+      "locale": "zh-TW",
+      "game_id": "467452130",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": ""
+    },
+    {
+      "board": "boards/giant-nautilus-2623.en.json",
+      "locale": "en",
+      "game_id": "467452130",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": ""
+    },
+    {
+      "board": "boards/mel-34-kills-2623.zh-TW.json",
+      "locale": "zh-TW",
+      "game_id": "467444033",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": ""
+    },
+    {
+      "board": "boards/mel-34-kills-2623.en.json",
+      "locale": "en",
+      "game_id": "467444033",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": ""
+    },
+    {
+      "board": "boards/skarner-main-tank-2623.zh-TW.json",
+      "locale": "zh-TW",
+      "game_id": "467452130",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": ""
+    },
+    {
+      "board": "boards/skarner-main-tank-2623.en.json",
+      "locale": "en",
+      "game_id": "467452130",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": ""
+    },
+    {
+      "board": "boards/seraphine-59-assists-2623.zh-TW.json",
+      "locale": "zh-TW",
+      "game_id": "466513477",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": ""
+    },
+    {
+      "board": "boards/seraphine-59-assists-2623.en.json",
+      "locale": "en",
+      "game_id": "466513477",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "EN board ready; render on Mac mini."
+    },
+    {
+      "board": "boards/aurelion-sol-shrink-2623.zh-TW.json",
+      "locale": "zh-TW",
+      "game_id": "464663233",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": ""
+    },
+    {
+      "board": "boards/aurelion-sol-shrink-2623.en.json",
+      "locale": "en",
+      "game_id": "464663233",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "EN board ready; render on Mac mini."
+    },
+    {
+      "board": "boards/viktor-23-kills-2623.zh-TW.json",
+      "locale": "zh-TW",
+      "game_id": "464558793",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": ""
+    },
+    {
+      "board": "boards/viktor-23-kills-2623.en.json",
+      "locale": "en",
+      "game_id": "464558793",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "EN board ready; render on Mac mini."
+    },
+    {
+      "board": "data-cards/shaco-ad-vs-ap-2623.json",
+      "locale": "zh-TW",
+      "game_id": null,
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "Data short rendered via scripts/shorts_data_card.py."
+    }
+  ]
+}

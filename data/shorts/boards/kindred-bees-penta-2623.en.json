@@ -1,0 +1,110 @@
+{
+  "header": [
+    "Kindred *Pentakill* [[c:kd-kills]]",
+    "BEES!!! [[c:kd-bees-en]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:am_fenrir",
+  "rate": "+10%",
+  "guide": "/augments/bees",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "caption_width": 40,
+  "clip_starts": {
+    "clips/kd-t522-560.webm": 522.0
+  },
+  "kills": {
+    "claim": "kd-footage",
+    "times": [
+      530.22,
+      532.77,
+      534.74,
+      539.22,
+      543.77
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/kd-t522-560.webm",
+      "from": 5.0,
+      "seconds": 5.5,
+      "say": "Thirty-kill Kindred, wiping all five enemies in under fourteen seconds. [[c:kd-game]] [[c:kd-kills]]",
+      "sub": "*30 kills*, *pentakill* in under *14 s* [[c:kd-game]] [[c:kd-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/kd-t522-560.webm",
+      "from": 10.5,
+      "seconds": 5.5,
+      "say": "With BEES: hitting a champion with an ability throws an exploding beehive that slows by twenty percent. [[c:kd-bees-en]]",
+      "sub": "*BEES!!!*: ability hit throws a *beehive* (*20%* slow) [[c:kd-bees-en]]",
+      "graphic": {
+        "image": "img/bees_large.png",
+        "text": "Ability hit -> exploding beehive [[c:kd-bees-en]]",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/kd-t522-560.webm",
+      "from": 16.0,
+      "seconds": 4.5,
+      "say": "The bees also apply On-Hit effects at forty percent effectiveness. [[c:kd-bees-en]]",
+      "sub": "Bees apply *40%* On-Hit effects [[c:kd-bees-en]]",
+      "zoom": {
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ],
+        "at": 3.0
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/kd-t522-560.webm",
+      "from": 20.5,
+      "seconds": 7.0,
+      "zoom": {
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ],
+        "at": 4.0
+      }
+    },
+    {
+      "kind": "cards",
+      "tag": "Redrawn from Riot's game files",
+      "cards": [
+        {
+          "image": "img/bees_large.png",
+          "rarity": "gold",
+          "name": "BEES!!!",
+          "text": "Every 15–10 s, your next Ability hit throws a beehive that explodes, Slowing nearby enemies by 20% and dealing magic damage over 2 s. Bees apply On-Hit effects at 40% effectiveness. [[c:kd-bees-en]]",
+          "tags": [
+            "Utility",
+            "Damage"
+          ]
+        }
+      ],
+      "transition": "zoom",
+      "say": "Thirty kills, most in the lobby; second place finished with seventeen. [[c:kd-game]]",
+      "sub": "*30 kills* | Second place: *17* [[c:kd-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/kd-t522-560.webm",
+      "from": 27.5,
+      "seconds": 5.0,
+      "transition": "whip",
+      "say": "Would you take BEES on Kindred? Tell me in the comments.",
+      "sub": "Would you take *BEES!!!* on Kindred?"
+    }
+  ]
+}
