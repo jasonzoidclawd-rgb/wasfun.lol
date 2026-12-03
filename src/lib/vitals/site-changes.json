@@ -53,6 +53,18 @@
       "addresses": [
         "next_page"
       ]
+    },
+    {
+      "id": "playstyles public",
+      "shipped": "2026-12-03",
+      "live": "2026-12-04",
+      "what": "Champion pages: ungate the 65 verified zh-TW playstyle guides on static champion pages so Googlebot and cold visitors can read them without signing in",
+      "template": "champion",
+      "metrics": [
+        "scroll",
+        "engaged_seconds",
+        "next_page"
+      ]
     }
   ]
 }

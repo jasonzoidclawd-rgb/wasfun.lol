@@ -159,9 +159,11 @@ export async function loadPlaystyles(slug: string, locale: string, currentPatch:
 }
 
 /**
- * Who sees the section: a signed-in visitor on the page rendered with their
- * session gets the routes; everyone else, and every static render, gets the
- * closed card (no counts, no points in the HTML).
+ * Who sees the section: public on both static and session renders (owner
+ * decision 2026-12-03) so Googlebot and cold visitors can read the verified
+ * playstyle guides; augment lists inside still obey WASFUN_AUGMENT_STATS.
  */
-export const playstyleAccess = (a: { session: boolean; isAuthenticated: boolean }): "full" | "gate" =>
-  a.session && a.isAuthenticated ? "full" : "gate";
+export const playstyleAccess = (_a: { session: boolean; isAuthenticated: boolean }): "full" | "gate" => {
+  void _a;
+  return "full";
+};

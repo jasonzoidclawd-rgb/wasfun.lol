@@ -232,7 +232,7 @@ export const PLAYSTYLES_BATCH_3: Record<string, Record<number, Partial<Record<Lo
             basis: [{ item: "6672", fragment: "每三下普攻額外造成物理傷害命中效果，傷害量會根據目標已損失的生命增加。" }],
           },
           {
-            text: "任何被卡特蓮娜傷害過的英雄在近期內死亡，她剩下的技能冷卻時間會顯著地減少。",
+            text: "任何被卡特蓮娜傷害過的英雄在近期內死亡，她剩下的技能冷卻時間會減少。",
             basis: [{ ability: "passive", fragment: "任何被卡特蓮娜傷害過的英雄在近期內死亡，她剩下的技能冷卻時間會顯著地減少" }],
           },
           {

@@ -205,15 +205,14 @@ describe("champion playstyles: when the section shows", () => {
     expect(PLAYSTYLE_SNAPSHOT_PATCH === patch || patch > PLAYSTYLE_SNAPSHOT_PATCH).toBe(true);
   });
 
-  test("only a signed-in visitor on the session-rendered page gets the routes; everything else gets the closed card", () => {
+  test("the playstyle section is public on both static and session renders (owner decision 2026-12-03)", () => {
     expect(playstyleAccess({ session: true, isAuthenticated: true })).toBe("full");
-    expect(playstyleAccess({ session: true, isAuthenticated: false })).toBe("gate");
-    // the static page never reads the session, so it never carries the routes
-    expect(playstyleAccess({ session: false, isAuthenticated: true })).toBe("gate");
-    expect(playstyleAccess({ session: false, isAuthenticated: false })).toBe("gate");
+    expect(playstyleAccess({ session: true, isAuthenticated: false })).toBe("full");
+    expect(playstyleAccess({ session: false, isAuthenticated: true })).toBe("full");
+    expect(playstyleAccess({ session: false, isAuthenticated: false })).toBe("full");
   });
 
-  test("the page renders the section only through the access check, and the gate card carries no counts", () => {
+  test("the page renders the section through the access check, and the gate card carries no counts", () => {
     const page = readFileSync(path.join(ROOT, "src/app/[locale]/champions/[slug]/champion-detail.tsx"), "utf8");
     expect(page).toMatch(/playstyleAccess\(\{ session: !!session, isAuthenticated \}\) === "full"/);
     expect(page).toContain('signInNextPath={`/champions/${slug}/pool`}');
