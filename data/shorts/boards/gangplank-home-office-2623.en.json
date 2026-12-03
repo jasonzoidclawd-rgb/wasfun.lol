@@ -1,0 +1,469 @@
+{
+  "header": [
+    "Gangplank takes",
+    "Jeweled Gauntlet [[c:gp35-augments-en]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:am_fenrir",
+  "rate": "+10%",
+  "guide": "/augments/jeweled-gauntlet",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "caption_width": 40,
+  "clip_starts": {
+    "clips/gp-home-t1326-1344.webm": 1326.6,
+    "clips/gp-victims-t1326-1344.webm": 1326.3,
+    "clips/gp-t87-104.webm": 87.6,
+    "clips/gp-t326-340.webm": 326.5,
+    "clips/gp-t617-630.webm": 617.0,
+    "clips/gp-t672-688.webm": 672.0,
+    "clips/gp-t752-769.webm": 752.0,
+    "clips/gp-t823-843.webm": 823.5,
+    "clips/gp-t993-1008.webm": 993.5,
+    "clips/gp-home-t1028-1040.webm": 1028.0,
+    "clips/gp-victims-t1028-1040.webm": 1027.85,
+    "clips/gp-t1028-1044.webm": 1028.0,
+    "clips/gp-t1204-1221.webm": 1204.8,
+    "clips/gp-t1237-1260.webm": 1237.8,
+    "clips/gp-t1338-1362.webm": 1338.0
+  },
+  "kills": {
+    "claim": "gp35-kills",
+    "times": [
+      93.592,
+      97.167,
+      270.156,
+      331.376,
+      333.817,
+      385.656,
+      403.007,
+      443.143,
+      454.025,
+      541.39,
+      621.434,
+      623.04,
+      660.65,
+      676.595,
+      681.942,
+      757.958,
+      757.958,
+      761.972,
+      828.031,
+      837.088,
+      914.807,
+      953.847,
+      998.194,
+      1001.772,
+      1035.562,
+      1150.297,
+      1210.838,
+      1212.475,
+      1214.384,
+      1224.611,
+      1243.838,
+      1252.993,
+      1332.573,
+      1335.715,
+      1336.216
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/gp-home-t1326-1344.webm",
+      "from": 2.0,
+      "seconds": 2.5,
+      "say": "Gangplank is standing in his own fountain. [[c:gp35-footage]]",
+      "sub": "Standing in *fountain* [[c:gp35-footage]]",
+      "zoom": {
+        "at": 0.6,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.32
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-victims-t1326-1344.webm",
+      "from": 4.8,
+      "seconds": 3.0,
+      "say": "Over eleven thousand units away, an enemy drops. [[c:gp35-home]] [[c:gp35-footage]]",
+      "sub": "*11,000+* units away: *first kill* [[c:gp35-home]] [[c:gp35-footage]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-home-t1326-1344.webm",
+      "from": 7.5,
+      "seconds": 1.1,
+      "sub": "Still in *fountain* [[c:gp35-footage]]",
+      "zoom": {
+        "at": 0.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.32
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-victims-t1326-1344.webm",
+      "from": 8.9,
+      "seconds": 3.0,
+      "say": "Double kill. [[c:gp35-footage]]",
+      "sub": "*Double kill* [[c:gp35-footage]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-home-t1326-1344.webm",
+      "from": 11.6,
+      "seconds": 3.9,
+      "say": "Triple kill, still in the fountain. [[c:gp35-footage]]",
+      "sub": "*Triple kill*, still in *fountain* [[c:gp35-footage]]",
+      "zoom": {
+        "at": 0.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.32
+        ]
+      }
+    },
+    {
+      "kind": "cards",
+      "tag": "Redrawn from Riot's game files",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/jeweledgauntlet_large.png",
+          "rarity": "prismatic",
+          "name": "Jeweled Gauntlet",
+          "text": "Your Abilities can Critically Strike for 45% increased damage. Gain 25% (+4.5% per 100 AP) Crit Chance. [[c:gp35-augments-en]]",
+          "tags": [
+            "Crit"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_gold.png",
+          "rarity": "gold",
+          "name": "Jeweled Bracelet",
+          "text": "One named ability can Critically Strike for 45% increased damage. Gain 25% Critical Strike Chance. [[c:gp35-augments-en]]",
+          "tags": [
+            "Crit"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/bigshot_large.png",
+          "rarity": "prismatic",
+          "name": "Big Shot",
+          "text": "Gain 35% Critical Strike Damage and 25% bonus Attack Damage. 75% of Attack Speed converts into Critical Strike Damage. [[c:gp35-augments-en]]",
+          "tags": [
+            "Crit"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/upgradeie_large.png",
+          "rarity": "gold",
+          "name": "Upgrade Infinity Edge",
+          "text": "Gain 500 Gold. With Infinity Edge, Critical Strikes deal random bonus Critical Strike Damage up to 50% of Crit Chance. [[c:gp35-augments-en]]",
+          "tags": [
+            "Crit"
+          ]
+        }
+      ],
+      "reveal": 0,
+      "say": "Rewind. All four augments stack crit, starting with Jeweled Gauntlet so abilities can crit. [[c:gp35-augments-en]]",
+      "sub": "*Jeweled Gauntlet*: abilities can *crit* [[c:gp35-augments-en]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t87-104.webm",
+      "from": 2.5,
+      "seconds": 6.0,
+      "transition": "whip",
+      "say": "Minute and a half in, first kill. [[c:gp35-running]]",
+      "sub": "1:33: kill *1* [[c:gp35-running]]",
+      "zoom": {
+        "at": 5.0,
+        "scale": 2.2,
+        "focus": [
+          0.5,
+          0.21
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t87-104.webm",
+      "from": 8.5,
+      "seconds": 6.5,
+      "sub": "*Double kill*: kill *2* [[c:gp35-running]]",
+      "zoom": {
+        "at": 2.0,
+        "scale": 2.2,
+        "focus": [
+          0.5,
+          0.21
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t326-340.webm",
+      "from": 1.5,
+      "seconds": 11.0,
+      "transition": "whip",
+      "say": "Five thirty: another double kill, then down three seconds later. Seven deaths all game. [[c:gp35-running]] [[c:gp35-deaths]]",
+      "sub": "5:31 *double kill*, *7* deaths all game [[c:gp35-running]] [[c:gp35-deaths]]",
+      "zoom": {
+        "at": 2.4,
+        "scale": 2.2,
+        "focus": [
+          0.5,
+          0.21
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t617-630.webm",
+      "from": 1.0,
+      "seconds": 11.0,
+      "transition": "whip",
+      "say": "Cannon Barrage fires twelve waves of cannonballs anywhere on the map over eight seconds. [[c:gp35-r-en]]",
+      "sub": "*Cannon Barrage*: *12 waves* anywhere on the map [[c:gp35-r-en]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/gangplank/hud/icons2d/gangplank_r.png",
+        "text": "12 waves over 8 s, anywhere on map [[c:gp35-r-en]]",
+        "at": 0.4
+      },
+      "zoom": {
+        "at": 2.9,
+        "scale": 2.2,
+        "focus": [
+          0.5,
+          0.21
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t672-688.webm",
+      "from": 1.0,
+      "seconds": 14.5,
+      "transition": "whip",
+      "say": "Fifteen ultimates cast across the whole match. [[c:gp35-game]]",
+      "sub": "11:17 *double kill* | *15* ult casts [[c:gp35-running]] [[c:gp35-game]]",
+      "zoom": {
+        "at": 3.4,
+        "scale": 2.2,
+        "focus": [
+          0.5,
+          0.21
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t752-769.webm",
+      "from": 2.5,
+      "seconds": 15.0,
+      "transition": "whip",
+      "say": "Twelve thirty-eight: triple kill, ace. [[c:gp35-running]] [[c:gp35-footage]]",
+      "sub": "*Triple kill*: kill *18*, *Ace* [[c:gp35-running]] [[c:gp35-footage]]",
+      "zoom": {
+        "at": 4.0,
+        "scale": 2.2,
+        "focus": [
+          0.5,
+          0.21
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t823-843.webm",
+      "from": 1.0,
+      "seconds": 18.0,
+      "transition": "whip",
+      "say": "Minute thirteen: double kill, up to twenty. [[c:gp35-running]]",
+      "sub": "13:48 *double kill*: kills *19-20* [[c:gp35-running]]",
+      "zoom": {
+        "at": 4.4,
+        "scale": 2.2,
+        "focus": [
+          0.5,
+          0.21
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t993-1008.webm",
+      "from": 1.0,
+      "seconds": 13.0,
+      "transition": "whip",
+      "say": "Sixteen thirty-eight: another double kill. [[c:gp35-running]]",
+      "sub": "16:38 *double kill*: kills *23-24* [[c:gp35-running]]",
+      "zoom": {
+        "at": 2.9,
+        "scale": 2.2,
+        "focus": [
+          0.5,
+          0.21
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-home-t1028-1040.webm",
+      "from": 4.0,
+      "seconds": 3.0,
+      "transition": "whip",
+      "say": "Minute seventeen: back in the fountain again. [[c:gp35-running]] [[c:gp35-footage]]",
+      "sub": "17:16: standing in *fountain* [[c:gp35-running]] [[c:gp35-footage]]",
+      "zoom": {
+        "at": 1.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.32
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-victims-t1028-1040.webm",
+      "from": 7.15,
+      "seconds": 2.5,
+      "say": "Kill twenty-five from nearly fifteen thousand units away. [[c:gp35-running]] [[c:gp35-home]] [[c:gp35-footage]]",
+      "sub": "Kill *25*: *14,894* units away [[c:gp35-running]] [[c:gp35-home]]",
+      "zoom": {
+        "at": 0.0,
+        "scale": 1.5,
+        "focus": [
+          0.5,
+          0.32
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-home-t1028-1040.webm",
+      "from": 9.5,
+      "seconds": 2.0,
+      "sub": "Still in *fountain* [[c:gp35-footage]]",
+      "zoom": {
+        "at": 0.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.32
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t1028-1044.webm",
+      "from": 8.0,
+      "seconds": 8.0,
+      "say": "The build: Malignance adds twenty Ultimate Haste, and Axiom Arc refunds Ultimate cooldown on takedowns. [[c:gp35-build-en]]",
+      "sub": "*Malignance* +20 Ult Haste, *Axiom Arc* refunds Ult CD [[c:gp35-build-en]]",
+      "build": {
+        "title": "Final build [[c:gp35-build-en]]",
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3031_marksman_t3_infinityedge.png",
+            "name": "Infinity Edge"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6697_hubris.png",
+            "name": "Hubris"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3118_malignance.png",
+            "name": "Malignance"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3508_marksman_t3_essencereaver.png",
+            "name": "Essence Reaver"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6676_marksman_t3_thecollector.png",
+            "name": "The Collector"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6696_axiomarc.png",
+            "name": "Axiom Arc"
+          }
+        ],
+        "at": 0.3
+      },
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t1204-1221.webm",
+      "from": 2.5,
+      "seconds": 14.5,
+      "transition": "whip",
+      "say": "Minute twenty: triple kill, up to twenty-nine. [[c:gp35-running]] [[c:gp35-footage]]",
+      "sub": "20:11 *triple kill*: kills *27-29* [[c:gp35-running]] [[c:gp35-footage]]",
+      "zoom": {
+        "at": 6.0,
+        "scale": 2.2,
+        "focus": [
+          0.5,
+          0.21
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t1237-1260.webm",
+      "from": 2.5,
+      "seconds": 6.5,
+      "transition": "whip",
+      "say": "Unstoppable. [[c:gp35-footage]]",
+      "sub": "*Unstoppable* [[c:gp35-footage]]",
+      "zoom": {
+        "at": 3.5,
+        "scale": 2.2,
+        "focus": [
+          0.5,
+          0.21
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t1237-1260.webm",
+      "from": 9.0,
+      "seconds": 12.0,
+      "say": "Double kill, thirty-two. [[c:gp35-running]]",
+      "sub": "*Double kill*: kills *31-32* [[c:gp35-running]]",
+      "zoom": {
+        "at": 6.0,
+        "scale": 2.2,
+        "focus": [
+          0.5,
+          0.21
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/gp-t1338-1362.webm",
+      "from": 12.0,
+      "seconds": 11.0,
+      "transition": "whip",
+      "say": "Nexus down. Thirty-five kills, the last three from the fountain. With Jeweled Gauntlet on Gangplank, would you ult from base all game? [[c:gp35-game]] [[c:gp35-footage]] [[c:gp35-augments-en]]",
+      "sub": "*35 kills*, last 3 from *fountain*. Would you? [[c:gp35-game]] [[c:gp35-footage]]"
+    }
+  ]
+}

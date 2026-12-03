@@ -1,0 +1,181 @@
+{
+  "header": [
+    "*26 kills* in 18 minutes [[c:as-game]]",
+    "Shrink Engine + Infinite Recursion + Magic Missile [[c:as-shrink-en]] [[c:sr-recursion-en]] [[c:as-missile-en]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:am_fenrir",
+  "rate": "+10%",
+  "guide": "/augments/shrink-engine",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "caption_width": 40,
+  "clip_starts": {
+    "clips/as-t367-391.webm": 367.0,
+    "clips/as-t478-506.webm": 478.0,
+    "clips/as-t910-922.webm": 910.0,
+    "clips/as-t973-984.webm": 973.0
+  },
+  "kills": {
+    "claim": "as-kills",
+    "times": [
+      191.4,
+      338.2,
+      373.7,
+      381.0,
+      383.7,
+      414.2,
+      435.2,
+      485.8,
+      489.1,
+      498.4,
+      541.9,
+      594.6,
+      631.8,
+      657.1,
+      684.3,
+      811.7,
+      892.2,
+      914.4,
+      916.6,
+      976.8,
+      978.8,
+      999.0,
+      1026.3,
+      1042.6,
+      1071.2,
+      1086.4
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/as-t367-391.webm",
+      "from": 3.5,
+      "seconds": 6.0,
+      "say": "Eighteen minutes, twenty-six kills, and the highest champion damage in the lobby. [[c:as-game]]",
+      "sub": "*26 kills* | *Most damage* in the lobby [[c:as-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/as-t367-391.webm",
+      "from": 9.5,
+      "seconds": 6.5,
+      "graphic": {
+        "image": "img/shrinkengine_large.png",
+        "text": "Per stack: -4% size, +8 Ability Haste [[c:as-shrink-en]]",
+        "at": 0.5
+      },
+      "say": "With Shrink Engine: every takedown makes Aurelion Sol four percent smaller and adds eight Ability Haste. [[c:as-shrink-en]]",
+      "sub": "*Shrink Engine*: *-4%* size, *+8* Haste per stack [[c:as-shrink-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/as-t367-391.webm",
+      "from": 16.0,
+      "seconds": 7.0,
+      "zoom": {
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.21
+        ],
+        "at": 3.5
+      },
+      "say": "At six thirteen, a triple kill in ten seconds, then shut down two seconds later, losing sixty-five percent of stacks. [[c:as-kills]] [[c:as-footage]] [[c:as-shrink-en]]",
+      "sub": "*10 s* triple kill, shut down *2 s* later [[c:as-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/as-t478-506.webm",
+      "from": 4.5,
+      "seconds": 7.5,
+      "transition": "whip",
+      "graphic": {
+        "image": "img/infiniterecursion_large.png",
+        "text": "+60 Ability Haste, +3 per takedown [[c:sr-recursion-en]]",
+        "at": 0.5
+      },
+      "say": "Two minutes later, right back at it. Infinite Recursion adds sixty Ability Haste plus three per takedown. [[c:sr-recursion-en]] [[c:as-kills]]",
+      "sub": "*Infinite Recursion*: *+60* Haste, *+3* per takedown [[c:sr-recursion-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/as-t478-506.webm",
+      "from": 12.0,
+      "seconds": 7.0,
+      "graphic": {
+        "image": "img/magicmissile_large.png",
+        "text": "Ability hit: 3 missiles, up to 1% max HP true dmg [[c:as-missile-en]]",
+        "at": 0.5
+      },
+      "say": "Paired with Magic Missile: ability damage fires three missiles, each dealing up to one percent max Health true damage. [[c:as-missile-en]]",
+      "sub": "*Magic Missile*: *3* missiles, up to *1%* max HP true dmg [[c:as-missile-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/as-t478-506.webm",
+      "from": 19.0,
+      "seconds": 7.0,
+      "zoom": {
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.21
+        ],
+        "at": 2.3
+      },
+      "say": "Another triple kill in under thirteen seconds, shutting down the third target. [[c:as-kills]] [[c:as-footage]]",
+      "sub": "*12.6 s* triple kill [[c:as-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/as-t910-922.webm",
+      "from": 1.0,
+      "seconds": 10.9,
+      "transition": "whip",
+      "say": "Minute fifteen: double kill in two seconds. [[c:as-kills]] [[c:as-footage]]",
+      "sub": "*2 s* double kill [[c:as-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/as-t973-984.webm",
+      "from": 0.5,
+      "seconds": 10.6,
+      "transition": "whip",
+      "say": "One minute later: another double kill in two seconds. [[c:as-kills]] [[c:as-footage]]",
+      "sub": "Another *2 s* double kill [[c:as-kills]]"
+    },
+    {
+      "kind": "cards",
+      "tag": "Redrawn from Riot's game files",
+      "transition": "zoom",
+      "seconds": 4.5,
+      "cards": [
+        {
+          "image": "img/shrinkengine_large.png",
+          "rarity": "gold",
+          "name": "Shrink Engine",
+          "text": "Takedowns grant a stack: 4% smaller, +8 Ability Haste, +1% Move Speed. Lose 65% stacks on death. [[c:as-shrink-en]]"
+        },
+        {
+          "image": "img/infiniterecursion_large.png",
+          "rarity": "prismatic",
+          "name": "Infinite Recursion",
+          "text": "Gain 60 Ability Haste, plus 3 Ability Haste per takedown. [[c:sr-recursion-en]]"
+        },
+        {
+          "image": "img/magicmissile_large.png",
+          "rarity": "gold",
+          "name": "Magic Missile",
+          "text": "Dealing Ability damage fires 3 missiles, each dealing up to 1% max Health true damage by distance. [[c:as-missile-en]]"
+        }
+      ],
+      "say": "A dragon that shrinks with every kill. Would you take Shrink Engine? Tell me in the comments. [[c:as-shrink-en]]",
+      "sub": "Would you take *Shrink Engine*? [[c:as-shrink-en]]"
+    }
+  ]
+}

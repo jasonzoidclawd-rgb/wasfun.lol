@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-01T10:22:09Z",
+ "fetchedAt": "2026-12-02T17:10:41Z",
  "source": "https://game.gtimg.cn/images/lol/act/img/js/kiwi/kiwi_augments.json",
  "augments": [
   {
@@ -1205,6 +1205,11 @@
   {
    "augmentId": "Fortified",
    "name": "坚不可破",
+   "mode": "KIWI"
+  },
+  {
+   "augmentId": "Overextender",
+   "name": "过量延伸者",
    "mode": "KIWI"
   }
  ]

@@ -1,6 +1,7 @@
 import type { Locale } from "@/i18n/routing";
 import { PLAYSTYLES_BATCH_2 } from "./batch2";
 import { PLAYSTYLES_BATCH_3 } from "./batch3";
+import { PLAYSTYLES_BATCH_4 } from "./batch4";
 
 /**
  * Written playstyle notes ("打法流派") for a champion's routes. The routes
@@ -365,7 +366,7 @@ const PLAYSTYLES_PILOT: PlaystyleTexts = {
 };
 
 /** champion slug → route id (snapshot.json) → text per language */
-export const PLAYSTYLES: PlaystyleTexts = { ...PLAYSTYLES_PILOT, ...PLAYSTYLES_BATCH_2, ...PLAYSTYLES_BATCH_3 };
+export const PLAYSTYLES: PlaystyleTexts = { ...PLAYSTYLES_PILOT, ...PLAYSTYLES_BATCH_2, ...PLAYSTYLES_BATCH_3, ...PLAYSTYLES_BATCH_4 };
 
 /** What the section says around the routes, per language it is written in. */
 export type PlaystyleLabels = {

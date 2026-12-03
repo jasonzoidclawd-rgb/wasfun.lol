@@ -1,0 +1,164 @@
+{
+  "header": [
+    "*23 kills* | Most in lobby [[c:vk-game]]",
+    "Archmage + Infinite Recursion + Purist - Caster [[c:sr-archmage-en]] [[c:sr-recursion-en]] [[c:vk-purist-en]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:am_fenrir",
+  "rate": "+10%",
+  "guide": "/augments/archmage",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "caption_width": 40,
+  "clip_starts": {
+    "clips/vk-t285-307.webm": 285.0,
+    "clips/vk-t760-788.webm": 760.0,
+    "clips/vk-t817-835.webm": 817.0,
+    "clips/vk-t978-1011.webm": 978.0,
+    "clips/vk-t1052-1066.webm": 1052.0,
+    "clips/vk-t1178-1192.webm": 1178.0
+  },
+  "kills": {
+    "claim": "vk-kills",
+    "times": [
+      116.5,
+      163.2,
+      187.3,
+      216.3,
+      292.8,
+      299.4,
+      318.2,
+      383.9,
+      444.2,
+      504.4,
+      553.9,
+      654.9,
+      680.2,
+      778.1,
+      780.5,
+      823.9,
+      828.0,
+      849.4,
+      887.5,
+      998.8,
+      1000.8,
+      1037.5,
+      1060.3
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "clips/vk-t760-788.webm",
+      "from": 15.0,
+      "seconds": 11.0,
+      "zoom": {
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.21
+        ],
+        "at": 8.5
+      },
+      "say": "At twelve fifty-eight, Viktor dies. Two point three seconds later, another kill drops and the double kill still triggers. [[c:vk-kills]] [[c:vk-footage]]",
+      "sub": "Dead for *2.3 s*, still gets the *double kill* [[c:vk-kills]] [[c:vk-footage]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/vk-t285-307.webm",
+      "from": 4.5,
+      "seconds": 6.0,
+      "transition": "whip",
+      "say": "Twenty-three kills, most in the lobby, and the highest damage to champions. [[c:vk-game]]",
+      "sub": "*23 kills* | *Most damage* in the lobby [[c:vk-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/vk-t285-307.webm",
+      "from": 10.5,
+      "seconds": 9.0,
+      "graphic": {
+        "image": "img/eureka_large.png",
+        "text": "Cast refunds 30% of cooldown to another spell [[c:sr-archmage-en]]",
+        "at": 0.5
+      },
+      "say": "Starting with Archmage: casting a spell refunds thirty percent of its cooldown to another random spell. Minute five, two kills in seven seconds. [[c:sr-archmage-en]] [[c:vk-kills]]",
+      "sub": "*Archmage*: refunds *30%* cooldown to another spell [[c:sr-archmage-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/vk-t817-835.webm",
+      "from": 3.5,
+      "seconds": 12.5,
+      "transition": "whip",
+      "graphic": {
+        "image": "img/infiniterecursion_large.png",
+        "text": "+60 Ability Haste, +3 per takedown [[c:sr-recursion-en]]",
+        "at": 0.5
+      },
+      "say": "Next, Infinite Recursion: sixty Ability Haste plus three per takedown. Minute thirteen, two more kills in five seconds. [[c:sr-recursion-en]] [[c:vk-kills]]",
+      "sub": "*Infinite Recursion*: *+60* Haste, *+3* per takedown [[c:sr-recursion-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/vk-t978-1011.webm",
+      "from": 17.5,
+      "seconds": 10.5,
+      "transition": "whip",
+      "graphic": {
+        "image": "img/puristcaster_large.png",
+        "text": "10% CDR, Attack Speed -> Ability Haste [[c:vk-purist-en]]",
+        "at": 0.5
+      },
+      "say": "And Purist - Caster: ten percent Cooldown Reduction and all Attack Speed turned into Ability Haste. Minute seventeen, double kill in two seconds. [[c:vk-purist-en]] [[c:vk-kills]]",
+      "sub": "*Purist - Caster*: *10%* CDR + AS to Haste [[c:vk-purist-en]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/vk-t1052-1066.webm",
+      "from": 3.0,
+      "seconds": 10.7,
+      "transition": "flash",
+      "say": "Half a minute later, it happens again: another kill one point nine seconds after dying. [[c:vk-kills]] [[c:vk-footage]]",
+      "sub": "Again: kill *1.9 s* after death [[c:vk-kills]] [[c:vk-footage]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "clips/vk-t1178-1192.webm",
+      "from": 8.5,
+      "seconds": 5.5,
+      "transition": "whip"
+    },
+    {
+      "kind": "cards",
+      "tag": "Redrawn from Riot's game files",
+      "transition": "zoom",
+      "seconds": 4.5,
+      "cards": [
+        {
+          "image": "img/eureka_large.png",
+          "rarity": "prismatic",
+          "name": "Archmage",
+          "text": "Casting a spell refunds another random spell's cost by 30% of the original spell's Cooldown. [[c:sr-archmage-en]]"
+        },
+        {
+          "image": "img/infiniterecursion_large.png",
+          "rarity": "prismatic",
+          "name": "Infinite Recursion",
+          "text": "Gain 60 Ability Haste, plus 3 Ability Haste per takedown. [[c:sr-recursion-en]]"
+        },
+        {
+          "image": "img/puristcaster_large.png",
+          "rarity": "silver",
+          "name": "Purist - Caster",
+          "text": "Gain 10% Cooldown Reduction and convert all Attack Speed into Ability Haste (0.65 per 1%). [[c:vk-purist-en]]"
+        }
+      ],
+      "say": "Three cooldown augments stacked together. Would you build Viktor like this? Tell me in the comments. [[c:sr-archmage-en]] [[c:sr-recursion-en]] [[c:vk-purist-en]]",
+      "sub": "3 cooldown augments: would you *stack* them? [[c:sr-archmage-en]] [[c:sr-recursion-en]] [[c:vk-purist-en]]"
+    }
+  ]
+}
