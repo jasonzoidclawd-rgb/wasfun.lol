@@ -502,8 +502,8 @@
       "text": "Tahsildar'ı geliştirir: Ölüm etkisinin infaz eşiği bir rakip şampiyonu her katlettiğinde %0,5 artar (en fazla hedefin azami canının %12,5'i) ve Vergiler etkisi katletmelerden ayrıca 25 (toplam 50) altın kazandırır. Ayrıca 250 altın kazanırsın."
     },
     "ARAM_Upgrade_IE": {
-      "source": "4f0b4ecfaa100a90",
-      "text": "Ebedi Kılıç'ı geliştirerek ona İlahların Kılıcı'nın Deri Yüzme etkisini kazandırır. Ayrıca 500 altın kazanırsın. Deri Yüzme: Kritik vuruş ihtimalinin %50'sine kadar ölçeklenen rasgele miktarda ilave kritik vuruş hasarı kazanırsın; bu miktarın değeri her 0,25 saniyede bir değişir."
+      "source": "88bca6f35dc1595d",
+      "text": "Ebedi Kılıç'ı geliştirerek ona İlahların Kılıcı'nın Deri Yüzme etkisini kazandırır. Ayrıca 500 altın kazanırsın. Deri Yüzme: Kritik vuruş ihtimalinin %50'sine kadar ölçeklenen rasgele miktarda ilave kritik vuruş hasarı kazanırsın; bu miktarın değeri her 0,25 saniyede bir değişir. Deri Yüzme, kullanıcının sahip olmasına izin verilen gerçek miktarı değil, tüm kaynaklardan kazandığı ham kritik vuruş ihtimalini hesaba katar. Bu nedenle Deri Yüzme'nin kritik vuruş hasarı, %100'ü aşan kritik vuruş ihtimaliyle de ölçeklenmeye devam edebilir."
     },
     "ARAM_Upgrade_Immolate": {
       "source": "9a6bd7c2cdc23107",

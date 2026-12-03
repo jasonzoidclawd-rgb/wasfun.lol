@@ -502,8 +502,8 @@
       "text": "Wertet Der Sammler auf, sodass sich die Exekutionsschwelle von „Tod“ jedes Mal um 0,5 % erhöht, wenn du einen gegnerischen Champion tötest, bis zu einer Schwelle von höchstens 12,5 % des maximalen Lebens des Ziels, und „Steuern“ bei Kills weitere 25 Gold (insgesamt 50 Gold) generiert. Zusätzlich erhältst du 250 Gold."
     },
     "ARAM_Upgrade_IE": {
-      "source": "4f0b4ecfaa100a90",
-      "text": "Wertet Klinge der Unendlichkeit auf, sodass sie „Exkoriation“ von Schwert der Göttlichen erhält. Zusätzlich erhältst du 500 Gold. Exkoriation: Du erhältst einen zufälligen Betrag an zusätzlichem kritischem Trefferschaden, der bis auf 50 % deiner Chance auf kritische Treffer skaliert; dieser Betrag ändert sich alle 0,25 Sekunden."
+      "source": "88bca6f35dc1595d",
+      "text": "Wertet Klinge der Unendlichkeit auf, sodass sie „Exkoriation“ von Schwert der Göttlichen erhält. Zusätzlich erhältst du 500 Gold. Exkoriation: Du erhältst einen zufälligen Betrag an zusätzlichem kritischem Trefferschaden, der bis auf 50 % deiner Chance auf kritische Treffer skaliert; dieser Betrag ändert sich alle 0,25 Sekunden. Exkoriation berücksichtigt die rohe Chance auf kritische Treffer, die der Nutzer aus allen Quellen erhält, nicht den Wert, den er tatsächlich haben darf. Dadurch kann der kritische Trefferschaden von Exkoriation auch mit Chance auf kritische Treffer über 100 % weiter skalieren."
     },
     "ARAM_Upgrade_Immolate": {
       "source": "9a6bd7c2cdc23107",
