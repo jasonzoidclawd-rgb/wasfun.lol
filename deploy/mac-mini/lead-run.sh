@@ -151,7 +151,7 @@ Read $RUN/state.md first. $(cat "$IN/prompt.txt" 2>/dev/null || true)"
 Bash(git status *),Bash(git diff *),Bash(git log *),Bash(git show *),Bash(git branch *),\
 Bash(git switch *),Bash(git checkout *),Bash(git add *),Bash(git commit *),Bash(git restore *),\
 Bash(git rev-parse *),Bash(git merge-base *),Bash(git grep *),Bash(ls *),Bash(wc *),Bash(jq *),\
-Bash(python3 scripts/run_unit_tests.py *),Bash(python3 -m unittest *),Bash(python3 -m pytest *),\
+Bash(python3 scripts/run_unit_tests.py *),Bash(python3 scripts/augment_wiki_translations.py *),Bash(python3 -m unittest *),Bash(python3 -m pytest *),\
 Bash(npx vitest run *),Bash(npm test *),Bash(npx eslint *),Bash(npx tsc *)"
     DENY="Bash(git push *),Bash(git remote *),Bash(git config *),Bash(git add -A*),Bash(git add .),\
 Bash(git add --all*),Bash(git reset --hard *),Bash(gh *),Bash(curl *),Bash(wget *),Bash(ssh *),\
