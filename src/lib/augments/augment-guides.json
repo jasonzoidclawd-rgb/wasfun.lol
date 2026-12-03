@@ -3538,6 +3538,188 @@
           "Wzmocniony atak zapewnia też od 75% do 150% dodatkowej prędkości ruchu zależnie od poziomu, zanikającej przez 2 sek., co ułatwia pościg lub zmianę pozycji między zaklęciami."
         ]
       }
+    },
+    "bouncing-bees": {
+      "source": "976451beed7c981a",
+      "basis": [
+        {
+          "wiki": [
+            "After casting an ability, your next basic attack is empowered to bounce a bee",
+            "within 700 units of them"
+          ]
+        },
+        {
+          "wiki": [
+            "dealing 60% of the triggering attack's damage upon arrival"
+          ]
+        },
+        {
+          "wiki": [
+            "There are three quest tiers",
+            "an additional bee bounce"
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "After you cast an ability, your next basic attack bounces a bee to the nearest enemy within 700 units of the target.",
+          "The bee deals 60% of the triggering attack's damage when it arrives.",
+          "The quest has 3 tiers; each completed tier gives bonus attack damage and an extra bounce, so the bees chain from target to target."
+        ],
+        "zh-TW": [
+          "施放技能後，下一次普攻會讓一隻蜜蜂彈跳到目標 700 範圍內最靠近的敵人。",
+          "蜜蜂抵達時，造成觸發該次普攻 60% 的傷害。",
+          "任務共 3 個等級，每完成一級就獲得額外物攻和一次額外彈跳，蜜蜂會在目標之間一路連鎖。"
+        ],
+        "zh-CN": [
+          "施放技能后，下一次普攻会让一只蜜蜂弹跳到目标 700 范围内最近的敌人。",
+          "蜜蜂到达时，造成触发该次普攻 60% 的伤害。",
+          "任务共 3 个等级，每完成一级就获得额外攻击力和一次额外弹跳，蜜蜂会在目标之间连锁。"
+        ],
+        "ja": [
+          "スキル使用後、次の通常攻撃でハチが対象から700以内の最も近い敵にバウンドする。",
+          "ハチは到着時に、発動元の通常攻撃のダメージの60%を与える。",
+          "クエストは3段階あり、達成するたびに増加攻撃力とバウンドの追加を得られ、ハチが対象から対象へ連鎖する。"
+        ],
+        "ko": [
+          "스킬을 사용한 뒤 다음 기본 공격이 대상에서 700 이내 가장 가까운 적에게 꿀벌을 튕깁니다.",
+          "꿀벌은 도착할 때 발동시킨 기본 공격 피해의 60%를 줍니다.",
+          "퀘스트는 3단계이고, 단계를 완료할 때마다 추가 공격력과 추가 튕김을 얻어 꿀벌이 대상에서 대상으로 이어집니다."
+        ],
+        "de": [
+          "Nach dem Einsatz einer Fähigkeit lässt dein nächster Angriff eine Biene auf den nächsten Gegner im Umkreis von 700 Einheiten um das Ziel überspringen.",
+          "Die Biene verursacht bei ihrer Ankunft 60 % des Schadens des auslösenden Angriffs.",
+          "Die Quest hat 3 Stufen; jede abgeschlossene Stufe gibt zusätzlichen Angriffsschaden und einen weiteren Abpraller, sodass die Bienen von Ziel zu Ziel springen."
+        ],
+        "es": [
+          "Después de usar una habilidad, tu siguiente ataque básico hace rebotar una abeja al enemigo más cercano en un radio de 700 unidades del objetivo.",
+          "La abeja inflige el 60% del daño del ataque que la activó al llegar.",
+          "La misión tiene 3 niveles; cada nivel completado da daño de ataque adicional y un rebote extra, y las abejas se encadenan de objetivo en objetivo."
+        ],
+        "fr": [
+          "Après avoir lancé une compétence, votre prochaine attaque de base fait rebondir une abeille sur l'ennemi le plus proche dans un rayon de 700 unités autour de la cible.",
+          "L'abeille inflige 60% des dégâts de l'attaque qui l'a déclenchée à son arrivée.",
+          "La quête compte 3 niveaux ; chaque niveau terminé donne des dégâts d'attaque bonus et un rebond supplémentaire, et les abeilles s'enchaînent de cible en cible."
+        ],
+        "pl": [
+          "Po użyciu umiejętności twój następny atak podstawowy odbija pszczołę do najbliższego wroga w promieniu 700 jednostek od celu.",
+          "Pszczoła zadaje po dotarciu 60% obrażeń ataku, który ją wywołał.",
+          "Zadanie ma 3 poziomy; każdy ukończony poziom daje dodatkowe obrażenia od ataku i dodatkowe odbicie, więc pszczoły łączą się w łańcuch od celu do celu."
+        ],
+        "pt-BR": [
+          "Após conjurar uma habilidade, seu próximo ataque básico faz uma abelha ricochetear até o inimigo mais próximo em um raio de 700 unidades do alvo.",
+          "A abelha causa 60% do dano do ataque que a ativou ao chegar.",
+          "A missão tem 3 níveis; cada nível concluído dá Dano de Ataque adicional e um ricochete extra, e as abelhas formam uma corrente de alvo em alvo."
+        ],
+        "ru": [
+          "После применения умения ваша следующая автоатака отправляет пчелу в ближайшего врага в радиусе 700 ед. от цели.",
+          "Пчела при попадании наносит 60% урона атаки, которая её запустила.",
+          "У задания 3 уровня; за каждый выполненный уровень вы получаете доп. силу атаки и ещё один отскок, и пчелы перескакивают по цепочке от цели к цели."
+        ],
+        "tr": [
+          "Bir yetenek kullandıktan sonra bir sonraki temel saldırın, hedefin 700 birim çevresindeki en yakın rakibe bir arı sektirir.",
+          "Arı vardığında, onu tetikleyen saldırının hasarının %60'ını verir.",
+          "Görevin 3 seviyesi var; tamamlanan her seviye ilave saldırı gücü ve fazladan bir sekme verir, böylece arılar hedeften hedefe zincirlenir."
+        ],
+        "vi": [
+          "Sau khi thi triển một kỹ năng, Đòn Đánh kế tiếp của bạn khiến một con ong nảy sang kẻ địch gần nhất trong phạm vi 700 đơn vị quanh mục tiêu.",
+          "Con ong gây 60% sát thương của đòn đánh kích hoạt khi đến nơi.",
+          "Nhiệm vụ có 3 cấp; mỗi cấp hoàn thành cho thêm Sức Mạnh Công Kích và thêm một lần nảy, nên bầy ong nảy chuyền từ mục tiêu này sang mục tiêu khác."
+        ]
+      }
+    },
+    "ultimate-recursion": {
+      "source": "9e7e48b52a59a875",
+      "basis": [
+        {
+          "riot": {
+            "formulas:UltimateHaste.0.Number": 50
+          },
+          "wiki": [
+            "Gain 50 ultimate haste"
+          ]
+        },
+        {
+          "tooltip": [
+            "Ultimate Ability Haste"
+          ]
+        },
+        {
+          "riot": {
+            "formulas:UltimateHaste.0.Number": 50
+          },
+          "tooltip": [
+            "Gain @UltimateHaste@ Ultimate Ability Haste."
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "Gain 50 ultimate haste.",
+          "It only speeds up your ultimate; your other abilities get nothing from it.",
+          "The 50 is flat: there is no quest, stack or condition on it."
+        ],
+        "zh-TW": [
+          "獲得 50 大絕加速。",
+          "只會加快你的大絕，其他技能不受影響。",
+          "這 50 是固定數值，沒有任務、疊層或條件。"
+        ],
+        "zh-CN": [
+          "获得 50 终极技能急速。",
+          "只会加快你的终极技能，其他技能不受影响。",
+          "这 50 是固定数值，没有任务、层数或条件。"
+        ],
+        "ja": [
+          "アルティメットスキルヘイストを50得る。",
+          "加速するのはアルティメットだけで、他のスキルには効果がない。",
+          "50は固定値で、クエストやスタック、条件はない。"
+        ],
+        "ko": [
+          "궁극기 가속을 50 얻습니다.",
+          "궁극기만 빨라지고 다른 스킬에는 영향이 없습니다.",
+          "50은 고정 수치이며 퀘스트, 중첩, 조건이 없습니다."
+        ],
+        "de": [
+          "Du erhältst 50 Fähigkeitstempo für die ultimative Fähigkeit.",
+          "Es beschleunigt nur deine ultimative Fähigkeit, deine anderen Fähigkeiten profitieren nicht davon.",
+          "Die 50 sind ein fester Wert: Es gibt keine Quest, keine Stapel und keine Bedingung."
+        ],
+        "es": [
+          "Obtienes 50 de Aceleración de Habilidad para la definitiva.",
+          "Solo acelera tu definitiva; tus otras habilidades no se benefician.",
+          "Los 50 son fijos: no hay misión, acumulaciones ni condiciones."
+        ],
+        "fr": [
+          "Vous gagnez 50 d'accélération d'ultime.",
+          "Elle n'accélère que votre ultime ; vos autres compétences n'en profitent pas.",
+          "Les 50 sont fixes : il n'y a ni quête, ni cumul, ni condition."
+        ],
+        "pl": [
+          "Zyskujesz 50 jedn. przyspieszenia superumiejętności.",
+          "Przyspiesza tylko twoją superumiejętność; pozostałe umiejętności nic na tym nie zyskują.",
+          "Te 50 to wartość stała: bez zadania, ładunków ani warunków."
+        ],
+        "pt-BR": [
+          "Recebe 50 de Aceleração da Habilidade Ultimate.",
+          "Acelera apenas a sua ultimate; suas outras habilidades não se beneficiam.",
+          "Os 50 são fixos: não há missão, acúmulos nem condição."
+        ],
+        "ru": [
+          "Вы получаете 50 ускорения абс. умения.",
+          "Ускоряется только ваше абсолютное умение; остальные умения ничего не получают.",
+          "50 — фиксированное значение: без задания, зарядов и условий."
+        ],
+        "tr": [
+          "50 Ulti Hızı kazanırsın.",
+          "Yalnızca ultini hızlandırır; diğer yeteneklerin ondan yararlanmaz.",
+          "50 sabit bir değerdir: görev, yığın veya koşul yoktur."
+        ],
+        "vi": [
+          "Nhận 50 Điểm Hồi Chiêu Cuối.",
+          "Chỉ tăng tốc chiêu cuối của bạn; các kỹ năng khác không được lợi.",
+          "50 là con số cố định: không có nhiệm vụ, cộng dồn hay điều kiện."
+        ]
+      }
     }
   }
 }
