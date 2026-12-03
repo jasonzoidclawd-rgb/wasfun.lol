@@ -167,6 +167,16 @@ describe("Riot's mode and augment words", () => {
     for (const key of ["metaDetailTitle", "metaLiveTail", "whoBuildsTitle"]) expect(ko.augments[key], key).toMatch(/템트리/);
   });
 
+  // English searchers ask for "<augment> build" / "best items" / "how does <augment> work" (Search Console,
+  // 2026-11-02..29: weapon of destiny tank / best items / how does it work); the pages rank 7th to 9th with a
+  // 0.2%-0.7% click rate, and the builds sit on the first screen. The build word leads so a cut title keeps it.
+  test("en augment pages lead with the build and keep the how-it-works question", () => {
+    const en = JSON.parse(readFileSync(path.join(process.cwd(), "messages", "en.json"), "utf8"));
+    expect(en.augments.metaDetailTitle).toMatch(/^\{name\} Build\b/);
+    expect(en.augments.metaDetailTitle).toMatch(/How It Works/);
+    expect(en.augments.metaDetailTitle).toMatch(/ARAM Mayhem/);
+  });
+
   test("every language's overlay page title names the mode", () => {
     for (const file of readdirSync(path.join(process.cwd(), "messages")).filter((name) => name.endsWith(".json"))) {
       const locale = file.replace(/\.json$/, "");

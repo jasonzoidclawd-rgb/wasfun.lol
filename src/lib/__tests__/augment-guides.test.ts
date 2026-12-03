@@ -40,6 +40,8 @@ describe("augment key points", () => {
       "vulnerability", "escapade", "sonic-boom", "infinite-recursion", "flashy", "firebrand", "dive-bomber", "erosion",
       // searched in Korea (GSC 11/20-26), no key points until now
       "no-mana-no-problem", "one-hit-wonder", "double-time", "third-times-the-harm",
+      // Google 11/02-29: 643 and 204 impressions (Korean page ranked 5.3), no key points until now
+      "bouncing-bees", "ultimate-recursion",
     ];
     for (const slug of slugs) {
       expect(guideEntries()[slug], slug).toBeDefined();
