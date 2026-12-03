@@ -333,7 +333,7 @@ def render_ai_quality(ai: dict[str, Any], previous: dict[str, Any]) -> list[str]
 def summarize_releases(releases: list[dict[str, Any]]) -> dict[str, Any]:
     per_release = []
     installers = update_checks = 0
-    for release in releases:
+    for release in sorted(releases, key=lambda r: str(r.get("published_at") or ""), reverse=True):
         if release.get("draft"):
             continue
         assets = release.get("assets") or []
