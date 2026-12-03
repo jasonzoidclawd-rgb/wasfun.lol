@@ -276,6 +276,16 @@ class TrafficReportTests(unittest.TestCase):
         self.assertEqual(result["update_checks"], 10)
         self.assertEqual([r["tag"] for r in result["releases"]], ["overlay-v0.3.0", "overlay-v0.2.1"])
 
+    def test_releases_list_newest_published_first(self):
+        # GitHub returns 0.3.9 before 0.3.17; the report shows the newest four
+        releases = [
+            {"tag_name": "overlay-v0.3.9", "published_at": "2026-11-16T12:06:24Z", "assets": []},
+            {"tag_name": "overlay-v0.3.17", "published_at": "2026-12-02T00:34:09Z", "assets": []},
+            {"tag_name": "overlay-v0.3.16", "published_at": "2026-12-01T06:27:44Z", "assets": []},
+        ]
+        result = tr.summarize_releases(releases)
+        self.assertEqual([r["tag"] for r in result["releases"]], ["overlay-v0.3.17", "overlay-v0.3.16", "overlay-v0.3.9"])
+
     def test_accounts_count_the_last_24_hours(self):
         result = tr.collect_accounts("https://example.supabase.co/", "k", NOW, fake_fetch())
         self.assertEqual(result["users"], 2)
