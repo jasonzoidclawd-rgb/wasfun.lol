@@ -15,7 +15,7 @@ export async function POST(request: Request): Promise<Response> {
         const result = await drainOnce(createDrainDeps());
         if (result && result.failed + result.quarantined > 0) {
           console.error(
-            `telemetry: match store drain processed ${result.processed}, quarantined ${result.quarantined}, failed ${result.failed}`,
+            `telemetry: match store drain processed ${result.processed}, quarantined ${result.quarantined}, failed ${result.failed}${result.firstError ? ` (first error: ${result.firstError})` : ""}`,
           );
         }
       } catch (error) {
