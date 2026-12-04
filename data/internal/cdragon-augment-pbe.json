@@ -3,9 +3,9 @@
   "entity_type": "augment",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "16.24.8440205+branch.main.content.beta",
-  "source_patch_label": "pbe-cycle-16.24.8440205+branch.main.content.beta",
-  "observed_at": "2026-12-03T21:31:50.120830Z",
+  "source_version": "16.24.8441371+branch.releases-16-24.content.release",
+  "source_patch_label": "pbe-cycle-16.24.8441371+branch.releases-16-24.content.release",
+  "observed_at": "2026-12-04T09:28:00.846653Z",
   "source_url": "",
   "entities": [
     {
@@ -5827,16 +5827,16 @@
     {
       "fields": {
         "formulas": {
-          "Augment_BrassBlast_ChargeUp.{24319826}.0.EndValue": 140.0,
-          "Augment_BrassBlast_ChargeUp.{24319826}.0.StartValue": 120.0,
-          "Augment_BrassBlast_ChargeUp.{24319826}.1.Coefficient": 0.5,
-          "Augment_BrassBlast_ChargeUp.{24319826}.2.Coefficient": 0.7,
+          "Augment_BrassBlast_ChargeUp.{24319826}.0.EndValue": 160.0,
+          "Augment_BrassBlast_ChargeUp.{24319826}.0.StartValue": 90.0,
+          "Augment_BrassBlast_ChargeUp.{24319826}.1.Coefficient": 0.6,
+          "Augment_BrassBlast_ChargeUp.{24319826}.2.Coefficient": 0.8,
           "Augment_BrassBlast_ChargeUp.{24319826}.2.Stat": 2.0,
           "Augment_BrassBlast_ChargeUp.{24319826}.2.StatFormula": 2.0,
-          "Augment_BrassBlast_ChargeUp.{3646cf34}.0.EndValue": 600.0,
+          "Augment_BrassBlast_ChargeUp.{3646cf34}.0.EndValue": 700.0,
           "Augment_BrassBlast_ChargeUp.{3646cf34}.0.StartValue": 200.0,
-          "Augment_BrassBlast_ChargeUp.{3646cf34}.1.Coefficient": 0.8,
-          "Augment_BrassBlast_ChargeUp.{3646cf34}.2.Coefficient": 1.15,
+          "Augment_BrassBlast_ChargeUp.{3646cf34}.1.Coefficient": 0.9,
+          "Augment_BrassBlast_ChargeUp.{3646cf34}.2.Coefficient": 1.25,
           "Augment_BrassBlast_ChargeUp.{3646cf34}.2.Stat": 2.0,
           "Augment_BrassBlast_ChargeUp.{3646cf34}.2.StatFormula": 2.0,
           "{24319826}.0.EndValue": 160.0,

@@ -3,8 +3,8 @@
   "branch": "pbe",
   "lane": "preview",
   "status": "fresh",
-  "source_patch_label": "pbe-cycle-16.24.8440205+branch.main.content.beta",
-  "observed_at": "2026-12-03T21:31:50.120830Z",
+  "source_patch_label": "pbe-cycle-16.24.8441371+branch.releases-16-24.content.release",
+  "observed_at": "2026-12-04T09:28:00.846653Z",
   "events": [
     {
       "entity_type": "augment",
@@ -46,8 +46,8 @@
         }
       },
       "after": {},
-      "detected_at": "2026-12-03T21:31:50.120830Z",
-      "source_patch_label": "pbe-cycle-16.24.8440205+branch.main.content.beta",
+      "detected_at": "2026-12-04T09:28:00.846653Z",
+      "source_patch_label": "pbe-cycle-16.24.8441371+branch.releases-16-24.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": false
@@ -89,8 +89,8 @@
         "tooltip": "Gain <crit>@Calc_Bonus_Crit_Damage@ Critical Strike Damage</crit>, <scaleAD>@Calc_Bonus_AD@ bonus Attack Damage</scaleAD>, and <scaleAD>@FlatAD@ bonus Attack Damage</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ of your Attack Speed</attackSpeed> is converted into <crit>Critical Strike Damage</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Attack Speed</attackSpeed> to <crit>@Calc_Crit_Damage_Per_AS@ Critical Strike Damage</crit>)<br><br><rules>Current bonus Critical Strike Damage: @f1.1@%</rules>",
         "values.FlatAD": 40.0
       },
-      "detected_at": "2026-12-03T21:31:50.120830Z",
-      "source_patch_label": "pbe-cycle-16.24.8440205+branch.main.content.beta",
+      "detected_at": "2026-12-04T09:28:00.846653Z",
+      "source_patch_label": "pbe-cycle-16.24.8441371+branch.releases-16-24.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -119,6 +119,13 @@
       "lane": "preview",
       "change_kind": "numeric",
       "fields_changed": [
+        "formulas.Augment_BrassBlast_ChargeUp.{24319826}.0.EndValue",
+        "formulas.Augment_BrassBlast_ChargeUp.{24319826}.0.StartValue",
+        "formulas.Augment_BrassBlast_ChargeUp.{24319826}.1.Coefficient",
+        "formulas.Augment_BrassBlast_ChargeUp.{24319826}.2.Coefficient",
+        "formulas.Augment_BrassBlast_ChargeUp.{3646cf34}.0.EndValue",
+        "formulas.Augment_BrassBlast_ChargeUp.{3646cf34}.1.Coefficient",
+        "formulas.Augment_BrassBlast_ChargeUp.{3646cf34}.2.Coefficient",
         "formulas.{24319826}.0.EndValue",
         "formulas.{24319826}.0.StartValue",
         "formulas.{24319826}.1.Coefficient",
@@ -128,6 +135,13 @@
         "formulas.{3646cf34}.2.Coefficient"
       ],
       "before": {
+        "formulas.Augment_BrassBlast_ChargeUp.{24319826}.0.EndValue": 140.0,
+        "formulas.Augment_BrassBlast_ChargeUp.{24319826}.0.StartValue": 120.0,
+        "formulas.Augment_BrassBlast_ChargeUp.{24319826}.1.Coefficient": 0.5,
+        "formulas.Augment_BrassBlast_ChargeUp.{24319826}.2.Coefficient": 0.7,
+        "formulas.Augment_BrassBlast_ChargeUp.{3646cf34}.0.EndValue": 600.0,
+        "formulas.Augment_BrassBlast_ChargeUp.{3646cf34}.1.Coefficient": 0.8,
+        "formulas.Augment_BrassBlast_ChargeUp.{3646cf34}.2.Coefficient": 1.15,
         "formulas.{24319826}.0.EndValue": 140.0,
         "formulas.{24319826}.0.StartValue": 120.0,
         "formulas.{24319826}.1.Coefficient": 0.5,
@@ -137,6 +151,13 @@
         "formulas.{3646cf34}.2.Coefficient": 1.15
       },
       "after": {
+        "formulas.Augment_BrassBlast_ChargeUp.{24319826}.0.EndValue": 160.0,
+        "formulas.Augment_BrassBlast_ChargeUp.{24319826}.0.StartValue": 90.0,
+        "formulas.Augment_BrassBlast_ChargeUp.{24319826}.1.Coefficient": 0.6,
+        "formulas.Augment_BrassBlast_ChargeUp.{24319826}.2.Coefficient": 0.8,
+        "formulas.Augment_BrassBlast_ChargeUp.{3646cf34}.0.EndValue": 700.0,
+        "formulas.Augment_BrassBlast_ChargeUp.{3646cf34}.1.Coefficient": 0.9,
+        "formulas.Augment_BrassBlast_ChargeUp.{3646cf34}.2.Coefficient": 1.25,
         "formulas.{24319826}.0.EndValue": 160.0,
         "formulas.{24319826}.0.StartValue": 90.0,
         "formulas.{24319826}.1.Coefficient": 0.6,
@@ -145,8 +166,8 @@
         "formulas.{3646cf34}.1.Coefficient": 0.9,
         "formulas.{3646cf34}.2.Coefficient": 1.25
       },
-      "detected_at": "2026-12-03T21:31:50.120830Z",
-      "source_patch_label": "pbe-cycle-16.24.8440205+branch.main.content.beta",
+      "detected_at": "2026-12-04T09:28:00.846653Z",
+      "source_patch_label": "pbe-cycle-16.24.8441371+branch.releases-16-24.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -192,8 +213,8 @@
           "DelayTime": 0.25
         }
       },
-      "detected_at": "2026-12-03T21:31:50.120830Z",
-      "source_patch_label": "pbe-cycle-16.24.8440205+branch.main.content.beta",
+      "detected_at": "2026-12-04T09:28:00.846653Z",
+      "source_patch_label": "pbe-cycle-16.24.8441371+branch.releases-16-24.content.release",
       "landed": false,
       "is_hotfix": false,
       "icon": "https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_prismatic.png",
@@ -231,8 +252,8 @@
       "after": {
         "values.IncreasedDamage": 0.22
       },
-      "detected_at": "2026-12-03T21:31:50.120830Z",
-      "source_patch_label": "pbe-cycle-16.24.8440205+branch.main.content.beta",
+      "detected_at": "2026-12-04T09:28:00.846653Z",
+      "source_patch_label": "pbe-cycle-16.24.8441371+branch.releases-16-24.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -269,8 +290,8 @@
       "after": {
         "values.Stacks_Max": 8.0
       },
-      "detected_at": "2026-12-03T21:31:50.120830Z",
-      "source_patch_label": "pbe-cycle-16.24.8440205+branch.main.content.beta",
+      "detected_at": "2026-12-04T09:28:00.846653Z",
+      "source_patch_label": "pbe-cycle-16.24.8441371+branch.releases-16-24.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": false
@@ -309,8 +330,8 @@
         "pool.enabled": true,
         "pool.listed": true
       },
-      "detected_at": "2026-12-03T21:31:50.120830Z",
-      "source_patch_label": "pbe-cycle-16.24.8440205+branch.main.content.beta",
+      "detected_at": "2026-12-04T09:28:00.846653Z",
+      "source_patch_label": "pbe-cycle-16.24.8441371+branch.releases-16-24.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -359,8 +380,8 @@
         "formulas.{0c0f49f5}.1.Coefficient": 0.1,
         "formulas.{0c0f49f5}.1.Stat": 15.0
       },
-      "detected_at": "2026-12-03T21:31:50.120830Z",
-      "source_patch_label": "pbe-cycle-16.24.8440205+branch.main.content.beta",
+      "detected_at": "2026-12-04T09:28:00.846653Z",
+      "source_patch_label": "pbe-cycle-16.24.8441371+branch.releases-16-24.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -397,8 +418,8 @@
       "after": {
         "base_stats.healthRegen": 1.600000023841858
       },
-      "detected_at": "2026-12-03T21:31:50.120830Z",
-      "source_patch_label": "pbe-cycle-16.24.8440205+branch.main.content.beta",
+      "detected_at": "2026-12-04T09:28:00.846653Z",
+      "source_patch_label": "pbe-cycle-16.24.8441371+branch.releases-16-24.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -454,8 +475,8 @@
           110.0
         ]
       },
-      "detected_at": "2026-12-03T21:31:50.120830Z",
-      "source_patch_label": "pbe-cycle-16.24.8440205+branch.main.content.beta",
+      "detected_at": "2026-12-04T09:28:00.846653Z",
+      "source_patch_label": "pbe-cycle-16.24.8441371+branch.releases-16-24.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -603,8 +624,8 @@
           0.0
         ]
       },
-      "detected_at": "2026-12-03T21:31:50.120830Z",
-      "source_patch_label": "pbe-cycle-16.24.8440205+branch.main.content.beta",
+      "detected_at": "2026-12-04T09:28:00.846653Z",
+      "source_patch_label": "pbe-cycle-16.24.8441371+branch.releases-16-24.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -641,8 +662,8 @@
       "after": {
         "base_stats.armor": 38.0
       },
-      "detected_at": "2026-12-03T21:31:50.120830Z",
-      "source_patch_label": "pbe-cycle-16.24.8440205+branch.main.content.beta",
+      "detected_at": "2026-12-04T09:28:00.846653Z",
+      "source_patch_label": "pbe-cycle-16.24.8441371+branch.releases-16-24.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -713,8 +734,8 @@
           100.0
         ]
       },
-      "detected_at": "2026-12-03T21:31:50.120830Z",
-      "source_patch_label": "pbe-cycle-16.24.8440205+branch.main.content.beta",
+      "detected_at": "2026-12-04T09:28:00.846653Z",
+      "source_patch_label": "pbe-cycle-16.24.8441371+branch.releases-16-24.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -751,8 +772,8 @@
       "after": {
         "base_stats.attackSpeedRatio": 0.699999988079071
       },
-      "detected_at": "2026-12-03T21:31:50.120830Z",
-      "source_patch_label": "pbe-cycle-16.24.8440205+branch.main.content.beta",
+      "detected_at": "2026-12-04T09:28:00.846653Z",
+      "source_patch_label": "pbe-cycle-16.24.8441371+branch.releases-16-24.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -792,8 +813,8 @@
         "base_stats.armorPerLevel": 4.599999904632568,
         "base_stats.attackDamagePerLevel": 3.0
       },
-      "detected_at": "2026-12-03T21:31:50.120830Z",
-      "source_patch_label": "pbe-cycle-16.24.8440205+branch.main.content.beta",
+      "detected_at": "2026-12-04T09:28:00.846653Z",
+      "source_patch_label": "pbe-cycle-16.24.8441371+branch.releases-16-24.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -1162,8 +1183,8 @@
           0.0
         ]
       },
-      "detected_at": "2026-12-03T21:31:50.120830Z",
-      "source_patch_label": "pbe-cycle-16.24.8440205+branch.main.content.beta",
+      "detected_at": "2026-12-04T09:28:00.846653Z",
+      "source_patch_label": "pbe-cycle-16.24.8441371+branch.releases-16-24.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -1295,8 +1316,8 @@
           0.0
         ]
       },
-      "detected_at": "2026-12-03T21:31:50.120830Z",
-      "source_patch_label": "pbe-cycle-16.24.8440205+branch.main.content.beta",
+      "detected_at": "2026-12-04T09:28:00.846653Z",
+      "source_patch_label": "pbe-cycle-16.24.8441371+branch.releases-16-24.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -1333,8 +1354,8 @@
       "after": {
         "base_stats.attackDamagePerLevel": 3.0
       },
-      "detected_at": "2026-12-03T21:31:50.120830Z",
-      "source_patch_label": "pbe-cycle-16.24.8440205+branch.main.content.beta",
+      "detected_at": "2026-12-04T09:28:00.846653Z",
+      "source_patch_label": "pbe-cycle-16.24.8441371+branch.releases-16-24.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -1390,8 +1411,8 @@
           0.0
         ]
       },
-      "detected_at": "2026-12-03T21:31:50.120830Z",
-      "source_patch_label": "pbe-cycle-16.24.8440205+branch.main.content.beta",
+      "detected_at": "2026-12-04T09:28:00.846653Z",
+      "source_patch_label": "pbe-cycle-16.24.8441371+branch.releases-16-24.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -1428,8 +1449,8 @@
       "after": {
         "description": "<mainText><stats><attention> 300</attention> Health<br><attention> 45</attention> Armor<br><attention> 20</attention> Ability Haste</stats><br><br><passive>Spellblade</passive><br>After using an Ability, your next Attack deals <physicalDamage>bonus physical damage</physicalDamage>  <OnHit>On-Hit</OnHit> and creates a frost field for 2s that <status>Slows</status>.</mainText>"
       },
-      "detected_at": "2026-12-03T21:31:50.120830Z",
-      "source_patch_label": "pbe-cycle-16.24.8440205+branch.main.content.beta",
+      "detected_at": "2026-12-04T09:28:00.846653Z",
+      "source_patch_label": "pbe-cycle-16.24.8441371+branch.releases-16-24.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -1466,8 +1487,8 @@
       "after": {
         "description": "<mainText><stats><attention> 300</attention> Health<br><attention> 50</attention> Armor<br><attention> 20</attention> Ability Haste</stats><br><br><passive>Spellblade</passive><br>After using an Ability, your next Attack deals <physicalDamage>bonus physical damage</physicalDamage>  <OnHit>On-Hit</OnHit> and creates a frost field for 2s that <status>Slows</status>.</mainText>"
       },
-      "detected_at": "2026-12-03T21:31:50.120830Z",
-      "source_patch_label": "pbe-cycle-16.24.8440205+branch.main.content.beta",
+      "detected_at": "2026-12-04T09:28:00.846653Z",
+      "source_patch_label": "pbe-cycle-16.24.8441371+branch.releases-16-24.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
