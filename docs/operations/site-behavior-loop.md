@@ -91,3 +91,9 @@ handles, titles, urls, hosts, error text or lead runs;
 characters, since visitors write page paths, search terms and campaign names).
 Only the Neon copy goes into a Gemini prompt.
 A missing reading prints as `未讀到 (gap)`, never 0.
+
+## Recursive loop extensions
+
+- **Frozen 14-day outcomes (`outcome` in `site-changes.json`)**: once a change's 14-day reading finishes, its `{ window, metrics }` may be saved under `outcome`; settled rows stay in `behavior.changes` (and both saved copies) with zero GA4 Data API requests, while up to 4 active GA4 rows query GA4.
+- **Search loop (`searchLoop`, `src/lib/vitals/search-loop.ts`)**: joins 14-day Search Console `(page, topQueries, impressions, clicks, position)` from `traffic-vitals-reading` against `augment-guides.json` and `verified-interactions.json` to flag uncovered high-impression or rank 5–12 low-CTR augment pages, and evaluates `gsc_ctr` rows in `site-changes.json` over the 28-day finalized GSC daily series (Wilson 95%).
+- **Self-healing drift (`contentDrift`, `src/lib/vitals/content-drift.ts`)**: reports hidden `augment-guides` points and `verified-interactions` rows with their exact `BasisFailure` / `patchNote` reasons; `summarize()` appends a `topic: "alerts"` line whenever GSC lags >5 days, Bing errors, pipeline lanes degrade, or `driftedCount > 0`.

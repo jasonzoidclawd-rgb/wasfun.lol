@@ -57,10 +57,14 @@ export function readBreakdowns(body: string) {
   };
 }
 
+export type GooglePageQuery = { query: string; impressions: number; clicks: number; position: number };
+export type GooglePageRow = ReportRow & { position?: number; topQueries?: GooglePageQuery[] };
+export type GoogleDailyPoint = { day: string; clicks: number; impressions: number };
+
 type Reading = {
   at: string;
   clarity: { sessions: number; visitors: number; bots: number; countries: ReportRow[]; pages: ReportRow[]; referrers: ReportRow[]; devices: ReportRow[] } | null;
-  google: { day: string; provisional: boolean; clicks: number; impressions: number; countries: ReportRow[]; queries: ReportRow[] } | null;
+  google: { day: string; provisional: boolean; clicks: number; impressions: number; countries: ReportRow[]; queries: ReportRow[]; pages?: GooglePageRow[]; daily?: GoogleDailyPoint[] } | null;
   bing: { day: string; clicks: number; impressions: number; pages: ReportRow[]; queries: ReportRow[] } | null;
   bingStatus: ReturnType<typeof readBreakdowns>["bingStatus"];
 };
@@ -77,10 +81,16 @@ function latestReading(comments: Comment[]): Reading | null {
       const validRows = (rows: unknown) => Array.isArray(rows) && rows.every(row =>
         row && typeof row.label === "string" && count(row.value) !== null &&
         (row.clicks === undefined || count(row.clicks) !== null));
+      const validPages = (rows: unknown) => rows === undefined || (validRows(rows) && (rows as GooglePageRow[]).every(row =>
+        (row.position === undefined || (typeof row.position === "number" && Number.isFinite(row.position))) &&
+        (row.topQueries === undefined || (Array.isArray(row.topQueries) && row.topQueries.every(q =>
+          q && typeof q.query === "string" && count(q.impressions) !== null && count(q.clicks) !== null && typeof q.position === "number")))));
+      const validDaily = (rows: unknown) => rows === undefined || (Array.isArray(rows) && rows.every(d =>
+        d && typeof d.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.day) && count(d.clicks) !== null && count(d.impressions) !== null));
       const { clarity, google, bing } = item;
       if (clarity && (![clarity.sessions, clarity.visitors, clarity.bots].every(n => count(n) !== null) ||
         ![clarity.countries, clarity.pages, clarity.devices, clarity.referrers].every(validRows))) continue;
-      if (google && (!validRows(google.queries) || !validRows(google.countries) ||
+      if (google && (!validRows(google.queries) || !validRows(google.countries) || !validPages(google.pages) || !validDaily(google.daily) ||
         count(google.clicks) === null || count(google.impressions) === null || !/^\d{4}-\d{2}-\d{2}$/.test(google.day))) continue;
       if (bing && (!validRows(bing.queries) || !validRows(bing.pages) ||
         count(bing.clicks) === null || count(bing.impressions) === null)) continue;

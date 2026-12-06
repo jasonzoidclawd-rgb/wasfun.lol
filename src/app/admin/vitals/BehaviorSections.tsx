@@ -49,6 +49,7 @@ const VERDICT = {
  * too few and is never read on its own.
  */
 function DayByDay({ change, open }: { change: ChangeCheck; open: boolean }) {
+  if (change.frozen) return <p className={styles.note}>Settled 14-day outcome frozen in <code>site-changes.json</code> (zero GA4 quota).</p>;
   if (change.days === null) return <p className={styles.note}>Day by day: GA4 did not return the daily rows this time (named gap, not zero).</p>;
   if (!change.days.length) return <p className={styles.note}>Day by day: starts {change.live}, its first full day live.</p>;
   return <details className={styles.releaseDetails} open={open}>

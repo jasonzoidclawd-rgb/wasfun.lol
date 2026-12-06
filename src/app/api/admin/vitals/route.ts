@@ -48,14 +48,24 @@ export async function GET(request: Request) {
   const range = params.get("range");
   const days = range === "7" ? 7 : range === "90" ? 90 : 30;
   const vitals = await loadVitals(days);
+  const nowIso = new Date().toISOString();
+  const bingStatus = vitals.history?.traffic
+    ? (vitals.history.traffic.bing ? "ok" : vitals.history.traffic.bingStatus)
+    : undefined;
   const summary = summarize({
     demographics: vitals.demographics,
     googleClicks: Array.from(vitals.history?.series.clicks.values() ?? []),
     behavior: vitals.behavior,
+    health: {
+      now: nowIso,
+      degradedLanes: vitals.pipeline?.degraded_lanes,
+      driftedCount: vitals.contentDrift?.driftedCount,
+      bingStatus,
+    },
   });
   const body = {
     schema: 1,
-    generatedAt: new Date().toISOString(),
+    generatedAt: nowIso,
     range: { days },
     notes: {
       ownVisits: ownVisitsNote,

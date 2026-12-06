@@ -5,7 +5,14 @@ import type { Metric } from "./reports";
 /** The owner's traffic goal (memory 2026-11: 10,000 visitors a month). */
 export const MONTHLY_VISITOR_GOAL = 10_000;
 
-export type SummaryLine = { topic: "visitors" | "search" | "augment" | "change"; text: string; source: string };
+export type SummaryLine = { topic: "visitors" | "search" | "augment" | "change" | "alerts"; text: string; source: string };
+
+export type SummaryHealth = {
+  now?: string;
+  degradedLanes?: string[];
+  driftedCount?: number;
+  bingStatus?: string;
+};
 
 const VERDICT_ZH = {
   up: "明顯上升", down: "明顯下降", flat: "看不出差別", thin: "樣本太少，還不能比", "no-before": "改動前沒有資料", "too-early": "上線還不到一整天",
@@ -18,7 +25,12 @@ const fmt = (n: number) => new Intl.NumberFormat("en", { maximumFractionDigits: 
  * The few lines on top of /admin/vitals, in zh-TW, built only from readings
  * already on the page; a missing reading says so (讀不到), never 0.
  */
-export function summarize(input: { demographics: DemographicsReading; googleClicks: Metric[]; behavior: BehaviorReading }): SummaryLine[] {
+export function summarize(input: {
+  demographics: DemographicsReading;
+  googleClicks: Metric[];
+  behavior: BehaviorReading;
+  health?: SummaryHealth;
+}): SummaryLine[] {
   const lines: SummaryLine[] = [];
 
   const users = input.demographics.status === "ok" ? input.demographics.items.find((i) => i.dimension === "newVsReturning") : undefined;
@@ -63,6 +75,30 @@ export function summarize(input: { demographics: DemographicsReading; googleClic
       text: `最新改動「${change.id}」（${change.shipped} 上線）：${first ? `${first.metric} ${VERDICT_ZH[first.verdict]}` : "沒有指定指標"}。`,
       source: "src/lib/vitals/site-changes.json, compared on GA4 events (95%)",
     });
+  }
+
+  if (input.health) {
+    const warnings: string[] = [];
+    const nowDay = (input.health.now ?? new Date().toISOString()).slice(0, 10);
+    if (last && days(last.day, nowDay) - 1 > 5) {
+      warnings.push(`Search Console 最新只到 ${last.day}（超過 5 天未更新）`);
+    }
+    if (input.health.bingStatus === "error" || input.health.bingStatus === "property") {
+      warnings.push("Bing Webmaster 讀取失敗");
+    }
+    if (input.health.degradedLanes?.length) {
+      warnings.push(`資料管線退化（${input.health.degradedLanes.join("、")}）`);
+    }
+    if (input.health.driftedCount && input.health.driftedCount > 0) {
+      warnings.push(`${fmt(input.health.driftedCount)} 條攻略重點／互動因改版隱藏待修`);
+    }
+    if (warnings.length) {
+      lines.push({
+        topic: "alerts",
+        text: `健康警示：${warnings.join("；")}。`,
+        source: "pipeline-status.json, traffic-vitals-reading, content-drift check",
+      });
+    }
   }
   return lines;
 }
