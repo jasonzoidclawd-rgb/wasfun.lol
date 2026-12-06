@@ -2,7 +2,7 @@ import { ClientMessages } from "@/components/i18n/ClientMessages";
 import type { Metadata } from "next";
 import { ManageBillingButton, MembershipPricing, type ViewerState } from "@/components/membership/MembershipPricing";
 import { AuthErrorBanner } from "@/components/auth/AuthErrorBanner";
-import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
+import { SignInOptions } from "@/components/auth/SignInOptions";
 import { Link } from "@/i18n/navigation";
 import { pickActiveEntitlement, pickActiveMemberEntitlement, type EntitlementRow } from "@/lib/entitlements/core";
 import { createClient } from "@/lib/supabase/server";
@@ -97,7 +97,7 @@ async function readAccount(): Promise<Account> {
     const entitlements = (ents.data as EntitlementRow[]) ?? [];
     // Membership decides the plan cards; an overlay tester entitlement is not membership.
     const verdict = pickActiveMemberEntitlement(entitlements, new Date());
-    const viewer: ViewerState = !verdict.active ? "free" : verdict.entitlement.kind === "member" ? "member" : "trial";
+    const viewer: ViewerState = !verdict.active ? "free" : verdict.entitlement.kind === "member" || verdict.entitlement.kind === "vip" ? "member" : "trial";
     return { ...base, viewer, entitlements };
   } catch {
     return { ...none, viewer: "unknown" };
@@ -158,7 +158,9 @@ export default async function AccountPage({
     : undefined;
   const statusLabel = !verdict.active
     ? t("statusFree")
-    : verdict.entitlement.kind === "member"
+    : verdict.entitlement.kind === "vip"
+      ? t("statusActiveVip")
+      : verdict.entitlement.kind === "member"
       ? t("statusActiveMember")
       : verdict.entitlement.kind === "overlay_tester"
         ? t("statusActiveOverlayTester")
@@ -216,7 +218,7 @@ export default async function AccountPage({
             <AuthErrorBanner error={error} />
           </div>
           <div className="mt-6">
-            <GoogleSignInButton next={afterSignIn} label={t("signInCta")} />
+            <SignInOptions next={afterSignIn} label={t("signInCta")} />
           </div>
         </section>
       ) : (

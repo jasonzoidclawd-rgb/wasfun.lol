@@ -1013,6 +1013,7 @@
     "signOut": "登出",
     "statusTitle": "狀態",
     "statusActiveMember": "有效會員",
+    "statusActiveVip": "VIP 使用中",
     "statusActiveTrial": "體驗中",
     "statusActiveOverlayTester": "wasfun.app 測試權限",
     "statusFree": "免費帳號",
@@ -1045,6 +1046,7 @@
     "adminOnly": "僅限管理員。",
     "invitesTitle": "邀請碼",
     "createMemberInvite": "建立會員碼",
+    "createVipInvite": "建立 VIP 代碼",
     "createTrialInvite": "建立體驗碼",
     "createTesterInvite": "建立 wasfun.app 測試者代碼",
     "newCodeLabel": "新邀請碼（請立即複製，僅顯示一次）",
@@ -1340,6 +1342,20 @@
     "errors": {
       "google_identity_required": "登入方式已更新，請使用本頁的 Google 按鈕繼續。",
       "auth_callback": "登入未能完成，請再試一次。"
+    },
+    "emailOtp": {
+      "or": "或",
+      "emailLabel": "電子郵件",
+      "send": "用電子郵件收登入驗證碼",
+      "sending": "寄送中…",
+      "sent": "6 位數驗證碼已寄到 {email}，可能要一分鐘左右才會收到。",
+      "codeLabel": "6 位數驗證碼",
+      "verify": "登入",
+      "verifying": "驗證中…",
+      "changeEmail": "改用其他信箱",
+      "invalidEmail": "請輸入有效的電子郵件地址。",
+      "sendFailed": "驗證碼寄送失敗，請等一分鐘再試。",
+      "verifyFailed": "驗證碼錯誤或已過期，請重新索取。"
     }
   },
   "freshness": {

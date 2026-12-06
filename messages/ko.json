@@ -1013,6 +1013,7 @@
     "signOut": "로그아웃",
     "statusTitle": "상태",
     "statusActiveMember": "활성 멤버",
+    "statusActiveVip": "VIP 이용 중",
     "statusActiveTrial": "체험 이용",
     "statusActiveOverlayTester": "wasfun.app 테스터 권한",
     "statusFree": "무료 계정",
@@ -1045,6 +1046,7 @@
     "adminOnly": "관리자 전용.",
     "invitesTitle": "초대 코드",
     "createMemberInvite": "멤버 코드 생성",
+    "createVipInvite": "VIP 코드 만들기",
     "createTrialInvite": "체험 코드 생성",
     "createTesterInvite": "wasfun.app 테스터 코드 생성",
     "newCodeLabel": "새 코드 (지금 복사하세요 — 한 번만 표시)",
@@ -1340,6 +1342,20 @@
     "errors": {
       "google_identity_required": "로그인 방식이 변경되었습니다. 이 페이지의 Google 버튼을 이용해 주세요.",
       "auth_callback": "로그인을 완료하지 못했습니다. 다시 시도해 주세요."
+    },
+    "emailOtp": {
+      "or": "또는",
+      "emailLabel": "이메일",
+      "send": "이메일로 로그인 코드 받기",
+      "sending": "보내는 중…",
+      "sent": "{email}(으)로 6자리 코드를 보냈습니다. 도착까지 1분 정도 걸릴 수 있습니다.",
+      "codeLabel": "6자리 코드",
+      "verify": "로그인",
+      "verifying": "확인 중…",
+      "changeEmail": "다른 이메일 사용",
+      "invalidEmail": "올바른 이메일 주소를 입력하세요.",
+      "sendFailed": "코드를 보내지 못했습니다. 1분 후 다시 시도하세요.",
+      "verifyFailed": "코드가 올바르지 않거나 만료되었습니다. 새 코드를 요청하세요."
     }
   },
   "freshness": {

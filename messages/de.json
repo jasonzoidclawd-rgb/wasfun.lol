@@ -1096,6 +1096,7 @@
     "signOut": "Abmelden",
     "statusTitle": "Status",
     "statusActiveMember": "Aktives Mitglied",
+    "statusActiveVip": "VIP aktiv",
     "statusActiveTrial": "Testzugang",
     "statusActiveOverlayTester": "wasfun.app-Testerzugang",
     "statusFree": "Kostenloses Konto",
@@ -1128,6 +1129,7 @@
     "adminOnly": "Nur für Administratoren.",
     "invitesTitle": "Einladungscodes",
     "createMemberInvite": "Mitgliedscode erstellen",
+    "createVipInvite": "VIP-Code erstellen",
     "createTrialInvite": "Testcode erstellen",
     "createTesterInvite": "wasfun.app-Testercode erstellen",
     "newCodeLabel": "Neuer Code (jetzt kopieren – wird nur einmal angezeigt)",
@@ -1340,6 +1342,20 @@
     "errors": {
       "google_identity_required": "Die Anmeldung ist umgezogen. Nutze den Google-Button auf dieser Seite, um fortzufahren.",
       "auth_callback": "Die Anmeldung konnte nicht abgeschlossen werden. Bitte versuche es erneut."
+    },
+    "emailOtp": {
+      "or": "oder",
+      "emailLabel": "E-Mail",
+      "send": "Anmeldecode per E-Mail senden",
+      "sending": "Wird gesendet…",
+      "sent": "Wir haben einen 6-stelligen Code an {email} gesendet. Das kann eine Minute dauern.",
+      "codeLabel": "6-stelliger Code",
+      "verify": "Anmelden",
+      "verifying": "Wird geprüft…",
+      "changeEmail": "Andere E-Mail verwenden",
+      "invalidEmail": "Gib eine gültige E-Mail-Adresse ein.",
+      "sendFailed": "Der Code konnte nicht gesendet werden. Warte eine Minute und versuche es erneut.",
+      "verifyFailed": "Der Code ist falsch oder abgelaufen. Fordere einen neuen an."
     }
   },
   "freshness": {

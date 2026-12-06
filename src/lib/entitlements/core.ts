@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 
-export type EntitlementKind = "member" | "trial" | "overlay_tester";
+export type EntitlementKind = "vip" | "member" | "trial" | "overlay_tester";
 
 export interface EntitlementRow {
   kind: EntitlementKind | string;
@@ -35,7 +35,7 @@ export function evaluateEntitlement(
 // When nothing is active, "expired" is more actionable feedback than
 // "revoked", which beats a bare "none".
 const REASON_PRECEDENCE: InactiveReason[] = ["expired", "not-started", "revoked", "none"];
-const ENTITLEMENT_PRIORITY: EntitlementKind[] = ["member", "trial", "overlay_tester"];
+const ENTITLEMENT_PRIORITY: EntitlementKind[] = ["vip", "member", "trial", "overlay_tester"];
 
 function pickActiveEntitlementForKinds(
   rows: EntitlementRow[],
@@ -74,14 +74,22 @@ export function pickActiveMemberEntitlement(
   rows: EntitlementRow[],
   now: Date,
 ): PickedEntitlement {
-  return pickActiveEntitlementForKinds(rows, now, ["member", "trial"]);
+  return pickActiveEntitlementForKinds(rows, now, ["vip", "member", "trial"]);
+}
+
+/** VIP only: the full desktop overlay on linked devices. */
+export function pickActiveVipEntitlement(
+  rows: EntitlementRow[],
+  now: Date,
+): PickedEntitlement {
+  return pickActiveEntitlementForKinds(rows, now, ["vip"]);
 }
 
 export function pickActiveOverlayDownloadEntitlement(
   rows: EntitlementRow[],
   now: Date,
 ): PickedEntitlement {
-  return pickActiveEntitlementForKinds(rows, now, ["member", "overlay_tester"]);
+  return pickActiveEntitlementForKinds(rows, now, ["vip", "member", "overlay_tester"]);
 }
 
 /** Invite codes are stored server-side only as this digest. */

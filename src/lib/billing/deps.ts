@@ -164,8 +164,8 @@ function sharedDeps(): SharedDeps {
     memberCheck: async () => {
       try {
         const r = await requireActiveEntitlement();
-        // Only a paid-kind membership blocks checkout; a comped trial may upgrade.
-        if (r.ok) return r.entitlement.kind === "member" ? "member" : "not-member";
+        // Only a paid-kind membership (member or vip) blocks checkout; a comped trial may upgrade.
+        if (r.ok) return r.entitlement.kind === "member" || r.entitlement.kind === "vip" ? "member" : "not-member";
         return r.reason === "lookup-failed" ? "unknown" : "not-member";
       } catch {
         return "unknown";

@@ -1013,6 +1013,7 @@
     "signOut": "退出登录",
     "statusTitle": "状态",
     "statusActiveMember": "有效会员",
+    "statusActiveVip": "VIP 有效中",
     "statusActiveTrial": "体验中",
     "statusActiveOverlayTester": "wasfun.app 测试权限",
     "statusFree": "免费账号",
@@ -1045,6 +1046,7 @@
     "adminOnly": "仅限管理员。",
     "invitesTitle": "邀请码",
     "createMemberInvite": "建立会员码",
+    "createVipInvite": "创建 VIP 代码",
     "createTrialInvite": "建立体验码",
     "createTesterInvite": "创建 wasfun.app 测试者代码",
     "newCodeLabel": "新邀请码（请立即复制，仅显示一次）",
@@ -1340,6 +1342,20 @@
     "errors": {
       "google_identity_required": "登录方式已更新，请使用本页的 Google 按钮继续。",
       "auth_callback": "登录未能完成，请再试一次。"
+    },
+    "emailOtp": {
+      "or": "或",
+      "emailLabel": "邮箱",
+      "send": "用邮箱接收登录验证码",
+      "sending": "发送中…",
+      "sent": "6 位验证码已发送到 {email}，可能需要一分钟左右送达。",
+      "codeLabel": "6 位验证码",
+      "verify": "登录",
+      "verifying": "验证中…",
+      "changeEmail": "换一个邮箱",
+      "invalidEmail": "请输入有效的邮箱地址。",
+      "sendFailed": "验证码发送失败，请稍等一分钟再试。",
+      "verifyFailed": "验证码错误或已过期，请重新获取。"
     }
   },
   "freshness": {

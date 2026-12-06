@@ -1096,6 +1096,7 @@
     "signOut": "Sign out",
     "statusTitle": "Status",
     "statusActiveMember": "Active member",
+    "statusActiveVip": "Active VIP",
     "statusActiveTrial": "Trial access",
     "statusActiveOverlayTester": "wasfun.app tester access",
     "statusFree": "Free account",
@@ -1128,6 +1129,7 @@
     "adminOnly": "Administrators only.",
     "invitesTitle": "Invite codes",
     "createMemberInvite": "Create member code",
+    "createVipInvite": "Create VIP code",
     "createTrialInvite": "Create trial code",
     "createTesterInvite": "Create wasfun.app tester code",
     "newCodeLabel": "New code (copy now — shown once)",
@@ -1340,6 +1342,20 @@
     "errors": {
       "google_identity_required": "Sign-in has moved. Use the Google button on this page to continue.",
       "auth_callback": "Sign-in could not be completed. Please try again."
+    },
+    "emailOtp": {
+      "or": "or",
+      "emailLabel": "Email",
+      "send": "Email me a sign-in code",
+      "sending": "Sending…",
+      "sent": "We sent a 6-digit code to {email}. It can take a minute to arrive.",
+      "codeLabel": "6-digit code",
+      "verify": "Sign in",
+      "verifying": "Checking…",
+      "changeEmail": "Use a different email",
+      "invalidEmail": "Enter a valid email address.",
+      "sendFailed": "The code could not be sent. Wait a minute and try again.",
+      "verifyFailed": "That code did not work or has expired. Request a new one."
     }
   },
   "freshness": {

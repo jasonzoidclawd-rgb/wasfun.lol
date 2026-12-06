@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
+import { SignInOptions } from "@/components/auth/SignInOptions";
 import type { DisplayPrices, Interval } from "@/lib/billing/config";
 import type { PaddleCheckoutPayload } from "@/lib/billing/paddle-handlers";
 
@@ -219,7 +219,7 @@ export function MembershipPricing({
               <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">{t("unknownViewer")}</p>
             ) : priced && viewer === "anon" ? (
               <div className="flex flex-col items-start gap-2">
-                <GoogleSignInButton next={signInNext} label={t("signInToStart")} />
+                <SignInOptions next={signInNext} label={t("signInToStart")} />
                 <p className="text-[13px] text-[var(--color-text-muted)]">{t("signInWhy")}</p>
               </div>
             ) : priced ? (

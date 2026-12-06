@@ -1096,6 +1096,7 @@
     "signOut": "Cerrar sesión",
     "statusTitle": "Estado",
     "statusActiveMember": "Miembro activo",
+    "statusActiveVip": "VIP activo",
     "statusActiveTrial": "Acceso de prueba",
     "statusActiveOverlayTester": "Acceso de probador de wasfun.app",
     "statusFree": "Cuenta gratuita",
@@ -1128,6 +1129,7 @@
     "adminOnly": "Solo administradores.",
     "invitesTitle": "Códigos de invitación",
     "createMemberInvite": "Crear código de miembro",
+    "createVipInvite": "Crear código VIP",
     "createTrialInvite": "Crear código de prueba",
     "createTesterInvite": "Crear código de probador de wasfun.app",
     "newCodeLabel": "Código nuevo (cópialo ahora: solo se muestra una vez)",
@@ -1340,6 +1342,20 @@
     "errors": {
       "google_identity_required": "El inicio de sesión cambió de lugar. Usa el botón de Google de esta página para continuar.",
       "auth_callback": "No se pudo completar el inicio de sesión. Inténtalo de nuevo."
+    },
+    "emailOtp": {
+      "or": "o",
+      "emailLabel": "Correo electrónico",
+      "send": "Envíame un código de acceso",
+      "sending": "Enviando…",
+      "sent": "Enviamos un código de 6 dígitos a {email}. Puede tardar un minuto.",
+      "codeLabel": "Código de 6 dígitos",
+      "verify": "Iniciar sesión",
+      "verifying": "Comprobando…",
+      "changeEmail": "Usar otro correo",
+      "invalidEmail": "Introduce un correo válido.",
+      "sendFailed": "No se pudo enviar el código. Espera un minuto e inténtalo de nuevo.",
+      "verifyFailed": "El código no es válido o ha caducado. Pide uno nuevo."
     }
   },
   "freshness": {
