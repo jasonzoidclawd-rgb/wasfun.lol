@@ -5516,5 +5516,100 @@
   ],
   "patch": "26.23",
   "checked_at": "2026-12-06"
+ },
+ {
+  "id": "fytzjy-8V1xtd1hjHo-protein-shake-butterflies-tank",
+  "creator": "fytzjy",
+  "video_id": "8V1xtd1hjHo",
+  "url": "https://www.youtube.com/watch?v=8V1xtd1hjHo",
+  "t": "0:12",
+  "claim": "迷人蝶影平常出 4 個禁忌之像再接月光石、黎明核心；有蛋白飲時改出雙抗坦裝（蘭頓、冰心等），因為蛋白飲按額外雙抗給治盾強度，蝴蝶傷害跟著漲。",
+  "augment": "protein-shake",
+  "kind": "build",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_ProteinShake InitialHS 25, ConversionRate 0.35 (bonus armor, bonus MR); cdragon-item-latest.json 3114 Forbidden Idol 8% HSP; public/data/augments.json enchanting-butterflies (+3 per 1% HSP, first butterfly)",
+    "note": "我們的計算：額外護甲 100、額外魔抗 100 時蛋白飲給 25 + 35 + 35 = 95% 治盾強度，4 個禁忌之像只有 32%；第一隻蝴蝶多 95 × 3 = 285 對 32 × 3 = 96。只有我們的檔案，沒實測"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "aram-snowball-79D81PP8u3A-teemo-q-blind-3s",
+  "creator": "aram-snowball",
+  "video_id": "79D81PP8u3A",
+  "url": "https://www.youtube.com/watch?v=79D81PP8u3A",
+  "t": "0:00",
+  "claim": "提摩 Q 致盲 5 級是 3 秒。",
+  "champion": "teemo",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json teemo TeemoQ BlindDuration [_,2.0,2.25,2.5,2.75,3.0]",
+    "note": "5 級 3.0 秒，和標題一致。韓文由我們讀，無母語校對"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "aram-snowball-79D81PP8u3A-teemo-q-1s-eureka",
+  "creator": "aram-snowball",
+  "video_id": "79D81PP8u3A",
+  "url": "https://www.youtube.com/watch?v=79D81PP8u3A",
+  "t": "0:04",
+  "claim": "提摩拿靈光一閃（法強 30% 換急速）堆法強，Q 冷卻能壓到約 1 秒。",
+  "champion": "teemo",
+  "augment": "eureka",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/abilities.json teemo Q cooldown [7,7,7,7,7]; public/data/augments.json eureka (haste = 30% AP)",
+    "note": "我們的計算：7 × 100/(100 + 急速) = 1 要 600 技能急速，只靠靈光一閃要 2000 法強；有其他急速來源才可能。韓文由我們讀，無母語校對"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "aram-snowball-79D81PP8u3A-teemo-tripleshot-blind",
+  "creator": "aram-snowball",
+  "video_id": "79D81PP8u3A",
+  "url": "https://www.youtube.com/watch?v=79D81PP8u3A",
+  "t": "0:00",
+  "claim": "提摩 Q 拿三連射，多射出的兩發也會致盲，一次 Q 致盲三個人。",
+  "champion": "teemo",
+  "augment": "tripleshot",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json tripleshot wikiDescription",
+    "note": "wiki 只寫多兩發、同一目標再中只有 30% 傷害，沒寫附帶效果（致盲）跟不跟（缺口）。結論適用三連射升級的所有帶控技能。見 V91。韓文由我們讀，無母語校對"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "多射的兩發也帶致盲",
+    "formula": "1 + 2",
+    "expected": 3
+   },
+   {
+    "hypothesis": "只有主目標致盲",
+    "formula": "1",
+    "expected": 1
+   }
+  ],
+  "measure": "V91：自訂大混戰，提摩拿三連射，對站在一起的三個機器人放 Q，數頭上有致盲標記的機器人數",
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
  }
 ]
