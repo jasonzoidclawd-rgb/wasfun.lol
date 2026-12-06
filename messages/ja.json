@@ -2241,5 +2241,20 @@
     "gameLength": "· 試合時間 {length}",
     "outOf": "全 {n} 件中",
     "source": "出典：プレイヤーが WASFUN.LOL オーバーレイでアップロードした試合の、Riot による試合結果の数値。1日1回更新。"
+  },
+  "memberDepth": {
+    "teaserTitle": "Member 詳細",
+    "teaserBody": "高ランクの勝率、各ピックラウンドの勝率、{name} のすべてのコンボ評価を広告なしで。",
+    "cta": "プランを見る",
+    "highRank": "高ランク",
+    "vsAll": "全ランク比 {delta}",
+    "rounds": "ピックラウンド別勝率",
+    "roundsShare": "ピックの割合",
+    "pick": "{pick} 回目",
+    "combos": "コンボ評価",
+    "combosNote": "評価はチャンピオンのスキル構成とオーグメントの相性を私たちが読んだもので、試合結果ではありません。C は罠です。",
+    "loading": "Member 統計を読み込み中…",
+    "failed": "Member 統計を読み込めませんでした。",
+    "none": "このページの Member 統計はまだありません。"
   }
 }
