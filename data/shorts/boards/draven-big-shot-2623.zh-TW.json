@@ -1,0 +1,169 @@
+{
+  "header": [
+    "達瑞文 6,708 暴擊 [[c:dr46-game]]",
+    "狂暴一擊 46 殺 [[c:dr46-game]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/big-shot",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "clip_starts": {
+    "draven-t1580-1596/16-23_TW2-469375950_01.webm": 1580.0,
+    "draven-t1623-1645/16-23_TW2-469375950_01.webm": 1623.0
+  },
+  "kills": {
+    "claim": "dr46-kills",
+    "times": [
+      1587.221,
+      1587.489,
+      1587.622,
+      1630.276,
+      1630.309,
+      1630.343,
+      1637.357
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "draven-t1580-1596/16-23_TW2-469375950_01.webm",
+      "from": 4.0,
+      "seconds": 4.2,
+      "say": "零點四秒三殺，達瑞文這場打出六千七百零八暴擊 [[c:dr46-kills]] [[c:dr46-game]]",
+      "sub": "*0.4 秒三殺*！最大暴擊 *6,708* [[c:dr46-kills]] [[c:dr46-game]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/uts/summoneremotes/events/aprilfools/em_event_aprilfools_dravenhead_inventory.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1580-1596/16-23_TW2-469375950_01.webm",
+      "from": 8.2,
+      "seconds": 4.6,
+      "zoom": {
+        "at": 0.5,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.2
+        ]
+      }
+    },
+    {
+      "kind": "cards",
+      "tag": "依 Riot 遊戲檔重繪",
+      "transition": "zoom",
+      "reveal": 1,
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/questburstingteeth_large.png",
+          "rarity": "gold",
+          "name": "牙仙",
+          "text": "2.5秒內造成25%生命傷害掉落牙齒，每顆+3物穿、+3魔穿 [[c:dr46-tooltip-zh]]",
+          "tags": [
+            "傷害"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/bigshot_large.png",
+          "rarity": "prismatic",
+          "name": "狂暴一擊",
+          "text": "+35%暴擊傷害與+25%額外物攻，75%攻速轉為暴擊傷害 [[c:dr46-tooltip-zh]]",
+          "tags": [
+            "傷害"
+          ]
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_gold.png",
+          "rarity": "gold",
+          "name": "寶石手鍊",
+          "text": "指定技能可暴擊並造成45%額外傷害，+25%暴擊率 [[c:dr46-tooltip-zh]]",
+          "tags": [
+            "傷害"
+          ]
+        }
+      ],
+      "say": "核心是狂暴一擊配寶石手鍊：加三十五趴暴傷、把七成五攻速轉暴傷，技能還能暴擊四成五 [[c:dr46-augments]] [[c:dr46-tooltip-zh]]",
+      "sub": "*狂暴一擊*＋*寶石手鍊*：75%攻速轉暴傷、技能暴擊+45% [[c:dr46-augments]] [[c:dr46-tooltip-zh]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
+      "from": 4.0,
+      "seconds": 5.5,
+      "transition": "whip",
+      "say": "最後一波，零點零七秒同時蒸發三個人 [[c:dr46-kills]] [[c:dr46-footage]]",
+      "sub": "*0.07 秒* 同時蒸發 *三人*！ [[c:dr46-kills]] [[c:dr46-footage]]",
+      "zoom": {
+        "at": 3.5,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.2
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
+      "from": 9.5,
+      "seconds": 6.5,
+      "say": "四連殺收尾，這場四十六殺、十四萬六千傷害 [[c:dr46-game]]",
+      "sub": "*四連殺*！全場 *46 殺*、*146,608* 傷害 [[c:dr46-game]]",
+      "zoom": {
+        "at": 4.5,
+        "scale": 2.0,
+        "focus": [
+          0.5,
+          0.2
+        ]
+      },
+      "build": {
+        "title": "最終出裝 [[c:dr46-build]]",
+        "at": 0.4,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6696_axiomarc.png",
+            "name": "公理弧刃"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6676_marksman_t3_thecollector.png",
+            "name": "蒐集者"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6697_hubris.png",
+            "name": "傲慢"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3031_marksman_t3_infinityedge.png",
+            "name": "無盡之刃"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3032_yuntalwildarrows.png",
+            "name": "雲陶狂箭"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3008_gluttonousgreaves.png",
+            "name": "貪婪護脛"
+          }
+        ]
+      },
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
+      "from": 16.0,
+      "seconds": 5.9,
+      "say": "直接點爆主堡！狂暴一擊配寶石手鍊，換你玩達瑞文會拿嗎？ [[c:dr46-game]] [[c:dr46-augments]]",
+      "sub": "點爆主堡！*狂暴一擊＋寶石手鍊*，你會選嗎？ [[c:dr46-game]] [[c:dr46-augments]]",
+      "transition": "whip"
+    }
+  ]
+}

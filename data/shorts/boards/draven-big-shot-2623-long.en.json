@@ -1,0 +1,258 @@
+{
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+10%",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "clip_starts": {
+    "draven-t74-91/16-23_TW2-469375950_01.webm": 74.0,
+    "draven-t256-286/16-23_TW2-469375950_01.webm": 256.0,
+    "draven-t590-613/16-23_TW2-469375950_01.webm": 590.0,
+    "draven-t925-941/16-23_TW2-469375950_01.webm": 925.0,
+    "draven-t1580-1596/16-23_TW2-469375950_01.webm": 1580.0,
+    "draven-t1623-1645/16-23_TW2-469375950_01.webm": 1623.0
+  },
+  "kills": {
+    "claim": "dr46-kills",
+    "times": [
+      81.321,
+      83.425,
+      597.383,
+      602.682,
+      604.454,
+      932.032,
+      932.165,
+      932.9,
+      1587.221,
+      1587.489,
+      1587.622,
+      1630.276,
+      1630.309,
+      1630.343,
+      1637.357
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
+      "from": 5.0,
+      "seconds": 5.5,
+      "say": "Three enemies deleted in zero point zero seven seconds—part of a forty-six kill, six thousand seven hundred eight crit Draven game. [[c:dr46-kills]] [[c:dr46-game]]",
+      "sub": "*0.07s TRIPLE BEAM*! 46 Kills, *6,708 Crit* [[c:dr46-kills]] [[c:dr46-game]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/uts/summoneremotes/events/aprilfools/em_event_aprilfools_dravenhead_inventory.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "title",
+      "clip": "draven-t74-91/16-23_TW2-469375950_01.webm",
+      "from": 0.0,
+      "seconds": 3.5,
+      "title": "46-Kill Big Shot Draven | Patch 26.23 [[c:dr46-game]]",
+      "sub": "27m 23s | 146,608 Champion Damage | 12 Doubles, 4 Triples, 1 Quadra [[c:dr46-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t74-91/16-23_TW2-469375950_01.webm",
+      "from": 0.0,
+      "seconds": 8.0,
+      "say": "Eighty-one seconds in, Draven picks up an early double kill. Five augments powered this run, starting with Jeweled Bracelet for forty-five percent bonus spell crit damage and Tooth Fairy for stacking lethality. [[c:dr46-kills]] [[c:dr46-tooltip-en]]",
+      "sub": "1:21 *Double Kill*: *Jeweled Bracelet* + *Tooth Fairy* [[c:dr46-kills]] [[c:dr46-tooltip-en]]",
+      "panel": {
+        "title": "Augments (1/2) [[c:dr46-augments]]",
+        "at": 1.0,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_gold.png",
+            "name": "Jeweled Bracelet",
+            "text": "Rolled spell crits (+45% dmg), +25% Crit Chance [[c:dr46-tooltip-en]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/questburstingteeth_large.png",
+            "name": "Tooth Fairy",
+            "text": "25% HP burst in 2.5s drops a tooth (+3 Lethality) [[c:dr46-tooltip-en]]"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t74-91/16-23_TW2-469375950_01.webm",
+      "from": 8.0,
+      "seconds": 8.9,
+      "zoom": {
+        "at": 1.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.19
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t256-286/16-23_TW2-469375950_01.webm",
+      "from": 0.0,
+      "seconds": 14.0,
+      "say": "By four minutes the snowball is rolling. Prismatic Big Shot adds thirty-five percent crit damage and converts seventy-five percent attack speed into more crit damage, backed by The Boom and the Bass and Arcane Axiom ult resets. [[c:dr46-augments]] [[c:dr46-tooltip-en]]",
+      "sub": "*Big Shot* + *Boom & Bass* + *Arcane Axiom* [[c:dr46-augments]] [[c:dr46-tooltip-en]]",
+      "panel": {
+        "title": "Augments (2/2) [[c:dr46-augments]]",
+        "at": 0.8,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/bigshot_large.png",
+            "name": "Big Shot",
+            "text": "+35% Crit Dmg, +25% bonus AD, 75% AS→Crit Dmg [[c:dr46-tooltip-en]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/theboomandthebass_large.png",
+            "name": "The Boom and the Bass",
+            "text": "Faster post-cast attack + on-hit magic + MS"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/arcaneaxiom_large.png",
+            "name": "Arcane Axiom",
+            "text": "15-30% Ult CD refund on 3s takedowns [[c:dr46-tooltip-en]]"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t256-286/16-23_TW2-469375950_01.webm",
+      "from": 14.0,
+      "seconds": 15.9,
+      "say": "Total physical damage hits four hundred seventy-three thousand, three times the next highest player. [[c:dr46-game]]",
+      "sub": "*473,220* Total Physical Damage (3.0x Runner-Up) [[c:dr46-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t590-613/16-23_TW2-469375950_01.webm",
+      "from": 0.0,
+      "seconds": 11.0,
+      "say": "At ten minutes, Draven chases down the first triple kill of the match. [[c:dr46-kills]]",
+      "sub": "10:00 — *Triple Kill #1* [[c:dr46-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t590-613/16-23_TW2-469375950_01.webm",
+      "from": 11.0,
+      "seconds": 12.0,
+      "zoom": {
+        "at": 3.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.19
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t925-941/16-23_TW2-469375950_01.webm",
+      "from": 0.0,
+      "seconds": 7.0,
+      "say": "At fifteen thirty-two, three enemies drop inside zero point eight seven seconds. [[c:dr46-kills]]",
+      "sub": "15:32 — *0.87s Triple Kill* [[c:dr46-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t925-941/16-23_TW2-469375950_01.webm",
+      "from": 7.0,
+      "seconds": 8.9,
+      "zoom": {
+        "at": 1.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.19
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1580-1596/16-23_TW2-469375950_01.webm",
+      "from": 0.0,
+      "seconds": 8.0,
+      "say": "At twenty-six minutes with full build—Axiom Arc, Collector, Hubris, Infinity Edge, and Yun Tal—three more fall in zero point four seconds. [[c:dr46-kills]] [[c:dr46-build]]",
+      "sub": "26:27 — *0.40s Triple Kill* + Full Build [[c:dr46-kills]] [[c:dr46-build]]",
+      "panel": {
+        "title": "Final Build [[c:dr46-build]]",
+        "at": 0.5,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6696_axiomarc.png",
+            "name": "Axiom Arc",
+            "text": "Lethality + Ult CD refund on takedowns"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6676_marksman_t3_thecollector.png",
+            "name": "The Collector",
+            "text": "Crit + Lethality + 5% HP execute [[c:dr46-build]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6697_hubris.png",
+            "name": "Hubris",
+            "text": "Stacking bonus AD on takedowns"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3031_marksman_t3_infinityedge.png",
+            "name": "Infinity Edge",
+            "text": "Massive Crit Damage multiplier"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1580-1596/16-23_TW2-469375950_01.webm",
+      "from": 8.0,
+      "seconds": 7.9,
+      "zoom": {
+        "at": 1.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.19
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
+      "from": 0.0,
+      "seconds": 10.0,
+      "say": "Final push: three champions vanish in zero point zero seven seconds, with ability damage peaking at eight thousand two hundred thirty-eight. [[c:dr46-kills]] [[c:dr46-game]]",
+      "sub": "Endgame — *0.07s Triple Burst* (8,238 Ability Dmg) [[c:dr46-kills]] [[c:dr46-game]]",
+      "zoom": {
+        "at": 7.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.19
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
+      "from": 10.0,
+      "seconds": 11.9,
+      "say": "Quadra kill right into the Nexus. Forty-six kills, eleven spree, one hundred forty-six thousand damage. Which augment in this five-stack is your favorite? [[c:dr46-game]]",
+      "sub": "*Quadra + Nexus*! 46 Kills, 146,608 Dmg — which augment is #1? [[c:dr46-game]]",
+      "zoom": {
+        "at": 4.5,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.19
+        ]
+      }
+    }
+  ]
+}
