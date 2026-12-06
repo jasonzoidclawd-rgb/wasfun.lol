@@ -481,7 +481,10 @@
     "newSince": "{patch} 新增",
     "nextTitle": "最常搭配 {name} 的英雄",
     "nextPlan": "{champion} 出裝攻略",
-    "nextSource": "依 {source} 場數"
+    "nextSource": "依 {source} 場數",
+    "interactionsTitle": "已查證互動與疊加規則",
+    "interactionSourcePatch": "來源：{patch} 版本說明",
+    "interactionSourceWiki": "來源：LoL Wiki"
   },
   "items": {
     "title": "隨機單中：大混戰裝備",

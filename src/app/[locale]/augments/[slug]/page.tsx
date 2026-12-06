@@ -55,6 +55,8 @@ import { AugmentEligibleChampions, type EligibleChampion, type MarkedAbility } f
 import { AugmentRoles } from "@/components/augments/AugmentRoles";
 import { AugmentGuide } from "@/components/augments/AugmentGuide";
 import { augmentGuide } from "@/lib/augments/augment-guides";
+import { VerifiedInteractions, type ResolvedInteractionRow } from "@/components/augments/VerifiedInteractions";
+import { buildInteractionContext, verifiedInteractions } from "@/lib/augments/verified-interactions";
 import { riotAugmentRecord } from "@/lib/augments/riot-augment-record";
 import { Delta } from "@/components/ui/broadcast";
 import { shortMonthDay } from "@/lib/i18n/short-date";
@@ -507,6 +509,16 @@ export default async function AugmentDetailPage({
   const description = wikiTranslation || nativeDescription(augment, locale);
   // hand-written key points, each shown only while the Riot values and texts it rests on are current
   const guide = augmentGuide(augment.slug, { wiki: rawWiki, riot: riotAugmentRecord(augment.augmentId) }, locale);
+  const rawInteractions = live ? verifiedInteractions(augment.slug, buildInteractionContext(augments), locale) : null;
+  const interactions: ResolvedInteractionRow[] | null = rawInteractions
+    ? rawInteractions.map((row) => ({
+        ...row,
+        targets: row.targets.flatMap((targetSlug) => {
+          const target = augments.find((a) => a.slug === targetSlug);
+          return target ? [{ slug: target.slug, name: localizedName(target, locale) }] : [];
+        }),
+      }))
+    : null;
   const statsDate = stats?.dataDate ? shortMonthDay(stats.dataDate, locale) : null;
   const deltaTitle = stats?.previousDate ? tb("deltaSince", { date: shortMonthDay(stats.previousDate, locale) }) : null;
   const iconNote = currentChange
@@ -837,6 +849,12 @@ export default async function AugmentDetailPage({
           <div className={`flex min-w-0 flex-col gap-10 lg:col-start-1 ${guide ? "lg:row-start-3" : "lg:row-start-2"}`}>
             {eligible.length > 0 && eligiblePatch && offeredCounts && (
               <AugmentEligibleChampions name={augmentName} champions={eligible} roster={offeredCounts.roster} patch={eligiblePatch} source={getStatsProvider().name} marksAbilities={!!terms} />
+            )}
+
+            {interactions && (
+              <div data-track-section="interactions">
+                <VerifiedInteractions rows={interactions} wikiUrl={wikiUrl} />
+              </div>
             )}
 
             <EntityHotfixes englishName={augment.name} locale={locale} />

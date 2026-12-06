@@ -184,13 +184,17 @@ def build_patch_entry(patch: str, article_html: str | None, source_url: str | No
     }
 
 
-def _patch_notes_meta(patch: str) -> tuple[str | None, str | None]:
+def _patch_notes_meta(patch: str, existing: dict | None = None) -> tuple[str | None, str | None]:
     try:
         doc = json.loads(PATCH_METADATA_PATH.read_text(encoding="utf-8"))
     except FileNotFoundError:
-        return None, None
+        doc = {}
     meta = next((p for p in doc.get("patches", []) if p.get("version") == patch), {})
-    return meta.get("sourceUrl"), meta.get("publishedAt")
+    sources = (existing or {}).get("sources") or {}
+    return (
+        meta.get("sourceUrl") or sources.get("patchNotes"),
+        meta.get("publishedAt") or sources.get("patchNotesPublishedAt"),
+    )
 
 
 def main() -> None:
@@ -207,7 +211,7 @@ def main() -> None:
     if existing and existing.get("status") == "complete" and not args.force:
         print(f"changed-augments: {args.patch} complete; keeping it")
         return
-    url, published_at = _patch_notes_meta(args.patch)
+    url, published_at = _patch_notes_meta(args.patch, existing)
     article = None
     if args.html:
         article = Path(args.html).read_text(encoding="utf-8")

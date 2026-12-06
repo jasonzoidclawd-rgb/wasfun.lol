@@ -3,7 +3,7 @@
  "patches": {
   "26.19": {
    "patch": "26.19",
-   "parsedAt": "2026-09-27T22:03:08.983678+00:00",
+   "parsedAt": "2026-12-06T06:21:59.146443+00:00",
    "status": "complete",
    "policyWhileProvisional": "treat every augment as changed",
    "sources": {
@@ -79,20 +79,55 @@
      "evidence": [
       "patch-notes:bugfix"
      ]
+    },
+    {
+     "augmentId": "Upgrade_Ravenous",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
     }
    ],
-   "unmatchedNames": []
+   "unmatchedNames": [],
+   "riotLines": {
+    "ARAM_ClownCollege": [
+     "Fixed a bug where Clown College used the wrong text color for true damage."
+    ],
+    "ARAM_HighRoller": [
+     "Drop Rate: Further reduced."
+    ],
+    "ARAM_MadScientist": [
+     "Fixed a bug where Mad Scientist granted both +30% Attack Damage and Ability Power instead of 30% Adaptive Force."
+    ],
+    "ARAM_Multishot": [
+     "Fixed a bug where Multishot had extra quest step requirements for Nami's and Ezreal's ultimate abilities."
+    ],
+    "ARAM_SkilledSniper": [
+     "Fixed a bug where Vel'Koz's W did not get the correct refund with Skilled Sniper."
+    ],
+    "BurstingTeeth": [
+     "Fixed a bug where Bursting Teeth did not trigger due to a per-target cooldown."
+    ],
+    "KingMe": [
+     "Fixed a bug where King Me had debug Augment name shoutouts, including Hellbent, Overloaded, Surge Field, and Spirit Bomb."
+    ],
+    "UltimateAwakening": [
+     "Fixed a bug where Bel'Veth's Q did not reset after using her ultimate when she had Ultimate Awakening."
+    ],
+    "Upgrade_Ravenous": [
+     "Fixed a bug where removing Upgrade Ravenous resulted in negative Life Steal for all your items."
+    ]
+   }
   },
   "26.20": {
    "patch": "26.20",
-   "parsedAt": "2026-10-10T01:49:04.195648+00:00",
+   "parsedAt": "2026-12-06T06:21:59.997151+00:00",
    "status": "complete",
    "policyWhileProvisional": "treat every augment as changed",
    "sources": {
     "patchNotes": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-20-notes",
     "patchNotesPublishedAt": "2026-10-06T18:00:00.000Z",
     "patchNotesMayhemSection": true,
-    "cdragonDiffEvents": 1
+    "cdragonDiffEvents": 2
    },
    "changed": [
     {
@@ -139,6 +174,12 @@
      ]
     },
     {
+     "augmentId": "ARAM_SonicBoom",
+     "evidence": [
+      "cdragon-diff:text"
+     ]
+    },
+    {
      "augmentId": "Ability_SelfAOE_DoubleCast",
      "evidence": [
       "patch-notes:bugfix"
@@ -170,30 +211,94 @@
      ]
     },
     {
+     "augmentId": "Quest_UltraHydra",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
      "augmentId": "SharkTempest",
+     "evidence": [
+      "patch-notes:balance"
+     ]
+    },
+    {
+     "augmentId": "SquishySlappyGrab",
      "evidence": [
       "patch-notes:balance"
      ]
     }
    ],
-   "unmatchedNames": [
-    {
-     "augmentId": null,
-     "name": "Squishy Slappy Grab",
-     "evidence": "patch-notes:balance"
-    }
-   ]
+   "unmatchedNames": [],
+   "riotLines": {
+    "ARAM_DivineDomain": [
+     "Fixed a bug where Urgot (W) missile would destroy Rite of Ascension's Soul."
+    ],
+    "ARAM_InfernalSoul": [
+     "Fixed a bug where Infernal Soul and Jeweled Gauntlet tracked damage dealt to minions."
+    ],
+    "ARAM_InfernoTriggered": [
+     "Cooldown: 15s ⇒ 5s"
+    ],
+    "ARAM_Juiced": [
+     "REMOVED Mana Drain: Removed",
+     "Damage-to-Mana Ratio: 4.5% ⇒ 7%",
+     "NEW Ranged Mod: 80% of the 7%"
+    ],
+    "ARAM_LegDay": [
+     "Slow Resist: 40% ⇒ 50%"
+    ],
+    "ARAM_Minionmancer": [
+     "Fixed a bug where Minion Mancer's damage amplification did not work on Shaco (R) Explosion and Ivern R's knockup."
+    ],
+    "ARAM_SkilledSniper": [
+     "Fixed a bug where Aurora (Q) does not gain ability cooldown from the Skilled Sniper Augment."
+    ],
+    "Ability_SelfAOE_DoubleCast": [
+     "Fixed a bug where Shen's Echo Cast Shadow Dash (E) fails to Dash when Shen flashed or queued another spell.",
+     "Fixed a bug where a move command can change Echo Cast's Clone direction."
+    ],
+    "FishBait": [
+     "Fixed a bug where Shark Bait displayed an empty buff bar."
+    ],
+    "KingMe": [
+     "Fixed a bug where King Me persisted in the slot after completing the quest.",
+     "Fixed a bug where King Me transmute to Overloaded causes Overloaded to be non-functional."
+    ],
+    "Missile_Split": [
+     "Split Trigger: On first unit hit ⇒ On end or recast",
+     "Fixed a bug where Lucian's (W) missile fails to split with Spell Split augment when casting (E) during the spell cast.",
+     "Fixed a bug where Spell Split missiles do not split when casting a Summoner Spell during the ability's cast time.",
+     "Fixed a bug where champions are unable to queue other spells when casting an Ability enhanced by the Spell Split Augment."
+    ],
+    "PromQueen": [
+     "Fixed a bug where Prom Queen's cooldown icon disappears upon death."
+    ],
+    "Quest_UltraHydra": [
+     "Fixed a bug where Ultra Hydra's quest and card icon did not match up."
+    ],
+    "SharkTempest": [
+     "Slow: 30% for 3s ⇒ 40% for 3s",
+     "Base Area of Effect Damage: 50–100 ⇒ 100–200",
+     "Attached Damage over 3s: 75–225 + 0.6 bonus AD + 0.36 AP ⇒ 90–270 + 0.75 bonus AD + 0.45 AP"
+    ],
+    "SquishySlappyGrab": [
+     "Cooldown: 35s ⇒ 30s",
+     "Damage: 30–100 + 10% bonus Health ⇒ 50–150 + 15% bonus Health",
+     "Shield per Target: 35–150 + 50% bonus Armor + 50% bonus Magic Resistance ⇒ 50–200 + 50% bonus Armor + 50% bonus Magic Resistance"
+    ]
+   }
   },
   "26.21": {
    "patch": "26.21",
-   "parsedAt": "2026-10-24T14:25:57.331440+00:00",
+   "parsedAt": "2026-12-06T06:22:00.971891+00:00",
    "status": "complete",
    "policyWhileProvisional": "treat every augment as changed",
    "sources": {
     "patchNotes": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-21-notes",
     "patchNotesPublishedAt": "2026-10-20T18:00:00.000Z",
     "patchNotesMayhemSection": true,
-    "cdragonDiffEvents": 2
+    "cdragonDiffEvents": 37
    },
    "changed": [
     {
@@ -203,17 +308,228 @@
      ]
     },
     {
+     "augmentId": "ARAM_Multishot",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
      "augmentId": "ARAM_Upgrade_Immolate",
      "evidence": [
       "cdragon-diff:text"
      ]
+    },
+    {
+     "augmentId": "ArcaneAxiom",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "ArmoredImpact",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "BEES",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "BigShot",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "BlueBarrier",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "BrassBlast",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "CrimsonCobalt",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "DoubleTime",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "EnchantingButterflies",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "FlowOfSpirit",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "Fruitify",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "GetJinxed",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "GiftoftheDrowned",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "GroupHug",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "HandsOffTheTalent",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "HeavyIsTheCrown",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "JeweledBracelet",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "LichBrain",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "LonelyWarrior",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "MoshMonster",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "NoManaNoProblem",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "PoroCharge_Active",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "Salvation",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "SapMagic",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "Sound_Barrier",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "StillHere",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "TakeemDownDownDown",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "TheBoomAndTheBass",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "ThirdTimesTheHarm",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "TickleMonster",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "Totentanz",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "UltimateRecursion",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "Upgrade_Stormsurge",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "WeaponOfDestiny",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
     }
    ],
-   "unmatchedNames": []
+   "unmatchedNames": [],
+   "riotLines": {}
   },
   "26.22": {
    "patch": "26.22",
-   "parsedAt": "2026-11-06T23:36:37.607858+00:00",
+   "parsedAt": "2026-12-06T06:22:01.912604+00:00",
    "status": "complete",
    "policyWhileProvisional": "treat every augment as changed",
    "sources": {
@@ -237,6 +553,12 @@
     },
     {
      "augmentId": "ArmoredImpact",
+     "evidence": [
+      "patch-notes:balance"
+     ]
+    },
+    {
+     "augmentId": "BEES",
      "evidence": [
       "patch-notes:balance"
      ]
@@ -279,6 +601,12 @@
      ]
     },
     {
+     "augmentId": "RISE",
+     "evidence": [
+      "patch-notes:balance"
+     ]
+    },
+    {
      "augmentId": "SoulEater",
      "evidence": [
       "patch-notes:balance"
@@ -310,18 +638,65 @@
      ]
     }
    ],
-   "unmatchedNames": [
-    {
-     "augmentId": null,
-     "name": "BEES!!!",
-     "evidence": "patch-notes:balance"
-    },
-    {
-     "augmentId": null,
-     "name": "RISE!",
-     "evidence": "patch-notes:balance"
-    }
-   ]
+   "unmatchedNames": [],
+   "riotLines": {
+    "ARAM_ImTheJuggernaut": [
+     "Stacks of Juggernauting required for each Juggernauting level: 10 ⇒ 7"
+    ],
+    "ARAM_JeweledGauntlet": [
+     "Fixed a bug where Jeweled Gauntlet was not giving the correct Critical Strike chance with escAPADe and ADAPt."
+    ],
+    "ArmoredImpact": [
+     "Damage: 50 - 125 + 250% bonus Armor ⇒ 25 - 125 + 220% bonus Armor"
+    ],
+    "BEES": [
+     "Base Damage Scaling: 75 - 200 + 150% bonus AD + 70% total AP ⇒ 75 - 140 + 150% bonus AD + 70% total AP",
+     "Hive Travel Time:.75s ⇒ 1.1s"
+    ],
+    "BrassBlast": [
+     "Cooldown: 75s ⇒ 50s",
+     "REMOVED Minion Damage: Removed"
+    ],
+    "CrimsonCobalt": [
+     "Mark VFX: Visible to all players ⇒ Visible only to the augment owner",
+     "Fixed a bug with Crimson Cobalt where some champion’s empowered basic attacks were not consuming the mark."
+    ],
+    "DarkWind": [
+     "Bonus Health Heal Ratio:.1 ⇒.12",
+     "Base Heal: 50 - 200 ⇒ 75 - 300"
+    ],
+    "GetJinxed": [
+     "Fixed a bug where using Get Jinxed when killed by the fountain turret caused the player to not be able to move."
+    ],
+    "MoshMonster": [
+     "Fixed a bug where Mosh Monster’s slowing effect persisted after death."
+    ],
+    "OneHitWonder": [
+     "NEW Effect: [Ability] gains increased damage based on your Ability Haste but no longer benefits from Ability Haste."
+    ],
+    "RISE": [
+     "NEW Effect: Killing enemy champions with your Ultimate resets the cooldown, up to 3 times."
+    ],
+    "SoulEater": [
+     "Health Gain per Stack: 20 ⇒ 30"
+    ],
+    "SquishySlappyGrab": [
+     "Shield per Pulled Target: 50 - 200 + 50% bonus Armor + 50% bonus Magic Resistance ⇒ 100 - 300 + 70% bonus Armor + 70% bonus Magic Resistance"
+    ],
+    "TakeemDownDownDown": [
+     "Five-Hit Proc Damage: (15 + 5% bonus Attack Speed + 0.15% total Ability Haste)% Missing Health ⇒ 17% Missing Health"
+    ],
+    "TitansPulse": [
+     "Armor and Magic Resistance per Ability Hit: Level 1 / 7 / 11 - 1 / 2 / 3 ⇒ Level 1 / 11 - 2 / 3"
+    ],
+    "WeaponOfDestiny": [
+     "Flat Armor Penetration Scalar: 35 ⇒ 20",
+     "Flat Magic Penetration Scalar: 25 ⇒ 15",
+     "Percent Armor Penetration Scalar: 0.25 ⇒ 0.15",
+     "Percent Magic Penetration Scalar: 0.15 ⇒ 0.09",
+     "Fixed a bug where Weapon of Destiny would swap which item is empowered if the empowered item transforms."
+    ]
+   }
   },
   "26.23": {
    "patch": "26.23",

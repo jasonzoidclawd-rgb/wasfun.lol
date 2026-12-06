@@ -481,7 +481,10 @@
     "newSince": "{patch} 신규",
     "nextTitle": "{name}을(를) 가장 많이 쓰는 챔피언",
     "nextPlan": "{champion} 빌드 플랜",
-    "nextSource": "{source} 판수 기준"
+    "nextSource": "{source} 판수 기준",
+    "interactionsTitle": "확인된 상호작용 및 중첩 규칙",
+    "interactionSourcePatch": "출처: {patch} 패치 노트",
+    "interactionSourceWiki": "출처: LoL Wiki"
   },
   "items": {
     "title": "아수라장 아이템",

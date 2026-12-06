@@ -563,7 +563,10 @@
     "newSince": "{patch} ile yeni",
     "nextTitle": "{name} ile en çok oynananlar",
     "nextPlan": "{champion} build planı",
-    "nextSource": "{source} maç sayısına göre"
+    "nextSource": "{source} maç sayısına göre",
+    "interactionsTitle": "Doğrulanmış etkileşimler ve birikme kuralları",
+    "interactionSourcePatch": "Kaynak: {patch} yama notları",
+    "interactionSourceWiki": "Kaynak: LoL Wiki"
   },
   "items": {
     "title": "ARAM: Şamata Eşyaları",

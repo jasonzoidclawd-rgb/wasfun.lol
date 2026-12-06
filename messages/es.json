@@ -563,7 +563,10 @@
     "newSince": "Nuevo en {patch}",
     "nextTitle": "Más jugado con {name}",
     "nextPlan": "Plan de build de {champion}",
-    "nextSource": "por partidas en {source}"
+    "nextSource": "por partidas en {source}",
+    "interactionsTitle": "Interacciones y reglas de acumulación verificadas",
+    "interactionSourcePatch": "Fuente: notas de la versión {patch}",
+    "interactionSourceWiki": "Fuente: Wiki de LoL"
   },
   "items": {
     "title": "Objetos de ARAM: Caos",

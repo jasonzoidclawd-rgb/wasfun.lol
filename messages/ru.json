@@ -563,7 +563,10 @@
     "newSince": "Новинка {patch}",
     "nextTitle": "Чаще всего с {name}",
     "nextPlan": "План сборки: {champion}",
-    "nextSource": "по числу игр на {source}"
+    "nextSource": "по числу игр на {source}",
+    "interactionsTitle": "Проверенные взаимодействия и правила сложения",
+    "interactionSourcePatch": "Источник: описание патча {patch}",
+    "interactionSourceWiki": "Источник: LoL Wiki"
   },
   "items": {
     "title": "Предметы ARAM: Хаос",

@@ -481,7 +481,10 @@
     "newSince": "{patch} 新增",
     "nextTitle": "最常搭配 {name} 的英雄",
     "nextPlan": "{champion} 出装攻略",
-    "nextSource": "按 {source} 场数"
+    "nextSource": "按 {source} 场数",
+    "interactionsTitle": "已查证互动与叠加规则",
+    "interactionSourcePatch": "来源：{patch} 版本说明",
+    "interactionSourceWiki": "来源：LoL Wiki"
   },
   "items": {
     "title": "海克斯大乱斗装备",
