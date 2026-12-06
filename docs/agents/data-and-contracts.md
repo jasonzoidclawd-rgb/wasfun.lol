@@ -100,13 +100,22 @@ Three disclosure layers, enforced at generation time
 `src/lib/__tests__/public-data-boundary.test.ts`:
 
 1. **Public/free:** sanitized catalogs in `public/data/` and `/api/v1/*`,
-   readable summaries, champion tiers and win rates, and an S-tier combo teaser
-   (at most 3 per champion, name and tier only). Useful and search-friendly,
-   never enough to cheaply rebuild the member product.
-2. **Member:** server-gated depth: pool construction, fit scores (`oracleScore`)
-   and breakdowns, full combos including traps, decision APIs, the overlay model
-   manifest. Gate with `requireActiveEntitlement()` on the server; hiding UI is
-   not a gate. A trial is a bounded lease, never a durable entitlement.
+   readable summaries, global augment/champion tiers and win rates, top-3
+   champion core builds, and an S-tier combo teaser (at most 3 per champion,
+   name and tier only). Useful and search-friendly, never enough to cheaply
+   rebuild the member product.
+2. **Member & VIP (`docs/plans/2026-12-06-monetization-and-tiered-plans.md`):**
+   - **Member** (`kind in ('member', 'vip', 'trial')`): ad-free site plus
+     server-gated web depth — full combos including `A`/`B`/`C` traps, high-rank
+     bracket splits, pick-round win-rate curves, full champion × augment tables,
+     Pick multi-round logger / reroll odds / Pandora's Box grading, Following,
+     and match history. Gate with `requireActiveEntitlement()` on the server;
+     hiding UI is not a gate. A trial is a bounded lease, never a durable
+     entitlement.
+   - **VIP** (`kind = 'vip'`): everything in Member plus the full `wasfun.app`
+     desktop overlay lease on linked devices (live LCU tracking, reroll odds
+     engine, build-order / item-set sync, teammate contribution, layout
+     controls).
 3. **Internal:** `data/internal/`, calibration, model and telemetry artifacts,
    signing keys, R2/BigQuery credentials. Never in browsers, static payloads or
    logs.

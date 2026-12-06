@@ -13,30 +13,35 @@ architecture: generated JSON in `public/data/`, scheduled GitHub Actions
 refresh, self-hosted deploy from `main`. "Mayhem" alone is the ARAM Mayhem game
 mode, not the brand.
 
-## Priorities (owner decision 2026-11-15)
+## Priorities (owner decisions 2026-11-15 & 2026-12-06)
 
-The owner approved the profit plan
-(https://claude.ai/artifact/C1mPkpiFW9ybR8Rs2Lzfdp) and chose to do its five
-steps in order. Read git and open PRs for progress; never describe a step as
-done before its PR has merged.
+Read git and open PRs for progress; never describe a step as done before its PR
+has merged.
 
-- **What earns:** the site is a multilingual augment encyclopedia. Nearly all
-  search clicks land on `/augments/<slug>`, and searchers ask how an augment
-  works and what to build, not win rates. Judge new work by whether it brings
-  search visitors to those pages; Google crawl speed and caching are the
-  bottleneck, not content.
-- **The five steps:** (1) Googlebot gets fast, cached pages (fewer publishes
-  and full cache purges, cacheable English pages, static champion pages);
-  (2) `/pick/<champion>` pages are noindexed and leave the sitemap; (3) ads are
-  switched on once with the owner's ad unit ID, then no more ad work;
-  (4) pause the work below; (5) `WASFUN_AUGMENT_STATS=off` also turns off the
-  overlay's tiers and teammate scores.
-- **Paused (step 4):** new overlay features (bug fixes and releases continue);
-  membership, Stripe, VIP, `/plans` and device linking (stay flag-off, don't
-  delete); the short-video and creator pipelines; BigQuery and model work. Not
-  planned: new languages, or Riot registration before the site has about
-  10,000 visitors a month. When a task falls here, say so once and ask; the
-  owner's direct request overrides this list.
+- **What earns:** (1) `/augments/<slug>` and `/champions/<slug>` multilingual
+  search pages drive acquisition (Google crawl speed and static caching stay
+  sacred: never read request headers/cookies inside static page components);
+  (2) **country-segmented AdSense + tiered `Free` / `Member` / `VIP`
+  monetization** (`docs/plans/2026-12-06-monetization-and-tiered-plans.md`,
+  owner decision 2026-12-06) converts that traffic by market.
+- **Active monetization & ladder tracks (unpaused 2026-12-06):**
+  - Market-aware AdSense optimization (viewport/viewability tuning, per-slot
+    unit IDs, `CN` GFW ad-suppression + house promo fallback, `/admin/vitals`
+    ad yield telemetry).
+  - Three-tier `Free` / `Member` / `VIP` ladder: `Free` keeps full SEO
+    encyclopedia pages, global WR/PR/letters and S-tier combo teasers; `Member`
+    gates ad-free browsing plus advanced web depth (full combos & C-tier traps,
+    high-rank bracket splits, pick-round win-rate curves, Pick tracker/reroll
+    odds, Following & history) behind `requireActiveEntitlement()`; `VIP`
+    unlocks full `wasfun.app` overlay pro features via device linking.
+  - **Paddle-only multi-tier billing** (`WASFUN_BILLING_PROVIDER=paddle`) with
+    country-segregated payment rails (Paddle localized cards/wallets/KRW/Alipay,
+    PPP regional pricing, one-time passes, Email OTP + SHA-256 prepaid redeem
+    codes for `CN`/cash markets). **Stripe multi-tier expansion stays frozen**
+    (keep existing Stripe tests green, add no new Stripe features).
+- **Still paused:** the short-video and creator pipelines; BigQuery calibration
+  expansion; new languages (keep the 13 in `src/i18n/locales.json`). When a task
+  falls here, say so once and ask; the owner's direct request overrides this.
 
 ## Source of Truth
 
