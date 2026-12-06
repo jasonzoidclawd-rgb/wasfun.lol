@@ -21,10 +21,16 @@ import type { SubscriptionSnapshot } from "./sync";
 
 export type PaddleEnvironment = "sandbox" | "production";
 
+export type PaddleInterval = Interval | "pass30d";
+export type PaidTier = "member" | "vip";
+
 export interface PaddleConfig {
   apiKey: string;
   webhookSecret: string | null;
+  /** Member's recurring prices (what checkoutEnabled requires) */
   prices: Record<Interval, string | null>;
+  /** every price by tier: recurring month/year and the one-time 30-day pass */
+  tiers: Record<PaidTier, Record<PaddleInterval, string | null>>;
   clientToken: string | null;
   environment: PaddleEnvironment;
 }
@@ -41,17 +47,36 @@ export const paddleApiBase = (environment: PaddleEnvironment): string =>
 export function paddleConfig(env: Record<string, string | undefined> = process.env): PaddleConfig | null {
   const apiKey = env.PADDLE_API_KEY?.trim();
   if (!apiKey) return null;
+  const price = (name: string) => env[name]?.trim() || null;
   return {
     apiKey,
     webhookSecret: env.PADDLE_WEBHOOK_SECRET?.trim() || null,
-    prices: { month: env.PADDLE_PRICE_MEMBER_MONTHLY?.trim() || null, year: env.PADDLE_PRICE_MEMBER_YEARLY?.trim() || null },
+    prices: { month: price("PADDLE_PRICE_MEMBER_MONTHLY"), year: price("PADDLE_PRICE_MEMBER_YEARLY") },
+    tiers: {
+      member: { month: price("PADDLE_PRICE_MEMBER_MONTHLY"), year: price("PADDLE_PRICE_MEMBER_YEARLY"), pass30d: price("PADDLE_PRICE_MEMBER_PASS_30D") },
+      vip: { month: price("PADDLE_PRICE_VIP_MONTHLY"), year: price("PADDLE_PRICE_VIP_YEARLY"), pass30d: price("PADDLE_PRICE_VIP_PASS_30D") },
+    },
     clientToken: env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN?.trim() || null,
     environment: paddleEnvironment(env),
   };
 }
 
-export const paddleInterval = (priceId: string | null | undefined, cfg: PaddleConfig): Interval | null =>
-  priceId && priceId === cfg.prices.month ? "month" : priceId && priceId === cfg.prices.year ? "year" : null;
+/** Which tier and interval a price sells, or null for a price we don't sell. */
+export function paddleTierAndInterval(priceId: string | null | undefined, cfg: PaddleConfig): { tier: PaidTier; interval: PaddleInterval } | null {
+  if (!priceId) return null;
+  for (const tier of ["member", "vip"] as const) {
+    for (const interval of ["month", "year", "pass30d"] as const) {
+      if (cfg.tiers[tier][interval] === priceId) return { tier, interval };
+    }
+  }
+  return null;
+}
+
+/** The recurring interval of a subscription price (Member or VIP); a pass is not a subscription. */
+export const paddleInterval = (priceId: string | null | undefined, cfg: PaddleConfig): Interval | null => {
+  const hit = paddleTierAndInterval(priceId, cfg);
+  return hit && hit.interval !== "pass30d" ? hit.interval : null;
+};
 
 /** Replay window for a signed event (Paddle's own Node SDK allows 5 s). Paddle retries with a fresh timestamp, so a late retry still verifies. */
 export const SIGNATURE_TOLERANCE_SECONDS = 30;
@@ -103,6 +128,7 @@ export interface PaddleTransaction {
   customer_id?: string | null;
   custom_data?: Record<string, unknown> | null;
   billing_period?: { starts_at: string; ends_at: string } | null;
+  items?: { price?: { id?: string } | null }[];
 }
 
 const seconds = (iso: string | null | undefined): number | null => {
@@ -130,6 +156,7 @@ export function paddleSnapshot(sub: PaddleSubscription, cfg: PaddleConfig): Subs
     status: sub.status,
     priceId,
     interval: paddleInterval(priceId, cfg),
+    tier: paddleTierAndInterval(priceId, cfg)?.tier,
     trialEnd: seconds(item?.trial_dates?.ends_at),
     currentPeriodEnd: seconds(sub.current_billing_period?.ends_at),
     cancelAtPeriodEnd: sub.scheduled_change?.action === "cancel",
@@ -163,4 +190,17 @@ export async function createPaddlePortalUrl(cfg: PaddleConfig, customerId: strin
     { method: "POST", body: "{}" },
   );
   return data.urls?.general?.overview ?? null;
+}
+
+/**
+ * PATCH /subscriptions/{id}: move a subscription to another price now, billing
+ * the difference immediately (Member → VIP). Paddle then sends
+ * subscription.updated and a transaction.completed for the prorated charge;
+ * the entitlement follows those events, never this call.
+ */
+export async function upgradePaddleSubscription(cfg: PaddleConfig, subscriptionId: string, newPriceId: string): Promise<void> {
+  await paddleApi<unknown>(cfg, `/subscriptions/${encodeURIComponent(subscriptionId)}`, {
+    method: "PATCH",
+    body: JSON.stringify({ items: [{ price_id: newPriceId, quantity: 1 }], proration_billing_mode: "prorated_immediately" }),
+  });
 }

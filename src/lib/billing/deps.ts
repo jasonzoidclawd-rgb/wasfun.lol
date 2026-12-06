@@ -10,7 +10,7 @@ import { localizedUrl } from "@/lib/site";
 import type { Locale } from "@/i18n/routing";
 import { checkoutEnabled, stripeConfig, type BillingProvider } from "./config";
 import type { BillingDeps } from "./handlers";
-import { createPaddlePortalUrl, fetchPaddleSubscription, paddleConfig } from "./paddle";
+import { createPaddlePortalUrl, fetchPaddleSubscription, paddleConfig, upgradePaddleSubscription } from "./paddle";
 import type { PaddleDeps } from "./paddle-handlers";
 import { MissingUserError, type EntitlementTarget } from "./sync";
 
@@ -67,6 +67,8 @@ export function supabaseBillingStore(db: Service, provider: BillingProvider = "s
         cancel_at_period_end: r.cancelAtPeriodEnd,
         last_event_at: r.eventAt,
         updated_at: new Date().toISOString(),
+        // Paddle only (needs migration 20261206); Stripe rows never send it
+        ...(r.planTier ? { plan_tier: r.planTier } : {}),
       };
       // insert once, then update only from a newer event (a terminal status also from a same-second one)
       check(await db.from("billing_subscriptions").upsert(row, { onConflict: "stripe_subscription_id", ignoreDuplicates: true }));
@@ -83,7 +85,7 @@ export function supabaseBillingStore(db: Service, provider: BillingProvider = "s
             .upsert(
               {
                 user_id: userId,
-                kind: "member",
+                kind: target.tier ?? "member",
                 status: "active",
                 expires_at: target.expiresAt,
                 billing_subscription_id: subscriptionId,
@@ -98,7 +100,8 @@ export function supabaseBillingStore(db: Service, provider: BillingProvider = "s
         const updated = check(
           await db
             .from("entitlements")
-            .update({ status: "active", expires_at: target.expiresAt, billing_event_at: eventAt, revoked_by: null, updated_at: now })
+            // kind follows the tier bought: a Member → VIP upgrade changes this row in place
+            .update({ kind: target.tier ?? "member", status: "active", expires_at: target.expiresAt, billing_event_at: eventAt, revoked_by: null, updated_at: now })
             .eq("billing_subscription_id", subscriptionId)
             .lt("billing_event_at", eventAt)
             // never re-activate a row an admin revoked
@@ -195,8 +198,31 @@ export function createPaddleDeps(): PaddleDeps {
       return {
         subscription: (id) => fetchPaddleSubscription(cfg, id),
         portalUrl: (customerId) => createPaddlePortalUrl(cfg, customerId),
+        upgrade: (id, priceId) => upgradePaddleSubscription(cfg, id, priceId),
       };
     },
-    store: () => supabaseBillingStore(createServiceClient(), "paddle"),
+    tierCheck: async () => {
+      try {
+        const r = await requireActiveEntitlement();
+        if (r.ok) return r.entitlement.kind === "vip" ? "vip" : r.entitlement.kind === "member" ? "member" : "not-member";
+        return r.reason === "lookup-failed" ? "unknown" : "not-member";
+      } catch {
+        return "unknown";
+      }
+    },
+    store: () => {
+      const db = createServiceClient();
+      return {
+        ...supabaseBillingStore(db, "paddle"),
+        async openSubscription(userId: string) {
+          const data = check(
+            await db.from("billing_subscriptions").select("stripe_subscription_id,price_id").eq("user_id", userId)
+              .in("status", ["trialing", "active", "past_due"]).order("updated_at", { ascending: false }).limit(1),
+          ) as { stripe_subscription_id: string; price_id: string | null }[] | null;
+          const row = data?.[0];
+          return row ? { id: row.stripe_subscription_id, priceId: row.price_id } : null;
+        },
+      };
+    },
   };
 }

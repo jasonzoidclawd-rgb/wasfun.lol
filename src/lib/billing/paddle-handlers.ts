@@ -10,27 +10,40 @@
  * a member, no open subscription).
  */
 import { isSupportedLocale } from "@/i18n/routing";
-import type { Interval } from "./config";
+import { GRACE_HOURS } from "./config";
 import type { BillingDeps } from "./handlers";
 import {
   paddleSnapshot,
+  paddleTierAndInterval,
   transactionPaidThrough,
   transactionUserId,
   verifyPaddleSignature,
   type PaddleConfig,
   type PaddleEnvironment,
+  type PaddleInterval,
+  type PaidTier,
   type PaddleSubscription,
   type PaddleTransaction,
 } from "./paddle";
 import { syncSubscription } from "./sync";
 
-export interface PaddleDeps extends Omit<BillingDeps, "config" | "stripe"> {
+export interface PaddleDeps extends Omit<BillingDeps, "config" | "stripe" | "store"> {
   config: () => PaddleConfig | null;
+  store: () => ReturnType<BillingDeps["store"]> & {
+    /** the user's live recurring subscription (trialing, active, past_due), for an upgrade */
+    openSubscription?(userId: string): Promise<{ id: string; priceId: string | null } | null>;
+  };
   paddle: () => {
     subscription(id: string): Promise<PaddleSubscription>;
     portalUrl(customerId: string): Promise<string | null>;
+    /** move a subscription to another price, prorated now (Member → VIP) */
+    upgrade?(subscriptionId: string, priceId: string): Promise<void>;
   };
+  /** the paid tier the user holds now; falls back to memberCheck (which cannot tell VIP apart) */
+  tierCheck?: () => Promise<"vip" | "member" | "not-member" | "unknown">;
 }
+
+const PASS_DAYS = 30;
 
 /** What the browser passes to Paddle.Checkout.open. */
 export interface PaddleCheckoutPayload {
@@ -57,26 +70,37 @@ const localeOf = (value: unknown): string => (typeof value === "string" && isSup
 export const paddleLocale = (locale: string): string =>
   locale === "zh-CN" ? "zh-Hans" : locale === "zh-TW" ? "zh-Hant" : locale === "pt-BR" ? "pt" : locale;
 
-/** POST /api/billing/checkout {interval, locale} → {paddle: PaddleCheckoutPayload}. */
+const tierOf = (deps: PaddleDeps) => (deps.tierCheck ? deps.tierCheck() : deps.memberCheck());
+
+/**
+ * POST /api/billing/checkout {tier, interval, locale} → {paddle: PaddleCheckoutPayload}.
+ * tier: member (default) | vip; interval: month | year | pass30d (one time, no renewal).
+ */
 export async function handlePaddleCheckout(request: Request, deps: PaddleDeps): Promise<Response> {
   const cfg = deps.config();
   if (!deps.enabled() || !cfg?.clientToken) return json({ error: "checkout-disabled" }, 404);
-  const body = (await request.json().catch(() => ({}))) as { interval?: string; locale?: unknown };
-  const interval: Interval | null = body.interval === "month" || body.interval === "year" ? body.interval : null;
-  const priceId = interval ? cfg.prices[interval] : null;
-  if (!interval || !priceId) return json({ error: "bad-interval" }, 400);
+  const body = (await request.json().catch(() => ({}))) as { tier?: string; interval?: string; locale?: unknown };
+  const tier: PaidTier | null = body.tier === undefined || body.tier === "member" ? "member" : body.tier === "vip" ? "vip" : null;
+  const interval: PaddleInterval | null =
+    body.interval === "month" || body.interval === "year" || body.interval === "pass30d" ? body.interval : null;
+  const priceId = tier && interval ? cfg.tiers[tier][interval] : null;
+  if (!tier || !interval || !priceId) return json({ error: "bad-interval" }, 400);
   const locale = localeOf(body.locale);
 
   const user = await deps.currentUser();
   if (!user) return json({ error: "unauthenticated" }, 401);
   // Fail closed: a failed lookup must not let a paying member buy twice.
-  const member = await deps.memberCheck();
-  if (member === "unknown") return json({ error: "lookup-failed" }, 503);
-  if (member === "member") return json({ error: "already-member" }, 409);
+  const held = await tierOf(deps);
+  if (held === "unknown") return json({ error: "lookup-failed" }, 503);
+  if (held === "vip") return json({ error: tier === "vip" ? "already-vip" : "already-member" }, 409);
+  if (held === "member" && tier === "member") return json({ error: "already-member" }, 409);
 
   try {
     const store = deps.store();
-    if (await store.hasOpenSubscription(user.id)) return json({ error: "already-subscribed" }, 409);
+    if (await store.hasOpenSubscription(user.id)) {
+      // a Member subscriber asking for VIP changes the subscription they have (POST /api/billing/upgrade)
+      return json({ error: held === "member" && tier === "vip" ? "upgrade-available" : "already-subscribed" }, 409);
+    }
     // A returning buyer keeps their Paddle customer (and its saved card); a
     // new one is created by Paddle from the email, and the first webhook links it.
     const customerId = await store.customerFor(user.id);
@@ -93,6 +117,37 @@ export async function handlePaddleCheckout(request: Request, deps: PaddleDeps): 
   } catch (e) {
     deps.log("paddle checkout failed", { error: String(e) });
     return json({ error: "store-error" }, 502);
+  }
+}
+
+/**
+ * POST /api/billing/upgrade {} → moves the user's open Member subscription to
+ * the VIP price of the same interval, prorated now. Access changes when
+ * Paddle's webhooks for the change arrive, not here.
+ */
+export async function handlePaddleUpgrade(request: Request, deps: PaddleDeps): Promise<Response> {
+  const cfg = deps.config();
+  const upgrade = deps.paddle().upgrade;
+  if (!deps.enabled() || !cfg || !upgrade) return json({ error: "checkout-disabled" }, 404);
+  await request.json().catch(() => ({}));
+  const user = await deps.currentUser();
+  if (!user) return json({ error: "unauthenticated" }, 401);
+  const held = await tierOf(deps);
+  if (held === "unknown") return json({ error: "lookup-failed" }, 503);
+  if (held === "vip") return json({ error: "already-vip" }, 409);
+  try {
+    const open = await deps.store().openSubscription?.(user.id);
+    const current = open ? paddleTierAndInterval(open.priceId, cfg) : null;
+    if (!open || !current || current.tier !== "member" || current.interval === "pass30d") {
+      return json({ error: "no-member-subscription" }, 409);
+    }
+    const target = cfg.tiers.vip[current.interval];
+    if (!target) return json({ error: "vip-not-priced" }, 400);
+    await upgrade(open.id, target);
+    return json({ upgraded: true });
+  } catch (e) {
+    deps.log("paddle upgrade failed", { error: String(e) });
+    return json({ error: "paddle-error" }, 502);
   }
 }
 
@@ -158,7 +213,15 @@ export async function handlePaddleWebhook(request: Request, deps: PaddleDeps): P
     }
     if (type === "transaction.completed") {
       const txn = event.data as PaddleTransaction;
-      if (!txn.subscription_id) return done("ignored");
+      if (!txn.subscription_id) {
+        // A one-time 30-day pass: its own entitlement row, keyed by the
+        // transaction, from the event time; a redelivery is stale.
+        const bought = paddleTierAndInterval(txn.items?.[0]?.price?.id, cfg);
+        const userId = transactionUserId(txn);
+        if (!bought || bought.interval !== "pass30d" || !userId) return done("ignored");
+        const expiresAt = new Date(eventAt.getTime() + (PASS_DAYS * 24 + GRACE_HOURS) * 3600_000).toISOString();
+        return done(await deps.store().applyEntitlement(userId, txn.id, { action: "grant", expiresAt, tier: bought.tier }, eventAt.toISOString()));
+      }
       const snap = paddleSnapshot(await deps.paddle().subscription(txn.subscription_id), cfg);
       // Extend only through the period this transaction billed, never further.
       const paidThrough = transactionPaidThrough(txn);
