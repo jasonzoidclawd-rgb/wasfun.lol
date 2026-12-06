@@ -1,0 +1,143 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, test } from "vitest";
+import { routing } from "@/i18n/routing";
+import { wikiContradictionEntries } from "@/lib/augments/wiki-contradictions";
+import {
+  buildInteractionContext,
+  verifiedInteractionEntries,
+  verifiedInteractions,
+} from "@/lib/augments/verified-interactions";
+
+const LOCALES = routing.locales;
+const read = (f: string) => readFileSync(path.join(process.cwd(), f), "utf8");
+const numbers = (s: string) => (s.match(/\d+(?:[.,]\d+)?/g) ?? []).map((n) => n.replace(",", ".")).sort();
+
+describe("verified augment interactions", () => {
+  const entries = Object.entries(verifiedInteractionEntries());
+  const { augments } = JSON.parse(read("public/data/augments.json")) as {
+    augments: { slug: string; augmentId?: string; wikiDescription?: string }[];
+  };
+  const slugs = new Set(augments.map((a) => a.slug));
+
+  test("covers jeweled-gauntlet, weapon-of-destiny and their verified partner augments", () => {
+    for (const slug of [
+      "jeweled-gauntlet",
+      "jeweled-bracelet",
+      "vulnerability",
+      "escapade",
+      "adapt",
+      "weapon-of-destiny",
+    ]) {
+      expect(verifiedInteractionEntries()[slug], slug).toBeDefined();
+      expect(verifiedInteractionEntries()[slug].length, slug).toBeGreaterThan(0);
+    }
+  });
+
+  test("every entry and target names a catalog augment, or carries a 13-locale topic label", () => {
+    for (const [slug, rows] of entries) {
+      expect(slugs.has(slug), slug).toBe(true);
+      for (const [i, row] of rows.entries()) {
+        for (const target of row.targets) expect(slugs.has(target), `${slug}[${i}] -> ${target}`).toBe(true);
+        if (row.targets.length === 0) {
+          expect(row.topic, `${slug}[${i}] needs topic when targets is empty`).toBeDefined();
+          expect(Object.keys(row.topic!).sort(), `${slug}[${i}] topic locales`).toEqual([...LOCALES].sort());
+        }
+      }
+    }
+  });
+
+  test("every interaction is translated into all 13 languages with matching numbers and no hedging", () => {
+    for (const [slug, rows] of entries) {
+      for (const [i, row] of rows.entries()) {
+        expect(Object.keys(row.text).sort(), `${slug}[${i}]`).toEqual([...LOCALES].sort());
+        for (const locale of LOCALES) {
+          const line = row.text[locale];
+          expect(line.trim(), `${slug}[${i}] ${locale}`).not.toBe("");
+          expect(line, `${slug}[${i}] ${locale}`).not.toMatch(/[{}@]|\bwin ?rate\b/i);
+          expect(line, `${slug}[${i}] ${locale}`).not.toMatch(/(?<![\d.,])\d+[.,]\d{2}\s*%|%\s*\d+[.,]\d{2}(?!\d)/);
+          expect(numbers(line), `${slug}[${i}] ${locale} numbers`).toEqual(numbers(row.text.en));
+        }
+        expect(row.text.en, `${slug}[${i}] en hedging`).not.toMatch(/\b(may|might|probably|likely|should)\b/i);
+        expect(row.text["zh-TW"], `${slug}[${i}] zh-TW hedging`).not.toMatch(/可能|或許|應該/);
+      }
+    }
+  });
+
+  test("every interaction carries a non-empty basis that currently holds on live repo data", () => {
+    const ctx = buildInteractionContext(augments);
+    for (const [slug, rows] of entries) {
+      rows.forEach((row, i) => {
+        const selfSize =
+          Object.keys(row.basis.self?.riot ?? {}).length +
+          (row.basis.self?.tooltip?.length ?? 0) +
+          (row.basis.self?.wiki?.length ?? 0);
+        const partnerSize = Object.values(row.basis.partners ?? {}).reduce(
+          (n, b) => n + Object.keys(b.riot ?? {}).length + (b.tooltip?.length ?? 0) + (b.wiki?.length ?? 0),
+          0,
+        );
+        const patchSize = row.basis.patchNote ? 1 : 0;
+        expect(selfSize + partnerSize + patchSize, `${slug}[${i}] basis`).toBeGreaterThan(0);
+      });
+      const shown = verifiedInteractions(slug, ctx, "en");
+      expect(shown, `${slug} live rows`).toHaveLength(rows.length);
+    }
+  });
+
+  test("hides only the row whose Riot value, wiki sentence or patch note moved", () => {
+    const base = buildInteractionContext(augments);
+    const broken = {
+      ...base,
+      riotLines: new Map(base.riotLines),
+    };
+    broken.riotLines.set("26.22:ARAM_JeweledGauntlet", []);
+    const shown = verifiedInteractions("jeweled-gauntlet", broken, "en");
+    expect(shown).toHaveLength(2);
+    expect(shown?.some((r) => r.targets.includes("escapade"))).toBe(false);
+    expect(shown?.some((r) => r.targets.includes("jeweled-bracelet"))).toBe(true);
+  });
+
+  test("never rests on a wiki sentence Riot's tooltip contradicts or fabricates unsourced combos", () => {
+    const contradictions = wikiContradictionEntries();
+    for (const [slug, rows] of entries) {
+      const ownBad = contradictions[slug] ?? [];
+      for (const row of rows) {
+        for (const { wiki: bad } of ownBad) {
+          expect((row.basis.self?.wiki ?? []).some((w) => w.includes(bad) || bad.includes(w)), slug).toBe(false);
+        }
+        for (const [partner, pb] of Object.entries(row.basis.partners ?? {})) {
+          for (const { wiki: bad } of contradictions[partner] ?? []) {
+            expect((pb.wiki ?? []).some((w) => w.includes(bad) || bad.includes(w)), `${slug}->${partner}`).toBe(false);
+          }
+        }
+      }
+    }
+    const jgTargets = verifiedInteractionEntries()["jeweled-gauntlet"].flatMap((r) => r.targets);
+    expect(jgTargets).not.toContain("forged-by-the-master");
+  });
+
+  test("is wired onto the augment detail page with localized labels and tracked in site-changes", () => {
+    const page = read("src/app/[locale]/augments/[slug]/page.tsx");
+    expect(page).toContain('data-track-section="interactions"');
+    expect(page).toContain("<VerifiedInteractions");
+    for (const locale of LOCALES) {
+      const m = JSON.parse(read(`messages/${locale}.json`)).augments;
+      expect(m.interactionsTitle, `${locale} interactionsTitle`).toBeTruthy();
+      expect(m.interactionSourcePatch, `${locale} interactionSourcePatch`).toContain("{patch}");
+      expect(m.interactionSourceWiki, `${locale} interactionSourceWiki`).toBeTruthy();
+    }
+    const { changes } = JSON.parse(read("src/lib/vitals/site-changes.json")) as {
+      changes: { id: string; template: string; metrics: string[] }[];
+    };
+    const row = changes.find((c) => c.id === "augment verified interactions");
+    expect(row?.template).toBe("augment");
+    expect(row?.metrics).toEqual(expect.arrayContaining(["section:interactions", "next_page"]));
+  });
+
+  test("quoted Riot patch-note and hotfix lines carry data-game-text so game ratios like 0.15% are not linted as stats", () => {
+    // 26.22 Take 'Em Down Down Down Riot line contains "0.15% total Ability Haste", which fails lint_rendered_html.py
+    // unless ChangeCard (and EntityHotfixes) marks quoted Riot text with data-game-text like EntityFaq and ChampionModeBalance.
+    expect(read("src/components/augments/ChangeCard.tsx")).toContain("data-game-text");
+    expect(read("src/components/patch-notes/EntityHotfixes.tsx")).toContain("data-game-text");
+  });
+});

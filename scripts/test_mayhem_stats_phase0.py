@@ -227,6 +227,19 @@ class ChangedAugmentTests(unittest.TestCase):
         self.assertEqual(high_roller["evidence"], ["patch-notes:balance", "cdragon-diff:numeric"])
         self.assertNotIn("ARAM_TankEngine", {c["augmentId"] for c in entry["changed"]})
 
+    def test_reparse_falls_back_to_recorded_sources_when_patch_pruned_from_metadata(self):
+        import changed_augments
+        existing = {
+            "sources": {
+                "patchNotes": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-19-notes",
+                "patchNotesPublishedAt": "2026-09-22T18:00:00.000Z",
+            }
+        }
+        url, published_at = changed_augments._patch_notes_meta("26.01", existing)
+        self.assertEqual(url, existing["sources"]["patchNotes"])
+        self.assertEqual(published_at, existing["sources"]["patchNotesPublishedAt"])
+
+
 
 def _feed(patch: str) -> dict:
     return {

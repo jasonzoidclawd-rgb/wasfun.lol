@@ -563,7 +563,10 @@
     "newSince": "Novo em {patch}",
     "nextTitle": "Mais jogado com {name}",
     "nextPlan": "Plano de build de {champion}",
-    "nextSource": "por partidas no {source}"
+    "nextSource": "por partidas no {source}",
+    "interactionsTitle": "Interações e regras de acúmulo verificadas",
+    "interactionSourcePatch": "Fonte: notas da atualização {patch}",
+    "interactionSourceWiki": "Fonte: LoL Wiki"
   },
   "items": {
     "title": "Itens do ARAM: Desordem",

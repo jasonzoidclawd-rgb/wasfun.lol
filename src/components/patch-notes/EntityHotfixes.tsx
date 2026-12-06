@@ -49,6 +49,7 @@ export async function EntityHotfixes({
           {entry.changes.map((change, position) => (
             <div key={`${change.name}-${position}`} className="px-3 py-2.5">
               <ul
+                data-game-text
                 lang={change.native ? undefined : change.patchLocale}
                 className="space-y-1 text-[14.5px] leading-[1.55] text-[var(--color-text-secondary)]"
               >

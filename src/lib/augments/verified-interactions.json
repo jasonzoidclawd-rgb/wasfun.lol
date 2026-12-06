@@ -1,0 +1,337 @@
+{
+  "_about": "Verified cross-augment and item-upgrade interactions shown on /augments/[slug]. Every row rests on an explicit basis checked against live repo data (Riot CDragon values/tooltips, English LoL Wiki sentences not contradicted by Riot, and Riot English patch-note bullets in data/internal/changed-augments.json). When any basis moves, only that row hides. Unsourced combinations are omitted, never guessed.",
+  "augments": {
+    "jeweled-gauntlet": [
+      {
+        "targets": ["escapade", "adapt"],
+        "source": { "kind": "patchNotes", "patch": "26.22" },
+        "basis": {
+          "self": {
+            "riot": { "values:CritConverRatio": 0.00045 }
+          },
+          "patchNote": {
+            "patch": "26.22",
+            "augmentId": "ARAM_JeweledGauntlet",
+            "fragment": "Fixed a bug where Jeweled Gauntlet was not giving the correct Critical Strike chance with escAPADe and ADAPt."
+          }
+        },
+        "text": {
+          "en": "Grants its 4.5% critical strike chance per 100 AP alongside escAPADe and ADAPt (bug fixed in Patch 26.22).",
+          "zh-TW": "與轉換惡作劇、靈活轉換同時持有時，正常提供每 100 魔攻 4.5% 的暴擊率（26.22 版本已修正錯誤）。",
+          "zh-CN": "与魔法转物理、物理转魔法同时持有时，正常提供每 100 法术强度 4.5% 的暴击几率（26.22 版本已修复错误）。",
+          "ja": "魔攻のいたずらや変力装置と併用しても、魔力100ごとに4.5%のクリティカル率が正常に付与される（パッチ26.22で不具合修正）。",
+          "ko": "마법사 (물리) 및 적응형 능력치와 함께 보유해도 주문력 100당 4.5% 치명타 확률이 정상 적용됩니다 (26.22 패치 버그 수정).",
+          "de": "Gewährt seine 4,5 % kritische Trefferchance pro 100 Fähigkeitsstärke auch zusammen mit Im Wandel und ADAPtieren (Fehler in Patch 26.22 behoben).",
+          "es": "Otorga su 4,5% de probabilidad de golpe crítico por cada 100 de PH junto con escaPHaDA y Daño Habilidoso (error corregido en la versión 26.22).",
+          "fr": "Octroie bien ses 4,5% de chances de coup critique par tranche de 100 de puissance avec Conversion physique et Adaptation (bug corrigé au patch 26.22).",
+          "pl": "Zapewnia 4,5% szansy na trafienie krytyczne za każde 100 pkt. mocy umiejętności w połączeniu z EskAPADą i AD-AP-tacją (błąd naprawiony w patchu 26.22).",
+          "pt-BR": "Concede seus 4,5% de Chance de Acerto Crítico a cada 100 de PdH junto com EscapaDdA e ADAPte-se (erro corrigido na atualização 26.22).",
+          "ru": "Дает свои 4,5% шанса критического удара за каждые 100 силы умений вместе с Трансмутацией и Адаптацией (ошибка исправлена в обновлении 26.22).",
+          "tr": "Saldırı Gücüne Güç Kat ve Yetenek Gücüne Güç Kat ile birlikte her 100 YG başına %4,5 kritik vuruş ihtimalini eksiksiz sağlar (26.22 yamasında hata giderildi).",
+          "vi": "Vẫn cộng đủ 4,5% Tỉ Lệ Chí Mạng mỗi 100 SMPT khi dùng chung với Chuyển Hoá SMPT-SMCK và THÍCH ỨNG (đã sửa lỗi ở bản 26.22)."
+        }
+      },
+      {
+        "targets": ["jeweled-bracelet"],
+        "source": { "kind": "wiki" },
+        "basis": {
+          "self": {
+            "riot": { "values:CritDamageTooltip": 45 },
+            "wiki": ["their critical strike chances can be rolled simultaneously, stacking their critical strike damage modifiers additively"]
+          },
+          "partners": {
+            "jeweled-bracelet": {
+              "tooltip": ["{{SpellName}} can <crit>Critically Strike</crit>"]
+            }
+          }
+        },
+        "text": {
+          "en": "Rolls critical strike chance simultaneously with Jeweled Bracelet on the upgraded ability, stacking their 45% bonus critical strike damage modifiers additively.",
+          "zh-TW": "在寶石手鍊升級的技能上會同時判定兩者的暴擊率，並將各自的 45% 額外暴擊傷害加成以加算疊加。",
+          "zh-CN": "在珠光手镯升级的技能上会同时判定两者的暴击几率，并将各自的 45% 额外暴击伤害加成以加算叠加。",
+          "ja": "ジュエル ブレスレットで強化されたスキルでは両方のクリティカル率が同時に判定され、それぞれの45%増加クリティカルダメージが加算で重なる。",
+          "ko": "보석 팔찌로 강화된 스킬에서 두 증강의 치명타 확률이 동시에 판정되며, 각각의 45% 추가 치명타 피해량 계수가 합연산으로 중첩됩니다.",
+          "de": "Würfelt bei der aufgewerteten Fähigkeit gleichzeitig mit Juwelenbesetztes Armband auf kritische Treffer und addiert beide Modifikatoren von 45 % zusätzlichem kritischem Trefferschaden.",
+          "es": "Calcula la probabilidad de crítico simultáneamente con Brazalete Deslumbrante en la habilidad mejorada y acumula de forma aditiva sus modificadores de 45% de daño crítico adicional.",
+          "fr": "Effectue le jet de coup critique simultanément avec Bracelet précieux sur la compétence améliorée et cumule de façon additive leurs bonus de 45% de dégâts critiques.",
+          "pl": "Losuje szansę na trafienie krytyczne jednocześnie z Brylantową Bransoletą na ulepszonej umiejętności, sumując addytywnie ich modyfikatory 45% dodatkowych obrażeń krytycznych.",
+          "pt-BR": "Rola a chance de crítico simultaneamente com Bracelete de Joias na habilidade aprimorada, somando de forma aditiva seus modificadores de 45% de dano crítico adicional.",
+          "ru": "Проверяет шанс критического удара одновременно с Драгоценным браслетом на улучшенном умении, складывая оба бонуса по 45% критического урона аддитивно.",
+          "tr": "Geliştirilen yetenekte Mücevherli Bileklik ile aynı anda kritik vuruş zarını atar ve %45 ilave kritik vuruş hasarı çarpanlarını toplamsal olarak biriktirir.",
+          "vi": "Tung xác suất chí mạng đồng thời với Vòng Bảo Thạch trên kỹ năng được nâng cấp và cộng dồn tuyến tính mức 45% sát thương chí mạng cộng thêm của cả hai."
+        }
+      },
+      {
+        "targets": ["vulnerability"],
+        "source": { "kind": "wiki" },
+        "basis": {
+          "partners": {
+            "vulnerability": {
+              "wiki": ["Vulnerability can roll a critical strike simultaneously with Jeweled Gauntlet and Jeweled Bracelet."]
+            }
+          }
+        },
+        "text": {
+          "en": "Rolls critical strikes simultaneously with Vulnerability, which lets item and damage-over-time effects critically strike.",
+          "zh-TW": "可與讓道具與持續傷害效果暴擊的見縫插針同時判定暴擊。",
+          "zh-CN": "可与让装备与持续伤害效果暴击的易损同时判定暴击。",
+          "ja": "アイテムや継続ダメージ効果にクリティカルを発生させる搦め手と同時にクリティカル判定を行える。",
+          "ko": "아이템 및 지속 피해 효과에 치명타를 적용하는 취약과 동시에 치명타 판정이 이루어집니다.",
+          "de": "Kann gleichzeitig mit Verwundbarkeit kritische Treffer auswürfeln, wodurch Gegenstands- und Schaden-über-Zeit-Effekte kritisch treffen.",
+          "es": "Puede activar golpes críticos simultáneamente con Vulnerabilidad, que permite críticos en efectos de objetos y daño prolongado.",
+          "fr": "Peut déclencher des coups critiques simultanément avec Vulnérabilité, qui permet aux objets et dégâts sur la durée d'infliger des coups critiques.",
+          "pl": "Może losować trafienia krytyczne jednocześnie z Wrażliwością, która pozwala trafiać krytycznie efektom przedmiotów i obrażeniom rozłożonym w czasie.",
+          "pt-BR": "Pode causar acertos críticos simultaneamente com Vulnerabilidade, que permite crítico em efeitos de itens e de dano ao longo do tempo.",
+          "ru": "Может наносить критические удары одновременно с Уязвимостью, позволяющей критиковать эффектам предметов и периодическому урону.",
+          "tr": "Eşya ve zamanla hasar etkilerinin kritik vurmasını sağlayan Zafiyet ile aynı anda kritik vuruş yapabilir.",
+          "vi": "Có thể chí mạng đồng thời với Yếu Điểm, lõi cho phép sát thương trang bị và sát thương theo thời gian chí mạng."
+        }
+      }
+    ],
+    "jeweled-bracelet": [
+      {
+        "targets": ["jeweled-gauntlet"],
+        "source": { "kind": "wiki" },
+        "basis": {
+          "self": {
+            "tooltip": ["{{SpellName}} can <crit>Critically Strike</crit>"],
+            "wiki": ["their critical strike chances can be rolled simultaneously, stacking their critical strike damage modifiers additively"]
+          },
+          "partners": {
+            "jeweled-gauntlet": {
+              "riot": { "values:CritDamageTooltip": 45 }
+            }
+          }
+        },
+        "text": {
+          "en": "Rolls critical strike chance simultaneously with Jeweled Gauntlet on the upgraded ability, stacking their 45% bonus critical strike damage modifiers additively.",
+          "zh-TW": "在升級的技能上可與寶石手套同時判定暴擊率，並將各自的 45% 額外暴擊傷害加成以加算疊加。",
+          "zh-CN": "在升级的技能上可与珠光护手同时判定暴击几率，并将各自的 45% 额外暴击伤害加成以加算叠加。",
+          "ja": "強化されたスキルでジュエル ガントレットと同時にクリティカル率が判定され、それぞれの45%増加クリティカルダメージが加算で重なる。",
+          "ko": "강화된 스킬에서 보석 건틀릿과 치명타 확률이 동시에 판정되며, 각각의 45% 추가 치명타 피해량 계수가 합연산으로 중첩됩니다.",
+          "de": "Würfelt bei der aufgewerteten Fähigkeit gleichzeitig mit Juwelenbesetzter Handschuh auf kritische Treffer und addiert beide Modifikatoren von 45 % zusätzlichem kritischem Trefferschaden.",
+          "es": "Calcula la probabilidad de crítico simultáneamente con Guantelete Deslumbrante en la habilidad mejorada y acumula de forma aditiva sus modificadores de 45% de daño crítico adicional.",
+          "fr": "Effectue le jet de coup critique simultanément avec Gantelet précieux sur la compétence améliorée et cumule de façon additive leurs bonus de 45% de dégâts critiques.",
+          "pl": "Losuje szansę na trafienie krytyczne jednocześnie z Brylantową Rękawicą na ulepszonej umiejętności, sumując addytywnie ich modyfikatory 45% dodatkowych obrażeń krytycznych.",
+          "pt-BR": "Rola a chance de crítico simultaneamente com Manopla Adornada na habilidade aprimorada, somando de forma aditiva seus modificadores de 45% de dano crítico adicional.",
+          "ru": "Проверяет шанс критического удара одновременно с Драгоценной перчаткой на улучшенном умении, складывая оба бонуса по 45% критического урона аддитивно.",
+          "tr": "Geliştirilen yetenekte Mücevherli Eldiven ile aynı anda kritik vuruş zarını atar ve %45 ilave kritik vuruş hasarı çarpanlarını toplamsal olarak biriktirir.",
+          "vi": "Tung xác suất chí mạng đồng thời với Găng Bảo Thạch trên kỹ năng được nâng cấp và cộng dồn tuyến tính mức 45% sát thương chí mạng cộng thêm của cả hai."
+        }
+      },
+      {
+        "targets": ["vulnerability"],
+        "source": { "kind": "wiki" },
+        "basis": {
+          "partners": {
+            "vulnerability": {
+              "wiki": ["Vulnerability can roll a critical strike simultaneously with Jeweled Gauntlet and Jeweled Bracelet."]
+            }
+          }
+        },
+        "text": {
+          "en": "Rolls critical strikes simultaneously with Vulnerability on item and damage-over-time effects.",
+          "zh-TW": "可與見縫插針在道具與持續傷害效果上同時判定暴擊。",
+          "zh-CN": "可与易损在装备与持续伤害效果上同时判定暴击。",
+          "ja": "アイテムおよび継続ダメージ効果において搦め手と同時にクリティカル判定を行える。",
+          "ko": "아이템 및 지속 피해 효과에서 취약과 동시에 치명타 판정이 이루어집니다.",
+          "de": "Kann bei Gegenstands- und Schaden-über-Zeit-Effekten gleichzeitig mit Verwundbarkeit kritische Treffer auswürfeln.",
+          "es": "Puede activar golpes críticos simultáneamente con Vulnerabilidad en efectos de objetos y daño prolongado.",
+          "fr": "Peut déclencher des coups critiques simultanément avec Vulnérabilité sur les effets d'objets et de dégâts sur la durée.",
+          "pl": "Może losować trafienia krytyczne jednocześnie z Wrażliwością przy efektach przedmiotów i obrażeniach rozłożonych w czasie.",
+          "pt-BR": "Pode causar acertos críticos simultaneamente com Vulnerabilidade em efeitos de itens e de dano ao longo do tempo.",
+          "ru": "Может наносить критические удары одновременно с Уязвимостью для эффектов предметов и периодического урона.",
+          "tr": "Eşya ve zamanla hasar etkilerinde Zafiyet ile aynı anda kritik vuruş yapabilir.",
+          "vi": "Có thể chí mạng đồng thời với Yếu Điểm trên các hiệu ứng trang bị và sát thương theo thời gian."
+        }
+      }
+    ],
+    "vulnerability": [
+      {
+        "targets": ["jeweled-gauntlet", "jeweled-bracelet"],
+        "source": { "kind": "wiki" },
+        "basis": {
+          "self": {
+            "wiki": ["Vulnerability can roll a critical strike simultaneously with Jeweled Gauntlet and Jeweled Bracelet."]
+          }
+        },
+        "text": {
+          "en": "Rolls critical strikes simultaneously with Jeweled Gauntlet and Jeweled Bracelet.",
+          "zh-TW": "可與寶石手套及寶石手鍊同時判定暴擊。",
+          "zh-CN": "可与珠光护手及珠光手镯同时判定暴击。",
+          "ja": "ジュエル ガントレットおよびジュエル ブレスレットと同時にクリティカル判定を行える。",
+          "ko": "보석 건틀릿 및 보석 팔찌와 동시에 치명타 판정이 이루어집니다.",
+          "de": "Kann gleichzeitig mit Juwelenbesetzter Handschuh und Juwelenbesetztes Armband kritische Treffer auswürfeln.",
+          "es": "Puede activar golpes críticos simultáneamente con Guantelete Deslumbrante y Brazalete Deslumbrante.",
+          "fr": "Peut déclencher des coups critiques simultanément avec Gantelet précieux et Bracelet précieux.",
+          "pl": "Może losować trafienia krytyczne jednocześnie z Brylantową Rękawicą i Brylantową Bransoletą.",
+          "pt-BR": "Pode causar acertos críticos simultaneamente com Manopla Adornada e Bracelete de Joias.",
+          "ru": "Может наносить критические удары одновременно с Драгоценной перчаткой и Драгоценным браслетом.",
+          "tr": "Mücevherli Eldiven ve Mücevherli Bileklik ile aynı anda kritik vuruş yapabilir.",
+          "vi": "Có thể chí mạng đồng thời với Găng Bảo Thạch và Vòng Bảo Thạch."
+        }
+      }
+    ],
+    "escapade": [
+      {
+        "targets": ["jeweled-gauntlet"],
+        "source": { "kind": "patchNotes", "patch": "26.22" },
+        "basis": {
+          "partners": {
+            "jeweled-gauntlet": {
+              "riot": { "values:CritConverRatio": 0.00045 }
+            }
+          },
+          "patchNote": {
+            "patch": "26.22",
+            "augmentId": "ARAM_JeweledGauntlet",
+            "fragment": "Fixed a bug where Jeweled Gauntlet was not giving the correct Critical Strike chance with escAPADe and ADAPt."
+          }
+        },
+        "text": {
+          "en": "Jeweled Gauntlet grants its 4.5% critical strike chance per 100 AP alongside escAPADe (bug fixed in Patch 26.22).",
+          "zh-TW": "與轉換惡作劇同時持有時，寶石手套正常提供每 100 魔攻 4.5% 的暴擊率（26.22 版本已修正錯誤）。",
+          "zh-CN": "与魔法转物理同时持有时，珠光护手正常提供每 100 法术强度 4.5% 的暴击几率（26.22 版本已修复错误）。",
+          "ja": "魔攻のいたずらと併用しても、ジュエル ガントレットの魔力100ごとに4.5%のクリティカル率が正常に付与される（パッチ26.22で不具合修正）。",
+          "ko": "마법사 (물리)와 함께 보유해도 보석 건틀릿의 주문력 100당 4.5% 치명타 확률이 정상 적용됩니다 (26.22 패치 버그 수정).",
+          "de": "Juwelenbesetzter Handschuh gewährt seine 4,5 % kritische Trefferchance pro 100 Fähigkeitsstärke auch zusammen mit Im Wandel (Fehler in Patch 26.22 behoben).",
+          "es": "Guantelete Deslumbrante otorga su 4,5% de probabilidad de golpe crítico por cada 100 de PH junto con escaPHaDA (error corregido en la versión 26.22).",
+          "fr": "Gantelet précieux octroie bien ses 4,5% de chances de coup critique par tranche de 100 de puissance avec Conversion physique (bug corrigé au patch 26.22).",
+          "pl": "Brylantowa Rękawica zapewnia 4,5% szansy na trafienie krytyczne za każde 100 pkt. mocy umiejętności w połączeniu z EskAPADą (błąd naprawiony w patchu 26.22).",
+          "pt-BR": "Manopla Adornada concede seus 4,5% de Chance de Acerto Crítico a cada 100 de PdH junto com EscapaDdA (erro corrigido na atualização 26.22).",
+          "ru": "Драгоценная перчатка дает свои 4,5% шанса критического удара за каждые 100 силы умений вместе с Трансмутацией (ошибка исправлена в обновлении 26.22).",
+          "tr": "Mücevherli Eldiven, Saldırı Gücüne Güç Kat ile birlikte her 100 YG başına %4,5 kritik vuruş ihtimalini eksiksiz sağlar (26.22 yamasında hata giderildi).",
+          "vi": "Găng Bảo Thạch vẫn cộng đủ 4,5% Tỉ Lệ Chí Mạng mỗi 100 SMPT khi dùng chung với Chuyển Hoá SMPT-SMCK (đã sửa lỗi ở bản 26.22)."
+        }
+      }
+    ],
+    "adapt": [
+      {
+        "targets": ["jeweled-gauntlet"],
+        "source": { "kind": "patchNotes", "patch": "26.22" },
+        "basis": {
+          "partners": {
+            "jeweled-gauntlet": {
+              "riot": { "values:CritConverRatio": 0.00045 }
+            }
+          },
+          "patchNote": {
+            "patch": "26.22",
+            "augmentId": "ARAM_JeweledGauntlet",
+            "fragment": "Fixed a bug where Jeweled Gauntlet was not giving the correct Critical Strike chance with escAPADe and ADAPt."
+          }
+        },
+        "text": {
+          "en": "Jeweled Gauntlet grants its 4.5% critical strike chance per 100 AP alongside ADAPt (bug fixed in Patch 26.22).",
+          "zh-TW": "與靈活轉換同時持有時，寶石手套正常提供每 100 魔攻 4.5% 的暴擊率（26.22 版本已修正錯誤）。",
+          "zh-CN": "与物理转魔法同时持有时，珠光护手正常提供每 100 法术强度 4.5% 的暴击几率（26.22 版本已修复错误）。",
+          "ja": "変力装置と併用しても、ジュエル ガントレットの魔力100ごとに4.5%のクリティカル率が正常に付与される（パッチ26.22で不具合修正）。",
+          "ko": "적응형 능력치와 함께 보유해도 보석 건틀릿의 주문력 100당 4.5% 치명타 확률이 정상 적용됩니다 (26.22 패치 버그 수정).",
+          "de": "Juwelenbesetzter Handschuh gewährt seine 4,5 % kritische Trefferchance pro 100 Fähigkeitsstärke auch zusammen mit ADAPtieren (Fehler in Patch 26.22 behoben).",
+          "es": "Guantelete Deslumbrante otorga su 4,5% de probabilidad de golpe crítico por cada 100 de PH junto con Daño Habilidoso (error corregido en la versión 26.22).",
+          "fr": "Gantelet précieux octroie bien ses 4,5% de chances de coup critique par tranche de 100 de puissance avec Adaptation (bug corrigé au patch 26.22).",
+          "pl": "Brylantowa Rękawica zapewnia 4,5% szansy na trafienie krytyczne za każde 100 pkt. mocy umiejętności w połączeniu z AD-AP-tacją (błąd naprawiony w patchu 26.22).",
+          "pt-BR": "Manopla Adornada concede seus 4,5% de Chance de Acerto Crítico a cada 100 de PdH junto com ADAPte-se (erro corrigido na atualização 26.22).",
+          "ru": "Драгоценная перчатка дает свои 4,5% шанса критического удара за каждые 100 силы умений вместе с Адаптацией (ошибка исправлена в обновлении 26.22).",
+          "tr": "Mücevherli Eldiven, Yetenek Gücüne Güç Kat ile birlikte her 100 YG başına %4,5 kritik vuruş ihtimalini eksiksiz sağlar (26.22 yamasında hata giderildi).",
+          "vi": "Găng Bảo Thạch vẫn cộng đủ 4,5% Tỉ Lệ Chí Mạng mỗi 100 SMPT khi dùng chung với THÍCH ỨNG (đã sửa lỗi ở bản 26.22)."
+        }
+      }
+    ],
+    "weapon-of-destiny": [
+      {
+        "targets": ["quest-wooglets-witchcap"],
+        "source": { "kind": "wiki" },
+        "basis": {
+          "self": {
+            "wiki": [
+              "If Weapon of Destiny upgrades Rabadon's Deathcap or Zhonya's Hourglass, and the quest is completed afterward, the upgrade is transferred to Wooglet's Witchcap. The number of takedowns/stat upgrades from the previously upgraded item will carry over."
+            ]
+          }
+        },
+        "text": {
+          "en": "Empowering Rabadon's Deathcap or Zhonya's Hourglass before completing Wooglet's Witchcap transfers the upgrade and all stacked takedowns to Wooglet's Witchcap.",
+          "zh-TW": "在完成烏莉特的法帽任務前先強化死亡之帽或中婭沙漏，完成任務後強化效果與累積擊殺參與層數會一併轉移至烏莉特的法帽。",
+          "zh-CN": "在完成沃格勒特的巫师帽任务前先强化灭世者的死亡之帽或中娅沙漏，完成任务后强化效果与已叠参与击杀层数会转移至沃格勒特的巫师帽。",
+          "ja": "ウーグレット ウィッチキャップのクエスト完了前にラバドン デスキャップまたはゾーニャの砂時計を強化していた場合、完了時に強化効果とキル関与スタックがウーグレット ウィッチキャップへ引き継がれる。",
+          "ko": "우글렛의 마녀 모자 퀘스트 완료 전에 라바돈의 죽음모자나 존야의 모래시계를 강화하면, 완료 시 강화 효과와 누적 처치 관여 중첩이 우글렛의 마녀 모자로 이전됩니다.",
+          "de": "Wird Rabadons Todeshaube oder Zhonyas Stundenglas vor Abschluss von Wooglets Hexenhaube verstärkt, gehen Aufwertung und gesammelte Takedown-Steigerungen auf Wooglets Hexenhaube über.",
+          "es": "Si mejoras Sombrero Mortífero de Rabadon o Reloj de Arena de Zhonya antes de completar Sombrero de Wooglet, la mejora y los derribos acumulados se transfieren a Sombrero de Wooglet.",
+          "fr": "Renforcer Coiffe de Rabadon ou Sablier de Zhonya avant de terminer Coiffe de Wooglet transfère l'amélioration et les éliminations cumulées vers Coiffe de Wooglet.",
+          "pl": "Wzmocnienie Zabójczego Kapelusza Rabadona lub Klepsydry Zhonyi przed ukończeniem Wiedźmiego Kapelusza Woogleta przenosi ulepszenie oraz zebrane udziały w zabójstwach na Wiedźmi Kapelusz Woogleta.",
+          "pt-BR": "Fortalecer Capuz da Morte de Rabadon ou Ampulheta de Zhonya antes de concluir Chapéu Mágico de Wooglet transfere o aprimoramento e os abates acumulados para Chapéu Mágico de Wooglet.",
+          "ru": "Если улучшить Смертельную шляпу Рабадона или Песочные часы Жони до завершения Шляпы ведьмы, улучшение и накопленные добивания перейдут на Шляпу ведьмы.",
+          "tr": "Wooglet'in Cadı Şapkası tamamlanmadan önce Rabadon'un Şapkası veya Zhonya'nın Kumsaati geliştirilirse, geliştirme ve biriken alt etmeler Wooglet'in Cadı Şapkası'na aktarılır.",
+          "vi": "Cường hóa Mũ Phù Thủy Rabadon hoặc Đồng Hồ Cát Zhonya trước khi hoàn thành Mũ Phù Thủy Wooglet sẽ chuyển toàn bộ hiệu ứng nâng cấp và cộng dồn hạ gục sang Mũ Phù Thủy Wooglet."
+        }
+      },
+      {
+        "targets": ["ultra-hydra"],
+        "source": { "kind": "wiki" },
+        "basis": {
+          "self": {
+            "wiki": [
+              "If Weapon of Destiny upgrades Profane Hydra, Ravenous Hydra, or Titanic Hydra, and the quest is completed afterward, the upgrade is transferred to Ultra Hydra. The number of takedowns/stat upgrades from the previously upgraded item will carry over."
+            ]
+          }
+        },
+        "text": {
+          "en": "Empowering Profane Hydra, Ravenous Hydra, or Titanic Hydra before completing Ultra Hydra transfers the upgrade and all stacked takedowns to Ultra Hydra.",
+          "zh-TW": "在完成究極九頭蛇任務前先強化瀆神九頭蛇、狂怒九頭蛇或泰坦九頭蛇，完成任務後強化效果與累積擊殺參與層數會一併轉移至究極九頭蛇。",
+          "zh-CN": "在完成终极九头蛇任务前先强化亵渎九头蛇、贪欲九头蛇或巨型九头蛇，完成任务后强化效果与已叠参与击杀层数会转移至终极九头蛇。",
+          "ja": "ウルトラ ハイドラ完了前にプロフェイン ハイドラ、ラヴァナス ハイドラ、またはタイタン ハイドラを強化していた場合、完了時に強化効果とキル関与スタックがウルトラ ハイドラへ引き継がれる。",
+          "ko": "궁극의 히드라 완료 전에 불경한 히드라, 굶주린 히드라 또는 거대한 히드라를 강화하면, 완료 시 강화 효과와 누적 처치 관여 중첩이 궁극의 히드라로 이전됩니다.",
+          "de": "Wird Gottlose Hydra, Gefräßige Hydra oder Titanische Hydra vor Abschluss von Ultra-Hydra verstärkt, gehen Aufwertung und gesammelte Takedown-Steigerungen auf Ultra-Hydra über.",
+          "es": "Si mejoras Hidra Profana, Hidra Voraz o Hidra Titánica antes de completar Ultrahidra, la mejora y los derribos acumulados se transfieren a Ultrahidra.",
+          "fr": "Renforcer Hydre profane, Hydre vorace ou Hydre titanesque avant de terminer Hydre ultra transfère l'amélioration et les éliminations cumulées vers Hydre ultra.",
+          "pl": "Wzmocnienie Bluźnierczej Hydry, Krwiożerczej Hydry lub Kolosalnej Hydry przed ukończeniem Ultra Hydry przenosi ulepszenie oraz zebrane udziały w zabójstwach na Ultra Hydrę.",
+          "pt-BR": "Fortalecer Hidra Profana, Hidra Raivosa ou Hidra Titânica antes de concluir Ultra-Hidra transfere o aprimoramento e os abates acumulados para Ultra-Hidra.",
+          "ru": "Если улучшить Нечестивую гидру, Ненасытную гидру или Титаническую гидру до завершения Ультрагидры, улучшение и накопленные добивания перейдут на Ультрагидру.",
+          "tr": "Ultra Hydra tamamlanmadan önce İtikatsız Hydra, Vahşi Hydra veya Haşmetli Hydra geliştirilirse, geliştirme ve biriken alt etmeler Ultra Hydra'ya aktarılır.",
+          "vi": "Cường hóa Mãng Xà Kích, Rìu Mãng Xà hoặc Rìu Đại Mãng Xà trước khi hoàn thành Siêu Mãng Xà sẽ chuyển toàn bộ hiệu ứng nâng cấp và cộng dồn hạ gục sang Siêu Mãng Xà."
+        }
+      },
+      {
+        "targets": [],
+        "topic": {
+          "en": "Transforming items",
+          "zh-TW": "變形進化道具",
+          "zh-CN": "升级变形装备",
+          "ja": "進化するアイテム",
+          "ko": "변형 아이템",
+          "de": "Sich verwandelnde Gegenstände",
+          "es": "Objetos que se transforman",
+          "fr": "Objets évolutifs",
+          "pl": "Przekształcające się przedmioty",
+          "pt-BR": "Itens que se transformam",
+          "ru": "Трансформирующиеся предметы",
+          "tr": "Dönüşen eşyalar",
+          "vi": "Trang bị biến đổi"
+        },
+        "source": { "kind": "patchNotes", "patch": "26.22" },
+        "basis": {
+          "patchNote": {
+            "patch": "26.22",
+            "augmentId": "WeaponOfDestiny",
+            "fragment": "Fixed a bug where Weapon of Destiny would swap which item is empowered if the empowered item transforms."
+          }
+        },
+        "text": {
+          "en": "Stays on the empowered item when that item transforms instead of swapping to another item slot (bug fixed in Patch 26.22).",
+          "zh-TW": "受強化的道具變形進化時，強化效果會留在原道具上，不會跳到其他道具欄（26.22 版本已修正錯誤）。",
+          "zh-CN": "受强化的装备变形升级时，强化效果会留在原装备上，不会跳到其他装备栏（26.22 版本已修复错误）。",
+          "ja": "強化されたアイテムが進化しても、別のアイテムスロットへ移らず元のアイテムに強化が残る（パッチ26.22で不具合修正）。",
+          "ko": "강화된 아이템이 변형되어도 다른 아이템 칸으로 바뀌지 않고 해당 아이템에 강화 효과가 유지됩니다 (26.22 패치 버그 수정).",
+          "de": "Bleibt auf dem verstärkten Gegenstand, wenn dieser sich verwandelt, statt auf einen anderen Gegenstandsplatz zu wechseln (Fehler in Patch 26.22 behoben).",
+          "es": "Permanece en el objeto mejorado cuando ese objeto se transforma en lugar de cambiar a otra ranura (error corregido en la versión 26.22).",
+          "fr": "Reste sur l'objet renforcé lorsqu'il évolue au lieu de passer sur un autre emplacement d'objet (bug corrigé au patch 26.22).",
+          "pl": "Pozostaje na wzmocnionym przedmiocie po jego przekształceniu, zamiast przenosić się na inne miejsce w ekwipunku (błąd naprawiony w patchu 26.22).",
+          "pt-BR": "Permanece no item fortalecido quando ele se transforma, em vez de trocar para outro espaço de item (erro corrigido na atualização 26.22).",
+          "ru": "Остается на улучшенном предмете при его трансформации, не переключаясь на другой слот (ошибка исправлена в обновлении 26.22).",
+          "tr": "Geliştirilen eşya dönüştüğünde başka bir eşya yuvasına geçmek yerine aynı eşyada kalır (26.22 yamasında hata giderildi).",
+          "vi": "Giữ nguyên hiệu ứng trên trang bị được cường hóa khi trang bị đó biến đổi thay vì nhảy sang ô trang bị khác (đã sửa lỗi ở bản 26.22)."
+        }
+      }
+    ]
+  }
+}

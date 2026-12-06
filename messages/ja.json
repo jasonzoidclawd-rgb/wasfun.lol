@@ -481,7 +481,10 @@
     "newSince": "{patch} で新登場",
     "nextTitle": "{name}を最も多く使うチャンピオン",
     "nextPlan": "{champion} のビルドプラン",
-    "nextSource": "{source} の試合数順"
+    "nextSource": "{source} の試合数順",
+    "interactionsTitle": "確認済みの相互作用と重複ルール",
+    "interactionSourcePatch": "出典: パッチ {patch} パッチノート",
+    "interactionSourceWiki": "出典: LoL Wiki"
   },
   "items": {
     "title": "ランダムミッド：メイヘム アイテム",

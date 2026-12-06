@@ -65,6 +65,18 @@
         "engaged_seconds",
         "next_page"
       ]
+    },
+    {
+      "id": "augment verified interactions",
+      "shipped": "2026-12-06",
+      "live": "2026-12-07",
+      "what": "Augment pages: verified cross-augment and item-upgrade interactions block (basis-checked against Riot data, patch notes and LoL Wiki) plus Riot patch-note lines backfilled for 26.19–26.22",
+      "template": "augment",
+      "metrics": [
+        "section:interactions",
+        "next_page",
+        "engaged_seconds"
+      ]
     }
   ]
 }

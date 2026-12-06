@@ -563,7 +563,10 @@
     "newSince": "New in {patch}",
     "nextTitle": "Most played with {name}",
     "nextPlan": "{champion} build plan",
-    "nextSource": "by games on {source}"
+    "nextSource": "by games on {source}",
+    "interactionsTitle": "Verified interactions & stacking rules",
+    "interactionSourcePatch": "Source: Patch {patch} Notes",
+    "interactionSourceWiki": "Source: LoL Wiki"
   },
   "items": {
     "title": "ARAM Mayhem Items",
