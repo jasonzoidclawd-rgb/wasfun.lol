@@ -5361,5 +5361,160 @@
   "measure": "V70：一片歌手綁定技能，法強 200 時拿靈光一閃（+60 急速），比拿之前後對機器人的傷害比",
   "patch": "26.23",
   "checked_at": "2026-12-03"
+ },
+ {
+  "id": "erdeng-binggan-6b126c03000000000901b420-yasuo-q-as-floor",
+  "creator": "erdeng-binggan",
+  "video_id": "6b126c03000000000901b420",
+  "url": "https://www.xiaohongshu.com/explore/6b126c03000000000901b420",
+  "t": "0:08",
+  "claim": "犽宿 Q 的冷卻會被攻速縮短，總攻速超過約 1.45 時降到最低 1.33 秒。",
+  "champion": "yasuo",
+  "kind": "number",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json yasuo YasuoQ1Wrapper Cooldown 4.0; public/data/abilities.json yasuo Q cooldown [4,4,4,4,4], tags Trait_NotBenefitFromHaste",
+    "note": "我們的檔案只有 Q 基礎冷卻 4 秒、不吃技能急速；攻速怎麼換算冷卻、下限多少都沒有（缺口）。H1 是我們記得的 wiki 規則，不在我們的檔案裡，未核對。見 V89"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "攻速縮冷卻：每 1% 額外攻速減 0.6%，最多減 66.67%（額外攻速 111.11% 時到 1.33 秒）",
+    "formula": "4 × (1 − min(0.6667, 0.6 × 0.50))",
+    "expected": 2.8
+   },
+   {
+    "hypothesis": "Q 冷卻固定 4 秒，不吃攻速",
+    "formula": "4",
+    "expected": 4.0
+   }
+  ],
+  "measure": "V89：自訂大混戰，犽宿額外攻速剛好 50%（面板），讀 Q 用掉後的冷卻秒數",
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "erdeng-binggan-6b126c03000000000901b420-yasuo-mystic-punch-floor",
+  "creator": "erdeng-binggan",
+  "video_id": "6b126c03000000000901b420",
+  "url": "https://www.xiaohongshu.com/explore/6b126c03000000000901b420",
+  "t": "0:16",
+  "claim": "犽宿 Q 冷卻到 1.33 秒後，祕術拳擊每次 Q 命中再退 1.25 秒，只剩約 0.08 秒，等於 Q 可以連放。",
+  "champion": "yasuo",
+  "augment": "mystic-punch",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_MysticPunch CooldownRefund 1.25, MinCDR 0.5",
+    "note": "退 1.25 秒和卡面一致；同一張卡還有一個沒寫進說明的 MinCDR 0.5，意思不明（缺口）：若是剩餘冷卻下限 0.5 秒，Q 就不是 0.08 秒一發。Q 會不會觸發祕術拳擊見舊列 fytzjy-nn_5x4CtcWQ-mystic-punch-refund"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "沒有下限：1.33 − 1.25",
+    "formula": "1.33 − 1.25",
+    "expected": 0.08
+   },
+   {
+    "hypothesis": "MinCDR 0.5 是剩餘冷卻下限",
+    "formula": "max(0.5, 1.33 − 1.25)",
+    "expected": 0.5
+   }
+  ],
+  "measure": "V89：Q 冷卻已到 1.33 秒、拿祕術拳擊，Q 打中機器人後讀 Q 剩餘冷卻（或數 10 秒內 Q 次數）",
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "erdeng-binggan-6b126c03000000000901b420-yasuo-phantom-dancer-first",
+  "creator": "erdeng-binggan",
+  "video_id": "6b126c03000000000901b420",
+  "url": "https://www.xiaohongshu.com/explore/6b126c03000000000901b420",
+  "t": "0:32",
+  "claim": "秘術拳擊犽宿第一件出幻影之舞，7 級就能無限 Q；先出育恩塔爾荒野箭只有 45% 攻速，要兩件才夠。",
+  "champion": "yasuo",
+  "augment": "mystic-punch",
+  "kind": "build",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-latest.json 3046 Phantom Dancer 65% AS, 3032 Yun Tal Wildarrows 45% AS; data/internal/champions.json yasuo asGrowth 3.5",
+    "note": "7 級成長攻速 3.5% × 6 × (0.7025 + 0.0175 × 6) = 17.0%，加幻影之舞 65% = 82%。若 V89 的 H1 成立，要 111% 才到 1.33 秒，82% 時 Q 冷卻約 2.03 秒，拳擊退完還剩約 0.78 秒，不算連放（不含符文與其他增幅攻速）"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "H1 攻速規則：82% 額外攻速",
+    "formula": "4 × (1 − 0.6 × 0.82)",
+    "expected": 2.03
+   },
+   {
+    "hypothesis": "影片說法：7 級加幻影之舞已到下限",
+    "formula": "1.33",
+    "expected": 1.33
+   }
+  ],
+  "measure": "V89：犽宿 7 級、只帶幻影之舞、不帶攻速符文與增幅，讀 Q 冷卻秒數",
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "erdeng-binggan-6b13cf5100000000150259f9-zilean-ohw-w-reset",
+  "creator": "erdeng-binggan",
+  "video_id": "6b13cf5100000000150259f9",
+  "url": "https://www.xiaohongshu.com/explore/6b13cf5100000000150259f9",
+  "t": "0:16",
+  "claim": "極靈把一片歌手綁在 Q 上，Q 不吃急速，但 W 倒轉時光直接減 Q 冷卻 10 秒，所以 Q-W-Q 連招照用，後期約 2 秒一發 Q。",
+  "champion": "zilean",
+  "augment": "one-hit-wonder",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json zilean ZileanW CooldownReduction 10.0; public/data/abilities.json zilean Q cooldown [10..8], W cooldown [13,11,9,7,5]",
+    "note": "W 5 級冷卻 5 秒，急速 150 時 5 × 100/250 = 2.0 秒，每次 W 減 Q 10 秒 > Q 冷卻 8 秒，所以 W 一轉 Q 就好。wiki 只說一片歌手綁定的技能不吃急速，沒寫 W 這種固定秒數減冷卻算不算（缺口）"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "W 的 10 秒照減綁定的 Q",
+    "formula": "max(0, 8 − 10)",
+    "expected": 0
+   },
+   {
+    "hypothesis": "W 對綁定的 Q 無效",
+    "formula": "8 − 0.5（施放間隔）",
+    "expected": 7.5
+   }
+  ],
+  "measure": "V90：自訂大混戰，極靈 Q、W 都 5 級、一片歌手綁 Q，放 Q 後立刻放 W，讀 Q 剩餘冷卻",
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "erdeng-binggan-6b13cf5100000000150259f9-zilean-r-20s",
+  "creator": "erdeng-binggan",
+  "video_id": "6b13cf5100000000150259f9",
+  "url": "https://www.xiaohongshu.com/explore/6b13cf5100000000150259f9",
+  "t": "0:31",
+  "claim": "這套極靈後期大絕約 20 秒一次。",
+  "champion": "zilean",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/abilities.json zilean R cooldown [120,90,60]",
+    "note": "3 級 60 秒，技能急速 200 時 60 × 100/300 = 20 秒；我們自己的計算，急速要到 200 才成立"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
  }
 ]
