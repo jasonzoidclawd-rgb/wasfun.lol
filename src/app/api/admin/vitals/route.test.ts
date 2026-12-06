@@ -7,7 +7,7 @@ vi.mock("@/lib/vitals/server", () => ({
     history: { series: { clicks: new Map([["2026-11-25", { day: "2026-11-25", value: 8 }]]) }, latest: null, traffic: null },
     demographics: { status: "unavailable" },
     behavior: { status: "unavailable" },
-    revenue: { adsense: { status: "not-connected" }, stripe: { status: "ok", value: "STRIPE-ROUTE-MARKER" } },
+    revenue: { adsense: { status: "not-connected" }, stripe: { status: "ok", value: "STRIPE-ROUTE-MARKER" }, paddle: { status: "ok", value: "PADDLE-ROUTE-MARKER" } },
     activeSubscriptions: 0,
   }),
 }));
@@ -85,6 +85,7 @@ describe("/api/admin/vitals export token (a saved copy for Claude and Neon witho
     const text = await neon.text();
     expect(text).toContain("## revenue");
     expect(text).not.toContain("STRIPE-ROUTE-MARKER");
+    expect(text).not.toContain("PADDLE-ROUTE-MARKER");
     expect(text).not.toContain("## activeSubscriptions");
     expect(text).toContain("audience: neon");
   });

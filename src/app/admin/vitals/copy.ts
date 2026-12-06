@@ -74,6 +74,7 @@ export const copy = {
   pageRpm: "Page RPM · AdSense earnings per 1,000 GA4 page views (all visitors)",
   housePromoClicks: "Own promo clicks (Mainland China slots) · GA4",
   paidRevenue: "Paid membership invoices issued · before refunds",
+  paddleRevenue: "Paddle completed transactions (Member, VIP, passes) · before refunds",
   notConnected: "Reporting account not connected",
   dayGames: "Games received · 24h",
   refresh: "Refresh now",
