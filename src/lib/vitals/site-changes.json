@@ -88,6 +88,17 @@
         "engaged_seconds",
         "gsc_ctr"
       ]
+    },
+    {
+      "id": "market-aware adsense + augment-mid",
+      "shipped": "2026-12-07",
+      "live": "2026-12-08",
+      "what": "Ads by market (CN: own promo, no AdSense; PPP/RU: primary slots only), lazy 400px ad requests, fill telemetry, and a v3-augment-mid slot under 1200px on augment pages (monetization M2; set shipped/live to the merge day)",
+      "template": "augment",
+      "metrics": [
+        "next_page",
+        "engaged_seconds"
+      ]
     }
   ]
 }

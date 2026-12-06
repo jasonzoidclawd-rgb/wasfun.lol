@@ -19,6 +19,7 @@ const EVENTS = [
   "page_view", "scroll_25", "scroll_50", "scroll_75", "scroll", "section_view", "internal_link",
   "locale_switch", "entity_search", "overlay_cta_click", "overlay_promo_click", "click",
   "augment_wiki_text_open", "augment_wiki_link", "community_click",
+  "ad_slot_viewable", "ad_slot_filled", "ad_slot_unfilled", "house_promo_click",
 ] as const;
 type EventName = (typeof EVENTS)[number];
 

@@ -14,6 +14,11 @@ export const ANALYTICS_EVENTS = [
   "signup_start",
   "signup_complete",
   "ad_slot_viewable",
+  // AdSense answered a slot's request: an ad (filled) or none (unfilled), once per slot view (`slot`).
+  "ad_slot_filled",
+  "ad_slot_unfilled",
+  // Our own promo in a primary slot where AdSense can't load (Mainland China; `from` = placement).
+  "house_promo_click",
   // Augment pages, where most search visitors land: what they reach for.
   "augment_wiki_text_open",
   "augment_wiki_link",
@@ -55,7 +60,7 @@ const GA_SKIPPED_EVENTS: ReadonlySet<AnalyticsEvent> = new Set([
 ]);
 
 /** Events an element opts into with `data-track`; anything else in the attribute is ignored. */
-export const CLICK_EVENTS = ["augment_wiki_text_open", "augment_wiki_link", "overlay_promo_click", "community_click"] as const;
+export const CLICK_EVENTS = ["augment_wiki_text_open", "augment_wiki_link", "overlay_promo_click", "community_click", "house_promo_click"] as const;
 
 /** Where an `overlay_promo_click` came from (`data-track-from`). */
 export const OVERLAY_PROMO_SOURCES = ["home", "augment", "plan", "tools"] as const;
@@ -249,7 +254,12 @@ function normalizeProperties(
     return { from, to, section };
   }
 
-  if (event === "ad_slot_viewable") {
+  if (event === "house_promo_click") {
+    const from = properties.from;
+    return typeof from === "string" && /^[a-zA-Z0-9_-]+$/.test(from) ? { from } : undefined;
+  }
+
+  if (event === "ad_slot_viewable" || event === "ad_slot_filled" || event === "ad_slot_unfilled") {
     const slot = properties.slot;
     return typeof slot === "string" && /^[a-zA-Z0-9_-]+$/.test(slot) ? { slot } : undefined;
   }

@@ -1693,7 +1693,13 @@
     "seenScope": "資料來源對此組合的出現率。來源未公布分母，因此並非選用率。",
     "scopeAll": "所有英雄整體數據",
     "tierGrade": "{grade} 階",
-    "buildRateGrade": "出裝率 {grade}"
+    "buildRateGrade": "出裝率 {grade}",
+    "housePromo": {
+      "title": "無廣告閱讀",
+      "body": "Member 會隱藏所有廣告，並開放增幅裝置與英雄頁的深度數據。",
+      "cta": "查看方案",
+      "ctaOverlay": "取得 wasfun.app"
+    }
   },
   "augList": {
     "kicker": "{count} 個現行 · 數據版本 {patch}",
@@ -2235,5 +2241,20 @@
     "gameLength": "· 對局 {length}",
     "outOf": "共 {n} 筆",
     "source": "來源：玩家用 WASFUN.LOL 輔助程式上傳的對局，數字是 Riot 的對局結算。每天更新一次。"
+  },
+  "memberDepth": {
+    "teaserTitle": "Member 深度數據",
+    "teaserBody": "高分段勝率、每一輪選擇的勝率，以及 {name} 的全部組合評級，全程無廣告。",
+    "cta": "查看方案",
+    "highRank": "高分段",
+    "vsAll": "比全分段 {delta}",
+    "rounds": "各輪選擇勝率",
+    "roundsShare": "選擇占比",
+    "pick": "第 {pick} 次選擇",
+    "combos": "組合評級",
+    "combosNote": "評級是我們依英雄技能組與增幅裝置的契合度給的判斷，不是對局結果。C 代表陷阱。",
+    "loading": "正在載入 Member 數據…",
+    "failed": "Member 數據載入失敗。",
+    "none": "這頁還沒有 Member 數據。"
   }
 }

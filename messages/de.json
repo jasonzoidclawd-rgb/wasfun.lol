@@ -1693,7 +1693,13 @@
     "seenScope": "Die Erscheinungsrate unserer Quelle für dieses Paar. Sie veröffentlicht keine Bezugsgröße, daher ist das keine Pickrate.",
     "scopeAll": "Über alle Champions",
     "tierGrade": "Tier {grade}",
-    "buildRateGrade": "Build-Rate {grade}"
+    "buildRateGrade": "Build-Rate {grade}",
+    "housePromo": {
+      "title": "Ohne Werbung lesen",
+      "body": "Member blendet alle Anzeigen aus und öffnet tiefere Statistiken auf Augment- und Championseiten.",
+      "cta": "Pläne ansehen",
+      "ctaOverlay": "wasfun.app holen"
+    }
   },
   "augList": {
     "kicker": "{count} aktiv · Statistik-Patch {patch}",
@@ -2235,5 +2241,20 @@
     "gameLength": "· Spiel von {length}",
     "outOf": "Von {n}",
     "source": "Quelle: Riots Endstände aus Spielen, die Spieler mit dem WASFUN.LOL-Overlay hochgeladen haben. Einmal täglich aktualisiert."
+  },
+  "memberDepth": {
+    "teaserTitle": "Member-Details",
+    "teaserBody": "Siegquoten in hohen Rängen, die Siegquote pro Wahlrunde und jede Kombo-Note für {name}, ohne Werbung.",
+    "cta": "Pläne ansehen",
+    "highRank": "Hohe Ränge",
+    "vsAll": "{delta} ggü. allen Rängen",
+    "rounds": "Siegquote pro Wahlrunde",
+    "roundsShare": "Anteil der Wahlen",
+    "pick": "Wahl {pick}",
+    "combos": "Kombo-Noten",
+    "combosNote": "Die Noten sind unsere eigene Einschätzung des Champion-Kits zum Augment, keine Spielergebnisse. C steht für eine Falle.",
+    "loading": "Member-Statistiken werden geladen…",
+    "failed": "Member-Statistiken konnten nicht geladen werden.",
+    "none": "Für diese Seite gibt es noch keine Member-Statistiken."
   }
 }

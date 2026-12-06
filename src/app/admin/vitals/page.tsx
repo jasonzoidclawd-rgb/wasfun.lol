@@ -15,6 +15,8 @@ import { DemographicsSection } from "./DemographicsSection";
 import { SearchLoopSection } from "./SearchLoopSection";
 import { summarize } from "@/lib/vitals/summary";
 import type { RevenueReading } from "@/lib/vitals/revenue";
+import { adYield } from "@/lib/vitals/ad-yield";
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 import { copy } from "./copy";
 import styles from "./vitals.module.css";
 
@@ -131,6 +133,9 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
   const googleQueries = traffic?.google?.queries ?? detail?.googleQueries ?? [];
   const googleCountries = traffic?.google?.countries ?? detail?.googleCountries ?? [];
   const bing = traffic?.bing;
+  const yieldNow = behavior.status === "ok"
+    ? adYield(behavior.templates, revenue.adsense.status === "ok" && "usd" in revenue.adsense ? revenue.adsense.usd ?? null : null)
+    : null;
   const revenueValue = (reading: RevenueReading) => reading.status === "ok" ? reading.value :
     reading.status === "not-connected" ? copy.notConnected : copy.unavailable;
   const reportDay = last ? new Date(Date.parse(last.at) + 8 * 3600_000).toISOString().slice(0, 10) : null;
@@ -330,6 +335,11 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
           <dl className={styles.rows}>
             <div><dt>{copy.adDelivery}</dt><dd>{adsConfigured ? copy.enabled : copy.disabled}</dd></div>
             <div><dt>{copy.adRevenue} · {selected}d</dt><dd>{revenueValue(revenue.adsense)}</dd></div>
+            <div><dt>{copy.adFill} · {selected}d</dt><dd>{!yieldNow ? copy.unavailable : yieldNow.fillRate === null ? "—" :
+              `${formatDecimal(yieldNow.fillRate * 100, 1, "en")}% (${show(yieldNow.filled)} / ${show(yieldNow.filled + yieldNow.unfilled)})`}</dd></div>
+            <div><dt>{copy.adViewable} · {selected}d</dt><dd>{yieldNow ? show(yieldNow.viewable) : copy.unavailable}</dd></div>
+            <div><dt>{copy.pageRpm} · {selected}d</dt><dd>{yieldNow?.pageRpm == null ? "—" : `USD ${formatDecimal(yieldNow.pageRpm, 2, "en")}`}</dd></div>
+            <div><dt>{copy.housePromoClicks} · {selected}d</dt><dd>{yieldNow ? show(yieldNow.houseClicks) : copy.unavailable}</dd></div>
             <div><dt>{copy.paidRevenue} · {selected}d</dt><dd>{revenueValue(revenue.stripe)}</dd></div>
             <div><dt>{copy.subscriptions}</dt><dd>{activeSubscriptions === null ? copy.billingRecordsMissing : show(activeSubscriptions)}</dd></div>
             <div><dt>{copy.checkout}</dt><dd>{checkout ? copy.enabled : copy.disabled}</dd></div>

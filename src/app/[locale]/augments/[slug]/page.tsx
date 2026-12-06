@@ -1,6 +1,7 @@
 import { ClientMessages } from "@/components/i18n/ClientMessages";
 import type { Metadata } from "next";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
+import { MemberAugmentDepth } from "@/components/member/MemberAugmentDepth";
 import { augmentPageCarriesAds } from "@/lib/ads/adsense";
 import { OverlayPromo } from "@/components/overlay/OverlayPromo";
 import { ReportLink } from "@/components/feedback/ReportLink";
@@ -33,7 +34,6 @@ const AVAILABILITY_SUMMARY_KEYS: Record<string, string> = {
 };
 import { readAbilitiesFile, readAugmentsFile, readChampionsFile, readItemsFile } from "@/lib/data/read-public-file";
 import { loadBuildFeed } from "@/lib/data/build-feed";
-import { augmentHighRates, type BracketFeed } from "@/lib/stats/aramkit-extras";
 import { augmentHeadlineCore, computeChampionBuilds, headlineCore, resolveBuildItems, type FeedBuilds } from "@/lib/champions/champion-builds";
 import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
 import type { ItemsFile } from "@/lib/items/catalog";
@@ -377,9 +377,7 @@ export default async function AugmentDetailPage({
   const addedIn = addedRecently(augment, clocks.structuralPatch);
   const freshNoData = noData && !unseen && isNewThisPatch(augment, clocks.structuralPatch);
   const changes = (statId && loadChanges(augments).get(statId)) || [];
-  // its win rate in the provider's high-rank bracket, every champion's pair rows added up (null while stats are off)
-  const highFeed = stat && statId ? loadBuildFeed<BracketFeed>() : null;
-  const high = highFeed && statId ? (augmentHighRates(highFeed, PICK_MIN_GAMES).get(statId) ?? null) : null;
+  // The high-rank bracket rate is Member depth (MemberAugmentDepth, monetization plan M3): never in this static page.
   // Who should take it: each champion's own win rate with this augment, public (owner decision 2026-10-28).
   const who = stat && statId ? loadAugmentChampions(statId, stat.wr) : null;
   const whoChampions = new Map<string, AugmentChampionMeta>();
@@ -669,14 +667,6 @@ export default async function AugmentDetailPage({
                         <Delta value={stat.prDay} className="text-[13px]" title={deltaTitle ?? undefined} />
                       </div>
                     )}
-                    {high && (
-                      <div className="mt-2 flex items-baseline gap-2 font-display text-[13px] font-bold uppercase leading-none tracking-[.06em]" title={t("highRankNote")}>
-                        <span className="text-[var(--color-text-muted)]">{tChamp("perfHigh")}</span>
-                        <span className="text-[var(--color-text-secondary)] tabular">{formatDecimal(high.wr, 1, locale)}%</span>
-                        <Delta value={high.wr - high.all} className="text-[13px]" title={t("highRankNote")} />
-                        <span className="sr-only">{t("highRankNote")}</span>
-                      </div>
-                    )}
                   </div>
                   {stat.tier && (
                     <div className="flex flex-col justify-between px-4 pb-3.5 pt-3 sm:px-5">
@@ -885,6 +875,12 @@ export default async function AugmentDetailPage({
           </div>
         </div>
 
+        {/* Under 1200px, where the side rail (rail-augment) is hidden: an ad break after the first-screen answers. */}
+        {augmentPageCarriesAds(augment.availability?.status) && (
+          <div className="mt-8 min-[1200px]:hidden">
+            <V3AdSlot slot="v3-augment-mid" />
+          </div>
+        )}
         {/* ─── Who should take it: across the page, strong and weak side by side ─── */}
         <div className="mt-10 border-t border-[var(--color-border-default)] pt-8" data-track-section="champions">
           {who?.available && statId ? (
@@ -897,9 +893,9 @@ export default async function AugmentDetailPage({
               offered={who.offered}
               best={who.best}
               worst={who.worst}
-              rounds={who.rounds}
               champions={whoChampions}
               roles={<AugmentRoles name={augmentName} baseline={who.baseline} rows={roleRows} champions={whoChampions} />}
+              member={<MemberAugmentDepth augmentId={statId} name={augmentName} />}
             />
           ) : (
             <p className="text-[14.5px] leading-normal text-[var(--color-text-secondary)]">

@@ -1693,7 +1693,13 @@
     "seenScope": "Le taux d'apparition de cette paire selon notre source. Elle ne publie aucun dénominateur : ce n'est donc pas un taux de sélection.",
     "scopeAll": "Tous champions confondus",
     "tierGrade": "Palier {grade}",
-    "buildRateGrade": "Taux d'achat {grade}"
+    "buildRateGrade": "Taux d'achat {grade}",
+    "housePromo": {
+      "title": "Lire sans publicité",
+      "body": "Member masque toutes les publicités et ouvre des statistiques plus poussées sur les pages d'augments et de champions.",
+      "cta": "Voir les offres",
+      "ctaOverlay": "Obtenir wasfun.app"
+    }
   },
   "augList": {
     "kicker": "{count} en jeu · patch des stats {patch}",
@@ -2235,5 +2241,20 @@
     "gameLength": "· partie de {length}",
     "outOf": "Sur {n}",
     "source": "Source : chiffres de fin de partie de Riot, issus des parties envoyées avec l’overlay WASFUN.LOL. Mis à jour une fois par jour."
+  },
+  "memberDepth": {
+    "teaserTitle": "Détails Member",
+    "teaserBody": "Taux de victoire en haut rang, taux de victoire à chaque tour de choix et toutes les lettres de combo pour {name}, sans publicité.",
+    "cta": "Voir les offres",
+    "highRank": "Haut rang",
+    "vsAll": "{delta} par rapport à tous les rangs",
+    "rounds": "Taux de victoire par tour de choix",
+    "roundsShare": "Part des choix",
+    "pick": "Choix {pick}",
+    "combos": "Lettres de combo",
+    "combosNote": "Les lettres sont notre propre lecture du kit du champion face à l'augment, pas des résultats de parties. C signale un piège.",
+    "loading": "Chargement des statistiques Member…",
+    "failed": "Impossible de charger les statistiques Member.",
+    "none": "Pas encore de statistiques Member pour cette page."
   }
 }

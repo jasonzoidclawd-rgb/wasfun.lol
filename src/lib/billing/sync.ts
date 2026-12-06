@@ -28,6 +28,8 @@ export interface SubscriptionSnapshot {
   cancelAtPeriodEnd: boolean;
   /** user id from subscription metadata, when checkout set it */
   userId: string | null;
+  /** the paid tier the price buys (Paddle); Stripe sells Member only, so absent means member */
+  tier?: PaidTier;
   /**
    * The event proves the current period is paid (invoice.paid, or a paid
    * checkout session). Only then does an `active` subscription extend access.
@@ -35,15 +37,20 @@ export interface SubscriptionSnapshot {
   paid?: boolean;
 }
 
+export type PaidTier = "member" | "vip";
+
 export type EntitlementTarget =
-  /** grant or extend access until expiresAt */
-  | { action: "grant"; expiresAt: string }
+  /** grant or extend access until expiresAt, as `tier` (member when absent) */
+  | { action: "grant"; expiresAt: string; tier?: PaidTier }
   /** end access now */
   | { action: "revoke"; at: string }
   /** leave access exactly as it is (no extension) */
   | { action: "hold" };
 
 const iso = (s: number) => new Date(s * 1000).toISOString();
+// Stripe snapshots carry no tier: their grants stay exactly as they were.
+const withTier = (target: { action: "grant"; expiresAt: string }, sub: SubscriptionSnapshot): EntitlementTarget =>
+  sub.tier ? { ...target, tier: sub.tier } : target;
 
 /**
  * What the member's entitlement should become for this subscription state.
@@ -62,11 +69,11 @@ export function entitlementFor(sub: SubscriptionSnapshot, now: Date): Entitlemen
   switch (sub.status) {
     case "trialing": {
       const end = sub.trialEnd ?? sub.currentPeriodEnd;
-      return end ? { action: "grant", expiresAt: iso(end + grace) } : { action: "hold" };
+      return end ? withTier({ action: "grant", expiresAt: iso(end + grace) }, sub) : { action: "hold" };
     }
     case "active":
       if (!sub.paid) return { action: "hold" };
-      return sub.currentPeriodEnd ? { action: "grant", expiresAt: iso(sub.currentPeriodEnd + grace) } : { action: "hold" };
+      return sub.currentPeriodEnd ? withTier({ action: "grant", expiresAt: iso(sub.currentPeriodEnd + grace) }, sub) : { action: "hold" };
     case "past_due":
     case "incomplete":
       return { action: "hold" };
@@ -94,6 +101,8 @@ export interface SubscriptionRecord {
   currentPeriodEnd: string | null;
   cancelAtPeriodEnd: boolean;
   eventAt: string;
+  /** billing_subscriptions.plan_tier; absent = member */
+  planTier?: PaidTier;
 }
 
 export interface BillingStore {
@@ -129,6 +138,7 @@ export async function syncSubscription(store: BillingStore, sub: SubscriptionSna
       currentPeriodEnd: sub.currentPeriodEnd ? iso(sub.currentPeriodEnd) : null,
       cancelAtPeriodEnd: sub.cancelAtPeriodEnd,
       eventAt: at,
+      ...(sub.tier ? { planTier: sub.tier } : {}),
     });
     return result;
   } catch (e) {

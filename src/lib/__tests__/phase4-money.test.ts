@@ -11,7 +11,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 
 const plan = vi.hoisted(() => ({ current: "free" as "free" | "member" | "vip" | null }));
 const route = vi.hoisted(() => ({ pathname: "/champions/yasuo" }));
-vi.mock("@/lib/plans/usePlan", () => ({ usePlan: () => plan.current }));
+vi.mock("@/lib/plans/usePlan", () => ({ usePlan: () => plan.current, useCountry: () => null }));
 vi.mock("@/i18n/navigation", () => ({
   usePathname: () => route.pathname,
   Link: ({ href, children }: { href: string; children: unknown }) => createElement("a", { href }, children as never),

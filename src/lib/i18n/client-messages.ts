@@ -21,10 +21,12 @@ const SCOPE_KEYS = {
     champion: null,
     planMeter: ["tabOpen", "tabUses", "tabLocked"],
     member: ["followFree", "seePlans", "following", "follow"],
+    memberDepth: null,
   },
   augment: {
     augments: ["whoStrong", "whoWeak", "whoNone", "whoMoreLead", "whoMoreCta"],
     augList: ["synVsAll", "released", "patchN", "riotNotes", "noDiffLines", "riotLinesEnglish"],
+    memberDepth: null,
   },
   home: {
     member: ["alertMoved", "followingEmpty", "followingTitle", "letterLabel"],
