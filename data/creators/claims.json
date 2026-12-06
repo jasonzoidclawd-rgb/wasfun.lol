@@ -5361,5 +5361,441 @@
   "measure": "V70：一片歌手綁定技能，法強 200 時拿靈光一閃（+60 急速），比拿之前後對機器人的傷害比",
   "patch": "26.23",
   "checked_at": "2026-12-03"
+ },
+ {
+  "id": "erdeng-binggan-6b126c03000000000901b420-yasuo-q-as-floor",
+  "creator": "erdeng-binggan",
+  "video_id": "6b126c03000000000901b420",
+  "url": "https://www.xiaohongshu.com/explore/6b126c03000000000901b420",
+  "t": "0:08",
+  "claim": "犽宿 Q 的冷卻會被攻速縮短，總攻速超過約 1.45 時降到最低 1.33 秒。",
+  "champion": "yasuo",
+  "kind": "number",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json yasuo YasuoQ1Wrapper Cooldown 4.0; public/data/abilities.json yasuo Q cooldown [4,4,4,4,4], tags Trait_NotBenefitFromHaste",
+    "note": "我們的檔案只有 Q 基礎冷卻 4 秒、不吃技能急速；攻速怎麼換算冷卻、下限多少都沒有（缺口）。H1 是我們記得的 wiki 規則，不在我們的檔案裡，未核對。見 V89"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "攻速縮冷卻：每 1% 額外攻速減 0.6%，最多減 66.67%（額外攻速 111.11% 時到 1.33 秒）",
+    "formula": "4 × (1 − min(0.6667, 0.6 × 0.50))",
+    "expected": 2.8
+   },
+   {
+    "hypothesis": "Q 冷卻固定 4 秒，不吃攻速",
+    "formula": "4",
+    "expected": 4.0
+   }
+  ],
+  "measure": "V89：自訂大混戰，犽宿額外攻速剛好 50%（面板），讀 Q 用掉後的冷卻秒數",
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "erdeng-binggan-6b126c03000000000901b420-yasuo-mystic-punch-floor",
+  "creator": "erdeng-binggan",
+  "video_id": "6b126c03000000000901b420",
+  "url": "https://www.xiaohongshu.com/explore/6b126c03000000000901b420",
+  "t": "0:16",
+  "claim": "犽宿 Q 冷卻到 1.33 秒後，祕術拳擊每次 Q 命中再退 1.25 秒，只剩約 0.08 秒，等於 Q 可以連放。",
+  "champion": "yasuo",
+  "augment": "mystic-punch",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_MysticPunch CooldownRefund 1.25, MinCDR 0.5",
+    "note": "退 1.25 秒和卡面一致；同一張卡還有一個沒寫進說明的 MinCDR 0.5，意思不明（缺口）：若是剩餘冷卻下限 0.5 秒，Q 就不是 0.08 秒一發。Q 會不會觸發祕術拳擊見舊列 fytzjy-nn_5x4CtcWQ-mystic-punch-refund"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "沒有下限：1.33 − 1.25",
+    "formula": "1.33 − 1.25",
+    "expected": 0.08
+   },
+   {
+    "hypothesis": "MinCDR 0.5 是剩餘冷卻下限",
+    "formula": "max(0.5, 1.33 − 1.25)",
+    "expected": 0.5
+   }
+  ],
+  "measure": "V89：Q 冷卻已到 1.33 秒、拿祕術拳擊，Q 打中機器人後讀 Q 剩餘冷卻（或數 10 秒內 Q 次數）",
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "erdeng-binggan-6b126c03000000000901b420-yasuo-phantom-dancer-first",
+  "creator": "erdeng-binggan",
+  "video_id": "6b126c03000000000901b420",
+  "url": "https://www.xiaohongshu.com/explore/6b126c03000000000901b420",
+  "t": "0:32",
+  "claim": "秘術拳擊犽宿第一件出幻影之舞，7 級就能無限 Q；先出育恩塔爾荒野箭只有 45% 攻速，要兩件才夠。",
+  "champion": "yasuo",
+  "augment": "mystic-punch",
+  "kind": "build",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-latest.json 3046 Phantom Dancer 65% AS, 3032 Yun Tal Wildarrows 45% AS; data/internal/champions.json yasuo asGrowth 3.5",
+    "note": "7 級成長攻速 3.5% × 6 × (0.7025 + 0.0175 × 6) = 17.0%，加幻影之舞 65% = 82%。若 V89 的 H1 成立，要 111% 才到 1.33 秒，82% 時 Q 冷卻約 2.03 秒，拳擊退完還剩約 0.78 秒，不算連放（不含符文與其他增幅攻速）"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "H1 攻速規則：82% 額外攻速",
+    "formula": "4 × (1 − 0.6 × 0.82)",
+    "expected": 2.03
+   },
+   {
+    "hypothesis": "影片說法：7 級加幻影之舞已到下限",
+    "formula": "1.33",
+    "expected": 1.33
+   }
+  ],
+  "measure": "V89：犽宿 7 級、只帶幻影之舞、不帶攻速符文與增幅，讀 Q 冷卻秒數",
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "erdeng-binggan-6b13cf5100000000150259f9-zilean-ohw-w-reset",
+  "creator": "erdeng-binggan",
+  "video_id": "6b13cf5100000000150259f9",
+  "url": "https://www.xiaohongshu.com/explore/6b13cf5100000000150259f9",
+  "t": "0:16",
+  "claim": "極靈把一片歌手綁在 Q 上，Q 不吃急速，但 W 倒轉時光直接減 Q 冷卻 10 秒，所以 Q-W-Q 連招照用，後期約 2 秒一發 Q。",
+  "champion": "zilean",
+  "augment": "one-hit-wonder",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json zilean ZileanW CooldownReduction 10.0; public/data/abilities.json zilean Q cooldown [10..8], W cooldown [13,11,9,7,5]",
+    "note": "W 5 級冷卻 5 秒，急速 150 時 5 × 100/250 = 2.0 秒，每次 W 減 Q 10 秒 > Q 冷卻 8 秒，所以 W 一轉 Q 就好。wiki 只說一片歌手綁定的技能不吃急速，沒寫 W 這種固定秒數減冷卻算不算（缺口）"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "W 的 10 秒照減綁定的 Q",
+    "formula": "max(0, 8 − 10)",
+    "expected": 0
+   },
+   {
+    "hypothesis": "W 對綁定的 Q 無效",
+    "formula": "8 − 0.5（施放間隔）",
+    "expected": 7.5
+   }
+  ],
+  "measure": "V90：自訂大混戰，極靈 Q、W 都 5 級、一片歌手綁 Q，放 Q 後立刻放 W，讀 Q 剩餘冷卻",
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "erdeng-binggan-6b13cf5100000000150259f9-zilean-r-20s",
+  "creator": "erdeng-binggan",
+  "video_id": "6b13cf5100000000150259f9",
+  "url": "https://www.xiaohongshu.com/explore/6b13cf5100000000150259f9",
+  "t": "0:31",
+  "claim": "這套極靈後期大絕約 20 秒一次。",
+  "champion": "zilean",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/abilities.json zilean R cooldown [120,90,60]",
+    "note": "3 級 60 秒，技能急速 200 時 60 × 100/300 = 20 秒；我們自己的計算，急速要到 200 才成立"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "fytzjy-8V1xtd1hjHo-protein-shake-butterflies-tank",
+  "creator": "fytzjy",
+  "video_id": "8V1xtd1hjHo",
+  "url": "https://www.youtube.com/watch?v=8V1xtd1hjHo",
+  "t": "0:12",
+  "claim": "迷人蝶影平常出 4 個禁忌之像再接月光石、黎明核心；有蛋白飲時改出雙抗坦裝（蘭頓、冰心等），因為蛋白飲按額外雙抗給治盾強度，蝴蝶傷害跟著漲。",
+  "augment": "protein-shake",
+  "kind": "build",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_ProteinShake InitialHS 25, ConversionRate 0.35 (bonus armor, bonus MR); cdragon-item-latest.json 3114 Forbidden Idol 8% HSP; public/data/augments.json enchanting-butterflies (+3 per 1% HSP, first butterfly)",
+    "note": "我們的計算：額外護甲 100、額外魔抗 100 時蛋白飲給 25 + 35 + 35 = 95% 治盾強度，4 個禁忌之像只有 32%；第一隻蝴蝶多 95 × 3 = 285 對 32 × 3 = 96。只有我們的檔案，沒實測"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "aram-snowball-79D81PP8u3A-teemo-q-blind-3s",
+  "creator": "aram-snowball",
+  "video_id": "79D81PP8u3A",
+  "url": "https://www.youtube.com/watch?v=79D81PP8u3A",
+  "t": "0:00",
+  "claim": "提摩 Q 致盲 5 級是 3 秒。",
+  "champion": "teemo",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json teemo TeemoQ BlindDuration [_,2.0,2.25,2.5,2.75,3.0]",
+    "note": "5 級 3.0 秒，和標題一致。韓文由我們讀，無母語校對"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "aram-snowball-79D81PP8u3A-teemo-q-1s-eureka",
+  "creator": "aram-snowball",
+  "video_id": "79D81PP8u3A",
+  "url": "https://www.youtube.com/watch?v=79D81PP8u3A",
+  "t": "0:04",
+  "claim": "提摩拿靈光一閃（法強 30% 換急速）堆法強，Q 冷卻能壓到約 1 秒。",
+  "champion": "teemo",
+  "augment": "eureka",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/abilities.json teemo Q cooldown [7,7,7,7,7]; public/data/augments.json eureka (haste = 30% AP)",
+    "note": "我們的計算：7 × 100/(100 + 急速) = 1 要 600 技能急速，只靠靈光一閃要 2000 法強；有其他急速來源才可能。韓文由我們讀，無母語校對"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "aram-snowball-79D81PP8u3A-teemo-tripleshot-blind",
+  "creator": "aram-snowball",
+  "video_id": "79D81PP8u3A",
+  "url": "https://www.youtube.com/watch?v=79D81PP8u3A",
+  "t": "0:00",
+  "claim": "提摩 Q 拿三連射，多射出的兩發也會致盲，一次 Q 致盲三個人。",
+  "champion": "teemo",
+  "augment": "tripleshot",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json tripleshot wikiDescription",
+    "note": "wiki 只寫多兩發、同一目標再中只有 30% 傷害，沒寫附帶效果（致盲）跟不跟（缺口）。結論適用三連射升級的所有帶控技能。見 V91。韓文由我們讀，無母語校對"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "多射的兩發也帶致盲",
+    "formula": "1 + 2",
+    "expected": 3
+   },
+   {
+    "hypothesis": "只有主目標致盲",
+    "formula": "1",
+    "expected": 1
+   }
+  ],
+  "measure": "V91：自訂大混戰，提摩拿三連射，對站在一起的三個機器人放 Q，數頭上有致盲標記的機器人數",
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "xianyanbao-6To0rWV8IUA-wod-ultra-hydra-dilution",
+  "creator": "xianyanbao",
+  "video_id": "6To0rWV8IUA",
+  "url": "https://www.youtube.com/watch?v=6To0rWV8IUA",
+  "t": "0:38",
+  "claim": "命定武器先放在任一個九頭蛇上，完成究極九頭蛇任務後會變成「命定的究極九頭蛇」；但每次擊殺加的 200 金額平均分到所有可加的屬性，究極九頭蛇屬性多，每項加得比較少。",
+  "augment": "weapon-of-destiny",
+  "kind": "interaction",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json weapon-of-destiny wikiDescription (exactly 200 gold value, shared equally among upgradeable stats); ultra-hydra wikiDescription",
+    "note": "平均分配是 wiki 寫的；究極九頭蛇能成為命定武器見舊列 erdeng-6af96b01-wod-ultra-hydra（同樣未驗證）。轉換時命定層數會不會保留，wiki 沒寫（缺口，沒有另開測試）"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "ningjing-kitty-GcJRclmfNO0-surge-field-returns",
+  "creator": "ningjing-kitty",
+  "video_id": "GcJRclmfNO0",
+  "url": "https://www.youtube.com/watch?v=GcJRclmfNO0",
+  "t": "0:01",
+  "claim": "26.24 PBE：高能量場域回到卡池，改成主動施放：半徑 360、持續 10 秒，區域內跑速 +40%、基礎技能急速 +150，飛彈傷害為已造成傷害的 30%。",
+  "augment": "surge-field",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/pbe-preview.json (pbe-cycle-16.24.8447084, observed 2026-12-06, landed false); data/internal/cdragon-augment-pbe.json SurgeField values Radius 360, Buff_Duration 10, ZoneAbilityHaste 150, formulas 0.4 / 0.3, pool enabled+listed",
+    "note": "數字和卡池變化都對上 PBE 資料；PBE 還沒上正式服，tooltip 是空的，「主動施放」「基礎技能急速」的說法只能從數字推（未驗證）"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "ningjing-kitty-GcJRclmfNO0-ultra-hydra-item-nerf",
+  "creator": "ningjing-kitty",
+  "video_id": "GcJRclmfNO0",
+  "url": "https://www.youtube.com/watch?v=GcJRclmfNO0",
+  "t": "0:06",
+  "claim": "26.24 PBE：究極九頭蛇（裝備）削弱：被動劈砍總物攻加成 80%→60%，強化普攻主目標最大生命 6%→4%、身後濺射 10%→7%。",
+  "augment": "ultra-hydra",
+  "kind": "number",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-pbe.json 226668 vs cdragon-item-latest.json 226668",
+    "note": "缺口：我們的裝備檔只有屬性，劈砍與主動的百分比不在檔案裡，兩邊描述一模一樣，這次無法比對；PBE 偵測也沒列這件裝備。我們的檔案沒有這個數字，不能標未驗證，改待測"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-06",
+  "measure": "26.24 上線後自訂大混戰：總物攻 300、普攻沒裝甲的機器人，讀主目標旁邊小兵吃到的劈砍傷害",
+  "predictions": [
+   {
+    "hypothesis": "26.24 降到 60%",
+    "formula": "300 × 0.6",
+    "expected": 180
+   },
+   {
+    "hypothesis": "維持 80%",
+    "formula": "300 × 0.8",
+    "expected": 240
+   }
+  ]
+ },
+ {
+  "id": "ningjing-kitty-GcJRclmfNO0-total-domination-flat",
+  "creator": "ningjing-kitty",
+  "video_id": "GcJRclmfNO0",
+  "url": "https://www.youtube.com/watch?v=GcJRclmfNO0",
+  "t": "0:14",
+  "claim": "26.24 PBE：全面擊潰引爆改成「固定傷害 + 較低的已損生命」：近戰 17%→10% + 75-275（隨等級），遠程 8.5%→5% + 37.5-137.5。",
+  "augment": "takeem-down-down-down",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/pbe-preview.json (pbe-cycle-16.24.8447084, observed 2026-12-06, landed false) TakeemDownDownDown formulas.{0c0f49f5}: Number 0.17 → StartValue 75 / EndValue 275 + Coefficient 0.1",
+    "note": "近戰的 17%→10% 與 75-275 對上；遠程那一半不在偵測到的欄位（缺口，未比對）"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "ningjing-kitty-GcJRclmfNO0-big-shot-flat-ad",
+  "creator": "ningjing-kitty",
+  "video_id": "GcJRclmfNO0",
+  "url": "https://www.youtube.com/watch?v=GcJRclmfNO0",
+  "t": "0:20",
+  "claim": "26.24 PBE：狂暴一擊（大腕）百分比物攻 25%→10%，新增固定 +40 物攻。",
+  "augment": "big-shot",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/pbe-preview.json (pbe-cycle-16.24.8447084, observed 2026-12-06, landed false) BigShot formulas.{cdab7380}.0.Number 0.25 → 0.1, values.FlatAD null → 40",
+    "note": "兩個數字都對上 PBE 資料，尚未上正式服"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "ningjing-kitty-GcJRclmfNO0-brass-blast-numbers",
+  "creator": "ningjing-kitty",
+  "video_id": "GcJRclmfNO0",
+  "url": "https://www.youtube.com/watch?v=GcJRclmfNO0",
+  "t": "0:26",
+  "claim": "26.24 PBE：銅管爆破短蓄基礎 120-140 → 90-160、法強 50%→60%、額外物攻 70%→80%；滿蓄基礎上限 600→700、法強 80%→90%、額外物攻 115%→125%。",
+  "augment": "brass-blast",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/pbe-preview.json (pbe-cycle-16.24.8447084, observed 2026-12-06, landed false) BrassBlast formulas {24319826} StartValue 120→90, EndValue 140→160, coefficients 0.5→0.6, 0.7→0.8; {3646cf34} EndValue 600→700, 0.8→0.9, 1.15→1.25",
+    "note": "八個數字全部對上 PBE 資料，尚未上正式服"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "ningjing-kitty-GcJRclmfNO0-upgrade-sundered-sky-heal",
+  "creator": "ningjing-kitty",
+  "video_id": "GcJRclmfNO0",
+  "url": "https://www.youtube.com/watch?v=GcJRclmfNO0",
+  "t": "0:32",
+  "claim": "26.24 PBE：升級突破天際的治療從已損生命 9% 提高到 15%。",
+  "augment": "upgrade-sundered-sky",
+  "kind": "number",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json upgrade-sundered-sky wikiDescription (9% missing health, live)",
+    "note": "缺口：Upgrade_SunderedSky 不在 cdragon-augment-pbe.json / latest.json，PBE 的 15% 無法比對；只能確認正式服現在是 9%。我們的檔案沒有這個數字，不能標未驗證，改待測"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-06",
+  "measure": "26.24 上線後自訂大混戰：已損生命 2000 時用升級突破天際的暴擊打機器人，讀綠字治療量",
+  "predictions": [
+   {
+    "hypothesis": "26.24 提高到 15%",
+    "formula": "2000 × 0.15",
+    "expected": 300
+   },
+   {
+    "hypothesis": "維持 9%",
+    "formula": "2000 × 0.09",
+    "expected": 180
+   }
+  ]
+ },
+ {
+  "id": "ningjing-kitty-GcJRclmfNO0-titans-resolve-8-stacks",
+  "creator": "ningjing-kitty",
+  "video_id": "GcJRclmfNO0",
+  "url": "https://www.youtube.com/watch?v=GcJRclmfNO0",
+  "t": "0:38",
+  "claim": "26.24 PBE：泰坦的決意每一段需要的層數 7→8。",
+  "augment": "titans-resolve",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/pbe-preview.json (pbe-cycle-16.24.8447084, observed 2026-12-06, landed false) ARAM_ImTheJuggernaut values.Stacks_Max 7 → 8",
+    "note": "對上 PBE 資料，尚未上正式服"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
  }
 ]
