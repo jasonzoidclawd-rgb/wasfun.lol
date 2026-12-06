@@ -35,6 +35,23 @@ export function adUnitId(value: string | undefined): string | null {
 }
 
 /**
+ * The ad unit for one placement: NEXT_PUBLIC_ADSENSE_SLOTS
+ * ("placement:unitId,placement2:unitId2") gives a placement its own unit, so
+ * AdSense reports earnings per position; every other placement serves the
+ * default unit in NEXT_PUBLIC_ADSENSE_SLOT.
+ */
+export function resolveAdUnitSlot(
+  placement: string,
+  env: { NEXT_PUBLIC_ADSENSE_SLOT?: string; NEXT_PUBLIC_ADSENSE_SLOTS?: string },
+): string | null {
+  for (const pair of (env.NEXT_PUBLIC_ADSENSE_SLOTS ?? "").split(",")) {
+    const [name, unit] = pair.split(":").map((part) => part.trim());
+    if (name === placement && adUnitId(unit)) return adUnitId(unit);
+  }
+  return adUnitId(env.NEXT_PUBLIC_ADSENSE_SLOT);
+}
+
+/**
  * Pages that may carry the wide-screen side rail (layout B): public reference
  * pages only. Pick, the plan tool, Advisor, account, membership, checkout,
  * overlay, feedback and admin never do. `pathname` has no locale prefix.
@@ -67,8 +84,8 @@ export function augmentPageCarriesAds(status: string | undefined): boolean {
 
 /**
  * Every ad position on the site, by its own name (for per-position counts).
- * All of them serve the one ad unit in NEXT_PUBLIC_ADSENSE_SLOT; the names
- * never reach AdSense. `ad-slots.test.ts` keeps this list equal to the
+ * They serve the default ad unit in NEXT_PUBLIC_ADSENSE_SLOT unless
+ * NEXT_PUBLIC_ADSENSE_SLOTS gives one its own unit (resolveAdUnitSlot). `ad-slots.test.ts` keeps this list equal to the
  * positions actually placed in pages.
  */
 export const AD_PLACEMENTS = {
@@ -83,6 +100,7 @@ export const AD_PLACEMENTS = {
   "v3-augments": "augments list: after the first rows",
   "v3-augments-mid": "augments list: after row 104",
   "v3-augments-low": "augments list: after row 184",
+  "v3-augment-mid": "augment under 1200px: after the first-screen answers, before Who should take it",
   "v3-augment": "augment: end of the page",
   "rail-augment": "augment, 1200px to 1759px: sticky 300x600 (300x250 on a short page) beside By role, builds and picks",
   "v3-tier-list": "tier list: end of the list",

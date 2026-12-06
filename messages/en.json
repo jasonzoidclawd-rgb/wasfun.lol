@@ -1693,7 +1693,13 @@
     "seenScope": "Our source's appearance rate for this pair. It publishes no denominator, so this is not a pick rate.",
     "scopeAll": "Across all champions",
     "tierGrade": "Tier {grade}",
-    "buildRateGrade": "Build rate {grade}"
+    "buildRateGrade": "Build rate {grade}",
+    "housePromo": {
+      "title": "Read without ads",
+      "body": "Member hides every ad and opens deeper stats on augment and champion pages.",
+      "cta": "See plans",
+      "ctaOverlay": "Get wasfun.app"
+    }
   },
   "augList": {
     "kicker": "{count} live · stats patch {patch}",

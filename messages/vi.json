@@ -1693,7 +1693,13 @@
     "seenScope": "Tỉ lệ xuất hiện của cặp này theo nguồn của chúng tôi. Nguồn không công bố mẫu số, nên đây không phải tỉ lệ chọn.",
     "scopeAll": "Trên mọi tướng",
     "tierGrade": "Bậc {grade}",
-    "buildRateGrade": "Tỉ lệ lên đồ {grade}"
+    "buildRateGrade": "Tỉ lệ lên đồ {grade}",
+    "housePromo": {
+      "title": "Đọc không quảng cáo",
+      "body": "Member ẩn mọi quảng cáo và mở thống kê chuyên sâu trên trang lõi nâng cấp và tướng.",
+      "cta": "Xem các gói",
+      "ctaOverlay": "Tải wasfun.app"
+    }
   },
   "augList": {
     "kicker": "{count} đang có · bản số liệu {patch}",

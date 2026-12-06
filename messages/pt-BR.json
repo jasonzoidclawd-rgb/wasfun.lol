@@ -1693,7 +1693,13 @@
     "seenScope": "A taxa de aparição desta dupla segundo a nossa fonte. Ela não publica o denominador, então não é uma taxa de escolha.",
     "scopeAll": "Em todos os campeões",
     "tierGrade": "Tier {grade}",
-    "buildRateGrade": "Taxa de uso {grade}"
+    "buildRateGrade": "Taxa de uso {grade}",
+    "housePromo": {
+      "title": "Leia sem anúncios",
+      "body": "O Member esconde todos os anúncios e abre estatísticas mais detalhadas nas páginas de aprimoramentos e campeões.",
+      "cta": "Ver planos",
+      "ctaOverlay": "Baixar o wasfun.app"
+    }
   },
   "augList": {
     "kicker": "{count} ativos · atualização das estatísticas {patch}",

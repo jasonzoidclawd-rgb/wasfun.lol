@@ -1693,7 +1693,13 @@
     "seenScope": "Die Erscheinungsrate unserer Quelle für dieses Paar. Sie veröffentlicht keine Bezugsgröße, daher ist das keine Pickrate.",
     "scopeAll": "Über alle Champions",
     "tierGrade": "Tier {grade}",
-    "buildRateGrade": "Build-Rate {grade}"
+    "buildRateGrade": "Build-Rate {grade}",
+    "housePromo": {
+      "title": "Ohne Werbung lesen",
+      "body": "Member blendet alle Anzeigen aus und öffnet tiefere Statistiken auf Augment- und Championseiten.",
+      "cta": "Pläne ansehen",
+      "ctaOverlay": "wasfun.app holen"
+    }
   },
   "augList": {
     "kicker": "{count} aktiv · Statistik-Patch {patch}",

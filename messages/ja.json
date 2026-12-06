@@ -1693,7 +1693,13 @@
     "seenScope": "この組み合わせに対するソースの出現率です。分母が公開されていないため、ピック率ではありません。",
     "scopeAll": "全チャンピオン合計",
     "tierGrade": "ティア {grade}",
-    "buildRateGrade": "採用率 {grade}"
+    "buildRateGrade": "採用率 {grade}",
+    "housePromo": {
+      "title": "広告なしで読む",
+      "body": "Member は広告をすべて非表示にし、オーグメントとチャンピオンのページで詳しい統計を開放します。",
+      "cta": "プランを見る",
+      "ctaOverlay": "wasfun.app を入手"
+    }
   },
   "augList": {
     "kicker": "実装中 {count} · 統計パッチ {patch}",

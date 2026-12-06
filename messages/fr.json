@@ -1693,7 +1693,13 @@
     "seenScope": "Le taux d'apparition de cette paire selon notre source. Elle ne publie aucun dénominateur : ce n'est donc pas un taux de sélection.",
     "scopeAll": "Tous champions confondus",
     "tierGrade": "Palier {grade}",
-    "buildRateGrade": "Taux d'achat {grade}"
+    "buildRateGrade": "Taux d'achat {grade}",
+    "housePromo": {
+      "title": "Lire sans publicité",
+      "body": "Member masque toutes les publicités et ouvre des statistiques plus poussées sur les pages d'augments et de champions.",
+      "cta": "Voir les offres",
+      "ctaOverlay": "Obtenir wasfun.app"
+    }
   },
   "augList": {
     "kicker": "{count} en jeu · patch des stats {patch}",

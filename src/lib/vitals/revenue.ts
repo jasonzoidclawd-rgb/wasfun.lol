@@ -6,7 +6,7 @@ export type RevenueReading =
   | { status: "ok"; value: string }
   | { status: "not-connected" | "unavailable" };
 /** AdSense also says how many ad requests were made, matched and shown; a count missing from the report is left out. */
-type AdsenseReading = RevenueReading | { status: "ok"; value: string; adRequests?: number; matchedAdRequests?: number; impressions?: number };
+type AdsenseReading = RevenueReading | { status: "ok"; value: string; usd?: number; adRequests?: number; matchedAdRequests?: number; impressions?: number };
 const ADSENSE_COUNTS = { AD_REQUESTS: "adRequests", MATCHED_AD_REQUESTS: "matchedAdRequests", IMPRESSIONS: "impressions" } as const;
 
 const notConnected: RevenueReading = { status: "not-connected" };
@@ -65,7 +65,7 @@ async function adsenseEarnings(days: Days, now: number): Promise<AdsenseReading>
   const number = (cell: unknown) => (typeof cell === "string" && cell.trim() && Number.isFinite(Number(cell)) ? Number(cell) : null);
   const earnings = number(cells.get("ESTIMATED_EARNINGS"));
   if (earnings === null) return unavailable;
-  const reading: AdsenseReading = { status: "ok", value: money(earnings, "USD") };
+  const reading: AdsenseReading = { status: "ok", value: money(earnings, "USD"), usd: earnings };
   for (const [metric, key] of Object.entries(ADSENSE_COUNTS)) {
     const count = number(cells.get(metric));
     if (count !== null) Object.assign(reading, { [key]: count });

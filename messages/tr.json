@@ -1693,7 +1693,13 @@
     "seenScope": "Kaynağımızın bu ikili için verdiği görünme oranı. Payda yayımlanmadığı için bu bir seçilme oranı değildir.",
     "scopeAll": "Tüm şampiyonlarda",
     "tierGrade": "Kademe {grade}",
-    "buildRateGrade": "Dizilim oranı {grade}"
+    "buildRateGrade": "Dizilim oranı {grade}",
+    "housePromo": {
+      "title": "Reklamsız okuyun",
+      "body": "Member tüm reklamları gizler ve eklenti ile şampiyon sayfalarında daha ayrıntılı istatistikleri açar.",
+      "cta": "Planları gör",
+      "ctaOverlay": "wasfun.app'i edinin"
+    }
   },
   "augList": {
     "kicker": "{count} canlı · istatistik yaması {patch}",
