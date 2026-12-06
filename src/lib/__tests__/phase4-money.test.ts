@@ -184,7 +184,8 @@ describe("pages behind flags", () => {
 });
 
 describe("the visitor's plan", () => {
-  test("active membership entitlements map to Member; nothing maps to VIP yet", () => {
+  test("active membership entitlements map to Member; vip maps to VIP", () => {
+    expect(planFromEntitlement("vip")).toBe("vip");
     expect(planFromEntitlement("member")).toBe("member");
     expect(planFromEntitlement("trial")).toBe("member");
     expect(planFromEntitlement(null)).toBe("free");
@@ -194,16 +195,16 @@ describe("the visitor's plan", () => {
     const guard = vi.mocked(requireActiveEntitlement);
     guard.mockResolvedValueOnce({ ok: true, user: { id: "u" }, entitlement: { kind: "member" } });
     const res = await planApi();
-    expect(await res.json()).toEqual({ plan: "member", signedIn: true });
+    expect(await res.json()).toEqual({ plan: "member", signedIn: true, country: null });
     expect(res.headers.get("Cache-Control")).toBe("private, no-store");
     guard.mockResolvedValueOnce({ ok: false, status: 401, reason: "unauthenticated" });
-    expect(await (await planApi()).json()).toEqual({ plan: "free", signedIn: false });
+    expect(await (await planApi()).json()).toEqual({ plan: "free", signedIn: false, country: null });
     guard.mockResolvedValueOnce({ ok: false, status: 403, reason: "none" });
-    expect(await (await planApi()).json()).toEqual({ plan: "free", signedIn: true });
+    expect(await (await planApi()).json()).toEqual({ plan: "free", signedIn: true, country: null });
     // a failed lookup must not read as free: a member would then see ads
     guard.mockResolvedValueOnce({ ok: false, status: 403, reason: "lookup-failed" });
-    expect(await (await planApi()).json()).toEqual({ plan: null, signedIn: true });
+    expect(await (await planApi()).json()).toEqual({ plan: null, signedIn: true, country: null });
     guard.mockRejectedValueOnce(new Error("no supabase"));
-    expect(await (await planApi()).json()).toEqual({ plan: null, signedIn: false });
+    expect(await (await planApi()).json()).toEqual({ plan: null, signedIn: false, country: null });
   });
 });

@@ -1096,6 +1096,7 @@
     "signOut": "Выйти",
     "statusTitle": "Статус",
     "statusActiveMember": "Активный участник",
+    "statusActiveVip": "VIP активен",
     "statusActiveTrial": "Пробный доступ",
     "statusActiveOverlayTester": "Доступ тестировщика wasfun.app",
     "statusFree": "Бесплатный аккаунт",
@@ -1128,6 +1129,7 @@
     "adminOnly": "Только для администраторов.",
     "invitesTitle": "Коды приглашения",
     "createMemberInvite": "Создать код участника",
+    "createVipInvite": "Создать VIP-код",
     "createTrialInvite": "Создать пробный код",
     "createTesterInvite": "Создать код тестировщика wasfun.app",
     "newCodeLabel": "Новый код (скопируйте сейчас — показывается один раз)",
@@ -1340,6 +1342,20 @@
     "errors": {
       "google_identity_required": "Вход изменился. Чтобы продолжить, нажмите кнопку Google на этой странице.",
       "auth_callback": "Не удалось завершить вход. Попробуйте ещё раз."
+    },
+    "emailOtp": {
+      "or": "или",
+      "emailLabel": "Эл. почта",
+      "send": "Получить код входа на почту",
+      "sending": "Отправка…",
+      "sent": "Мы отправили 6-значный код на {email}. Письмо может идти до минуты.",
+      "codeLabel": "6-значный код",
+      "verify": "Войти",
+      "verifying": "Проверка…",
+      "changeEmail": "Другой адрес",
+      "invalidEmail": "Введите корректный адрес почты.",
+      "sendFailed": "Не удалось отправить код. Подождите минуту и попробуйте снова.",
+      "verifyFailed": "Код неверный или устарел. Запросите новый."
     }
   },
   "freshness": {

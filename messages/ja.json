@@ -1013,6 +1013,7 @@
     "signOut": "ログアウト",
     "statusTitle": "ステータス",
     "statusActiveMember": "有効なメンバー",
+    "statusActiveVip": "VIP 有効",
     "statusActiveTrial": "トライアル中",
     "statusActiveOverlayTester": "wasfun.app テスター権限",
     "statusFree": "無料アカウント",
@@ -1045,6 +1046,7 @@
     "adminOnly": "管理者専用。",
     "invitesTitle": "招待コード",
     "createMemberInvite": "メンバーコード作成",
+    "createVipInvite": "VIP コードを作成",
     "createTrialInvite": "トライアルコード作成",
     "createTesterInvite": "wasfun.app テスターコードを作成",
     "newCodeLabel": "新しいコード（今すぐコピー — 一度のみ表示）",
@@ -1340,6 +1342,20 @@
     "errors": {
       "google_identity_required": "サインイン方法が変わりました。このページの Google ボタンからお進みください。",
       "auth_callback": "サインインを完了できませんでした。もう一度お試しください。"
+    },
+    "emailOtp": {
+      "or": "または",
+      "emailLabel": "メールアドレス",
+      "send": "ログインコードをメールで受け取る",
+      "sending": "送信中…",
+      "sent": "{email} に6桁のコードを送信しました。届くまで1分ほどかかることがあります。",
+      "codeLabel": "6桁のコード",
+      "verify": "ログイン",
+      "verifying": "確認中…",
+      "changeEmail": "別のメールアドレスを使う",
+      "invalidEmail": "有効なメールアドレスを入力してください。",
+      "sendFailed": "コードを送信できませんでした。1分ほど待ってから再度お試しください。",
+      "verifyFailed": "コードが正しくないか、有効期限が切れています。新しいコードを請求してください。"
     }
   },
   "freshness": {

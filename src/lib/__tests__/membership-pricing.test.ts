@@ -9,6 +9,9 @@ vi.mock("next-intl", () => ({
 vi.mock("@/components/auth/GoogleSignInButton", () => ({
   GoogleSignInButton: ({ label }: { label: string }) => createElement("span", { "data-signin": "" }, label),
 }));
+vi.mock("@/components/auth/EmailOtpSignIn", () => ({
+  EmailOtpSignIn: () => createElement("span", { "data-email-otp": "" }),
+}));
 
 import { MembershipPricing } from "@/components/membership/MembershipPricing";
 
@@ -29,6 +32,7 @@ describe("membership pricing", () => {
 
   test("with checkout on, anonymous visitors sign in first and signed-in visitors start the trial", () => {
     expect(render(true, "anon")).toContain("data-signin");
+    expect(render(true, "anon")).toContain("data-email-otp");
     const html = render(true, "free");
     expect(html).toContain("startTrial:7");
     expect(html).toContain("$20.00");

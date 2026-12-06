@@ -1096,6 +1096,7 @@
     "signOut": "Đăng xuất",
     "statusTitle": "Trạng thái",
     "statusActiveMember": "Thành viên đang hoạt động",
+    "statusActiveVip": "VIP đang hoạt động",
     "statusActiveTrial": "Quyền dùng thử",
     "statusActiveOverlayTester": "Quyền thử nghiệm wasfun.app",
     "statusFree": "Tài khoản miễn phí",
@@ -1128,6 +1129,7 @@
     "adminOnly": "Chỉ dành cho quản trị viên.",
     "invitesTitle": "Mã mời",
     "createMemberInvite": "Tạo mã thành viên",
+    "createVipInvite": "Tạo mã VIP",
     "createTrialInvite": "Tạo mã dùng thử",
     "createTesterInvite": "Tạo mã thử nghiệm wasfun.app",
     "newCodeLabel": "Mã mới (sao chép ngay — chỉ hiện một lần)",
@@ -1340,6 +1342,20 @@
     "errors": {
       "google_identity_required": "Cách đăng nhập đã thay đổi. Dùng nút Google trên trang này để tiếp tục.",
       "auth_callback": "Không thể hoàn tất đăng nhập. Vui lòng thử lại."
+    },
+    "emailOtp": {
+      "or": "hoặc",
+      "emailLabel": "Email",
+      "send": "Gửi mã đăng nhập qua email",
+      "sending": "Đang gửi…",
+      "sent": "Chúng tôi đã gửi mã 6 chữ số đến {email}. Có thể mất khoảng một phút.",
+      "codeLabel": "Mã 6 chữ số",
+      "verify": "Đăng nhập",
+      "verifying": "Đang kiểm tra…",
+      "changeEmail": "Dùng email khác",
+      "invalidEmail": "Hãy nhập địa chỉ email hợp lệ.",
+      "sendFailed": "Không gửi được mã. Đợi một phút rồi thử lại.",
+      "verifyFailed": "Mã không đúng hoặc đã hết hạn. Hãy yêu cầu mã mới."
     }
   },
   "freshness": {

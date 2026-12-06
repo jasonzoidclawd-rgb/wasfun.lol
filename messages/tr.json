@@ -1096,6 +1096,7 @@
     "signOut": "Çıkış yap",
     "statusTitle": "Durum",
     "statusActiveMember": "Etkin üye",
+    "statusActiveVip": "Aktif VIP",
     "statusActiveTrial": "Deneme erişimi",
     "statusActiveOverlayTester": "wasfun.app test erişimi",
     "statusFree": "Ücretsiz hesap",
@@ -1128,6 +1129,7 @@
     "adminOnly": "Yalnızca yöneticiler.",
     "invitesTitle": "Davet kodları",
     "createMemberInvite": "Üye kodu oluştur",
+    "createVipInvite": "VIP kodu oluştur",
     "createTrialInvite": "Deneme kodu oluştur",
     "createTesterInvite": "wasfun.app test kodu oluştur",
     "newCodeLabel": "Yeni kod (şimdi kopyala; yalnızca bir kez gösterilir)",
@@ -1340,6 +1342,20 @@
     "errors": {
       "google_identity_required": "Giriş yöntemi değişti. Devam etmek için bu sayfadaki Google düğmesini kullan.",
       "auth_callback": "Giriş tamamlanamadı. Lütfen tekrar dene."
+    },
+    "emailOtp": {
+      "or": "veya",
+      "emailLabel": "E-posta",
+      "send": "Giriş kodunu e-postama gönder",
+      "sending": "Gönderiliyor…",
+      "sent": "{email} adresine 6 haneli bir kod gönderdik. Gelmesi bir dakika sürebilir.",
+      "codeLabel": "6 haneli kod",
+      "verify": "Giriş yap",
+      "verifying": "Kontrol ediliyor…",
+      "changeEmail": "Başka bir e-posta kullan",
+      "invalidEmail": "Geçerli bir e-posta adresi girin.",
+      "sendFailed": "Kod gönderilemedi. Bir dakika bekleyip tekrar deneyin.",
+      "verifyFailed": "Kod hatalı ya da süresi dolmuş. Yeni bir kod isteyin."
     }
   },
   "freshness": {

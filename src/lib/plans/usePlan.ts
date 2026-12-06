@@ -6,6 +6,8 @@ import type { PlanId } from "./config";
 const KEY = "wasfun:plan";
 let current: PlanId | null = null;
 let signedIn: boolean | null = null;
+// The visitor's country from the edge (CF-IPCountry), on the same answer: no extra request.
+let country: string | null = null;
 let started = false;
 const listeners = new Set<() => void>();
 
@@ -38,7 +40,7 @@ export function refreshPlan(): void {
   ask(true);
 }
 
-type PlanAnswer = { plan?: string | null; signedIn?: boolean | null };
+type PlanAnswer = { plan?: string | null; signedIn?: boolean | null; country?: string | null };
 
 function ask(retry: boolean): void {
   fetch("/api/me/plan", { credentials: "same-origin" })
@@ -52,6 +54,7 @@ function ask(retry: boolean): void {
       }
       // null (a failed answer) stays unknown: a member is never metered as signed out
       signedIn = typeof body.signedIn === "boolean" ? body.signedIn : null;
+      country = typeof body.country === "string" && /^[A-Z]{2}$/.test(body.country) ? body.country : null;
       // an unknown plan (failed lookup) stays null: no ads, nothing unlocked
       const plan = trustedCachedPlan(body.plan ?? null) ?? (body.plan === "free" ? "free" : null);
       current = plan ?? current;
@@ -86,4 +89,9 @@ export function usePlan(active = true): PlanId | null {
 /** Whether the visitor is signed in; null until the server answers. */
 export function useSignedIn(): boolean | null {
   return useSyncExternalStore(subscribe, () => signedIn, () => null);
+}
+
+/** The visitor's two-letter country (CF-IPCountry); null until the server answers or when unknown. */
+export function useCountry(): string | null {
+  return useSyncExternalStore(subscribe, () => country, () => null);
 }

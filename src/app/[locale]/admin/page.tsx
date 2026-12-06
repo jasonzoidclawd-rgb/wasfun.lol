@@ -62,6 +62,7 @@ export default async function AdminPage({
           createMemberInvite: t("createMemberInvite"),
           createTrialInvite: t("createTrialInvite"),
           createTesterInvite: t("createTesterInvite"),
+          createVipInvite: t("createVipInvite"),
           newCodeLabel: t("newCodeLabel"),
           durationDaysLabel: t("durationDaysLabel"),
           revoke: t("revoke"),

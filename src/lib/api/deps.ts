@@ -50,7 +50,7 @@ export function createInviteDeps(): InviteApiDeps {
       });
       if (error) return { data: null, error: { message: error.message } };
       return {
-        data: data as { kind: "member" | "trial" | "overlay_tester"; expires_at?: string | null },
+        data: data as { kind: "vip" | "member" | "trial" | "overlay_tester"; expires_at?: string | null },
         error: null,
       };
     },

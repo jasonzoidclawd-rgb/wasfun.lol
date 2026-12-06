@@ -6,6 +6,7 @@ interface AdminCopy {
   createMemberInvite: string;
   createTrialInvite: string;
   createTesterInvite: string;
+  createVipInvite: string;
   newCodeLabel: string;
   durationDaysLabel: string;
   revoke: string;
@@ -42,7 +43,7 @@ export function AdminConsole({
   const [error, setError] = useState("");
   const [rows, setRows] = useState(initialEntitlements);
 
-  async function createInvite(kind: "member" | "trial" | "overlay_tester") {
+  async function createInvite(kind: "member" | "vip" | "trial" | "overlay_tester") {
     setError("");
     setNewCode(null);
     const result = await adminPost({
@@ -86,6 +87,12 @@ export function AdminConsole({
             className="flex-1 rounded-lg bg-amber-400/90 px-4 py-2.5 font-semibold text-black hover:bg-amber-300"
           >
             {copy.createMemberInvite}
+          </button>
+          <button
+            onClick={() => createInvite("vip")}
+            className="flex-1 rounded-lg border border-amber-400/60 px-4 py-2.5 font-semibold text-amber-200 hover:bg-amber-400/10"
+          >
+            {copy.createVipInvite}
           </button>
           <button
             onClick={() => createInvite("trial")}

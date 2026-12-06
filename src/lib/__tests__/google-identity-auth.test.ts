@@ -137,7 +137,8 @@ describe("Google Identity Services auth", () => {
     expect(combined).not.toContain('signInNextPath={!isAuthenticated ? `/${locale');
     expect(combined).not.toContain('signInUrl={`/${locale}/account`}');
     // Account signs in back to ?next=, run through safeNextPath (unprefixed), else to itself.
-    expect(combined).toContain('<GoogleSignInButton next={afterSignIn}');
+    // SignInOptions renders GoogleSignInButton with the same next (plus the email code).
+    expect(combined).toContain('<SignInOptions next={afterSignIn}');
     expect(combined).toContain('typeof next === "string" ? safeNextPath(next) : "/account"');
     expect(combined).toContain('<GoogleSignInButton next="/advisor"');
     expect(combined).toContain('signInNextPath={!isAuthenticated ? `/champions/${slug}/pool` : undefined}');

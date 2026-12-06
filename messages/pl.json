@@ -1096,6 +1096,7 @@
     "signOut": "Wyloguj się",
     "statusTitle": "Status",
     "statusActiveMember": "Aktywny członek",
+    "statusActiveVip": "Aktywny VIP",
     "statusActiveTrial": "Dostęp próbny",
     "statusActiveOverlayTester": "Dostęp testera wasfun.app",
     "statusFree": "Konto darmowe",
@@ -1128,6 +1129,7 @@
     "adminOnly": "Tylko dla administratorów.",
     "invitesTitle": "Kody zaproszeń",
     "createMemberInvite": "Utwórz kod członkowski",
+    "createVipInvite": "Utwórz kod VIP",
     "createTrialInvite": "Utwórz kod próbny",
     "createTesterInvite": "Utwórz kod testera wasfun.app",
     "newCodeLabel": "Nowy kod (skopiuj teraz — pokazany tylko raz)",
@@ -1340,6 +1342,20 @@
     "errors": {
       "google_identity_required": "Logowanie zostało przeniesione. Użyj przycisku Google na tej stronie, aby kontynuować.",
       "auth_callback": "Nie udało się dokończyć logowania. Spróbuj ponownie."
+    },
+    "emailOtp": {
+      "or": "lub",
+      "emailLabel": "E-mail",
+      "send": "Wyślij mi kod logowania",
+      "sending": "Wysyłanie…",
+      "sent": "Wysłaliśmy 6-cyfrowy kod na {email}. Może to potrwać minutę.",
+      "codeLabel": "6-cyfrowy kod",
+      "verify": "Zaloguj się",
+      "verifying": "Sprawdzanie…",
+      "changeEmail": "Użyj innego adresu",
+      "invalidEmail": "Podaj prawidłowy adres e-mail.",
+      "sendFailed": "Nie udało się wysłać kodu. Odczekaj minutę i spróbuj ponownie.",
+      "verifyFailed": "Kod jest nieprawidłowy lub wygasł. Poproś o nowy."
     }
   },
   "freshness": {
