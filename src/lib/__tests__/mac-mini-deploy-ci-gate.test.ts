@@ -165,11 +165,11 @@ describe("Mac mini deploy waits for green CI", () => {
   test("ci.yml records a green push to main only after every test job", () => {
     const ci = readFileSync(path.join(root, ".github/workflows/ci.yml"), "utf-8");
     const job = ci.slice(ci.indexOf("  record-green:"));
-    expect(job).toContain("needs: [test-and-lint, python-pipeline-tests]");
+    expect(job).toContain("needs: [test-and-lint, python-pipeline-tests, paused-pipeline-tests]");
     expect(job).toContain("github.event_name == 'push' && github.ref == 'refs/heads/main'");
     expect(job).toContain('mark-ci-green.sh "$GITHUB_SHA"');
-    // paused pipelines' tests show on every change but hold back no deploy
+    // Paused-pipeline tests run on every change and must finish before the deploy green marker.
     expect(ci).toContain("  paused-pipeline-tests:");
-    expect(job).not.toContain("paused-pipeline-tests");
+    expect(job).toContain("paused-pipeline-tests");
   });
 });
