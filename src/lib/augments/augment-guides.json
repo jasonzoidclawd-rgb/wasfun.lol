@@ -4112,12 +4112,12 @@
           "Da die Erstattung ein Teil der Gesamtabklingzeit deiner ultimativen Fähigkeit ist, erhalten ultimative Fähigkeiten mit längeren Abklingzeiten mehr Sekunden zurück."
         ],
         "fr": [
-          "Une élimination valide réduit le délai de récupération total de votre compétence ultime de 15% à 30% selon votre niveau.",
+          "Une élimination valide réduit le délai de récupération de votre compétence ultime de 15% à 30% de son total, selon votre niveau.",
           "La réduction ne se déclenche que si le champion ennemi meurt dans les 3 secondes après que vous l'avez blessé, donc continuez d'infliger des dégâts aux cibles affaiblies avant leur mort.",
           "Comme la réduction correspond à une part du délai de récupération total de votre compétence ultime, les compétences ultimes dont le délai de récupération est plus long regagnent plus de secondes."
         ],
         "ru": [
-          "Подходящее участие в убийстве сокращает общую перезарядку вашего абсолютного умения на 15%–30% в зависимости от уровня.",
+          "Подходящее участие в убийстве сокращает перезарядку вашего абсолютного умения на 15%–30% от ее общей длительности в зависимости от уровня.",
           "Эффект срабатывает только если вражеский чемпион погибает в течение 3 секунд после вашего урона, поэтому продолжайте наносить урон целям с малым здоровьем до их гибели.",
           "Поскольку возвращается доля общей перезарядки вашего абсолютного умения, абсолютные умения с более долгой перезарядкой получают обратно больше секунд."
         ],
@@ -4211,13 +4211,13 @@
           "5중첩에 도달해 모두 소모하면 근접 챔피언은 대상 잃은 체력의 17% 마법 피해를 입히고 입힌 피해량의 67%만큼 체력을 회복하며, 원거리 챔피언은 둘 다 절반입니다."
         ],
         "es": [
-          "Los ataques y habilidades aplican acumulaciones renovables de 5 segundos e infligen de 5 a 30 más un 35% de Daño de Ataque adicional y un 15% de Poder de Habilidad como daño mágico cuerpo a cuerpo, la mitad a distancia.",
-          "Cada acumulación previa añade de 1 a 6 más un 7% de Daño de Ataque adicional y un 3% de Poder de Habilidad en daño mágico cuerpo a cuerpo, la mitad a distancia.",
+          "Los ataques y habilidades aplican acumulaciones renovables de 5 segundos e infligen de 5 a 30 más un 35% de Daño de Ataque adicional y un 15% de Poder de Habilidad como daño mágico si eres campeón cuerpo a cuerpo, la mitad si eres campeón a distancia.",
+          "Cada acumulación previa añade de 1 a 6 más un 7% de Daño de Ataque adicional y un 3% de Poder de Habilidad en daño mágico si eres campeón cuerpo a cuerpo, la mitad si eres campeón a distancia.",
           "Con 5 acumulaciones, si eres campeón cuerpo a cuerpo, consumirlas inflige un 17% de la vida faltante del objetivo como daño mágico y te cura un 67% del daño infligido; ambos valores se reducen a la mitad si eres campeón a distancia."
         ],
         "pt-BR": [
-          "Ataques e habilidades aplicam acúmulos renováveis de 5 segundos e causam de 5 a 30 mais 35% de Dano de Ataque adicional e 15% de Poder de Habilidade como Dano Mágico para corpo a corpo, reduzido pela metade à distância.",
-          "Cada acúmulo existente soma de 1 a 6 mais 7% de Dano de Ataque adicional e 3% de Poder de Habilidade em Dano Mágico extra para corpo a corpo, reduzido pela metade à distância.",
+          "Ataques e habilidades aplicam acúmulos renováveis de 5 segundos e causam de 5 a 30 mais 35% de Dano de Ataque adicional e 15% de Poder de Habilidade como Dano Mágico para Campeões corpo a corpo, reduzido pela metade para Campeões à distância.",
+          "Cada acúmulo existente soma de 1 a 6 mais 7% de Dano de Ataque adicional e 3% de Poder de Habilidade em Dano Mágico extra para Campeões corpo a corpo, reduzido pela metade para Campeões à distância.",
           "Com 5 acúmulos, para Campeões corpo a corpo, consumi-los causa 17% da Vida perdida do alvo como Dano Mágico e cura você em 67% do dano causado; ambos os valores são reduzidos pela metade para Campeões à distância."
         ],
         "de": [
@@ -4226,13 +4226,13 @@
           "Bei 5 Steigerungen werden sie verbraucht, um für Nahkämpfer 17 % des fehlenden Lebens des Ziels als magischen Schaden zu verursachen und dich um 67 % des verursachten Schadens zu heilen; für Fernkämpfer werden beide Werte halbiert."
         ],
         "fr": [
-          "Les attaques et compétences appliquent des effets cumulables de 5 secondes rafraîchis à chaque coup et infligent de 5 à 30 plus 35% de dégâts d'attaque bonus et 15% de puissance en dégâts magiques en mêlée, moitié moins à distance.",
-          "Chaque effet déjà présent ajoute de 1 à 6 plus 7% de dégâts d'attaque bonus et 3% de puissance en dégâts magiques supplémentaires en mêlée, moitié moins à distance.",
+          "Les attaques et compétences appliquent des effets cumulables de 5 secondes rafraîchis à chaque coup et infligent de 5 à 30 plus 35% de dégâts d'attaque bonus et 15% de puissance en dégâts magiques pour les champions de mêlée, moitié moins pour les champions à distance.",
+          "Chaque effet déjà présent ajoute de 1 à 6 plus 7% de dégâts d'attaque bonus et 3% de puissance en dégâts magiques supplémentaires pour les champions de mêlée, moitié moins pour les champions à distance.",
           "À 5 effets cumulés, les consommer inflige 17% des PV manquants de la cible en dégâts magiques et vous soigne à hauteur de 67% des dégâts infligés pour les champions de mêlée ; les deux valeurs sont réduites de moitié pour les champions à distance."
         ],
         "ru": [
-          "Автоатаки и умения накладывают обновляемые заряды на 5 секунд и наносят в ближнем бою от 5 до 30 плюс 35% дополнительной силы атаки и 15% силы умений в виде магического урона, а в дальнем — вдвое меньше.",
-          "Каждый уже имеющийся заряд добавляет в ближнем бою от 1 до 6 плюс 7% дополнительной силы атаки и 3% силы умений дополнительного магического урона, а в дальнем — вдвое меньше.",
+          "Автоатаки и умения накладывают обновляемые заряды на 5 секунд и у чемпионов ближнего боя наносят от 5 до 30 плюс 35% дополнительной силы атаки и 15% силы умений в виде магического урона, а у чемпионов дальнего боя — вдвое меньше.",
+          "У чемпионов ближнего боя каждый уже имеющийся заряд добавляет от 1 до 6 плюс 7% дополнительной силы атаки и 3% силы умений дополнительного магического урона, а у чемпионов дальнего боя — вдвое меньше.",
           "При 5 зарядах их поглощение у чемпионов ближнего боя наносит 17% недостающего здоровья цели магическим уроном и лечит вас на 67% нанесенного урона; у чемпионов дальнего боя оба значения уменьшаются вдвое."
         ],
         "vi": [
