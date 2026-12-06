@@ -3,7 +3,8 @@ import type { DecisionModelConfig } from "../decision/model-config";
 
 export interface MemberSnapshot {
   enabled: boolean;
-  accessKind?: "member" | "trial" | "trial-lease";
+  /** the server's entitlement kind for this device: vip | member | trial, or trial-lease for one free game */
+  accessKind?: "vip" | "member" | "trial" | "trial-lease";
   manifest?: {
     modelVersion: string;
     engineVersion: string;
@@ -19,6 +20,19 @@ export interface MemberSnapshot {
     expiresAt: string;
   };
   error?: string;
+}
+
+export type OverlayTier = "free" | "member" | "vip";
+
+/**
+ * The plan a linked device holds (monetization phase M6). The server sends the
+ * tier as the entitlement kind, because shipped builds refuse new keys in that
+ * reply. A trial lease is one free game, not a plan.
+ */
+export function overlayTier(member: Pick<MemberSnapshot, "enabled" | "accessKind"> | null): OverlayTier {
+  if (member?.enabled !== true) return "free";
+  if (member.accessKind === "vip") return "vip";
+  return member.accessKind === "member" || member.accessKind === "trial" ? "member" : "free";
 }
 
 export function memberRecommendationsVisible(
