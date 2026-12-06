@@ -5611,5 +5611,165 @@
   "measure": "V91：自訂大混戰，提摩拿三連射，對站在一起的三個機器人放 Q，數頭上有致盲標記的機器人數",
   "patch": "26.23",
   "checked_at": "2026-12-06"
+ },
+ {
+  "id": "xianyanbao-6To0rWV8IUA-wod-ultra-hydra-dilution",
+  "creator": "xianyanbao",
+  "video_id": "6To0rWV8IUA",
+  "url": "https://www.youtube.com/watch?v=6To0rWV8IUA",
+  "t": "0:38",
+  "claim": "命定武器先放在任一個九頭蛇上，完成究極九頭蛇任務後會變成「命定的究極九頭蛇」；但每次擊殺加的 200 金額平均分到所有可加的屬性，究極九頭蛇屬性多，每項加得比較少。",
+  "augment": "weapon-of-destiny",
+  "kind": "interaction",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json weapon-of-destiny wikiDescription (exactly 200 gold value, shared equally among upgradeable stats); ultra-hydra wikiDescription",
+    "note": "平均分配是 wiki 寫的；究極九頭蛇能成為命定武器見舊列 erdeng-6af96b01-wod-ultra-hydra（同樣未驗證）。轉換時命定層數會不會保留，wiki 沒寫（缺口，沒有另開測試）"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "ningjing-kitty-GcJRclmfNO0-surge-field-returns",
+  "creator": "ningjing-kitty",
+  "video_id": "GcJRclmfNO0",
+  "url": "https://www.youtube.com/watch?v=GcJRclmfNO0",
+  "t": "0:01",
+  "claim": "26.24 PBE：高能量場域回到卡池，改成主動施放：半徑 360、持續 10 秒，區域內跑速 +40%、基礎技能急速 +150，飛彈傷害為已造成傷害的 30%。",
+  "augment": "surge-field",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/pbe-preview.json (pbe-cycle-16.24.8447084, observed 2026-12-06, landed false); data/internal/cdragon-augment-pbe.json SurgeField values Radius 360, Buff_Duration 10, ZoneAbilityHaste 150, formulas 0.4 / 0.3, pool enabled+listed",
+    "note": "數字和卡池變化都對上 PBE 資料；PBE 還沒上正式服，tooltip 是空的，「主動施放」「基礎技能急速」的說法只能從數字推（未驗證）"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "ningjing-kitty-GcJRclmfNO0-ultra-hydra-item-nerf",
+  "creator": "ningjing-kitty",
+  "video_id": "GcJRclmfNO0",
+  "url": "https://www.youtube.com/watch?v=GcJRclmfNO0",
+  "t": "0:06",
+  "claim": "26.24 PBE：究極九頭蛇（裝備）削弱：被動劈砍總物攻加成 80%→60%，強化普攻主目標最大生命 6%→4%、身後濺射 10%→7%。",
+  "augment": "ultra-hydra",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-pbe.json 226668 vs cdragon-item-latest.json 226668",
+    "note": "缺口：我們的裝備檔只有屬性，劈砍與主動的百分比不在檔案裡，兩邊描述一模一樣，這次無法比對；PBE 偵測也沒列這件裝備"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "ningjing-kitty-GcJRclmfNO0-total-domination-flat",
+  "creator": "ningjing-kitty",
+  "video_id": "GcJRclmfNO0",
+  "url": "https://www.youtube.com/watch?v=GcJRclmfNO0",
+  "t": "0:14",
+  "claim": "26.24 PBE：全面擊潰引爆改成「固定傷害 + 較低的已損生命」：近戰 17%→10% + 75-275（隨等級），遠程 8.5%→5% + 37.5-137.5。",
+  "augment": "takeem-down-down-down",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/pbe-preview.json (pbe-cycle-16.24.8447084, observed 2026-12-06, landed false) TakeemDownDownDown formulas.{0c0f49f5}: Number 0.17 → StartValue 75 / EndValue 275 + Coefficient 0.1",
+    "note": "近戰的 17%→10% 與 75-275 對上；遠程那一半不在偵測到的欄位（缺口，未比對）"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "ningjing-kitty-GcJRclmfNO0-big-shot-flat-ad",
+  "creator": "ningjing-kitty",
+  "video_id": "GcJRclmfNO0",
+  "url": "https://www.youtube.com/watch?v=GcJRclmfNO0",
+  "t": "0:20",
+  "claim": "26.24 PBE：狂暴一擊（大腕）百分比物攻 25%→10%，新增固定 +40 物攻。",
+  "augment": "big-shot",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/pbe-preview.json (pbe-cycle-16.24.8447084, observed 2026-12-06, landed false) BigShot formulas.{cdab7380}.0.Number 0.25 → 0.1, values.FlatAD null → 40",
+    "note": "兩個數字都對上 PBE 資料，尚未上正式服"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "ningjing-kitty-GcJRclmfNO0-brass-blast-numbers",
+  "creator": "ningjing-kitty",
+  "video_id": "GcJRclmfNO0",
+  "url": "https://www.youtube.com/watch?v=GcJRclmfNO0",
+  "t": "0:26",
+  "claim": "26.24 PBE：銅管爆破短蓄基礎 120-140 → 90-160、法強 50%→60%、額外物攻 70%→80%；滿蓄基礎上限 600→700、法強 80%→90%、額外物攻 115%→125%。",
+  "augment": "brass-blast",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/pbe-preview.json (pbe-cycle-16.24.8447084, observed 2026-12-06, landed false) BrassBlast formulas {24319826} StartValue 120→90, EndValue 140→160, coefficients 0.5→0.6, 0.7→0.8; {3646cf34} EndValue 600→700, 0.8→0.9, 1.15→1.25",
+    "note": "八個數字全部對上 PBE 資料，尚未上正式服"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "ningjing-kitty-GcJRclmfNO0-upgrade-sundered-sky-heal",
+  "creator": "ningjing-kitty",
+  "video_id": "GcJRclmfNO0",
+  "url": "https://www.youtube.com/watch?v=GcJRclmfNO0",
+  "t": "0:32",
+  "claim": "26.24 PBE：升級突破天際的治療從已損生命 9% 提高到 15%。",
+  "augment": "upgrade-sundered-sky",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json upgrade-sundered-sky wikiDescription (9% missing health, live)",
+    "note": "缺口：Upgrade_SunderedSky 不在 cdragon-augment-pbe.json / latest.json，PBE 的 15% 無法比對；只能確認正式服現在是 9%"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
+ },
+ {
+  "id": "ningjing-kitty-GcJRclmfNO0-titans-resolve-8-stacks",
+  "creator": "ningjing-kitty",
+  "video_id": "GcJRclmfNO0",
+  "url": "https://www.youtube.com/watch?v=GcJRclmfNO0",
+  "t": "0:38",
+  "claim": "26.24 PBE：泰坦的決意每一段需要的層數 7→8。",
+  "augment": "titans-resolve",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/pbe-preview.json (pbe-cycle-16.24.8447084, observed 2026-12-06, landed false) ARAM_ImTheJuggernaut values.Stacks_Max 7 → 8",
+    "note": "對上 PBE 資料，尚未上正式服"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-06"
  }
 ]
