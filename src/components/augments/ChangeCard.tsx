@@ -24,7 +24,7 @@ export function ChangeCard({ c, locale }: { c: AugmentChange; locale: string }) 
         )}
       </div>
       {c.lines.length > 0 ? (
-        <div className="py-2" lang={c.riotText ? "en" : undefined}>
+        <div data-game-text className="py-2" lang={c.riotText ? "en" : undefined}>
           {c.riotText && locale !== "en" && (
             <p lang={locale} className="px-3 pb-1.5 text-[12px] font-medium text-[var(--color-text-muted)]">{t("riotLinesEnglish")}</p>
           )}

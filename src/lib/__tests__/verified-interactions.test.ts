@@ -133,4 +133,11 @@ describe("verified augment interactions", () => {
     expect(row?.template).toBe("augment");
     expect(row?.metrics).toEqual(expect.arrayContaining(["section:interactions", "next_page"]));
   });
+
+  test("quoted Riot patch-note and hotfix lines carry data-game-text so game ratios like 0.15% are not linted as stats", () => {
+    // 26.22 Take 'Em Down Down Down Riot line contains "0.15% total Ability Haste", which fails lint_rendered_html.py
+    // unless ChangeCard (and EntityHotfixes) marks quoted Riot text with data-game-text like EntityFaq and ChampionModeBalance.
+    expect(read("src/components/augments/ChangeCard.tsx")).toContain("data-game-text");
+    expect(read("src/components/patch-notes/EntityHotfixes.tsx")).toContain("data-game-text");
+  });
 });
