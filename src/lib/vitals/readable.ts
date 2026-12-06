@@ -23,8 +23,8 @@ export function toPlain<T>(value: T): Record<string, unknown> {
 
 const NEON_SECTIONS = new Set(["history", "downloads", "pipeline", "activity", "googleAnalytics", "hiddenGuides",
   "contentDrift", "searchLoop", "behavior", "retention", "channels", "demographics", "overlayData", "checkout", "adsConfigured", "revenue"]);
-/** Parts of an allowlisted section Neon does not get: ad revenue yes, membership (Stripe) revenue no (owner 2026-12-01). */
-const NEON_SECTION_PARTS_LEFT_OUT: Record<string, string[]> = { revenue: ["stripe"] };
+/** Parts of an allowlisted section Neon does not get: ad revenue yes, membership revenue (Stripe or Paddle) no (owner 2026-12-01). */
+const NEON_SECTION_PARTS_LEFT_OUT: Record<string, string[]> = { revenue: ["stripe", "paddle"] };
 const NEON_DROPPED_KEYS = new Set(["id", "handle", "guild", "title", "url", "href", "host", "error", "errors",
   "auth", "lead", "issue", "r2_key", "name"]);
 const LIST_LIMIT = 20;

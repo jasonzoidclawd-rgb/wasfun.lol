@@ -49,6 +49,7 @@ const SCOPE_KEYS = {
   },
   damageSim: { damageSim: null },
   pick: { itemBuild: null, pick: null },
+  plans: { plans: null },
 } satisfies Record<string, Keys>;
 
 export type ClientMessageScope = keyof typeof SCOPE_KEYS;

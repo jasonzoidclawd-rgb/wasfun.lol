@@ -1,5 +1,6 @@
 import Stripe from "stripe";
 import { adsensePublisherId } from "@/lib/ads/adsense";
+import { paddleApiBase, paddleConfig } from "@/lib/billing/paddle";
 
 type Days = 7 | 30 | 90;
 export type RevenueReading =
@@ -114,11 +115,58 @@ async function paidInvoices(days: Days, now: number): Promise<RevenueReading> {
   return { status: "ok", value: values.join(" + ") };
 }
 
+function minorUnits(amount: number, code: string): string {
+  const digits = new Intl.NumberFormat("en", { style: "currency", currency: code }).resolvedOptions().maximumFractionDigits ?? 2;
+  return money(amount / 10 ** digits, code);
+}
+
+type PaddleTransactionPage = {
+  data?: { currency_code?: string; details?: { totals?: { grand_total?: string } } }[];
+  meta?: { pagination?: { has_more?: boolean; next?: string } };
+};
+
+/**
+ * Completed Paddle transactions in range (subscriptions, renewals and 30-day
+ * passes), summed per currency from Paddle's minor units. The Paddle account
+ * sells only this site's plans, so every completed transaction counts. Live
+ * only: a sandbox key reads as unavailable, never as revenue.
+ */
+export async function paddleRevenue(days: Days, now: number): Promise<RevenueReading> {
+  const cfg = paddleConfig();
+  if (!cfg) return notConnected;
+  if (cfg.environment !== "production") return unavailable;
+  const deadline = Date.now() + 7_000;
+  const params = new URLSearchParams({
+    status: "completed",
+    "billed_at[GTE]": new Date(now - days * dayMs).toISOString(),
+    "billed_at[LT]": new Date(now).toISOString(),
+    per_page: "200",
+  });
+  let url: string | null = `${paddleApiBase(cfg.environment)}/transactions?${params}`;
+  const amounts = new Map<string, number>();
+  while (url) {
+    if (Date.now() > deadline) return unavailable;
+    const res = await fetch(url, { headers: { Authorization: `Bearer ${cfg.apiKey}` }, signal: AbortSignal.timeout(3_000) });
+    if (!res.ok) return unavailable;
+    const page = (await res.json()) as PaddleTransactionPage;
+    for (const txn of page.data ?? []) {
+      const total = Number(txn.details?.totals?.grand_total);
+      const code = txn.currency_code;
+      if (!code || !Number.isFinite(total)) return unavailable;
+      amounts.set(code, (amounts.get(code) ?? 0) + total);
+    }
+    url = page.meta?.pagination?.has_more ? page.meta.pagination.next ?? null : null;
+  }
+  if (!amounts.size) return { status: "ok", value: "No completed transactions in range" };
+  return { status: "ok", value: [...amounts.entries()].sort().map(([code, amount]) => minorUnits(amount, code)).join(" + ") };
+}
+
 export async function loadRevenue(days: Days = 30) {
   const now = Date.now();
-  const [adsense, stripe] = await Promise.all([
+  const [adsense, stripe, paddle] = await Promise.all([
     adsenseEarnings(days, now).catch(() => unavailable),
     paidInvoices(days, now).catch(() => unavailable),
+    paddleRevenue(days, now).catch(() => unavailable),
   ]);
-  return { adsense, stripe };
+  return { adsense, stripe, paddle };
 }

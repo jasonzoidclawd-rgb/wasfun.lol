@@ -11,12 +11,13 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 
 const plan = vi.hoisted(() => ({ current: "free" as "free" | "member" | "vip" | null }));
 const route = vi.hoisted(() => ({ pathname: "/champions/yasuo" }));
-vi.mock("@/lib/plans/usePlan", () => ({ usePlan: () => plan.current, useCountry: () => null }));
+vi.mock("@/lib/plans/usePlan", () => ({ usePlan: () => plan.current, useCountry: () => null, useSignedIn: () => null, refreshPlan: () => {} }));
+vi.mock("@/components/i18n/ClientMessages", () => ({ ClientMessages: ({ children }: { children: unknown }) => children }));
 vi.mock("@/i18n/navigation", () => ({
   usePathname: () => route.pathname,
   Link: ({ href, children }: { href: string; children: unknown }) => createElement("a", { href }, children as never),
 }));
-vi.mock("next-intl", () => ({ useTranslations: () => (k: string) => k }));
+vi.mock("next-intl", () => ({ useTranslations: () => (k: string) => k, useLocale: () => "en" }));
 vi.mock("next-intl/server", () => ({
   setRequestLocale: () => {},
   getTranslations: async () => Object.assign((k: string, v?: Record<string, string>) => (v ? `${k}:${Object.values(v).join("/")}` : k), {}),
@@ -169,9 +170,10 @@ describe("pages behind flags", () => {
     vi.stubEnv("WASFUN_PRICE_VIP_MONTHLY", "5");
     const html = renderToStaticMarkup(await PlansPage({ params }));
     expect(html.match(/data-plan="/g)).toHaveLength(3);
-    // nothing can be bought yet
+    // nothing can be bought while checkout is off; a prepaid code can still be redeemed
     expect(html).toContain("notOnSale");
-    expect(html).not.toMatch(/<form|checkout|stripe/i);
+    expect(html).not.toMatch(/checkout|stripe|data-plan-buy/i);
+    expect(html).toContain("data-redeem");
   });
 
   test("/overlay has no download link while its flag is off", async () => {

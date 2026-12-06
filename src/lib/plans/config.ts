@@ -10,6 +10,8 @@ export interface PlanTier {
   /** price per month and per year in `currency`; null for free, or when not configured */
   monthly: number | null;
   yearly: number | null;
+  /** a one-time 30-day pass, no renewal; null when not priced */
+  pass30d: number | null;
 }
 
 export interface PlanCatalog {
@@ -25,13 +27,13 @@ export function parsePrice(value: string | undefined): number | null {
 
 /** The catalog, or null when the paid tiers aren't priced (then nothing is offered). */
 export function planCatalog(env: Record<string, string | undefined> = process.env): PlanCatalog | null {
-  const member = { monthly: parsePrice(env.WASFUN_PRICE_MEMBER_MONTHLY), yearly: parsePrice(env.WASFUN_PRICE_MEMBER_YEARLY) };
-  const vip = { monthly: parsePrice(env.WASFUN_PRICE_VIP_MONTHLY), yearly: parsePrice(env.WASFUN_PRICE_VIP_YEARLY) };
+  const member = { monthly: parsePrice(env.WASFUN_PRICE_MEMBER_MONTHLY), yearly: parsePrice(env.WASFUN_PRICE_MEMBER_YEARLY), pass30d: parsePrice(env.WASFUN_PRICE_MEMBER_PASS_30D) };
+  const vip = { monthly: parsePrice(env.WASFUN_PRICE_VIP_MONTHLY), yearly: parsePrice(env.WASFUN_PRICE_VIP_YEARLY), pass30d: parsePrice(env.WASFUN_PRICE_VIP_PASS_30D) };
   if (member.monthly === null || vip.monthly === null) return null;
   return {
     currency: env.WASFUN_PRICE_CURRENCY?.trim() || "USD",
     tiers: [
-      { id: "free", monthly: null, yearly: null },
+      { id: "free", monthly: null, yearly: null, pass30d: null },
       { id: "member", ...member },
       { id: "vip", ...vip },
     ],
@@ -41,6 +43,6 @@ export function planCatalog(env: Record<string, string | undefined> = process.en
 /** What each tier gets, as message keys under `plans.features` (the copy lives in messages/*.json). */
 export const PLAN_FEATURES: Record<PlanId, string[]> = {
   free: ["everyLetter", "pickFull", "overlayBasic", "recent", "currentPatch"],
-  member: ["everythingFree", "noAds", "thisGame", "rerollOdds", "pandora", "offlinePacks", "following", "history"],
+  member: ["everythingFree", "noAds", "highRank", "pickRounds", "allCombos", "thisGame", "rerollOdds", "pandora", "offlinePacks", "following", "history"],
   vip: ["everythingMember", "overlayFull"],
 };

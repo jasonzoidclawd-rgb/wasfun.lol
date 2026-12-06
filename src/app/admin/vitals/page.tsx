@@ -341,6 +341,7 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
             <div><dt>{copy.pageRpm} · {selected}d</dt><dd>{yieldNow?.pageRpm == null ? "—" : `USD ${formatDecimal(yieldNow.pageRpm, 2, "en")}`}</dd></div>
             <div><dt>{copy.housePromoClicks} · {selected}d</dt><dd>{yieldNow ? show(yieldNow.houseClicks) : copy.unavailable}</dd></div>
             <div><dt>{copy.paidRevenue} · {selected}d</dt><dd>{revenueValue(revenue.stripe)}</dd></div>
+            <div><dt>{copy.paddleRevenue} · {selected}d</dt><dd>{revenueValue(revenue.paddle)}</dd></div>
             <div><dt>{copy.subscriptions}</dt><dd>{activeSubscriptions === null ? copy.billingRecordsMissing : show(activeSubscriptions)}</dd></div>
             <div><dt>{copy.checkout}</dt><dd>{checkout ? copy.enabled : copy.disabled}</dd></div>
           </dl>
