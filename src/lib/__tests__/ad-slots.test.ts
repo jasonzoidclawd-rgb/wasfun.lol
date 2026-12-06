@@ -9,7 +9,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 
 const plan = vi.hoisted(() => ({ current: "free" as "free" | "member" | "vip" | null }));
 const route = vi.hoisted(() => ({ pathname: "/augments/tank-engine" }));
-vi.mock("@/lib/plans/usePlan", () => ({ usePlan: () => plan.current }));
+vi.mock("@/lib/plans/usePlan", () => ({ usePlan: () => plan.current, useCountry: () => null }));
 vi.mock("@/i18n/navigation", () => ({ usePathname: () => route.pathname }));
 vi.mock("next-intl", () => ({ useTranslations: () => (k: string) => k }));
 
@@ -157,10 +157,12 @@ describe("placements", () => {
     expect([...used].sort()).toEqual(Object.keys(AD_PLACEMENTS).sort());
   });
 
-  test("no slot needs a setting of its own: one unit, one switch", () => {
+  // Owner decision 2026-12-06: a placement may carry its own unit (NEXT_PUBLIC_ADSENSE_SLOTS)
+  // for per-position earnings; there is still one switch and one default unit.
+  test("one switch, one default unit, and the optional per-placement units", () => {
     const ads = sources("src/components/ads").map((f) => readFileSync(f, "utf8")).join("\n") + readFileSync("src/lib/ads/adsense.ts", "utf8");
     const names = new Set([...ads.matchAll(/process\.env\.([A-Z0-9_]+)/g)].map((m) => m[1]));
-    expect([...names].sort()).toEqual(["NEXT_PUBLIC_ADSENSE_CLIENT", "NEXT_PUBLIC_ADSENSE_SLOT", "NEXT_PUBLIC_ADS_ENABLED", "NEXT_PUBLIC_WASFUN_AD_PREVIEW", "NODE_ENV"]);
+    expect([...names].sort()).toEqual(["NEXT_PUBLIC_ADSENSE_CLIENT", "NEXT_PUBLIC_ADSENSE_SLOT", "NEXT_PUBLIC_ADSENSE_SLOTS", "NEXT_PUBLIC_ADS_ENABLED", "NEXT_PUBLIC_WASFUN_AD_PREVIEW", "NODE_ENV"]);
   });
 
   test("no sticky or fixed ad at the bottom of the screen", () => {

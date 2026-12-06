@@ -11,7 +11,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import messages from "../../../messages/en.json";
 
 const plan = vi.hoisted(() => ({ current: "free" as "free" | "member" | "vip" | null }));
-vi.mock("@/lib/plans/usePlan", () => ({ usePlan: (active = true) => (active ? plan.current : null) }));
+vi.mock("@/lib/plans/usePlan", () => ({ usePlan: (active = true) => (active ? plan.current : null), useCountry: () => null }));
 vi.mock("@/i18n/navigation", () => ({
   Link: ({ href, children, ...rest }: { href: string; children: unknown }) => createElement("a", { href, ...rest }, children as never),
   usePathname: () => "/champions/yasuo",

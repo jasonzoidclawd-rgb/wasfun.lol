@@ -1693,7 +1693,13 @@
     "seenScope": "이 조합에 대한 출처의 등장 비율입니다. 분모가 공개되지 않아 픽률이 아닙니다.",
     "scopeAll": "전체 챔피언 기준",
     "tierGrade": "{grade} 티어",
-    "buildRateGrade": "빌드 채택률 {grade}"
+    "buildRateGrade": "빌드 채택률 {grade}",
+    "housePromo": {
+      "title": "광고 없이 보기",
+      "body": "Member는 모든 광고를 숨기고 증강과 챔피언 페이지의 더 깊은 통계를 열어 줍니다.",
+      "cta": "요금제 보기",
+      "ctaOverlay": "wasfun.app 받기"
+    }
   },
   "augList": {
     "kicker": "현재 {count}개 · 통계 패치 {patch}",

@@ -1693,7 +1693,13 @@
     "seenScope": "Wskaźnik pojawiania się tej pary według naszego źródła. Nie publikuje ono mianownika, więc to nie jest współczynnik wyborów.",
     "scopeAll": "U wszystkich bohaterów",
     "tierGrade": "Poziom {grade}",
-    "buildRateGrade": "Popularność w buildach {grade}"
+    "buildRateGrade": "Popularność w buildach {grade}",
+    "housePromo": {
+      "title": "Czytaj bez reklam",
+      "body": "Member ukrywa wszystkie reklamy i odblokowuje dokładniejsze statystyki na stronach ulepszeń i bohaterów.",
+      "cta": "Zobacz plany",
+      "ctaOverlay": "Pobierz wasfun.app"
+    }
   },
   "augList": {
     "kicker": "Aktywne: {count} · patch statystyk {patch}",

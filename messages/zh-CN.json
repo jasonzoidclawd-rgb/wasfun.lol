@@ -1693,7 +1693,13 @@
     "seenScope": "数据来源对此组合的出现率。来源未公布分母，因此并非选用率。",
     "scopeAll": "所有英雄整体数据",
     "tierGrade": "{grade} 级",
-    "buildRateGrade": "出装率 {grade}"
+    "buildRateGrade": "出装率 {grade}",
+    "housePromo": {
+      "title": "无广告阅读",
+      "body": "Member 隐藏所有广告，并开放强化符文与英雄页面的深度数据。",
+      "cta": "查看方案",
+      "ctaOverlay": "获取 wasfun.app"
+    }
   },
   "augList": {
     "kicker": "{count} 个现行 · 数据版本 {patch}",

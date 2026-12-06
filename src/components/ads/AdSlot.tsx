@@ -1,15 +1,19 @@
 "use client";
 
-import { adPreviewOn, adUnitId } from "@/lib/ads/adsense";
+import { adPreviewOn, adUnitId, resolveAdUnitSlot } from "@/lib/ads/adsense";
 import { shouldLoadAds } from "@/lib/ads/consent";
+import { adPolicyForMarket, slotModeFor } from "@/lib/ads/market-policy";
 import { track } from "@/lib/analytics";
-import { usePlan } from "@/lib/plans/usePlan";
+import { useCountry, usePlan } from "@/lib/plans/usePlan";
+import { HousePromoSlot } from "./HousePromoSlot";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
 const ADS_ENABLED = process.env.NEXT_PUBLIC_ADS_ENABLED;
 const AD_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
 const AD_UNIT = adUnitId(process.env.NEXT_PUBLIC_ADSENSE_SLOT);
+// Written out in full so Next.js inlines both in client code.
+const UNITS = { NEXT_PUBLIC_ADSENSE_SLOT: process.env.NEXT_PUBLIC_ADSENSE_SLOT, NEXT_PUBLIC_ADSENSE_SLOTS: process.env.NEXT_PUBLIC_ADSENSE_SLOTS };
 
 /** True when this build can show ads at all: switched on, with a publisher and an ad unit. */
 export const adsLive = shouldLoadAds(ADS_ENABLED) && Boolean(AD_CLIENT) && Boolean(AD_UNIT);
@@ -24,6 +28,9 @@ const AD_PREVIEW =
 
 /** True when slots take up space at all: a build with ads on, or the development preview. */
 export const adSlotsOn = adsLive || AD_PREVIEW;
+
+// Without IntersectionObserver (very old browsers) a slot asks for its ad at once.
+const LAZY = typeof IntersectionObserver !== "undefined";
 
 export type AdVariant = "inline" | "rail" | "gutter" | "box" | "side";
 
@@ -120,9 +127,18 @@ declare global {
  * Members see no ads anywhere: for them the slot renders nothing. An ad loads
  * only once the plan is known to be free.
  *
+ * Markets (market-policy.ts, from the visitor's country on /api/me/plan):
+ * Mainland China never loads AdSense and its primary slots show our own
+ * promo (HousePromoSlot); PPP and sanctioned markets keep primary slots only.
+ *
+ * A below-the-fold slot asks AdSense for an ad only once it comes within
+ * 400px of the screen, so ads are requested where they will be seen, and it
+ * reports whether AdSense filled it (ad_slot_filled / ad_slot_unfilled).
+ *
  * `placement` names the spot for our own viewability counts (the names are
- * listed in AD_PLACEMENTS); every placement serves the one AdSense unit in
- * NEXT_PUBLIC_ADSENSE_SLOT, sized here in CSS. "inline" is the in-flow break,
+ * listed in AD_PLACEMENTS); a placement serves its own unit from
+ * NEXT_PUBLIC_ADSENSE_SLOTS, else the default in NEXT_PUBLIC_ADSENSE_SLOT,
+ * sized here in CSS. "inline" is the in-flow break,
  * "rail" the fixed 300x600 of the wide-screen side rail (AdRailFrame),
  * "gutter" a skyscraper for a page's own side gutter, "box" a 300x250 and
  * "side" a 300x250 that becomes 300x600 on wide screens.
@@ -141,7 +157,11 @@ export function AdSlot({
   as?: "div" | "li";
 }) {
   const plan = usePlan();
+  const mode = slotModeFor(adPolicyForMarket(useCountry()), placement);
+  const unit = resolveAdUnitSlot(placement, UNITS);
   const pushed = useRef(false);
+  const [near, setNear] = useState(false);
+  const reported = useRef(false);
   // The ins gets its `adsbygoogle` class only here: adsbygoogle.push({}) fills
   // the first unprocessed ins.adsbygoogle in the document, so a hidden slot
   // carrying the class would take a visible slot's request.
@@ -151,7 +171,9 @@ export function AdSlot({
   const visibilityRatio = useRef(0);
   const viewableTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const member = plan === "member" || plan === "vip";
-  const active = adsLive && plan === "free";
+  const free = adsLive && plan === "free";
+  const active = free && mode === "ad";
+  const house = free && mode === "house";
 
   useEffect(() => {
     // A unit hidden at this width (the rail below its breakpoint) has no size
@@ -160,8 +182,41 @@ export function AdSlot({
     setSized(true);
   }, [active]);
 
+  // Ask AdSense only once the slot is within 400px of the screen (Active View).
   useEffect(() => {
-    if (!active || !sized || pushed.current) return;
+    if (!active || !sized || near || !slotRef.current || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setNear(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "400px 0px" },
+    );
+    observer.observe(slotRef.current);
+    return () => observer.disconnect();
+  }, [active, sized, near]);
+
+  // Filled or unfilled, once: AdSense writes data-ad-status on the ins.
+  useEffect(() => {
+    if (!active || !(near || !LAZY) || reported.current || typeof MutationObserver === "undefined") return;
+    const ins = slotRef.current?.querySelector("ins");
+    if (!ins) return;
+    const report = () => {
+      const status = ins.getAttribute("data-ad-status");
+      if (reported.current || (status !== "filled" && status !== "unfilled")) return;
+      reported.current = true;
+      track(status === "filled" ? "ad_slot_filled" : "ad_slot_unfilled", { slot: placement });
+    };
+    const observer = new MutationObserver(report);
+    observer.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
+    report();
+    return () => observer.disconnect();
+  }, [active, near, placement]);
+
+  useEffect(() => {
+    if (!active || !sized || !(near || !LAZY) || pushed.current) return;
     pushed.current = true;
     const scriptId = "adsbygoogle-js";
     if (!document.getElementById(scriptId)) {
@@ -177,7 +232,7 @@ export function AdSlot({
     } catch {
       // AdSense not ready yet; the script's own queue will flush.
     }
-  }, [active, sized]);
+  }, [active, sized, near]);
 
   useEffect(() => {
     viewable.current = false;
@@ -217,11 +272,13 @@ export function AdSlot({
   // Members see nothing, and neither does anyone while ads are switched off
   // for this build: an empty reserved box would only be a gap.
   if (member || !adSlotsOn) return null;
+  // A market that skips this slot: nothing, once the plan says the visitor is free.
+  if (free && mode === "none") return null;
   const shown = active || AD_PREVIEW;
   // Reserve space while the plan resolves so the slot never shifts layout.
   if (variant === "rail") {
     return (
-      <div ref={slotRef} data-ad-placement={placement} aria-hidden={!active} className="ad-slot overflow-hidden" style={{ width: 300 }}>
+      <div ref={slotRef} data-ad-placement={placement} aria-hidden={!active && !house} className="ad-slot overflow-hidden" style={{ width: 300 }}>
         <AdLabel shown={shown} />
         <div style={{ width: 300, minHeight: 600 }}>
           {active ? (
@@ -229,8 +286,12 @@ export function AdSlot({
               className={sized ? "adsbygoogle" : undefined}
               style={{ display: "inline-block", width: 300, height: 600 }}
               data-ad-client={AD_CLIENT}
-              data-ad-slot={AD_UNIT ?? undefined}
+              data-ad-slot={unit ?? undefined}
             />
+          ) : house ? (
+            <div style={{ height: 600 }}>
+              <HousePromoSlot placement={placement} />
+            </div>
           ) : AD_PREVIEW ? (
             <div style={{ height: 600 }}>
               <PreviewBox placement={placement} names={[["300×600", ""]]} />
@@ -243,11 +304,15 @@ export function AdSlot({
   const { wrap, size, names } = SIZES[variant];
   const [height, minHeight] = HEIGHTS[variant];
   return (
-    <Tag ref={slotRef as never} data-ad-placement={placement} aria-hidden={!active} className={`ad-slot list-none overflow-hidden ${wrap} ${className}`}>
+    <Tag ref={slotRef as never} data-ad-placement={placement} aria-hidden={!active && !house} className={`ad-slot list-none overflow-hidden ${wrap} ${className}`}>
       <AdLabel shown={shown} />
       <div className={`mx-auto ${minHeight} ${size}`}>
         {active ? (
-          <ins className={`${sized ? "adsbygoogle " : ""}block ${height} ${size}`} data-ad-client={AD_CLIENT} data-ad-slot={AD_UNIT ?? undefined} />
+          <ins className={`${sized ? "adsbygoogle " : ""}block ${height} ${size}`} data-ad-client={AD_CLIENT} data-ad-slot={unit ?? undefined} />
+        ) : house ? (
+          <div className={height}>
+            <HousePromoSlot placement={placement} />
+          </div>
         ) : AD_PREVIEW ? (
           <div className={height}>
             <PreviewBox placement={placement} names={names} />

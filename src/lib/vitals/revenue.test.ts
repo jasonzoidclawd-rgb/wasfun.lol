@@ -31,13 +31,13 @@ describe("AdSense reading", () => {
     const { adsense } = await loadRevenue(30);
     const query = new URL(calls.find((url) => url.includes("reports:generate"))!).searchParams;
     expect(query.getAll("metrics")).toEqual(["ESTIMATED_EARNINGS", "AD_REQUESTS", "MATCHED_AD_REQUESTS", "IMPRESSIONS"]);
-    expect(adsense).toEqual({ status: "ok", value: "USD\u00a01.23", adRequests: 400, matchedAdRequests: 0, impressions: 0 });
+    expect(adsense).toEqual({ status: "ok", value: "USD\u00a01.23", usd: 1.23, adRequests: 400, matchedAdRequests: 0, impressions: 0 });
   });
 
   it("reads the cells by header name and leaves out a count the report did not carry, never writing it as 0", async () => {
     stubAdsense(report({ IMPRESSIONS: "12", ESTIMATED_EARNINGS: "0.5" }));
     const { adsense } = await loadRevenue(7);
-    expect(adsense).toEqual({ status: "ok", value: "USD\u00a00.50", impressions: 12 });
+    expect(adsense).toEqual({ status: "ok", value: "USD\u00a00.50", usd: 0.5, impressions: 12 });
   });
 
   it("is unavailable when the earnings cell is missing", async () => {

@@ -885,6 +885,12 @@ export default async function AugmentDetailPage({
           </div>
         </div>
 
+        {/* Under 1200px, where the side rail (rail-augment) is hidden: an ad break after the first-screen answers. */}
+        {augmentPageCarriesAds(augment.availability?.status) && (
+          <div className="mt-8 min-[1200px]:hidden">
+            <V3AdSlot slot="v3-augment-mid" />
+          </div>
+        )}
         {/* ─── Who should take it: across the page, strong and weak side by side ─── */}
         <div className="mt-10 border-t border-[var(--color-border-default)] pt-8" data-track-section="champions">
           {who?.available && statId ? (
