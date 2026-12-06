@@ -2241,5 +2241,20 @@
     "gameLength": "· partida de {length}",
     "outOf": "De {n}",
     "source": "Fonte: números de fim de partida da Riot em partidas enviadas com o overlay do WASFUN.LOL. Atualizado uma vez por dia."
+  },
+  "memberDepth": {
+    "teaserTitle": "Detalhes Member",
+    "teaserBody": "Taxas de vitória em elo alto, a taxa de vitória em cada rodada de escolha e todas as notas de combo de {name}, sem anúncios.",
+    "cta": "Ver planos",
+    "highRank": "Elo alto",
+    "vsAll": "{delta} contra todos os elos",
+    "rounds": "Taxa de vitória por rodada de escolha",
+    "roundsShare": "Parcela das escolhas",
+    "pick": "Escolha {pick}",
+    "combos": "Notas de combo",
+    "combosNote": "As notas são nossa própria leitura do kit do campeão com o aprimoramento, não resultados de partidas. C indica uma armadilha.",
+    "loading": "Carregando estatísticas Member…",
+    "failed": "Não foi possível carregar as estatísticas Member.",
+    "none": "Ainda não há estatísticas Member para esta página."
   }
 }

@@ -2241,5 +2241,20 @@
     "gameLength": "· {length} game",
     "outOf": "Out of {n}",
     "source": "Source: Riot's end-of-game numbers from games players uploaded with the WASFUN.LOL overlay. Updated once a day."
+  },
+  "memberDepth": {
+    "teaserTitle": "Member depth",
+    "teaserBody": "High-rank win rates, the win rate at each pick round and every combo letter for {name}, with no ads.",
+    "cta": "See plans",
+    "highRank": "High rank",
+    "vsAll": "{delta} vs all ranks",
+    "rounds": "Win rate by pick round",
+    "roundsShare": "Share of picks",
+    "pick": "Pick {pick}",
+    "combos": "Combo letters",
+    "combosNote": "Letters are our own reading of the champion's kit against the augment, not game results. C means a trap.",
+    "loading": "Loading member stats…",
+    "failed": "Member stats could not be loaded.",
+    "none": "No member stats for this page yet."
   }
 }

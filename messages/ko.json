@@ -2241,5 +2241,20 @@
     "gameLength": "· 경기 시간 {length}",
     "outOf": "전체 {n}건 중",
     "source": "출처: 플레이어가 WASFUN.LOL 오버레이로 올린 경기의 Riot 경기 결과 수치. 하루 한 번 갱신."
+  },
+  "memberDepth": {
+    "teaserTitle": "Member 심화",
+    "teaserBody": "높은 티어 승률, 선택 라운드별 승률, {name}의 모든 조합 등급을 광고 없이 확인하세요.",
+    "cta": "요금제 보기",
+    "highRank": "높은 티어",
+    "vsAll": "전체 티어 대비 {delta}",
+    "rounds": "선택 라운드별 승률",
+    "roundsShare": "선택 비중",
+    "pick": "{pick}번째 선택",
+    "combos": "조합 등급",
+    "combosNote": "등급은 챔피언 스킬 구성과 증강의 궁합을 저희가 판단한 것이며 실제 경기 결과가 아닙니다. C는 함정입니다.",
+    "loading": "Member 통계 불러오는 중…",
+    "failed": "Member 통계를 불러오지 못했습니다.",
+    "none": "이 페이지에는 아직 Member 통계가 없습니다."
   }
 }

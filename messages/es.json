@@ -2241,5 +2241,20 @@
     "gameLength": "· partida de {length}",
     "outOf": "De {n}",
     "source": "Fuente: cifras de fin de partida de Riot en partidas que los jugadores subieron con el overlay de WASFUN.LOL. Se actualiza una vez al día."
+  },
+  "memberDepth": {
+    "teaserTitle": "Detalle Member",
+    "teaserBody": "Tasas de victoria en rango alto, la tasa de victoria en cada ronda de elección y cada letra de combo de {name}, sin anuncios.",
+    "cta": "Ver planes",
+    "highRank": "Rango alto",
+    "vsAll": "{delta} frente a todos los rangos",
+    "rounds": "Tasa de victoria por ronda de elección",
+    "roundsShare": "Parte de las elecciones",
+    "pick": "Elección {pick}",
+    "combos": "Letras de combo",
+    "combosNote": "Las letras son nuestra propia lectura del kit del campeón con el aumento, no resultados de partidas. C indica una trampa.",
+    "loading": "Cargando estadísticas Member…",
+    "failed": "No se pudieron cargar las estadísticas Member.",
+    "none": "Aún no hay estadísticas Member para esta página."
   }
 }

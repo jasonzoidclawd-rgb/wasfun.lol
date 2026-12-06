@@ -56,6 +56,7 @@ import { loadChampionAugmentTable, loadChampionStatsDetail } from "@/lib/champio
 import { fitTail, nameList, percent, sentences, topAugmentIds } from "@/lib/seo/live-description";
 import { RelatedGuides } from "@/components/guides/RelatedGuides";
 import { ChampionPerformance } from "@/components/champions/ChampionPerformance";
+import { MemberChampionDepth } from "@/components/member/MemberChampionDepth";
 import { ChampionAugmentTable, type AugmentTableMeta } from "@/components/champions/ChampionAugmentTable";
 import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
 import { FollowButton } from "@/components/member/FollowButton";
@@ -558,11 +559,13 @@ export async function ChampionDetail({
       {statsDetail.performance && (
         <ChampionPerformance
           championName={champName}
-          performance={statsDetail.performance}
+          // the high-rank bracket is Member depth (MemberChampionDepth, monetization plan M3)
+          performance={{ ...statsDetail.performance, high: null }}
           source={getStatsProvider().name}
           locale={locale}
         />
       )}
+      <MemberChampionDepth slug={slug} name={champName} />
 
       {statsDetail.performance && <V3AdSlot slot="v3-champion-stats" className="mx-auto my-10 max-w-[970px]" />}
 

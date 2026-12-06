@@ -2241,5 +2241,20 @@
     "gameLength": "· 对局 {length}",
     "outOf": "共 {n} 条",
     "source": "来源：玩家用 WASFUN.LOL 助手上传的对局，数字是 Riot 的对局结算。每天更新一次。"
+  },
+  "memberDepth": {
+    "teaserTitle": "Member 深度数据",
+    "teaserBody": "高分段胜率、每一轮选择的胜率，以及 {name} 的全部组合评级，全程无广告。",
+    "cta": "查看方案",
+    "highRank": "高分段",
+    "vsAll": "比全分段 {delta}",
+    "rounds": "各轮选择胜率",
+    "roundsShare": "选择占比",
+    "pick": "第 {pick} 次选择",
+    "combos": "组合评级",
+    "combosNote": "评级是我们根据英雄技能组与强化符文的契合度给出的判断，不是对局结果。C 表示陷阱。",
+    "loading": "正在加载 Member 数据…",
+    "failed": "Member 数据加载失败。",
+    "none": "此页面暂无 Member 数据。"
   }
 }

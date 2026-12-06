@@ -2241,5 +2241,20 @@
     "gameLength": "· trận {length}",
     "outOf": "Trên {n}",
     "source": "Nguồn: số liệu kết thúc trận của Riot từ các trận người chơi tải lên bằng overlay WASFUN.LOL. Cập nhật mỗi ngày một lần."
+  },
+  "memberDepth": {
+    "teaserTitle": "Chi tiết Member",
+    "teaserBody": "Tỉ lệ thắng ở rank cao, tỉ lệ thắng ở mỗi lượt chọn và mọi điểm combo của {name}, không quảng cáo.",
+    "cta": "Xem các gói",
+    "highRank": "Rank cao",
+    "vsAll": "{delta} so với mọi rank",
+    "rounds": "Tỉ lệ thắng theo lượt chọn",
+    "roundsShare": "Tỉ lệ được chọn",
+    "pick": "Lượt chọn {pick}",
+    "combos": "Điểm combo",
+    "combosNote": "Điểm là đánh giá riêng của chúng tôi về bộ kỹ năng của tướng với lõi nâng cấp, không phải kết quả trận đấu. C là bẫy.",
+    "loading": "Đang tải thống kê Member…",
+    "failed": "Không tải được thống kê Member.",
+    "none": "Trang này chưa có thống kê Member."
   }
 }

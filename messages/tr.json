@@ -2241,5 +2241,20 @@
     "gameLength": "· {length} süren maç",
     "outOf": "{n} içinden",
     "source": "Kaynak: oyuncuların WASFUN.LOL overlay ile yüklediği maçlardaki Riot maç sonu sayıları. Günde bir kez yenilenir."
+  },
+  "memberDepth": {
+    "teaserTitle": "Member ayrıntıları",
+    "teaserBody": "Yüksek ligde kazanma oranları, her seçim turundaki kazanma oranı ve {name} için tüm kombo notları, reklamsız.",
+    "cta": "Planları gör",
+    "highRank": "Yüksek lig",
+    "vsAll": "Tüm liglere göre {delta}",
+    "rounds": "Seçim turuna göre kazanma oranı",
+    "roundsShare": "Seçim payı",
+    "pick": "{pick}. seçim",
+    "combos": "Kombo notları",
+    "combosNote": "Notlar, şampiyonun yetenek setiyle eklentinin uyumuna dair kendi değerlendirmemizdir; maç sonucu değildir. C bir tuzaktır.",
+    "loading": "Member istatistikleri yükleniyor…",
+    "failed": "Member istatistikleri yüklenemedi.",
+    "none": "Bu sayfa için henüz Member istatistiği yok."
   }
 }
