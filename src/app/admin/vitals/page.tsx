@@ -12,6 +12,7 @@ import { BehaviorSection, RetentionSection } from "./BehaviorSections";
 import { ChannelsSection } from "./ChannelsSection";
 import { OverlayDataSection } from "./OverlayDataSection";
 import { DemographicsSection } from "./DemographicsSection";
+import { SearchLoopSection } from "./SearchLoopSection";
 import { summarize } from "@/lib/vitals/summary";
 import type { RevenueReading } from "@/lib/vitals/revenue";
 import { copy } from "./copy";
@@ -122,7 +123,7 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
   const country = typeof requestedCountry === "string" && /^[A-Z]{2}$/.test(requestedCountry) ? requestedCountry : undefined;
   const days = range === "7" ? 7 : range === "90" ? 90 : 30;
   const selected = String(days);
-  const { history, downloads, pipeline, deployment, activeSubscriptions, checkout, adsConfigured, activity, revenue, googleAnalytics, hiddenGuides, behavior, retention, channels, demographics, overlayData } = await loadVitals(days, country);
+  const { history, downloads, pipeline, deployment, activeSubscriptions, checkout, adsConfigured, activity, revenue, googleAnalytics, hiddenGuides, contentDrift, searchLoop, behavior, retention, channels, demographics, overlayData } = await loadVitals(days, country);
   const last = history?.latest;
   const traffic = history?.traffic;
   const detail = last?.breakdowns;
@@ -138,7 +139,17 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
     Array.from(history?.series[key].values() ?? []).filter((point) => Date.parse(point.day) >= cutoff);
   const installerTotal = downloads?.reduce((sum, item) => sum + item.windows + item.mac, 0) ?? null;
   const updates = downloads?.reduce((sum, item) => sum + item.updateRequests, 0) ?? null;
-  const summary = summarize({ demographics, googleClicks: Array.from(history?.series.clicks.values() ?? []), behavior });
+  const bingHealth = traffic ? (bing ? "ok" : traffic.bingStatus) : undefined;
+  const summary = summarize({
+    demographics,
+    googleClicks: Array.from(history?.series.clicks.values() ?? []),
+    behavior,
+    health: {
+      degradedLanes: pipeline?.degraded_lanes,
+      driftedCount: contentDrift?.driftedCount,
+      bingStatus: bingHealth,
+    },
+  });
   const sectionIds = ["traffic", "demographics", "behavior", "retention", "channels", "overlay", "revenue", "health"] as const;
   const countryName = googleAnalytics.status === "ok"
     ? googleAnalytics.markets.find(market => market.code === country)?.name ?? country : country;
@@ -248,6 +259,7 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
             </div>
           </details>
         ) : null}
+        <SearchLoopSection reading={searchLoop} />
         <details className={styles.releaseDetails} open>
           <summary>{copy.bing}</summary>
           {!(traffic ? bing : last?.bingReported) ? <p>{copy.bingStatus[traffic?.bingStatus ?? detail?.bingStatus ?? "unavailable"]}</p> : null}
@@ -329,11 +341,24 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
             <div><dt>{copy.deployment}</dt><dd>{deployment?.[0]?.slice(0, 12) || "—"}</dd></div>
             <div><dt>{copy.pipeline}</dt><dd>{pipeline?.overall ?? "—"}</dd></div>
             <div><dt>{copy.hiddenGuides}</dt><dd>{hiddenGuides === null ? copy.unavailable : hiddenGuides.join(", ") || "0"}</dd></div>
+            <div><dt>{copy.driftedContent}</dt><dd>{contentDrift === null ? copy.unavailable : String(contentDrift.driftedCount)}</dd></div>
             <div><dt>{copy.livePatch}</dt><dd>{pipeline?.structural.patch ?? "—"}</dd></div>
             <div><dt>{copy.statsPatch}</dt><dd>{pipeline?.statistics?.patch ?? "—"} {pipeline?.statistics?.augment_stats?.provider}</dd></div>
             <div><dt>{copy.dataUpdated}</dt><dd>{pipeline?.generated_at ? timestamp.format(new Date(pipeline.generated_at)) : "—"}</dd></div>
             {pipeline?.degraded_lanes?.length ? <div><dt>{copy.degraded}</dt><dd>{pipeline.degraded_lanes.join(", ")}</dd></div> : null}
           </dl>
+          {contentDrift && contentDrift.items.length > 0 ? (
+            <details className={styles.releaseDetails}>
+              <summary>Drift reasons ({contentDrift.items.length})</summary>
+              <ul className={styles.list}>
+                {contentDrift.items.map((d) => (
+                  <li key={`${d.kind}-${d.slug}-${d.index}`}>
+                    <code>{d.slug}</code> · {d.kind} #{d.index}: {d.reasons.join("; ")}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ) : null}
         </section>
       </div>
       <footer className={styles.sources}>

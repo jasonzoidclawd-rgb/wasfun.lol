@@ -1,5 +1,5 @@
 {
-  "$comment": "Changes whose effect on site behaviour /admin/vitals checks (docs/operations/site-behavior-loop.md). One row per change that went live: shipped = the day it reached production, live = the first full day after (Taipei); the shipped day belongs to neither window, template = the page template it changed (src/lib/page-templates.json), metrics = what it should move: scroll_25 | scroll_50 | scroll_75 | scroll (GA4's 90%) | section:<data-track-section> | next_page | engaged_seconds. The page compares up to 14 days before shipped with up to 14 days from live; the last four rows are shown. addresses (optional) = the \"What to try next\" suggestions the change answers (next_page | scroll_50 | section:<block>); while the change waits to go live or is inside its 14 days the page shows that suggestion as done and measuring instead of suggesting it again. Add the row in the PR that makes the change.",
+  "$comment": "Changes whose effect on site behaviour and search CTR /admin/vitals checks (docs/operations/site-behavior-loop.md). One row per change that went live: shipped = the day it reached production, live = the first full day after (Taipei); the shipped day belongs to neither window, template = the page template it changed (src/lib/page-templates.json), metrics = what it should move: scroll_25 | scroll_50 | scroll_75 | scroll (GA4's 90%) | section:<data-track-section> | next_page | engaged_seconds | gsc_ctr (Search Console 14d CTR). Active GA4 rows compare up to 14 days before shipped with up to 14 days from live (newest 4 active GA4 rows query GA4); once a 14-day window completes, its result may be frozen under `outcome` (`{ window, metrics }`) so all past experiments stay in institutional memory with zero GA4 quota. addresses (optional) = the \"What to try next\" suggestions the change answers. Add the row in the PR that makes the change.",
   "changes": [
     {
       "id": "#449 + #453",
@@ -67,15 +67,26 @@
       ]
     },
     {
+      "id": "en augment build title",
+      "shipped": "2026-12-04",
+      "live": "2026-12-05",
+      "what": "English augment detail <title> leads with '{name} Build' while keeping 'How It Works & Best Champions', plus key points on bouncing-bees and ultimate-recursion (#590)",
+      "template": "augment",
+      "metrics": [
+        "gsc_ctr"
+      ]
+    },
+    {
       "id": "augment verified interactions",
       "shipped": "2026-12-06",
       "live": "2026-12-07",
-      "what": "Augment pages: verified cross-augment and item-upgrade interactions block (basis-checked against Riot data, patch notes and LoL Wiki) plus Riot patch-note lines backfilled for 26.19–26.22",
+      "what": "Augment pages: verified cross-augment and item-upgrade interactions block (basis-checked against Riot data, patch notes and LoL Wiki) plus Riot patch-note lines backfilled for 26.19–26.22 (#592)",
       "template": "augment",
       "metrics": [
         "section:interactions",
         "next_page",
-        "engaged_seconds"
+        "engaged_seconds",
+        "gsc_ctr"
       ]
     }
   ]

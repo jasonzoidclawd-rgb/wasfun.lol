@@ -85,7 +85,13 @@ export function buildInteractionContext(
   return { bySlug, riotLines, patchUrls };
 }
 
-function rowHolds(slug: string, row: InteractionRowSpec, ctx: InteractionContext): boolean {
+function formatBasisFailure(prefix: string, f: ReturnType<typeof basisFailures>[number]): string {
+  if (f.kind === "riot") return `${prefix}riot ${f.key}: was ${f.was}, now ${f.now ?? "missing"}`;
+  return `${prefix}${f.kind} missing: "${f.missing.slice(0, 80)}"`;
+}
+
+/** Human- and model-readable reasons an interaction row is hidden; empty while every basis holds. */
+export function interactionRowFailures(slug: string, row: InteractionRowSpec, ctx: InteractionContext): string[] {
   const { self, partners, patchNote } = row.basis;
   const selfSize =
     Object.keys(self?.riot ?? {}).length + (self?.tooltip?.length ?? 0) + (self?.wiki?.length ?? 0);
@@ -93,21 +99,30 @@ function rowHolds(slug: string, row: InteractionRowSpec, ctx: InteractionContext
     (n, b) => n + Object.keys(b.riot ?? {}).length + (b.tooltip?.length ?? 0) + (b.wiki?.length ?? 0),
     0,
   );
-  if (selfSize + partnerSize + (patchNote ? 1 : 0) === 0) return false;
+  if (selfSize + partnerSize + (patchNote ? 1 : 0) === 0) return ["no basis recorded"];
 
+  const reasons: string[] = [];
   if (self) {
     const selfCtx = ctx.bySlug.get(slug);
-    if (!selfCtx || basisFailures(self, selfCtx).length > 0) return false;
+    if (!selfCtx) reasons.push(`missing augment context: ${slug}`);
+    else for (const f of basisFailures(self, selfCtx)) reasons.push(formatBasisFailure("", f));
   }
   for (const [partnerSlug, partnerBasis] of Object.entries(partners ?? {})) {
     const partnerCtx = ctx.bySlug.get(partnerSlug);
-    if (!partnerCtx || basisFailures(partnerBasis, partnerCtx).length > 0) return false;
+    if (!partnerCtx) reasons.push(`missing partner augment: ${partnerSlug}`);
+    else for (const f of basisFailures(partnerBasis, partnerCtx)) reasons.push(formatBasisFailure(`${partnerSlug} `, f));
   }
   if (patchNote) {
     const lines = ctx.riotLines.get(`${patchNote.patch}:${patchNote.augmentId}`) ?? [];
-    if (!lines.some((line) => line.includes(patchNote.fragment))) return false;
+    if (!lines.some((line) => line.includes(patchNote.fragment))) {
+      reasons.push(`patchNote ${patchNote.patch}:${patchNote.augmentId} missing: "${patchNote.fragment.slice(0, 80)}"`);
+    }
   }
-  return true;
+  return reasons;
+}
+
+function rowHolds(slug: string, row: InteractionRowSpec, ctx: InteractionContext): boolean {
+  return interactionRowFailures(slug, row, ctx).length === 0;
 }
 
 /** Verified interactions for this augment in this language whose basis still holds; null when none stand. */

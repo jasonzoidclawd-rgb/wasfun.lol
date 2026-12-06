@@ -176,8 +176,23 @@ export function lastCompleteDay(now = new Date()): string {
  * change answers (next_page, scroll_50, section:<block>), so the page shows
  * them as done instead of suggesting the same work again.
  */
-export type Change = { id: string; shipped: string; live: string; what: string; template: string; metrics: string[]; addresses?: string[] };
-export const SITE_CHANGES: Change[] = changes.changes;
+export type FrozenOutcome = {
+  window: { before: [string, string]; after: [string, string] };
+  metrics: { metric: string; before: string; after: string; verdict: Verdict | "no-before"; tested?: boolean }[];
+};
+
+export type Change = {
+  id: string;
+  shipped: string;
+  live: string;
+  what: string;
+  template: string;
+  metrics: string[];
+  addresses?: string[];
+  /** Settled 14-day reading recorded in site-changes.json; preserved indefinitely with zero GA4 quota. */
+  outcome?: FrozenOutcome;
+};
+export const SITE_CHANGES: Change[] = changes.changes as Change[];
 
 /** One reading of a metric: the count, its denominator and how it is shown. */
 export type DailyCell = { count: number; total: number; text: string; thin: boolean };
@@ -192,10 +207,13 @@ export type ChangeDay = {
   metrics: { metric: string; day: DailyCell; since: DailyCell & { verdict: Verdict | "no-before" | "shown-only" } }[];
 };
 
-export type ChangeCheck = Omit<Change, "metrics"> & {
+export type ChangeCheck = Omit<Change, "metrics" | "outcome"> & {
+  /** Mirrors `id` under a key Neon's allowlist keeps (`id` is stripped in readable.ts). */
+  changeKey?: string;
+  frozen?: boolean;
   window: { before: [string, string]; after: [string, string] } | null;
   metrics: { metric: string; before: string; after: string; verdict: Verdict | "no-before" | "too-early"; tested?: boolean }[];
-  /** Day by day since it went live; [] before it is live, null when GA4 would not give the daily rows. */
+  /** Day by day since it went live; [] before it is live, null when GA4 would not give the daily rows or when frozen. */
   days: ChangeDay[] | null;
 };
 
@@ -348,23 +366,32 @@ async function dailyWindow(request: AnalyticsRequest, start: string, end: string
 }
 
 
+const isGa4Metric = (metric: string) => metric !== "gsc_ctr";
+
 /**
  * One ledger change: up to 14 days before it went live against up to 14 days
  * after, for the change's own page template. The "before" window starts no
  * earlier than GA4's first day and the first day the metric's event existed.
+ * Settled rows with `outcome` return immediately with zero GA4 API requests.
  */
 export async function checkChange(request: AnalyticsRequest, change: Change, lastDay: string, seen: Map<string, string>): Promise<ChangeCheck> {
+  const { outcome, metrics: rawMetrics, ...rest } = change;
+  if (outcome) {
+    return { ...rest, changeKey: change.id, frozen: true, window: outcome.window, metrics: outcome.metrics, days: null };
+  }
+  const gaMetrics = rawMetrics.filter(isGa4Metric);
+  const scoped: Change = { ...rest, metrics: gaMetrics };
   const afterEnd = [addDays(change.live, 13), lastDay].sort()[0];
   if (afterEnd < change.live) {
-    return { ...change, window: null, days: [], metrics: change.metrics.map((metric) => ({ metric, before: "—", after: "—", verdict: "too-early" })) };
+    return { ...rest, changeKey: change.id, window: null, days: [], metrics: gaMetrics.map((metric) => ({ metric, before: "—", after: "—", verdict: "too-early" })) };
   }
   // the day it shipped belongs to neither window
   const beforeEnd = addDays(change.shipped, -1);
   const starts = (metric: string) => [addDays(beforeEnd, -13), GA_FIRST_DAY, seen.get(eventOfMetric(metric)) ?? "9999-12-31"].sort().at(-1)!;
-  const beforeStart = change.metrics.map(starts).sort().at(-1)!;
+  const beforeStart = gaMetrics.map(starts).sort().at(-1)!;
   const hasBefore = beforeStart <= beforeEnd;
   const window = { before: [beforeStart, beforeEnd] as [string, string], after: [change.live, afterEnd] as [string, string] };
-  const needsSections = change.metrics.some((m) => m.startsWith("section:"));
+  const needsSections = gaMetrics.some((m) => m.startsWith("section:"));
   const [before, after, beforeDetail, afterDetail, daily] = await Promise.all([
     hasBefore ? behaviorWindow(request, beforeStart, beforeEnd) : Promise.resolve([]),
     behaviorWindow(request, change.live, afterEnd),
@@ -373,12 +400,13 @@ export async function checkChange(request: AnalyticsRequest, change: Change, las
     dailyWindow(request, change.live, afterEnd, needsSections, change.template).catch(() => null),
   ]);
   const pick = (rows: TemplateBehavior[]) => rows.find(({ template }) => template === change.template);
-  const baseline = new Map(change.metrics.map((metric) =>
+  const baseline = new Map(gaMetrics.map((metric) =>
     [metric, metricOf(pick(before), metric, sectionsFor(beforeDetail?.sections ?? [], change.template))]));
   return {
-    ...change,
+    ...rest,
+    changeKey: change.id,
     window: hasBefore ? window : { before: ["—", "—"], after: window.after },
-    metrics: change.metrics.map((metric) => {
+    metrics: gaMetrics.map((metric) => {
       const b = baseline.get(metric)!;
       const a = metricOf(pick(after), metric, sectionsFor(afterDetail?.sections ?? [], change.template));
       if (a.kind === "mean" || b.kind === "mean") {
@@ -389,8 +417,25 @@ export async function checkChange(request: AnalyticsRequest, change: Change, las
       }
       return { metric, before: hasBefore ? fmtShare(b.count, b.total) : "—", after: fmtShare(a.count, a.total), verdict: verdictOf(b, a, hasBefore), tested: true };
     }),
-    days: daily && dailyDays(daily, change, baseline, hasBefore),
+    days: daily && dailyDays(daily, scoped, baseline, hasBefore),
   };
+}
+
+/**
+ * Keeps every frozen `outcome` row (zero GA4 quota) plus at most the newest 4
+ * active GA4 rows (within GA4's 10-concurrent-requests cap), newest first.
+ */
+export async function resolveLedgerChecks(
+  request: AnalyticsRequest,
+  ledger: Change[],
+  end: string,
+  seen: Map<string, string>,
+): Promise<ChangeCheck[]> {
+  const gaEligible = ledger.filter((c) => Boolean(c.outcome) || c.metrics.some(isGa4Metric));
+  const activeKeep = new Set(gaEligible.filter((c) => !c.outcome).slice(-4));
+  const selected = gaEligible.filter((c) => Boolean(c.outcome) || activeKeep.has(c));
+  const checks = await Promise.all(selected.map((change) => checkChange(request, change, end, seen).catch(() => null)));
+  return checks.filter((check): check is ChangeCheck => check !== null).reverse();
 }
 
 /** Each live day's reading plus the running total since the first live day, compared with the before window. */
@@ -438,7 +483,7 @@ export async function loadSiteBehavior(days: 7 | 30 | 90, now = new Date()): Pro
       detailWindow(request, start, end),
       firstSeen(request, end).catch(() => new Map<string, string>()),
     ]);
-    const checks = await Promise.all(SITE_CHANGES.slice(-4).map((change) => checkChange(request, change, end, seen).catch(() => null)));
+    const checks = await resolveLedgerChecks(request, SITE_CHANGES, end, seen);
     const augmentLinks = (detail?.links ?? []).filter((row) => pageTemplate(row.dimensionValues?.[0]?.value ?? "") === "augment");
     return {
       status: "ok", start, end, templates,
@@ -448,7 +493,7 @@ export async function loadSiteBehavior(days: 7 | 30 | 90, now = new Date()): Pro
         to: sum(augmentLinks, ([, , to]) => to && to !== "(not set)" ? to : null),
         section: sum(augmentLinks, ([, section]) => section && section !== "(not set)" ? section : null),
       },
-      changes: checks.filter((check): check is ChangeCheck => check !== null).reverse(),
+      changes: checks,
     };
   } catch {
     return { status: "unavailable" };

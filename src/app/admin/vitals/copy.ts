@@ -85,6 +85,7 @@ export const copy = {
   deployment: "Web build",
   pipeline: "Data pipeline",
   hiddenGuides: "Augment guides hidden pending source review",
+  driftedContent: "Drifted items (guides + interactions)",
   livePatch: "Live patch",
   statsPatch: "Stats patch",
   dataUpdated: "Data published",

@@ -391,6 +391,39 @@ class TrafficReportTests(unittest.TestCase):
         self.assertEqual(tr.load_previous_state("no marker"), {})
         self.assertEqual(tr.load_previous_state("<!-- traffic-report-state {broken -->"), {})
 
+    def test_vitals_reading_includes_gsc_pages_top_queries_and_daily_series(self):
+        pages = tr.summarize_gsc_pages(
+            [
+                {"keys": ["https://wasfun.lol/en/augments/jeweled-gauntlet"], "clicks": 1, "impressions": 535, "position": 9.14},
+                {"keys": ["https://wasfun.lol/ko/augments/bouncing-bees"], "clicks": 12, "impressions": 643, "position": 5.28},
+            ],
+            [
+                {"keys": ["https://wasfun.lol/en/augments/jeweled-gauntlet", "jeweled gauntlet"], "clicks": 1, "impressions": 410, "position": 8.9},
+                {"keys": ["https://wasfun.lol/en/augments/jeweled-gauntlet", "does forged by the master work with jeweled gauntlet"], "clicks": 0, "impressions": 6, "position": 10.0},
+            ],
+        )
+        self.assertEqual(pages[0]["key"], "/ko/augments/bouncing-bees")
+        self.assertEqual(pages[0]["position"], 5.3)
+        self.assertEqual(pages[1]["topQueries"][1]["query"], "does forged by the master work with jeweled gauntlet")
+        google = {
+            "status": "ok",
+            "day": "2026-12-03",
+            "provisional": False,
+            "clicks": 18,
+            "impressions": 920,
+            "countries": [{"key": "usa", "clicks": 5, "impressions": 300}],
+            "queries": [{"key": "jeweled gauntlet", "clicks": 1, "impressions": 40}],
+            "pages": pages,
+            "daily": [{"day": "2026-12-02", "clicks": 15, "impressions": 880}, {"day": "2026-12-03", "clicks": 18, "impressions": 920}],
+        }
+        import json
+        marker = tr.vitals_reading(NOW, {"status": "missing_secret"}, google, {"status": "missing_secret"})
+        payload = json.loads(marker.removeprefix("<!-- traffic-vitals-reading ").removesuffix(" -->"))
+        self.assertEqual(payload["google"]["pages"][1]["label"], "/en/augments/jeweled-gauntlet")
+        self.assertEqual(payload["google"]["pages"][1]["position"], 9.1)
+        self.assertEqual(len(payload["google"]["pages"][1]["topQueries"]), 2)
+        self.assertEqual(payload["google"]["daily"][0], {"day": "2026-12-02", "clicks": 15, "impressions": 880})
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -457,10 +457,66 @@ def collect_accounts(url: str | None, key: str | None, now: datetime, fetch: Fet
 # ── Search Console (optional) ────────────────────────────────────────────────
 
 
+def summarize_gsc_pages(
+    page_rows: list[dict[str, Any]],
+    page_query_rows: list[dict[str, Any]],
+    limit: int = 25,
+) -> list[dict[str, Any]]:
+    """14-day Search Console pages paired with up to 3 top queries per page."""
+    by_path: dict[str, dict[str, float]] = {}
+    for row in page_rows:
+        keys = row.get("keys") or []
+        if not keys:
+            continue
+        path = urllib.parse.unquote(urllib.parse.urlsplit(str(keys[0])).path or "/")
+        imp = int(row.get("impressions", 0))
+        clicks = int(row.get("clicks", 0))
+        pos = float(row.get("position", 0.0))
+        acc = by_path.setdefault(path, {"impressions": 0, "clicks": 0, "weighted_pos": 0.0})
+        acc["impressions"] += imp
+        acc["clicks"] += clicks
+        acc["weighted_pos"] += pos * max(imp, 1)
+
+    queries_by_path: dict[str, list[dict[str, Any]]] = {}
+    for row in page_query_rows:
+        keys = row.get("keys") or []
+        if len(keys) < 2:
+            continue
+        path = urllib.parse.unquote(urllib.parse.urlsplit(str(keys[0])).path or "/")
+        q = str(keys[1]).strip()
+        if not q:
+            continue
+        queries_by_path.setdefault(path, []).append({
+            "query": q[:120],
+            "impressions": int(row.get("impressions", 0)),
+            "clicks": int(row.get("clicks", 0)),
+            "position": round(float(row.get("position", 0.0)), 1),
+        })
+
+    ranked = sorted(by_path.items(), key=lambda kv: (-int(kv[1]["impressions"]), -int(kv[1]["clicks"]), kv[0]))
+    out: list[dict[str, Any]] = []
+    for path, acc in ranked[:limit]:
+        imp = int(acc["impressions"])
+        top_q = sorted(
+            queries_by_path.get(path, []),
+            key=lambda item: (-item["impressions"], -item["clicks"], item["query"]),
+        )[:3]
+        out.append({
+            "key": path,
+            "impressions": imp,
+            "clicks": int(acc["clicks"]),
+            "position": round(acc["weighted_pos"] / max(imp, 1), 1),
+            "topQueries": top_q,
+        })
+    return out
+
+
 def collect_search_console(credentials_json: str | None, site: str, today: date, *, latest: bool = False) -> dict[str, Any]:
     if not credentials_json:
         return {"status": "missing_secret"}
     day = today - timedelta(days=GSC_LAG_DAYS)
+    daily_series: list[dict[str, Any]] = []
+    pages_summary: list[dict[str, Any]] = []
     try:
         from google.oauth2 import service_account  # type: ignore[import-not-found]
         from google.auth.transport.requests import AuthorizedSession  # type: ignore[import-not-found]
@@ -482,10 +538,10 @@ def collect_search_console(credentials_json: str | None, site: str, today: date,
 
         provisional = False
         if latest:
-            # Search Console groups dates in Pacific time. Request fresh data for
-            # the latest reported day, without replacing any finalized daily totals.
-            dates = query({"startDate": (today - timedelta(days=6)).isoformat(), "endDate": today.isoformat(),
-                           "dimensions": ["date"], "dataState": "all", "rowLimit": 7})
+            # Search Console groups dates in Pacific time. Request 31 days in the
+            # same date call so vitals also gets up to 28 finalized days for before/after CTR checks.
+            dates = query({"startDate": (today - timedelta(days=31)).isoformat(), "endDate": today.isoformat(),
+                           "dimensions": ["date"], "dataState": "all", "rowLimit": 35})
             reported = dates.get("rows") or []
             if not reported:
                 return {"status": "no_data"}
@@ -494,6 +550,12 @@ def collect_search_console(credentials_json: str | None, site: str, today: date,
             metadata = dates.get("metadata") or {}
             first_incomplete = metadata.get("first_incomplete_date") or metadata.get("firstIncompleteDate")
             provisional = day == today or bool(first_incomplete and day.isoformat() >= first_incomplete)
+            for r in sorted(reported, key=lambda item: item["keys"][0]):
+                d_str = r["keys"][0]
+                if d_str == today.isoformat() or (first_incomplete and d_str >= first_incomplete):
+                    continue
+                daily_series.append({"day": d_str, "clicks": int(r.get("clicks", 0)), "impressions": int(r.get("impressions", 0))})
+            daily_series = daily_series[-28:]
         params = {"startDate": day.isoformat(), "endDate": day.isoformat(), "rowLimit": TOP_N,
                   "dataState": "all" if latest else "final"}
         if not latest:
@@ -501,9 +563,22 @@ def collect_search_console(credentials_json: str | None, site: str, today: date,
             total = totals[0] if totals else {}
         countries = query({**params, "dimensions": ["country"]}).get("rows") or []
         queries = query({**params, "dimensions": ["query"]}).get("rows") or []
+        if latest:
+            try:
+                win_end = date.fromisoformat(daily_series[-1]["day"]) if daily_series else day
+                win = {
+                    "startDate": (win_end - timedelta(days=13)).isoformat(),
+                    "endDate": win_end.isoformat(),
+                    "dataState": "final" if daily_series else "all",
+                }
+                page_rows = query({**win, "dimensions": ["page"], "rowLimit": 50}).get("rows") or []
+                pq_rows = query({**win, "dimensions": ["page", "query"], "rowLimit": 150}).get("rows") or []
+                pages_summary = summarize_gsc_pages(page_rows, pq_rows)
+            except Exception:  # noqa: BLE001 - optional enrichment must not drop the base reading
+                pages_summary = []
     except Exception as exc:  # noqa: BLE001
         return {"status": "error", "error": describe_error(exc), "day": day.isoformat()}
-    return {
+    out: dict[str, Any] = {
         "status": "ok",
         "day": day.isoformat(),
         "provisional": provisional,
@@ -512,6 +587,11 @@ def collect_search_console(credentials_json: str | None, site: str, today: date,
         "countries": [{"key": r["keys"][0], "clicks": int(r["clicks"]), "impressions": int(r["impressions"])} for r in countries],
         "queries": [{"key": r["keys"][0], "clicks": int(r["clicks"]), "impressions": int(r["impressions"])} for r in queries],
     }
+    if pages_summary:
+        out["pages"] = pages_summary
+    if daily_series:
+        out["daily"] = daily_series
+    return out
 
 
 # ── Bing Webmaster Tools (optional) ──────────────────────────────────────────
@@ -838,6 +918,30 @@ def vitals_reading(now: datetime, clarity: dict, google: dict, bing: dict) -> st
     if google.get("status") == "ok":
         state["google"] = {k: google[k] for k in ("day", "provisional", "clicks", "impressions")}
         state["google"].update({k: rows(google[k], "impressions") for k in ("countries", "queries")})
+        if google.get("pages"):
+            state["google"]["pages"] = [
+                {
+                    "label": (urllib.parse.urlsplit(p["key"]).path or "/")[:256],
+                    "value": int(p["impressions"]),
+                    "clicks": int(p.get("clicks", 0)),
+                    "position": round(float(p.get("position", 0.0)), 1),
+                    "topQueries": [
+                        {
+                            "query": str(q["query"])[:120],
+                            "impressions": int(q["impressions"]),
+                            "clicks": int(q.get("clicks", 0)),
+                            "position": round(float(q.get("position", 0.0)), 1),
+                        }
+                        for q in (p.get("topQueries") or [])[:3]
+                    ],
+                }
+                for p in google["pages"][:25]
+            ]
+        if google.get("daily"):
+            state["google"]["daily"] = [
+                {"day": str(d["day"]), "clicks": int(d["clicks"]), "impressions": int(d["impressions"])}
+                for d in google["daily"][-28:]
+            ]
     if bing.get("status") == "ok" and bing["latest_day"]:
         state["bing"] = {"day": bing["latest_day"], "clicks": bing["clicks_7d"], "impressions": bing["impressions_7d"],
                          "pages": rows(bing["pages"], "impressions", pages=True), "queries": rows(bing["queries"], "impressions")}

@@ -1,8 +1,10 @@
 import { loadGoogleAnalytics } from "./google-analytics";
-import { loadBehaviorAndRetention } from "./behavior";
+import { loadBehaviorAndRetention, SITE_CHANGES } from "./behavior";
 import { loadDemographics } from "./demographics";
-import { GUIDE_SLUGS, guideStatus } from "@/lib/augments/augment-guides";
-import { riotAugmentRecord } from "@/lib/augments/riot-augment-record";
+import { GUIDE_SLUGS } from "@/lib/augments/augment-guides";
+import { verifiedInteractionEntries } from "@/lib/augments/verified-interactions";
+import { collectContentDrift } from "./content-drift";
+import { buildSearchLoop } from "./search-loop";
 import { readAugmentsFile } from "@/lib/data/read-public-file";
 import { readFile } from "node:fs/promises";
 import { readLiveActivity } from "./activity";
@@ -74,20 +76,14 @@ async function readPipeline() {
   return JSON.parse(await readFile("public/data/pipeline-status.json", "utf8")) as Pipeline;
 }
 
-async function readHiddenGuides() {
+async function readCatalogAndDrift() {
   const { augments } = await readAugmentsFile<{ augments: { slug: string; augmentId?: string; wikiDescription?: string }[] }>();
-  const bySlug = new Map(augments.map((augment) => [augment.slug, augment]));
-  // "weapon-of-destiny" when every point is hidden, "bees (2)" when only point 2 is
-  return GUIDE_SLUGS.flatMap((slug) => {
-    const augment = bySlug.get(slug);
-    const status = guideStatus(slug, { wiki: augment?.wikiDescription, riot: riotAugmentRecord(augment?.augmentId) });
-    if (!status?.hidden.length) return [];
-    return [status.shown.length ? `${slug} (${status.hidden.map((h) => h.point + 1).join(", ")})` : slug];
-  });
+  const drift = collectContentDrift(augments);
+  return { catalogSlugs: new Set(augments.map((a) => a.slug)), drift };
 }
 
 export async function loadVitals(days: 7 | 30 | 90, country?: string) {
-  const [history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue, googleAnalytics, hiddenGuides, [behavior, retention], channels, demographics, overlayData] = await Promise.all([
+  const [history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue, googleAnalytics, catalogDrift, [behavior, retention], channels, demographics, overlayData] = await Promise.all([
     reports().catch(() => null),
     releases().catch(() => null),
     readPipeline().catch(() => null),
@@ -96,13 +92,22 @@ export async function loadVitals(days: 7 | 30 | 90, country?: string) {
     readLiveActivity(),
     loadRevenue(days),
     loadGoogleAnalytics(days, country),
-    readHiddenGuides().catch(() => null),
+    readCatalogAndDrift().catch(() => null),
     loadBehaviorAndRetention(days),
     loadChannels(days),
     loadDemographics(days),
     loadOverlayData(),
   ]);
+  const hiddenGuides = catalogDrift ? catalogDrift.drift.hiddenGuideLabels : null;
+  const contentDrift = catalogDrift ? { driftedCount: catalogDrift.drift.driftedCount, items: catalogDrift.drift.items } : null;
+  const searchLoop = buildSearchLoop({
+    google: history?.traffic?.google ?? null,
+    guideSlugs: new Set(GUIDE_SLUGS),
+    interactionSlugs: new Set(Object.keys(verifiedInteractionEntries())),
+    catalogSlugs: catalogDrift?.catalogSlugs ?? new Set(),
+    ledger: SITE_CHANGES,
+  });
   const adsConfigured = process.env.NEXT_PUBLIC_ADS_ENABLED === "true" &&
     Boolean(adUnitId(process.env.NEXT_PUBLIC_ADSENSE_SLOT) && adsensePublisherId(process.env.NEXT_PUBLIC_ADSENSE_CLIENT));
-  return { history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue, googleAnalytics, hiddenGuides, behavior, retention, channels, demographics, overlayData, checkout: checkoutEnabled(), adsConfigured };
+  return { history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue, googleAnalytics, hiddenGuides, contentDrift, searchLoop, behavior, retention, channels, demographics, overlayData, checkout: checkoutEnabled(), adsConfigured };
 }
