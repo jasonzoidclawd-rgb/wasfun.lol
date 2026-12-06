@@ -5661,16 +5661,29 @@
   "claim": "26.24 PBE：究極九頭蛇（裝備）削弱：被動劈砍總物攻加成 80%→60%，強化普攻主目標最大生命 6%→4%、身後濺射 10%→7%。",
   "augment": "ultra-hydra",
   "kind": "number",
-  "status": "unverified",
+  "status": "needs_test",
   "evidence": [
    {
     "source_kind": "riot_game_data",
     "ref": "data/internal/cdragon-item-pbe.json 226668 vs cdragon-item-latest.json 226668",
-    "note": "缺口：我們的裝備檔只有屬性，劈砍與主動的百分比不在檔案裡，兩邊描述一模一樣，這次無法比對；PBE 偵測也沒列這件裝備"
+    "note": "缺口：我們的裝備檔只有屬性，劈砍與主動的百分比不在檔案裡，兩邊描述一模一樣，這次無法比對；PBE 偵測也沒列這件裝備。我們的檔案沒有這個數字，不能標未驗證，改待測"
    }
   ],
   "patch": "26.23",
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "measure": "26.24 上線後自訂大混戰：總物攻 300、普攻沒裝甲的機器人，讀主目標旁邊小兵吃到的劈砍傷害",
+  "predictions": [
+   {
+    "hypothesis": "26.24 降到 60%",
+    "formula": "300 × 0.6",
+    "expected": 180
+   },
+   {
+    "hypothesis": "維持 80%",
+    "formula": "300 × 0.8",
+    "expected": 240
+   }
+  ]
  },
  {
   "id": "ningjing-kitty-GcJRclmfNO0-total-domination-flat",
@@ -5741,16 +5754,29 @@
   "claim": "26.24 PBE：升級突破天際的治療從已損生命 9% 提高到 15%。",
   "augment": "upgrade-sundered-sky",
   "kind": "number",
-  "status": "unverified",
+  "status": "needs_test",
   "evidence": [
    {
     "source_kind": "wiki",
     "ref": "public/data/augments.json upgrade-sundered-sky wikiDescription (9% missing health, live)",
-    "note": "缺口：Upgrade_SunderedSky 不在 cdragon-augment-pbe.json / latest.json，PBE 的 15% 無法比對；只能確認正式服現在是 9%"
+    "note": "缺口：Upgrade_SunderedSky 不在 cdragon-augment-pbe.json / latest.json，PBE 的 15% 無法比對；只能確認正式服現在是 9%。我們的檔案沒有這個數字，不能標未驗證，改待測"
    }
   ],
   "patch": "26.23",
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "measure": "26.24 上線後自訂大混戰：已損生命 2000 時用升級突破天際的暴擊打機器人，讀綠字治療量",
+  "predictions": [
+   {
+    "hypothesis": "26.24 提高到 15%",
+    "formula": "2000 × 0.15",
+    "expected": 300
+   },
+   {
+    "hypothesis": "維持 9%",
+    "formula": "2000 × 0.09",
+    "expected": 180
+   }
+  ]
  },
  {
   "id": "ningjing-kitty-GcJRclmfNO0-titans-resolve-8-stacks",
