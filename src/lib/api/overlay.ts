@@ -39,8 +39,9 @@ function bearerTokenFrom(request: Request): string | null {
 }
 
 /**
- * GET /api/overlay/bootstrap — members (or trial users holding an active
- * game lease) receive the active signed model manifest.
+ * GET /api/overlay/bootstrap — VIPs, members (or trial users holding an active
+ * game lease) receive the active signed model manifest; `access.kind` says
+ * which (pickActiveMemberEntitlement prefers vip over member over trial).
  */
 export async function handleOverlayBootstrap(
   request: Request,
@@ -72,7 +73,10 @@ export async function handleOverlayBootstrap(
       signature: release.signature,
     },
     packageUrl: release.package_url,
-    access: gate.ok ? { kind: gate.entitlement.kind } : { kind: "trial-lease", lease: leased },
+    // {kind} only: shipped overlays parse `access` with serde deny_unknown_fields
+    // (overlay/src-tauri/src/member.rs), so an extra key (the trial lease used to
+    // ride here) fails the whole reply. The tier is the kind: vip | member | trial.
+    access: { kind: gate.ok ? gate.entitlement.kind : "trial-lease" },
   });
 }
 
