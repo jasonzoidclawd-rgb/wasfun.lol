@@ -3558,5 +3558,69 @@
     "source_ref": "inputs/build-by-window.json (replay_follow.py state, /liveclientdata/playerlist read about 3 s after each window end): windows 210-240, 359-377, 477-495, 1514-1528, 1588-1616; item tier from public/data/items.json",
     "checked_at": "2026-12-03",
     "patch": "26.23"
+  },
+  {
+    "id": "dr46-game",
+    "text": "26.23 大混戰（遊戲 TW2-469375950），達瑞文 46 殺 16 死 10 助攻，18 級，獲勝並親手擊破主堡（遊戲長度 27 分 23 秒，1,643 秒）。對英雄傷害 146,608（第二名古拉格斯 107,435，1.36 倍）；最大單次暴擊 6,708（第二名薩科 2,269，2.96 倍）；最大技能傷害 8,238（第二名努努 3,736，2.21 倍）；物理總傷害 473,220（第二名 157,996，3.00 倍）；12 次雙殺、4 次三殺、1 次四殺、最長 11 連殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-469375950.rofl (game version 16.23.841.8428) header statsJson, read 2026-12-06 with scripts/replay_clips.py read_rofl and outliers: Draven row (TEAM 200, WIN Win, LEVEL 18, TIME_PLAYED 1643, HQ_KILLED 1) CHAMPIONS_KILLED 46, NUM_DEATHS 16, ASSISTS 10, TOTAL_DAMAGE_DEALT_TO_CHAMPIONS 146608 (runner-up gragas 107435, 1.36x), LARGEST_CRITICAL_STRIKE 6708 (runner-up shaco 2269, 2.96x), LARGEST_ABILITY_DAMAGE 8238 (runner-up nunu 3736, 2.21x), PHYSICAL_DAMAGE_DEALT_PLAYER 473220 (runner-up tristana 157996, 3.00x), PHYSICAL_DAMAGE_DEALT_TO_CHAMPIONS 144240, DOUBLE_KILLS 12, TRIPLE_KILLS 4, QUADRA_KILLS 1, LARGEST_KILLING_SPREE 11, GOLD_EARNED 36055.",
+    "checked_at": "2026-12-06",
+    "patch": "26.23"
+  },
+  {
+    "id": "dr46-augments",
+    "text": "同一場，達瑞文的五個增幅裝置：寶石手鍊（Jeweled Bracelet / 보석 팔찌）、牙仙（Tooth Fairy / 이빨 요정）、狂暴一擊（Big Shot / 묵직한 한 방）、轟鳴低音（The Boom and the Bass / 붐 앤 베이스）、奧術公理（Arcane Axiom / 비전 원칙）。選擇順序與哪一輪取得未在結算資料中。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-469375950.rofl statsJson PLAYER_AUGMENT_1..5 = 3123, 2083, 3018, 3078, 3118, matched via CommunityDragon latest cherry-augments.json (default / zh_tw / ko_kr) and public/data/augments.json: 3123 jeweled-bracelet (kGold), 2083 tooth-fairy (kGold), 3018 big-shot (kPrismatic), 3078 the-boom-and-the-bass (kGold), 3118 arcane-axiom (kGold). Pick order and which ability Jeweled Bracelet rolled are gaps not stored in statsJson.",
+    "checked_at": "2026-12-06",
+    "patch": "26.23"
+  },
+  {
+    "id": "dr46-build",
+    "text": "同一場，達瑞文結束時的六件裝備：公理弧刃（Axiom Arc / 원칙의 원형낫）、蒐集者（The Collector / 징수의 총）、傲慢（Hubris / 오만）、無盡之刃（Infinity Edge / 무한의 대검）、雲陶狂箭（Yun Tal Wildarrows / 윤 탈 야생화살）、貪婪護脛（Gluttonous Greaves / 탐욕의 군화）；購買順序不在資料中。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-469375950.rofl statsJson ITEM0..5 = 6696, 6676, 126697, 3031, 3032, 3008 (ITEM6 220013 Poro-Snax omitted), mapped through public/data/items.json (name, name_zh_TW, name_ko). Slot order only; purchase order is not stored in statsJson.",
+    "checked_at": "2026-12-06",
+    "patch": "26.23"
+  },
+  {
+    "id": "dr46-tooltip-zh",
+    "text": "16.23 繁中遊戲檔說明：狂暴一擊獲得 35% 暴擊傷害與 25% 額外物攻，並將 75% 攻速轉換為暴擊傷害（每 1% 攻速轉 0.67% 暴擊傷害）；寶石手鍊使一個隨機技能可以暴擊並造成 45% 額外傷害、提升 25% 暴擊率；奧術公理在敵人受你傷害後 3 秒內死亡時返還 15%~30% 大絕總冷卻時間；轟鳴低音在施放技能後 6 秒內的下次普攻更快、附加額外魔法傷害並獲得 75%~150% 衰減跑速；牙仙在 2.5 秒內造成敵方 25% 生命傷害時掉落牙齒，每顆提供 3 物穿與 3 魔穿；蒐集者處決 5% 以下生命敵人。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json read 2026-12-06: augments BigShot, JeweledBracelet (live spellName is a gap not stored in rofl), ArcaneAxiom, TheBoomAndTheBass, BurstingTeeth; items 6676 (The Collector), 6696 (Axiom Arc).",
+    "checked_at": "2026-12-06",
+    "patch": "26.23"
+  },
+  {
+    "id": "dr46-tooltip-en",
+    "text": "16.23 en_US game-tooltips: Big Shot grants 35% Critical Strike Damage and 25% bonus AD, and converts 75% of Attack Speed into Critical Strike Damage (1% AS to 0.67% Crit Damage); Jeweled Bracelet lets a rolled ability Critically Strike for 45% increased damage and grants 25% Crit Chance; Arcane Axiom refunds 15% to 30% of Ultimate total cooldown when a damaged enemy dies within 3 s; The Boom and the Bass makes the next attack within 6 s after an ability cast faster with on-hit magic damage and 75% to 150% decaying Move Speed; Tooth Fairy drops a tooth on 25% HP burst within 2.5 s for 3 Lethality and 3 Magic Pen each; The Collector executes below 5% HP.",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/en.json read 2026-12-06: augments BigShot, JeweledBracelet (live spellName is a gap not stored in rofl), ArcaneAxiom, TheBoomAndTheBass, BurstingTeeth; items 6676, 6696.",
+    "checked_at": "2026-12-06",
+    "patch": "26.23"
+  },
+  {
+    "id": "dr46-tooltip-ko",
+    "text": "16.23 ko_KR 게임 툴팁: 묵직한 한 방은 치명타 피해량 35%와 추가 공격력 25%를 얻고 공격 속도의 75%를 치명타 피해량으로 전환(공속 1%당 치명타 피해 0.67%); 보석 팔찌는 지정된 스킬 하나에 치명타를 적용해 45% 증가한 피해와 치명타 확률 25%를 부여; 비전 원칙은 피해를 입힌 적이 3초 내 처치되면 궁극기 전체 재사용 대기시간의 15~30%를 돌려받음; 붐 앤 베이스는 스킬 사용 후 6초 내 다음 기본 공격이 빨라지며 적중 시 마법 피해와 75~150% 이동 속도를 얻음; 이빨 요정은 2.5초 내 적 체력 25% 이상 피해 시 이빨을 떨어뜨려 개당 물리 관통력 3과 마법 관통력 3을 부여; 징수의 총은 체력 5% 미만 처형.",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/ko.json read 2026-12-06: augments BigShot, JeweledBracelet (live spellName is a gap not stored in rofl), ArcaneAxiom, TheBoomAndTheBass, BurstingTeeth; items 6676, 6696.",
+    "checked_at": "2026-12-06",
+    "patch": "26.23"
+  },
+  {
+    "id": "dr46-kills",
+    "text": "同一場，達瑞文片中收錄的五波連殺時間點（秒）：開局雙殺 81.32, 83.43；三殺一 597.38, 602.68, 604.45；三殺二（0.87 秒內三殺）932.03, 932.17, 932.90；三殺三（0.40 秒內三殺）1587.22, 1587.49, 1587.62；終局四殺（前三殺在 0.07 秒內）1630.28, 1630.31, 1630.34, 1637.36。",
+    "source_kind": "riot_game_data",
+    "source_ref": "scripts/replay_clips.py record --game 469375950 --champion draven --dry-run (LCU /lol-match-history/v1/game-timelines/469375950) read 2026-12-06: multikills windows 75.3-90.4 (81.321, 83.425), 591.4-611.5 (597.383, 602.682, 604.454), 926.0-939.9 (932.032, 932.165, 932.9), 1581.2-1594.6 (1587.221, 1587.489, 1587.622), 1624.3-1644.4 (1630.276, 1630.309, 1630.343, 1637.357). Time spans (0.87 s, 0.40 s, 0.07 s) are our arithmetic.",
+    "checked_at": "2026-12-06",
+    "patch": "26.23"
+  },
+  {
+    "id": "dr46-footage",
+    "text": "同一場 6 段 1920x1080 繁中回放錄影逐幀檢查：draven-t74-91（16.96s）在 7-11 秒出現雙連殺橫幅；draven-t256-286（29.95s）中段推線團戰；draven-t590-613（23.08s）在 14-16 秒出現三連殺橫幅；draven-t925-941（15.94s）在 7-10 秒出現三連殺橫幅；draven-t1580-1596（15.94s）在 9-11 秒出現三連殺橫幅；draven-t1623-1645（21.95s）第 7 秒同時出現三道陣亡光束與三連殺橫幅，第 14-16 秒四連殺橫幅，第 18-21 秒達瑞文擊破藍色主堡獲勝。",
+    "source_kind": "owner_in_game",
+    "source_ref": "Six 1920x1080 .webm clips recorded 2026-12-06 on Mac mini with scripts/replay_clips.py record --game 469375950 --champion draven --announce --free-frame-rate (windows 74-91, 256-286, 590-613, 925-941, 1580-1596, 1623-1645), inspected via 1 fps ffmpeg contact sheets on 2026-12-06. Banner timings align within 0.3 s of LCU timeline kills.",
+    "checked_at": "2026-12-06",
+    "patch": "26.23"
   }
 ]

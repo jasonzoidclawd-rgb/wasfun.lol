@@ -1,0 +1,258 @@
+{
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+12%",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "clip_starts": {
+    "draven-t74-91/16-23_TW2-469375950_01.webm": 74.0,
+    "draven-t256-286/16-23_TW2-469375950_01.webm": 256.0,
+    "draven-t590-613/16-23_TW2-469375950_01.webm": 590.0,
+    "draven-t925-941/16-23_TW2-469375950_01.webm": 925.0,
+    "draven-t1580-1596/16-23_TW2-469375950_01.webm": 1580.0,
+    "draven-t1623-1645/16-23_TW2-469375950_01.webm": 1623.0
+  },
+  "kills": {
+    "claim": "dr46-kills",
+    "times": [
+      81.321,
+      83.425,
+      597.383,
+      602.682,
+      604.454,
+      932.032,
+      932.165,
+      932.9,
+      1587.221,
+      1587.489,
+      1587.622,
+      1630.276,
+      1630.309,
+      1630.343,
+      1637.357
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
+      "from": 5.0,
+      "seconds": 5.5,
+      "say": "零點零七秒同時帶走三人！這場達瑞文打到四十六殺、單發暴擊六千七百零八 [[c:dr46-kills]] [[c:dr46-game]]",
+      "sub": "*0.07 秒三人蒸發*！46 殺、最大暴擊 *6,708* [[c:dr46-kills]] [[c:dr46-game]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/uts/summoneremotes/events/aprilfools/em_event_aprilfools_dravenhead_inventory.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "title",
+      "clip": "draven-t74-91/16-23_TW2-469375950_01.webm",
+      "from": 0.0,
+      "seconds": 3.5,
+      "title": "46 殺達瑞文完整推進 [[c:dr46-game]]",
+      "sub": "26.23 大混戰 | 27 分 23 秒 | 146,608 傷害 [[c:dr46-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t74-91/16-23_TW2-469375950_01.webm",
+      "from": 0.0,
+      "seconds": 8.0,
+      "say": "開局一分二十秒直接雙殺起飛。這場五個增幅先看前半段：寶石手鍊讓一個技能可以暴擊四成五，牙仙靠爆發掉牙齒疊雙穿 [[c:dr46-kills]] [[c:dr46-tooltip-zh]]",
+      "sub": "開局 *雙殺*：*寶石手鍊* + *牙仙* [[c:dr46-kills]] [[c:dr46-tooltip-zh]]",
+      "panel": {
+        "title": "核心增幅 (1/2) [[c:dr46-augments]]",
+        "at": 1.0,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_gold.png",
+            "name": "寶石手鍊",
+            "text": "技能可暴擊 +45% 傷害，+25% 暴擊率 [[c:dr46-tooltip-zh]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/questburstingteeth_large.png",
+            "name": "牙仙",
+            "text": "2.5 秒爆發 25% 生命掉牙齒，每顆 +3 物穿 [[c:dr46-tooltip-zh]]"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t74-91/16-23_TW2-469375950_01.webm",
+      "from": 8.0,
+      "seconds": 8.9,
+      "zoom": {
+        "at": 1.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.19
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t256-286/16-23_TW2-469375950_01.webm",
+      "from": 0.0,
+      "seconds": 14.0,
+      "say": "四分半中段已經開始滾雪球。加上棱彩狂暴一擊把七成五攻速轉成暴傷，轟鳴低音配技能加速，還有奧術公理殺人返還大絕冷卻 [[c:dr46-augments]] [[c:dr46-tooltip-zh]]",
+      "sub": "*狂暴一擊* ＋ *轟鳴低音* ＋ *奧術公理* [[c:dr46-augments]] [[c:dr46-tooltip-zh]]",
+      "panel": {
+        "title": "核心增幅 (2/2) [[c:dr46-augments]]",
+        "at": 0.8,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/bigshot_large.png",
+            "name": "狂暴一擊",
+            "text": "+35% 暴傷、+25% 額外物攻、75% 攻速轉暴傷 [[c:dr46-tooltip-zh]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/theboomandthebass_large.png",
+            "name": "轟鳴低音",
+            "text": "技能後下次普攻加速並附加魔傷與跑速"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/arcaneaxiom_large.png",
+            "name": "奧術公理",
+            "text": "傷害後 3 秒內擊殺返還 15%~30% 大絕冷卻 [[c:dr46-tooltip-zh]]"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t256-286/16-23_TW2-469375950_01.webm",
+      "from": 14.0,
+      "seconds": 15.9,
+      "say": "傷害和經濟一路拉開，單場物理總傷害打到四十七萬三千 [[c:dr46-game]]",
+      "sub": "物理總傷害 *473,220*（全場最高） [[c:dr46-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t590-613/16-23_TW2-469375950_01.webm",
+      "from": 0.0,
+      "seconds": 11.0,
+      "say": "十分鐘這波先收兩顆再追到底，拿下第一波三連殺 [[c:dr46-kills]]",
+      "sub": "10 分鐘：*第一波三連殺* [[c:dr46-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t590-613/16-23_TW2-469375950_01.webm",
+      "from": 11.0,
+      "seconds": 12.0,
+      "zoom": {
+        "at": 3.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.19
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t925-941/16-23_TW2-469375950_01.webm",
+      "from": 0.0,
+      "seconds": 7.0,
+      "say": "十五分半這波更誇張，零點八七秒內連續帶走三人 [[c:dr46-kills]]",
+      "sub": "15 分 32 秒：*0.87 秒三殺* [[c:dr46-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t925-941/16-23_TW2-469375950_01.webm",
+      "from": 7.0,
+      "seconds": 8.9,
+      "zoom": {
+        "at": 1.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.19
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1580-1596/16-23_TW2-469375950_01.webm",
+      "from": 0.0,
+      "seconds": 8.0,
+      "say": "二十六分半高地前零點四秒三殺，全套六神裝成型：公理弧刃、蒐集者、傲慢配無盡之刃與雲陶狂箭 [[c:dr46-kills]] [[c:dr46-build]]",
+      "sub": "26 分半：*0.40 秒三殺* ＋ 六神裝 [[c:dr46-kills]] [[c:dr46-build]]",
+      "panel": {
+        "title": "最終六神裝 [[c:dr46-build]]",
+        "at": 0.5,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6696_axiomarc.png",
+            "name": "公理弧刃",
+            "text": "穿甲、技能加速、擊殺返還大絕冷卻"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6676_marksman_t3_thecollector.png",
+            "name": "蒐集者",
+            "text": "暴擊＋穿甲，5% 血量以下直接處決 [[c:dr46-build]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6697_hubris.png",
+            "name": "傲慢",
+            "text": "擊殺疊加額外物攻"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3031_marksman_t3_infinityedge.png",
+            "name": "無盡之刃",
+            "text": "暴擊傷害再放大"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1580-1596/16-23_TW2-469375950_01.webm",
+      "from": 8.0,
+      "seconds": 7.9,
+      "zoom": {
+        "at": 1.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.19
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
+      "from": 0.0,
+      "seconds": 10.0,
+      "say": "最後一波零點零七秒三人同時倒地，最大技能傷害飆到八千兩百三十八 [[c:dr46-kills]] [[c:dr46-game]]",
+      "sub": "終局：*0.07 秒三人同時蒸發* [[c:dr46-kills]] [[c:dr46-game]]",
+      "zoom": {
+        "at": 7.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.19
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
+      "from": 10.0,
+      "seconds": 11.9,
+      "say": "四連殺點爆主堡！四十六殺、十一連殺、十四萬六千傷害。這套暴擊穿甲達瑞文，換你會拿哪幾張增幅？ [[c:dr46-game]]",
+      "sub": "*四連殺爆主堡*！46 殺 146,608 傷害，留言告訴我你的選法 [[c:dr46-game]]",
+      "zoom": {
+        "at": 4.5,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.19
+        ]
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-06",
   "note": "Upload and performance log for the 26.23 Shorts batch. Status is one of: board_ready, rendered, uploaded, dropped. Metrics stay null until filled in from YouTube Studio.",
   "entries": [
     {
@@ -514,6 +514,102 @@
         "likes": null
       },
       "notes": "Data short rendered via scripts/shorts_data_card.py."
+    },
+    {
+      "board": "boards/draven-big-shot-2623.zh-TW.json",
+      "locale": "zh-TW",
+      "game_id": "469375950",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "46-kill / 6,708-crit Big Shot Draven Shorts (zh-TW); ready to render on Mac mini."
+    },
+    {
+      "board": "boards/draven-big-shot-2623.en.json",
+      "locale": "en",
+      "game_id": "469375950",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "46-kill / 6,708-crit Big Shot Draven Shorts (en); ready to render on Mac mini."
+    },
+    {
+      "board": "boards/draven-big-shot-2623.ko.json",
+      "locale": "ko",
+      "game_id": "469375950",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "46-kill / 6,708-crit Big Shot Draven Shorts (ko); ready to render on Mac mini."
+    },
+    {
+      "board": "boards/draven-big-shot-2623-long.zh-TW.json",
+      "locale": "zh-TW",
+      "game_id": "469375950",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "46-kill / 6,708-crit Big Shot Draven Long (zh-TW); ready to render on Mac mini."
+    },
+    {
+      "board": "boards/draven-big-shot-2623-long.en.json",
+      "locale": "en",
+      "game_id": "469375950",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "46-kill / 6,708-crit Big Shot Draven Long (en); ready to render on Mac mini."
+    },
+    {
+      "board": "boards/draven-big-shot-2623-long.ko.json",
+      "locale": "ko",
+      "game_id": "469375950",
+      "status": "board_ready",
+      "channel": null,
+      "uploaded_at": null,
+      "url": null,
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "46-kill / 6,708-crit Big Shot Draven Long (ko); ready to render on Mac mini."
     }
   ]
 }

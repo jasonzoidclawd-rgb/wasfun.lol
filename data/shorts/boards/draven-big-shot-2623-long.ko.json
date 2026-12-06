@@ -1,0 +1,258 @@
+{
+  "voice": "ko-KR-InJoonNeural",
+  "rate": "+12%",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "clip_starts": {
+    "draven-t74-91/16-23_TW2-469375950_01.webm": 74.0,
+    "draven-t256-286/16-23_TW2-469375950_01.webm": 256.0,
+    "draven-t590-613/16-23_TW2-469375950_01.webm": 590.0,
+    "draven-t925-941/16-23_TW2-469375950_01.webm": 925.0,
+    "draven-t1580-1596/16-23_TW2-469375950_01.webm": 1580.0,
+    "draven-t1623-1645/16-23_TW2-469375950_01.webm": 1623.0
+  },
+  "kills": {
+    "claim": "dr46-kills",
+    "times": [
+      81.321,
+      83.425,
+      597.383,
+      602.682,
+      604.454,
+      932.032,
+      932.165,
+      932.9,
+      1587.221,
+      1587.489,
+      1587.622,
+      1630.276,
+      1630.309,
+      1630.343,
+      1637.357
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
+      "from": 5.0,
+      "seconds": 5.5,
+      "say": "0.07초 만에 세 명이 동시에 증발합니다. 46킬, 최대 치명타 6,708 드레이븐 풀경기입니다 [[c:dr46-kills]] [[c:dr46-game]]",
+      "sub": "*0.07초 3명 동시 삭제*! 46킬, 최대 치명타 *6,708* [[c:dr46-kills]] [[c:dr46-game]]",
+      "sticker": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/uts/summoneremotes/events/aprilfools/em_event_aprilfools_dravenhead_inventory.png",
+        "at": 0.3
+      }
+    },
+    {
+      "kind": "title",
+      "clip": "draven-t74-91/16-23_TW2-469375950_01.webm",
+      "from": 0.0,
+      "seconds": 3.5,
+      "title": "46킬 묵직한 한 방 드레이븐 | 26.23 [[c:dr46-game]]",
+      "sub": "27분 23초 | 챔피언 피해량 146,608 | 더블 12, 트리플 4, 쿼드라 1 [[c:dr46-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t74-91/16-23_TW2-469375950_01.webm",
+      "from": 0.0,
+      "seconds": 8.0,
+      "say": "경기 시작 1분 21초 만에 더블킬로 출발합니다. 5개 증강 중 먼저 보석 팔찌로 스킬 치명타 45%를 챙기고, 이빨 요정으로 관통력을 쌓습니다 [[c:dr46-kills]] [[c:dr46-tooltip-ko]]",
+      "sub": "1분 21초 *더블킬*: *보석 팔찌* + *이빨 요정* [[c:dr46-kills]] [[c:dr46-tooltip-ko]]",
+      "panel": {
+        "title": "핵심 증강 (1/2) [[c:dr46-augments]]",
+        "at": 1.0,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_gold.png",
+            "name": "보석 팔찌",
+            "text": "지정 스킬 치명타 +45% 피해, 치명타 확률 +25% [[c:dr46-tooltip-ko]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/questburstingteeth_large.png",
+            "name": "이빨 요정",
+            "text": "2.5초 내 25% 피해 시 이빨 획득 (개당 관통력 +3) [[c:dr46-tooltip-ko]]"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t74-91/16-23_TW2-469375950_01.webm",
+      "from": 8.0,
+      "seconds": 8.9,
+      "zoom": {
+        "at": 1.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.19
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t256-286/16-23_TW2-469375950_01.webm",
+      "from": 0.0,
+      "seconds": 14.0,
+      "say": "4분 중반부터 스노우볼이 굴러갑니다. 프리즘 묵직한 한 방이 공속의 75%를 치명타 피해로 바꾸고, 붐 앤 베이스와 비전 원칙으로 궁극기 회전까지 붙습니다 [[c:dr46-augments]] [[c:dr46-tooltip-ko]]",
+      "sub": "*묵직한 한 방* + *붐 앤 베이스* + *비전 원칙* [[c:dr46-augments]] [[c:dr46-tooltip-ko]]",
+      "panel": {
+        "title": "핵심 증강 (2/2) [[c:dr46-augments]]",
+        "at": 0.8,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/bigshot_large.png",
+            "name": "묵직한 한 방",
+            "text": "치명타 피해 35%, 추가 공격력 25%, 공속 75% 전환 [[c:dr46-tooltip-ko]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/theboomandthebass_large.png",
+            "name": "붐 앤 베이스",
+            "text": "스킬 후 다음 기본 공격 강화 + 적중 마법 피해"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/arcaneaxiom_large.png",
+            "name": "비전 원칙",
+            "text": "피해 후 3초 내 처치 시 궁극기 쿨 15~30% 반환 [[c:dr46-tooltip-ko]]"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t256-286/16-23_TW2-469375950_01.webm",
+      "from": 14.0,
+      "seconds": 15.9,
+      "say": "총 물리 피해량이 473,220까지 치솟아 2위와 3배 차이를 냅니다 [[c:dr46-game]]",
+      "sub": "총 물리 피해량 *473,220* (2위 대비 3.0배) [[c:dr46-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t590-613/16-23_TW2-469375950_01.webm",
+      "from": 0.0,
+      "seconds": 11.0,
+      "say": "10분 교전, 끝까지 추격해 첫 번째 트리플킬을 만듭니다 [[c:dr46-kills]]",
+      "sub": "10분: *첫 번째 트리플킬* [[c:dr46-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t590-613/16-23_TW2-469375950_01.webm",
+      "from": 11.0,
+      "seconds": 12.0,
+      "zoom": {
+        "at": 3.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.19
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t925-941/16-23_TW2-469375950_01.webm",
+      "from": 0.0,
+      "seconds": 7.0,
+      "say": "15분 32초에는 0.87초 만에 세 명을 순식간에 정리합니다 [[c:dr46-kills]]",
+      "sub": "15분 32초: *0.87초 트리플킬* [[c:dr46-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t925-941/16-23_TW2-469375950_01.webm",
+      "from": 7.0,
+      "seconds": 8.9,
+      "zoom": {
+        "at": 1.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.19
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1580-1596/16-23_TW2-469375950_01.webm",
+      "from": 0.0,
+      "seconds": 8.0,
+      "say": "26분 반 풀템 완성 후 0.40초 트리플킬. 원칙의 원형낫, 징수의 총, 오만, 무한의 대검, 윤 탈 조합입니다 [[c:dr46-kills]] [[c:dr46-build]]",
+      "sub": "26분 반: *0.40초 트리플킬* + 풀빌드 [[c:dr46-kills]] [[c:dr46-build]]",
+      "panel": {
+        "title": "최종 빌드 [[c:dr46-build]]",
+        "at": 0.5,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6696_axiomarc.png",
+            "name": "원칙의 원형낫",
+            "text": "물리 관통력 + 처치 시 궁극기 쿨 반환"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6676_marksman_t3_thecollector.png",
+            "name": "징수의 총",
+            "text": "치명타 + 관통력 + 체력 5% 미만 처형 [[c:dr46-build]]"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6697_hubris.png",
+            "name": "오만",
+            "text": "처치 관여 시 추가 공격력 중첩"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3031_marksman_t3_infinityedge.png",
+            "name": "무한의 대검",
+            "text": "치명타 피해량 극대화"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1580-1596/16-23_TW2-469375950_01.webm",
+      "from": 8.0,
+      "seconds": 7.9,
+      "zoom": {
+        "at": 1.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.19
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
+      "from": 0.0,
+      "seconds": 10.0,
+      "say": "마지막 한타, 0.07초 만에 세 명이 동시에 쓰러지며 단일 스킬 최고 피해 8,238을 찍습니다 [[c:dr46-kills]] [[c:dr46-game]]",
+      "sub": "마무리: *0.07초 3명 동시 삭제* (최고 스킬 피해 8,238) [[c:dr46-kills]] [[c:dr46-game]]",
+      "zoom": {
+        "at": 7.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.19
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
+      "from": 10.0,
+      "seconds": 11.9,
+      "say": "쿼드라킬 후 바로 넥서스 파괴! 46킬 146,608 피해량. 이 5개 증강 중 가장 사기라고 보는 건 뭔가요? [[c:dr46-game]]",
+      "sub": "*쿼드라킬 + 넥서스 파괴*! 46킬, 댓글로 의견 남겨주세요 [[c:dr46-game]]",
+      "zoom": {
+        "at": 4.5,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.19
+        ]
+      }
+    }
+  ]
+}
