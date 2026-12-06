@@ -152,7 +152,7 @@ jobs:
   # unfinished CI waits instead of going live.
   record-green:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [test-and-lint, python-pipeline-tests]
+    needs: [test-and-lint, python-pipeline-tests, paused-pipeline-tests]
     runs-on: [self-hosted, macOS, wasfun-ci]
 
     steps:
