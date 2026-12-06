@@ -3720,6 +3720,537 @@
           "50 là con số cố định: không có nhiệm vụ, cộng dồn hay điều kiện."
         ]
       }
+    },
+    "still-here": {
+      "source": "35e629553933f7d5",
+      "basis": [
+        {
+          "riot": {
+            "values:ASPerMissingPercentHP": 0.02
+          },
+          "tooltip": [
+            "for each 1% of missing"
+          ],
+          "wiki": [
+            "0% – 200% (based on your missing health) bonus attack speed"
+          ]
+        },
+        {
+          "riot": {
+            "values:OmnivampPerMissingPercentHP": 0.0035
+          },
+          "tooltip": [
+            "for each 1% of missing"
+          ],
+          "wiki": [
+            "0% – 35% (based on your missing health) life steal"
+          ]
+        },
+        {
+          "riot": {
+            "values:ASPerMissingPercentHP": 0.02,
+            "values:OmnivampPerMissingPercentHP": 0.0035
+          },
+          "wiki": [
+            "0% – 200% (based on your missing health) bonus attack speed and 0% – 35% (based on your missing health) life steal"
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "You gain 2% bonus attack speed for each percent of missing health, scaling up to 200%.",
+          "Your missing health also grants life steal, scaling up to 35% as your health drops.",
+          "With half your health missing, you already have 100% bonus attack speed and 17.5% life steal, so fighting while low on health gives larger bonuses."
+        ],
+        "zh-TW": [
+          "每損失百分之一生命，你獲得 2% 額外攻速，最高可達 200%。",
+          "已損失生命同時會提供普攻吸血，隨著生命降低最高可達 35%。",
+          "當你損失一半生命時，就已有 100% 額外攻速與 17.5% 普攻吸血，低生命作戰能獲得更高加成。"
+        ],
+        "zh-CN": [
+          "每损失百分之一生命值，你获得 2% 额外攻击速度，最高可达 200%。",
+          "已损失生命值同时会提供生命偷取，随着生命值降低最高可达 35%。",
+          "当你损失一半生命值时，就已有 100% 额外攻击速度和 17.5% 生命偷取，低生命值作战能获得更高加成。"
+        ],
+        "ja": [
+          "減少体力の割合に応じてパーセントごとに増加攻撃速度を2%獲得し、最大200%まで伸びる。",
+          "減少体力に応じてライフスティールも得られ、体力が減るほど最大35%まで上がる。",
+          "体力を半分失った時点で増加攻撃速度100%とライフスティール17.5%になるため、体力が低い状態で戦うほど恩恵が大きい。"
+        ],
+        "ko": [
+          "잃은 체력의 퍼센트마다 추가 공격 속도가 2% 오르며, 최대 200%까지 증가합니다.",
+          "잃은 체력에 비례해 생명력 흡수도 얻으며, 체력이 줄어들수록 최대 35%까지 오릅니다.",
+          "체력을 절반 잃으면 이미 추가 공격 속도 100%와 생명력 흡수 17.5%를 얻으므로 체력이 낮을 때 싸울수록 보너스가 커집니다."
+        ],
+        "es": [
+          "Obtienes un 2% de Velocidad de Ataque adicional por cada porcentaje de vida faltante, hasta un 200%.",
+          "Tu vida faltante también te otorga Robo de Vida, que aumenta hasta un 35% conforme baja tu vida.",
+          "Cuando te falta la mitad de tu vida, ya tienes un 100% de Velocidad de Ataque adicional y un 17.5% de Robo de Vida, así que pelear con poca vida da mayores bonificaciones."
+        ],
+        "pt-BR": [
+          "Você recebe 2% de Velocidade de Ataque adicional para cada ponto percentual de Vida perdida, chegando até 200%.",
+          "Sua Vida perdida também concede Roubo de Vida, aumentando até 35% conforme sua Vida cai.",
+          "Ao perder metade da sua Vida, você já tem 100% de Velocidade de Ataque adicional e 17,5% de Roubo de Vida, então lutar com pouca Vida rende bônus maiores."
+        ],
+        "de": [
+          "Du erhältst für jeden fehlenden Prozentpunkt Leben 2 % zusätzliches Angriffstempo, bis zu 200 %.",
+          "Dein fehlendes Leben gewährt außerdem Lebensraub, der mit sinkendem Leben auf bis zu 35 % ansteigt.",
+          "Wenn dir die Hälfte deines Lebens fehlt, hast du bereits 100 % zusätzliches Angriffstempo und 17,5 % Lebensraub, sodass Kämpfe mit wenig Leben höhere Boni bringen."
+        ],
+        "fr": [
+          "Vous gagnez 2% de vitesse d'attaque bonus pour chaque pourcent de PV manquants, jusqu'à 200%.",
+          "Vos PV manquants octroient aussi du vol de vie, augmentant jusqu'à 35% à mesure que vos PV baissent.",
+          "Lorsqu'il vous manque la moitié de vos PV, vous disposez déjà de 100% de vitesse d'attaque bonus et de 17,5% de vol de vie, donc combattre avec peu de PV offre de plus gros bonus."
+        ],
+        "ru": [
+          "Вы получаете 2% дополнительной скорости атаки за каждый процент недостающего здоровья, вплоть до 200%.",
+          "Недостающее здоровье также дает вампиризм, который растет до 35% по мере потери здоровья.",
+          "При потере половины здоровья у вас уже есть 100% дополнительной скорости атаки и 17,5% вампиризма, поэтому бой с малым запасом здоровья дает более крупные бонусы."
+        ],
+        "vi": [
+          "Bạn nhận 2% Tốc Độ Đánh cộng thêm cho mỗi phần trăm Máu đã mất, tối đa 200%.",
+          "Lượng Máu đã mất cũng cho thêm Hút Máu, tăng dần lên tối đa 35% khi Máu giảm.",
+          "Khi mất một nửa Máu, bạn đã có 100% Tốc Độ Đánh cộng thêm và 17,5% Hút Máu, nên giao tranh lúc thấp Máu sẽ nhận lượng tăng lớn hơn."
+        ],
+        "tr": [
+          "Eksik canının her yüzdesi için %2 ilave saldırı hızı kazanırsın ve bu oran %200 değerine kadar çıkar.",
+          "Eksik canın ayrıca can çalma kazandırır ve canın azaldıkça %35 değerine kadar artar.",
+          "Canının yarısı eksikken bile %100 ilave saldırı hızı ve %17,5 can çalma elde edersin; bu yüzden düşük canla savaşmak daha büyük ilaveler sağlar."
+        ],
+        "pl": [
+          "Zyskujesz 2% dodatkowej prędkości ataku za każdy procent brakującego zdrowia, maksymalnie do 200%.",
+          "Brakujące zdrowie zapewnia też kradzież życia, rosnącą aż do 35% wraz ze spadkiem zdrowia.",
+          "Przy utracie połowy zdrowia masz już 100% dodatkowej prędkości ataku i 17,5% kradzieży życia, więc walka z niskim zdrowiem daje większe premie."
+        ]
+      }
+    },
+    "heavy-is-the-crown": {
+      "source": "f318dbeec41e1ff1",
+      "basis": [
+        {
+          "riot": {
+            "values:InitialFlatAD": 10.0,
+            "values:InitialFlatAP": 25.0,
+            "values:InitialStatIncrease": 0.1
+          },
+          "wiki": [
+            "you gain 10 bonus attack damage and 25 ability power, and your bonus attack damage, ability power, and total attack speed are increased by 10%"
+          ]
+        },
+        {
+          "riot": {
+            "values:InitialMSDecrease": -0.05,
+            "values:CombatSecondsUntilSlow": 1.5,
+            "values:CombatDuration": 7.0
+          },
+          "wiki": [
+            "Your total movement speed is now reduced by 5% after 1.5 seconds of entering combat",
+            "The movement speed reduction is removed after 7 seconds of being out of combat"
+          ]
+        },
+        {
+          "riot": {
+            "values:StatIncreasePercentPerTakedown": 0.05,
+            "values:MSDecreasePerTakedown": -0.025,
+            "values:MaxMSDecrease": -0.5,
+            "values:PercentStackLostOnDeath": 0.5
+          },
+          "tooltip": [
+            "Getting a takedown grants you a stack of Burden",
+            "Lose @PercentStackLostOnDeath*100@% of your stacks on death"
+          ],
+          "wiki": [
+            "For each stack, the bonus attack damage, ability power, and total attack speed are increased by 5%, and the total movement speed reduction is increased by 2.5%. The movement speed reduction is capped at 50%. Lose 50% of stacks on death."
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "You gain 10 bonus attack damage and 25 ability power, plus a 10% increase to your bonus attack damage, ability power, and total attack speed.",
+          "After 1.5 seconds in combat, your total movement speed drops by 5%, and the slowdown clears once you stay out of combat for 7 seconds.",
+          "Each takedown adds a Burden stack for 5% more of those stats and 2.5% more movement speed reduction, capped at 50%, and you lose half your stacks on death."
+        ],
+        "zh-TW": [
+          "你會獲得 10 額外物攻與 25 魔攻，並使額外物攻、魔攻與總攻速提高 10%。",
+          "進入戰鬥 1.5 秒後，你的總跑速降低 5%，脫離戰鬥 7 秒後此減速效果會移除。",
+          "每次參與擊殺都會賦予一層重擔，使上述能力值再提高 5%、跑速降低再增加 2.5%（上限 50%），死亡時失去一半堆層。"
+        ],
+        "zh-CN": [
+          "你会获得 10 额外攻击力和 25 法术强度，并使额外攻击力、法术强度和总攻击速度提高 10%。",
+          "进入战斗 1.5 秒后，你的总移动速度降低 5%，脱离战斗 7 秒后该移速降低效果会被移除。",
+          "每次参与击杀都会获得一层【背负】，使上述属性再提高 5%、移动速度降低再增加 2.5%（上限 50%），阵亡时失去一半层数。"
+        ],
+        "ja": [
+          "増加攻撃力10と魔力25を獲得し、さらに増加攻撃力、魔力、合計攻撃速度が10%増加する。",
+          "戦闘状態に入ってから1.5秒後に合計移動速度が5%減少し、7秒間非戦闘状態を保つとこの減少は解除される。",
+          "キルまたはアシストごとに「重荷」スタックを得て対象ステータスが5%、移動速度の減少が2.5%ずつ増え（最大50%）、倒されるとスタックを半分失う。"
+        ],
+        "ko": [
+          "추가 공격력 10과 주문력 25를 얻으며, 추가 공격력, 주문력, 총 공격 속도가 10% 증가합니다.",
+          "전투 진입 1.5초 후 총 이동 속도가 5% 감소하며, 비전투 상태를 7초 유지하면 감소 효과가 사라집니다.",
+          "처치에 관여할 때마다 부담 중첩이 쌓여 해당 능력치가 5%, 이동 속도 감소가 2.5%씩 늘어나며(최대 50%), 사망 시 중첩의 절반을 잃습니다."
+        ],
+        "es": [
+          "Obtienes 10 de Daño de Ataque adicional y 25 de Poder de Habilidad, además de un 10% más de Daño de Ataque adicional, Poder de Habilidad y Velocidad de Ataque total.",
+          "Tras 1.5 segundos en combate, tu Velocidad de Movimiento total se reduce un 5%, y la reducción desaparece tras 7 segundos fuera de combate.",
+          "Cada derribo añade una acumulación de Congoja con un 5% más de esas estadísticas y un 2.5% más de reducción de Velocidad de Movimiento hasta un límite del 50%, y pierdes la mitad al morir."
+        ],
+        "pt-BR": [
+          "Você recebe 10 de Dano de Ataque adicional e 25 de Poder de Habilidade, além de 10% a mais de Dano de Ataque adicional, Poder de Habilidade e Velocidade de Ataque total.",
+          "Após 1,5 segundo em combate, sua Velocidade de Movimento total cai 5%, e a redução desaparece depois de 7 segundos fora de combate.",
+          "Cada eliminação concede um acúmulo de Fardo com mais 5% nesses atributos e mais 2,5% de redução de Velocidade de Movimento, com limite de 50%, e você perde metade dos acúmulos ao morrer."
+        ],
+        "de": [
+          "Du erhältst 10 zusätzlichen Angriffsschaden und 25 Fähigkeitsstärke sowie 10 % mehr zusätzlichen Angriffsschaden, Fähigkeitsstärke und gesamtes Angriffstempo.",
+          "Nach 1,5 Sekunden im Kampf sinkt dein gesamtes Lauftempo um 5 %, und die Verringerung endet nach 7 Sekunden außerhalb des Kampfes.",
+          "Jede Kill-Beteiligung gewährt eine Steigerung von „Bürde“ für 5 % mehr dieser Werte und 2,5 % mehr Lauftempoverringerung bis maximal 50 %, und beim Tod verlierst du die Hälfte deiner Steigerungen."
+        ],
+        "fr": [
+          "Vous gagnez 10 de dégâts d'attaque bonus et 25 de puissance, plus 10% supplémentaires en dégâts d'attaque bonus, puissance et vitesse d'attaque totale.",
+          "Après 1,5 seconde en combat, votre vitesse de déplacement totale diminue de 5%, et la réduction disparaît après 7 secondes hors combat.",
+          "Chaque élimination ajoute un effet de Fardeau offrant 5% de plus sur ces statistiques et 2,5% de réduction de vitesse de déplacement en plus, plafonnée à 50%, et vous perdez la moitié de vos effets cumulés en cas de mort."
+        ],
+        "ru": [
+          "Вы получаете 10 дополнительной силы атаки и 25 силы умений, а дополнительная сила атаки, сила умений и общая скорость атаки возрастают на 10%.",
+          "Через 1,5 секунды в бою ваша общая скорость передвижения снижается на 5%, а спустя 7 секунд вне боя снижение снимается.",
+          "Каждое участие в убийстве дает заряд Бремени, добавляя по 5% к этим характеристикам и по 2,5% к снижению скорости передвижения вплоть до 50%, а при гибели вы теряете половину зарядов."
+        ],
+        "vi": [
+          "Bạn nhận 10 Sức Mạnh Công Kích cộng thêm và 25 Sức Mạnh Phép Thuật, cùng 10% tăng thêm cho Sức Mạnh Công Kích cộng thêm, Sức Mạnh Phép Thuật và tổng Tốc Độ Đánh.",
+          "Sau 1,5 giây giao tranh, tổng Tốc Độ Di Chuyển của bạn giảm 5%, và hiệu ứng giảm này biến mất khi bạn rời giao tranh đủ 7 giây.",
+          "Mỗi lần tham gia hạ gục thêm một cộng dồn Gánh Nặng, tăng thêm 5% các chỉ số đó và 2,5% giảm Tốc Độ Di Chuyển, tối đa 50%, và bạn mất một nửa số cộng dồn khi hy sinh."
+        ],
+        "tr": [
+          "10 ilave saldırı gücü ve 25 yetenek gücü kazanırsın; ayrıca ilave saldırı gücün, yetenek gücün ve toplam saldırı hızın %10 artar.",
+          "Çatışmaya girdikten 1,5 saniye sonra toplam hareket hızın %5 azalır ve 7 saniye çatışma dışında kalınca bu azalma kalkar.",
+          "Her alt etme, bu nitelikleri %5 ve hareket hızı azalmasını %2,5 daha artıran (en fazla %50) bir Külfet yükü ekler; katledildiğinde yüklerinin yarısını kaybedersin."
+        ],
+        "pl": [
+          "Zyskujesz 10 dodatkowych obrażeń od ataku i 25 mocy umiejętności oraz 10% premii do dodatkowych obrażeń od ataku, mocy umiejętności i całkowitej prędkości ataku.",
+          "Po 1,5 sekundy w walce twoja całkowita prędkość ruchu spada o 5%, a osłabienie znika po 7 sekundach poza walką.",
+          "Każdy udział w zabójstwie daje ładunek Brzemienia z 5% więcej tych statystyk i 2,5% większym zmniejszeniem prędkości ruchu aż do limitu 50%, a po śmierci tracisz połowę ładunków."
+        ]
+      }
+    },
+    "en-passant": {
+      "source": "c05e39524533dc4d",
+      "basis": [
+        {
+          "tooltip": [
+            "Periodically identify <keywordMajor>Vitals</keywordMajor> on enemy champions",
+            "Hitting <keywordMajor>Vitals</keywordMajor> with Attacks or Abilities"
+          ],
+          "wiki": [
+            "Once a target's Vital is consumed, you identify a new Vital on them pointing in a different direction from the previous after 4 seconds"
+          ]
+        },
+        {
+          "riot": {
+            "values:BaseVitalDamage": 0.06,
+            "formulas:VitalHeal.0.StartValue": 50.0,
+            "formulas:VitalHeal.0.EndValue": 200.0,
+            "values:MissingHealthHeal": 0.05,
+            "values:MS": 0.5,
+            "values:MSDuration": 2.0
+          },
+          "wiki": [
+            "dealing bonus true damage equal to 6% (+ 1.5% per En Passant stack) of the target's maximum health, healing you for 50 – 200 (based on level) (+ 5% missing health), and granting you 50% (+ 5% per En Passant stack) bonus movement speed that decays over 2 seconds"
+          ]
+        },
+        {
+          "riot": {
+            "values:StackDamage": 0.015
+          },
+          "tooltip": [
+            "@StackDamage*100@% per stack max Health true damage",
+            "+ 5% per stack Bonus Movement Speed"
+          ],
+          "wiki": [
+            "Consuming a target's Vital also grants you an En Passant stack for 8 seconds, refreshing on subsequent Vital triggers"
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "Enemy champions show Vitals you can hit with basic attacks or abilities, and after one is consumed a new Vital appears in a different direction 4 seconds later.",
+          "Hitting a Vital deals 6% maximum health true damage, heals for 50 to 200 by level plus 5% missing health, and grants 50% movement speed decaying over 2 seconds.",
+          "Each Vital hit grants a stack lasting 8 seconds and refreshing on hits, adding 1.5% maximum health true damage and 5% movement speed to future Vitals."
+        ],
+        "zh-TW": [
+          "敵方英雄會顯示破綻，可用普攻或技能擊中，破綻消耗後 4 秒會在其他方向出現新的破綻。",
+          "擊中破綻可造成目標最大生命 6% 的真實傷害、依等級回復 50 到 200 加上 5% 已損失生命，並獲得於 2 秒內衰減的 50% 跑速。",
+          "每次擊中破綻都會獲得一層持續 8 秒且可重整的層數，使後續破綻額外增加 1.5% 最大生命真實傷害與 5% 跑速。"
+        ],
+        "zh-CN": [
+          "敌方英雄会暴露破绽，可用普攻或技能命中，消耗后 4 秒会在不同方向出现新的破绽。",
+          "命中破绽会造成目标最大生命值 6% 的真实伤害、按等级回复 50 到 200 加上 5% 已损失生命值，并提供在 2 秒内衰减的 50% 移动速度。",
+          "每次命中破绽都会获得一层持续 8 秒且可刷新的层数，使后续破绽额外增加 1.5% 最大生命值真实伤害和 5% 移动速度。"
+        ],
+        "ja": [
+          "敵チャンピオンに急所が表示され、通常攻撃かスキルで突くことができ、消費されてから4秒後に別方向に新しい急所が現れる。",
+          "急所に命中すると対象の最大体力の6%の確定ダメージを与え、レベルに応じて50から200と減少体力の5%を回復し、2秒かけて減衰する50%の移動速度を得る。",
+          "急所を突くたびに8秒間持続し命中ごとに更新されるスタックを得て、以後の急所に最大体力の1.5%の確定ダメージと5%の移動速度が加算される。"
+        ],
+        "ko": [
+          "적 챔피언에게 기본 공격이나 스킬로 타격할 수 있는 급소가 드러나며, 급소가 소모되면 4초 뒤 다른 방향에 새 급소가 나타납니다.",
+          "급소를 타격하면 대상 최대 체력의 6% 고정 피해를 입히고, 레벨에 따라 50에서 200과 잃은 체력의 5%만큼 회복하며, 2초에 걸쳐 줄어드는 이동 속도 50%를 얻습니다.",
+          "급소를 맞힐 때마다 8초 동안 유지되며 재적용되는 중첩을 얻어, 이후 급소에 최대 체력의 1.5% 고정 피해와 5% 이동 속도가 추가됩니다."
+        ],
+        "es": [
+          "Los campeones enemigos muestran puntos vitales que puedes impactar con ataques básicos o habilidades, y tras consumirse uno aparece un nuevo punto vital en distinta dirección 4 segundos después.",
+          "Impactar un punto vital inflige un 6% de la vida máxima como daño verdadero, cura entre 50 y 200 según el nivel más un 5% de vida faltante y otorga un 50% de velocidad de movimiento que decae en 2 segundos.",
+          "Cada punto vital acertado otorga una acumulación durante 8 segundos que se reinicia al golpear, añadiendo un 1.5% de vida máxima como daño verdadero y un 5% de velocidad de movimiento a los siguientes."
+        ],
+        "pt-BR": [
+          "Campeões inimigos mostram Pontos Vitais que você pode atingir com ataques básicos ou habilidades, e depois que um é consumido, um novo Ponto Vital aparece em outra direção 4 segundos depois.",
+          "Atingir um Ponto Vital causa 6% da Vida máxima como Dano Verdadeiro, cura de 50 a 200 por nível mais 5% da Vida perdida e concede 50% de Velocidade de Movimento que decai ao longo de 2 segundos.",
+          "Cada Ponto Vital atingido dá um acúmulo que dura 8 segundos e se renova nos acertos, somando 1,5% da Vida máxima em Dano Verdadeiro e 5% de Velocidade de Movimento aos próximos."
+        ],
+        "de": [
+          "Gegnerische Champions zeigen Schwachpunkte, die du mit normalen Angriffen oder Fähigkeiten treffen kannst, und nachdem einer verbraucht wurde, erscheint 4 Sekunden später ein neuer Schwachpunkt in einer anderen Richtung.",
+          "Ein Treffer auf einen Schwachpunkt verursacht absoluten Schaden in Höhe von 6 % des maximalen Lebens, heilt stufenabhängig um 50 bis 200 plus 5 % des fehlenden Lebens und gibt 50 % Lauftempo, das über 2 Sekunden abklingt.",
+          "Jeder Schwachpunkttreffer gewährt eine Steigerung für 8 Sekunden, die sich bei Treffern erneuert und künftigen Schwachpunkten 1,5 % maximales Leben als absoluten Schaden sowie 5 % Lauftempo hinzufügt."
+        ],
+        "fr": [
+          "Les champions ennemis affichent des points vitaux que vous pouvez toucher avec vos attaques de base ou compétences, et une fois l'un d'eux consommé, un nouveau point vital apparaît dans une autre direction 4 secondes plus tard.",
+          "Toucher un point vital inflige 6% des PV max en dégâts bruts, rend de 50 à 200 PV selon le niveau plus 5% des PV manquants et confère 50% de vitesse de déplacement diminuant en 2 secondes.",
+          "Chaque point vital touché donne un effet cumulé de 8 secondes, rafraîchi à chaque déclenchement, ajoutant 1,5% des PV max en dégâts bruts et 5% de vitesse de déplacement aux suivants."
+        ],
+        "ru": [
+          "У вражеских чемпионов появляются слабые места, по которым можно попасть автоатаками или умениями, а через 4 секунды после поглощения одного из них в другом направлении появляется новое слабое место.",
+          "Попадание по слабому месту наносит 6% максимального запаса здоровья в виде чистого урона, лечит на 50–200 в зависимости от уровня плюс 5% недостающего здоровья и дает 50% скорости передвижения, спадающей за 2 секунды.",
+          "Каждое попадание по слабому месту дает заряд на 8 секунд с обновлением длительности, добавляя 1,5% максимального запаса здоровья чистого урона и 5% скорости передвижения следующим слабым местам."
+        ],
+        "vi": [
+          "Tướng địch sẽ lộ Điểm Yếu để bạn đánh trúng bằng Đòn Đánh hoặc Kỹ Năng, và sau khi một Điểm Yếu bị tiêu hao, một Điểm Yếu mới sẽ xuất hiện ở hướng khác 4 giây sau đó.",
+          "Đánh trúng Điểm Yếu gây 6% Máu tối đa thành sát thương chuẩn, hồi 50 đến 200 theo cấp cộng 5% Máu đã mất và tăng 50% Tốc Độ Di Chuyển giảm dần trong 2 giây.",
+          "Mỗi lần đánh trúng Điểm Yếu cho cộng dồn kéo dài 8 giây và làm mới khi kích hoạt tiếp, cộng thêm 1,5% Máu tối đa sát thương chuẩn và 5% Tốc Độ Di Chuyển cho các Điểm Yếu sau."
+        ],
+        "tr": [
+          "Rakip şampiyonlarda normal saldırılarla veya yeteneklerle isabet ettirebileceğin zayıf noktalar belirir ve biri tüketildikten 4 saniye sonra başka bir yönde yeni bir zayıf nokta çıkar.",
+          "Bir zayıf noktaya isabet ettirmek azami canın %6 kadarına eşdeğer gerçek hasar verir, seviyeye bağlı 50 ila 200 artı eksik canın %5 kadarını yeniler ve 2 saniye boyunca azalan %50 hareket hızı kazandırır.",
+          "Her zayıf nokta isabeti 8 saniye süren ve vurdukça yenilenen bir yük kazandırır; sonraki zayıf noktalara azami canın %1,5 kadarı gerçek hasar ve %5 hareket hızı ekler."
+        ],
+        "pl": [
+          "Wrodzy bohaterowie odsłaniają Wrażliwe Punkty, które możesz trafić atakami podstawowymi lub umiejętnościami, a po zużyciu jednego z nich nowy Wrażliwy Punkt pojawia się w innym kierunku 4 sekundy później.",
+          "Trafienie Wrażliwego Punktu zadaje 6% maksymalnego zdrowia jako obrażenia nieuchronne, leczy o 50 do 200 zależnie od poziomu plus 5% brakującego zdrowia i daje 50% prędkości ruchu zanikającej przez 2 sekundy.",
+          "Każde trafienie Wrażliwego Punktu zapewnia ładunek na 8 sekund odnawiany kolejnymi trafieniami, dodając 1,5% maksymalnego zdrowia jako obrażenia nieuchronne i 5% prędkości ruchu kolejnym trafieniom."
+        ]
+      }
+    },
+    "arcane-axiom": {
+      "source": "83398d60b0bb5a0e",
+      "basis": [
+        {
+          "riot": {
+            "formulas:UltimateRefund.0.StartValue": 0.15,
+            "formulas:UltimateRefund.0.EndValue": 0.3
+          },
+          "wiki": [
+            "refunds 15% – 30% (based on level) of your ultimate ability's total cooldown"
+          ]
+        },
+        {
+          "riot": {
+            "values:ResetWindow": 3.0
+          },
+          "tooltip": [
+            "When a champion that you damaged within @ResetWindow@ seconds dies"
+          ],
+          "wiki": [
+            "within 3 seconds of damaging them"
+          ]
+        },
+        {
+          "tooltip": [
+            "refund @UltimateRefund@ of your Ultimate Ability's total cooldown"
+          ],
+          "wiki": [
+            "of your ultimate ability's total cooldown"
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "Scoring a qualifying takedown refunds 15% to 30% of your ultimate ability's total cooldown, scaling with your level.",
+          "The refund only triggers when an enemy champion dies within 3 seconds of taking damage from you, so keep damaging low-health targets before they fall.",
+          "Because the refund is a share of your ultimate ability's total cooldown, ultimates with longer cooldowns get more seconds back."
+        ],
+        "zh-TW": [
+          "符合條件的參與擊殺會依你的等級返還大絕總冷卻時間的 15% 至 30%。",
+          "唯有敵方英雄在遭受你傷害後的 3 秒內死亡才會觸發返還，因此敵人殘血倒下前要記得持續造成傷害。",
+          "由於返還的是你大絕總冷卻時間的一部分，冷卻時間較長的大絕會返還更多秒數。"
+        ],
+        "zh-CN": [
+          "符合条件的参与击杀会基于你的等级返还终极技能总冷却时间的 15% 至 30%。",
+          "只有敌方英雄在受到你的伤害后 3 秒内阵亡才会触发返还，因此在残血敌人倒下前要及时补上伤害。",
+          "由于返还的是你终极技能总冷却时间的一部分，冷却时间更长的终极技能会返还更多秒数。"
+        ],
+        "ja": [
+          "条件を満たすキルまたはアシストで、レベルに応じてアルティメットスキルの合計クールダウンが15%から30%解消される。",
+          "ダメージを与えてから3秒以内にその敵チャンピオンが倒された場合のみ発動するため、体力の低い敵には倒れる直前までダメージを与え続けよう。",
+          "解消されるのはアルティメットスキルの合計クールダウンの一部であるため、クールダウンが長いアルティメットスキルほど、より多くの秒数が解消される。"
+        ],
+        "ko": [
+          "조건을 충족하는 처치 관여 시 레벨에 따라 궁극기 전체 재사용 대기시간의 15%에서 30%를 돌려받습니다.",
+          "자신이 피해를 입힌 뒤 3초 안에 적 챔피언이 죽어야만 발동하므로, 체력이 낮은 적이 쓰러지기 전에 계속 피해를 입히세요.",
+          "돌려받는 것은 궁극기 전체 재사용 대기시간의 일부이므로, 재사용 대기시간이 더 긴 궁극기일수록 더 많은 초를 돌려받습니다."
+        ],
+        "es": [
+          "Conseguir un derribo válido restaura entre un 15% y un 30% del enfriamiento total de tu habilidad definitiva según tu nivel.",
+          "La restauración solo se activa si el campeón enemigo muere en los 3 segundos posteriores a recibir tu daño, así que sigue dañando a los objetivos con poca vida antes de que caigan.",
+          "Como lo restaurado es una parte del enfriamiento total de tu habilidad definitiva, las habilidades definitivas con enfriamientos más largos recuperan más segundos."
+        ],
+        "pt-BR": [
+          "Conseguir uma eliminação válida restaura de 15% a 30% do Tempo de Recarga total da sua ultimate, escalando com seu nível.",
+          "A restauração só ativa quando o Campeão inimigo é abatido em até 3 segundos após sofrer dano seu, então continue causando dano a alvos com pouca Vida antes que caiam.",
+          "Como o tempo devolvido é uma parte do Tempo de Recarga total da sua ultimate, ultimates com Tempo de Recarga mais longo recebem mais segundos de volta."
+        ],
+        "de": [
+          "Eine gültige Kill-Beteiligung erstattet stufenabhängig 15 % bis 30 % der Gesamtabklingzeit deiner ultimativen Fähigkeit zurück.",
+          "Die Rückerstattung greift nur, wenn ein gegnerischer Champion innerhalb von 3 Sekunden nach deinem Schaden stirbt, also füge angeschlagenen Zielen bis zum Schluss Schaden zu.",
+          "Da die Erstattung ein Teil der Gesamtabklingzeit deiner ultimativen Fähigkeit ist, erhalten ultimative Fähigkeiten mit längeren Abklingzeiten mehr Sekunden zurück."
+        ],
+        "fr": [
+          "Une élimination valide réduit le délai de récupération total de votre compétence ultime de 15% à 30% selon votre niveau.",
+          "La réduction ne se déclenche que si le champion ennemi meurt dans les 3 secondes après que vous l'avez blessé, donc continuez d'infliger des dégâts aux cibles affaiblies avant leur mort.",
+          "Comme la réduction correspond à une part du délai de récupération total de votre compétence ultime, les compétences ultimes dont le délai de récupération est plus long regagnent plus de secondes."
+        ],
+        "ru": [
+          "Подходящее участие в убийстве сокращает общую перезарядку вашего абсолютного умения на 15%–30% в зависимости от уровня.",
+          "Эффект срабатывает только если вражеский чемпион погибает в течение 3 секунд после вашего урона, поэтому продолжайте наносить урон целям с малым здоровьем до их гибели.",
+          "Поскольку возвращается доля общей перезарядки вашего абсолютного умения, абсолютные умения с более долгой перезарядкой получают обратно больше секунд."
+        ],
+        "vi": [
+          "Tham gia hạ gục đủ điều kiện sẽ hồi lại 15% đến 30% tổng thời gian hồi của Chiêu Cuối, tăng theo cấp độ của bạn.",
+          "Hiệu ứng chỉ kích hoạt khi tướng địch bị hạ gục trong vòng 3 giây sau khi chịu sát thương từ bạn, vì vậy hãy liên tục gây sát thương lên mục tiêu thấp Máu trước khi họ ngã xuống.",
+          "Vì lượng hoàn lại là một phần tổng thời gian hồi Chiêu Cuối của bạn, những Chiêu Cuối có thời gian hồi dài hơn sẽ được hoàn lại nhiều giây hơn."
+        ],
+        "tr": [
+          "Koşulu sağlayan bir alt etme, seviyene bağlı olarak ultinin toplam bekleme süresinin %15 ila %30 kadarını iade eder.",
+          "İade yalnızca hasar verdiğin rakip şampiyon 3 saniye içinde katledilirse tetiklenir, bu yüzden canı azalan hedeflere düşmeden önce hasar vermeye devam et.",
+          "İade edilen süre ultinin toplam bekleme süresinin bir kısmı olduğundan bekleme süresi daha uzun olan ultiler daha fazla saniye geri kazanır."
+        ],
+        "pl": [
+          "Kwalifikujący się udział w zabójstwie zwraca od 15% do 30% całkowitego czasu odnowienia twojej superumiejętności zależnie od poziomu.",
+          "Zwrot działa tylko wtedy, gdy wrogi bohater zginie w ciągu 3 sekund od zadania mu obrażeń, więc zadawaj obrażenia osłabionym celom tuż przed ich śmiercią.",
+          "Ponieważ przywracana jest część całkowitego czasu odnowienia twojej superumiejętności, superumiejętności o dłuższym czasie odnowienia odzyskują więcej sekund."
+        ]
+      }
+    },
+    "takeem-down-down-down": {
+      "source": "3abd18a0e0e7cc25",
+      "basis": [
+        {
+          "riot": {
+            "values:Stack_Duration": 5.0,
+            "formulas:{c75ec8fe}.0.StartValue": 5.0,
+            "formulas:{c75ec8fe}.0.EndValue": 30.0,
+            "formulas:{c75ec8fe}.1.Coefficient": 0.35,
+            "formulas:{c75ec8fe}.2.Coefficient": 0.15,
+            "formulas:{c75ec8fe}.RangedMultiplier.Number": 0.5
+          },
+          "wiki": [
+            "Basic attacks on-hit and ability hits against enemy champions apply a stack for 5 seconds, refreshing on subsequent applications",
+            "deal ( 5 – 30 / 2.5 – 15) (based on level) (+ ( 35% / 17.5%) bonus AD) (+ ( 15% / 7.5%) AP) bonus magic damage"
+          ]
+        },
+        {
+          "riot": {
+            "formulas:{25caecdf}.Multiplier.Number": 0.2,
+            "formulas:{c75ec8fe}.0.StartValue": 5.0,
+            "formulas:{c75ec8fe}.0.EndValue": 30.0,
+            "formulas:{c75ec8fe}.1.Coefficient": 0.35,
+            "formulas:{c75ec8fe}.2.Coefficient": 0.15,
+            "formulas:{c75ec8fe}.RangedMultiplier.Number": 0.5
+          },
+          "wiki": [
+            "plus ( 1 – 6 / 0.5 – 3) (based on level) (+ ( 7% / 3.5%) bonus AD) (+ ( 3% / 1.5%) AP) additional magic damage per stack on the target"
+          ]
+        },
+        {
+          "riot": {
+            "values:Stacks_Max": 5.0,
+            "formulas:{0c0f49f5}.0.Number": 0.17,
+            "formulas:{0c0f49f5}.RangedMultiplier.Number": 0.5,
+            "formulas:{c1fb65e1}.0.Number": 0.67,
+            "formulas:{c1fb65e1}.RangedMultiplier.Number": 0.5
+          },
+          "tooltip": [
+            "Damaging an enemy that has @Stacks_Max@ stacks consumes them to deal <magicDamage>@Calc_Damage_Consume@ missing Health magic damage</magicDamage> and <healing>you restore health equal to @Calc_Healing@ of the damage dealt</healing>"
+          ],
+          "wiki": [
+            "The fifth stack against a target consumes them all to deal additional magic damage equal to ( 17% / 8.5%) of the target's missing health and heal you for ( 67% / 33.5%) of the post-mitigation damage dealt"
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "Attacks and abilities apply refreshing 5-second stacks and deal 5 to 30 plus 35% bonus attack damage and 15% ability power as magic damage for melee, halved for ranged.",
+          "Each existing stack adds 1 to 6 plus 7% bonus attack damage and 3% ability power in extra magic damage for melee, halved for ranged.",
+          "At 5 stacks, consuming them deals 17% of the target's missing health as magic damage and heals you for 67% of damage dealt for melee champions; both are halved for ranged."
+        ],
+        "zh-TW": [
+          "普攻和技能會附加持續 5 秒且可重整的層數，近戰英雄會造成 5 至 30 加上 35% 額外物攻與 15% 魔攻的魔法傷害，遠程英雄減半。",
+          "目標身上每層既有層數都會讓近戰英雄額外造成 1 至 6 加上 7% 額外物攻與 3% 魔攻的魔法傷害，遠程英雄減半。",
+          "達 5 層時會消耗所有層數，近戰英雄會造成目標已損失生命 17% 的魔法傷害，並依造成傷害的 67% 回復生命；遠程英雄的兩項效果皆減半。"
+        ],
+        "zh-CN": [
+          "普攻和技能会施加持续 5 秒且可刷新的层数，近战英雄会造成 5 至 30 加上 35% 额外攻击力和 15% 法术强度的魔法伤害，远程英雄减半。",
+          "目标身上每层已有层数都会让近战英雄额外造成 1 至 6 加上 7% 额外攻击力和 3% 法术强度的魔法伤害，远程英雄减半。",
+          "达到 5 层时会消耗所有层数，近战英雄会造成目标已损失生命值 17% 的魔法伤害，并按造成伤害的 67% 回复生命值；远程英雄的两项效果均减半。"
+        ],
+        "ja": [
+          "通常攻撃とスキルが5秒間持続し更新されるスタックを付与し、近接チャンピオンは5から30に増加攻撃力の35%と魔力の15%を加えた魔法ダメージを与え、遠隔は半減する。",
+          "対象に付与済みのスタックごとに、近接チャンピオンは1から6に増加攻撃力の7%と魔力の3%を加えた追加魔法ダメージを与え、遠隔は半減する。",
+          "5スタックに達するとすべて消費し、近接チャンピオンは対象の減少体力の17%の魔法ダメージを与え与ダメージの67%分体力を回復し、遠隔チャンピオンは両方とも半減する。"
+        ],
+        "ko": [
+          "기본 공격과 스킬이 5초간 유지되며 갱신되는 중첩을 쌓고, 근접 챔피언 기준 5에서 30에 추가 공격력의 35%와 주문력의 15%를 더한 마법 피해를 입히며 원거리는 절반입니다.",
+          "대상에 쌓인 중첩마다 근접 챔피언 기준 1에서 6에 추가 공격력의 7%와 주문력의 3%를 더한 추가 마법 피해를 입히며 원거리는 절반입니다.",
+          "5중첩에 도달해 모두 소모하면 근접 챔피언은 대상 잃은 체력의 17% 마법 피해를 입히고 입힌 피해량의 67%만큼 체력을 회복하며, 원거리 챔피언은 둘 다 절반입니다."
+        ],
+        "es": [
+          "Los ataques y habilidades aplican acumulaciones renovables de 5 segundos e infligen de 5 a 30 más un 35% de Daño de Ataque adicional y un 15% de Poder de Habilidad como daño mágico cuerpo a cuerpo, la mitad a distancia.",
+          "Cada acumulación previa añade de 1 a 6 más un 7% de Daño de Ataque adicional y un 3% de Poder de Habilidad en daño mágico cuerpo a cuerpo, la mitad a distancia.",
+          "Con 5 acumulaciones, si eres campeón cuerpo a cuerpo, consumirlas inflige un 17% de la vida faltante del objetivo como daño mágico y te cura un 67% del daño infligido; ambos valores se reducen a la mitad si eres campeón a distancia."
+        ],
+        "pt-BR": [
+          "Ataques e habilidades aplicam acúmulos renováveis de 5 segundos e causam de 5 a 30 mais 35% de Dano de Ataque adicional e 15% de Poder de Habilidade como Dano Mágico para corpo a corpo, reduzido pela metade à distância.",
+          "Cada acúmulo existente soma de 1 a 6 mais 7% de Dano de Ataque adicional e 3% de Poder de Habilidade em Dano Mágico extra para corpo a corpo, reduzido pela metade à distância.",
+          "Com 5 acúmulos, para Campeões corpo a corpo, consumi-los causa 17% da Vida perdida do alvo como Dano Mágico e cura você em 67% do dano causado; ambos os valores são reduzidos pela metade para Campeões à distância."
+        ],
+        "de": [
+          "Angriffe und Fähigkeiten fügen erneuerbare Steigerungen für 5 Sekunden hinzu und verursachen für Nahkämpfer 5 bis 30 plus 35 % zusätzlichen Angriffsschaden und 15 % Fähigkeitsstärke als magischen Schaden, halbiert für Fernkämpfer.",
+          "Jede vorhandene Steigerung fügt für Nahkämpfer 1 bis 6 plus 7 % zusätzlichen Angriffsschaden und 3 % Fähigkeitsstärke als zusätzlichen magischen Schaden hinzu, halbiert für Fernkämpfer.",
+          "Bei 5 Steigerungen werden sie verbraucht, um für Nahkämpfer 17 % des fehlenden Lebens des Ziels als magischen Schaden zu verursachen und dich um 67 % des verursachten Schadens zu heilen; für Fernkämpfer werden beide Werte halbiert."
+        ],
+        "fr": [
+          "Les attaques et compétences appliquent des effets cumulables de 5 secondes rafraîchis à chaque coup et infligent de 5 à 30 plus 35% de dégâts d'attaque bonus et 15% de puissance en dégâts magiques en mêlée, moitié moins à distance.",
+          "Chaque effet déjà présent ajoute de 1 à 6 plus 7% de dégâts d'attaque bonus et 3% de puissance en dégâts magiques supplémentaires en mêlée, moitié moins à distance.",
+          "À 5 effets cumulés, les consommer inflige 17% des PV manquants de la cible en dégâts magiques et vous soigne à hauteur de 67% des dégâts infligés pour les champions de mêlée ; les deux valeurs sont réduites de moitié pour les champions à distance."
+        ],
+        "ru": [
+          "Автоатаки и умения накладывают обновляемые заряды на 5 секунд и наносят в ближнем бою от 5 до 30 плюс 35% дополнительной силы атаки и 15% силы умений в виде магического урона, а в дальнем — вдвое меньше.",
+          "Каждый уже имеющийся заряд добавляет в ближнем бою от 1 до 6 плюс 7% дополнительной силы атаки и 3% силы умений дополнительного магического урона, а в дальнем — вдвое меньше.",
+          "При 5 зарядах их поглощение у чемпионов ближнего боя наносит 17% недостающего здоровья цели магическим уроном и лечит вас на 67% нанесенного урона; у чемпионов дальнего боя оба значения уменьшаются вдвое."
+        ],
+        "vi": [
+          "Đòn Đánh và Kỹ Năng gắn cộng dồn kéo dài 5 giây có thể làm mới; tướng cận chiến gây 5 đến 30 cộng 35% Sức Mạnh Công Kích cộng thêm và 15% Sức Mạnh Phép Thuật thành sát thương phép, còn tướng đánh xa gây một nửa.",
+          "Mỗi cộng dồn sẵn có giúp tướng cận chiến gây thêm 1 đến 6 cùng 7% Sức Mạnh Công Kích cộng thêm và 3% Sức Mạnh Phép Thuật sát thương phép, còn tướng đánh xa gây một nửa.",
+          "Khi đủ 5 cộng dồn, nếu là tướng cận chiến, tiêu hao chúng gây 17% Máu đã mất của mục tiêu thành sát thương phép và hồi cho bạn 67% lượng sát thương gây ra; nếu là tướng đánh xa, cả hai giá trị đều giảm một nửa."
+        ],
+        "tr": [
+          "Saldırılar ve yetenekler 5 saniye süren ve yenilenen yükler uygular; yakın dövüşçüler için 5 ila 30 artı %35 ilave saldırı gücü ve %15 yetenek gücü kadar büyü hasarı verir, menzilliler için yarıya iner.",
+          "Hedefteki her mevcut yük yakın dövüşçüler için 1 ila 6 artı %7 ilave saldırı gücü ve %3 yetenek gücü kadar ilave büyü hasarı ekler, menzilliler için yarıya iner.",
+          "5 yüke ulaşıldığında bunları tüketmek yakın dövüşçüler için hedefin eksik canının %17 kadarı büyü hasarı verir ve verdiğin hasarın %67 kadarı can yeniler; menzilliler için her iki değer de yarıya iner."
+        ],
+        "pl": [
+          "Ataki i umiejętności nakładają odnawiane ładunki na 5 sekund, a bohaterowie walczący w zwarciu zadają od 5 do 30 plus 35% dodatkowych obrażeń od ataku i 15% mocy umiejętności jako obrażenia magiczne, natomiast bohaterowie walczący z dystansu zadają o połowę mniej.",
+          "Każdy istniejący ładunek sprawia, że bohaterowie walczący w zwarciu zadają od 1 do 6 plus 7% dodatkowych obrażeń od ataku i 3% mocy umiejętności dodatkowych obrażeń magicznych, a bohaterowie walczący z dystansu zadają o połowę mniej.",
+          "Przy 5 ładunkach ich zużycie przez bohaterów walczących w zwarciu zadaje 17% brakującego zdrowia celu jako obrażenia magiczne i leczy cię za 67% zadanych obrażeń; u bohaterów walczących z dystansu obie wartości są zmniejszone o połowę."
+        ]
+      }
     }
   }
 }
