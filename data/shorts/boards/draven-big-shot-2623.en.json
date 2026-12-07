@@ -4,8 +4,9 @@
     "46 KILLS | ARAM MAYHEM [[c:dr46-game]]"
   ],
   "game_audio": true,
-  "voice": "en-US-AndrewMultilingualNeural",
-  "rate": "+12%",
+  "voice": "kokoro:af_heart",
+  "rate": "+10%",
+  "caption_width": 40,
   "guide": "/en/augments/big-shot",
   "music": {
     "file": "sounds/riot_music.wav",
@@ -13,8 +14,12 @@
     "under_voice": 0.55
   },
   "clip_starts": {
-    "draven-t1580-1596/16-23_TW2-469375950_01.webm": 1580.0,
-    "draven-t1623-1645/16-23_TW2-469375950_01.webm": 1623.0
+    "tristana-t1582-1590/16-23_TW2-469375950_01.webm": 1582.0,
+    "draven-t1580-1607/16-23_TW2-469375950_01.webm": 1580.0,
+    "draven-t1622-1640/16-23_TW2-469375950_01.webm": 1622.0,
+    "tristana-t1625-1633/16-23_TW2-469375950_01.webm": 1625.0,
+    "gragas-t1632-1640/16-23_TW2-469375950_01.webm": 1632.0,
+    "draven-t1636-1643/16-23_TW2-469375950_01.webm": 1636.0
   },
   "kills": {
     "claim": "dr46-kills",
@@ -31,11 +36,11 @@
   "scenes": [
     {
       "kind": "clip",
-      "clip": "draven-t1580-1596/16-23_TW2-469375950_01.webm",
-      "from": 4.0,
-      "seconds": 4.2,
-      "say": "Three kills in zero point four seconds—and a six thousand seven hundred eight crit. [[c:dr46-kills]] [[c:dr46-game]]",
-      "sub": "*0.4s TRIPLE*! *6,708* LARGEST CRIT [[c:dr46-kills]] [[c:dr46-game]]",
+      "clip": "tristana-t1582-1590/16-23_TW2-469375950_01.webm",
+      "from": 2.2,
+      "seconds": 5.7,
+      "say": "Three kills in zero point four seconds. [[c:dr46-kills]]",
+      "sub": "*3 KILLS* in *0.4s* [[c:dr46-kills]]",
       "sticker": {
         "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/uts/summoneremotes/events/aprilfools/em_event_aprilfools_dravenhead_inventory.png",
         "at": 0.3
@@ -43,17 +48,9 @@
     },
     {
       "kind": "clip",
-      "clip": "draven-t1580-1596/16-23_TW2-469375950_01.webm",
-      "from": 8.2,
-      "seconds": 4.6,
-      "zoom": {
-        "at": 0.5,
-        "scale": 2.0,
-        "focus": [
-          0.5,
-          0.2
-        ]
-      }
+      "clip": "draven-t1580-1607/16-23_TW2-469375950_01.webm",
+      "from": 9.9,
+      "seconds": 2.9
     },
     {
       "kind": "cards",
@@ -62,10 +59,10 @@
       "reveal": 1,
       "cards": [
         {
-          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/questburstingteeth_large.png",
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_gold.png",
           "rarity": "gold",
-          "name": "Tooth Fairy",
-          "text": "25% HP burst in 2.5s drops a tooth: +3 Lethality & +3 Magic Pen each [[c:dr46-tooltip-en]]",
+          "name": "Jeweled Bracelet",
+          "text": "A rolled ability can Crit for 45% increased damage, +25% Crit Chance [[c:dr46-tooltip-en]]",
           "tags": [
             "Damage"
           ]
@@ -80,50 +77,54 @@
           ]
         },
         {
-          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_gold.png",
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/arcaneaxiom_large.png",
           "rarity": "gold",
-          "name": "Jeweled Bracelet",
-          "text": "A rolled ability can Crit for 45% increased damage, +25% Crit Chance [[c:dr46-tooltip-en]]",
+          "name": "Arcane Axiom",
+          "text": "A damaged enemy dies within 3s: refund 15-30% of your Ultimate's cooldown [[c:dr46-axiom]]",
           "tags": [
             "Damage"
           ]
         }
       ],
-      "say": "Big Shot converts seventy-five percent attack speed into crit damage, paired with Jeweled Bracelet so an ability crits for forty-five percent more. [[c:dr46-augments]] [[c:dr46-tooltip-en]]",
-      "sub": "*Big Shot* (75% AS→Crit Dmg) + *Jeweled Bracelet* (+45% Spell Crit) [[c:dr46-augments]] [[c:dr46-tooltip-en]]"
+      "say": "Big Shot turns attack speed into crit damage. Arcane Axiom refunds the ultimate when a hit enemy dies. [[c:dr46-tooltip-en]] [[c:dr46-axiom]]",
+      "sub": "*Big Shot*: AS → Crit Dmg. *Arcane Axiom*: R refund [[c:dr46-tooltip-en]] [[c:dr46-axiom]]"
     },
     {
       "kind": "clip",
-      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
-      "from": 4.0,
-      "seconds": 5.5,
+      "clip": "draven-t1622-1640/16-23_TW2-469375950_01.webm",
+      "from": 5.0,
+      "seconds": 2.4,
       "transition": "whip",
-      "say": "Final push: three enemies deleted in zero point zero seven seconds. [[c:dr46-kills]] [[c:dr46-footage]]",
-      "sub": "*3 KILLS* in *0.07s*! [[c:dr46-kills]] [[c:dr46-footage]]",
+      "say": "Axiom Arc does it too. Watch the axes. [[c:dr46-axiom]]",
+      "sub": "+ *Axiom Arc*: R refund [[c:dr46-axiom]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tristana-t1625-1633/16-23_TW2-469375950_01.webm",
+      "from": 4.4,
+      "seconds": 2.6,
       "zoom": {
-        "at": 3.5,
-        "scale": 2.0,
+        "at": 1.4,
+        "scale": 1.6,
         "focus": [
           0.5,
-          0.2
+          0.25
         ]
       }
     },
     {
       "kind": "clip",
-      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
-      "from": 9.5,
+      "clip": "gragas-t1632-1640/16-23_TW2-469375950_01.webm",
+      "from": 0.0,
       "seconds": 6.5,
-      "say": "Quadra kill to close out forty-six kills and one hundred forty-six thousand champion damage. [[c:dr46-game]]",
-      "sub": "*QUADRA KILL*! *46 KILLS* | *146,608 DMG* [[c:dr46-game]]",
-      "zoom": {
-        "at": 4.5,
-        "scale": 2.0,
-        "focus": [
-          0.5,
-          0.2
-        ]
-      },
+      "say": "Three in zero point zero seven seconds. Then a fourth. [[c:dr46-kills]]",
+      "sub": "*3 KILLS* in *0.07s*, then *QUADRA* [[c:dr46-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1636-1643/16-23_TW2-469375950_01.webm",
+      "from": 2.5,
+      "seconds": 4.35,
       "build": {
         "title": "FINAL BUILD [[c:dr46-build]]",
         "at": 0.4,
@@ -154,16 +155,9 @@
           }
         ]
       },
+      "say": "Forty-six kills, thirty R casts, Nexus down. Big Shot on Draven? [[c:dr46-game]] [[c:dr46-ult]]",
+      "sub": "*46 KILLS*, *30* R casts. *Big Shot* on Draven? [[c:dr46-game]] [[c:dr46-ult]] [[c:dr46-augments]]",
       "transition": "zoom"
-    },
-    {
-      "kind": "clip",
-      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
-      "from": 16.0,
-      "seconds": 5.9,
-      "say": "Straight onto the Nexus. Would you take Big Shot plus Jeweled Bracelet on Draven? [[c:dr46-game]] [[c:dr46-augments]]",
-      "sub": "Nexus down! *Big Shot + Jeweled Bracelet* on Draven? [[c:dr46-game]] [[c:dr46-augments]]",
-      "transition": "whip"
     }
   ]
 }

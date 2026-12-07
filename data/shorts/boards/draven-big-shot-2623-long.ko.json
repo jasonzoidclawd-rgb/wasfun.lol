@@ -6,13 +6,27 @@
     "volume": 0.3,
     "under_voice": 0.55
   },
+  "game_audio": true,
   "clip_starts": {
+    "draven-t1636-1643/16-23_TW2-469375950_01.webm": 1636.0,
     "draven-t74-91/16-23_TW2-469375950_01.webm": 74.0,
-    "draven-t256-286/16-23_TW2-469375950_01.webm": 256.0,
     "draven-t590-613/16-23_TW2-469375950_01.webm": 590.0,
-    "draven-t925-941/16-23_TW2-469375950_01.webm": 925.0,
-    "draven-t1580-1596/16-23_TW2-469375950_01.webm": 1580.0,
-    "draven-t1623-1645/16-23_TW2-469375950_01.webm": 1623.0
+    "tristana-t766-774/16-23_TW2-469375950_01.webm": 766.0,
+    "tristana-t854-862/16-23_TW2-469375950_01.webm": 854.0,
+    "draven-t924-941/16-23_TW2-469375950_01.webm": 924.0,
+    "aurelionsol-t976-984/16-23_TW2-469375950_01.webm": 976.0,
+    "zyra-t1403-1411/16-23_TW2-469375950_01-salvaged.webm": 1403.0,
+    "draven-t1402-1420/16-23_TW2-469375950_01.webm": 1402.0,
+    "gragas-t1411-1418/16-23_TW2-469375950_01.webm": 1411.0,
+    "draven-t1492-1517/16-23_TW2-469375950_01.webm": 1492.0,
+    "tristana-t1493-1501/16-23_TW2-469375950_01.webm": 1493.0,
+    "shaco-t1494-1502/16-23_TW2-469375950_01.webm": 1494.0,
+    "aurelionsol-t1506-1513/16-23_TW2-469375950_01.webm": 1506.0,
+    "tristana-t1582-1590/16-23_TW2-469375950_01.webm": 1582.0,
+    "draven-t1580-1607/16-23_TW2-469375950_01.webm": 1580.0,
+    "draven-t1622-1640/16-23_TW2-469375950_01.webm": 1622.0,
+    "tristana-t1625-1633/16-23_TW2-469375950_01.webm": 1625.0,
+    "gragas-t1632-1640/16-23_TW2-469375950_01.webm": 1632.0
   },
   "kills": {
     "claim": "dr46-kills",
@@ -22,12 +36,21 @@
       597.383,
       602.682,
       604.454,
+      771.1,
+      858.78,
       932.032,
       932.165,
       932.9,
+      980.66,
+      1407.76,
+      1415.4,
+      1498.42,
+      1499.49,
+      1510.57,
       1587.221,
       1587.489,
       1587.622,
+      1601.12,
       1630.276,
       1630.309,
       1630.343,
@@ -37,11 +60,11 @@
   "scenes": [
     {
       "kind": "clip",
-      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
-      "from": 5.0,
-      "seconds": 5.5,
-      "say": "0.07초 만에 세 명이 동시에 증발합니다. 46킬, 최대 치명타 6,708 드레이븐 풀경기입니다 [[c:dr46-kills]] [[c:dr46-game]]",
-      "sub": "*0.07초 3명 동시 삭제*! 46킬, 최대 치명타 *6,708* [[c:dr46-kills]] [[c:dr46-game]]",
+      "clip": "draven-t1636-1643/16-23_TW2-469375950_01.webm",
+      "from": 3.0,
+      "seconds": 3.85,
+      "say": "46킬, 첫 더블킬부터 넥서스까지 [[c:dr46-game]]",
+      "sub": "*46킬*, 넥서스 파괴 [[c:dr46-game]]",
       "sticker": {
         "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/uts/summoneremotes/events/aprilfools/em_event_aprilfools_dravenhead_inventory.png",
         "at": 0.3
@@ -58,13 +81,13 @@
     {
       "kind": "clip",
       "clip": "draven-t74-91/16-23_TW2-469375950_01.webm",
-      "from": 0.0,
-      "seconds": 8.0,
-      "say": "경기 시작 1분 21초 만에 더블킬로 출발합니다. 5개 증강 중 먼저 보석 팔찌로 스킬 치명타 45%를 챙기고, 이빨 요정으로 관통력을 쌓습니다 [[c:dr46-kills]] [[c:dr46-tooltip-ko]]",
-      "sub": "1분 21초 *더블킬*: *보석 팔찌* + *이빨 요정* [[c:dr46-kills]] [[c:dr46-tooltip-ko]]",
+      "from": 3.5,
+      "seconds": 6.0,
+      "say": "초반 더블킬. 보석 팔찌로 스킬이 치명타를 띄우고, 이빨 요정이 관통력을 쌓습니다 [[c:dr46-tooltip-ko]]",
+      "sub": "1:21 *더블킬* [[c:dr46-kills]]",
       "panel": {
         "title": "핵심 증강 (1/2) [[c:dr46-augments]]",
-        "at": 1.0,
+        "at": 0.8,
         "items": [
           {
             "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_gold.png",
@@ -82,10 +105,10 @@
     {
       "kind": "clip",
       "clip": "draven-t74-91/16-23_TW2-469375950_01.webm",
-      "from": 8.0,
-      "seconds": 8.9,
+      "from": 9.5,
+      "seconds": 8.0,
       "zoom": {
-        "at": 1.0,
+        "at": 0.5,
         "scale": 1.8,
         "focus": [
           0.5,
@@ -95,11 +118,11 @@
     },
     {
       "kind": "clip",
-      "clip": "draven-t256-286/16-23_TW2-469375950_01.webm",
-      "from": 0.0,
-      "seconds": 14.0,
-      "say": "4분 중반부터 스노우볼이 굴러갑니다. 프리즘 묵직한 한 방이 공속의 75%를 치명타 피해로 바꾸고, 붐 앤 베이스와 비전 원칙으로 궁극기 회전까지 붙습니다 [[c:dr46-augments]] [[c:dr46-tooltip-ko]]",
-      "sub": "*묵직한 한 방* + *붐 앤 베이스* + *비전 원칙* [[c:dr46-augments]] [[c:dr46-tooltip-ko]]",
+      "clip": "draven-t590-613/16-23_TW2-469375950_01.webm",
+      "from": 4.0,
+      "seconds": 8.0,
+      "say": "10분, 묵직한 한 방, 붐 앤 베이스, 비전 원칙. 첫 트리플킬 [[c:dr46-augments]] [[c:dr46-kills]]",
+      "sub": "9:57 *첫 트리플킬* [[c:dr46-kills]]",
       "panel": {
         "title": "핵심 증강 (2/2) [[c:dr46-augments]]",
         "at": 0.8,
@@ -124,27 +147,11 @@
     },
     {
       "kind": "clip",
-      "clip": "draven-t256-286/16-23_TW2-469375950_01.webm",
-      "from": 14.0,
-      "seconds": 15.9,
-      "say": "총 물리 피해량이 473,220까지 치솟아 2위와 3배 차이를 냅니다 [[c:dr46-game]]",
-      "sub": "총 물리 피해량 *473,220* (2위 대비 3.0배) [[c:dr46-game]]"
-    },
-    {
-      "kind": "clip",
       "clip": "draven-t590-613/16-23_TW2-469375950_01.webm",
-      "from": 0.0,
+      "from": 12.0,
       "seconds": 11.0,
-      "say": "10분 교전, 끝까지 추격해 첫 번째 트리플킬을 만듭니다 [[c:dr46-kills]]",
-      "sub": "10분: *첫 번째 트리플킬* [[c:dr46-kills]]"
-    },
-    {
-      "kind": "clip",
-      "clip": "draven-t590-613/16-23_TW2-469375950_01.webm",
-      "from": 11.0,
-      "seconds": 12.0,
       "zoom": {
-        "at": 3.0,
+        "at": 4.0,
         "scale": 1.8,
         "focus": [
           0.5,
@@ -154,19 +161,28 @@
     },
     {
       "kind": "clip",
-      "clip": "draven-t925-941/16-23_TW2-469375950_01.webm",
-      "from": 0.0,
-      "seconds": 7.0,
-      "say": "15분 32초에는 0.87초 만에 세 명을 순식간에 정리합니다 [[c:dr46-kills]]",
-      "sub": "15분 32초: *0.87초 트리플킬* [[c:dr46-kills]]"
+      "clip": "tristana-t766-774/16-23_TW2-469375950_01.webm",
+      "from": 0.5,
+      "seconds": 7.5,
+      "say": "이제 궁극기. 도끼가 날아오는 걸 보세요 [[c:dr46-footage]]",
+      "sub": "12:51 *궁* 적중 [[c:dr46-kills]] [[c:dr46-footage]]"
     },
     {
       "kind": "clip",
-      "clip": "draven-t925-941/16-23_TW2-469375950_01.webm",
-      "from": 7.0,
-      "seconds": 8.9,
+      "clip": "tristana-t854-862/16-23_TW2-469375950_01.webm",
+      "from": 0.5,
+      "seconds": 7.5,
+      "sub": "14:18 *궁* 적중 [[c:dr46-kills]] [[c:dr46-footage]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t924-941/16-23_TW2-469375950_01.webm",
+      "from": 4.0,
+      "seconds": 13.0,
+      "say": "15분 32초, 0.87초 만에 트리플킬 [[c:dr46-kills]]",
+      "sub": "15:32 *0.87초 트리플킬* [[c:dr46-kills]]",
       "zoom": {
-        "at": 1.0,
+        "at": 6.5,
         "scale": 1.8,
         "focus": [
           0.5,
@@ -176,14 +192,94 @@
     },
     {
       "kind": "clip",
-      "clip": "draven-t1580-1596/16-23_TW2-469375950_01.webm",
-      "from": 0.0,
+      "clip": "aurelionsol-t976-984/16-23_TW2-469375950_01.webm",
+      "from": 0.5,
+      "seconds": 7.4,
+      "sub": "16:20 *궁* 적중 [[c:dr46-kills]] [[c:dr46-footage]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "zyra-t1403-1411/16-23_TW2-469375950_01-salvaged.webm",
+      "from": 1.0,
+      "seconds": 6.0,
+      "say": "23분, 두 킬 모두 궁극기 [[c:dr46-kills]] [[c:dr46-footage]]",
+      "sub": "23:27 *궁 더블킬* [[c:dr46-kills]] [[c:dr46-footage]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1402-1420/16-23_TW2-469375950_01.webm",
+      "from": 8.0,
+      "seconds": 2.0
+    },
+    {
+      "kind": "clip",
+      "clip": "gragas-t1411-1418/16-23_TW2-469375950_01.webm",
+      "from": 1.0,
+      "seconds": 5.5
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1402-1420/16-23_TW2-469375950_01.webm",
+      "from": 15.5,
+      "seconds": 3.0
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1492-1517/16-23_TW2-469375950_01.webm",
+      "from": 2.0,
+      "seconds": 3.0,
+      "say": "또 한 번 더블킬 [[c:dr46-kills]]",
+      "sub": "24:58 *더블킬* [[c:dr46-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tristana-t1493-1501/16-23_TW2-469375950_01.webm",
+      "from": 4.0,
+      "seconds": 2.0
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-t1494-1502/16-23_TW2-469375950_01.webm",
+      "from": 5.0,
+      "seconds": 2.0
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1492-1517/16-23_TW2-469375950_01.webm",
+      "from": 9.0,
+      "seconds": 7.0
+    },
+    {
+      "kind": "clip",
+      "clip": "aurelionsol-t1506-1513/16-23_TW2-469375950_01.webm",
+      "from": 2.0,
+      "seconds": 4.5,
+      "sub": "25:10 *궁* 적중 [[c:dr46-kills]] [[c:dr46-footage]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1492-1517/16-23_TW2-469375950_01.webm",
+      "from": 20.5,
+      "seconds": 4.4
+    },
+    {
+      "kind": "clip",
+      "clip": "tristana-t1582-1590/16-23_TW2-469375950_01.webm",
+      "from": 2.2,
+      "seconds": 5.7,
+      "say": "0.4초 만에 트리플킬 [[c:dr46-kills]]",
+      "sub": "26:27 *0.4초 트리플킬* [[c:dr46-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1580-1607/16-23_TW2-469375950_01.webm",
+      "from": 9.9,
       "seconds": 8.0,
-      "say": "26분 반 풀템 완성 후 0.40초 트리플킬. 원칙의 원형낫, 징수의 총, 오만, 무한의 대검, 윤 탈 조합입니다 [[c:dr46-kills]] [[c:dr46-build]]",
-      "sub": "26분 반: *0.40초 트리플킬* + 풀빌드 [[c:dr46-kills]] [[c:dr46-build]]",
+      "say": "완성 빌드: 원칙의 원형낫, 징수의 총, 오만, 무한의 대검, 윤 탈. 원형낫도 궁극기를 돌려줍니다 [[c:dr46-build]] [[c:dr46-axiom]]",
+      "sub": "*원칙의 원형낫* + *비전 원칙*: 궁 반환 [[c:dr46-build]] [[c:dr46-axiom]]",
       "panel": {
         "title": "최종 빌드 [[c:dr46-build]]",
-        "at": 0.5,
+        "at": 0.8,
         "items": [
           {
             "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6696_axiomarc.png",
@@ -210,49 +306,47 @@
     },
     {
       "kind": "clip",
-      "clip": "draven-t1580-1596/16-23_TW2-469375950_01.webm",
-      "from": 8.0,
-      "seconds": 7.9,
+      "clip": "draven-t1580-1607/16-23_TW2-469375950_01.webm",
+      "from": 17.9,
+      "seconds": 9.0
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1622-1640/16-23_TW2-469375950_01.webm",
+      "from": 5.0,
+      "seconds": 2.4,
+      "say": "마지막 한타 [[c:dr46-kills]]",
+      "sub": "27:10 [[c:dr46-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tristana-t1625-1633/16-23_TW2-469375950_01.webm",
+      "from": 4.4,
+      "seconds": 2.6,
       "zoom": {
-        "at": 1.0,
-        "scale": 1.8,
+        "at": 1.4,
+        "scale": 1.6,
         "focus": [
           0.5,
-          0.19
+          0.25
         ]
       }
     },
     {
       "kind": "clip",
-      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
+      "clip": "gragas-t1632-1640/16-23_TW2-469375950_01.webm",
       "from": 0.0,
-      "seconds": 10.0,
-      "say": "마지막 한타, 0.07초 만에 세 명이 동시에 쓰러지며 단일 스킬 최고 피해 8,238을 찍습니다 [[c:dr46-kills]] [[c:dr46-game]]",
-      "sub": "마무리: *0.07초 3명 동시 삭제* (최고 스킬 피해 8,238) [[c:dr46-kills]] [[c:dr46-game]]",
-      "zoom": {
-        "at": 7.0,
-        "scale": 1.8,
-        "focus": [
-          0.5,
-          0.19
-        ]
-      }
+      "seconds": 6.5,
+      "say": "0.07초에 셋, 그리고 쿼드라킬 [[c:dr46-kills]]",
+      "sub": "*0.07초 트리플*, 이어서 *쿼드라* [[c:dr46-kills]]"
     },
     {
       "kind": "clip",
-      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
-      "from": 10.0,
-      "seconds": 11.9,
-      "say": "쿼드라킬 후 바로 넥서스 파괴! 46킬 146,608 피해량. 이 5개 증강 중 가장 사기라고 보는 건 뭔가요? [[c:dr46-game]]",
-      "sub": "*쿼드라킬 + 넥서스 파괴*! 46킬, 댓글로 의견 남겨주세요 [[c:dr46-game]]",
-      "zoom": {
-        "at": 4.5,
-        "scale": 1.8,
-        "focus": [
-          0.5,
-          0.19
-        ]
-      }
+      "clip": "draven-t1636-1643/16-23_TW2-469375950_01.webm",
+      "from": 2.5,
+      "seconds": 4.35,
+      "say": "46킬, 궁극기 30번. 어떤 증강이 제일 컸을까요? [[c:dr46-game]] [[c:dr46-ult]]",
+      "sub": "*46킬* | 궁 *30*회 | 최대 스킬 피해 *8,238* [[c:dr46-game]] [[c:dr46-ult]]"
     }
   ]
 }

@@ -188,6 +188,7 @@ xj1LEmfitxI（Dabuin「ONE-BONK Alistar.exe IS BACK!」，560 秒橫式）。480
 | 12-01 | 史加納三殺 v1（「12 秒三殺／心鋼起來」） | "With skarner I would approach with this angle. POV when you're main tank with enemy team comp be like" | — | 8 結構／主題 | 改成「POV：你是主坦／對面五隻全坦克」（敵方五隻在 Riot 分類都有坦克標籤）。我的解讀：他要的是能代入的情境梗，不是數據標題 |
 | 11-30 | 已上傳的娜米（手機 Shorts 播放器） | 「YouTube 点进去后很多地方都被挡住了，排版有些问题需要改进…左上角的logo 看不见了」 | — | 6 安全區 | 從第一支起每一支都是（標題頂到 y 0、浮水印貼左邊、字幕寬到 1000 以上）。模板改了，之後每支都照新版 |
 | 12-01 | 燼 4,396 暴擊（`jhin-4396-crit-*`） | "drop jhin video that was not a good pick to begin with" | 棄 | 8 選題 | 不做繁中版，於 `data/shorts/uploads.json` 標為 `dropped`。我的推論（待確認）：(1) 鉤子數字 4,396 畫面完全沒出現（`jh96-footage-en`）；(2) 內容只講標準三暴擊裝，不是大混戰增幅特色；(3) 46 分鐘 21/29 落敗且 0 次三殺，缺乏爽感與高潮；(4) 中文圈「4396」是嘲諷梗而非暴擊爽點 |
+| 12-07 | 達瑞文 46 殺錄影中（還沒剪） | "you didnt track victims angle, you need to ask yourself what does audience want to see here" | — | 2、6 遠程輸出 | 第二次違反上面 11-30「遠程輸出要拍到挨打的那一方」。這次的 R 擊殺都從 2,000 到 8,000 距離外出手，我只錄了達瑞文。補錄了受害者跟拍（`replay_follow.py --near` 處理泉水附近的人），分鏡改成「達瑞文出手 → 切到被打中的人」，同一個遊戲秒數接上。教訓：錄影清單排好之前，每個遠程擊殺都要先列出受害者是誰 |
 
 **對答案（2026-11-25，莉莉亞／卡特 v3）**：(a) 音效怪：他沒提，**錯**；(b) 要轉場：他沒提，**錯**；
 (c) 莉莉亞進度跳：他沒直接說，只說「故事性要強一點」，**未確定**。三個預測 0 對、2 錯、1 未定。
