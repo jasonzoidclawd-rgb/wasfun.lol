@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-07",
   "note": "Upload and performance log for the 26.23 Shorts batch. Status is one of: board_ready, rendered, uploaded, dropped. Metrics stay null until filled in from YouTube Studio.",
   "entries": [
     {
@@ -519,39 +519,39 @@
       "board": "boards/draven-big-shot-2623.zh-TW.json",
       "locale": "zh-TW",
       "game_id": "469375950",
-      "status": "board_ready",
-      "channel": null,
-      "uploaded_at": null,
-      "url": null,
+      "status": "uploaded",
+      "channel": "WASFUN 海鬥 (@wasfunlol)",
+      "uploaded_at": "2026-12-07",
+      "url": "https://youtube.com/shorts/d4Dsf9N3Zdk",
       "metrics": {
         "views": null,
         "avg_view_pct": null,
         "viewed_vs_swiped_pct": null,
         "likes": null
       },
-      "notes": "46-kill / 6,708-crit Big Shot Draven Shorts (zh-TW); ready to render on Mac mini."
+      "notes": "Public 2026-12-07 (owner: \"upload draven videos\"); one augment-link comment from the video's own channel. Fill in YouTube Studio metrics."
     },
     {
       "board": "boards/draven-big-shot-2623.en.json",
       "locale": "en",
       "game_id": "469375950",
-      "status": "board_ready",
-      "channel": null,
-      "uploaded_at": null,
-      "url": null,
+      "status": "uploaded",
+      "channel": "WASFUN English (@wasfunlol_en)",
+      "uploaded_at": "2026-12-07",
+      "url": "https://youtube.com/shorts/iqK5SJtfrcM",
       "metrics": {
         "views": null,
         "avg_view_pct": null,
         "viewed_vs_swiped_pct": null,
         "likes": null
       },
-      "notes": "46-kill / 6,708-crit Big Shot Draven Shorts (en); ready to render on Mac mini."
+      "notes": "Public 2026-12-07 (owner: \"upload draven videos\"); one augment-link comment from the video's own channel. Fill in YouTube Studio metrics."
     },
     {
       "board": "boards/draven-big-shot-2623.ko.json",
       "locale": "ko",
       "game_id": "469375950",
-      "status": "board_ready",
+      "status": "rendered",
       "channel": null,
       "uploaded_at": null,
       "url": null,
@@ -561,45 +561,45 @@
         "viewed_vs_swiped_pct": null,
         "likes": null
       },
-      "notes": "46-kill / 6,708-crit Big Shot Draven Shorts (ko); ready to render on Mac mini."
+      "notes": "Rendered 2026-12-07 (~/Movies/wasfun待審/claude/); not uploaded: no Korean YouTube channel yet (needs the owner's one-time YouTube verification)."
     },
     {
       "board": "boards/draven-big-shot-2623-long.zh-TW.json",
       "locale": "zh-TW",
       "game_id": "469375950",
-      "status": "board_ready",
-      "channel": null,
-      "uploaded_at": null,
-      "url": null,
+      "status": "uploaded",
+      "channel": "WASFUN 海鬥 (@wasfunlol)",
+      "uploaded_at": "2026-12-07",
+      "url": "https://youtu.be/lfO213B0AuY",
       "metrics": {
         "views": null,
         "avg_view_pct": null,
         "viewed_vs_swiped_pct": null,
         "likes": null
       },
-      "notes": "46-kill / 6,708-crit Big Shot Draven Long (zh-TW); ready to render on Mac mini."
+      "notes": "Public 2026-12-07 (owner: \"upload draven videos\"); one augment-link comment from the video's own channel. Fill in YouTube Studio metrics. Known gap at upload: true peak -0.4 to -0.9 dBTP, above the -1.5 dBTP target (loudness -16.6 to -17.3 LUFS)."
     },
     {
       "board": "boards/draven-big-shot-2623-long.en.json",
       "locale": "en",
       "game_id": "469375950",
-      "status": "board_ready",
-      "channel": null,
-      "uploaded_at": null,
-      "url": null,
+      "status": "uploaded",
+      "channel": "WASFUN English (@wasfunlol_en)",
+      "uploaded_at": "2026-12-07",
+      "url": "https://youtu.be/o2vhx1VBjq0",
       "metrics": {
         "views": null,
         "avg_view_pct": null,
         "viewed_vs_swiped_pct": null,
         "likes": null
       },
-      "notes": "46-kill / 6,708-crit Big Shot Draven Long (en); ready to render on Mac mini."
+      "notes": "Public 2026-12-07 (owner: \"upload draven videos\"); one augment-link comment from the video's own channel. Fill in YouTube Studio metrics. Known gap at upload: true peak -0.4 to -0.9 dBTP, above the -1.5 dBTP target (loudness -16.6 to -17.3 LUFS)."
     },
     {
       "board": "boards/draven-big-shot-2623-long.ko.json",
       "locale": "ko",
       "game_id": "469375950",
-      "status": "board_ready",
+      "status": "rendered",
       "channel": null,
       "uploaded_at": null,
       "url": null,
@@ -609,7 +609,7 @@
         "viewed_vs_swiped_pct": null,
         "likes": null
       },
-      "notes": "46-kill / 6,708-crit Big Shot Draven Long (ko); ready to render on Mac mini."
+      "notes": "Rendered 2026-12-07 (~/Movies/wasfun待審/claude/); not uploaded: no Korean YouTube channel yet (needs the owner's one-time YouTube verification)."
     }
   ]
 }
