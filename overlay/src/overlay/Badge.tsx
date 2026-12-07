@@ -100,7 +100,7 @@ export function Badge({
   items = null,
   direction = null,
   fresh = false,
-  position,
+  column,
 }: {
   tier: TierLetter | null;
   rate: AugmentRate | null;
@@ -115,20 +115,23 @@ export function Badge({
   direction?: BadgeDirection | null;
   /** The site marks this card as new this patch: with no grade, the frame says so instead of "collecting". */
   fresh?: boolean;
-  position: { left: string; top: string };
+  /** The card's column in the row of badges (BadgeRow), from 1. */
+  column: number;
 }) {
   if (!tier) {
     const pending = localizedPending(navigator.language, fresh);
     return (
-      <div className="badge pending" style={{ left: position.left, top: position.top }}>
-        <div className="badge-frame">
-          <span className="ring" aria-hidden="true" />
-          <span className="face">
-            <span className="badge-pending">{pending.word}</span>
-          </span>
-        </div>
-        <div className="badge-stats">
-          <span className="pending-note">{pending.note}</span>
+      <div className="badge pending" style={{ gridColumn: column }}>
+        <div className="badge-head">
+          <div className="badge-frame">
+            <span className="ring" aria-hidden="true" />
+            <span className="face">
+              <span className="badge-pending">{pending.word}</span>
+            </span>
+          </div>
+          <div className="badge-stats">
+            <span className="pending-note">{pending.note}</span>
+          </div>
         </div>
       </div>
     );
@@ -140,61 +143,75 @@ export function Badge({
   const wrMove = shown?.pick === null ? (rate?.wrChange ?? null) : null;
   const prMove = shownPr?.pick === null ? (rate?.prChange ?? null) : null;
   return (
-    <div
-      className={`badge ${TIER_CLASS[tier]}${swap ? " swapped" : ""}`}
-      style={{ left: position.left, top: position.top }}
-    >
-      <div className="badge-frame">
-        <span className="ring" aria-hidden="true" />
-        <span className="face">
-          {swap?.fromTier && (
-            <span className="badge-tier badge-tier-old" aria-hidden="true">
-              {swap.fromTier}
-            </span>
-          )}
-          <span className="badge-tier">{tier}</span>
-        </span>
-        {(tier === "S+" || tier === "S") && <span className="sheen" aria-hidden="true" />}
-        {swap && <span className="flash" aria-hidden="true" />}
+    <div className={`badge ${TIER_CLASS[tier]}${swap ? " swapped" : ""}`} style={{ gridColumn: column }}>
+      <div className="badge-head">
+        <div className="badge-frame">
+          <span className="ring" aria-hidden="true" />
+          <span className="face">
+            {swap?.fromTier && (
+              <span className="badge-tier badge-tier-old" aria-hidden="true">
+                {swap.fromTier}
+              </span>
+            )}
+            <span className="badge-tier">{tier}</span>
+          </span>
+          {(tier === "S+" || tier === "S") && <span className="sheen" aria-hidden="true" />}
+          {swap && <span className="flash" aria-hidden="true" />}
+        </div>
+        {swap?.change && (
+          <span className="badge-swap">
+            <Change direction={swap.change.direction} points={swap.change.points} className="badge-swap-change" />
+            <span className="badge-swap-label">{localizedSwapLabel(navigator.language)}</span>
+          </span>
+        )}
+        {shown && (
+          <div className="badge-stats">
+            {shown && (
+              <span className="stat stat-wr">
+                <span className="stat-label">
+                  {wrapBeforeMetric(localizedWinRateLabel(navigator.language, shown.pick))}
+                </span>{" "}
+                <span className="stat-value">
+                  {formatRate(shown.wr, navigator.language)}
+                  {wrMove !== null && (
+                    <Change
+                      direction={directionOf(wrMove)}
+                      points={wrMove}
+                      quiet={Math.abs(wrMove) < NOTABLE_WR_MOVE}
+                      className="stat-change"
+                    />
+                  )}
+                </span>
+              </span>
+            )}
+            {shown && shownPr && (
+              <span className="stat pr">
+                <span className="stat-label">
+                  {wrapBeforeMetric(localizedPickRateLabel(navigator.language, shownPr.pick))}
+                </span>{" "}
+                <span className="stat-value">
+                  {formatRate(shownPr.pr, navigator.language)}
+                  {prMove !== null && (
+                    <Change
+                      direction={directionOf(prMove)}
+                      points={prMove}
+                      quiet={Math.abs(prMove) < NOTABLE_PR_MOVE}
+                      className="stat-change"
+                    />
+                  )}
+                </span>
+              </span>
+            )}
+          </div>
+        )}
       </div>
-      {swap?.change && (
-        <span className="badge-swap">
-          <Change direction={swap.change.direction} points={swap.change.points} className="badge-swap-change" />
-          <span className="badge-swap-label">{localizedSwapLabel(navigator.language)}</span>
-        </span>
-      )}
-      {(shown || combo || direction || items?.length) && (
-        <div className="badge-stats">
-          {shown && (
-            <span className="stat stat-wr">
-              <span className="stat-label">{localizedWinRateLabel(navigator.language, shown.pick)}</span>{" "}
-              <span className="stat-value">
-                {formatRate(shown.wr, navigator.language)}
-                {wrMove !== null && (
-                  <Change
-                    direction={directionOf(wrMove)}
-                    points={wrMove}
-                    quiet={Math.abs(wrMove) < NOTABLE_WR_MOVE}
-                    className="stat-change"
-                  />
-                )}
-              </span>
-            </span>
-          )}
-          {shown && shownPr && (
-            <span className="stat pr">
-              <span className="stat-label">{localizedPickRateLabel(navigator.language, shownPr.pick)}</span>{" "}
-              <span className="stat-value">
-                {formatRate(shownPr.pr, navigator.language)}
-                {prMove !== null && (
-                  <Change
-                    direction={directionOf(prMove)}
-                    points={prMove}
-                    quiet={Math.abs(prMove) < NOTABLE_PR_MOVE}
-                    className="stat-change"
-                  />
-                )}
-              </span>
+      {((shown && reroll) || combo || direction || (items && items.length > 0)) && (
+        // The reroll line first and across the whole badge (its label is long in most languages); it never folds.
+        <div className={`badge-stats badge-body${shown && reroll ? " has-reroll" : ""}`}>
+          {shown && reroll && (
+            <span className="stat reroll">
+              <span className="stat-label">{localizedRerollLabel(navigator.language)}</span>{" "}
+              <span className="stat-value">{formatChance(reroll.up, navigator.language)}</span>
             </span>
           )}
           {combo && (
@@ -218,16 +235,19 @@ export function Badge({
               <span className="items-names">{items.join("・")}</span>
             </span>
           )}
-          {shown && reroll && (
-            <span className="stat reroll">
-              <span className="stat-label">{localizedRerollLabel(navigator.language)}</span>{" "}
-              <span className="stat-value">{formatChance(reroll.up, navigator.language)}</span>
-            </span>
-          )}
         </div>
       )}
     </div>
   );
+}
+
+/**
+ * A rate's label may take two lines in a narrow badge, breaking only before the metric: "Elección 2" over "WR",
+ * never "Elección" over "2 WR".
+ */
+function wrapBeforeMetric(label: string): string {
+  const at = label.lastIndexOf(" ");
+  return at < 0 ? label : `${label.slice(0, at).replace(/ /g, "\u00a0")} ${label.slice(at + 1)}`;
 }
 
 /** The direction block of a badge: name and mark, the shares that make the case, the core, the partners. */

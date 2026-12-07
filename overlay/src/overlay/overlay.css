@@ -32,10 +32,31 @@ html, body, #root {
 }
 
 /*
+ * The badges of one pick screen (BadgeRow.tsx): a strip standing on the line
+ * just above the cards, one column per card centred on it. Every badge is as
+ * tall as the tallest, so the grades, rates and directions sit on the same
+ * lines across the screen.
+ */
+.badge-row {
+  position: absolute;
+  display: grid;
+  align-items: stretch;
+  justify-items: center;
+  transform: translateY(-100%);
+  z-index: 50;
+}
+/* Every badge on one grid row whatever order they come in (a card read late lands after its right-hand
+   neighbour, which would wrap it onto a row of its own); the rates note, when shown, on the row above. */
+.badge-row > .badge {
+  grid-row: 2;
+}
+
+/*
  * Grade badge above a card, in the site's grade frame (globals.css `.ent`): a
  * chrome ring coloured by tier that turns slowly for S+ and S, a dark face with
- * the letter in Oswald, and a glow in the tier's colour. Its bottom middle sits
- * on the anchor.
+ * the letter in Oswald, and a glow in the tier's colour. As wide as its card,
+ * so it never reaches the next one; opaque, so the game's own banners at the
+ * top of the screen (kill announcements) never show through the figures.
  */
 .badge {
   --g: #4b5563;
@@ -45,17 +66,24 @@ html, body, #root {
   --g-ink: #9ca3af;
   --g-face: rgba(75, 85, 99, 0.18);
   --b: 3px;
-  position: absolute;
-  transform: translate(-50%, -100%);
+  position: relative;
+  width: var(--badge-w, 320px);
+  min-width: 0;
   display: flex;
-  align-items: stretch;
-  gap: 6px;
-  z-index: 50;
+  flex-direction: column;
   /* One plate behind the frame and its figures, with a short tight shadow. */
   border-radius: 12px;
   border: 1px solid var(--g-face);
-  background: rgba(10, 9, 16, 0.86);
+  background: #0a0910;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+/* The grade and the rates beside it: the part of every badge that never folds. */
+.badge-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
 }
 
 .badge-frame {
@@ -180,6 +208,10 @@ html, body, #root {
 
 /* Win rate and the reroll estimate, beside the frame. */
 .badge-stats {
+  flex: 1;
+  min-width: 0;
+  min-height: 66px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -205,25 +237,80 @@ html, body, #root {
 .badge-stats :is(.stat-wr, .pr, .reroll) {
   display: flex;
   align-items: baseline;
+  align-items: last baseline;
   gap: 10px;
 }
 .badge-stats .stat-value {
+  flex: none;
   margin-left: auto;
   display: inline-flex;
   align-items: baseline;
   font-variant-numeric: tabular-nums;
 }
-/* A hairline between the rates and the lines that say what to pair or build. */
-.badge-stats :is(.stat-wr, .pr) + :is(.combo, .direction, .items) {
-  margin-top: 2px;
-  padding-top: 4px;
+/* A round's label ("Elección 2 WR") takes two lines where the card is too narrow for one; the figure never shrinks. */
+.badge-head .stat-label {
+  white-space: normal;
+}
+/* Cards narrower than a badge's figures need (a 4:3 window): a narrower grade frame and tighter gaps leave them the room. */
+.badge-row[data-narrow] .badge-frame {
+  width: 60px;
+}
+.badge-row[data-narrow] .badge-tier {
+  font-size: 32px;
+}
+.badge-row[data-narrow] .badge-head {
+  gap: 4px;
+}
+.badge-row[data-narrow] .badge-head .badge-stats {
+  padding-right: 4px;
+}
+.badge-row[data-narrow] .badge-stats :is(.stat-wr, .pr, .reroll) {
+  gap: 6px;
+}
+.badge-row[data-narrow] .stat-change {
+  margin-left: 4px;
+}
+.badge-row[data-narrow] .badge-head .stat-label {
+  font-size: 11px;
+  letter-spacing: 0;
+}
+/*
+ * What to pair or build, under the grade and the rates across the badge's
+ * whole width, after a hairline. A line too long for the card ends in an
+ * ellipsis; the shares line wraps instead, since its last figure is the point.
+ */
+.badge-stats.badge-body {
+  flex: none;
+  min-height: 0;
+  justify-content: flex-start;
+  margin: 0 8px;
+  padding: 5px 2px 6px;
   border-top: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 0;
+}
+.badge-body > .stat {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.badge-body > .direction-why {
+  white-space: normal;
+}
+/* A row too tall for the window above the cards (BadgeRow.tsx): the lines least needed to choose fold away first. */
+.badge-row:is([data-fold="1"], [data-fold="2"], [data-fold="3"], [data-fold="4"]) .direction-partners,
+.badge-row:is([data-fold="2"], [data-fold="3"], [data-fold="4"]) .direction-core,
+.badge-row:is([data-fold="3"], [data-fold="4"]) .direction-why,
+.badge-row[data-fold="4"] .badge-body:not(.has-reroll),
+.badge-row[data-fold="4"] .badge-body > :not(.reroll) {
+  display: none;
 }
 .badge-stats .pending-note {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 13px;
   font-weight: 500;
   color: #9ca3af;
+  /* Wraps inside the card's width rather than running past it (Russian and Polish run two lines). */
+  white-space: normal;
 }
 .badge-stats .pr {
   font-size: 14px;
@@ -278,6 +365,7 @@ html, body, #root {
   gap: 3px;
 }
 .badge-stats .direction-item {
+  flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -300,7 +388,8 @@ html, body, #root {
   color: #e2e8f0;
 }
 .badge-stats .direction-core-names {
-  max-width: 220px;
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -367,11 +456,11 @@ html, body, #root {
   border-radius: 1px;
 }
 
-/* Live rates could not be fetched: said once above the middle badge, which then carries the grade alone. */
+/* Live rates could not be fetched: said once above the row of badges, which then carry the grade alone. */
 .rates-note {
-  position: absolute;
-  transform: translate(-50%, calc(-100% - 78px));
-  z-index: 49;
+  grid-row: 1;
+  grid-column: 1 / -1;
+  margin-bottom: 6px;
   padding: 5px 12px;
   border-radius: 999px;
   border: 1px solid rgba(251, 191, 36, 0.55);
@@ -429,10 +518,11 @@ html, body, #root {
 .badge.swapped .badge-stats {
   animation: badge-stats-flash 900ms ease-out both;
 }
+/* Centred under the badge, over the card's top rim: above it, a tall badge would push it out of the window. */
 .badge-swap {
   position: absolute;
-  left: 42px;
-  bottom: calc(100% + 14px);
+  left: 50%;
+  top: calc(100% + 6px);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -532,7 +622,7 @@ html, body, #root {
 @keyframes badge-swap-chip {
   0% {
     opacity: 0;
-    transform: translateX(-50%) translateY(8px) scale(0.9);
+    transform: translateX(-50%) translateY(-8px) scale(0.9);
   }
   4% {
     opacity: 1;
@@ -546,7 +636,7 @@ html, body, #root {
   }
   100% {
     opacity: 0;
-    transform: translateX(-50%) translateY(-4px) scale(1);
+    transform: translateX(-50%) translateY(4px) scale(1);
   }
 }
 @media (prefers-reduced-motion: reduce) {

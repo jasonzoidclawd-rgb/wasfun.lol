@@ -49,13 +49,18 @@ export const CARD_NAME_REGIONS_FOUR: NormalizedRegion[] = [
 
 /**
  * Bottom middle of each grade badge: just above the top edge of each card
- * (y 0.179), so the badge never covers the card's name or text.
+ * (y 0.179), so the badge never covers the card's name or text. Over the card
+ * centres of a 1920 x 1080 in-game pick screen (Jason's, 2026-12-07: cards at
+ * x 432-751, 800-1119 and 1168-1487, top edge at y 192).
  */
 export const BADGE_ANCHORS: NormalizedAnchor[] = [
-  { x: 0.305, y: 0.168 },
+  { x: 592 / 1920, y: 0.168 },
   { x: 0.5, y: 0.168 },
-  { x: 0.695, y: 0.168 },
+  { x: 1328 / 1920, y: 0.168 },
 ];
+
+/** A card's width on the pick screen, in content-box widths (320 of 1920, the same with three or four cards). */
+export const CARD_WIDTH = 320 / 1920;
 
 /** The same, over each card of a four-card offer (card centres at 408, 776, 1144 and 1512 of 1920). */
 export const BADGE_ANCHORS_FOUR: NormalizedAnchor[] = [
