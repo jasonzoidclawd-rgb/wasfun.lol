@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync } from "node:fs";
+import { placeFromHeaders } from "@/lib/geo/country";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
 import { beforeEach, describe, expect, test, vi } from "vitest";
@@ -418,6 +419,23 @@ describe("telemetry upload handler", () => {
         expect((await run(unknown)).status).toBe(200);
       }
       expect(countries).toEqual(["TW", "KR", null, null, null, null]);
+    });
+
+    test("records the edge region as an ISO 3166-2 code under its country, never a guessed one", async () => {
+      const regions: (string | null)[] = [];
+      const run = (extra: Record<string, string>) =>
+        upload("0.3.17", extra, { recordDeviceSeen: async (_id, _version, _country, place) => void regions.push(place?.region ?? null) }).response;
+      expect((await run({ "cf-ipcountry": "TW", "cf-region-code": "TPE" })).status).toBe(200);
+      expect((await run({ "cf-ipcountry": "US", "cf-region-code": "tx" })).status).toBe(200);
+      const unknowns: Record<string, string>[] = [
+        { "cf-ipcountry": "XX", "cf-region-code": "TX" },
+        { "cf-region-code": "TX" },
+        { "cf-ipcountry": "US", "cf-region-code": "TEXAS" },
+        { "cf-ipcountry": "US", "cf-region-code": "<b>" },
+        { "cf-ipcountry": "US" },
+      ];
+      for (const unknown of unknowns) expect((await run(unknown)).status).toBe(200);
+      expect(regions).toEqual(["TW-TPE", "US-TX", null, null, null, null, null]);
     });
 
     test("a device that fails authentication is not recorded", async () => {
@@ -953,8 +971,40 @@ describe("telemetry dependency wiring", () => {
   test("the country is written apart from last-seen, only when known, so a missing column never stops last-seen", () => {
     const source = readFileSync(path.join(process.cwd(), "src/lib/api/telemetry-deps.ts"), "utf-8");
     const block = source.slice(source.indexOf("recordDeviceSeen"), source.indexOf("gamesInLastDay"));
-    expect(block).toMatch(/if \(country\)[\s\S]*?\.update\(\{ country \}\)/);
-    expect(block.indexOf("last_seen_at")).toBeLessThan(block.indexOf("update({ country })"));
+    expect(block).toMatch(/if \(country\)[\s\S]*?\.update\(\{ country, region_code: place\?\.region \?\? null, city: place\?\.city \?\? null, lat: place\?\.lat \?\? null, lon: place\?\.lon \?\? null \}\)/);
+    expect(block.indexOf("last_seen_at")).toBeLessThan(block.indexOf("update({ country, region_code: place?.region"));
+  });
+
+  test("the city and its position are read from the edge, rounded to a tenth of a degree, and never guessed", () => {
+    const place = (h: Record<string, string>) => placeFromHeaders(new Headers(h));
+    expect(place({ "cf-ipcountry": "TW", "cf-region-code": "TPE", "cf-ipcity": "Taipei", "cf-iplatitude": "25.04776", "cf-iplongitude": "121.53185" }))
+      .toEqual({ region: "TW-TPE", city: "Taipei", lat: 25, lon: 121.5 });
+    // Cloudflare sends UTF-8 bytes; the Headers API hands them over as Latin-1.
+    expect(place({ "cf-ipcountry": "TR", "cf-ipcity": Buffer.from("İstanbul", "utf8").toString("latin1") })?.city).toBe("İstanbul");
+    expect(place({ "cf-ipcountry": "US", "cf-ipcity": "<script>", "cf-iplatitude": "91", "cf-iplongitude": "abc" }))
+      .toEqual({ region: null, city: null, lat: null, lon: null });
+    expect(place({ "cf-ipcity": "Taipei", "cf-iplatitude": "25" })).toBeNull();
+    expect(place({ "cf-ipcountry": "US", "cf-iplatitude": "25.1" })).toEqual({ region: null, city: null, lat: null, lon: null });
+  });
+
+  test("the region is written with the country, only when known", () => {
+    const source = readFileSync(path.join(process.cwd(), "src/lib/api/telemetry-deps.ts"), "utf-8");
+    const block = source.slice(source.indexOf("recordDeviceSeen"), source.indexOf("gamesInLastDay"));
+    expect(block).toMatch(/if \(country\)[\s\S]*?\.update\(\{ country, region_code: place\?\.region \?\? null, city: place\?\.city \?\? null, lat: place\?\.lat \?\? null, lon: place\?\.lon \?\? null \}\)/);
+  });
+
+  test("a migration adds the city and a rounded position", () => {
+    const dir = path.join(process.cwd(), "supabase/migrations");
+    const sql = readdirSync(dir).map((f) => readFileSync(path.join(dir, f), "utf-8")).join("\n");
+    expect(sql).toMatch(/add column if not exists city text/);
+    expect(sql).toMatch(/add column if not exists lat numeric\(4,1\)/);
+    expect(sql).toMatch(/add column if not exists lon numeric\(4,1\)/);
+  });
+
+  test("a migration adds devices.region_code as an ISO 3166-2 code", () => {
+    const dir = path.join(process.cwd(), "supabase/migrations");
+    const sql = readdirSync(dir).map((f) => readFileSync(path.join(dir, f), "utf-8")).join("\n");
+    expect(sql).toMatch(/alter table public\.devices[\s\S]*?add column if not exists region_code text[\s\S]*?\^\[A-Z\]\{2\}-\[A-Z0-9\]\{1,3\}\$/);
   });
 
   test("a migration adds devices.country as a two-letter code", () => {

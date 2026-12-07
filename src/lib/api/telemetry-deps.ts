@@ -42,7 +42,7 @@ export function createTelemetryDeps(): TelemetryDeps {
       return { deviceToken };
     },
 
-    recordDeviceSeen: async (deviceId, overlayVersion, country) => {
+    recordDeviceSeen: async (deviceId, overlayVersion, country, place) => {
       const service = createServiceClient();
       const update: { last_seen_at: string; overlay_version?: string } = { last_seen_at: new Date().toISOString() };
       if (overlayVersion) update.overlay_version = overlayVersion;
@@ -50,7 +50,8 @@ export function createTelemetryDeps(): TelemetryDeps {
       if (error) throw new Error(`device seen write failed: ${error.message}`);
       // Its own write, after last-seen: a failure here leaves last-seen and version intact.
       if (country) {
-        const { error: countryError } = await service.from("devices").update({ country }).eq("id", deviceId);
+        const { error: countryError } = await service.from("devices").update({ country, region_code: place?.region ?? null, city: place?.city ?? null, lat: place?.lat ?? null, lon: place?.lon ?? null })
+          .eq("id", deviceId);
         if (countryError) throw new Error(`device country write failed: ${countryError.message}`);
       }
     },
