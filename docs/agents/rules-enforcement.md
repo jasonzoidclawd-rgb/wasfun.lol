@@ -31,6 +31,7 @@ docs last) and update the row. Checked 2026-11-22 by reading each named file; th
 | Champion Overview follows the prototype; no ChampionHub | `champion-overview-prototype.test.ts` |
 | Guides follow GUIDE_RULES | `guides.test.ts` (banned phrases and data links; sourcing of each number is not checked) |
 | The only League client write is the item-set list; no process access | `lcu.rs` `the_only_client_write_is_the_item_set_list`, `overlay-no-process-access.test.ts` |
+| The TW crawler only reads the League client (no replay download/watch, no other client write; #610 removed) | `scripts/test_lcu_crawler.py` `ClientIsReadOnly`; `scripts/replay_clips.py` / `replay_follow.py` still drive the client and the Replay API (owner call pending) |
 | Overlay changes build on Windows and macOS | `overlay-builds.yml` (build only) |
 | Rust changes get a release build plus a binary timestamp check | nothing (CI builds, nobody checks the timestamp) |
 | The headless project lead pushes only `claude/lead-*` branches that avoid protected paths, opens drafts only, never merges | `scripts/project_lead.py check` run by `deploy/mac-mini/project-lead.sh`, `scripts/test_project_lead.py`; the model run has no GitHub credentials |
