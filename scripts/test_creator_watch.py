@@ -123,12 +123,38 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(watch.validate_claims([{**base, "not_formula": "direction only"}]), [])
         add = {"hypothesis": "add", "formula": "1 + 2*(0.45+0.30)", "expected": 2.5}
         mul = {"hypothesis": "mul", "formula": "(1.45+0.30)**2", "expected": 3.0625}
-        ok = {**base, "predictions": [add, mul], "measure": "crit / non-crit R damage"}
+        ok = {**base, "predictions": [add, mul], "measure": "實戰或回放觀測：crit / non-crit R damage"}
         self.assertEqual(watch.validate_claims([ok]), [])
         self.assertTrue(watch.validate_claims([{**ok, "predictions": [add]}]))           # one hypothesis
         self.assertTrue(watch.validate_claims([{**ok, "predictions": [add, {**mul, "expected": 2.5}]}]))
         self.assertTrue(watch.validate_claims([{**ok, "measure": ""}]))
         self.assertTrue(watch.validate_claims([{**ok, "predictions": [add, {**mul, "expected": "3"}]}]))
+
+    def test_measure_names_a_test_that_exists(self):
+        # Owner correction 2026-12-07: live servers have no custom ARAM Mayhem lobby, Howling Abyss has no
+        # practice tool, dummies or bots, and a real Mayhem game cannot force a champion or an augment.
+        base = {"id": "x", "creator": "fytzjy", "video_id": "v", "t": "0:13", "claim": "c",
+                "kind": "interaction", "patch": "26.23", "status": "needs_test", "checked_at": "2026-12-07",
+                "predictions": [{"hypothesis": "a", "formula": "1", "expected": 1},
+                                {"hypothesis": "b", "formula": "1.75", "expected": 1.75}]}
+        tool = {**base, "measure": "召喚峽谷練習工具：暴擊那下 ÷ 未暴擊那下"}
+        seen = {**base, "measure": "實戰或回放觀測：遇到這組合時，讀 A 與 B 相除"}
+        self.assertEqual(watch.validate_claims([tool]), [])
+        self.assertEqual(watch.validate_claims([seen]), [])
+        for bad in ("自訂大混戰：對機器人放大", "自訂遊戲：只用雪球", "訓練模式：讀面板", "對木樁放大，暴擊 ÷ 未暴擊"):
+            self.assertTrue(watch.validate_claims([{**base, "measure": bad}]), bad)
+        self.assertTrue(watch.validate_claims([{**base, "predictions": None, "not_formula": "自訂大混戰看有沒有變形"}]))
+        self.assertTrue(watch.validate_claims([{**tool, "evidence": [
+            {"source_kind": "wiki", "ref": "w", "note": "自訂遊戲：只用雪球打中英雄"}]}]))
+
+    def test_knowledge_base_tests_exist(self):
+        head = "## 8. 待驗清單\n\n| # | 待驗 | 為什麼重要 | 怎麼驗 | 誰 | 狀態 |\n| --- | --- | --- | --- | --- | --- |\n"
+        good = head + "| V1 | q | w | 召喚峽谷練習工具：讀面板 | J | 開放 |\n### 已確認\n"
+        bad = head + "| V2 | q | w | 自訂大混戰：對機器人放 Q | J | 開放 |\n### 已確認\n"
+        self.assertEqual(watch.kb_test_errors(good), [])
+        self.assertEqual(len(watch.kb_test_errors(bad)), 1)
+        kb = (ROOT / "docs" / "research" / "mayhem-knowledge-base.zh-TW.md").read_text(encoding="utf-8")
+        self.assertEqual(watch.kb_test_errors(kb), [])
 
     def test_sources_config(self):
         cfg = json.loads((ROOT / "data" / "creators" / "sources.json").read_text(encoding="utf-8"))

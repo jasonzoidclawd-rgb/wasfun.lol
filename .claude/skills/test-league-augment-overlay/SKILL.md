@@ -1,6 +1,6 @@
 ---
 name: test-league-augment-overlay
-description: Run evidence-backed, human-controlled live validation of the wasfun.lol League augment overlay in this repository. Use for ARAM Mayhem custom-game checks, unauthenticated development-overlay checks, geometry/OCR/tier-badge validation, reroll and hover stability, focus recovery, repeated offer rounds, or synchronized screen-recording and trace review.
+description: Run evidence-backed, human-controlled live validation of the wasfun.lol League augment overlay in this repository. Use for checks during a human-played ARAM Mayhem game (live servers have no custom Mayhem lobby), unauthenticated development-overlay checks, geometry/OCR/tier-badge validation, reroll and hover stability, focus recovery, repeated offer rounds, or synchronized screen-recording and trace review.
 ---
 
 # Test League Augment Overlay
@@ -110,7 +110,8 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover \
 
 ## Record
 
-Start the observer before the human starts the correct custom game:
+Start the observer before the human queues into an ARAM Mayhem game (live servers have no
+custom Mayhem lobby; the human picks the mode, the game and every action):
 
 ```bash
 python3 .claude/skills/test-league-augment-overlay/scripts/record_session.py \

@@ -19,7 +19,7 @@ CLAIMS = [
      "evidence": [{"source_kind": "riot_game_data", "ref": "spell_formula"}], "checked_at": "2026-11-15"},
     {"id": "c-trick", "creator": "x", "video_id": "vid00002", "url": "https://www.youtube.com/watch?v=vid00002",
      "t": "0:11", "claim": "snowball triggers bees", "kind": "interaction", "patch": "26.22", "status": "needs_test",
-     "evidence": [{"source_kind": "wiki", "ref": "w", "note": "自訂遊戲：只用雪球打中英雄"}], "checked_at": "2026-11-16"},
+     "evidence": [{"source_kind": "wiki", "ref": "w", "note": "實戰或回放觀測：只用雪球打中英雄"}], "checked_at": "2026-11-16"},
 ]
 
 KB = """## 8. 待驗清單
@@ -27,7 +27,7 @@ KB = """## 8. 待驗清單
 | # | 待驗 | 為什麼重要 | 怎麼驗 | 誰 | 狀態 |
 | --- | --- | --- | --- | --- | --- |
 | V2 | type of RISE | scoring | 截圖卡面 | J | 已解（#303） |
-| V23 | 雪球能不能觸發小蜜蜂（creator lead vid00002 0:11） | trigger | 自訂遊戲：只用雪球 | J | 開放 |
+| V23 | 雪球能不能觸發小蜜蜂（creator lead vid00002 0:11） | trigger | 實戰或回放觀測：只用雪球 | J | 開放 |
 
 ### 已確認（從待驗移過來的放這裡，寫上怎麼確認的）
 
@@ -80,6 +80,8 @@ class LedgerTests(unittest.TestCase):
         self.assertIn("Riot 公告大混戰段沒寫", row["statement"])
         self.assertEqual(row["gap"], L.IN_GAME_GAP)
         self.assertIn("600 = 新值生效", row["test"])
+        # no custom Mayhem lobby exists on live servers (owner correction 2026-12-07)
+        self.assertTrue(row["test"].startswith("實戰或回放觀測"), row["test"])
         self.assertNotIn("files:26.23:Salvation:numeric:values.AuraCooldown", self.by_id)  # Riot listed it
         self.assertEqual(self.by_id["files:26.23:BouncingBees:listed-not-in-files"]["verdict"], "open")
 
