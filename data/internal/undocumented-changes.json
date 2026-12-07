@@ -522,7 +522,9 @@
      "detectedAt": "2026-09-27T21:58:53.977746Z",
      "isHotfix": true,
      "riot": "bugfix",
-     "riotLines": [],
+     "riotLines": [
+      "Fixed a bug where Clown College used the wrong text color for true damage."
+     ],
      "inGame": "untested"
     },
     {
@@ -621,7 +623,11 @@
      "detectedAt": "2026-10-08T22:29:46.567497Z",
      "isHotfix": false,
      "riot": "listed",
-     "riotLines": [],
+     "riotLines": [
+      "REMOVED Mana Drain: Removed",
+      "Damage-to-Mana Ratio: 4.5% ⇒ 7%",
+      "NEW Ranged Mod: 80% of the 7%"
+     ],
      "inGame": "untested"
     },
     {
@@ -648,8 +654,7 @@
    ],
    "listedNotInFiles": [],
    "gaps": [
-    "4 augment(s) Riot changed have no file event: our snapshots did not keep augment values before 26.23, so this patch's value changes were never diffed",
-    "Riot names \"Squishy Slappy Grab\", which matches no augment in our catalog"
+    "5 augment(s) Riot changed have no file event: our snapshots did not keep augment values before 26.23, so this patch's value changes were never diffed"
    ]
   },
   "26.21": {
@@ -1448,9 +1453,7 @@
    "rows": [],
    "listedNotInFiles": [],
    "gaps": [
-    "11 augment(s) Riot changed have no file event: our snapshots did not keep augment values before 26.23, so this patch's value changes were never diffed",
-    "Riot names \"BEES!!!\", which matches no augment in our catalog",
-    "Riot names \"RISE!\", which matches no augment in our catalog"
+    "13 augment(s) Riot changed have no file event: our snapshots did not keep augment values before 26.23, so this patch's value changes were never diffed"
    ]
   },
   "26.23": {
