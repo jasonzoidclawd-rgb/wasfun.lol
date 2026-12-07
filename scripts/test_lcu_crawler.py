@@ -315,5 +315,143 @@ class Flush(unittest.TestCase):
         self.assertEqual(self.state.counts()["spooled"], 0)
 
 
+REPLAY_SKINS = ["Fiora", "Jayce", "Tristana", "Ekko", "Gangplank", "Aatrox", "Akshan", "Shaco", "Ryze", "MonkeyKing"]
+
+
+def replay_bytes(augment_damage=True, drop=None):
+    rows = []
+    for index, skin in enumerate(REPLAY_SKINS):
+        row = {"SKIN": skin, "TEAM": "100" if index < 5 else "200", "NAME": "someone", "PUUID": "p",
+               "TOTAL_HEAL_ON_TEAMMATES": str(index * 100), "TOTAL_DAMAGE_SHIELDED_ON_TEAMMATES": str(index * 10),
+               "TOTAL_HEAL": "5493"}
+        if augment_damage:
+            row["2026_S2A2_Kiwi_AugmentDamage"] = str(index)
+        rows.append(row)
+    if drop:
+        del rows[4][drop]
+    meta = json.dumps({"gameLength": 1000, "statsJson": json.dumps(rows)}).encode()
+    return b"RIOT" + b"\0" * 64 + meta + len(meta).to_bytes(4, "little")
+
+
+class ReplayNumbers(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        self.dir = Path(tempfile.mkdtemp())
+
+    def write(self, name="TW2-42.rofl", **kwargs):
+        path = self.dir / name
+        path.write_bytes(replay_bytes(**kwargs))
+        return path
+
+    def test_reads_only_champion_side_and_the_three_numbers(self):
+        players = crawler.replay_players(crawler.read_replay_metadata(self.write()))
+        self.assertEqual(players[9], {"championSlug": "monkeyking", "team": 200, "healsOnTeammates": 900,
+                                      "damageShieldedOnTeammates": 90, "augmentDamage": 9})
+        self.assertTrue(all(set(p) <= {"championSlug", "team", "healsOnTeammates", "damageShieldedOnTeammates",
+                                       "augmentDamage"} for p in players))
+
+    def test_a_missing_augment_count_is_left_out_never_zero(self):
+        players = crawler.replay_players(crawler.read_replay_metadata(self.write(augment_damage=False)))
+        self.assertTrue(all("augmentDamage" not in p for p in players))
+
+    def test_a_missing_healing_number_drops_the_game(self):
+        meta = crawler.read_replay_metadata(self.write(drop="TOTAL_HEAL_ON_TEAMMATES"))
+        self.assertIsNone(crawler.replay_players(meta))
+
+    def test_not_a_replay(self):
+        path = self.dir / "x.rofl"
+        path.write_bytes(b"nope" + b"\0" * 20)
+        with self.assertRaises(ValueError):
+            crawler.read_replay_metadata(path)
+
+
+class FakeReplayLcu:
+    """/lol-replays: a download writes the file and the state becomes watch."""
+
+    def __init__(self, folder, state="checking", downloads_to="watch"):
+        self.folder, self.state, self.downloads_to = folder, state, downloads_to
+        self.posts = []
+
+    def get(self, path):
+        if path == "/lol-replays/v1/rofls/path":
+            return str(self.folder)
+        if path.startswith("/lol-replays/v1/metadata/"):
+            return {"gameId": int(path.rsplit("/", 1)[1]), "state": self.state}
+        raise AssertionError(path)
+
+    def post(self, path, body):
+        self.posts.append(path)
+        self.state = self.downloads_to
+        if self.downloads_to == "watch":
+            game_id = path.split("/rofls/")[1].split("/")[0]
+            (self.folder / f"TW2-{game_id}.rofl").write_bytes(replay_bytes())
+
+
+class ReplayCrawl(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        self.dir = Path(tempfile.mkdtemp())
+        self.state = crawler.State(":memory:")
+        export = dict(EXPECTED, gameHash=crawler.game_hash("42"), patch="26.21")
+        self.state.add_game("42", "snowball")
+        self.state.finish_game("42", export)
+
+    def test_downloads_reads_and_deletes_the_file(self):
+        lcu = FakeReplayLcu(self.dir)
+        self.assertEqual(crawler.replay_step(lcu, self.state, lambda _: None), "read")
+        self.assertEqual(lcu.posts, ["/lol-replays/v1/rofls/42/download"])
+        self.assertEqual(list(self.dir.iterdir()), [])
+        self.assertEqual(self.state.counts()["replays_read"], 1)
+
+    def test_a_replay_the_player_already_had_is_read_and_kept(self):
+        (self.dir / "TW2-42.rofl").write_bytes(replay_bytes())
+        lcu = FakeReplayLcu(self.dir, state="watch")
+        self.assertEqual(crawler.replay_step(lcu, self.state, lambda _: None), "read")
+        self.assertEqual(lcu.posts, [])
+        self.assertTrue((self.dir / "TW2-42.rofl").exists())
+
+    def test_an_expired_replay_is_gone_and_not_retried(self):
+        lcu = FakeReplayLcu(self.dir, state="missingOrExpired")
+        self.assertEqual(crawler.replay_step(lcu, self.state, lambda _: None), "gone")
+        self.assertIsNone(self.state.pending_replay())
+
+    def test_a_stuck_download_is_retried_a_few_times_then_dropped(self):
+        lcu = FakeReplayLcu(self.dir, downloads_to="downloading")
+        with mock.patch.object(crawler, "REPLAY_TIMEOUT_S", 0):
+            for _ in range(crawler.REPLAY_MAX_TRIES):
+                outcome, _players = crawler.fetch_replay(lcu, "42", sleep=lambda _: None, timeout_s=0)
+                self.assertEqual(outcome, "failed")
+                self.state.replay_failed(crawler.game_hash("42"))
+        self.assertIsNone(self.state.pending_replay())
+
+    def test_numbers_are_sent_only_after_the_match_upload(self):
+        crawler.replay_step(FakeReplayLcu(self.dir), self.state, lambda _: None)
+        sent = []
+        send = lambda games: (sent.append(games) or 200, [g["gameHash"] for g in games])  # noqa: E731
+        self.assertTrue(crawler.flush_replays(self.state, send, lambda _: None))
+        self.assertEqual(sent, [])  # match still spooled
+        self.state.unspool([crawler.game_hash("42")])
+        self.assertTrue(crawler.flush_replays(self.state, send, lambda _: None))
+        self.assertEqual(len(sent[0]), 1)
+        self.assertEqual(set(sent[0][0]), {"gameHash", "players"})
+        self.assertEqual(self.state.counts()["replays_sent"], 1)
+
+    def test_a_retry_answer_keeps_the_numbers(self):
+        crawler.replay_step(FakeReplayLcu(self.dir), self.state, lambda _: None)
+        self.state.unspool([crawler.game_hash("42")])
+        self.assertTrue(crawler.flush_replays(self.state, lambda games: (200, []), lambda _: None))
+        self.assertEqual(self.state.counts()["replays_read"], 1)
+        self.assertFalse(crawler.flush_replays(self.state, lambda games: (401, []), lambda _: None))
+
+    def test_backfill_queues_earlier_games_of_the_patch_once(self):
+        state = crawler.State(":memory:")
+        state.add_game("7", "snowball")
+        state.finish_game("7", dict(EXPECTED, gameHash=crawler.game_hash("7"), patch="26.21"))
+        state.db.execute("DELETE FROM replays")
+        self.assertEqual(state.backfill_replays("26.22"), 0)
+        self.assertEqual(state.backfill_replays("26.21"), 1)
+        self.assertEqual(state.backfill_replays("26.21"), 0)
+
+
 if __name__ == "__main__":
     unittest.main()
