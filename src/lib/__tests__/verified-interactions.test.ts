@@ -20,7 +20,7 @@ describe("verified augment interactions", () => {
   };
   const slugs = new Set(augments.map((a) => a.slug));
 
-  test("covers jeweled-gauntlet, weapon-of-destiny and their verified partner augments", () => {
+  test("covers high-impression search augments, 26.22–26.23 bugfixes and their verified partner augments", () => {
     for (const slug of [
       "jeweled-gauntlet",
       "jeweled-bracelet",
@@ -28,10 +28,25 @@ describe("verified augment interactions", () => {
       "escapade",
       "adapt",
       "weapon-of-destiny",
+      "bees",
+      "one-hit-wonder",
+      "bread-and-butter",
+      "bread-and-jam",
+      "bread-and-cheese",
+      "dashing",
+      "pursuit-of-haste",
+      "spin-to-win",
+      "crimson-cobalt",
+      "tickle-monster",
+      "quest-wooglets-witchcap",
+      "ultra-hydra",
+      "king-me",
+      "circle-of-death",
     ]) {
       expect(verifiedInteractionEntries()[slug], slug).toBeDefined();
       expect(verifiedInteractionEntries()[slug].length, slug).toBeGreaterThan(0);
     }
+    expect(verifiedInteractionEntries()["weapon-of-destiny"].length).toBeGreaterThanOrEqual(5);
   });
 
   test("every entry and target names a catalog augment, or carries a 13-locale topic label", () => {
@@ -47,7 +62,17 @@ describe("verified augment interactions", () => {
     }
   });
 
-  test("every interaction is translated into all 13 languages with matching numbers and no hedging", () => {
+  test("every interaction is translated into all 13 languages with matching numbers, Riot terms and no hedging", () => {
+    const forbiddenByLocale: Record<string, RegExp[]> = {
+      "zh-TW": [/大亂鬥/, /增強(?!版)/, /增幅符文/, /增幅(?!裝置)/],
+      "zh-CN": [/ARAM ?大乱斗/, /增幅装置/, /增幅条目/],
+      ja: [/ARAM ?メイヘム/, /Mayhem/],
+      ko: [/메이헴/, /Mayhem/],
+      es: [/Mayhem/],
+      "pt-BR": [/Mayhem/, /\bAumentos?\b/],
+      ru: [/Mayhem/, /[Уу]силени[еяйюим]/],
+      tr: [/Mayhem/, /[Gg]üçlendirme/],
+    };
     for (const [slug, rows] of entries) {
       for (const [i, row] of rows.entries()) {
         expect(Object.keys(row.text).sort(), `${slug}[${i}]`).toEqual([...LOCALES].sort());
@@ -57,6 +82,10 @@ describe("verified augment interactions", () => {
           expect(line, `${slug}[${i}] ${locale}`).not.toMatch(/[{}@]|\bwin ?rate\b/i);
           expect(line, `${slug}[${i}] ${locale}`).not.toMatch(/(?<![\d.,])\d+[.,]\d{2}\s*%|%\s*\d+[.,]\d{2}(?!\d)/);
           expect(numbers(line), `${slug}[${i}] ${locale} numbers`).toEqual(numbers(row.text.en));
+          for (const bad of forbiddenByLocale[locale] ?? []) {
+            expect(line, `${slug}[${i}] ${locale} ${bad}`).not.toMatch(bad);
+            if (row.topic?.[locale]) expect(row.topic[locale], `${slug}[${i}] topic ${locale} ${bad}`).not.toMatch(bad);
+          }
         }
         expect(row.text.en, `${slug}[${i}] en hedging`).not.toMatch(/\b(may|might|probably|likely|should)\b/i);
         expect(row.text["zh-TW"], `${slug}[${i}] zh-TW hedging`).not.toMatch(/可能|或許|應該/);

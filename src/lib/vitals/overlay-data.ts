@@ -127,13 +127,66 @@ export async function readOverlayData(now = new Date(), request?: Request): Prom
 
   async function count(table: string, filters: [string, string][] = []): Promise<Count> {
     try {
-      const params = new URLSearchParams([["select", "*"], ...filters]);
+      const selectCol = filters[0]?.[0] ?? "*";
+      const params = new URLSearchParams([["select", selectCol], ...filters]);
       const response = await send(`/rest/v1/${table}`, params, "HEAD");
       const total = response.headers.get("content-range")?.match(/\/(\d+)$/);
       return total ? Number(total[1]) : null;
     } catch {
       return null;
     }
+  }
+
+  // Disjoint exhaustive primary-key (game_hash, slot) slices: (-inf,'1'), ['1','2'), ..., ['f',+inf).
+  // Each slice scans ~1/16 of telemetry_participants (~60k rows at 1M total) via the PK B-tree,
+  // staying well below PostgREST's 8-second statement_timeout before the single-pass RPC migration runs.
+  const PARTICIPANT_SHARD_THRESHOLD = 250_000;
+  const GAME_HASH_BOUNDS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b", "c", "d", "e", "f"] as const;
+  const GAME_HASH_SLICES: [string, string][][] = [
+    [["game_hash", `lt.${GAME_HASH_BOUNDS[0]}`]],
+    ...GAME_HASH_BOUNDS.slice(0, -1).map((lo, i): [string, string][] => [
+      ["game_hash", `gte.${lo}`],
+      ["game_hash", `lt.${GAME_HASH_BOUNDS[i + 1]}`],
+    ]),
+    [["game_hash", `gte.${GAME_HASH_BOUNDS.at(-1)}`]],
+  ];
+
+  async function shardedParticipantCount(column: string, filter: string): Promise<Count> {
+    const parts = await Promise.all(
+      GAME_HASH_SLICES.map((slice) => count("telemetry_participants", [[column, filter], ...slice])),
+    );
+    let sum = 0;
+    for (const part of parts) {
+      if (part === null) return null;
+      sum += part;
+    }
+    return sum;
+  }
+
+  async function participantCounts(): Promise<{ participants: Count; fields: Count[] }> {
+    try {
+      const raw = await (await send("/rest/v1/rpc/telemetry_participant_field_counts", new URLSearchParams())).json();
+      const obj = Array.isArray(raw) ? raw[0] : raw;
+      if (obj && typeof obj === "object" && typeof (obj as Record<string, unknown>).participants === "number") {
+        const rec = obj as Record<string, unknown>;
+        return {
+          participants: rec.participants as number,
+          fields: PARTICIPANT_FIELDS.map(({ column }) => (typeof rec[column] === "number" ? (rec[column] as number) : null)),
+        };
+      }
+    } catch {
+      // RPC migration not applied yet; fall back to PostgREST HEAD counts below.
+    }
+    const total = await count("telemetry_participants");
+    const shardUnindexed = total !== null && total >= PARTICIPANT_SHARD_THRESHOLD;
+    const fields = await Promise.all(
+      PARTICIPANT_FIELDS.map(({ column, filter }) =>
+        shardUnindexed && column !== "champion_slug"
+          ? shardedParticipantCount(column, filter)
+          : count("telemetry_participants", [[column, filter]]),
+      ),
+    );
+    return { participants: total, fields };
   }
 
   async function* rows<T>(table: string, params: URLSearchParams): AsyncGenerator<T> {
@@ -193,7 +246,7 @@ export async function readOverlayData(now = new Date(), request?: Request): Prom
     }
   }
 
-  const [games, ownedHistory, snowball, screenGames, patchCounts, dayCounts, participants, fields,
+  const [games, ownedHistory, snowball, screenGames, patchCounts, dayCounts, participantResult,
     roundsTotal, selected, graded, batchCounts, uploaderCount, versionList] = await Promise.all([
     count("telemetry_matches"),
     count("telemetry_matches", [["source", "eq.owned-history"]]),
@@ -201,8 +254,7 @@ export async function readOverlayData(now = new Date(), request?: Request): Prom
     count("telemetry_matches", [["contributor_slot", "not.is.null"]]),
     byPatch(),
     Promise.all(days.map(({ start, end }) => count("telemetry_matches", [["collected_at", `gte.${start}`], ["collected_at", `lt.${end}`]]))),
-    count("telemetry_participants"),
-    Promise.all(PARTICIPANT_FIELDS.map(({ column, filter }) => count("telemetry_participants", [[column, filter]]))),
+    participantCounts(),
     count("telemetry_round_choices"),
     count("telemetry_round_choices", [["selected_augment_slug", "not.is.null"]]),
     count("telemetry_round_choices", [["shown_tiers", "not.is.null"]]),
@@ -214,8 +266,8 @@ export async function readOverlayData(now = new Date(), request?: Request): Prom
   return {
     status: "ok", at, games, bySource: { ownedHistory, snowball }, screenGames, byPatch: patchCounts,
     days: days.map(({ day, partial }, i) => ({ day, games: dayCounts[i], partial })),
-    participants,
-    fields: PARTICIPANT_FIELDS.map(({ column, label }, i) => ({ column, label, filled: fields[i] })),
+    participants: participantResult.participants,
+    fields: PARTICIPANT_FIELDS.map(({ column, label }, i) => ({ column, label, filled: participantResult.fields[i] })),
     rounds: { total: roundsTotal, selected, graded },
     batches: Object.fromEntries(BATCH_STATUSES.map((status, i) => [status, batchCounts[i]])) as OverlayData["batches"],
     uploaders: uploaderCount, versions: versionList,

@@ -72,6 +72,70 @@ test("reads exact counts, walks the patch list, pages devices, and leaves an unr
   expect(heads).toContain("telemetry_round_choices?shown_tiers=not.is.null");
 });
 
+test("uses the single-pass telemetry_participant_field_counts RPC when installed, avoiding 11 full-table participant scans", async () => {
+  const participantHeads: string[] = [];
+  const request = async (path: string, params: URLSearchParams, method = "GET") => {
+    const table = path.replace("/rest/v1/", "");
+    if (table === "rpc/telemetry_participant_field_counts") {
+      return Response.json({
+        participants: 967_560,
+        champion_slug: 967_560,
+        augment_slugs: 951_200,
+        item_ids: 948_100,
+        damage_taken: 967_560,
+        damage_self_mitigated: 967_560,
+        time_ccing_others: 967_560,
+        gold_earned: 967_560,
+        champ_level: 967_560,
+        heals_on_teammates: 14_200,
+        damage_shielded_on_teammates: 14_200,
+        augment_damage: 14_200,
+      });
+    }
+    if (method === "HEAD") {
+      if (table === "telemetry_participants") participantHeads.push(params.toString());
+      return new Response(null, { headers: { "content-range": "0-0/10" } });
+    }
+    return Response.json([]);
+  };
+  const data = await readOverlayData(new Date("2026-12-07T00:00:00Z"), request);
+  expect(data.participants).toBe(967_560);
+  expect(data.fields.find((f) => f.column === "augment_slugs")?.filled).toBe(951_200);
+  expect(data.fields.find((f) => f.column === "heals_on_teammates")?.filled).toBe(14_200);
+  expect(participantHeads).toEqual([]);
+});
+
+test("shards unindexed participant counts across 16 primary-key game_hash slices when RPC is absent on 250k+ rows, reporting null if any slice fails", async () => {
+  const augmentSlices: string[] = [];
+  const request = async (path: string, params: URLSearchParams, method = "GET") => {
+    const table = path.replace("/rest/v1/", "");
+    if (table === "rpc/telemetry_participant_field_counts") throw new Error("404 not installed yet");
+    if (method === "HEAD") {
+      if (table === "telemetry_participants" && [...params.keys()].every((k) => k === "select")) {
+        return new Response(null, { headers: { "content-range": "0-0/967560" } });
+      }
+      if (table === "telemetry_participants" && params.has("augment_slugs")) {
+        expect(params.has("game_hash")).toBe(true);
+        augmentSlices.push(params.getAll("game_hash").join(","));
+        return new Response(null, { headers: { "content-range": "0-0/60000" } });
+      }
+      if (table === "telemetry_participants" && params.has("heals_on_teammates")) {
+        if (params.getAll("game_hash").includes("gte.f")) throw new Error("slice timeout");
+        return new Response(null, { headers: { "content-range": "0-0/100" } });
+      }
+      return new Response(null, { headers: { "content-range": "0-0/967560" } });
+    }
+    return Response.json([]);
+  };
+  const data = await readOverlayData(new Date("2026-12-07T00:00:00Z"), request);
+  expect(data.participants).toBe(967_560);
+  expect(augmentSlices).toHaveLength(16);
+  expect(augmentSlices[0]).toBe("lt.1");
+  expect(augmentSlices[15]).toBe("gte.f");
+  expect(data.fields.find((f) => f.column === "augment_slugs")?.filled).toBe(16 * 60_000);
+  expect(data.fields.find((f) => f.column === "heals_on_teammates")?.filled).toBeNull();
+});
+
 test("the limiter never runs more than n tasks at once and runs every task", async () => {
   const slot = limiter(2);
   let running = 0, most = 0;
