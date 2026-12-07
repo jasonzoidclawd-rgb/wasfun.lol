@@ -14,6 +14,30 @@ export interface ChangelogEntry {
 
 export const OVERLAY_CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: "0.3.18",
+    date: "2026-12-07",
+    items: {
+      en: [
+        "Augment badges now form one row above the cards: each badge is as wide as its card, all stand on the same line at the same height, and they no longer overlap.",
+        "Badge plates are now opaque, so the game's kill announcements no longer show through the numbers.",
+        "In a small window, the lines least needed to choose (other augments of the direction, core items, then the shares line) fold away so the badges stay inside the window; the \"Reroll beats best\" line now runs under the rates across the whole badge.",
+        "The \"Live rates unavailable\" note now sits above the row of badges instead of over the middle one.",
+      ],
+      "zh-TW": [
+        "增幅徽章改為卡片上方的一整排：每塊和卡片一樣寬、站在同一條線上、一樣高，不再互相重疊。",
+        "徽章底板改為不透明，遊戲的擊殺公告不會再透到數字上。",
+        "視窗較小時，會依序收起選卡時最不需要的行（同路增幅、核心裝、佔比行），讓徽章留在視窗內；「重骰勝過最佳」改放在數據下方，橫跨整塊徽章。",
+        "「即時勝率暫時無法取得」的提示改放在整排徽章上方，不再蓋住中間那塊。",
+      ],
+      "zh-CN": [
+        "强化徽章改为卡片上方的一整排：每块和卡片一样宽、站在同一条线上、一样高，不再互相重叠。",
+        "徽章底板改为不透明，游戏的击杀公告不会再透到数字上。",
+        "窗口较小时，会依次收起选卡时最不需要的行（同路强化、核心装备、占比行），让徽章留在窗口内；「重掷胜过最佳」改放在数据下方，横跨整块徽章。",
+        "「实时胜率暂时无法获取」的提示改放在整排徽章上方，不再盖住中间那块。",
+      ],
+    },
+  },
+  {
     version: "0.3.17",
     date: "2026-12-02",
     items: {
