@@ -11,9 +11,13 @@ const PRIVATE_PATHS = ["/account", "/admin"].flatMap((p) => [
 /**
  * Crawlers that only gather model-training data (owner decision 2026-11-15:
  * they cost the self-hosted Mini load and bring no visitors). Each is a
- * robots.txt product token; Google-Extended and Applebot-Extended are opt-out
- * tokens only (Googlebot and Applebot keep crawling for search). robots.txt
- * is advisory, so the same crawlers are also blocked at Cloudflare's edge.
+ * robots.txt product token; Applebot-Extended is an opt-out token only
+ * (Applebot keeps crawling for search). robots.txt is advisory, so the same
+ * crawlers are also blocked at Cloudflare's edge.
+ *
+ * Google-Extended is NOT listed (owner decision 2026-12-07): the token also
+ * gates Gemini's grounding on our pages, and Gemini cited us 0 times while it
+ * was blocked (2026-11-15 to 2026-12-07).
  */
 export const AI_TRAINING_CRAWLERS = [
   "GPTBot",
@@ -21,7 +25,6 @@ export const AI_TRAINING_CRAWLERS = [
   "anthropic-ai",
   "CCBot",
   "Bytespider",
-  "Google-Extended",
   "GoogleOther",
   "Applebot-Extended",
   "meta-externalagent",

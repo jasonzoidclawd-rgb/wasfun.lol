@@ -30,9 +30,13 @@ describe("robots.txt AI crawlers", () => {
     .map((agent) => agent.toLowerCase());
 
   test("blocks crawlers that only collect model-training data", () => {
-    for (const agent of ["GPTBot", "ClaudeBot", "CCBot", "Bytespider", "Google-Extended", "Applebot-Extended", "meta-externalagent", "Amazonbot"]) {
+    for (const agent of ["GPTBot", "ClaudeBot", "CCBot", "Bytespider", "Applebot-Extended", "meta-externalagent", "Amazonbot"]) {
       expect(blockedAgents).toContain(agent.toLowerCase());
     }
+  });
+
+  test("lets Google-Extended in, so Gemini can ground answers on our pages (owner decision 2026-12-07)", () => {
+    expect(blockedAgents).not.toContain("google-extended");
   });
 
   test("keeps search engines and user-triggered AI fetchers allowed, so answers can still cite and link us", () => {
