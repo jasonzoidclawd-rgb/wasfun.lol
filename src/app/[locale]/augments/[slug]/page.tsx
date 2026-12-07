@@ -41,6 +41,8 @@ import { PICK_MIN_GAMES } from "@/lib/augments/pick-stages";
 import { isDisabled, isNewThisPatch, noCurrentStatsKey, unseenThisPatch } from "@/lib/augments/availability";
 import { addedRecently } from "@/lib/augments/recent";
 import { AugmentChampionBuilds, type AugmentChampionBuild } from "@/components/augments/AugmentChampionBuilds";
+import { AugmentCommonItems, type CommonItemRow } from "@/components/augments/AugmentCommonItems";
+import { commonItems } from "@/lib/augments/common-items";
 import type { AugmentRarity, AugmentType } from "@/lib/types";
 import { LetterChip } from "@/components/grades/LetterChip";
 import { loadScorePack } from "@/lib/score/pack";
@@ -416,6 +418,14 @@ export default async function AugmentDetailPage({
       }
     }
   }
+  // What players who held it ended the game with, from our own collected matches
+  // (counts and shares, no win rate; off with the stats kill switch).
+  const common = augmentStatsEnabled() ? commonItems(augment.slug, clocks.structuralPatch) : null;
+  const commonRows: CommonItemRow[] = [];
+  if (common) {
+    const info = resolveBuildItems(common.items.map((it) => it.id), await readItemsFile<ItemsFile>(), locale);
+    for (const it of common.items) if (info[it.id]) commonRows.push({ id: it.id, ...info[it.id], share: it.share });
+  }
   // The first-screen next step: build plans of the champions that play it most
   // (the provider's game counts, no rate shown; off with the kill switch).
   // Only 8 of 100 augment views went on to another page (vitals, 2026-11-26).
@@ -489,6 +499,12 @@ export default async function AugmentDetailPage({
   // what it does comes first: it is what most searches for an augment ask
   const effectAnswer = augmentEffectAnswer(augment, locale, gameTextKeywords);
   if (effectAnswer) faq.unshift({ question: tq("augmentWorkQ", { name: augmentName }), answer: effectAnswer, gameText: true });
+  // what people build with it comes right after what it does
+  if (common && commonRows.length) {
+    const items = nameList(commonRows.map((it) => t("commonItemsItem", { item: it.name, share: percent(it.share, locale) })), locale);
+    const rows = new Intl.NumberFormat(locale).format(common.rows);
+    faq.splice(effectAnswer ? 1 : 0, 0, { question: tq("augmentItemsQ", { name: augmentName }), answer: tq("augmentItemsA", { name: augmentName, rows, patch: common.patch, champions: common.champions, items }) });
+  }
   // the one thing a quoted answer can't do for the reader: rank the three cards they were offered
   if (live) faq.push({ question: tq("augmentOfferedQ", { name: augmentName }), answer: tq("augmentOfferedA", { url: localizedUrl("/pick", locale as Locale) }) });
   if (faqDate) faq.push({ question: tq("updatedQ"), answer: tq("updatedA", { source: getStatsProvider().name, date: faqDate }) });
@@ -756,6 +772,9 @@ export default async function AugmentDetailPage({
                   </ul>
                 )}
               </section>
+            )}
+            {common && commonRows.length > 0 && (
+              <AugmentCommonItems name={augmentName} rows={common.rows} patch={common.patch} champions={common.champions} items={commonRows} locale={locale} />
             )}
             {who?.available && <div data-track-section="builds"><AugmentChampionBuilds compact name={augmentName} rows={whoBuilds} lead={whoBuildsLead} /></div>}
             {/* ─── the augment's tier across all champions (the source's S+ to C) ─── */}
