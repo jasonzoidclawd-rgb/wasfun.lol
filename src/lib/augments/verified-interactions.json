@@ -3,11 +3,19 @@
   "augments": {
     "jeweled-gauntlet": [
       {
-        "targets": ["escapade", "adapt"],
-        "source": { "kind": "patchNotes", "patch": "26.22" },
+        "targets": [
+          "escapade",
+          "adapt"
+        ],
+        "source": {
+          "kind": "patchNotes",
+          "patch": "26.22"
+        },
         "basis": {
           "self": {
-            "riot": { "values:CritConverRatio": 0.00045 }
+            "riot": {
+              "values:CritConverRatio": 0.00045
+            }
           },
           "patchNote": {
             "patch": "26.22",
@@ -32,16 +40,26 @@
         }
       },
       {
-        "targets": ["jeweled-bracelet"],
-        "source": { "kind": "wiki" },
+        "targets": [
+          "jeweled-bracelet"
+        ],
+        "source": {
+          "kind": "wiki"
+        },
         "basis": {
           "self": {
-            "riot": { "values:CritDamageTooltip": 45 },
-            "wiki": ["their critical strike chances can be rolled simultaneously, stacking their critical strike damage modifiers additively"]
+            "riot": {
+              "values:CritDamageTooltip": 45
+            },
+            "wiki": [
+              "their critical strike chances can be rolled simultaneously, stacking their critical strike damage modifiers additively"
+            ]
           },
           "partners": {
             "jeweled-bracelet": {
-              "tooltip": ["{{SpellName}} can <crit>Critically Strike</crit>"]
+              "tooltip": [
+                "{{SpellName}} can <crit>Critically Strike</crit>"
+              ]
             }
           }
         },
@@ -62,12 +80,18 @@
         }
       },
       {
-        "targets": ["vulnerability"],
-        "source": { "kind": "wiki" },
+        "targets": [
+          "vulnerability"
+        ],
+        "source": {
+          "kind": "wiki"
+        },
         "basis": {
           "partners": {
             "vulnerability": {
-              "wiki": ["Vulnerability can roll a critical strike simultaneously with Jeweled Gauntlet and Jeweled Bracelet."]
+              "wiki": [
+                "Vulnerability can roll a critical strike simultaneously with Jeweled Gauntlet and Jeweled Bracelet."
+              ]
             }
           }
         },
@@ -90,16 +114,26 @@
     ],
     "jeweled-bracelet": [
       {
-        "targets": ["jeweled-gauntlet"],
-        "source": { "kind": "wiki" },
+        "targets": [
+          "jeweled-gauntlet"
+        ],
+        "source": {
+          "kind": "wiki"
+        },
         "basis": {
           "self": {
-            "tooltip": ["{{SpellName}} can <crit>Critically Strike</crit>"],
-            "wiki": ["their critical strike chances can be rolled simultaneously, stacking their critical strike damage modifiers additively"]
+            "tooltip": [
+              "{{SpellName}} can <crit>Critically Strike</crit>"
+            ],
+            "wiki": [
+              "their critical strike chances can be rolled simultaneously, stacking their critical strike damage modifiers additively"
+            ]
           },
           "partners": {
             "jeweled-gauntlet": {
-              "riot": { "values:CritDamageTooltip": 45 }
+              "riot": {
+                "values:CritDamageTooltip": 45
+              }
             }
           }
         },
@@ -120,12 +154,18 @@
         }
       },
       {
-        "targets": ["vulnerability"],
-        "source": { "kind": "wiki" },
+        "targets": [
+          "vulnerability"
+        ],
+        "source": {
+          "kind": "wiki"
+        },
         "basis": {
           "partners": {
             "vulnerability": {
-              "wiki": ["Vulnerability can roll a critical strike simultaneously with Jeweled Gauntlet and Jeweled Bracelet."]
+              "wiki": [
+                "Vulnerability can roll a critical strike simultaneously with Jeweled Gauntlet and Jeweled Bracelet."
+              ]
             }
           }
         },
@@ -148,11 +188,18 @@
     ],
     "vulnerability": [
       {
-        "targets": ["jeweled-gauntlet", "jeweled-bracelet"],
-        "source": { "kind": "wiki" },
+        "targets": [
+          "jeweled-gauntlet",
+          "jeweled-bracelet"
+        ],
+        "source": {
+          "kind": "wiki"
+        },
         "basis": {
           "self": {
-            "wiki": ["Vulnerability can roll a critical strike simultaneously with Jeweled Gauntlet and Jeweled Bracelet."]
+            "wiki": [
+              "Vulnerability can roll a critical strike simultaneously with Jeweled Gauntlet and Jeweled Bracelet."
+            ]
           }
         },
         "text": {
@@ -174,12 +221,19 @@
     ],
     "escapade": [
       {
-        "targets": ["jeweled-gauntlet"],
-        "source": { "kind": "patchNotes", "patch": "26.22" },
+        "targets": [
+          "jeweled-gauntlet"
+        ],
+        "source": {
+          "kind": "patchNotes",
+          "patch": "26.22"
+        },
         "basis": {
           "partners": {
             "jeweled-gauntlet": {
-              "riot": { "values:CritConverRatio": 0.00045 }
+              "riot": {
+                "values:CritConverRatio": 0.00045
+              }
             }
           },
           "patchNote": {
@@ -207,12 +261,19 @@
     ],
     "adapt": [
       {
-        "targets": ["jeweled-gauntlet"],
-        "source": { "kind": "patchNotes", "patch": "26.22" },
+        "targets": [
+          "jeweled-gauntlet"
+        ],
+        "source": {
+          "kind": "patchNotes",
+          "patch": "26.22"
+        },
         "basis": {
           "partners": {
             "jeweled-gauntlet": {
-              "riot": { "values:CritConverRatio": 0.00045 }
+              "riot": {
+                "values:CritConverRatio": 0.00045
+              }
             }
           },
           "patchNote": {
@@ -240,8 +301,12 @@
     ],
     "weapon-of-destiny": [
       {
-        "targets": ["quest-wooglets-witchcap"],
-        "source": { "kind": "wiki" },
+        "targets": [
+          "quest-wooglets-witchcap"
+        ],
+        "source": {
+          "kind": "wiki"
+        },
         "basis": {
           "self": {
             "wiki": [
@@ -266,8 +331,12 @@
         }
       },
       {
-        "targets": ["ultra-hydra"],
-        "source": { "kind": "wiki" },
+        "targets": [
+          "ultra-hydra"
+        ],
+        "source": {
+          "kind": "wiki"
+        },
         "basis": {
           "self": {
             "wiki": [
@@ -308,7 +377,10 @@
           "tr": "Dönüşen eşyalar",
           "vi": "Trang bị biến đổi"
         },
-        "source": { "kind": "patchNotes", "patch": "26.22" },
+        "source": {
+          "kind": "patchNotes",
+          "patch": "26.22"
+        },
         "basis": {
           "patchNote": {
             "patch": "26.22",
@@ -330,6 +402,749 @@
           "ru": "Остается на улучшенном предмете при его трансформации, не переключаясь на другой слот (ошибка исправлена в обновлении 26.22).",
           "tr": "Geliştirilen eşya dönüştüğünde başka bir eşya yuvasına geçmek yerine aynı eşyada kalır (26.22 yamasında hata giderildi).",
           "vi": "Giữ nguyên hiệu ứng trên trang bị được cường hóa khi trang bị đó biến đổi thay vì nhảy sang ô trang bị khác (đã sửa lỗi ở bản 26.22)."
+        }
+      },
+      {
+        "targets": [
+          "quest-wooglets-witchcap",
+          "ultra-hydra",
+          "void-immolation"
+        ],
+        "source": {
+          "kind": "patchNotes",
+          "patch": "26.23"
+        },
+        "basis": {
+          "self": {
+            "wiki": [
+              "Ultra Hydra, Void Immolation, and Wooglet's Witchcap are however eligible items and can be granted the passive despite not being Legendary items."
+            ]
+          },
+          "patchNote": {
+            "patch": "26.23",
+            "augmentId": "WeaponOfDestiny",
+            "fragment": "Fixed a bug where Weapon of Destiny could not apply to unique items like Wooglet's Witchcap."
+          }
+        },
+        "text": {
+          "en": "Applies directly to unique quest reward items such as Wooglet's Witchcap, Ultra Hydra, and Void Immolation even though they are not Legendary-tier items (bug fixed in Patch 26.23).",
+          "zh-TW": "可直接套用於烏莉特的法帽、究極九頭蛇與伊卡西亞殞落任務獎勵等獨特道具，即使它們不屬於傳說階級（26.23 版本已修正錯誤）。",
+          "zh-CN": "可直接作用于沃格勒特的巫师帽、终极九头蛇与艾卡西亚的陷落任务奖励等特殊装备，即便它们不属于传说级装备（26.23 版本已修复错误）。",
+          "ja": "レジェンダリーティアではないウーグレット ウィッチキャップ、ウルトラ ハイドラ、イカシアの滅亡のクエスト報酬などの固有アイテムにも直接適用される（パッチ26.23で不具合修正）。",
+          "ko": "전설급 아이템이 아닌 우글렛의 마녀 모자, 궁극의 히드라, 이케시아의 몰락 퀘스트 보상 같은 고유 아이템에도 직접 적용됩니다 (26.23 패치 버그 수정).",
+          "de": "Wird direkt auf einzigartige Quest-Belohnungsgegenstände wie Wooglets Hexenhaube, Ultra-Hydra und die Belohnung von Icathias Fall angewendet, obwohl sie keine legendären Gegenstände sind (Fehler in Patch 26.23 behoben).",
+          "es": "Se aplica directamente a objetos únicos de recompensa de misión como Sombrero de Wooglet, Ultrahidra y la recompensa de Caída de Icathia aunque no sean objetos legendarios (error corregido en la versión 26.23).",
+          "fr": "S'applique directement aux objets uniques de quête tels que Coiffe de Wooglet, Hydre ultra et la récompense de Chute d'Icathia bien qu'ils ne soient pas légendaires (bug corrigé au patch 26.23).",
+          "pl": "Działa bezpośrednio na unikalnych przedmiotach z zadań, takich jak Wiedźmi Kapelusz Woogleta, Ultra Hydra oraz nagroda z Upadku Icathii, mimo że nie są przedmiotami legendarnymi (błąd naprawiony w patchu 26.23).",
+          "pt-BR": "Aplica-se diretamente a itens únicos de missão como Chapéu Mágico de Wooglet, Ultra-Hidra e a recompensa de Queda de Icathia mesmo sem serem itens lendários (erro corrigido na atualização 26.23).",
+          "ru": "Напрямую применяется к уникальным предметам за задания, таким как Шляпа ведьмы, Ультрагидра и награда Падения Икатии, хотя они не являются легендарными (ошибка исправлена в обновлении 26.23).",
+          "tr": "Efsanevi aşamada olmasalar bile Wooglet'in Cadı Şapkası, Ultra Hydra ve Icathia'nın Düşüşü ödülü gibi özel görev eşyalarına doğrudan uygulanır (26.23 yamasında hata giderildi).",
+          "vi": "Áp dụng trực tiếp lên các trang bị phần thưởng nhiệm vụ đặc biệt như Mũ Phù Thủy Wooglet, Siêu Mãng Xà và phần thưởng Sự Sụp Đổ Của Icathia dù chúng không thuộc bậc Huyền Thoại (đã sửa lỗi ở bản 26.23)."
+        }
+      },
+      {
+        "targets": [],
+        "topic": {
+          "en": "Yun Tal Wildarrows",
+          "zh-TW": "雲陶狂箭",
+          "zh-CN": "育恩塔尔荒野箭",
+          "ja": "ユン・タル ワイルドアロー",
+          "ko": "윤 탈 야생화살",
+          "de": "Yun Tal-Wildpfeile",
+          "es": "Flechas Salvajes de Yun Tal",
+          "fr": "Flèches des Yun Tal",
+          "pl": "Nieokiełznane Strzały Yun Tal",
+          "pt-BR": "Flechatroz de Yun Tal",
+          "ru": "Дикие стрелы Юнталь",
+          "tr": "Yun Tal Yabanokları",
+          "vi": "Mũi Tên Yun Tal"
+        },
+        "source": {
+          "kind": "patchNotes",
+          "patch": "26.23"
+        },
+        "basis": {
+          "patchNote": {
+            "patch": "26.23",
+            "augmentId": "WeaponOfDestiny",
+            "fragment": "Fixed a bug where Yun Tal Wildarrows would not gain increased critical strike chance with Weapon of Destiny."
+          }
+        },
+        "text": {
+          "en": "Empowering Yun Tal Wildarrows grants increased critical strike chance per takedown alongside its other upgradeable stats (bug fixed in Patch 26.23).",
+          "zh-TW": "強化雲陶狂箭時，每次參與擊殺除了提升其他可成長能力值外，也會正常增加暴擊率（26.23 版本已修正錯誤）。",
+          "zh-CN": "强化育恩塔尔荒野箭时，每次参与击杀除其他可成长属性外也会正常增加暴击几率（26.23 版本已修复错误）。",
+          "ja": "ユン・タル ワイルドアローを強化すると、キル関与ごとに他の成長ステータスとあわせてクリティカル率も増加する（パッチ26.23で不具合修正）。",
+          "ko": "윤 탈 야생화살을 강화하면 처치 관여 시 다른 성장 능력치와 함께 치명타 확률도 정상적으로 증가합니다 (26.23 패치 버그 수정).",
+          "de": "Wird Yun Tal-Wildpfeile verstärkt, steigt bei Takedowns neben den übrigen aufwertbaren Werten auch die kritische Trefferchance (Fehler in Patch 26.23 behoben).",
+          "es": "Al mejorar Flechas Salvajes de Yun Tal, los derribos aumentan su probabilidad de golpe crítico junto con el resto de sus estadísticas mejorables (error corregido en la versión 26.23).",
+          "fr": "Renforcer Flèches des Yun Tal augmente bien ses chances de coup critique à chaque élimination en plus de ses autres statistiques évolutives (bug corrigé au patch 26.23).",
+          "pl": "Wzmocnienie Nieokiełznanych Strzał Yun Tal zwiększa szansę na trafienie krytyczne za udziały w zabójstwach wraz z pozostałymi ulepszanymi statystykami (błąd naprawiony w patchu 26.23).",
+          "pt-BR": "Fortalecer Flechatroz de Yun Tal concede Chance de Acerto Crítico adicional por abate junto com seus outros atributos aprimoráveis (erro corrigido na atualização 26.23).",
+          "ru": "Улучшение Диких стрел Юнталь увеличивает шанс критического удара за добивания наряду с остальными улучшаемыми характеристиками (ошибка исправлена в обновлении 26.23).",
+          "tr": "Yun Tal Yabanokları geliştirildiğinde alt etme başına diğer geliştirilebilir niteliklerle birlikte kritik vuruş ihtimali de artar (26.23 yamasında hata giderildi).",
+          "vi": "Cường hóa Mũi Tên Yun Tal giúp tăng thêm Tỉ Lệ Chí Mạng sau mỗi lần tham gia hạ gục cùng với các chỉ số nâng cấp khác (đã sửa lỗi ở bản 26.23)."
+        }
+      }
+    ],
+    "bees": [
+      {
+        "targets": [],
+        "topic": {
+          "en": "Spell-effect items",
+          "zh-TW": "技能效果道具",
+          "zh-CN": "技能特效装备",
+          "ja": "スキル効果アイテム",
+          "ko": "스킬 효과 아이템",
+          "de": "Fähigkeitseffekt-Gegenstände",
+          "es": "Objetos de efectos de hechizo",
+          "fr": "Objets à effets de sort",
+          "pl": "Przedmioty z efektami zaklęć",
+          "pt-BR": "Itens de efeito de habilidade",
+          "ru": "Предметы с эффектами умений",
+          "tr": "Yetenek etkisi eşyaları",
+          "vi": "Trang bị hiệu ứng kỹ năng"
+        },
+        "source": {
+          "kind": "wiki"
+        },
+        "basis": {
+          "self": {
+            "riot": {
+              "values:Damage_Duration": 2
+            },
+            "wiki": [
+              "The damage dealt by this augment counts as persistent area damage, thus it is able to trigger spell effects."
+            ]
+          }
+        },
+        "text": {
+          "en": "Swarm damage over the 2-second duration counts as persistent area damage and triggers item spell effects.",
+          "zh-TW": "蜂群在 2 秒持續時間內造成的傷害視為持續範圍傷害，可觸發道具的技能效果。",
+          "zh-CN": "蜂群在 2 秒持续时间内造成的伤害视为持续范围伤害，可触发装备的技能特效。",
+          "ja": "2秒間の蜂の群れによるダメージは継続範囲ダメージとして扱われ、アイテムのスキル効果を発動させる。",
+          "ko": "2초 동안 유지되는 벌 떼 피해는 지속 범위 피해로 판정되어 리안드리 등 아이템의 스킬 효과를 발동시킵니다.",
+          "de": "Der Schwarmschaden über 2 Sekunden zählt als anhaltender Flächenschaden und löst Fähigkeitseffekte von Gegenständen aus.",
+          "es": "El daño del enjambre durante 2 segundos cuenta como daño de área persistente y activa los efectos de hechizo de los objetos.",
+          "fr": "Les dégâts de l'essaim pendant 2 secondes comptent comme des dégâts de zone persistants et déclenchent les effets de sort des objets.",
+          "pl": "Obrażenia roju przez 2 sekundy liczą się jako długotrwałe obrażenia obszarowe i aktywują efekty zaklęć z przedmiotów.",
+          "pt-BR": "O dano do enxame ao longo de 2 segundos conta como dano em área persistente e ativa efeitos de habilidade de itens.",
+          "ru": "Урон роя в течение 2 секунд считается периодическим уроном по площади и активирует эффекты умений от предметов.",
+          "tr": "Sürünün 2 saniye boyunca verdiği hasar kalıcı alan hasarı sayılır ve eşyaların yetenek etkilerini tetikler.",
+          "vi": "Sát thương bầy ong trong 2 giây được tính là sát thương diện rộng duy trì và kích hoạt hiệu ứng kỹ năng từ trang bị."
+        }
+      },
+      {
+        "targets": [],
+        "topic": {
+          "en": "On-hit effects",
+          "zh-TW": "命中效果",
+          "zh-CN": "攻击特效",
+          "ja": "通常攻撃時効果",
+          "ko": "적중 시 효과",
+          "de": "Treffereffekte",
+          "es": "Efectos de impacto",
+          "fr": "Effets à l'impact",
+          "pl": "Efekty przy trafieniu",
+          "pt-BR": "Efeitos ao contato",
+          "ru": "Эффекты при попадании",
+          "tr": "İsabet etkileri",
+          "vi": "Hiệu ứng đòn đánh"
+        },
+        "source": {
+          "kind": "wiki"
+        },
+        "basis": {
+          "self": {
+            "riot": {
+              "values:Damage_Duration": 2,
+              "formulas:{a21a0bfc}.0.Number": 0.4
+            },
+            "tooltip": [
+              "<keyword>Bees</keyword> apply <OnHit>%i:OnHit% On-Hit</OnHit> effects"
+            ],
+            "wiki": [
+              "applied on-hit effects at 40% effectiveness every 0.5 seconds (4 times total)"
+            ]
+          }
+        },
+        "text": {
+          "en": "Each 2-second swarm applies on-hit effects every 0.5 seconds (4 times total) at 40% effectiveness.",
+          "zh-TW": "每次持續 2 秒的蜂群每 0.5 秒會套用命中效果（共 4 次），每次效能為 40%。",
+          "zh-CN": "每次持续 2 秒的蜂群每 0.5 秒会施加攻击特效（共 4 次），每次效能为 40%。",
+          "ja": "2秒間の蜂の群れは0.5秒ごとに通常攻撃時効果を40%の効率で適用する（合計4回）。",
+          "ko": "2초 동안 유지되는 벌 떼는 0.5초마다 적중 시 효과를 40% 효율로 적용합니다 (총 4회).",
+          "de": "Jeder 2-sekündige Schwarm wendet alle 0,5 Sekunden Treffereffekte mit 40 % Wirksamkeit an (insgesamt 4-mal).",
+          "es": "Cada enjambre de 2 segundos aplica efectos de impacto cada 0,5 segundos (4 veces en total) al 40% de efectividad.",
+          "fr": "Chaque essaim de 2 secondes applique les effets à l'impact toutes les 0,5 seconde (4 fois au total) avec 40% d'efficacité.",
+          "pl": "Każdy trwający 2 sekundy rój nakłada efekty przy trafieniu co 0,5 sekundy (łącznie 4 razy) z 40% skutecznością.",
+          "pt-BR": "Cada enxame de 2 segundos aplica efeitos ao contato a cada 0,5 segundo (4 vezes no total) com 40% de eficácia.",
+          "ru": "Каждый рой длительностью 2 секунды накладывает эффекты при попадании каждые 0,5 секунды (всего 4 раза) с эффективностью 40%.",
+          "tr": "2 saniyelik her sürü, her 0,5 saniyede (toplam 4 kez) %40 etkinlikle isabet etkileri uygular.",
+          "vi": "Mỗi đợt bầy ong kéo dài 2 giây áp dụng hiệu ứng đòn đánh mỗi 0,5 giây (tổng cộng 4 lần) với 40% hiệu lực."
+        }
+      }
+    ],
+    "one-hit-wonder": [
+      {
+        "targets": [
+          "bread-and-butter",
+          "bread-and-jam",
+          "bread-and-cheese",
+          "dashing",
+          "pursuit-of-haste",
+          "spin-to-win"
+        ],
+        "source": {
+          "kind": "wiki"
+        },
+        "basis": {
+          "self": {
+            "wiki": [
+              "deals 7.5% increased damage per 10 ability haste you have",
+              "The cooldown of the ability can still be reduced by basic ability haste as well as augments that grant haste on them",
+              "Bread and Butter/Cheese/Jam, Dashing, Pursuit of Haste",
+              "Spin To Win. These same sources of haste will also not count for the damage increase ratio."
+            ]
+          }
+        },
+        "text": {
+          "en": "Ability-specific haste from Bread And Butter, Bread And Jam, Bread and Cheese, Dashing, Pursuit of Haste, and Spin To Win still reduces the upgraded ability's cooldown and does not count toward the 7.5% damage bonus per 10 ability haste.",
+          "zh-TW": "土司和奶油、土司和果醬、土司和起司、衝鋒、疾速追擊與一轉就贏提供的專屬技能疾速仍會縮短該技能冷卻時間，且不計入每 10 技能疾速增加 7.5% 傷害的倍率。",
+          "zh-CN": "面包和黄油、面包和果酱、面包和奶酪、全凭身法、急速之追求与旋转至胜提供的专属技能急速仍可缩短该技能冷却时间，且不计入每 10 技能急速提升 7.5% 伤害的比例。",
+          "ja": "パンとバター、パンとジャム、パンとチーズ、疾走、素早さの追求、勝利への回転による個別スキルヘイストは強化対象スキルのクールダウンを短縮し続け、スキルヘイスト10ごとの7.5%ダメージ増加には加算されない。",
+          "ko": "빵과 버터, 빵과 잼, 빵과 치즈, 돌진, 가속 추구, 승리를 위한 회전이 부여하는 개별 스킬 가속은 강화된 스킬의 재사용 대기시간을 그대로 줄여 주며, 스킬 가속 10당 7.5% 피해량 증가 계산에는 포함되지 않습니다.",
+          "de": "Fähigkeitsspezifische Fähigkeitstempo-Werte durch Das A und Q, Das A und W, Das A und E, Ungestüm, Streben nach Hast und Abgedreht verringern weiterhin die Abklingzeit der aufgewerteten Fähigkeit und zählen nicht für den Schadensbonus von 7,5 % pro 10 Fähigkeitstempo.",
+          "es": "La aceleración específica de habilidad de Pan y mantequilla, Pan y mermelada, Pan y Queso, Destellante, Buscando la Aceleración y Gira y Gana sigue reduciendo el enfriamiento de la habilidad mejorada y no cuenta para el 7,5% de daño adicional por cada 10 de aceleración de habilidades.",
+          "fr": "L'accélération de compétence spécifique octroyée par Maîtrise du A, Maîtrise du Z, Maîtrise du E, Ruée des braves, Quête de hâte et Tourbilol réduit toujours le délai de récupération de la compétence améliorée et ne compte pas dans le bonus de 7,5% de dégâts tous les 10 d'accélération de compétence.",
+          "pl": "Przyspieszenie konkretnej umiejętności z ulepszeń Bułka z Masłem, Bułka z Dżemem, Bułka z Serem, Skoczność, Pogoń za Przyspieszeniem oraz Młyniec nadal skraca czas odnowienia ulepszonej umiejętności i nie wlicza się do premii 7,5% obrażeń za każde 10 pkt. przyspieszenia umiejętności.",
+          "pt-BR": "A Aceleração específica de habilidade de Pão com Manteiga, Pão com Geleia, Pão com Queijo, Avançar, Busca por Aceleração e Giro da Vitória ainda reduz o Tempo de Recarga da habilidade aprimorada e não conta para o bônus de 7,5% de dano a cada 10 de Aceleração de Habilidade.",
+          "ru": "Специальное ускорение умений от аугментаций Хлеб с маслом, Хлеб с вареньем, Хлеб с сыром, Стремительность, Жажда ускорения и Опасный поворот по-прежнему сокращает перезарядку улучшенного умения и не учитывается в бонусе 7,5% урона за каждые 10 ускорения умений.",
+          "tr": "Yağlı Ekmek, Reçelli Ekmek, Peynirli Ekmek, Atılgan, Sürat Peşinde ve Dön Kazan eklentilerinden gelen yeteneğe özel yetenek hızı, geliştirilen yeteneğin bekleme süresini azaltmaya devam eder ve her 10 yetenek hızı başına %7,5 hasar artışına dahil edilmez.",
+          "vi": "Điểm hồi kỹ năng riêng biệt từ Bánh Mỳ & Bơ, Bánh Mỳ & Mứt, Bánh Mỳ & Phô-mai, Thân Thủ Lả Lướt, Theo Đuổi Tốc Độ và Xoay Là Thắng vẫn giảm hồi chiêu của kỹ năng được nâng cấp và không tính vào tỉ lệ tăng 7,5% sát thương mỗi 10 điểm hồi kỹ năng."
+        }
+      }
+    ],
+    "bread-and-butter": [
+      {
+        "targets": [
+          "one-hit-wonder"
+        ],
+        "source": {
+          "kind": "wiki"
+        },
+        "basis": {
+          "partners": {
+            "one-hit-wonder": {
+              "wiki": [
+                "deals 7.5% increased damage per 10 ability haste you have",
+                "The cooldown of the ability can still be reduced by basic ability haste as well as augments that grant haste on them",
+                "Bread and Butter/Cheese/Jam, Dashing, Pursuit of Haste",
+                "Spin To Win. These same sources of haste will also not count for the damage increase ratio."
+              ]
+            }
+          }
+        },
+        "text": {
+          "en": "Its ability-specific haste still reduces the cooldown of an ability upgraded by One Hit Wonder and does not count toward One Hit Wonder's 7.5% damage bonus per 10 ability haste.",
+          "zh-TW": "此專屬技能疾速仍會縮短受一片歌手強化技能的冷卻時間，且不計入一片歌手每 10 技能疾速增加 7.5% 傷害的倍率。",
+          "zh-CN": "此专属技能急速仍可缩短受单曲红人强化技能的冷却时间，且不计入单曲红人每 10 技能急速提升 7.5% 伤害的比例。",
+          "ja": "この個別スキルヘイストは一発屋で強化されたスキルのクールダウンも短縮し、一発屋のスキルヘイスト10ごとの7.5%ダメージ増加には加算されない。",
+          "ko": "이 증강의 개별 스킬 가속은 원 히트 원더로 강화된 스킬의 재사용 대기시간을 그대로 줄여 주며, 원 히트 원더의 스킬 가속 10당 7.5% 피해량 증가 계산에는 포함되지 않습니다.",
+          "de": "Dieses fähigkeitsspezifische Fähigkeitstempo verringert weiterhin die Abklingzeit einer durch One-Hit-Wonder aufgewerteten Fähigkeit und zählt nicht für dessen Schadensbonus von 7,5 % pro 10 Fähigkeitstempo.",
+          "es": "Su aceleración específica de habilidad sigue reduciendo el enfriamiento de una habilidad mejorada por Artista de un solo éxito y no cuenta para su 7,5% de daño adicional por cada 10 de aceleración de habilidades.",
+          "fr": "Son accélération de compétence spécifique réduit toujours le délai de récupération d'une compétence améliorée par Tube unique et ne compte pas dans le bonus de 7,5% de dégâts tous les 10 d'accélération de compétence.",
+          "pl": "To przyspieszenie konkretnej umiejętności nadal skraca czas odnowienia umiejętności ulepszonej przez Artystę Jednego Hitu i nie wlicza się do jego premii 7,5% obrażeń za każde 10 pkt. przyspieszenia umiejętności.",
+          "pt-BR": "Sua Aceleração específica de habilidade ainda reduz o Tempo de Recarga de uma habilidade aprimorada por Estrela de Um Sucesso Só e não conta para o bônus de 7,5% de dano a cada 10 de Aceleração de Habilidade.",
+          "ru": "Это специальное ускорение умения по-прежнему сокращает перезарядку умения, улучшенного Группой одного хита, и не учитывается в ее бонусе 7,5% урона за каждые 10 ускорения умений.",
+          "tr": "Yeteneğe özel bu yetenek hızı, Tek Kişilik Dev Kadro ile geliştirilen yeteneğin bekleme süresini azaltmaya devam eder ve her 10 yetenek hızı başına %7,5 hasar artışına dahil edilmez.",
+          "vi": "Điểm hồi kỹ năng riêng biệt này vẫn giảm hồi chiêu của kỹ năng được nâng cấp bởi Một Bài Nổi Luôn và không tính vào tỉ lệ tăng 7,5% sát thương mỗi 10 điểm hồi kỹ năng."
+        }
+      }
+    ],
+    "bread-and-jam": [
+      {
+        "targets": [
+          "one-hit-wonder"
+        ],
+        "source": {
+          "kind": "wiki"
+        },
+        "basis": {
+          "partners": {
+            "one-hit-wonder": {
+              "wiki": [
+                "deals 7.5% increased damage per 10 ability haste you have",
+                "The cooldown of the ability can still be reduced by basic ability haste as well as augments that grant haste on them",
+                "Bread and Butter/Cheese/Jam, Dashing, Pursuit of Haste",
+                "Spin To Win. These same sources of haste will also not count for the damage increase ratio."
+              ]
+            }
+          }
+        },
+        "text": {
+          "en": "Its ability-specific haste still reduces the cooldown of an ability upgraded by One Hit Wonder and does not count toward One Hit Wonder's 7.5% damage bonus per 10 ability haste.",
+          "zh-TW": "此專屬技能疾速仍會縮短受一片歌手強化技能的冷卻時間，且不計入一片歌手每 10 技能疾速增加 7.5% 傷害的倍率。",
+          "zh-CN": "此专属技能急速仍可缩短受单曲红人强化技能的冷却时间，且不计入单曲红人每 10 技能急速提升 7.5% 伤害的比例。",
+          "ja": "この個別スキルヘイストは一発屋で強化されたスキルのクールダウンも短縮し、一発屋のスキルヘイスト10ごとの7.5%ダメージ増加には加算されない。",
+          "ko": "이 증강의 개별 스킬 가속은 원 히트 원더로 강화된 스킬의 재사용 대기시간을 그대로 줄여 주며, 원 히트 원더의 스킬 가속 10당 7.5% 피해량 증가 계산에는 포함되지 않습니다.",
+          "de": "Dieses fähigkeitsspezifische Fähigkeitstempo verringert weiterhin die Abklingzeit einer durch One-Hit-Wonder aufgewerteten Fähigkeit und zählt nicht für dessen Schadensbonus von 7,5 % pro 10 Fähigkeitstempo.",
+          "es": "Su aceleración específica de habilidad sigue reduciendo el enfriamiento de una habilidad mejorada por Artista de un solo éxito y no cuenta para su 7,5% de daño adicional por cada 10 de aceleración de habilidades.",
+          "fr": "Son accélération de compétence spécifique réduit toujours le délai de récupération d'une compétence améliorée par Tube unique et ne compte pas dans le bonus de 7,5% de dégâts tous les 10 d'accélération de compétence.",
+          "pl": "To przyspieszenie konkretnej umiejętności nadal skraca czas odnowienia umiejętności ulepszonej przez Artystę Jednego Hitu i nie wlicza się do jego premii 7,5% obrażeń za każde 10 pkt. przyspieszenia umiejętności.",
+          "pt-BR": "Sua Aceleração específica de habilidade ainda reduz o Tempo de Recarga de uma habilidade aprimorada por Estrela de Um Sucesso Só e não conta para o bônus de 7,5% de dano a cada 10 de Aceleração de Habilidade.",
+          "ru": "Это специальное ускорение умения по-прежнему сокращает перезарядку умения, улучшенного Группой одного хита, и не учитывается в ее бонусе 7,5% урона за каждые 10 ускорения умений.",
+          "tr": "Yeteneğe özel bu yetenek hızı, Tek Kişilik Dev Kadro ile geliştirilen yeteneğin bekleme süresini azaltmaya devam eder ve her 10 yetenek hızı başına %7,5 hasar artışına dahil edilmez.",
+          "vi": "Điểm hồi kỹ năng riêng biệt này vẫn giảm hồi chiêu của kỹ năng được nâng cấp bởi Một Bài Nổi Luôn và không tính vào tỉ lệ tăng 7,5% sát thương mỗi 10 điểm hồi kỹ năng."
+        }
+      }
+    ],
+    "bread-and-cheese": [
+      {
+        "targets": [
+          "one-hit-wonder"
+        ],
+        "source": {
+          "kind": "wiki"
+        },
+        "basis": {
+          "partners": {
+            "one-hit-wonder": {
+              "wiki": [
+                "deals 7.5% increased damage per 10 ability haste you have",
+                "The cooldown of the ability can still be reduced by basic ability haste as well as augments that grant haste on them",
+                "Bread and Butter/Cheese/Jam, Dashing, Pursuit of Haste",
+                "Spin To Win. These same sources of haste will also not count for the damage increase ratio."
+              ]
+            }
+          }
+        },
+        "text": {
+          "en": "Its ability-specific haste still reduces the cooldown of an ability upgraded by One Hit Wonder and does not count toward One Hit Wonder's 7.5% damage bonus per 10 ability haste.",
+          "zh-TW": "此專屬技能疾速仍會縮短受一片歌手強化技能的冷卻時間，且不計入一片歌手每 10 技能疾速增加 7.5% 傷害的倍率。",
+          "zh-CN": "此专属技能急速仍可缩短受单曲红人强化技能的冷却时间，且不计入单曲红人每 10 技能急速提升 7.5% 伤害的比例。",
+          "ja": "この個別スキルヘイストは一発屋で強化されたスキルのクールダウンも短縮し、一発屋のスキルヘイスト10ごとの7.5%ダメージ増加には加算されない。",
+          "ko": "이 증강의 개별 스킬 가속은 원 히트 원더로 강화된 스킬의 재사용 대기시간을 그대로 줄여 주며, 원 히트 원더의 스킬 가속 10당 7.5% 피해량 증가 계산에는 포함되지 않습니다.",
+          "de": "Dieses fähigkeitsspezifische Fähigkeitstempo verringert weiterhin die Abklingzeit einer durch One-Hit-Wonder aufgewerteten Fähigkeit und zählt nicht für dessen Schadensbonus von 7,5 % pro 10 Fähigkeitstempo.",
+          "es": "Su aceleración específica de habilidad sigue reduciendo el enfriamiento de una habilidad mejorada por Artista de un solo éxito y no cuenta para su 7,5% de daño adicional por cada 10 de aceleración de habilidades.",
+          "fr": "Son accélération de compétence spécifique réduit toujours le délai de récupération d'une compétence améliorée par Tube unique et ne compte pas dans le bonus de 7,5% de dégâts tous les 10 d'accélération de compétence.",
+          "pl": "To przyspieszenie konkretnej umiejętności nadal skraca czas odnowienia umiejętności ulepszonej przez Artystę Jednego Hitu i nie wlicza się do jego premii 7,5% obrażeń za każde 10 pkt. przyspieszenia umiejętności.",
+          "pt-BR": "Sua Aceleração específica de habilidade ainda reduz o Tempo de Recarga de uma habilidade aprimorada por Estrela de Um Sucesso Só e não conta para o bônus de 7,5% de dano a cada 10 de Aceleração de Habilidade.",
+          "ru": "Это специальное ускорение умения по-прежнему сокращает перезарядку умения, улучшенного Группой одного хита, и не учитывается в ее бонусе 7,5% урона за каждые 10 ускорения умений.",
+          "tr": "Yeteneğe özel bu yetenek hızı, Tek Kişilik Dev Kadro ile geliştirilen yeteneğin bekleme süresini azaltmaya devam eder ve her 10 yetenek hızı başına %7,5 hasar artışına dahil edilmez.",
+          "vi": "Điểm hồi kỹ năng riêng biệt này vẫn giảm hồi chiêu của kỹ năng được nâng cấp bởi Một Bài Nổi Luôn và không tính vào tỉ lệ tăng 7,5% sát thương mỗi 10 điểm hồi kỹ năng."
+        }
+      }
+    ],
+    "dashing": [
+      {
+        "targets": [
+          "one-hit-wonder"
+        ],
+        "source": {
+          "kind": "wiki"
+        },
+        "basis": {
+          "partners": {
+            "one-hit-wonder": {
+              "wiki": [
+                "deals 7.5% increased damage per 10 ability haste you have",
+                "The cooldown of the ability can still be reduced by basic ability haste as well as augments that grant haste on them",
+                "Bread and Butter/Cheese/Jam, Dashing, Pursuit of Haste",
+                "Spin To Win. These same sources of haste will also not count for the damage increase ratio."
+              ]
+            }
+          }
+        },
+        "text": {
+          "en": "Its ability-specific haste still reduces the cooldown of an ability upgraded by One Hit Wonder and does not count toward One Hit Wonder's 7.5% damage bonus per 10 ability haste.",
+          "zh-TW": "此專屬技能疾速仍會縮短受一片歌手強化技能的冷卻時間，且不計入一片歌手每 10 技能疾速增加 7.5% 傷害的倍率。",
+          "zh-CN": "此专属技能急速仍可缩短受单曲红人强化技能的冷却时间，且不计入单曲红人每 10 技能急速提升 7.5% 伤害的比例。",
+          "ja": "この個別スキルヘイストは一発屋で強化されたスキルのクールダウンも短縮し、一発屋のスキルヘイスト10ごとの7.5%ダメージ増加には加算されない。",
+          "ko": "이 증강의 개별 스킬 가속은 원 히트 원더로 강화된 스킬의 재사용 대기시간을 그대로 줄여 주며, 원 히트 원더의 스킬 가속 10당 7.5% 피해량 증가 계산에는 포함되지 않습니다.",
+          "de": "Dieses fähigkeitsspezifische Fähigkeitstempo verringert weiterhin die Abklingzeit einer durch One-Hit-Wonder aufgewerteten Fähigkeit und zählt nicht für dessen Schadensbonus von 7,5 % pro 10 Fähigkeitstempo.",
+          "es": "Su aceleración específica de habilidad sigue reduciendo el enfriamiento de una habilidad mejorada por Artista de un solo éxito y no cuenta para su 7,5% de daño adicional por cada 10 de aceleración de habilidades.",
+          "fr": "Son accélération de compétence spécifique réduit toujours le délai de récupération d'une compétence améliorée par Tube unique et ne compte pas dans le bonus de 7,5% de dégâts tous les 10 d'accélération de compétence.",
+          "pl": "To przyspieszenie konkretnej umiejętności nadal skraca czas odnowienia umiejętności ulepszonej przez Artystę Jednego Hitu i nie wlicza się do jego premii 7,5% obrażeń za każde 10 pkt. przyspieszenia umiejętności.",
+          "pt-BR": "Sua Aceleração específica de habilidade ainda reduz o Tempo de Recarga de uma habilidade aprimorada por Estrela de Um Sucesso Só e não conta para o bônus de 7,5% de dano a cada 10 de Aceleração de Habilidade.",
+          "ru": "Это специальное ускорение умения по-прежнему сокращает перезарядку умения, улучшенного Группой одного хита, и не учитывается в ее бонусе 7,5% урона за каждые 10 ускорения умений.",
+          "tr": "Yeteneğe özel bu yetenek hızı, Tek Kişilik Dev Kadro ile geliştirilen yeteneğin bekleme süresini azaltmaya devam eder ve her 10 yetenek hızı başına %7,5 hasar artışına dahil edilmez.",
+          "vi": "Điểm hồi kỹ năng riêng biệt này vẫn giảm hồi chiêu của kỹ năng được nâng cấp bởi Một Bài Nổi Luôn và không tính vào tỉ lệ tăng 7,5% sát thương mỗi 10 điểm hồi kỹ năng."
+        }
+      }
+    ],
+    "pursuit-of-haste": [
+      {
+        "targets": [
+          "one-hit-wonder"
+        ],
+        "source": {
+          "kind": "wiki"
+        },
+        "basis": {
+          "partners": {
+            "one-hit-wonder": {
+              "wiki": [
+                "deals 7.5% increased damage per 10 ability haste you have",
+                "The cooldown of the ability can still be reduced by basic ability haste as well as augments that grant haste on them",
+                "Bread and Butter/Cheese/Jam, Dashing, Pursuit of Haste",
+                "Spin To Win. These same sources of haste will also not count for the damage increase ratio."
+              ]
+            }
+          }
+        },
+        "text": {
+          "en": "Its ability-specific haste still reduces the cooldown of an ability upgraded by One Hit Wonder and does not count toward One Hit Wonder's 7.5% damage bonus per 10 ability haste.",
+          "zh-TW": "此專屬技能疾速仍會縮短受一片歌手強化技能的冷卻時間，且不計入一片歌手每 10 技能疾速增加 7.5% 傷害的倍率。",
+          "zh-CN": "此专属技能急速仍可缩短受单曲红人强化技能的冷却时间，且不计入单曲红人每 10 技能急速提升 7.5% 伤害的比例。",
+          "ja": "この個別スキルヘイストは一発屋で強化されたスキルのクールダウンも短縮し、一発屋のスキルヘイスト10ごとの7.5%ダメージ増加には加算されない。",
+          "ko": "이 증강의 개별 스킬 가속은 원 히트 원더로 강화된 스킬의 재사용 대기시간을 그대로 줄여 주며, 원 히트 원더의 스킬 가속 10당 7.5% 피해량 증가 계산에는 포함되지 않습니다.",
+          "de": "Dieses fähigkeitsspezifische Fähigkeitstempo verringert weiterhin die Abklingzeit einer durch One-Hit-Wonder aufgewerteten Fähigkeit und zählt nicht für dessen Schadensbonus von 7,5 % pro 10 Fähigkeitstempo.",
+          "es": "Su aceleración específica de habilidad sigue reduciendo el enfriamiento de una habilidad mejorada por Artista de un solo éxito y no cuenta para su 7,5% de daño adicional por cada 10 de aceleración de habilidades.",
+          "fr": "Son accélération de compétence spécifique réduit toujours le délai de récupération d'une compétence améliorée par Tube unique et ne compte pas dans le bonus de 7,5% de dégâts tous les 10 d'accélération de compétence.",
+          "pl": "To przyspieszenie konkretnej umiejętności nadal skraca czas odnowienia umiejętności ulepszonej przez Artystę Jednego Hitu i nie wlicza się do jego premii 7,5% obrażeń za każde 10 pkt. przyspieszenia umiejętności.",
+          "pt-BR": "Sua Aceleração específica de habilidade ainda reduz o Tempo de Recarga de uma habilidade aprimorada por Estrela de Um Sucesso Só e não conta para o bônus de 7,5% de dano a cada 10 de Aceleração de Habilidade.",
+          "ru": "Это специальное ускорение умения по-прежнему сокращает перезарядку умения, улучшенного Группой одного хита, и не учитывается в ее бонусе 7,5% урона за каждые 10 ускорения умений.",
+          "tr": "Yeteneğe özel bu yetenek hızı, Tek Kişilik Dev Kadro ile geliştirilen yeteneğin bekleme süresini azaltmaya devam eder ve her 10 yetenek hızı başına %7,5 hasar artışına dahil edilmez.",
+          "vi": "Điểm hồi kỹ năng riêng biệt này vẫn giảm hồi chiêu của kỹ năng được nâng cấp bởi Một Bài Nổi Luôn và không tính vào tỉ lệ tăng 7,5% sát thương mỗi 10 điểm hồi kỹ năng."
+        }
+      }
+    ],
+    "spin-to-win": [
+      {
+        "targets": [
+          "one-hit-wonder"
+        ],
+        "source": {
+          "kind": "wiki"
+        },
+        "basis": {
+          "partners": {
+            "one-hit-wonder": {
+              "wiki": [
+                "deals 7.5% increased damage per 10 ability haste you have",
+                "The cooldown of the ability can still be reduced by basic ability haste as well as augments that grant haste on them",
+                "Bread and Butter/Cheese/Jam, Dashing, Pursuit of Haste",
+                "Spin To Win. These same sources of haste will also not count for the damage increase ratio."
+              ]
+            }
+          }
+        },
+        "text": {
+          "en": "Its ability-specific haste still reduces the cooldown of an ability upgraded by One Hit Wonder and does not count toward One Hit Wonder's 7.5% damage bonus per 10 ability haste.",
+          "zh-TW": "此專屬技能疾速仍會縮短受一片歌手強化技能的冷卻時間，且不計入一片歌手每 10 技能疾速增加 7.5% 傷害的倍率。",
+          "zh-CN": "此专属技能急速仍可缩短受单曲红人强化技能的冷却时间，且不计入单曲红人每 10 技能急速提升 7.5% 伤害的比例。",
+          "ja": "この個別スキルヘイストは一発屋で強化されたスキルのクールダウンも短縮し、一発屋のスキルヘイスト10ごとの7.5%ダメージ増加には加算されない。",
+          "ko": "이 증강의 개별 스킬 가속은 원 히트 원더로 강화된 스킬의 재사용 대기시간을 그대로 줄여 주며, 원 히트 원더의 스킬 가속 10당 7.5% 피해량 증가 계산에는 포함되지 않습니다.",
+          "de": "Dieses fähigkeitsspezifische Fähigkeitstempo verringert weiterhin die Abklingzeit einer durch One-Hit-Wonder aufgewerteten Fähigkeit und zählt nicht für dessen Schadensbonus von 7,5 % pro 10 Fähigkeitstempo.",
+          "es": "Su aceleración específica de habilidad sigue reduciendo el enfriamiento de una habilidad mejorada por Artista de un solo éxito y no cuenta para su 7,5% de daño adicional por cada 10 de aceleración de habilidades.",
+          "fr": "Son accélération de compétence spécifique réduit toujours le délai de récupération d'une compétence améliorée par Tube unique et ne compte pas dans le bonus de 7,5% de dégâts tous les 10 d'accélération de compétence.",
+          "pl": "To przyspieszenie konkretnej umiejętności nadal skraca czas odnowienia umiejętności ulepszonej przez Artystę Jednego Hitu i nie wlicza się do jego premii 7,5% obrażeń za każde 10 pkt. przyspieszenia umiejętności.",
+          "pt-BR": "Sua Aceleração específica de habilidade ainda reduz o Tempo de Recarga de uma habilidade aprimorada por Estrela de Um Sucesso Só e não conta para o bônus de 7,5% de dano a cada 10 de Aceleração de Habilidade.",
+          "ru": "Это специальное ускорение умения по-прежнему сокращает перезарядку умения, улучшенного Группой одного хита, и не учитывается в ее бонусе 7,5% урона за каждые 10 ускорения умений.",
+          "tr": "Yeteneğe özel bu yetenek hızı, Tek Kişilik Dev Kadro ile geliştirilen yeteneğin bekleme süresini azaltmaya devam eder ve her 10 yetenek hızı başına %7,5 hasar artışına dahil edilmez.",
+          "vi": "Điểm hồi kỹ năng riêng biệt này vẫn giảm hồi chiêu của kỹ năng được nâng cấp bởi Một Bài Nổi Luôn và không tính vào tỉ lệ tăng 7,5% sát thương mỗi 10 điểm hồi kỹ năng."
+        }
+      }
+    ],
+    "crimson-cobalt": [
+      {
+        "targets": [],
+        "topic": {
+          "en": "Empowered basic attacks",
+          "zh-TW": "強化普攻",
+          "zh-CN": "强化普攻",
+          "ja": "強化通常攻撃",
+          "ko": "강화 기본 공격",
+          "de": "Verstärkte normale Angriffe",
+          "es": "Ataques básicos potenciados",
+          "fr": "Attaques de base renforcées",
+          "pl": "Wzmocnione ataki podstawowe",
+          "pt-BR": "Ataques básicos fortalecidos",
+          "ru": "Усиленные автоатаки",
+          "tr": "Güçlendirilmiş normal saldırılar",
+          "vi": "Đòn đánh thường cường hóa"
+        },
+        "source": {
+          "kind": "patchNotes",
+          "patch": "26.22"
+        },
+        "basis": {
+          "self": {
+            "riot": {
+              "values:Debuff_Duration": 4,
+              "formulas:{8a7e6cfb}.0.Number": 0.65
+            }
+          },
+          "patchNote": {
+            "patch": "26.22",
+            "augmentId": "CrimsonCobalt",
+            "fragment": "Fixed a bug with Crimson Cobalt where some champion’s empowered basic attacks were not consuming the mark."
+          }
+        },
+        "text": {
+          "en": "Empowered basic attacks consume the 4-second mark on-hit to refund 65% of the upgraded ability's cooldown (bug fixed in Patch 26.22).",
+          "zh-TW": "強化普攻命中時會正常消耗 4 秒印記並返還該升級技能 65% 的冷卻時間（26.22 版本已修正錯誤）。",
+          "zh-CN": "强化普攻命中时会正常消耗 4 秒印记并返还该升级技能 65% 的冷却时间（26.22 版本已修复错误）。",
+          "ja": "強化通常攻撃の命中時にも4秒間のマークが消費され、強化対象スキルのクールダウンが65%短縮される（パッチ26.22で不具合修正）。",
+          "ko": "강화 기본 공격 적중 시에도 4초 표식을 정상 소모하여 강화된 스킬의 재사용 대기시간을 65% 돌려받습니다 (26.22 패치 버그 수정).",
+          "de": "Verstärkte normale Angriffe verbrauchen bei Treffern die 4-Sekunden-Markierung und erstatten 65 % der Abklingzeit der aufgewerteten Fähigkeit (Fehler in Patch 26.22 behoben).",
+          "es": "Los ataques básicos potenciados consumen la marca de 4 segundos al impactar para reducir un 65% el enfriamiento de la habilidad mejorada (error corregido en la versión 26.22).",
+          "fr": "Les attaques de base renforcées consomment bien la marque de 4 secondes à l'impact pour réduire de 65% le délai de récupération de la compétence améliorée (bug corrigé au patch 26.22).",
+          "pl": "Wzmocnione ataki podstawowe zużywają przy trafieniu 4-sekundowy znak, zwracając 65% czasu odnowienia ulepszonej umiejętności (błąd naprawiony w patchu 26.22).",
+          "pt-BR": "Ataques básicos fortalecidos consomem a marca de 4 segundos ao contato para restituir 65% do Tempo de Recarga da habilidade aprimorada (erro corrigido na atualização 26.22).",
+          "ru": "Усиленные автоатаки при попадании поглощают 4-секундную метку и сокращают перезарядку улучшенного умения на 65% (ошибка исправлена в обновлении 26.22).",
+          "tr": "Güçlendirilmiş normal saldırılar isabet halinde 4 saniyelik işareti tüketerek geliştirilen yeteneğin bekleme süresinin %65 kadarını iade eder (26.22 yamasında hata giderildi).",
+          "vi": "Đòn đánh thường cường hóa khi trúng đích sẽ tiêu thụ dấu ấn 4 giây để hoàn lại 65% hồi chiêu của kỹ năng được nâng cấp (đã sửa lỗi ở bản 26.22)."
+        }
+      }
+    ],
+    "tickle-monster": [
+      {
+        "targets": [],
+        "topic": {
+          "en": "Bonus AD items & on-hit",
+          "zh-TW": "額外物攻道具與命中效果",
+          "zh-CN": "额外攻击力装备与攻击特效",
+          "ja": "増加攻撃力アイテムと通常攻撃時効果",
+          "ko": "추가 공격력 아이템 및 적중 시 효과",
+          "de": "Bonus-Angriffsschaden & Treffereffekte",
+          "es": "Objetos de DA adicional y efectos de impacto",
+          "fr": "Objets de dégâts d'attaque bonus et impact",
+          "pl": "Przedmioty z dodatkowymi obrażeniami od ataku",
+          "pt-BR": "Itens de DdA adicional e efeitos ao contato",
+          "ru": "Предметы с доп. силой атаки и попадание",
+          "tr": "İlave SG eşyaları ve isabet etkileri",
+          "vi": "Trang bị SMCK cộng thêm và hiệu ứng đòn đánh"
+        },
+        "source": {
+          "kind": "wiki"
+        },
+        "basis": {
+          "self": {
+            "riot": {
+              "values:ADMultiplier": 1.75,
+              "formulas:{8577d32c}.0.StartValue": 5,
+              "formulas:{8577d32c}.0.EndValue": 50
+            },
+            "tooltip": [
+              "<OnHit>%i:OnHit% On-Hit</OnHit>"
+            ],
+            "wiki": [
+              "Convert all of your bonus attack damage into bonus attack speed at a rate of 1.75% bonus attack speed per 1 bonus attack damage. Additionally, your basic attacks deal 5 – 50 (based on level) bonus magic damage on-hit."
+            ]
+          }
+        },
+        "text": {
+          "en": "Converts all bonus attack damage from items and buffs into 7% bonus attack speed per 4 bonus attack damage while basic attacks apply 5 to 50 bonus magic damage on-hit.",
+          "zh-TW": "將道具與加成提供的所有額外物攻按每 4 點額外物攻轉為 7% 額外攻速，同時普攻附帶 5 至 50 點額外魔法命中傷害。",
+          "zh-CN": "将装备与加成提供的所有额外攻击力按每 4 点额外攻击力转为 7% 额外攻击速度，同时普攻附带 5 至 50 点额外魔法攻击特效伤害。",
+          "ja": "アイテムやバフによるすべての増加攻撃力を増加攻撃力4ごとに7%の増加攻撃速度へ変換し、通常攻撃に5〜50の追加魔法ダメージ（通常攻撃時効果）を付与する。",
+          "ko": "아이템과 효과로 얻는 모든 추가 공격력을 추가 공격력 4당 7%의 추가 공격 속도로 전환하며, 기본 공격 적중 시 5~50의 추가 마법 피해를 입힙니다.",
+          "de": "Wandelt sämtlichen zusätzlichen Angriffsschaden aus Gegenständen und Stärkungseffekten im Verhältnis von 7 % zusätzlichem Angriffstempo pro 4 zusätzlichem Angriffsschaden um, während normale Angriffe 5 bis 50 zusätzlichen magischen Schaden bei Treffern zufügen.",
+          "es": "Convierte todo el daño de ataque adicional de objetos y mejoras en un 7% de velocidad de ataque adicional por cada 4 de daño de ataque adicional, mientras los ataques básicos aplican de 5 a 50 de daño mágico adicional al impacto.",
+          "fr": "Convertit tous les dégâts d'attaque bonus provenant des objets et effets en 7% de vitesse d'attaque bonus tous les 4 de dégâts d'attaque bonus, tandis que les attaques de base infligent 5 à 50 de dégâts magiques supplémentaires à l'impact.",
+          "pl": "Przekształca wszystkie dodatkowe obrażenia od ataku z przedmiotów i wzmocnień w 7% dodatkowej prędkości ataku za każde 4 pkt. dodatkowych obrażeń od ataku, a ataki podstawowe zadają od 5 do 50 pkt. dodatkowych obrażeń magicznych przy trafieniu.",
+          "pt-BR": "Converte todo o Dano de Ataque adicional de itens e efeitos em 7% de Velocidade de Ataque adicional a cada 4 de Dano de Ataque adicional, enquanto ataques básicos aplicam de 5 a 50 de dano mágico adicional ao contato.",
+          "ru": "Преобразует всю дополнительную силу атаки от предметов и эффектов в 7% дополнительной скорости атаки за каждые 4 дополнительной силы атаки, а автоатаки наносят от 5 до 50 дополнительного магического урона при попадании.",
+          "tr": "Eşyalardan ve etkilerden gelen tüm ilave saldırı gücünü her 4 ilave saldırı gücü başına %7 ilave saldırı hızına dönüştürürken normal saldırılar isabet halinde 5 ila 50 ilave büyü hasarı verir.",
+          "vi": "Chuyển hóa toàn bộ sức mạnh công kích cộng thêm từ trang bị và bùa lợi thành 7% tốc độ đánh cộng thêm mỗi 4 sức mạnh công kích cộng thêm, đồng thời đòn đánh thường gây thêm 5 đến 50 sát thương phép trên đòn đánh."
+        }
+      }
+    ],
+    "quest-wooglets-witchcap": [
+      {
+        "targets": [
+          "weapon-of-destiny"
+        ],
+        "source": {
+          "kind": "wiki"
+        },
+        "basis": {
+          "partners": {
+            "weapon-of-destiny": {
+              "wiki": [
+                "If Weapon of Destiny upgrades Rabadon's Deathcap or Zhonya's Hourglass, and the quest is completed afterward, the upgrade is transferred to Wooglet's Witchcap. The number of takedowns/stat upgrades from the previously upgraded item will carry over."
+              ]
+            }
+          }
+        },
+        "text": {
+          "en": "If Weapon of Destiny empowers Rabadon's Deathcap or Zhonya's Hourglass before this quest finishes, the upgrade and all stacked takedowns carry over to Wooglet's Witchcap.",
+          "zh-TW": "若命定武器在此任務完成前先強化了死亡之帽或中婭沙漏，完成任務後強化效果與已累積的參與擊殺層數會一併繼承至烏莉特的法帽。",
+          "zh-CN": "若命运之武器在此任务完成前先强化了灭世者的死亡之帽或中娅沙漏，完成任务后强化效果与已叠参与击杀层数会一并继承至沃格勒特的巫师帽。",
+          "ja": "クエスト完了前に運命の武器でラバドン デスキャップまたはゾーニャの砂時計を強化していた場合、完了時に強化効果とキル関与スタックがウーグレット ウィッチキャップへ引き継がれる。",
+          "ko": "퀘스트 완료 전에 운명의 무기로 라바돈의 죽음모자나 존야의 모래시계를 강화하면, 완료 시 강화 효과와 누적 처치 관여 중첩이 우글렛의 마녀 모자로 그대로 이전됩니다.",
+          "de": "Hat Waffe des Schicksals vor Questabschluss Rabadons Todeshaube oder Zhonyas Stundenglas verstärkt, werden Aufwertung und gesammelte Takedown-Steigerungen auf Wooglets Hexenhaube übertragen.",
+          "es": "Si Arma del Destino mejora Sombrero Mortífero de Rabadon o Reloj de Arena de Zhonya antes de completar esta misión, la mejora y los derribos acumulados pasan a Sombrero de Wooglet.",
+          "fr": "Si Arme de la destinée renforce Coiffe de Rabadon ou Sablier de Zhonya avant la fin de cette quête, l'amélioration et les éliminations cumulées sont transférées sur Coiffe de Wooglet.",
+          "pl": "Jeśli Broń Przeznaczenia wzmocni Zabójczy Kapelusz Rabadona lub Klepsydrę Zhonyi przed ukończeniem tego zadania, ulepszenie i zebrane udziały w zabójstwach przechodzą na Wiedźmi Kapelusz Woogleta.",
+          "pt-BR": "Se Arma do Destino fortalecer Capuz da Morte de Rabadon ou Ampulheta de Zhonya antes da conclusão desta missão, o aprimoramento e os abates acumulados são transferidos para Chapéu Mágico de Wooglet.",
+          "ru": "Если Оружие судьбы улучшило Смертельную шляпу Рабадона или Песочные часы Жони до завершения этого задания, улучшение и накопленные добивания переходят на Шляпу ведьмы.",
+          "tr": "Bu görev tamamlanmadan önce Kaderin Silahı ile Rabadon'un Şapkası veya Zhonya'nın Kumsaati geliştirilirse, geliştirme ve biriken alt etmeler Wooglet'in Cadı Şapkası'na aktarılır.",
+          "vi": "Nếu Vũ Khí Định Mệnh đã cường hóa Mũ Phù Thủy Rabadon hoặc Đồng Hồ Cát Zhonya trước khi hoàn thành nhiệm vụ này, hiệu ứng nâng cấp và cộng dồn hạ gục sẽ chuyển sang Mũ Phù Thủy Wooglet."
+        }
+      },
+      {
+        "targets": [
+          "king-me"
+        ],
+        "source": {
+          "kind": "wiki"
+        },
+        "basis": {
+          "self": {
+            "wiki": [
+              "Wooglet's Witchcap cannot be upgraded by King Me."
+            ]
+          },
+          "partners": {
+            "king-me": {
+              "wiki": [
+                "King Me cannot upgrade Wooglet's Witchcap."
+              ]
+            }
+          }
+        },
+        "text": {
+          "en": "Wooglet's Witchcap cannot be upgraded by King Me.",
+          "zh-TW": "烏莉特的法帽無法被封我為王強化。",
+          "zh-CN": "沃格勒特的巫师帽无法被尊我为王升级。",
+          "ja": "ウーグレット ウィッチキャップは即位によるアイテム強化の対象にならない。",
+          "ko": "우글렛의 마녀 모자는 나는 왕이다로 강화할 수 없습니다.",
+          "de": "Wooglets Hexenhaube kann nicht durch Ich bin der König aufgewertet werden.",
+          "es": "Sombrero de Wooglet no puede mejorarse con Soy el Rey.",
+          "fr": "Coiffe de Wooglet ne peut pas être améliorée par Jeu de la reine.",
+          "pl": "Wiedźmi Kapelusz Woogleta nie może zostać ulepszony przez Królowanie.",
+          "pt-BR": "Chapéu Mágico de Wooglet não pode ser aprimorado por Eu, Rei!.",
+          "ru": "Шляпа ведьмы не может быть улучшена аугментацией Коронация.",
+          "tr": "Wooglet'in Cadı Şapkası, Kral Benim ile geliştirilemez.",
+          "vi": "Mũ Phù Thủy Wooglet không thể được nâng cấp bởi Lên Làm Vua."
+        }
+      }
+    ],
+    "ultra-hydra": [
+      {
+        "targets": [
+          "weapon-of-destiny"
+        ],
+        "source": {
+          "kind": "wiki"
+        },
+        "basis": {
+          "partners": {
+            "weapon-of-destiny": {
+              "wiki": [
+                "If Weapon of Destiny upgrades Profane Hydra, Ravenous Hydra, or Titanic Hydra, and the quest is completed afterward, the upgrade is transferred to Ultra Hydra. The number of takedowns/stat upgrades from the previously upgraded item will carry over."
+              ]
+            }
+          }
+        },
+        "text": {
+          "en": "If Weapon of Destiny empowers Profane Hydra, Ravenous Hydra, or Titanic Hydra before this quest finishes, the upgrade and all stacked takedowns carry over to Ultra Hydra.",
+          "zh-TW": "若命定武器在此任務完成前先強化了瀆神九頭蛇、狂怒九頭蛇或泰坦九頭蛇，完成任務後強化效果與已累積的參與擊殺層數會一併繼承至究極九頭蛇。",
+          "zh-CN": "若命运之武器在此任务完成前先强化了亵渎九头蛇、贪欲九头蛇或巨型九头蛇，完成任务后强化效果与已叠参与击杀层数会一并继承至终极九头蛇。",
+          "ja": "クエスト完了前に運命の武器でプロフェイン ハイドラ、ラヴァナス ハイドラ、またはタイタン ハイドラを強化していた場合、完了時に強化効果とキル関与スタックがウルトラ ハイドラへ引き継がれる。",
+          "ko": "퀘스트 완료 전에 운명의 무기로 불경한 히드라, 굶주린 히드라 또는 거대한 히드라를 강화하면, 완료 시 강화 효과와 누적 처치 관여 중첩이 궁극의 히드라로 그대로 이전됩니다.",
+          "de": "Hat Waffe des Schicksals vor Questabschluss Gottlose Hydra, Gefräßige Hydra oder Titanische Hydra verstärkt, werden Aufwertung und gesammelte Takedown-Steigerungen auf Ultra-Hydra übertragen.",
+          "es": "Si Arma del Destino mejora Hidra Profana, Hidra Voraz o Hidra Titánica antes de completar esta misión, la mejora y los derribos acumulados pasan a Ultrahidra.",
+          "fr": "Si Arme de la destinée renforce Hydre profane, Hydre vorace ou Hydre titanesque avant la fin de cette quête, l'amélioration et les éliminations cumulées sont transférées sur Hydre ultra.",
+          "pl": "Jeśli Broń Przeznaczenia wzmocni Bluźnierczą Hydrę, Krwiożerczą Hydrę lub Kolosalną Hydrę przed ukończeniem tego zadania, ulepszenie i zebrane udziały w zabójstwach przechodzą na Ultra Hydrę.",
+          "pt-BR": "Se Arma do Destino fortalecer Hidra Profana, Hidra Raivosa ou Hidra Titânica antes da conclusão desta missão, o aprimoramento e os abates acumulados são transferidos para Ultra-Hidra.",
+          "ru": "Если Оружие судьбы улучшило Нечестивую гидру, Ненасытную гидру или Титаническую гидру до завершения этого задания, улучшение и накопленные добивания переходят на Ультрагидру.",
+          "tr": "Bu görev tamamlanmadan önce Kaderin Silahı ile İtikatsız Hydra, Vahşi Hydra veya Haşmetli Hydra geliştirilirse, geliştirme ve biriken alt etmeler Ultra Hydra'ya aktarılır.",
+          "vi": "Nếu Vũ Khí Định Mệnh đã cường hóa Mãng Xà Kích, Rìu Mãng Xà hoặc Rìu Đại Mãng Xà trước khi hoàn thành nhiệm vụ này, hiệu ứng nâng cấp và cộng dồn hạ gục sẽ chuyển sang Siêu Mãng Xà."
+        }
+      }
+    ],
+    "king-me": [
+      {
+        "targets": [
+          "quest-wooglets-witchcap"
+        ],
+        "source": {
+          "kind": "wiki"
+        },
+        "basis": {
+          "self": {
+            "wiki": [
+              "King Me cannot upgrade Wooglet's Witchcap."
+            ]
+          },
+          "partners": {
+            "quest-wooglets-witchcap": {
+              "wiki": [
+                "Wooglet's Witchcap cannot be upgraded by King Me."
+              ]
+            }
+          }
+        },
+        "text": {
+          "en": "Cannot upgrade Wooglet's Witchcap when scanning inventory slots for an eligible Legendary item.",
+          "zh-TW": "在物品欄依序尋找可強化的傳說道具時，無法強化烏莉特的法帽。",
+          "zh-CN": "在装备栏依次查找可升级的传说级装备时，无法升级沃格勒特的巫师帽。",
+          "ja": "インベントリ内の対象レジェンダリーアイテムを順番に判定する際、ウーグレット ウィッチキャップは強化できない。",
+          "ko": "인벤토리에서 강화 가능한 전설급 아이템을 찾을 때 우글렛의 마녀 모자는 강화할 수 없습니다.",
+          "de": "Kann Wooglets Hexenhaube beim Durchsuchen des Inventars nach einem geeigneten legendären Gegenstand nicht aufwerten.",
+          "es": "No puede mejorar Sombrero de Wooglet al buscar un objeto legendario válido en el inventario.",
+          "fr": "Ne peut pas améliorer Coiffe de Wooglet lors de la recherche d'un objet légendaire éligible dans l'inventaire.",
+          "pl": "Nie może ulepszyć Wiedźmiego Kapelusza Woogleta podczas przeszukiwania ekwipunku w poszukiwaniu przedmiotu legendarnego.",
+          "pt-BR": "Não pode aprimorar Chapéu Mágico de Wooglet ao procurar um item lendário elegível no inventário.",
+          "ru": "Не может улучшить Шляпу ведьмы при поиске подходящего легендарного предмета в инвентаре.",
+          "tr": "Envanterde uygun bir Efsanevi eşya ararken Wooglet'in Cadı Şapkası'nı geliştiremez.",
+          "vi": "Không thể nâng cấp Mũ Phù Thủy Wooglet khi quét túi đồ để tìm trang bị Huyền Thoại hợp lệ."
+        }
+      }
+    ],
+    "circle-of-death": [
+      {
+        "targets": [],
+        "topic": {
+          "en": "Omnivamp",
+          "zh-TW": "全能吸血",
+          "zh-CN": "全能吸血",
+          "ja": "オムニヴァンプ",
+          "ko": "모든 피해 흡혈",
+          "de": "Omnivampir",
+          "es": "Omnivampirismo",
+          "fr": "Omnivampirisme",
+          "pl": "Wszechwampiryzm",
+          "pt-BR": "Vampirismo Universal",
+          "ru": "Всестороннее вытягивание жизни",
+          "tr": "Mutlak Sömürü",
+          "vi": "Hút Máu Toàn Phần"
+        },
+        "source": {
+          "kind": "patchNotes",
+          "patch": "26.23"
+        },
+        "basis": {
+          "self": {
+            "riot": {
+              "values:HealToDamageConversion": 0.7,
+              "values:DamageRange": 1000
+            }
+          },
+          "patchNote": {
+            "patch": "26.23",
+            "augmentId": "ARAM_CircleofDeath",
+            "fragment": "Fixed a bug with Circle of Death not dealing full damage if the user has omnivamp."
+          }
+        },
+        "text": {
+          "en": "Deals its full 70% of healing and health regeneration as magic damage within 1000 units when the holder has omnivamp (bug fixed in Patch 26.23).",
+          "zh-TW": "持有者具備全能吸血時，仍會完整將治療與生命回復量的 70% 轉為對 1000 距離內最近敵方英雄的魔法傷害（26.23 版本已修正錯誤）。",
+          "zh-CN": "持有者拥有全能吸血时，仍会完整将治疗与生命回复量的 70% 转化为对 1000 范围内最近敌方英雄的魔法伤害（26.23 版本已修复错误）。",
+          "ja": "オムニヴァンプを持っていても、体力回復および体力自動回復量の70%を1000ユニット以内の最も近い敵チャンピオンへ魔法ダメージとして完全に与える（パッチ26.23で不具合修正）。",
+          "ko": "모든 피해 흡혈을 보유한 상태에서도 회복 및 체력 재생량의 70%만큼 1000 거리 내 가장 가까운 적 챔피언에게 마법 피해를 온전히 입힙니다 (26.23 패치 버그 수정).",
+          "de": "Verursacht auch mit Omnivampir die vollen 70 % der Heilung und Lebensregeneration als magischen Schaden innerhalb von 1000 Einheiten (Fehler in Patch 26.23 behoben).",
+          "es": "Inflige el 70% completo de la curación y regeneración de vida como daño mágico en un alcance de 1000 unidades aunque tengas omnivampirismo (error corregido en la versión 26.23).",
+          "fr": "Inflige bien la totalité des 70% des soins et de la régénération de PV en dégâts magiques à moins de 1000 unités lorsque le porteur possède de l'omnivampirisme (bug corrigé au patch 26.23).",
+          "pl": "Zadaje pełne 70% wartości leczenia i regeneracji zdrowia jako obrażenia magiczne w zasięgu 1000 jedn., gdy posiadacz ma wszechwampiryzm (błąd naprawiony w patchu 26.23).",
+          "pt-BR": "Causa os 70% completos de cura e regeneração de Vida como dano mágico em até 1000 unidades mesmo quando o portador tem Vampirismo Universal (erro corrigido na atualização 26.23).",
+          "ru": "Наносит полные 70% от лечения и восстановления здоровья в виде магического урона в радиусе 1000 единиц при наличии всестороннего вытягивания жизни (ошибка исправлена в обновлении 26.23).",
+          "tr": "Mutlak Sömürü varken de iyileştirme ve can yenilenmesinin %70 kadarının tamamını 1000 birim içindeki en yakın rakip şampiyona büyü hasarı olarak verir (26.23 yamasında hata giderildi).",
+          "vi": "Gây đủ 70% lượng hồi máu và hồi phục máu thành sát thương phép trong phạm vi 1000 đơn vị ngay cả khi người sở hữu có Hút Máu Toàn Phần (đã sửa lỗi ở bản 26.23)."
         }
       }
     ]

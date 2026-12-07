@@ -40,7 +40,7 @@ export type SearchLoopReading =
 
 const LOCALES = new Set<string>(routing.locales);
 const INTERACTION_QUERY_RE =
-  /\b(work with|stack|interact|synergy|with|vs)\b|搭配|疊加|互動|觸發|有效嗎|有用吗|叠加|중첩|적용|重複/i;
+  /\b(work with|stack|interact|synergy|with|vs|liandry|heartsteel|infinity edge|shadowflame|nashor|guinsoo|runaan|zhonya|rabadon)\b|搭配|疊加|互動|觸發|有效嗎|有用吗|叠加|중첩|적용|重複|리안드리|무대|강철심장|존야|데캡|루난|구인수|몰왕|내셔|그림자불꽃|템트리|아이템/i;
 
 const round1 = (value: number) => Math.round(value * 10) / 10;
 const fmtCtr = (clicks: number, impressions: number) =>
@@ -151,7 +151,7 @@ export function buildSearchLoop(input: {
 
     const gaps: OpportunityGap[] = [];
     if (!hasKeyPoints && impressions >= 20) gaps.push("missing-key-points");
-    if (!hasInteractions && (asksInteraction || impressions >= 100)) gaps.push("missing-interactions");
+    if (!hasInteractions && asksInteraction) gaps.push("missing-interactions");
     if (position >= 4.5 && position <= 12.5 && ctr < 0.02 && impressions >= 30) gaps.push("rank-5-12-low-ctr");
     if (!gaps.length) continue;
 

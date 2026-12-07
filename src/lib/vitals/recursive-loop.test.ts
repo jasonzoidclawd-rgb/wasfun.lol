@@ -180,6 +180,31 @@ describe("recursive self-improvement vitals loop", () => {
 
       const mystery = loop.opportunities.find((o) => o.slug === "mystery-augment")!;
       expect(mystery.gaps).toContain("missing-key-points");
+      expect(mystery.gaps).not.toContain("missing-interactions");
+
+      const koItemLoop = buildSearchLoop({
+        google: {
+          day: "2026-12-18",
+          provisional: false,
+          clicks: 5,
+          impressions: 664,
+          pages: [
+            {
+              label: "/ko/augments/bees",
+              value: 664,
+              clicks: 5,
+              position: 6.1,
+              topQueries: [{ query: "벌이다 리안드리", impressions: 20, clicks: 1, position: 3.8 }],
+            },
+          ],
+        },
+        guideSlugs: new Set(["bees"]),
+        interactionSlugs: new Set(),
+        catalogSlugs: new Set(["bees"]),
+        ledger: [],
+      });
+      if (koItemLoop.status !== "ok") throw new Error("expected ok");
+      expect(koItemLoop.opportunities[0].gaps).toContain("missing-interactions");
 
       expect(loop.searchChanges[0].changeKey).toBe("future seo change");
       expect(loop.searchChanges[0].verdict).toBe("too-early");
