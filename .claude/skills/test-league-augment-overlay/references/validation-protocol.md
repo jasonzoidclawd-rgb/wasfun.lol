@@ -61,7 +61,7 @@ the human must correct the mode.
 | Focus in | Return to the game with the *same* offer still up | Capture resumes without remount; correct surface restored; a fresh affirmative `[badge-layer]` record for the same offer generation |
 | Later offers | Repeat hover/reroll/select on later rounds | New generations commit; no stale carry-over |
 | Occlusion | Open an ordinary in-game modal if safe | OCCLUDED hides badges; state recovers |
-| End | End or leave the custom game | Capture disabled and visible state cleared |
+| End | Finish the game (the human ends or leaves it) | Capture disabled and visible state cleared |
 
 Do not force a checkpoint if it would interfere with normal play or create a
 penalty risk. Mark it `not observed`.

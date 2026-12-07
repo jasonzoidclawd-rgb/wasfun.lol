@@ -57,7 +57,21 @@ missing lines and simplified Chinese game slang.
      data/internal/pool-rules.json.
    - mechanic: wiki text and Riot tooltips in public/data/augments.json, abilities.json.
    - interaction / setting / anything only play can show: `needs_test`, with a
-     one-line test in `evidence[].note` (what to do in a custom game, what to look for).
+     one-line test in `measure` (what to read, what to look for).
+   - **Only two kinds of test exist** (owner correction 2026-12-07). Live servers have no
+     custom ARAM Mayhem lobby; Howling Abyss has no practice tool, target dummies or bots; a
+     real Mayhem game cannot force a champion or an augment (random pick of 3, one reroll).
+     So a measure starts with one of:
+     `召喚峽谷練習工具：` for a pure champion or item mechanic that needs no augment card and
+     no Mayhem-only item (example: can Sylas's passive crit); or
+     `實戰或回放觀測：` for anything that needs an augment, a Mayhem item or teammates: when
+     that combination shows up in a real game or replay, which two numbers to read and divide.
+     Write it as a ratio that does not depend on a setup nobody can force. Before writing it,
+     look at the creator's video at the cited second: if the on-screen damage or heal numbers
+     already give the ratio, compute it and show both numbers in the note, labelled as a reading
+     from the creator's video (unverified, never 遊戲內實測); if not, say why. Never write
+     「自訂大混戰」, bots or dummies outside the practice tool: `check-claims` rejects them.
+     Never automate the game client or play by program or computer use.
    - **Damage follows code, so every damage or stat claim is measurable** (owner rule
      2026-11-15). Compute it: values from CommunityDragon
      (`python3 scripts/cdragon_formulas.py augment <slug>` /
@@ -73,9 +87,10 @@ missing lines and simplified Chinese game slang.
      missing (how two effects stack, what counts as a trigger, a passive or an unnamed
      `{hash}` value our files lack), say which piece in the note and give the row
      `predictions`: two or more hypotheses, each `{hypothesis, formula, expected}` with the
-     number it predicts for the same test, plus `measure` (the number to read in the custom
-     game: a damage ratio, a stat panel value, a count). Pick test inputs where the
-     hypotheses predict different numbers. Only a claim with no number at all (a direction,
+     number it predicts for the same test, plus `measure` (the number to read, in one of the two
+     kinds of test above: a damage ratio, a stat panel value, a count). Pick a reading where the
+     hypotheses predict different numbers; when they depend on a panel value, give the formula
+     and one worked example. Only a claim with no number at all (a direction,
      a key binding) takes `not_formula` instead. `check-claims` enforces this.
    - A measured result settles a rule, not one claim: write it to the knowledge base
      §8 已確認 as a rule ("暴傷加法疊", "召喚師技能不算技能命中") and later claims that depend on

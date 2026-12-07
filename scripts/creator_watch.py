@@ -32,6 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "data" / "creators" / "sources.json"
 CLAIMS = ROOT / "data" / "creators" / "claims.json"
+KB = ROOT / "docs" / "research" / "mayhem-knowledge-base.zh-TW.md"
 HOME = Path(os.environ.get("WASFUN_CREATORS_HOME", Path.home() / ".wasfun-creators"))
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
@@ -49,6 +50,17 @@ CLAIM_STATUS = {"verified", "official", "unverified", "partly", "wrong", "needs_
 # "official"; our files or the wiki saying the same is "unverified" (ours only).
 MEASURED_EVIDENCE = {"custom_game", "owner_in_game"}
 EVIDENCE_KINDS = {"riot_notes", "riot_game_data", "aramkit", "wiki", "owner_in_game", "custom_game"}
+# Owner correction 2026-12-07: live servers have no custom ARAM Mayhem lobby; Howling Abyss has no
+# practice tool, target dummies or bots; a real Mayhem game cannot force a champion or an augment. A test
+# is either a pure champion/item mechanic in the Summoner's Rift Practice Tool, or an observation
+# condition for real games and replays (which numbers to read and divide when the combination shows up).
+TEST_KINDS = ("召喚峽谷練習工具", "實戰或回放")
+NO_SUCH_TEST = re.compile(r"自訂|訓練模式|機器人|custom game", re.I)
+DUMMY = re.compile(r"木樁|假人")  # target dummies exist only in the Summoner's Rift Practice Tool
+
+
+def _names_missing_test(text: str) -> bool:
+    return bool(NO_SUCH_TEST.search(text) or (DUMMY.search(text) and TEST_KINDS[0] not in text))
 
 
 # ── listing ────────────────────────────────────────────────────────────────
@@ -278,6 +290,33 @@ def validate_claims(rows: object) -> list[str]:
         if not re.fullmatch(r"\d+:\d{2}", row.get("t", "")):
             errors.append(f"{where}: t must be m:ss")
         errors.extend(f"{where}: {e}" for e in _prediction_errors(row))
+        errors.extend(f"{where}: {e}" for e in _test_kind_errors(row))
+    return errors
+
+
+def _test_kind_errors(row: dict) -> list[str]:
+    """Every test we write down must be one that can actually be run (owner correction 2026-12-07)."""
+    errors = []
+    texts = [("measure", row.get("measure")), ("not_formula", row.get("not_formula"))]
+    texts += [("evidence note", ev.get("note")) for ev in row.get("evidence") or [] if isinstance(ev, dict)]
+    for name, text in texts:
+        if text and _names_missing_test(str(text)):
+            errors.append(f"{name} describes a test that does not exist (custom Mayhem lobby, bots, dummies); "
+                          f"use {TEST_KINDS[0]} for a pure champion/item mechanic or {TEST_KINDS[1]}觀測 for an augment")
+    measure = str(row.get("measure") or "")
+    if row.get("status") == "needs_test" and measure and not any(k in measure for k in TEST_KINDS):
+        errors.append(f"measure must say where it is read: {TEST_KINDS[0]} or {TEST_KINDS[1]}觀測")
+    return errors
+
+
+def kb_test_errors(text: str) -> list[str]:
+    """The same rule for the 怎麼驗 column of §8 待驗清單 in the knowledge base."""
+    part = text.split("## 8. 待驗清單", 1)[-1].split("### 已確認", 1)[0]
+    errors = []
+    for line in part.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) >= 6 and re.fullmatch(r"V\d+", cells[0]) and _names_missing_test(cells[3]):
+            errors.append(f"knowledge base {cells[0]}: 怎麼驗 describes a test that does not exist")
     return errors
 
 
@@ -329,6 +368,7 @@ def main(argv: list[str]) -> int:
         print(f"queue: {len(queue)}")
         return 0
     errors = validate_claims(load_json(CLAIMS, []))
+    errors += kb_test_errors(KB.read_text(encoding="utf-8"))
     for err in errors:
         print(err, file=sys.stderr)
     print("claims ok" if not errors else f"{len(errors)} problem(s)")

@@ -12,8 +12,10 @@ and writes `data/internal/intel-ledger.json`. Every row records where it came fr
 when we first saw it, the patch, and ONE of the four verification labels of the
 owner rule 2026-11-17 (AGENTS.md "Claims about correctness"):
 
-    in_game              measured by us in the game client (a custom game, the
-                         owner's own game). Third-party statistics (ARAMKit play
+    in_game              measured by us in the game client (the Summoner's Rift
+                         Practice Tool for a pure champion mechanic, the owner's own
+                         game or a replay; live servers have no custom ARAM Mayhem
+                         lobby). Third-party statistics (ARAMKit play
                          counts) never count: they stay unverified, the evidence noted
     two_implementations  two independent implementations agree (e.g. an Astra blind
                          recompute); no source produces it yet
@@ -70,7 +72,7 @@ VERDICT_OF_STATUS = {
     "verified": "holds", "official": "holds", "unverified": "holds", "partly": "partly",
     "wrong": "contradicted", "needs_test": "open", "dropped": "dropped",
 }
-IN_GAME_TEST = r"自訂|訓練模式|實戰|截圖|場|拿到"
+IN_GAME_TEST = r"練習工具|實戰|回放|截圖|場|拿到"
 IN_GAME_GAP = "遊戲內實際效果未實測（檔案裡的數字不一定是遊戲用的那個，例如只改了提示文字）"
 
 
@@ -212,7 +214,7 @@ def _file_test(row: dict, name: str) -> str | None:
     fields = row.get("fields", [])
     if row.get("changeKind") == "numeric" and fields:
         pairs = "、".join(f"{f}：{_fmt(row['after'].get(f))} = 新值生效，{_fmt(row['before'].get(f))} = 沒變" for f in fields)
-        return f"自訂大混戰拿{name}，量出這個數字（{pairs}）"
+        return f"實戰或回放觀測：遇到拿{name}的玩家時讀出這個數字（{pairs}）"
     if any(f.startswith("pool.") for f in fields):
         return f"大混戰實戰記下{name}還會不會出現在選增幅畫面（出現一次 = 還在池子裡）"
     return None
