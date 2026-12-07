@@ -18,7 +18,7 @@ const allPicks = (over: Partial<AugmentRate> = {}) => rate({ picks: {}, prPicks:
 
 const html = (props: Partial<Parameters<typeof Badge>[0]> = {}) =>
   renderToStaticMarkup(
-    <Badge tier="A" rate={rate()} reroll={null} pick={2} position={{ left: "10px", top: "20px" }} {...props} />,
+    <Badge tier="A" rate={rate()} reroll={null} pick={2} column={1} {...props} />,
   );
 
 beforeEach(() => vi.stubGlobal("navigator", { language: "zh-TW" }));
@@ -219,5 +219,19 @@ describe("Badge", () => {
   it("lets the direction's core stand in for the items line, so a card never suggests two builds", () => {
     expect(html({ items: ["冰霜之心"], direction: direction() })).not.toContain("冰霜之心");
     expect(html({ items: ["冰霜之心"], direction: direction({ core: [] }) })).toContain("冰霜之心");
+  });
+
+  it("puts the reroll line first under the rates, across the whole badge, and keeps it when the rest folds", () => {
+    const markup = html({ reroll: { up: 0.18, poolSize: 34, best: 1 }, direction: direction() });
+    expect(markup).toMatch(/<div class="badge-stats badge-body has-reroll"><span class="stat reroll">/);
+    expect(markup.indexOf("stat reroll")).toBeLessThan(markup.indexOf("direction-name"));
+    // Without rates there is nothing for the reroll to beat, so no line and no body for it.
+    expect(html({ rate: null, reroll: { up: 0.18, poolSize: 34, best: 1 } })).not.toContain("badge-body");
+  });
+
+  it("lets a round's rate label break only before the metric", () => {
+    vi.stubGlobal("navigator", { language: "es-ES" });
+    expect(html()).toContain(">Elección\u00a02 WR</span>");
+    expect(html()).toContain(">Elección\u00a02 PR</span>");
   });
 });

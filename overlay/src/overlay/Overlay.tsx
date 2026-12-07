@@ -40,7 +40,8 @@ import {
 } from "./hooks";
 import { LockOnFrame } from "./LockOnFrame";
 import { RatesNote } from "./RatesNote";
-import { badgePositions } from "./placement";
+import { badgeRow } from "./placement";
+import { BadgeRow } from "./BadgeRow";
 import { useSelfUpdate } from "./selfUpdate";
 import { freshSwap, useCardSwaps } from "./swaps";
 import { diagnosticLines, platformOf, statusLine, type PanelState, type UpdateState } from "./status";
@@ -312,7 +313,7 @@ export default function Overlay() {
   const directionItemIds = useMemo(() => [...directions.values()].flatMap((found) => found.core), [directions]);
   const itemIcons = useItemIcons(card ? [...cardItemIds(card), ...directionItemIds] : directionItemIds);
 
-  const positions = useMemo(() => badgePositions(viewport, scan.cardCount), [viewport, scan.cardCount]);
+  const row = useMemo(() => badgeRow(viewport, scan.cardCount), [viewport, scan.cardCount]);
   const rates = fetched?.augments ?? null;
   // Grades exist for this champion at all (not off, not loading), so a card
   // without one is a card without data yet, and says so.
@@ -324,7 +325,8 @@ export default function Overlay() {
     () => new Set((fetched?.live ?? []).filter((augment) => augment.newThisPatch).map((augment) => augment.slug)),
     [fetched],
   );
-  const unknownPosition = scan.unknownRegion === null ? null : positions[scan.unknownRegion];
+  const unknownColumn =
+    scan.unknownRegion === null || scan.unknownRegion >= row.columns ? null : scan.unknownRegion + 1;
   // One reroll number per screen, on the best card, and only while ARAMKit's
   // data is for the patch being played.
   const rarityOf = useMemo(
@@ -398,66 +400,78 @@ export default function Overlay() {
     if (offerScreen) invoke("record_offer_screen", JSON.parse(offerScreen)).catch(() => {});
   }, [offerScreen]);
 
+  const badges = scan.cards.map((card, index) => {
+    const tier = tierOf(card.augment.slug);
+    if (card.regionIndex >= row.columns || (!tier && !graded)) return null;
+    const rate = rates?.[card.augment.slug] ?? null;
+    // A card a reroll just brought: how it compares with the one it replaced.
+    const rerolled = freshSwap(swaps.get(card.regionIndex), now);
+    const swap: BadgeSwap | null =
+      rerolled && tier
+        ? {
+            fromTier: tierOf(rerolled.from),
+            change: compareSwap({
+              before: rates?.[rerolled.from] ?? null,
+              after: rate,
+              pick: pick?.stats ?? null,
+              beforeTier: tierOf(rerolled.from),
+              afterTier: tier,
+            }),
+          }
+        : null;
+    return {
+      slug: card.augment.slug,
+      props: {
+        tier,
+        rate,
+        reroll: reroll?.best === index ? reroll : null,
+        pick: pick?.stats ?? null,
+        swap,
+        combo: comboOf(card.augment.slug),
+        items: itemsFor(card.augment.slug),
+        direction: directionFor(card.augment.slug),
+        fresh: freshSlugs.has(card.augment.slug),
+        column: card.regionIndex + 1,
+      },
+    };
+  });
+  // What decides each badge's height: a change starts fitting the row over (BadgeRow.tsx).
+  const fitKey = JSON.stringify([
+    badges.map(
+      (badge) =>
+        badge && [
+          badge.slug,
+          badge.props.column,
+          Boolean(badge.props.rate),
+          Boolean(badge.props.reroll),
+          badge.props.combo?.partner ?? null,
+          badge.props.items?.join() ?? null,
+          badge.props.direction
+            ? [badge.props.direction.name, badge.props.direction.partners.length, badge.props.direction.core.length]
+            : null,
+        ],
+    ),
+    graded && unknownColumn,
+    ratesState.status === "failed",
+  ]);
+
   return (
     <div className="overlay-root">
       <LockOnFrame state={windowState} />
 
-      {inFront &&
-        scan.cards.map((card, index) => {
-          const position = positions[card.regionIndex];
-          const tier = tierOf(card.augment.slug);
-          if (!position || (!tier && !graded)) return null;
-          const rate = rates?.[card.augment.slug] ?? null;
-          // A card a reroll just brought: how it compares with the one it replaced.
-          const rerolled = freshSwap(swaps.get(card.regionIndex), now);
-          const swap: BadgeSwap | null =
-            rerolled && tier
-              ? {
-                  fromTier: tierOf(rerolled.from),
-                  change: compareSwap({
-                    before: rates?.[rerolled.from] ?? null,
-                    after: rate,
-                    pick: pick?.stats ?? null,
-                    beforeTier: tierOf(rerolled.from),
-                    afterTier: tier,
-                  }),
-                }
-              : null;
-          return (
-            <Badge
-              key={card.augment.slug}
-              tier={tier}
-              rate={rate}
-              reroll={reroll?.best === index ? reroll : null}
-              pick={pick?.stats ?? null}
-              swap={swap}
-              combo={comboOf(card.augment.slug)}
-              items={itemsFor(card.augment.slug)}
-              direction={directionFor(card.augment.slug)}
-              fresh={freshSlugs.has(card.augment.slug)}
-              position={position}
-            />
-          );
-        })}
+      {inFront && (
+        <BadgeRow row={row} fitKey={fitKey}>
+          {ratesState.status === "failed" && scan.cards.length > 0 && <RatesNote error={ratesState.error} />}
+          {badges.map((badge) => badge && <Badge key={badge.slug} {...badge.props} />)}
+          {graded && unknownColumn !== null && (
+            // A card whose name matched no augment: new since the last data refresh.
+            <Badge key="unknown" tier={null} rate={null} reroll={null} pick={null} column={unknownColumn} />
+          )}
+        </BadgeRow>
+      )}
 
       {inFront && mayhemLive && cardShown && !scan.pickOpen && card && (
         <BuildCardView card={card} icons={itemIcons} locale={navigator.language} className="build-card-ingame" />
-      )}
-
-      {inFront && ratesState.status === "failed" && scan.cards.length > 0 && positions[1] && (
-        <RatesNote error={ratesState.error} position={positions[1]} />
-      )}
-
-      {inFront && graded && unknownPosition && (
-        // A card whose name matched no augment: new since the last data refresh.
-        <Badge
-          key="unknown"
-          tier={null}
-          rate={null}
-          reroll={null}
-          pick={null}
-          position={unknownPosition}
-        />
       )}
 
       {showDiagnostics && (

@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
-import { Badge, type BadgeCombo, type BadgeSwap } from "../overlay/Badge";
-import { BADGE_ANCHORS } from "../calibration";
+import { Badge, type BadgeCombo, type BadgeDirection, type BadgeSwap } from "../overlay/Badge";
+import { badgeAnchors } from "../calibration";
+import { BadgeRow } from "../overlay/BadgeRow";
+import { RatesNote } from "../overlay/RatesNote";
+import { badgeRow } from "../overlay/placement";
 import type { TierLetter } from "../model/presentation";
 import type { AugmentRate, RerollOdds } from "../model/reroll";
 import { PanelView } from "../champselect/ChampSelectPanel";
@@ -20,6 +23,11 @@ import "./shots.css";
  * ?scene=reroll  the badges, then a reroll replaces the third card 2 s in
  * ?scene=panel   the champion select panel with the build path and best augment pairs
  * ?scene=combo   the badges on a second pick, two cards naming the earlier card they pair with
+ * ?scene=directions  Gangplank's prismatic screen of 2026-12-07: two cards with a play direction, one naming items
+ * ?scene=rerollline  Gangplank's earlier screen: the middle card with the reroll line, its neighbours without
+ * ?scene=pending  the directions screen with the middle card still being read
+ * &down=1       any scene above with the note that live rates could not be fetched
+ * &cards=4      any scene above with a four-card offer (the first card repeated as the fourth)
  */
 
 const rate = (wr: number, pr: number, wrChange: number | null, prChange: number | null): AugmentRate => ({
@@ -57,6 +65,98 @@ const comboFor = (index: number): BadgeCombo | null => {
   if (index === 2) return { partner: punch, vs: -1.0 };
   return null;
 };
+
+// Gangplank, 2026-12-07 (Jason's in-game screenshots): the figures those two screens showed.
+const GP_TEXT: Record<
+  string,
+  {
+    name: string;
+    core: [string, string, string];
+    partners: string[];
+    items: string[];
+  }
+> = {
+  "zh-TW": {
+    name: "暴擊",
+    core: ["蒐集者", "無盡之刃", "多明尼克的問候"],
+    partners: ["寶石手鐲", "拔劍吧"],
+    items: ["狂戰士護脛"],
+  },
+  en: {
+    name: "Crit",
+    core: ["The Collector", "Infinity Edge", "Lord Dominik's Regards"],
+    partners: ["Gemstone Bracelet", "Draw Your Sword"],
+    items: ["Berserker's Greaves"],
+  },
+};
+const gpText = () => GP_TEXT[navigator.language] ?? GP_TEXT.en;
+const gpDirection = (share: number): BadgeDirection => {
+  const text = gpText();
+  return {
+    key: "crit",
+    name: text.name,
+    same: true,
+    share,
+    usual: 77.1,
+    ordered: true,
+    core: text.core.map((name, i) => ({
+      id: String(6676 + i),
+      name,
+      icon: null,
+    })),
+    partners: text.partners,
+  };
+};
+const plain = (wr: number, pr: number, wrChange: number, prChange: number): AugmentRate => ({
+  wr,
+  pr,
+  rarity: "prismatic",
+  picks: {},
+  prPicks: {},
+  wrChange,
+  prChange,
+});
+type GpCard = {
+  tier: TierLetter | null;
+  rate: AugmentRate | null;
+  reroll?: RerollOdds | null;
+  direction?: BadgeDirection | null;
+  items?: string[] | null;
+};
+const gpScene = (scene: string): GpCard[] =>
+  scene === "pending"
+    ? [
+        {
+          tier: "A",
+          rate: plain(50.5, 11.1, 0, 0),
+          direction: gpDirection(92.5),
+        },
+        { tier: null, rate: null },
+        { tier: "B", rate: plain(47.4, 0.3, 0.4, 0), items: gpText().items },
+      ]
+    : scene === "directions"
+      ? [
+          {
+            tier: "A",
+            rate: plain(50.5, 11.1, 0, 0),
+            direction: gpDirection(92.5),
+          },
+          {
+            tier: "S+",
+            rate: plain(54.9, 3.8, -0.1, 0),
+            direction: gpDirection(89.4),
+          },
+          { tier: "B", rate: plain(47.4, 0.3, 0.4, 0), items: gpText().items },
+        ]
+      : [
+          { tier: "A", rate: plain(48.4, 2.8, 0, 0) },
+          {
+            tier: "S",
+            rate: plain(53.1, 3.5, 0, 0),
+            reroll: { up: 0.061, poolSize: 33, best: 1 },
+          },
+          { tier: "A", rate: plain(48.9, 1.2, 0.1, 0) },
+        ];
 
 function StandInCard({ x, tint }: { x: number; tint: number }) {
   return (
@@ -140,25 +240,64 @@ export function Shots() {
     return () => clearTimeout(id);
   }, [scene]);
   if (scene === "panel") return <Panel />;
-  const cards = rolled ? [FIRST[0], FIRST[1], REROLLED] : FIRST;
+  const count = new URLSearchParams(location.search).get("cards") === "4" ? 4 : 3;
+  const anchors = badgeAnchors(count);
+  const fill = <T,>(list: T[]): T[] => (count === 4 ? [...list, list[0]] : list);
+  const row = badgeRow({ width: W, height: H, pixelRatio: 1 }, count);
+  // Live rates that could not be fetched: the note, and grades without rates (as Overlay.tsx has them then).
+  const down = new URLSearchParams(location.search).get("down") === "1";
+  const note = down && <RatesNote error="Rates request failed: HTTP 429" />;
+  if (scene === "directions" || scene === "rerollline" || scene === "pending") {
+    return (
+      <div className="shot-stage" style={{ width: W, height: H }} data-ready="">
+        {anchors.map((a, i) => (
+          <StandInCard key={i} x={a.x} tint={30 + i * 60} />
+        ))}
+        <BadgeRow row={row} fitKey={scene}>
+          {note}
+          {/* Graded cards first and a card still being read last, in the order Overlay.tsx renders them. */}
+          {fill(gpScene(scene))
+            .map((c, i) => ({ ...c, i }))
+            .sort((a, b) => Number(a.tier === null) - Number(b.tier === null))
+            .map((c) => (
+              <Badge
+                key={c.i}
+                tier={c.tier}
+                rate={down ? null : c.rate}
+                reroll={c.reroll ?? null}
+                pick={null}
+                direction={c.direction ?? null}
+                items={c.items ?? null}
+                column={c.i + 1}
+              />
+            ))}
+        </BadgeRow>
+      </div>
+    );
+  }
+  const cards = fill(rolled ? [FIRST[0], FIRST[1], REROLLED] : FIRST);
   return (
     <div className="shot-stage" style={{ width: W, height: H }} data-ready="">
-      {BADGE_ANCHORS.map((a, i) => (
+      {anchors.map((a, i) => (
         <StandInCard key={`${i}-${rolled && i === 2}`} x={a.x} tint={i === 2 && rolled ? 200 : 30 + i * 60} />
       ))}
-      {scene !== "cards" &&
-        cards.map((c, i) => (
-          <Badge
-            key={`${i}-${c.tier}-${!!c.swap}`}
-            tier={c.tier}
-            rate={c.rate}
-            reroll={c.reroll}
-            pick={2}
-            swap={c.swap ?? null}
-            combo={scene === "combo" ? comboFor(i) : null}
-            position={{ left: `${BADGE_ANCHORS[i].x * W}px`, top: `${BADGE_ANCHORS[i].y * H}px` }}
-          />
-        ))}
+      {scene !== "cards" && (
+        <BadgeRow row={row} fitKey={`${scene}-${rolled}`}>
+          {note}
+          {cards.map((c, i) => (
+            <Badge
+              key={`${i}-${c.tier}-${!!c.swap}`}
+              tier={c.tier}
+              rate={down ? null : c.rate}
+              reroll={c.reroll}
+              pick={2}
+              swap={c.swap ?? null}
+              combo={scene === "combo" ? comboFor(i) : null}
+              column={i + 1}
+            />
+          ))}
+        </BadgeRow>
+      )}
     </div>
   );
 }
