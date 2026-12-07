@@ -6,13 +6,27 @@
     "volume": 0.3,
     "under_voice": 0.55
   },
+  "game_audio": true,
   "clip_starts": {
+    "draven-t1636-1643/16-23_TW2-469375950_01.webm": 1636.0,
     "draven-t74-91/16-23_TW2-469375950_01.webm": 74.0,
-    "draven-t256-286/16-23_TW2-469375950_01.webm": 256.0,
     "draven-t590-613/16-23_TW2-469375950_01.webm": 590.0,
-    "draven-t925-941/16-23_TW2-469375950_01.webm": 925.0,
-    "draven-t1580-1596/16-23_TW2-469375950_01.webm": 1580.0,
-    "draven-t1623-1645/16-23_TW2-469375950_01.webm": 1623.0
+    "tristana-t766-774/16-23_TW2-469375950_01.webm": 766.0,
+    "tristana-t854-862/16-23_TW2-469375950_01.webm": 854.0,
+    "draven-t924-941/16-23_TW2-469375950_01.webm": 924.0,
+    "aurelionsol-t976-984/16-23_TW2-469375950_01.webm": 976.0,
+    "zyra-t1403-1411/16-23_TW2-469375950_01-salvaged.webm": 1403.0,
+    "draven-t1402-1420/16-23_TW2-469375950_01.webm": 1402.0,
+    "gragas-t1411-1418/16-23_TW2-469375950_01.webm": 1411.0,
+    "draven-t1492-1517/16-23_TW2-469375950_01.webm": 1492.0,
+    "tristana-t1493-1501/16-23_TW2-469375950_01.webm": 1493.0,
+    "shaco-t1494-1502/16-23_TW2-469375950_01.webm": 1494.0,
+    "aurelionsol-t1506-1513/16-23_TW2-469375950_01.webm": 1506.0,
+    "tristana-t1582-1590/16-23_TW2-469375950_01.webm": 1582.0,
+    "draven-t1580-1607/16-23_TW2-469375950_01.webm": 1580.0,
+    "draven-t1622-1640/16-23_TW2-469375950_01.webm": 1622.0,
+    "tristana-t1625-1633/16-23_TW2-469375950_01.webm": 1625.0,
+    "gragas-t1632-1640/16-23_TW2-469375950_01.webm": 1632.0
   },
   "kills": {
     "claim": "dr46-kills",
@@ -22,12 +36,21 @@
       597.383,
       602.682,
       604.454,
+      771.1,
+      858.78,
       932.032,
       932.165,
       932.9,
+      980.66,
+      1407.76,
+      1415.4,
+      1498.42,
+      1499.49,
+      1510.57,
       1587.221,
       1587.489,
       1587.622,
+      1601.12,
       1630.276,
       1630.309,
       1630.343,
@@ -37,13 +60,13 @@
   "scenes": [
     {
       "kind": "clip",
-      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
-      "from": 5.0,
-      "seconds": 5.5,
-      "say": "零點零七秒同時帶走三人！這場達瑞文打到四十六殺、單發暴擊六千七百零八 [[c:dr46-kills]] [[c:dr46-game]]",
-      "sub": "*0.07 秒三人蒸發*！46 殺、最大暴擊 *6,708* [[c:dr46-kills]] [[c:dr46-game]]",
+      "clip": "draven-t1636-1643/16-23_TW2-469375950_01.webm",
+      "from": 3.0,
+      "seconds": 3.85,
+      "say": "四十六殺，從第一個雙殺打到主堡 [[c:dr46-game]]",
+      "sub": "*46 殺*，點爆主堡 [[c:dr46-game]]",
       "sticker": {
-        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/uts/summoneremotes/events/aprilfools/em_event_aprilfools_dravenhead_inventory.png",
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/events/aprilfools/em_event_aprilfools_dravenhead_inventory.png",
         "at": 0.3
       }
     },
@@ -53,18 +76,18 @@
       "from": 0.0,
       "seconds": 3.5,
       "title": "46 殺達瑞文完整推進 [[c:dr46-game]]",
-      "sub": "26.23 大混戰 | 27 分 23 秒 | 146,608 傷害 [[c:dr46-game]]"
+      "sub": "27 分 23 秒｜英雄傷害 146,608｜12 雙殺、4 三殺、1 四殺 [[c:dr46-game]]"
     },
     {
       "kind": "clip",
       "clip": "draven-t74-91/16-23_TW2-469375950_01.webm",
-      "from": 0.0,
-      "seconds": 8.0,
-      "say": "開局一分二十秒直接雙殺起飛。這場五個增幅先看前半段：寶石手鍊讓一個技能可以暴擊四成五，牙仙靠爆發掉牙齒疊雙穿 [[c:dr46-kills]] [[c:dr46-tooltip-zh]]",
-      "sub": "開局 *雙殺*：*寶石手鍊* + *牙仙* [[c:dr46-kills]] [[c:dr46-tooltip-zh]]",
+      "from": 3.5,
+      "seconds": 6.0,
+      "say": "開局雙殺。寶石手鍊讓技能能暴擊，牙仙疊穿甲 [[c:dr46-tooltip-zh]]",
+      "sub": "1:21 *雙殺* [[c:dr46-kills]]",
       "panel": {
         "title": "核心增幅 (1/2) [[c:dr46-augments]]",
-        "at": 1.0,
+        "at": 0.8,
         "items": [
           {
             "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_gold.png",
@@ -82,10 +105,10 @@
     {
       "kind": "clip",
       "clip": "draven-t74-91/16-23_TW2-469375950_01.webm",
-      "from": 8.0,
-      "seconds": 8.9,
+      "from": 9.5,
+      "seconds": 8.0,
       "zoom": {
-        "at": 1.0,
+        "at": 0.5,
         "scale": 1.8,
         "focus": [
           0.5,
@@ -95,11 +118,11 @@
     },
     {
       "kind": "clip",
-      "clip": "draven-t256-286/16-23_TW2-469375950_01.webm",
-      "from": 0.0,
-      "seconds": 14.0,
-      "say": "四分半中段已經開始滾雪球。加上棱彩狂暴一擊把七成五攻速轉成暴傷，轟鳴低音配技能加速，還有奧術公理殺人返還大絕冷卻 [[c:dr46-augments]] [[c:dr46-tooltip-zh]]",
-      "sub": "*狂暴一擊* ＋ *轟鳴低音* ＋ *奧術公理* [[c:dr46-augments]] [[c:dr46-tooltip-zh]]",
+      "clip": "draven-t590-613/16-23_TW2-469375950_01.webm",
+      "from": 4.0,
+      "seconds": 8.0,
+      "say": "十分鐘，狂暴一擊、轟鳴低音、奧術公理到齊，第一個三殺 [[c:dr46-augments]]",
+      "sub": "9:57 *第一個三殺* [[c:dr46-kills]]",
       "panel": {
         "title": "核心增幅 (2/2) [[c:dr46-augments]]",
         "at": 0.8,
@@ -124,27 +147,11 @@
     },
     {
       "kind": "clip",
-      "clip": "draven-t256-286/16-23_TW2-469375950_01.webm",
-      "from": 14.0,
-      "seconds": 15.9,
-      "say": "傷害和經濟一路拉開，單場物理總傷害打到四十七萬三千 [[c:dr46-game]]",
-      "sub": "物理總傷害 *473,220*（全場最高） [[c:dr46-game]]"
-    },
-    {
-      "kind": "clip",
       "clip": "draven-t590-613/16-23_TW2-469375950_01.webm",
-      "from": 0.0,
+      "from": 12.0,
       "seconds": 11.0,
-      "say": "十分鐘這波先收兩顆再追到底，拿下第一波三連殺 [[c:dr46-kills]]",
-      "sub": "10 分鐘：*第一波三連殺* [[c:dr46-kills]]"
-    },
-    {
-      "kind": "clip",
-      "clip": "draven-t590-613/16-23_TW2-469375950_01.webm",
-      "from": 11.0,
-      "seconds": 12.0,
       "zoom": {
-        "at": 3.0,
+        "at": 4.0,
         "scale": 1.8,
         "focus": [
           0.5,
@@ -154,19 +161,28 @@
     },
     {
       "kind": "clip",
-      "clip": "draven-t925-941/16-23_TW2-469375950_01.webm",
-      "from": 0.0,
-      "seconds": 7.0,
-      "say": "十五分半這波更誇張，零點八七秒內連續帶走三人 [[c:dr46-kills]]",
-      "sub": "15 分 32 秒：*0.87 秒三殺* [[c:dr46-kills]]"
+      "clip": "tristana-t766-774/16-23_TW2-469375950_01.webm",
+      "from": 0.5,
+      "seconds": 7.5,
+      "say": "接著看大絕，斧頭從畫面外飛進來 [[c:dr46-footage]]",
+      "sub": "12:51 *大絕*命中 [[c:dr46-kills]] [[c:dr46-footage]]"
     },
     {
       "kind": "clip",
-      "clip": "draven-t925-941/16-23_TW2-469375950_01.webm",
-      "from": 7.0,
-      "seconds": 8.9,
+      "clip": "tristana-t854-862/16-23_TW2-469375950_01.webm",
+      "from": 0.5,
+      "seconds": 7.5,
+      "sub": "14:18 *大絕*命中 [[c:dr46-kills]] [[c:dr46-footage]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t924-941/16-23_TW2-469375950_01.webm",
+      "from": 4.0,
+      "seconds": 13.0,
+      "say": "十五分三十二秒，零點八七秒內三殺 [[c:dr46-kills]]",
+      "sub": "15:32 *0.87 秒三殺* [[c:dr46-kills]]",
       "zoom": {
-        "at": 1.0,
+        "at": 6.5,
         "scale": 1.8,
         "focus": [
           0.5,
@@ -176,14 +192,94 @@
     },
     {
       "kind": "clip",
-      "clip": "draven-t1580-1596/16-23_TW2-469375950_01.webm",
-      "from": 0.0,
+      "clip": "aurelionsol-t976-984/16-23_TW2-469375950_01.webm",
+      "from": 0.5,
+      "seconds": 7.4,
+      "sub": "16:20 *大絕*命中 [[c:dr46-kills]] [[c:dr46-footage]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "zyra-t1403-1411/16-23_TW2-469375950_01-salvaged.webm",
+      "from": 1.0,
+      "seconds": 6.0,
+      "say": "二十三分，兩殺都是大絕 [[c:dr46-kills]] [[c:dr46-footage]]",
+      "sub": "23:27 *大絕雙殺* [[c:dr46-kills]] [[c:dr46-footage]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1402-1420/16-23_TW2-469375950_01.webm",
+      "from": 8.0,
+      "seconds": 2.0
+    },
+    {
+      "kind": "clip",
+      "clip": "gragas-t1411-1418/16-23_TW2-469375950_01.webm",
+      "from": 1.0,
+      "seconds": 5.5
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1402-1420/16-23_TW2-469375950_01.webm",
+      "from": 15.5,
+      "seconds": 3.0
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1492-1517/16-23_TW2-469375950_01.webm",
+      "from": 2.0,
+      "seconds": 3.0,
+      "say": "再一個雙殺 [[c:dr46-kills]]",
+      "sub": "24:58 *雙殺* [[c:dr46-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tristana-t1493-1501/16-23_TW2-469375950_01.webm",
+      "from": 4.0,
+      "seconds": 2.0
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-t1494-1502/16-23_TW2-469375950_01.webm",
+      "from": 5.0,
+      "seconds": 2.0
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1492-1517/16-23_TW2-469375950_01.webm",
+      "from": 9.0,
+      "seconds": 7.0
+    },
+    {
+      "kind": "clip",
+      "clip": "aurelionsol-t1506-1513/16-23_TW2-469375950_01.webm",
+      "from": 2.0,
+      "seconds": 4.5,
+      "sub": "25:10 *大絕*命中 [[c:dr46-kills]] [[c:dr46-footage]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1492-1517/16-23_TW2-469375950_01.webm",
+      "from": 20.5,
+      "seconds": 4.4
+    },
+    {
+      "kind": "clip",
+      "clip": "tristana-t1582-1590/16-23_TW2-469375950_01.webm",
+      "from": 2.2,
+      "seconds": 5.7,
+      "say": "零點四秒三殺 [[c:dr46-kills]]",
+      "sub": "26:27 *0.4 秒三殺* [[c:dr46-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1580-1607/16-23_TW2-469375950_01.webm",
+      "from": 9.9,
       "seconds": 8.0,
-      "say": "二十六分半高地前零點四秒三殺，全套六神裝成型：公理弧刃、蒐集者、傲慢配無盡之刃與雲陶狂箭 [[c:dr46-kills]] [[c:dr46-build]]",
-      "sub": "26 分半：*0.40 秒三殺* ＋ 六神裝 [[c:dr46-kills]] [[c:dr46-build]]",
+      "say": "六神裝：公理弧刃、蒐集者、傲慢、無盡之刃、雲陶狂箭；公理弧刃也會返還大絕冷卻 [[c:dr46-build]] [[c:dr46-axiom]]",
+      "sub": "*公理弧刃*＋*奧術公理*：返還大絕 [[c:dr46-build]] [[c:dr46-axiom]]",
       "panel": {
         "title": "最終六神裝 [[c:dr46-build]]",
-        "at": 0.5,
+        "at": 0.8,
         "items": [
           {
             "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6696_axiomarc.png",
@@ -210,49 +306,47 @@
     },
     {
       "kind": "clip",
-      "clip": "draven-t1580-1596/16-23_TW2-469375950_01.webm",
-      "from": 8.0,
-      "seconds": 7.9,
+      "clip": "draven-t1580-1607/16-23_TW2-469375950_01.webm",
+      "from": 17.9,
+      "seconds": 9.0
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1622-1640/16-23_TW2-469375950_01.webm",
+      "from": 5.0,
+      "seconds": 2.4,
+      "say": "最後一波 [[c:dr46-kills]]",
+      "sub": "27:10 [[c:dr46-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tristana-t1625-1633/16-23_TW2-469375950_01.webm",
+      "from": 4.4,
+      "seconds": 2.6,
       "zoom": {
-        "at": 1.0,
-        "scale": 1.8,
+        "at": 1.4,
+        "scale": 1.6,
         "focus": [
           0.5,
-          0.19
+          0.25
         ]
       }
     },
     {
       "kind": "clip",
-      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
+      "clip": "gragas-t1632-1640/16-23_TW2-469375950_01.webm",
       "from": 0.0,
-      "seconds": 10.0,
-      "say": "最後一波零點零七秒三人同時倒地，最大技能傷害飆到八千兩百三十八 [[c:dr46-kills]] [[c:dr46-game]]",
-      "sub": "終局：*0.07 秒三人同時蒸發* [[c:dr46-kills]] [[c:dr46-game]]",
-      "zoom": {
-        "at": 7.0,
-        "scale": 1.8,
-        "focus": [
-          0.5,
-          0.19
-        ]
-      }
+      "seconds": 6.5,
+      "say": "零點零七秒三殺，接著四殺 [[c:dr46-kills]]",
+      "sub": "*0.07 秒三殺*，接著*四殺* [[c:dr46-kills]]"
     },
     {
       "kind": "clip",
-      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
-      "from": 10.0,
-      "seconds": 11.9,
-      "say": "四連殺點爆主堡！四十六殺、十一連殺、十四萬六千傷害。這套暴擊穿甲達瑞文，換你會拿哪幾張增幅？ [[c:dr46-game]]",
-      "sub": "*四連殺爆主堡*！46 殺 146,608 傷害，留言告訴我你的選法 [[c:dr46-game]]",
-      "zoom": {
-        "at": 4.5,
-        "scale": 1.8,
-        "focus": [
-          0.5,
-          0.19
-        ]
-      }
+      "clip": "draven-t1636-1643/16-23_TW2-469375950_01.webm",
+      "from": 2.5,
+      "seconds": 4.35,
+      "say": "四十六殺，大絕放了三十次。你覺得哪個增幅最關鍵？ [[c:dr46-game]] [[c:dr46-ult]]",
+      "sub": "*46 殺*｜大絕 *30* 次｜最大技能傷害 *8,238* [[c:dr46-game]] [[c:dr46-ult]]"
     }
   ]
 }

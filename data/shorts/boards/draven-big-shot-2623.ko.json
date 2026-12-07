@@ -7,15 +7,19 @@
   "voice": "ko-KR-InJoonNeural",
   "rate": "+15%",
   "guide": "/ko/augments/big-shot",
-  "caption_width": 16,
   "music": {
     "file": "sounds/riot_music.wav",
     "volume": 0.3,
     "under_voice": 0.55
   },
+  "caption_width": 16,
   "clip_starts": {
-    "draven-t1580-1596/16-23_TW2-469375950_01.webm": 1580.0,
-    "draven-t1623-1645/16-23_TW2-469375950_01.webm": 1623.0
+    "tristana-t1582-1590/16-23_TW2-469375950_01.webm": 1582.0,
+    "draven-t1580-1607/16-23_TW2-469375950_01.webm": 1580.0,
+    "draven-t1622-1640/16-23_TW2-469375950_01.webm": 1622.0,
+    "tristana-t1625-1633/16-23_TW2-469375950_01.webm": 1625.0,
+    "gragas-t1632-1640/16-23_TW2-469375950_01.webm": 1632.0,
+    "draven-t1636-1643/16-23_TW2-469375950_01.webm": 1636.0
   },
   "kills": {
     "claim": "dr46-kills",
@@ -32,29 +36,21 @@
   "scenes": [
     {
       "kind": "clip",
-      "clip": "draven-t1580-1596/16-23_TW2-469375950_01.webm",
-      "from": 4.0,
-      "seconds": 4.2,
-      "say": "0.4초 만에 트리플킬, 이 판 드레이븐 최대 치명타가 6,708입니다 [[c:dr46-kills]] [[c:dr46-game]]",
-      "sub": "*0.4초 트리플킬*! 최대 치명타 *6,708* [[c:dr46-kills]] [[c:dr46-game]]",
+      "clip": "tristana-t1582-1590/16-23_TW2-469375950_01.webm",
+      "from": 2.2,
+      "seconds": 5.7,
       "sticker": {
-        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/uts/summoneremotes/events/aprilfools/em_event_aprilfools_dravenhead_inventory.png",
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/events/aprilfools/em_event_aprilfools_dravenhead_inventory.png",
         "at": 0.3
-      }
+      },
+      "say": "0.4초 만에 트리플킬 [[c:dr46-kills]]",
+      "sub": "*0.4초 트리플킬* [[c:dr46-kills]]"
     },
     {
       "kind": "clip",
-      "clip": "draven-t1580-1596/16-23_TW2-469375950_01.webm",
-      "from": 8.2,
-      "seconds": 4.6,
-      "zoom": {
-        "at": 0.5,
-        "scale": 2.0,
-        "focus": [
-          0.5,
-          0.2
-        ]
-      }
+      "clip": "draven-t1580-1607/16-23_TW2-469375950_01.webm",
+      "from": 9.9,
+      "seconds": 2.9
     },
     {
       "kind": "cards",
@@ -63,10 +59,10 @@
       "reveal": 1,
       "cards": [
         {
-          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/questburstingteeth_large.png",
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_gold.png",
           "rarity": "gold",
-          "name": "이빨 요정",
-          "text": "2.5초 내 체력 25% 피해 시 이빨 획득, 개당 물리·마법 관통력 +3 [[c:dr46-tooltip-ko]]",
+          "name": "보석 팔찌",
+          "text": "지정 스킬 치명타 적용 및 45% 추가 피해, 치명타 확률 +25% [[c:dr46-tooltip-ko]]",
           "tags": [
             "피해량"
           ]
@@ -81,50 +77,54 @@
           ]
         },
         {
-          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_gold.png",
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/arcaneaxiom_large.png",
           "rarity": "gold",
-          "name": "보석 팔찌",
-          "text": "지정 스킬 치명타 적용 및 45% 추가 피해, 치명타 확률 +25% [[c:dr46-tooltip-ko]]",
+          "name": "비전 원칙",
+          "text": "피해를 입힌 적이 3초 안에 죽으면 궁극기 쿨 15~30% 반환 [[c:dr46-axiom]]",
           "tags": [
             "피해량"
           ]
         }
       ],
-      "say": "핵심은 묵직한 한 방과 보석 팔찌: 공속의 75%를 치명타 피해로 바꾸고, 스킬 치명타 피해까지 45% 올립니다 [[c:dr46-augments]] [[c:dr46-tooltip-ko]]",
-      "sub": "*묵직한 한 방*＋*보석 팔찌*: 공속 75% 치피 전환, 스킬 치명타 +45% [[c:dr46-augments]] [[c:dr46-tooltip-ko]]"
+      "say": "묵직한 한 방은 공속을 치명타 피해로 바꾸고, 비전 원칙은 맞은 적이 죽으면 궁극기를 돌려줍니다 [[c:dr46-tooltip-ko]] [[c:dr46-axiom]]",
+      "sub": "*묵직한 한 방*: 공속→치피　*비전 원칙*: 궁 반환 [[c:dr46-tooltip-ko]] [[c:dr46-axiom]]"
     },
     {
       "kind": "clip",
-      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
-      "from": 4.0,
-      "seconds": 5.5,
+      "clip": "draven-t1622-1640/16-23_TW2-469375950_01.webm",
+      "from": 5.0,
+      "seconds": 2.4,
       "transition": "whip",
-      "say": "마지막 한타, 0.07초 만에 세 명이 동시에 증발합니다 [[c:dr46-kills]] [[c:dr46-footage]]",
-      "sub": "*0.07초* 만에 *3명 동시 삭제*! [[c:dr46-kills]] [[c:dr46-footage]]",
+      "say": "원형낫까지, 도끼 보세요 [[c:dr46-axiom]]",
+      "sub": "＋*원칙의 원형낫*: 궁 반환 [[c:dr46-axiom]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tristana-t1625-1633/16-23_TW2-469375950_01.webm",
+      "from": 4.4,
+      "seconds": 2.6,
       "zoom": {
-        "at": 3.5,
-        "scale": 2.0,
+        "at": 1.4,
+        "scale": 1.6,
         "focus": [
           0.5,
-          0.2
+          0.25
         ]
       }
     },
     {
       "kind": "clip",
-      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
-      "from": 9.5,
+      "clip": "gragas-t1632-1640/16-23_TW2-469375950_01.webm",
+      "from": 0.0,
       "seconds": 6.5,
-      "say": "쿼드라킬로 46킬, 챔피언 피해량 146,608 기록했습니다 [[c:dr46-game]]",
-      "sub": "*쿼드라킬*! *46킬* | 피해량 *146,608* [[c:dr46-game]]",
-      "zoom": {
-        "at": 4.5,
-        "scale": 2.0,
-        "focus": [
-          0.5,
-          0.2
-        ]
-      },
+      "say": "0.07초에 셋, 그리고 넷 [[c:dr46-kills]]",
+      "sub": "*0.07초 트리플*, 이어서 *쿼드라* [[c:dr46-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1636-1643/16-23_TW2-469375950_01.webm",
+      "from": 2.5,
+      "seconds": 4.35,
       "build": {
         "title": "최종 빌드 [[c:dr46-build]]",
         "at": 0.4,
@@ -155,16 +155,9 @@
           }
         ]
       },
-      "transition": "zoom"
-    },
-    {
-      "kind": "clip",
-      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
-      "from": 16.0,
-      "seconds": 5.9,
-      "say": "넥서스까지 바로 마무리! 드레이븐으로 묵직한 한 방 보석 팔찌 조합, 고르시겠나요? [[c:dr46-game]] [[c:dr46-augments]]",
-      "sub": "넥서스 파괴! *묵직한 한 방 + 보석 팔찌*, 고르시겠나요? [[c:dr46-game]] [[c:dr46-augments]]",
-      "transition": "whip"
+      "transition": "zoom",
+      "say": "46킬, 넥서스 파괴! 묵직한 한 방, 고르시겠나요? [[c:dr46-game]] [[c:dr46-augments]]",
+      "sub": "*46킬*, 궁 *30*회. *묵직한 한 방* 고를까요? [[c:dr46-game]] [[c:dr46-ult]] [[c:dr46-augments]]"
     }
   ]
 }

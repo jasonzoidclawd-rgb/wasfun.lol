@@ -3609,18 +3609,34 @@
   },
   {
     "id": "dr46-kills",
-    "text": "同一場，達瑞文片中收錄的五波連殺時間點（秒）：開局雙殺 81.32, 83.43；三殺一 597.38, 602.68, 604.45；三殺二（0.87 秒內三殺）932.03, 932.17, 932.90；三殺三（0.40 秒內三殺）1587.22, 1587.49, 1587.62；終局四殺（前三殺在 0.07 秒內）1630.28, 1630.31, 1630.34, 1637.36。",
+    "text": "同一場，達瑞文片中收錄的五波連殺時間點（秒）：開局雙殺 81.32, 83.43；三殺一 597.38, 602.68, 604.45；三殺二（0.87 秒內三殺）932.03, 932.17, 932.90；三殺三（0.40 秒內三殺）1587.22, 1587.49, 1587.62；終局四殺（前三殺在 0.07 秒內）1630.28, 1630.31, 1630.34, 1637.36。 片中另收錄的達瑞文擊殺（秒）：單殺 771.10、858.78、980.66、1510.57、1601.12；雙殺 1407.76, 1415.40 與 1498.42, 1499.49。",
     "source_kind": "riot_game_data",
-    "source_ref": "scripts/replay_clips.py record --game 469375950 --champion draven --dry-run (LCU /lol-match-history/v1/game-timelines/469375950) read 2026-12-06: multikills windows 75.3-90.4 (81.321, 83.425), 591.4-611.5 (597.383, 602.682, 604.454), 926.0-939.9 (932.032, 932.165, 932.9), 1581.2-1594.6 (1587.221, 1587.489, 1587.622), 1624.3-1644.4 (1630.276, 1630.309, 1630.343, 1637.357). Time spans (0.87 s, 0.40 s, 0.07 s) are our arithmetic.",
-    "checked_at": "2026-12-06",
+    "source_ref": "scripts/replay_clips.py record --game 469375950 --champion draven --dry-run (LCU /lol-match-history/v1/game-timelines/469375950) read 2026-12-06: multikills windows 75.3-90.4 (81.321, 83.425), 591.4-611.5 (597.383, 602.682, 604.454), 926.0-939.9 (932.032, 932.165, 932.9), 1581.2-1594.6 (1587.221, 1587.489, 1587.622), 1624.3-1644.4 (1630.276, 1630.309, 1630.343, 1637.357). Time spans (0.87 s, 0.40 s, 0.07 s) are our arithmetic. Single and double kills added 2026-12-07 from the same LCU game timeline (CHAMPION_KILL events with killerId 10): 771.10, 858.78, 980.66, 1407.76, 1415.40, 1498.42, 1499.49, 1510.57, 1601.12.",
+    "checked_at": "2026-12-07",
     "patch": "26.23"
   },
   {
     "id": "dr46-footage",
-    "text": "同一場 6 段 1920x1080 繁中回放錄影逐幀檢查：draven-t74-91（16.96s）在 7-11 秒出現雙連殺橫幅；draven-t256-286（29.95s）中段推線團戰；draven-t590-613（23.08s）在 14-16 秒出現三連殺橫幅；draven-t925-941（15.94s）在 7-10 秒出現三連殺橫幅；draven-t1580-1596（15.94s）在 9-11 秒出現三連殺橫幅；draven-t1623-1645（21.95s）第 7 秒同時出現三道陣亡光束與三連殺橫幅，第 14-16 秒四連殺橫幅，第 18-21 秒達瑞文擊破藍色主堡獲勝。",
+    "text": "同一場 en_US 回放錄影（2026-12-07，Mac mini，有遊戲聲音），逐幀看過（每秒 2-4 張聯絡表）。達瑞文跟拍：draven-t74-91、t433-450、t590-613、t765-778、t852-864、t924-941、t975-986、t1044-1068、t1284-1300、t1402-1420、t1492-1517、t1580-1607、t1622-1640；主堡固定鏡頭 draven-t1636-1643（約 1639.8 秒主堡爆炸）。被擊殺方跟拍：tristana-t766-774、t854-862、t1493-1501、t1582-1590、t1625-1633，shaco-t1494-1502，gragas-t1411-1418、t1632-1640，aurelionsol-t976-984、t1506-1513，zyra-t1403-1411（只有 7.9 秒的中途存檔）。畫面上看得到達瑞文大絕斧頭（粉紅色旋轉斧頭、黑色拖痕）打中被擊殺方的擊殺：771.10、858.78、980.66、1407.76、1415.40、1510.57、1630.28/1630.31/1630.34（斧頭從右側飛入）、1637.36（斧頭從左側飛入）；達瑞文視角在約 1629.0 秒與約 1495.7 秒看得到大絕出手。1498.42、1499.49 與 1587.22/1587.49/1587.62 的擊殺方式在畫面上看不出來（未驗證）。片中秒數＝遊戲秒數－錄影視窗起點，用擊殺訊息與連殺橫幅對過，差 0.3 秒內。",
     "source_kind": "owner_in_game",
-    "source_ref": "Six 1920x1080 .webm clips recorded 2026-12-06 on Mac mini with scripts/replay_clips.py record --game 469375950 --champion draven --announce --free-frame-rate (windows 74-91, 256-286, 590-613, 925-941, 1580-1596, 1623-1645), inspected via 1 fps ffmpeg contact sheets on 2026-12-06. Banner timings align within 0.3 s of LCU timeline kills.",
-    "checked_at": "2026-12-06",
+    "source_ref": "en_US .webm clips recorded 2026-12-07 on the Mac mini with scripts/replay_follow.py record 469375950 <champion> <window> --calib 465962271 --locale en_US (victims at a base with --near X,Z; the Nexus shot with --at 1700,1700), folder .shorts-review/extreme3/clips-follow-en_US/469375950/. Inspected with ffmpeg contact sheets at 2-4 fps on 2026-12-07. Kill times from the LCU game timeline (claim dr46-kills); 'Draven has slain' messages and multikill banners matched them within 0.3 s.",
+    "checked_at": "2026-12-07",
+    "patch": "26.23"
+  },
+  {
+    "id": "dr46-axiom",
+    "text": "16.23 遊戲檔說明：公理弧刃（Axiom Arc / 원칙의 원형낫）被動「瞬息萬變」：你傷害過的英雄在 3 秒內死亡時，返還大絕總冷卻時間的 10%（每點物理致命再加 0.25%）；奧術公理（Arcane Axiom / 비전 원칙）同樣條件返還 15%~30%。en: Axiom Arc (Flux) refunds 10% (+0.25% per Lethality) of your Ultimate's total cooldown when a champion you damaged within 3 s dies; Arcane Axiom refunds 15% to 30% on the same condition. ko: 원칙의 원형낫(흐름)은 피해를 입힌 챔피언이 3초 안에 죽으면 궁극기 총 재사용 대기시간의 10%(물리 관통력 1당 0.25% 추가)를, 비전 원칙은 15~30%를 돌려받음. 兩者是否疊加未在遊戲內實測。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/{en,zh-TW,ko}.json read 2026-12-07: item 6696 (Axiom Arc) text UltimateRefund b 10 + 0.25 per lethality, ResetWindow 3; augment ArcaneAxiom UltimateRefund lv 15-30%, ResetWindow 3. Stacking of the two is not measured.",
+    "checked_at": "2026-12-07",
+    "patch": "26.23"
+  },
+  {
+    "id": "dr46-ult",
+    "text": "同一場，達瑞文的大絕（R）施放次數為 30（結算欄位 SPELL4_CAST）。R 的二段收回是否也算一次，結算資料沒有說明（缺口）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-469375950.rofl (game version 16.23.841.8428) header statsJson, read 2026-12-07 with scripts/replay_clips.py read_rofl: Draven row SPELL1_CAST 72, SPELL2_CAST 126, SPELL3_CAST 34, SPELL4_CAST 30. Whether the recast (axe return) counts is not documented in the data.",
+    "checked_at": "2026-12-07",
     "patch": "26.23"
   }
 ]

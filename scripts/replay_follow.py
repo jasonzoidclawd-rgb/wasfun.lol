@@ -199,12 +199,14 @@ def play(t0: float, t1: float, sample) -> list:
     return rows
 
 
-def scan(t0: float, t1: float, sample, to_ground: np.ndarray, rotation: dict, fov: float) -> list:
+def scan(t0: float, t1: float, sample, to_ground: np.ndarray, rotation: dict, fov: float, near: tuple | None = None) -> list:
     """Ground sightings of the champion through the window, from up to three high-camera
     positions (measured 2026-11-29: Jhin firing Curtain Call from his own base was below the
     frame for 25 s of a 44 s scan, and the camera sat still through two of his kills)."""
-    origin, rows = (HIGH["x"], HIGH["z"]), []
+    rows = []
     centre = apply_h(to_ground, *CENTRE)  # where the screen centre lands, relative to the camera
+    # a champion near a map corner (a base) is below the default high frame: start over that point
+    origin = (near[0] - centre[0], near[1] - centre[1]) if near else (HIGH["x"], HIGH["z"])
     for _ in range(3):
         hold(t0 - 5, t1 + 5, {**HIGH, "x": origin[0], "z": origin[1]}, rotation, fov)
         rows = sorted(rows + to_ground_rows(play(t0, t1, sample), to_ground, origin), key=lambda r: r[0])
@@ -283,7 +285,8 @@ def cmd_record(args) -> int:
                 x, z = (float(v) for v in args.at.split(","))
                 grid, xs, zs, seen = np.array([start - 3, end + 3]), np.array([x, x]), np.array([z, z]), 1.0
             else:
-                rows = scan(start - 3, end + 3, lambda: target_point(True), to_ground, rotation, cal["fov"])
+                near = tuple(float(v) for v in args.near.split(",")) if args.near else None
+                rows = scan(start - 3, end + 3, lambda: target_point(True), to_ground, rotation, cal["fov"], near)
                 grid, xs, zs, _ = smooth_track([(t, None if s == DEAD else s) for t, s in rows], np.eye(3), (0.0, 0.0),
                                                start - 3, end + 3)
                 seen = seen_share(rows)
@@ -348,6 +351,8 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--no-record", action="store_true", help="scan and check the centring only")
     r.add_argument("--group", action="store_true", help="follow the middle of all champions on screen instead")
     r.add_argument("--at", help="hold the camera on ground point X,Z (timeline x,y) instead of following")
+    r.add_argument("--near", help="start the scan's high camera over ground point X,Z (timeline x,y), "
+                   "for a champion the default high camera does not see (measured 2026-12-07: victims at a base)")
     r.add_argument("--calib", default="465747846", help="game whose calibration to use (same map)")
     for p in (c, r):
         p.add_argument("--locale", default="zh_TW", help="game language, e.g. en_US (its files must be in the copy)")

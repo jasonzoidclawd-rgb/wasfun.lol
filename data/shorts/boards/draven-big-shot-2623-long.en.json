@@ -1,18 +1,32 @@
 {
-  "voice": "en-US-AndrewMultilingualNeural",
+  "voice": "kokoro:af_heart",
   "rate": "+10%",
   "music": {
     "file": "sounds/riot_music.wav",
     "volume": 0.3,
     "under_voice": 0.55
   },
+  "game_audio": true,
   "clip_starts": {
+    "draven-t1636-1643/16-23_TW2-469375950_01.webm": 1636.0,
     "draven-t74-91/16-23_TW2-469375950_01.webm": 74.0,
-    "draven-t256-286/16-23_TW2-469375950_01.webm": 256.0,
     "draven-t590-613/16-23_TW2-469375950_01.webm": 590.0,
-    "draven-t925-941/16-23_TW2-469375950_01.webm": 925.0,
-    "draven-t1580-1596/16-23_TW2-469375950_01.webm": 1580.0,
-    "draven-t1623-1645/16-23_TW2-469375950_01.webm": 1623.0
+    "tristana-t766-774/16-23_TW2-469375950_01.webm": 766.0,
+    "tristana-t854-862/16-23_TW2-469375950_01.webm": 854.0,
+    "draven-t924-941/16-23_TW2-469375950_01.webm": 924.0,
+    "aurelionsol-t976-984/16-23_TW2-469375950_01.webm": 976.0,
+    "zyra-t1403-1411/16-23_TW2-469375950_01-salvaged.webm": 1403.0,
+    "draven-t1402-1420/16-23_TW2-469375950_01.webm": 1402.0,
+    "gragas-t1411-1418/16-23_TW2-469375950_01.webm": 1411.0,
+    "draven-t1492-1517/16-23_TW2-469375950_01.webm": 1492.0,
+    "tristana-t1493-1501/16-23_TW2-469375950_01.webm": 1493.0,
+    "shaco-t1494-1502/16-23_TW2-469375950_01.webm": 1494.0,
+    "aurelionsol-t1506-1513/16-23_TW2-469375950_01.webm": 1506.0,
+    "tristana-t1582-1590/16-23_TW2-469375950_01.webm": 1582.0,
+    "draven-t1580-1607/16-23_TW2-469375950_01.webm": 1580.0,
+    "draven-t1622-1640/16-23_TW2-469375950_01.webm": 1622.0,
+    "tristana-t1625-1633/16-23_TW2-469375950_01.webm": 1625.0,
+    "gragas-t1632-1640/16-23_TW2-469375950_01.webm": 1632.0
   },
   "kills": {
     "claim": "dr46-kills",
@@ -22,12 +36,21 @@
       597.383,
       602.682,
       604.454,
+      771.1,
+      858.78,
       932.032,
       932.165,
       932.9,
+      980.66,
+      1407.76,
+      1415.4,
+      1498.42,
+      1499.49,
+      1510.57,
       1587.221,
       1587.489,
       1587.622,
+      1601.12,
       1630.276,
       1630.309,
       1630.343,
@@ -37,13 +60,13 @@
   "scenes": [
     {
       "kind": "clip",
-      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
-      "from": 5.0,
-      "seconds": 5.5,
-      "say": "Three enemies deleted in zero point zero seven seconds—part of a forty-six kill, six thousand seven hundred eight crit Draven game. [[c:dr46-kills]] [[c:dr46-game]]",
-      "sub": "*0.07s TRIPLE BEAM*! 46 Kills, *6,708 Crit* [[c:dr46-kills]] [[c:dr46-game]]",
+      "clip": "draven-t1636-1643/16-23_TW2-469375950_01.webm",
+      "from": 3.0,
+      "seconds": 3.85,
+      "say": "Forty-six kills, from the first double to the Nexus. [[c:dr46-game]]",
+      "sub": "*46 KILLS*, Nexus down [[c:dr46-game]]",
       "sticker": {
-        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/uts/summoneremotes/events/aprilfools/em_event_aprilfools_dravenhead_inventory.png",
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/events/aprilfools/em_event_aprilfools_dravenhead_inventory.png",
         "at": 0.3
       }
     },
@@ -58,13 +81,13 @@
     {
       "kind": "clip",
       "clip": "draven-t74-91/16-23_TW2-469375950_01.webm",
-      "from": 0.0,
-      "seconds": 8.0,
-      "say": "Eighty-one seconds in, Draven picks up an early double kill. Five augments powered this run, starting with Jeweled Bracelet for forty-five percent bonus spell crit damage and Tooth Fairy for stacking lethality. [[c:dr46-kills]] [[c:dr46-tooltip-en]]",
-      "sub": "1:21 *Double Kill*: *Jeweled Bracelet* + *Tooth Fairy* [[c:dr46-kills]] [[c:dr46-tooltip-en]]",
+      "from": 3.5,
+      "seconds": 6.0,
+      "say": "An early double kill. Jeweled Bracelet lets a rolled ability crit; Tooth Fairy adds lethality. [[c:dr46-tooltip-en]]",
+      "sub": "1:21 *Double Kill* [[c:dr46-kills]]",
       "panel": {
         "title": "Augments (1/2) [[c:dr46-augments]]",
-        "at": 1.0,
+        "at": 0.8,
         "items": [
           {
             "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_gold.png",
@@ -82,10 +105,10 @@
     {
       "kind": "clip",
       "clip": "draven-t74-91/16-23_TW2-469375950_01.webm",
-      "from": 8.0,
-      "seconds": 8.9,
+      "from": 9.5,
+      "seconds": 8.0,
       "zoom": {
-        "at": 1.0,
+        "at": 0.5,
         "scale": 1.8,
         "focus": [
           0.5,
@@ -95,11 +118,11 @@
     },
     {
       "kind": "clip",
-      "clip": "draven-t256-286/16-23_TW2-469375950_01.webm",
-      "from": 0.0,
-      "seconds": 14.0,
-      "say": "By four minutes the snowball is rolling. Prismatic Big Shot adds thirty-five percent crit damage and converts seventy-five percent attack speed into more crit damage, backed by The Boom and the Bass and Arcane Axiom ult resets. [[c:dr46-augments]] [[c:dr46-tooltip-en]]",
-      "sub": "*Big Shot* + *Boom & Bass* + *Arcane Axiom* [[c:dr46-augments]] [[c:dr46-tooltip-en]]",
+      "clip": "draven-t590-613/16-23_TW2-469375950_01.webm",
+      "from": 4.0,
+      "seconds": 8.0,
+      "say": "Ten minutes: Big Shot, The Boom and the Bass, and Arcane Axiom. First triple kill. [[c:dr46-augments]]",
+      "sub": "9:57 *Triple Kill #1* [[c:dr46-kills]]",
       "panel": {
         "title": "Augments (2/2) [[c:dr46-augments]]",
         "at": 0.8,
@@ -124,27 +147,11 @@
     },
     {
       "kind": "clip",
-      "clip": "draven-t256-286/16-23_TW2-469375950_01.webm",
-      "from": 14.0,
-      "seconds": 15.9,
-      "say": "Total physical damage hits four hundred seventy-three thousand, three times the next highest player. [[c:dr46-game]]",
-      "sub": "*473,220* Total Physical Damage (3.0x Runner-Up) [[c:dr46-game]]"
-    },
-    {
-      "kind": "clip",
       "clip": "draven-t590-613/16-23_TW2-469375950_01.webm",
-      "from": 0.0,
+      "from": 12.0,
       "seconds": 11.0,
-      "say": "At ten minutes, Draven chases down the first triple kill of the match. [[c:dr46-kills]]",
-      "sub": "10:00 — *Triple Kill #1* [[c:dr46-kills]]"
-    },
-    {
-      "kind": "clip",
-      "clip": "draven-t590-613/16-23_TW2-469375950_01.webm",
-      "from": 11.0,
-      "seconds": 12.0,
       "zoom": {
-        "at": 3.0,
+        "at": 4.0,
         "scale": 1.8,
         "focus": [
           0.5,
@@ -154,19 +161,28 @@
     },
     {
       "kind": "clip",
-      "clip": "draven-t925-941/16-23_TW2-469375950_01.webm",
-      "from": 0.0,
-      "seconds": 7.0,
-      "say": "At fifteen thirty-two, three enemies drop inside zero point eight seven seconds. [[c:dr46-kills]]",
-      "sub": "15:32 — *0.87s Triple Kill* [[c:dr46-kills]]"
+      "clip": "tristana-t766-774/16-23_TW2-469375950_01.webm",
+      "from": 0.5,
+      "seconds": 7.5,
+      "say": "Now the ultimate. Watch the axes come in. [[c:dr46-footage]]",
+      "sub": "12:51 *R* hit [[c:dr46-kills]] [[c:dr46-footage]]"
     },
     {
       "kind": "clip",
-      "clip": "draven-t925-941/16-23_TW2-469375950_01.webm",
-      "from": 7.0,
-      "seconds": 8.9,
+      "clip": "tristana-t854-862/16-23_TW2-469375950_01.webm",
+      "from": 0.5,
+      "seconds": 7.5,
+      "sub": "14:18 *R* hit [[c:dr46-kills]] [[c:dr46-footage]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t924-941/16-23_TW2-469375950_01.webm",
+      "from": 4.0,
+      "seconds": 13.0,
+      "say": "Fifteen thirty-two: three down in zero point eight seven seconds. [[c:dr46-kills]]",
+      "sub": "15:32 *0.87s Triple Kill* [[c:dr46-kills]]",
       "zoom": {
-        "at": 1.0,
+        "at": 6.5,
         "scale": 1.8,
         "focus": [
           0.5,
@@ -176,14 +192,94 @@
     },
     {
       "kind": "clip",
-      "clip": "draven-t1580-1596/16-23_TW2-469375950_01.webm",
-      "from": 0.0,
+      "clip": "aurelionsol-t976-984/16-23_TW2-469375950_01.webm",
+      "from": 0.5,
+      "seconds": 7.4,
+      "sub": "16:20 *R* hit [[c:dr46-kills]] [[c:dr46-footage]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "zyra-t1403-1411/16-23_TW2-469375950_01-salvaged.webm",
+      "from": 1.0,
+      "seconds": 6.0,
+      "say": "Twenty-three minutes: a double kill, both by the ultimate. [[c:dr46-kills]] [[c:dr46-footage]]",
+      "sub": "23:27 *R double* [[c:dr46-kills]] [[c:dr46-footage]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1402-1420/16-23_TW2-469375950_01.webm",
+      "from": 8.0,
+      "seconds": 2.0
+    },
+    {
+      "kind": "clip",
+      "clip": "gragas-t1411-1418/16-23_TW2-469375950_01.webm",
+      "from": 1.0,
+      "seconds": 5.5
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1402-1420/16-23_TW2-469375950_01.webm",
+      "from": 15.5,
+      "seconds": 3.0
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1492-1517/16-23_TW2-469375950_01.webm",
+      "from": 2.0,
+      "seconds": 3.0,
+      "say": "Another double kill. [[c:dr46-kills]]",
+      "sub": "24:58 *Double Kill* [[c:dr46-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tristana-t1493-1501/16-23_TW2-469375950_01.webm",
+      "from": 4.0,
+      "seconds": 2.0
+    },
+    {
+      "kind": "clip",
+      "clip": "shaco-t1494-1502/16-23_TW2-469375950_01.webm",
+      "from": 5.0,
+      "seconds": 2.0
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1492-1517/16-23_TW2-469375950_01.webm",
+      "from": 9.0,
+      "seconds": 7.0
+    },
+    {
+      "kind": "clip",
+      "clip": "aurelionsol-t1506-1513/16-23_TW2-469375950_01.webm",
+      "from": 2.0,
+      "seconds": 4.5,
+      "sub": "25:10 *R* hit [[c:dr46-kills]] [[c:dr46-footage]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1492-1517/16-23_TW2-469375950_01.webm",
+      "from": 20.5,
+      "seconds": 4.4
+    },
+    {
+      "kind": "clip",
+      "clip": "tristana-t1582-1590/16-23_TW2-469375950_01.webm",
+      "from": 2.2,
+      "seconds": 5.7,
+      "say": "Three in zero point four seconds. [[c:dr46-kills]]",
+      "sub": "26:27 *0.4s Triple Kill* [[c:dr46-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1580-1607/16-23_TW2-469375950_01.webm",
+      "from": 9.9,
       "seconds": 8.0,
-      "say": "At twenty-six minutes with full build—Axiom Arc, Collector, Hubris, Infinity Edge, and Yun Tal—three more fall in zero point four seconds. [[c:dr46-kills]] [[c:dr46-build]]",
-      "sub": "26:27 — *0.40s Triple Kill* + Full Build [[c:dr46-kills]] [[c:dr46-build]]",
+      "say": "Full build: Axiom Arc, The Collector, Hubris, Infinity Edge, Yun Tal. Axiom Arc refunds the ultimate too. [[c:dr46-build]] [[c:dr46-axiom]]",
+      "sub": "*Axiom Arc* + *Arcane Axiom*: R refunds [[c:dr46-build]] [[c:dr46-axiom]]",
       "panel": {
         "title": "Final Build [[c:dr46-build]]",
-        "at": 0.5,
+        "at": 0.8,
         "items": [
           {
             "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6696_axiomarc.png",
@@ -210,49 +306,47 @@
     },
     {
       "kind": "clip",
-      "clip": "draven-t1580-1596/16-23_TW2-469375950_01.webm",
-      "from": 8.0,
-      "seconds": 7.9,
+      "clip": "draven-t1580-1607/16-23_TW2-469375950_01.webm",
+      "from": 17.9,
+      "seconds": 9.0
+    },
+    {
+      "kind": "clip",
+      "clip": "draven-t1622-1640/16-23_TW2-469375950_01.webm",
+      "from": 5.0,
+      "seconds": 2.4,
+      "say": "Last fight. [[c:dr46-kills]]",
+      "sub": "27:10 [[c:dr46-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "tristana-t1625-1633/16-23_TW2-469375950_01.webm",
+      "from": 4.4,
+      "seconds": 2.6,
       "zoom": {
-        "at": 1.0,
-        "scale": 1.8,
+        "at": 1.4,
+        "scale": 1.6,
         "focus": [
           0.5,
-          0.19
+          0.25
         ]
       }
     },
     {
       "kind": "clip",
-      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
+      "clip": "gragas-t1632-1640/16-23_TW2-469375950_01.webm",
       "from": 0.0,
-      "seconds": 10.0,
-      "say": "Final push: three champions vanish in zero point zero seven seconds, with ability damage peaking at eight thousand two hundred thirty-eight. [[c:dr46-kills]] [[c:dr46-game]]",
-      "sub": "Endgame — *0.07s Triple Burst* (8,238 Ability Dmg) [[c:dr46-kills]] [[c:dr46-game]]",
-      "zoom": {
-        "at": 7.0,
-        "scale": 1.8,
-        "focus": [
-          0.5,
-          0.19
-        ]
-      }
+      "seconds": 6.5,
+      "say": "Three in zero point zero seven seconds, then the quadra. [[c:dr46-kills]]",
+      "sub": "*0.07s Triple*, then *Quadra* [[c:dr46-kills]]"
     },
     {
       "kind": "clip",
-      "clip": "draven-t1623-1645/16-23_TW2-469375950_01.webm",
-      "from": 10.0,
-      "seconds": 11.9,
-      "say": "Quadra kill right into the Nexus. Forty-six kills, eleven spree, one hundred forty-six thousand damage. Which augment in this five-stack is your favorite? [[c:dr46-game]]",
-      "sub": "*Quadra + Nexus*! 46 Kills, 146,608 Dmg — which augment is #1? [[c:dr46-game]]",
-      "zoom": {
-        "at": 4.5,
-        "scale": 1.8,
-        "focus": [
-          0.5,
-          0.19
-        ]
-      }
+      "clip": "draven-t1636-1643/16-23_TW2-469375950_01.webm",
+      "from": 2.5,
+      "seconds": 4.35,
+      "say": "Forty-six kills, thirty R casts. Which augment carried this game? [[c:dr46-game]] [[c:dr46-ult]]",
+      "sub": "*46 KILLS* | *30* R casts | Largest ability hit *8,238* [[c:dr46-game]] [[c:dr46-ult]]"
     }
   ]
 }

@@ -36,4 +36,5 @@ docs last) and update the row. Checked 2026-11-22 by reading each named file; th
 | Rust changes get a release build plus a binary timestamp check | nothing (CI builds, nobody checks the timestamp) |
 | The headless project lead pushes only `claude/lead-*` branches that avoid protected paths, opens drafts only, never merges | `scripts/project_lead.py check` run by `deploy/mac-mini/project-lead.sh`, `scripts/test_project_lead.py`; the model run has no GitHub credentials |
 | Claims carry one of the four labels | `scripts/intel_ledger.py` for ledger rows; nothing elsewhere |
+| Shorts and long videos show the victim of a long-range kill, not only the caster (`.claude/skills/shorts-cut/taste.md`, 2026-11-30) | nothing; broken twice (11-30 Ashe, 12-07 Draven). Next level: a `shorts_taste_check.py` check, which first needs each board kill to carry its distance |
 | pstack workers open draft PRs | `scripts/vendor_pstack.sh` patches `worker.md` and fails if the line moves |
