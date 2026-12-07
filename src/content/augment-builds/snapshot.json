@@ -1,0 +1,105 @@
+{
+ "patch": "26.23",
+ "minEligibleRows": 300,
+ "augments": {
+  "jeweled-gauntlet": {
+   "totalRows": 69017,
+   "eligibleRows": 68309,
+   "champions": 170,
+   "topChampion": "xerath",
+   "topChampionRows": 1528,
+   "items": [
+    {
+     "id": "3089",
+     "rows": 29342
+    },
+    {
+     "id": "4645",
+     "rows": 27364
+    },
+    {
+     "id": "6655",
+     "rows": 18170
+    },
+    {
+     "id": "3031",
+     "rows": 16892
+    },
+    {
+     "id": "4646",
+     "rows": 16160
+    },
+    {
+     "id": "6653",
+     "rows": 15363
+    }
+   ]
+  },
+  "weapon-of-destiny": {
+   "totalRows": 63658,
+   "eligibleRows": 62200,
+   "champions": 172,
+   "topChampion": "aurelionsol",
+   "topChampionRows": 1059,
+   "items": [
+    {
+     "id": "3089",
+     "rows": 15889
+    },
+    {
+     "id": "3031",
+     "rows": 15378
+    },
+    {
+     "id": "4645",
+     "rows": 14754
+    },
+    {
+     "id": "6676",
+     "rows": 12488
+    },
+    {
+     "id": "3153",
+     "rows": 10227
+    },
+    {
+     "id": "3036",
+     "rows": 9424
+    }
+   ]
+  },
+  "rise": {
+   "totalRows": 10128,
+   "eligibleRows": 10025,
+   "champions": 29,
+   "topChampion": "lux",
+   "topChampionRows": 1094,
+   "items": [
+    {
+     "id": "3031",
+     "rows": 2744
+    },
+    {
+     "id": "4645",
+     "rows": 2653
+    },
+    {
+     "id": "6676",
+     "rows": 2650
+    },
+    {
+     "id": "3089",
+     "rows": 2548
+    },
+    {
+     "id": "3084",
+     "rows": 1743
+    },
+    {
+     "id": "3036",
+     "rows": 1737
+    }
+   ]
+  }
+ }
+}
