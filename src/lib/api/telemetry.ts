@@ -1,3 +1,4 @@
+import { countryFromHeaders } from "@/lib/geo/country";
 import { randomUUID } from "node:crypto";
 import { parseBatch } from "../telemetry/validate";
 import { gameIdKey, storedGameHash } from "../telemetry/game-id";
@@ -25,9 +26,11 @@ export interface TelemetryDeps {
    * Stamp the device as seen now, and store its app version when the upload
    * named one. Registration is the only other place the version is written,
    * so without this it only says what the install first opted in with. Best
-   * effort: a failure never fails an upload.
+   * effort: a failure never fails an upload. country is the two-letter code
+   * Cloudflare puts on the request (CF-IPCountry), null when it does not know;
+   * no IP address is stored.
    */
-  recordDeviceSeen?(deviceId: string, overlayVersion: string | null): Promise<void>;
+  recordDeviceSeen?(deviceId: string, overlayVersion: string | null, country: string | null): Promise<void>;
   /** Games this device had accepted in the last 24 hours. */
   gamesInLastDay(deviceId: string): Promise<number>;
   /** The secret game ids are stored under (game-id.ts); null when unset. Defaults to the environment. */
@@ -201,7 +204,7 @@ async function refreshDeviceSeen(request: Request, deviceId: string, deps: Telem
   const header = request.headers.get(OVERLAY_VERSION_HEADER) ?? "";
   const version = OVERLAY_VERSION.test(header) ? header : null;
   try {
-    await deps.recordDeviceSeen(deviceId, version);
+    await deps.recordDeviceSeen(deviceId, version, countryFromHeaders(request.headers));
   } catch (error) {
     const message = error instanceof Error ? error.message : "";
     console.error(`telemetry: device seen write failed: ${message.slice(0, 80) || "unknown"}`);

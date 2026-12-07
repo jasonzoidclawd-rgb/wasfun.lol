@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
 import { beforeEach, describe, expect, test, vi } from "vitest";
@@ -405,6 +405,19 @@ describe("telemetry upload handler", () => {
         },
       });
       expect((await response).status).toBe(200);
+    });
+
+    test("records the edge country of the upload, never a guessed one", async () => {
+      const countries: (string | null)[] = [];
+      const run = (extra: Record<string, string>) =>
+        upload("0.3.17", extra, { recordDeviceSeen: async (_id, _version, country) => void countries.push(country) }).response;
+      expect((await run({ "cf-ipcountry": "TW" })).status).toBe(200);
+      expect((await run({ "cf-ipcountry": "kr" })).status).toBe(200);
+      const unknowns: Record<string, string>[] = [{ "cf-ipcountry": "XX" }, { "cf-ipcountry": "T1" }, { "cf-ipcountry": "TWN" }, {}];
+      for (const unknown of unknowns) {
+        expect((await run(unknown)).status).toBe(200);
+      }
+      expect(countries).toEqual(["TW", "KR", null, null, null, null]);
     });
 
     test("a device that fails authentication is not recorded", async () => {
@@ -935,6 +948,19 @@ describe("telemetry dependency wiring", () => {
     expect(block).toMatch(/last_seen_at: /);
     expect(block).toMatch(/if \(overlayVersion\) update\.overlay_version = overlayVersion/);
     expect(block).toMatch(/\.eq\("id", deviceId\)/);
+  });
+
+  test("the country is written apart from last-seen, only when known, so a missing column never stops last-seen", () => {
+    const source = readFileSync(path.join(process.cwd(), "src/lib/api/telemetry-deps.ts"), "utf-8");
+    const block = source.slice(source.indexOf("recordDeviceSeen"), source.indexOf("gamesInLastDay"));
+    expect(block).toMatch(/if \(country\)[\s\S]*?\.update\(\{ country \}\)/);
+    expect(block.indexOf("last_seen_at")).toBeLessThan(block.indexOf("update({ country })"));
+  });
+
+  test("a migration adds devices.country as a two-letter code", () => {
+    const dir = path.join(process.cwd(), "supabase/migrations");
+    const sql = readdirSync(dir).map((f) => readFileSync(path.join(dir, f), "utf-8")).join("\n");
+    expect(sql).toMatch(/alter table public\.devices[\s\S]*?add column if not exists country text[\s\S]*?\^\[A-Z\]\{2\}\$/);
   });
 
   test("the overlay sends its app version in the header the server reads, not through the user agent", () => {
