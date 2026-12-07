@@ -5797,5 +5797,328 @@
   ],
   "patch": "26.23",
   "checked_at": "2026-12-06"
+ },
+ {
+  "id": "fytzjy-yeHP4dYyEIg-vlad-crown-loop",
+  "creator": "fytzjy",
+  "video_id": "yeHP4dYyEIg",
+  "url": "https://www.youtube.com/watch?v=yeHP4dYyEIg",
+  "t": "0:20",
+  "claim": "弗拉迪米爾拿沉重王冠（加靈活轉換）會形成循環：被動把生命換成魔攻，王冠再放大額外魔攻，魔攻又換回生命，越滾越大。",
+  "champion": "vladimir",
+  "augment": "heavy-is-the-crown",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "cdragon_formulas.py champion vladimir --slot P: VladimirBloodGorged HPforAP 30, APRatioBonusHP 1.6, calculation ApproximateAPBonusAvoidingRecursion; augment heavy-is-the-crown InitialStatIncrease 0.1, StatIncreasePercentPerTakedown 0.05",
+    "note": "Riot 的計算名寫明「避免遞迴」，但王冠的百分比額外魔攻算不算被動換來的魔攻、會不會再回灌，我們的檔案沒寫（V92）。影片畫面魔攻顯示 -2147483648，像是 32 位元溢位，原因不明"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-07",
+  "measure": "自訂大混戰：弗拉迪米爾只買 100 魔攻的裝備、額外生命 1500，王冠 10 層（倍率 1.6），讀面板魔攻",
+  "predictions": [
+   {
+    "hypothesis": "被動只算一次，王冠放大後不回灌",
+    "formula": "1.6 × (100 + 1500/30)",
+    "expected": 240
+   },
+   {
+    "hypothesis": "王冠放大的魔攻再經被動換生命、生命再換魔攻（收斂的循環）",
+    "formula": "240 / (1 − 1.6 × 1.6/30)",
+    "expected": 262.4
+   }
+  ]
+ },
+ {
+  "id": "fytzjy-fwGbgLYNmek-circle-of-death-per-enemy",
+  "creator": "fytzjy",
+  "video_id": "fwGbgLYNmek",
+  "url": "https://www.youtube.com/watch?v=fwGbgLYNmek",
+  "t": "0:25",
+  "claim": "死亡循環有 bug：身邊每多一個敵方英雄，傷害就多一倍；五個敵人都在時，回 1000 血打出 3500 魔傷。",
+  "augment": "circle-of-death",
+  "kind": "mechanic",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_CircleofDeath HealToDamageConversion 0.7, DamageRange 1000; tooltip: 打最近的一個敵方英雄",
+    "note": "說明只有最近一個目標、70%；隨人數加倍是 bug 說法，檔案看不出來（V93）"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-07",
+  "measure": "自訂大混戰：拿死亡循環，用固定治療量（例如 1000）回血，讀最近一個機器人受到的魔傷；1 個與 3 個敵方英雄在 1000 碼內各做一次",
+  "predictions": [
+   {
+    "hypothesis": "照說明：只看最近一個敵人",
+    "formula": "1000 × 0.7（3 個敵人時）",
+    "expected": 700
+   },
+   {
+    "hypothesis": "每多一個敵人加一倍",
+    "formula": "1000 × 0.7 × 3",
+    "expected": 2100
+   }
+  ]
+ },
+ {
+  "id": "fytzjy-fwGbgLYNmek-back-to-basics-circle",
+  "creator": "fytzjy",
+  "video_id": "fwGbgLYNmek",
+  "url": "https://www.youtube.com/watch?v=fwGbgLYNmek",
+  "t": "1:03",
+  "claim": "狼人拿回歸基本功配死亡循環：Q 傷害 +35% → 回血更多、回血再 +35%、死亡循環的傷害又 +35%，總共約 2.4 倍。",
+  "champion": "warwick",
+  "augment": "back-to-basics",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_BacktoBasics DamageAmp 0.35, HealingAmp 0.35",
+    "note": "前兩個 35% 檔案有寫；死亡循環的傷害算不算「技能傷害」被基本功放大，檔案沒寫（V94）"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-07",
+  "measure": "自訂大混戰：狼人拿死亡循環，Q 同一個機器人，讀死亡循環那一筆魔傷；拿基本功前後相除",
+  "predictions": [
+   {
+    "hypothesis": "死亡循環傷害不吃基本功（只吃 Q 傷害與治療兩次）",
+    "formula": "1.35 × 1.35",
+    "expected": 1.8225
+   },
+   {
+    "hypothesis": "死亡循環傷害也吃基本功",
+    "formula": "1.35³",
+    "expected": 2.46
+   }
+  ]
+ },
+ {
+  "id": "xianyanbao-H0Wlx5Lz2-4-sylas-passive-ad",
+  "creator": "xianyanbao",
+  "video_id": "H0Wlx5Lz2-4",
+  "url": "https://www.youtube.com/watch?v=H0Wlx5Lz2-4",
+  "t": "0:35",
+  "claim": "賽勒斯被動的傷害吃 1.3 倍物攻，而且被動和技能都是魔法傷害，所以出 AD 裝最後也要補法穿。",
+  "champion": "sylas",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "cdragon_formulas.py champion sylas --slot P: SylasPassive PassiveDamage = 1.3 × 總物攻 + 0.3 × 魔攻；public/data/abilities.json sylas 被動 damageType magic",
+    "note": "我們的檔案說法相同；是總物攻不是額外物攻"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-07"
+ },
+ {
+  "id": "xianyanbao-H0Wlx5Lz2-4-sylas-passive-crit",
+  "creator": "xianyanbao",
+  "video_id": "H0Wlx5Lz2-4",
+  "url": "https://www.youtube.com/watch?v=H0Wlx5Lz2-4",
+  "t": "0:35",
+  "claim": "賽勒斯被動的額外魔傷可以暴擊。",
+  "champion": "sylas",
+  "kind": "mechanic",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "cdragon SylasPassive calculations（沒有暴擊欄位）；abilities.json 被動 isOnHit true",
+    "note": "檔案沒寫被動那段會不會跟著暴擊（V95）"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-07",
+  "measure": "自訂大混戰：賽勒斯物攻 200、魔攻 0，放技能後普攻機器人，讀暴擊那下的魔傷數字",
+  "predictions": [
+   {
+    "hypothesis": "被動不暴擊",
+    "formula": "1.3 × 200",
+    "expected": 260
+   },
+   {
+    "hypothesis": "被動跟著暴擊（暴傷 175%）",
+    "formula": "1.3 × 200 × 1.75",
+    "expected": 455
+   }
+  ]
+ },
+ {
+  "id": "xianyanbao-H0Wlx5Lz2-4-sylas-passive-back-to-basics",
+  "creator": "xianyanbao",
+  "video_id": "H0Wlx5Lz2-4",
+  "url": "https://www.youtube.com/watch?v=H0Wlx5Lz2-4",
+  "t": "1:25",
+  "claim": "賽勒斯的被動傷害也會被回歸基本功放大。",
+  "champion": "sylas",
+  "augment": "back-to-basics",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_BacktoBasics DamageAmp 0.35（Ability Damage）",
+    "note": "被動算不算「技能傷害」檔案沒寫；和死亡循環同一條規則（V94）"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-07",
+  "measure": "自訂大混戰：賽勒斯物攻 200、魔攻 0，被動普攻機器人（不暴擊），讀魔傷；拿基本功前後比",
+  "predictions": [
+   {
+    "hypothesis": "被動不吃基本功",
+    "formula": "1.3 × 200",
+    "expected": 260
+   },
+   {
+    "hypothesis": "被動吃基本功 +35%",
+    "formula": "1.3 × 200 × 1.35",
+    "expected": 351
+   }
+  ]
+ },
+ {
+  "id": "pobe-y_uNt4c-NnQ-jayce-one-hit-wonder-purist",
+  "creator": "pobe",
+  "video_id": "y_uNt4c-NnQ",
+  "url": "https://www.youtube.com/watch?v=y_uNt4c-NnQ",
+  "t": "0:01",
+  "claim": "傑西把一片歌手綁在 Q，再拿純粹 - 法師把額外攻速換成技能急速，急速越高 Q 越痛。",
+  "champion": "jayce",
+  "augment": "one-hit-wonder",
+  "kind": "interaction",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json one-hit-wonder wikiDescription（每 10 急速 +7.5% 傷害，排除名單不含純粹）；purist-caster（每 1% 額外攻速換 0.65 急速、技能總冷卻 −10%）",
+    "note": "照檔案算：每 1% 額外攻速 = Q +0.4875% 傷害，100% 額外攻速 = 65 急速 = Q +48.75%。韓文由我們讀，無母語校對；置頂留言沒讀到（缺口）"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-07"
+ },
+ {
+  "id": "aram-snowball-PyGP92tgmjk-belveth-e-third-times-the-harm",
+  "creator": "aram-snowball",
+  "video_id": "PyGP92tgmjk",
+  "url": "https://www.youtube.com/watch?v=PyGP92tgmjk",
+  "t": "0:00",
+  "claim": "卑爾維斯拿三度傷害，只按 E 就能不斷觸發真傷並疊層：E 的每一刀都算一次攻擊。",
+  "champion": "belveth",
+  "augment": "third-times-the-harm",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "cdragon_formulas.py augment third-times-the-harm: 每第 3 次連續攻擊，6% 最大生命真傷 + 每層 10；public/data/abilities.json 卑爾維斯 E 說明沒寫算不算攻擊／觸發攻擊特效",
+    "note": "只讀標題（15 分鐘實況、沒有字幕，語音沒讀：缺口）。韓文由我們讀，無母語校對（V96）"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-07",
+  "measure": "自訂大混戰：卑爾維斯 0 額外攻速，拿三度傷害，對單一機器人放一次完整 E，讀增幅層數",
+  "predictions": [
+   {
+    "hypothesis": "E 的刀不算攻擊",
+    "formula": "0",
+    "expected": 0
+   },
+   {
+    "hypothesis": "每一刀都算攻擊（0 額外攻速時 6 刀）",
+    "formula": "floor(6 / 3)",
+    "expected": 2
+   }
+  ]
+ },
+ {
+  "id": "dahan-BV1TECuzPEoC-titans-resolve-stacks-from-heal",
+  "creator": "dahan",
+  "video_id": "BV1TECuzPEoC",
+  "url": "https://www.bilibili.com/video/BV1TECuzPEoC",
+  "t": "0:12",
+  "claim": "泰坦的決意不是靠坦度疊層，而是靠回血疊層。",
+  "augment": "titans-resolve",
+  "kind": "mechanic",
+  "status": "wrong",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_ImTheJuggernaut tooltip: Dealing and receiving champion damage grants stacks",
+    "note": "層數來自造成與承受英雄傷害，回血本身不給層；回血只是讓人留在戰鬥裡繼續疊"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-07"
+ },
+ {
+  "id": "dahan-BV1TECuzPEoC-unending-despair-stacks-titan",
+  "creator": "dahan",
+  "video_id": "BV1TECuzPEoC",
+  "url": "https://www.bilibili.com/video/BV1TECuzPEoC",
+  "t": "0:02",
+  "claim": "泰坦的決意配無終恨意會自動疊層，因為恨意每 4 秒對附近敵方英雄造成傷害。",
+  "augment": "titans-resolve",
+  "kind": "interaction",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-latest.json 222502 Unending Despair（每 4 秒對附近敵方英雄造成魔傷並回復 250%）；ARAM_ImTheJuggernaut（造成英雄傷害給層）",
+    "note": "兩段文字合起來說法相同；「唯一能自動疊層的裝備」是意見，不檢查"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-07"
+ },
+ {
+  "id": "dahan-BV1TECuzPEoC-riftmaker-titan-ap",
+  "creator": "dahan",
+  "video_id": "BV1TECuzPEoC",
+  "url": "https://www.bilibili.com/video/BV1TECuzPEoC",
+  "t": "0:17",
+  "claim": "裂隙製造者能把泰坦的決意給的適性之力轉成魔攻，所以物理英雄也該出。",
+  "augment": "titans-resolve",
+  "kind": "interaction",
+  "status": "partly",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-latest.json 224633 Riftmaker: 60 魔攻、2% 額外生命轉魔攻、滿層全能吸血",
+    "note": "裝備沒有「轉換適性之力」的效果；它給魔攻和全能吸血，適性之力跟著較高的額外屬性走才變魔攻（這條規則我們的檔案沒寫）"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-07"
+ },
+ {
+  "id": "dahan-BV1TECuzPEoC-jaksho-30",
+  "creator": "dahan",
+  "video_id": "BV1TECuzPEoC",
+  "url": "https://www.bilibili.com/video/BV1TECuzPEoC",
+  "t": "0:33",
+  "claim": "千變者賈修在戰鬥中提升 30% 雙抗，泰坦疊的雙抗越多加越多。",
+  "augment": "titans-resolve",
+  "kind": "number",
+  "status": "partly",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-latest.json 226665 Jak'Sho（大混戰版）：英雄戰鬥 5 秒後額外護甲與魔抗 +40%；6665 召喚峽谷版 30%",
+    "note": "方向對，大混戰版是 40% 不是 30%，而且要先打 5 秒"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-07"
  }
 ]
