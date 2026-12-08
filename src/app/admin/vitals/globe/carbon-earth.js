@@ -2,7 +2,7 @@
 // The installs globe on /admin/vitals (owner request 2026-12-08: "get the recently built earth view into vitals").
 //
 // Ported from the owner's Claude artifact "Overlay 安裝分佈 3D" (2026-12-08 build): the renderer and HUD below are the
-// Gemini 4 Carbon globe with the fixes made there (land from the precomputed hex grid in land.json, country centres
+// Gemini 4 Carbon globe with the fixes made there (land from the precomputed tile grid in land.json, country centres
 // with no 0,0 default, Apple Metal NaN guards before bloom, the live online and website layers). Kept as plain
 // JavaScript and as close to that build as possible so the two can be compared line by line; only the imports, the
 // data sources (land.json, centroids.json) and the wording about the connector changed. Data never comes from here:
@@ -17,15 +17,22 @@ import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import HEX from "./land.json";
 import CENT from "./centroids.json";
 
-// Land tiles: precomputed from Natural Earth 1:50m land on a row-offset hexagon grid (window.HEX, run-length rows).
+// Land tiles: precomputed from Natural Earth land (land.json, run-length rows; LAND.src says which scale and sampling).
+// Rows are LAND.dy apart in latitude and each row holds round(360 cos(lat) / a) tiles, so every tile covers about the
+// same ground area (true to scale: Taiwan gets as many tiles as its area, not a minimum). LAND.q is each kept tile's
+// land fraction, 0-9, in tile order. LAND_SHAPE picks the tile drawn: "hex", "dot", "square" or "halftone" (dots sized
+// by land fraction).
+const LAND = HEX;
+let LAND_SHAPE = "halftone";
 async function buildLandTiles() {
-  const a = HEX.a, dy = a * Math.sqrt(3) / 2, tiles = [];
-  HEX.rows.forEach((runs, r) => {
-    const lat = HEX.lat0 + r * dy, n = Math.max(1, Math.round(360 * Math.cos(lat * Math.PI / 180) / a));
+  const a = LAND.a, dy = LAND.dy || a * Math.sqrt(3) / 2, off = LAND.off !== false, q = LAND.q || "", tiles = [];
+  LAND.rows.forEach((runs, r) => {
+    const lat = LAND.lat0 + r * dy, n = Math.max(1, Math.round(360 * Math.cos(lat * Math.PI / 180) / a));
     for (let k = 0; k < runs.length; k += 2) for (let i = runs[k]; i < runs[k] + runs[k + 1]; i++) {
-      let lon = -180 + (i + (r % 2 ? 0.5 : 0)) * 360 / n;
+      let lon = -180 + (i + (off && r % 2 ? 0.5 : 0)) * 360 / n;
       if (lon > 180) lon -= 360;
-      tiles.push([lat, lon]);
+      const cov = q ? Number(q[tiles.length]) / 9 : 1;
+      tiles.push([lat, lon, cov]);
     }
   });
   return tiles;
@@ -39,6 +46,7 @@ async function buildLandTiles() {
  */
 function carbonEarth(container, earthData, opts) {
   opts = opts || {};
+  if (opts.landShape) LAND_SHAPE = opts.landShape;
   const skipIntro = !!opts.skipIntro;
   if (!container) {
     throw new Error("earth() requires a valid container element.");
@@ -79,6 +87,7 @@ function carbonEarth(container, earthData, opts) {
     return 2 * Math.atan2(Math.sqrt(Math.min(1, a)), Math.sqrt(Math.max(0, 1 - a)));
   };
 
+  const PILL_MAX_PUSH = 64; // px a city label may be pushed below its beam before it is left off
   const placeKey = (row) => [row[0], row[1], row[2], row[3], row[4]].join("|");
   let status = opts.status || { mode: "snapshot" };
   const siteMarks = new Map();
@@ -681,30 +690,30 @@ function carbonEarth(container, earthData, opts) {
   }
 
   // Helper: create extruded 3D pointy-top hexagonal prism geometry (no bottom cap needed)
-  function createHexPrismGeometry(radius, includeSkirt) {
+  function createHexPrismGeometry(radius, includeSkirt, sides = 6, startDeg = 30) {
     const positions = [];
     const normals = [];
-    const edgeFactors = []; // 0 at centre, 1 at hex perimeter rim
+    const edgeFactors = []; // 0 at centre, 1 at the tile's perimeter rim
 
     const verts = [];
-    for (let i = 0; i < 6; i++) {
-      const ang = (30 + i * 60) * DEG2RAD;
+    for (let i = 0; i < sides; i++) {
+      const ang = (startDeg + i * 360 / sides) * DEG2RAD;
       verts.push([radius * Math.cos(ang), radius * Math.sin(ang)]);
     }
 
     // Top cap (z = 1.0)
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < sides; i++) {
       const v0 = verts[i];
-      const v1 = verts[(i + 1) % 6];
+      const v1 = verts[(i + 1) % sides];
       positions.push(0, 0, 1, v0[0], v0[1], 1, v1[0], v1[1], 1);
       normals.push(0, 0, 1, 0, 0, 1, 0, 0, 1);
       edgeFactors.push(0, 1, 1);
     }
 
     if (includeSkirt) {
-      for (let i = 0; i < 6; i++) {
+      for (let i = 0; i < sides; i++) {
         const v0 = verts[i];
-        const v1 = verts[(i + 1) % 6];
+        const v1 = verts[(i + 1) % sides];
         const nx = (v0[1] - v1[1]);
         const ny = -(v0[0] - v1[0]);
         const nLen = Math.hypot(nx, ny) || 1;
@@ -752,11 +761,20 @@ function carbonEarth(container, earthData, opts) {
     if (disposed || !Array.isArray(tileCoords) || tileCoords.length === 0) return;
 
     const count = tileCoords.length;
-    const hexRadius = 0.00915;
-    const hexGeo = trackGeo(createHexPrismGeometry(hexRadius, !isLightMode()));
+    // Tile size follows the grid spacing (the 1.1-degree hex build used 0.00915 = 0.477 a in radians).
+    const spacing = LAND.a * DEG2RAD;
+    const shape = LAND_SHAPE;
+    const halftone = shape === "halftone";
+    const hexGeo = trackGeo(
+      shape === "hex" ? createHexPrismGeometry(0.477 * spacing, !isLightMode(), 6, 30)
+        : shape === "square" ? createHexPrismGeometry(0.6 * spacing, !isLightMode(), 4, 45)
+          : createHexPrismGeometry(0.43 * spacing, !isLightMode(), 12, 0)
+    );
+    // Interior tiles have 6 neighbours on the hex grid and 8 (incl. diagonals) on the square grid.
+    const fullNeighbours = LAND.off === false ? 8 : 6;
 
-    // Fast spatial hash solely on [lat, lon] to detect coastal/island tiles (neighbors < 6)
-    const cellDeg = 1.6;
+    // Fast spatial hash solely on [lat, lon] to detect coastal/island tiles (fewer neighbours than an interior tile)
+    const cellDeg = 1.46 * LAND.a;
     const gridCols = Math.ceil(360 / cellDeg);
     const gridMap = new Map();
     for (let i = 0; i < count; i++) {
@@ -818,8 +836,8 @@ function carbonEarth(container, earthData, opts) {
           float ease = 1.0 - pow(max(1.0 - localIntro, 0.0), 3.0);
 
           // Concentric standing ripple around cities active in the last 24h (actDist < 0.25 rad ~ 14.3 deg)
-          float rippleEnv = smoothstep(0.12, 0.01, actDist) * uPulseAmp * ease;
-          float wave = 0.5 + 0.5 * sin(actDist * 80.0 - uTime * 2.35);
+          float rippleEnv = smoothstep(0.05, 0.005, actDist) * uPulseAmp * ease;
+          float wave = 0.5 + 0.5 * sin(actDist * 170.0 - uTime * 2.35);
           float ripple = pow(max(wave, 0.0), 3.0) * rippleEnv;
 
           // Sculpted prism height: coastal boost + organic interior relief + city pedestal + ripple lift
@@ -920,7 +938,7 @@ function carbonEarth(container, earthData, opts) {
     landMesh = new THREE.InstancedMesh(hexGeo, tileMat, count);
     landMesh.instanceMatrix.setUsage(THREE.StaticDrawUsage);
 
-    const degDistSqThresh = 1.68 * 1.68;
+    const degDistSqThresh = (1.53 * LAND.a) * (1.53 * LAND.a);
 
     for (let i = 0; i < count; i++) {
       const lat = tileCoords[i][0];
@@ -937,6 +955,12 @@ function carbonEarth(container, earthData, opts) {
       }
       north.crossVectors(normal, east).normalize();
 
+      if (halftone) {
+        // Halftone: the dot's area follows the tile's land fraction (coast and small islands get smaller dots).
+        const sc = Math.max(0.3, Math.sqrt(tileCoords[i][2]));
+        east.multiplyScalar(sc);
+        north.multiplyScalar(sc);
+      }
       dummyMat.makeBasis(east, north, normal);
       dummyMat.setPosition(normal.x * 0.9966, normal.y * 0.9966, normal.z * 0.9966);
       landMesh.setMatrixAt(i, dummyMat);
@@ -966,7 +990,7 @@ function carbonEarth(container, earthData, opts) {
           }
         }
       }
-      const coastal = Math.min(1, Math.max(0, (6 - Math.min(6, neighbors)) / 4.0));
+      const coastal = Math.min(1, Math.max(0, (fullNeighbours - Math.min(fullNeighbours, neighbors)) / (fullNeighbours * 2 / 3)));
 
       // Smooth deterministic topographic value noise from spherical coordinates
       const relief = 0.5 + 0.28 * Math.sin(lat * 0.13 + lon * 0.09) + 0.22 * Math.cos(lat * 0.27 - lon * 0.19);
@@ -992,7 +1016,7 @@ function carbonEarth(container, earthData, opts) {
         const loc = locations[c];
         const d = sphericalDistRad(lat, lon, loc.lat, loc.lon);
         if (d < 0.22) {
-          const radiusScale = loc.isCountryOnly ? 0.06 : (0.022 + Math.min(loc.installs, 6) * 0.006);
+          const radiusScale = loc.isCountryOnly ? 0.03 : (0.009 + Math.min(loc.installs, 6) * 0.002);
           const falloff = Math.exp(-(d * d) / (2 * radiusScale * radiusScale));
           const weight = falloff * (0.24 + 0.14 * Math.min(loc.installs, 5));
           const lc = locColorsLinear[c];
@@ -1047,15 +1071,15 @@ function carbonEarth(container, earthData, opts) {
   const beaconEntries = [];
 
   // Shared geometries for beacons
-  const coreCylGeo = trackGeo(new THREE.CylinderGeometry(0.0022, 0.0052, 1.0, 10, 1, true));
+  const coreCylGeo = trackGeo(new THREE.CylinderGeometry(0.0011, 0.0026, 1.0, 10, 1, true));
   coreCylGeo.translate(0, 0.5, 0);
-  const sheathCylGeo = trackGeo(new THREE.CylinderGeometry(0.011, 0.020, 1.0, 14, 1, true));
+  const sheathCylGeo = trackGeo(new THREE.CylinderGeometry(0.0042, 0.0080, 1.0, 14, 1, true));
   sheathCylGeo.translate(0, 0.5, 0);
   const padPlaneGeo = trackGeo(new THREE.PlaneGeometry(1, 1));
-  const hitCapGeo = trackGeo(new THREE.CylinderGeometry(0.036, 0.036, 1.0, 8));
+  const hitCapGeo = trackGeo(new THREE.CylinderGeometry(0.02, 0.02, 1.0, 8));
   hitCapGeo.translate(0, 0.5, 0);
   const hitInvisibleMat = trackMat(new THREE.MeshBasicMaterial({ visible: false }));
-  const diamondGeo = trackGeo(new THREE.OctahedronGeometry(0.013, 0));
+  const diamondGeo = trackGeo(new THREE.OctahedronGeometry(0.007, 0));
 
   const colD1 = new THREE.Color(COLORS.d1);
   const colWk = new THREE.Color(COLORS.wk);
@@ -1070,7 +1094,7 @@ function carbonEarth(container, earthData, opts) {
     anchor.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), loc.normal);
     beaconGroup.add(anchor);
 
-    const beamHeight = 0.085 + 0.048 * loc.installs;
+    const beamHeight = 0.05 + 0.03 * loc.installs;
     const totalLoc = Math.max(1, loc.installs);
     const fracD1 = loc.d1 / totalLoc;
     const fracD1Wk = (loc.d1 + loc.wk) / totalLoc;
@@ -1202,7 +1226,7 @@ function carbonEarth(container, earthData, opts) {
     anchor.add(sheathMesh);
 
     // Ground contact pad: solid corona + 24h pulse ring for cities, OR wide segmented locus ring for country-only!
-    const padSize = loc.isCountryOnly ? 0.24 : 0.14;
+    const padSize = loc.isCountryOnly ? 0.13 : 0.06;
     const padMat = trackMat(new THREE.ShaderMaterial({
       transparent: true,
       depthWrite: false,
@@ -1344,7 +1368,7 @@ function carbonEarth(container, earthData, opts) {
     const liveMesh = new THREE.Mesh(padPlaneGeo, liveMat);
     liveMesh.rotation.x = -Math.PI / 2;
     liveMesh.position.y = 0.0022;
-    liveMesh.scale.set(0.21, 0.21, 1);
+    liveMesh.scale.set(0.1, 0.1, 1);
     liveMesh.visible = false;
     anchor.add(liveMesh);
 
@@ -1355,13 +1379,13 @@ function carbonEarth(container, earthData, opts) {
         wireframe: true
       }));
       const dMesh = new THREE.Mesh(diamondGeo, dMat);
-      dMesh.position.y = 0.018;
+      dMesh.position.y = 0.01;
       anchor.add(dMesh);
     }
 
     // Generous raycast hit target
     const hitMesh = new THREE.Mesh(hitCapGeo, hitInvisibleMat);
-    hitMesh.scale.set(1, Math.max(0.16, beamHeight + 0.04), 1);
+    hitMesh.scale.set(1, Math.max(0.1, beamHeight + 0.03), 1);
     hitMesh.userData = { locationIndex: i };
     anchor.add(hitMesh);
     hitTargets.push(hitMesh);
@@ -2181,8 +2205,9 @@ function carbonEarth(container, earthData, opts) {
       visible.push(rec);
     }
 
-    // Deterministic top-to-bottom vertical stacking when pills collide in 2D screen space
-    visible.sort((a, b) => a.sy - b.sy || a.index - b.index);
+    // Busiest places claim their spot first (online, then installs); ties stack top to bottom.
+    const pillRank = (r) => r.site ? 0 : (isLive() ? (r.loc.on5 || 0) * 1000 + (r.loc.on || 0) * 100 : 0) + (r.loc.installs || 0);
+    visible.sort((a, b) => pillRank(b) - pillRank(a) || a.sy - b.sy || a.index - b.index);
 
     const placed = [];
     // Place selected pill first at zero offset so the inspected location stays locked
@@ -2198,8 +2223,9 @@ function carbonEarth(container, earthData, opts) {
       if (cur.index === selectedLocIdx) continue;
 
       let candY = cur.sy - 12; // default hover slightly above beacon tip
-      // Iteratively nudge downward (or upward if near bottom) until clear of placed pills
-      for (let pass = 0; pass < 8; pass++) {
+      // Push down below every placed pill it touches until clear. Only ever downward: the earlier up-or-down nudge
+      // could bounce between two neighbours and leave three close cities stacked on top of each other.
+      for (let pass = 0; pass <= placed.length; pass++) {
         let collided = false;
         for (let p = 0; p < placed.length; p++) {
           const other = placed[p];
@@ -2207,11 +2233,7 @@ function carbonEarth(container, earthData, opts) {
           const minDx = (cur.width + other.width) * 0.5 + 4;
           const minDy = (cur.height + other.height) * 0.5 + 3;
           if (Math.abs(cur.sx - other.sx) < minDx && Math.abs(candY - otherY) < minDy) {
-            if (candY >= otherY) {
-              candY = otherY + minDy;
-            } else {
-              candY = otherY - minDy;
-            }
+            candY = otherY + minDy;
             collided = true;
           }
         }
@@ -2219,6 +2241,10 @@ function carbonEarth(container, earthData, opts) {
       }
 
       cur.targetOffsetY = candY - cur.sy;
+      // A pill that would land far from its beam is left off at this zoom (the beam, the list and a click still show it):
+      // in a crowded region a long cascade of labels is harder to read than fewer labels in the right places.
+      if (candY - cur.sy > PILL_MAX_PUSH) { cur.crowded = true; continue; }
+      cur.crowded = false;
       placed.push(cur);
     }
 
@@ -2232,6 +2258,12 @@ function carbonEarth(container, earthData, opts) {
       const drawX = rec.sx;
       const drawY = rec.sy + rec.offsetY;
 
+      if (rec.crowded) {
+        rec.el.style.opacity = "0";
+        rec.el.style.pointerEvents = "none";
+        rec.lineEl.style.opacity = "0";
+        continue;
+      }
       rec.el.style.opacity = rec.alpha.toFixed(3);
       rec.el.style.pointerEvents = (rec.alpha > 0.28 && !rec.site) ? "auto" : "none";
       rec.el.style.transform = `translate3d(${drawX.toFixed(1)}px, ${drawY.toFixed(1)}px, 0) translate(-50%, -50%)`;
@@ -2455,7 +2487,7 @@ function carbonEarth(container, earthData, opts) {
         if (!quiet) mark.uniforms.uArrive.value = elapsedNow;
       }
       mark.n = n;
-      const size = 0.24 + 0.05 * Math.sqrt(Math.min(n, 64));
+      const size = 0.12 + 0.025 * Math.sqrt(Math.min(n, 64));
       mark.mesh.scale.set(size, size, 1);
       mark.el.querySelector("b").textContent = String(n);
       mark.el.setAttribute("aria-label", `${regionZh(cc)}：網站線上 ${n} 人`);

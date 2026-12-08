@@ -96,12 +96,12 @@
 .city-pill-inner {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px 4px 8px;
+  gap: 4px;
+  padding: 2px 7px 2px 6px;
   border-radius: 999px;
-  background: rgba(12, 14, 24, 0.82);
-  border: 1px solid rgba(155, 185, 225, 0.24);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  background: rgba(12, 14, 24, 0.78);
+  border: 1px solid rgba(155, 185, 225, 0.2);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   white-space: nowrap;
@@ -131,8 +131,8 @@
 }
 
 .pill-dot {
-  width: 7px;
-  height: 7px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   flex-shrink: 0;
 }
@@ -145,7 +145,7 @@
 }
 
 .pill-name {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--text-hi);
@@ -167,11 +167,11 @@
   font-family: var(--font-num);
   font-stretch: condensed;
   font-variant-numeric: tabular-nums lining-nums;
-  font-size: 15px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1;
   color: #ffffff;
-  padding-left: 2px;
+  padding-left: 1px;
 }
 
 /* HUD Chrome Layer */
