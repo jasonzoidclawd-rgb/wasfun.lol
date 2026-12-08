@@ -14,6 +14,21 @@ export interface ChangelogEntry {
 
 export const OVERLAY_CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: "0.3.19",
+    date: "2026-12-08",
+    items: {
+      en: [
+        "When a card's augment doesn't steer the build, its badge now shows \"Most built\": the core items that more than half of the games with that augment built, with that share next to the champion's usual share. The line stays when the badges fold in a small window. Shares of games only, no win rates; when no build holds more than half of those games, nothing is shown.",
+      ],
+      "zh-TW": [
+        "增幅卡沒有偏向某套出裝時，徽章改顯示「多數出裝」：拿這張的對局過半出的核心裝，以及這個比例和這隻英雄平常的比例。視窗較小、徽章收行時這一行會保留。只用對局比例，不用勝率；沒有一套出裝過半時不顯示。",
+      ],
+      "zh-CN": [
+        "强化卡没有偏向某套出装时，徽章改显示「多数出装」：拿这张的对局过半出的核心装备，以及这个比例和这个英雄平常的比例。窗口较小、徽章收行时这一行会保留。只用对局比例，不用胜率；没有一套出装过半时不显示。",
+      ],
+    },
+  },
+  {
     version: "0.3.18",
     date: "2026-12-07",
     items: {
