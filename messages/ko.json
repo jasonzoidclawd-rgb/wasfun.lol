@@ -1239,7 +1239,7 @@
     "s5Title": "데이터 보관",
     "s5Body": "수집기의 원본 업로드는 30일 후 삭제되며, 익명화된 집계 데이터만 장기 보관합니다. 언제든지 계정 데이터 삭제를 요청할 수 있습니다.",
     "s6Title": "공유 대상",
-    "s6Body": "서비스 제공자로 Google(로그인, 광고 및 Google Analytics 이용 분석), Microsoft(Clarity 이용 분석), Supabase(인증 및 저장), Stripe(결제, 구독 멤버에 한함)를 이용합니다. 카드 정보는 Stripe로 직접 전달되며 당사 서버에 도달하지 않습니다. 당사는 Stripe 고객·구독 ID와 그 상태만 저장합니다. 개인 데이터를 판매하지 않습니다.",
+    "s6Body": "서비스 제공자로 Google(로그인, 광고 및 Google Analytics 이용 분석), Microsoft(Clarity 이용 분석), Supabase(인증 및 저장), Stripe(결제, 구독 멤버에 한함)를 이용합니다. 카드 정보는 Stripe로 직접 전달되며 당사 서버에 도달하지 않습니다. 당사는 Stripe 고객·구독 ID와 그 상태만 저장합니다. 개인 데이터를 판매하지 않습니다. 또한 오버레이가 업로드하는 익명 경기 데이터의 사본을 Google Cloud(BigQuery)에, 데이터베이스의 암호화된 백업을 Google Drive에 보관합니다.",
     "s7Title": "선택권",
     "s7Body": "광고 선택은 Google 동의 메시지(EEA, 영국, 스위스) 또는 Google 내 광고 센터(myadcenter.google.com)에서 바꿀 수 있으며, 데이터 열람이나 삭제는 문의해 주세요.",
     "s8Title": "문의",

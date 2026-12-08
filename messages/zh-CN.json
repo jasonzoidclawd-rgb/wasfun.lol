@@ -1239,7 +1239,7 @@
     "s5Title": "数据保留",
     "s5Body": "原始收集器上传数据在 30 天后删除；仅长期保留去标识化的汇总数据。你可随时要求删除账号数据。",
     "s6Title": "数据共享对象",
-    "s6Body": "我们使用 Google（登录、广告与 Google Analytics 使用分析）、Microsoft（Clarity 使用分析）、Supabase（验证与存储）与 Stripe（付款，仅限订阅会员）作为服务供应商。卡片信息直接交由 Stripe，不会经过我们的服务器；我们仅存储 Stripe 客户与订阅编号及其状态。我们不会出售你的个人数据。",
+    "s6Body": "我们使用 Google（登录、广告与 Google Analytics 使用分析）、Microsoft（Clarity 使用分析）、Supabase（验证与存储）与 Stripe（付款，仅限订阅会员）作为服务供应商。卡片信息直接交由 Stripe，不会经过我们的服务器；我们仅存储 Stripe 客户与订阅编号及其状态。我们不会出售你的个人数据。我们也将 overlay 上传的匿名对局数据复制一份存放于 Google Cloud（BigQuery），并将数据库的加密备份存放于 Google Drive。",
     "s7Title": "你的选择",
     "s7Body": "可在 Google 的同意消息（欧洲经济区、英国和瑞士）或 Google“我的广告中心”（myadcenter.google.com）中更改广告选择，或联系我们以访问或删除你的数据。",
     "s8Title": "联系方式",

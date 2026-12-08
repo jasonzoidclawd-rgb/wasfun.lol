@@ -1,0 +1,59 @@
+name: BigQuery mirror
+
+# Owner decision 2026-12-08 (card "重查詢搬 BigQuery + 備份到 Drive"): /admin/vitals' match-store and upload counts
+# run on a BigQuery copy instead of Supabase, whose Disk IO budget they used up. Hourly: copy new games (index reads
+# only) and write /opt/wasfun/shared/vitals/overlay-store.json; Sundays 03:41 Taipei: copy every table again.
+# scripts/bigquery_mirror.py. Without BQ_MIRROR_PROJECT_ID / BQ_MIRROR_SA_JSON the run is a no-op and the page
+# keeps reading Supabase (cached 10 minutes).
+
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Copy every table again
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bigquery-mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: [self-hosted, macOS, wasfun-ci]
+    timeout-minutes: 30
+    steps:
+      - name: Undo a sparse checkout left in the shared work folder
+        run: |
+          if [ -d .git ]; then
+            git sparse-checkout disable 2>/dev/null || true
+            git config --unset-all core.sparseCheckout 2>/dev/null || true
+            git config --unset-all core.sparseCheckoutCone 2>/dev/null || true
+            rm -f .git/info/sparse-checkout
+          fi
+
+      - uses: actions/checkout@v4
+
+      - name: Copy and count
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          BQ_MIRROR_PROJECT_ID: ${{ secrets.BQ_MIRROR_PROJECT_ID }}
+          BQ_MIRROR_SA_JSON: ${{ secrets.BQ_MIRROR_SA_JSON }}
+          FULL_INPUT: ${{ inputs.full }}
+        run: |
+          if [ -z "$BQ_MIRROR_PROJECT_ID" ] || [ -z "$BQ_MIRROR_SA_JSON" ]; then
+            echo "BigQuery mirror not configured - skipping."; exit 0
+          fi
+          # Its own virtualenv outside the work folder, kept between runs (google-auth + requests only).
+          venv="$HOME/.wasfun-venvs/bigquery-mirror"
+          [ -x "$venv/bin/python" ] || python3 -m venv "$venv"
+          "$venv/bin/pip" install --quiet --disable-pip-version-check google-auth requests
+          full=""
+          if [ "$FULL_INPUT" = "true" ] || [ "$(TZ=Asia/Taipei date +%u%H)" = "703" ]; then full="--full"; fi
+          "$venv/bin/python" scripts/bigquery_mirror.py $full

@@ -1307,7 +1307,7 @@
     "s5Title": "Data retention",
     "s5Body": "Raw collector uploads are deleted after 30 days; only de-identified aggregates are kept long-term. You can request deletion of your account data at any time.",
     "s6Title": "Who we share with",
-    "s6Body": "We use Google (sign-in, ads and Google Analytics usage analytics), Microsoft (Clarity usage analytics), Supabase (authentication and storage) and Stripe (payments, for members who subscribe) as service providers. Card details go to Stripe and never reach our servers; we store only Stripe customer and subscription ids and their status. We don't sell your personal data.",
+    "s6Body": "We use Google (sign-in, ads and Google Analytics usage analytics), Microsoft (Clarity usage analytics), Supabase (authentication and storage) and Stripe (payments, for members who subscribe) as service providers. Card details go to Stripe and never reach our servers; we store only Stripe customer and subscription ids and their status. We don't sell your personal data. We also keep a copy of the anonymous match data the overlay uploads in Google Cloud (BigQuery), and an encrypted backup of our database in Google Drive.",
     "s7Title": "Your choices",
     "s7Body": "Change your ad choices in Google's consent message (EEA, UK and Switzerland) or in Google's My Ad Center (myadcenter.google.com), or contact us to access or delete your data.",
     "s8Title": "Contact",

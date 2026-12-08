@@ -1307,7 +1307,7 @@
     "s5Title": "Conservación de datos",
     "s5Body": "Los datos sin procesar que sube el recolector se eliminan después de 30 días; a largo plazo solo se conservan agregados anonimizados. Puedes solicitar la eliminación de los datos de tu cuenta en cualquier momento.",
     "s6Title": "Con quién compartimos",
-    "s6Body": "Usamos a Google (inicio de sesión, anuncios y análisis de uso con Google Analytics), Microsoft (análisis de uso con Clarity), Supabase (autenticación y almacenamiento) y Stripe (pagos, para los miembros que se suscriben) como proveedores de servicios. Los datos de tu tarjeta van a Stripe y nunca llegan a nuestros servidores; solo guardamos los identificadores de cliente y de suscripción de Stripe y su estado. No vendemos tus datos personales.",
+    "s6Body": "Usamos a Google (inicio de sesión, anuncios y análisis de uso con Google Analytics), Microsoft (análisis de uso con Clarity), Supabase (autenticación y almacenamiento) y Stripe (pagos, para los miembros que se suscriben) como proveedores de servicios. Los datos de tu tarjeta van a Stripe y nunca llegan a nuestros servidores; solo guardamos los identificadores de cliente y de suscripción de Stripe y su estado. No vendemos tus datos personales. También guardamos una copia de los datos anónimos de partidas que sube el overlay en Google Cloud (BigQuery) y una copia de seguridad cifrada de nuestra base de datos en Google Drive.",
     "s7Title": "Tus opciones",
     "s7Body": "Cambia tus preferencias de anuncios en el mensaje de consentimiento de Google (EEE, Reino Unido y Suiza) o en Mi Centro de Anuncios de Google (myadcenter.google.com), o contáctanos para acceder a tus datos o eliminarlos.",
     "s8Title": "Contacto",

@@ -1307,7 +1307,7 @@
     "s5Title": "Przechowywanie danych",
     "s5Body": "Surowe dane przesłane przez kolektor są usuwane po 30 dniach; długoterminowo przechowujemy tylko zanonimizowane agregaty. W każdej chwili możesz poprosić o usunięcie danych swojego konta.",
     "s6Title": "Komu udostępniamy dane",
-    "s6Body": "Jako dostawców usług wykorzystujemy Google (logowanie, reklamy i analiza użytkowania Google Analytics), Microsoft (analiza użytkowania Clarity), Supabase (uwierzytelnianie i przechowywanie danych) oraz Stripe (płatności, w przypadku członków, którzy wykupią subskrypcję). Dane karty trafiają do Stripe i nigdy nie docierają na nasze serwery; przechowujemy tylko identyfikatory klienta i subskrypcji w Stripe oraz ich status. Nie sprzedajemy twoich danych osobowych.",
+    "s6Body": "Jako dostawców usług wykorzystujemy Google (logowanie, reklamy i analiza użytkowania Google Analytics), Microsoft (analiza użytkowania Clarity), Supabase (uwierzytelnianie i przechowywanie danych) oraz Stripe (płatności, w przypadku członków, którzy wykupią subskrypcję). Dane karty trafiają do Stripe i nigdy nie docierają na nasze serwery; przechowujemy tylko identyfikatory klienta i subskrypcji w Stripe oraz ich status. Nie sprzedajemy twoich danych osobowych. Przechowujemy też kopię anonimowych danych meczów przesyłanych przez overlay w Google Cloud (BigQuery) oraz zaszyfrowaną kopię zapasową naszej bazy danych na Dysku Google.",
     "s7Title": "Twoje wybory",
     "s7Body": "Zmień ustawienia reklam w komunikacie Google o zgodę (EOG, Wielka Brytania i Szwajcaria) lub w Moim centrum reklam Google (myadcenter.google.com) albo skontaktuj się z nami, aby uzyskać dostęp do swoich danych lub je usunąć.",
     "s8Title": "Kontakt",
