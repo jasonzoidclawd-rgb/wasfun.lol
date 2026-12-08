@@ -30,6 +30,8 @@ export type RouteLine = {
       route_id?: unknown;
       top_route_id?: unknown;
       top_route_rows?: unknown;
+      runner_up_route_id?: unknown;
+      runner_up_rows?: unknown;
       champion_eligible_rows?: unknown;
     }[];
   };
@@ -101,6 +103,35 @@ export function routeFamily(core: string[], categoriesOf: (id: string) => string
   return pick(counts);
 }
 
+/**
+ * An item that upgrades in the inventory is counted by routes.sql as its upgraded form (Manamune as Muramana, and
+ * so on), which the shop catalog (public/data/items.json) does not hold, so the overlay could not name it and
+ * dropped it from the core. The core names the item bought instead. The pairs are routes.sql's catalog rows whose
+ * counted id is not in the shop catalog; overlay-routes.test.ts fails when the two disagree.
+ */
+export const BOUGHT_AS: Readonly<Record<string, string>> = {
+  "2530": "2526", // Diadem of Songs: Whispering Circlet
+  "3040": "3003", // Seraph's Embrace: Archangel's Staff
+  "3042": "3004", // Muramana: Manamune
+  "3121": "3119", // Fimbulwinter: Winter's Approach
+  "222530": "222526",
+  "223040": "223003",
+  "223042": "223004",
+  "223121": "223119",
+  "322530": "322526",
+  "323040": "323003",
+  "323042": "323004",
+  "323121": "323119",
+  "773042": "773004",
+  "773160": "773154", // Wriggle's Lantern
+};
+
+/** A route's core item ids from the file, each as the item bought (`BOUGHT_AS`), in the file's order. */
+export function routeCore(items: unknown): string[] {
+  const ids = Array.isArray(items) ? items.filter((id): id is string => typeof id === "string" && /^\d{1,7}$/.test(id)) : [];
+  return [...new Set(ids.map((id) => BOUGHT_AS[id] ?? id))];
+}
+
 export function computeOverlayRoutes<L extends string>(
   line: RouteLine | null | undefined,
   gamePatch: string | null,
@@ -119,7 +150,7 @@ export function computeOverlayRoutes<L extends string>(
   const categoriesOf = (id: string) => byId.get(Number(id)) ?? [];
 
   const raw = (doc.routes ?? []).flatMap((route) => {
-    const core = Array.isArray(route.core_items) ? route.core_items.filter((id): id is string => typeof id === "string" && /^\d{1,7}$/.test(id)) : [];
+    const core = routeCore(route.core_items);
     if (!isCount(route.route_id) || !isShare(route.share_of_eligible) || core.length < 2) return [];
     return [{ id: route.route_id, pr: oneDecimal(route.share_of_eligible * 100), core, key: routeFamily(core, categoriesOf, feedBuilds) }];
   });
@@ -149,6 +180,48 @@ export function computeOverlayRoutes<L extends string>(
     augments[row.slug] = { route: row.route_id, pr: oneDecimal((row.top_route_rows / row.champion_eligible_rows) * 100) };
   }
   return { patch: doc.patch, list, augments };
+}
+
+/** By augment slug: the route most of that augment's games built, as `computeMostBuilt` finds it. */
+export type MostBuilt = Record<string, { core: string[]; pr: number; usual: number }>;
+
+/**
+ * For each augment with enough games (the file's `augment_routing` rows), the
+ * route more than half of its games built, whether or not the augment leans
+ * there: what most players holding it bought. Its core (most held first),
+ * the percent of the augment's games on it and the route's percent of all the
+ * champion's games. A route leaning is a different question (an augment can
+ * lean to a small route while most of its games still build the main one); a
+ * champion with a single route has these too. The file names two routes per
+ * augment (the top by lift and the runner-up), so one holding more than half
+ * of the games is always among them. No route with more than half, a route
+ * the file does not list, or another patch than the game's: nothing, a gap.
+ */
+export function computeMostBuilt(line: RouteLine | null | undefined, gamePatch: string | null): MostBuilt {
+  const doc = line?.routes;
+  if (!doc || typeof doc.patch !== "string" || gamePatch === null || doc.patch !== gamePatch) return {};
+  const routes = new Map<number, { core: string[]; pr: number }>();
+  for (const route of doc.routes ?? []) {
+    const core = routeCore(route.core_items);
+    if (!isCount(route.route_id) || !isShare(route.share_of_eligible) || core.length < 2) continue;
+    routes.set(route.route_id, { core, pr: oneDecimal(route.share_of_eligible * 100) });
+  }
+  const most: MostBuilt = {};
+  for (const row of doc.augment_routing ?? []) {
+    if (typeof row.slug !== "string" || !/^[a-z0-9-]{1,80}$/.test(row.slug)) continue;
+    const games = row.champion_eligible_rows;
+    if (!isCount(games) || games === 0) continue;
+    for (const [id, rows] of [
+      [row.top_route_id, row.top_route_rows],
+      [row.runner_up_route_id, row.runner_up_rows],
+    ]) {
+      const route = isCount(id) ? routes.get(id) : undefined;
+      if (!route || !isCount(rows) || rows > games || rows * 2 <= games) continue;
+      most[row.slug] = { core: route.core, pr: oneDecimal((rows / games) * 100), usual: route.pr };
+      break;
+    }
+  }
+  return most;
 }
 
 const ROUTES_DIR = path.join(process.cwd(), "data", "internal", "routes");

@@ -234,4 +234,18 @@ describe("Badge", () => {
     expect(html()).toContain(">Elección\u00a02 WR</span>");
     expect(html()).toContain(">Elección\u00a02 PR</span>");
   });
+
+  it("draws what most of a card's games built on one line with its title, with no name, mark or partners", () => {
+    const markup = html({
+      direction: direction({ most: true, name: "", same: null, share: 80.6, usual: 77.4, partners: [], ordered: false }),
+    });
+    expect(markup).toContain(">多數出裝<");
+    expect(markup).toContain("拿它的 80.6% 這樣出・平常 77.4%");
+    // Title and items share the line that stays when the row folds (overlay.css), and the items are not drawn twice.
+    expect(markup).toMatch(/class="stat direction-core most"><span class="stat-label">多數出裝<\/span>.*無盡之刃 \+ 斬星之刃/);
+    expect(markup.match(/direction-core-names/g)).toHaveLength(1);
+    expect(markup).not.toContain("方向");
+    expect(markup).not.toContain("direction-mark");
+    expect(markup).not.toContain("同路");
+  });
 });

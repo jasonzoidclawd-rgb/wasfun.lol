@@ -13,6 +13,7 @@ import {
   localizedWinRateLabel,
   type TierLetter,
 } from "../model/presentation";
+import type { CSSProperties } from "react";
 import type { CardDirection } from "../model/direction";
 import type { IconAnswer } from "./clientIcons";
 import { pickPickRate, pickWinRate, type AugmentRate, type RerollOdds } from "../model/reroll";
@@ -250,6 +251,28 @@ function wrapBeforeMetric(label: string): string {
   return at < 0 ? label : `${label.slice(0, at).replace(/ /g, "\u00a0")} ${label.slice(at + 1)}`;
 }
 
+/**
+ * A direction's core items: their icons, then their names cut to the room left. The pair is never narrower than
+ * the icons (`--items`, overlay.css), so where a line has no room for them they wrap together under its label.
+ */
+function CoreItems({ direction }: { direction: BadgeDirection }) {
+  const style = { "--items": direction.core.length } as CSSProperties;
+  return (
+    <span className="direction-items" style={style}>
+      {direction.core.map((item, index) => (
+        <span key={`${item.id}-${index}`} className="direction-item" title={item.name}>
+          {item.icon ? (
+            <img src={item.icon} alt={item.name} draggable={false} />
+          ) : (
+            <span className="direction-initials">{item.name.slice(0, 2)}</span>
+          )}
+        </span>
+      ))}
+      <span className="direction-core-names">{direction.core.map((item) => item.name).join(direction.ordered ? " › " : " + ")}</span>
+    </span>
+  );
+}
+
 /** The direction block of a badge: name and mark, the shares that make the case, the core, the partners. */
 function DirectionLines({ direction }: { direction: BadgeDirection }) {
   const locale = navigator.language;
@@ -257,25 +280,25 @@ function DirectionLines({ direction }: { direction: BadgeDirection }) {
   const usual = direction.usual === null ? null : formatRate(direction.usual, locale);
   return (
     <>
-      <span className={`stat direction${direction.same === null ? "" : direction.same ? " same" : " other"}`}>
-        <span className="stat-label">{labels.title}</span> <span className="direction-name">{direction.name}</span>
-        {direction.same !== null && (
-          <span className="direction-mark">{direction.same ? labels.same : labels.other}</span>
-        )}
-      </span>
+      {direction.most ? (
+        // No lean: what most of the card's games built (model/direction.ts). Label and items share one line, so the
+        // items stay when the row folds (overlay.css); no name, mark or partners.
+        <span className="stat direction-core most">
+          <span className="stat-label">{labels.most}</span>
+          <CoreItems direction={direction} />
+        </span>
+      ) : (
+        <span className={`stat direction${direction.same === null ? "" : direction.same ? " same" : " other"}`}>
+          <span className="stat-label">{labels.title}</span> <span className="direction-name">{direction.name}</span>
+          {direction.same !== null && (
+            <span className="direction-mark">{direction.same ? labels.same : labels.other}</span>
+          )}
+        </span>
+      )}
       <span className="stat direction-why">{labels.why(formatRate(direction.share, locale), usual)}</span>
-      {direction.core.length > 0 && (
+      {!direction.most && direction.core.length > 0 && (
         <span className="stat direction-core">
-          {direction.core.map((item, index) => (
-            <span key={`${item.id}-${index}`} className="direction-item" title={item.name}>
-              {item.icon ? (
-                <img src={item.icon} alt={item.name} draggable={false} />
-              ) : (
-                <span className="direction-initials">{item.name.slice(0, 2)}</span>
-              )}
-            </span>
-          ))}
-          <span className="direction-core-names">{direction.core.map((item) => item.name).join(direction.ordered ? " › " : " + ")}</span>
+          <CoreItems direction={direction} />
         </span>
       )}
       {direction.partners.length > 0 && (
