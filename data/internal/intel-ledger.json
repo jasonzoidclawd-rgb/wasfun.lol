@@ -3288,6 +3288,62 @@
    "related": []
   },
   {
+   "id": "creator:erdeng-6b165e9b-aram-two-choices",
+   "bucket": "meta",
+   "kind": "pool",
+   "statement": "大混戰開場每人只會抽到 2 隻英雄可選；英雄全買齊（173 隻）時，抽到某一隻指定英雄的機率約 1/87。",
+   "patch": "26.23",
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-08",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b165e9b0000000009019c29",
+     "at": "0:09"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/champions.json (patch 26.23, 173 champions)",
+     "note": "173 隻和我們的英雄檔一致；1/87 = 2/173 是我們照「2 選 1」算的。「每人 2 隻可選」我們的檔案沒有，只有第三方文章轉述 Riot 14.13 一般 ARAM 改版（偶爾 3 隻），大混戰沿用與否沒對到 Riot 原文；也沒算進板凳區和隊友換角（缺口）"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6b165e9b-small-account-odds",
+   "bucket": "meta",
+   "kind": "pool",
+   "statement": "開一個 1 級小號，大混戰能抽的免費英雄只有約 60 隻；再買 10 隻想玩的，抽到想玩英雄的機率是全英雄帳號的十幾倍。",
+   "patch": "26.23",
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-08",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b165e9b0000000009019c29",
+     "at": "0:16"
+    },
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/champions.json (173 champions); 影片自己的數字：免費池約 60 + 買 10",
+     "note": "方向對、倍數錯：照影片自己的數字，2 選 1 時某隻指定英雄的機率 2/70 ≈ 2.9% 對 2/173 ≈ 1.2%，約 2.5 倍；「10 隻想玩的至少抽到 1 隻」1 − (60/70)(59/69) ≈ 26.7% 對 1 − (163/173)(162/172) ≈ 11.3%，也約 2.4 倍，不是十幾倍。「1 級帳號免費池約 60 隻」我們沒有來源（缺口），換角與板凳也沒算"
+    }
+   ],
+   "label": "official",
+   "verdict": "partly",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
    "id": "creator:erdeng-binggan-6b126c03000000000901b420-yasuo-mystic-punch-floor",
    "bucket": "exploit",
    "kind": "interaction",
@@ -3605,6 +3661,101 @@
    ],
    "label": "unverified",
    "verdict": "dropped",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-6whr5hq37PI-guardians-blade-price",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "守護者之刃 950 金、給 15 技能急速，是大法師史矛德前期最便宜的急速過渡裝。",
+   "patch": "26.23",
+   "augment": null,
+   "champion": "smolder",
+   "first_seen_at": "2026-12-08",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=6whr5hq37PI",
+     "at": "0:51"
+    },
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/cdragon-item-latest.json 223177 Guardian's Blade 500 gold 25 AD 250 HP 15 AH; 3177 950 gold 30 AD 150 HP 15 AH",
+     "note": "15 急速對；950 金是召喚峽谷版 3177。大混戰版（22xxxx 慣例）223177 只要 500 金，屬性 25 物攻 250 血。大混戰商店用哪個 id 是照慣例推定，沒實測"
+    }
+   ],
+   "label": "official",
+   "verdict": "partly",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-6whr5hq37PI-smolder-archmage-ew-150",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "大法師史矛德技能急速到 150 就能 E、W 互相刷新。",
+   "patch": "26.23",
+   "augment": "archmage",
+   "champion": "smolder",
+   "first_seen_at": "2026-12-08",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=6whr5hq37PI",
+     "at": "0:49"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json ARAM_Archmage RefundPercent 0.3; public/data/abilities.json smolder W 14-10 s, E 24-16 s",
+     "note": "另一支（xianyanbao vqUXIknM3aw）說要 230，兩支影片門檻不同。照「退剛放那招基礎冷卻 30%」算：150 急速時 W 1 級冷卻 1400/250 = 5.6 秒、E 滿級 6.4 秒，E 一次退 4.8 秒、W 一次退 4.2 秒，都不夠把對方整個刷回來；而且退給「隨機另一招」，不一定落在 W/E。退基礎冷卻還是急速後冷卻就是待驗 V31"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "另一支（xianyanbao vqUXIknM3aw）說要 230，兩支影片門檻不同。照「退剛放那招基礎冷卻 30%」算：150 急速時 W 1 級冷卻 1400/250 = 5.6 秒、E 滿級 6.4 秒，E 一次退 4.8 秒、W 一次退 4.2 秒，都不夠把對方整個刷回來；而且退給「隨機另一招」，不一定落在 W/E。退基礎冷卻還是急速後冷卻就是待驗 V31",
+   "predictions": [
+    {
+     "hypothesis": "大法師退剛放那招的基礎冷卻 30%",
+     "formula": "E 滿級基礎 16 秒 × 0.3",
+     "expected": 4.8
+    },
+    {
+     "hypothesis": "退的是急速後冷卻的 30%（150 急速）",
+     "formula": "16 × 100/(100+150) × 0.3",
+     "expected": 1.92
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-6whr5hq37PI-smolder-w-range-slow",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "史矛德 W 射程很長（1500），命中還有緩速，所以大法師史矛德主打 W。",
+   "patch": "26.23",
+   "augment": "archmage",
+   "champion": "smolder",
+   "first_seen_at": "2026-12-08",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=6whr5hq37PI",
+     "at": "0:27"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "public/data/abilities.json smolder W range 1500, cooldown 14/13/12/11/10; data/internal/cdragon-champion-latest.json SmolderW SlowAmount 0.35 SlowDuration 1.5",
+     "note": "我們的檔案一致：射程 1500，緩速 35% 持續 1.5 秒；只有我們的檔案，沒實測"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
    "gap": null,
    "test": null,
    "predictions": null,
@@ -4659,6 +4810,101 @@
    ],
    "label": "official",
    "verdict": "partly",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-aNp864-XV9U-ashe-r-ap-ratio",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "艾希大招魔法水晶箭有 120% 法強加成，AP 艾希一箭就能秒人。",
+   "patch": "26.23",
+   "augment": null,
+   "champion": "ashe",
+   "first_seen_at": "2026-12-08",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=aNp864-XV9U",
+     "at": "0:35"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "public/data/abilities.json ashe R baseDamage [200,400,600], apRatio 1.2, cooldown [100,80,60]",
+     "note": "我們的檔案一致：200/400/600 + 120% 法強；只有我們的檔案"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-aNp864-XV9U-mystic-punch-statikk-ashe",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "艾希拿祕術拳擊再出斯塔緹克電刃：充能那一下普攻最多觸發 10 次攻擊特效，一次就能減大招 12.5 秒冷卻。",
+   "patch": "26.23",
+   "augment": "mystic-punch",
+   "champion": "ashe",
+   "first_seen_at": "2026-12-08",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=aNp864-XV9U",
+     "at": "0:26"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json ARAM_MysticPunch CooldownRefund 1.25, MinCDR 0.5; data/internal/cdragon-item-latest.json 223087 Statikk Shiv (Energized Attacks fire chain lightning applying On-Hit to up to [count missing] targets)",
+     "note": "10 × 1.25 = 12.5 算術對。缺口：大混戰版電刃連鎖閃電打幾個目標，檔案的數字是空的；每道閃電的攻擊特效算不算祕術拳擊的「攻擊特效」、會不會各自減一次冷卻，檔案沒寫；MinCDR 0.5 意思不明（V89）。和凱莎電刃 V85 同一類"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "10 × 1.25 = 12.5 算術對。缺口：大混戰版電刃連鎖閃電打幾個目標，檔案的數字是空的；每道閃電的攻擊特效算不算祕術拳擊的「攻擊特效」、會不會各自減一次冷卻，檔案沒寫；MinCDR 0.5 意思不明（V89）。和凱莎電刃 V85 同一類",
+   "predictions": [
+    {
+     "hypothesis": "每道帶攻擊特效的閃電都觸發祕術拳擊",
+     "formula": "1.25 × (1 + 閃電命中的英雄數 k)，k = 4 時",
+     "expected": 6.25
+    },
+    {
+     "hypothesis": "只有普攻本身觸發一次",
+     "formula": "1.25 × 1",
+     "expected": 1.25
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-aNp864-XV9U-upgrade-stormsurge-ap",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "升級雷霆風暴讓暴風一定在範圍內引爆，造成會吃法強的最大生命百分比魔傷（畫面 14%），還送 500 金。",
+   "patch": "26.23",
+   "augment": "upgrade-stormsurge",
+   "champion": "ashe",
+   "first_seen_at": "2026-12-08",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=aNp864-XV9U",
+     "at": "0:40"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json Upgrade_Stormsurge PercentHealthBase 0.1, PercentHealthPerAP 0.0002, BlastRadius 350, Gold 500",
+     "note": "我們的檔案：10% + 每 1 法強 0.02% 最大生命，200 法強時 = 14%，和畫面一致；500 金一致。只有我們的檔案"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
    "gap": null,
    "test": null,
    "predictions": null,
@@ -7683,6 +7929,73 @@
    "related": []
   },
   {
+   "id": "creator:xianyanbao-vqUXIknM3aw-smolder-archmage-we-230",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "大法師史矛德 W 點 1 級、E 點滿，技能急速 230 就能 W、E 互相刷新（豌豆射手玩法）。",
+   "patch": "26.23",
+   "augment": "archmage",
+   "champion": "smolder",
+   "first_seen_at": "2026-12-08",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=vqUXIknM3aw",
+     "at": "0:25"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json ARAM_Archmage RefundPercent 0.3; public/data/abilities.json smolder W 14 s (rank 1), E 16 s (rank 5)",
+     "note": "照「退基礎冷卻 30%」算：E 退 4.8 秒，W 冷卻 1400/(100+H) ≤ 4.8 要 H ≥ 192；W 退 4.2 秒，E 冷卻 1600/(100+H) ≤ 4.2 要 H ≥ 281。230 只夠 E 刷 W 這個方向，而且退冷卻是隨機給另一招（不是指定）。若退的是急速後冷卻，230 兩個方向都不夠。fytzjy 6whr5hq37PI 說 150，兩支影片不同。待驗 V31"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "照「退基礎冷卻 30%」算：E 退 4.8 秒，W 冷卻 1400/(100+H) ≤ 4.8 要 H ≥ 192；W 退 4.2 秒，E 冷卻 1600/(100+H) ≤ 4.2 要 H ≥ 281。230 只夠 E 刷 W 這個方向，而且退冷卻是隨機給另一招（不是指定）。若退的是急速後冷卻，230 兩個方向都不夠。fytzjy 6whr5hq37PI 說 150，兩支影片不同。待驗 V31",
+   "predictions": [
+    {
+     "hypothesis": "退基礎冷卻 30%",
+     "formula": "E 一次退 0.3 × 16",
+     "expected": 4.8
+    },
+    {
+     "hypothesis": "退急速後冷卻 30%（230 急速）",
+     "formula": "0.3 × 16 × 100/330",
+     "expected": 1.45
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-vqUXIknM3aw-smolder-cooldowns",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "史矛德 W 1 級冷卻 14 秒、E 滿級 16 秒、大招滿級 100 秒。",
+   "patch": "26.23",
+   "augment": "archmage",
+   "champion": "smolder",
+   "first_seen_at": "2026-12-08",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=vqUXIknM3aw",
+     "at": "0:21"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "public/data/abilities.json smolder W cooldown [14,13,12,11,10], E [24,22,20,18,16], R [120,110,100]",
+     "note": "我們的檔案一致，只有我們的檔案"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
    "id": "files:26.19:ARAM_ClownCollege:text:tooltip",
    "bucket": "bug",
    "kind": "undocumented_change",
@@ -10557,6 +10870,30 @@
    "verdict": "open",
    "gap": "標題說只按 E 就能疊真傷；三度傷害寫「每第 3 次連續攻擊」，E 說明沒寫算不算攻擊。結論適用所有多段攻擊型技能",
    "test": "實戰或回放觀測：遇到拿三度傷害的卑爾維斯，E 施放期間（不能普攻）前後讀三度傷害層數（卡片說明的 Stacks）：E 期間沒增加 = 刀不算攻擊、每 3 刀 +1 = 算。影片 402–446 秒右側增益圖示 35 → 60，但 2 秒取樣分不出是三度傷害還是被動薰衣草層數，也沒對到單次 E，算不出",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V97",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "祕術拳擊的「攻擊特效減冷卻」會不會被斯塔緹克電刃的每道連鎖閃電各觸發一次（creator lead fytzjy aNp864-XV9U 0:26）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-08",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V97"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說艾希充能一下普攻最多觸發 10 次特效、一次減大招 12.5 秒；大混戰版電刃 223087 連鎖目標數在檔案裡是空的，閃電的攻擊特效算不算祕術拳擊的觸發也沒寫。結論適用所有「電刃／連鎖攻擊特效 × 祕術拳擊」組合，和 V85 同一類",
+   "test": "實戰或回放觀測：遇到同時有祕術拳擊與電刃的玩家，大招在冷卻中、充能普攻的閃電打到 k 個敵人時，讀大招剩餘冷卻跳掉的秒數 S：S ÷ 1.25 = 1 + k = 每道閃電各算一次、= 1 = 只算普攻本身",
    "who": "J",
    "state": "開放",
    "lead": null,
