@@ -4,9 +4,9 @@
  * each upload by src/lib/telemetry/drain.ts). Owner-only; only counts leave this module,
  * never a game, a device or a player, and never a win rate (Riot policy risk).
  * Every count is read from Supabase with PostgREST's exact count; a count that
- * cannot be read is null and shows as a gap, never as zero. Each participant count is
- * a full scan (about 1 s on the 300k-row table), so reads run two at a time and the
- * page shows a cached reading (loadOverlayData) instead of rescanning every refresh.
+ * cannot be read is null and shows as a gap, never as zero. Participant fill counts are
+ * one RPC scan (participantCounts), reads run two at a time, and the page shows a
+ * cached reading (loadOverlayData) instead of rescanning every refresh.
  */
 
 /** Participant columns the page reports a fill count for, with the PostgREST filter that means "has a value". */
@@ -137,32 +137,11 @@ export async function readOverlayData(now = new Date(), request?: Request): Prom
     }
   }
 
-  // Disjoint exhaustive primary-key (game_hash, slot) slices: (-inf,'1'), ['1','2'), ..., ['f',+inf).
-  // Each slice scans ~1/16 of telemetry_participants (~60k rows at 1M total) via the PK B-tree,
-  // staying well below PostgREST's 8-second statement_timeout before the single-pass RPC migration runs.
-  const PARTICIPANT_SHARD_THRESHOLD = 250_000;
-  const GAME_HASH_BOUNDS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b", "c", "d", "e", "f"] as const;
-  const GAME_HASH_SLICES: [string, string][][] = [
-    [["game_hash", `lt.${GAME_HASH_BOUNDS[0]}`]],
-    ...GAME_HASH_BOUNDS.slice(0, -1).map((lo, i): [string, string][] => [
-      ["game_hash", `gte.${lo}`],
-      ["game_hash", `lt.${GAME_HASH_BOUNDS[i + 1]}`],
-    ]),
-    [["game_hash", `gte.${GAME_HASH_BOUNDS.at(-1)}`]],
-  ];
-
-  async function shardedParticipantCount(column: string, filter: string): Promise<Count> {
-    const parts = await Promise.all(
-      GAME_HASH_SLICES.map((slice) => count("telemetry_participants", [[column, filter], ...slice])),
-    );
-    let sum = 0;
-    for (const part of parts) {
-      if (part === null) return null;
-      sum += part;
-    }
-    return sum;
-  }
-
+  // Participant fill counts come only from the single-pass RPC
+  // (supabase/migrations/20261207_telemetry_participant_field_counts.sql). Without it they
+  // are gaps: the old fallback (one exact-count scan per column, 16 key slices each, about
+  // 180 statements at PostgREST's 8 s timeout on the 1.1M-row table) ran back to back while
+  // the page was open and starved Supabase Auth of the database (sign-in 504s, Dec 8).
   async function participantCounts(): Promise<{ participants: Count; fields: Count[] }> {
     try {
       const raw = await (await send("/rest/v1/rpc/telemetry_participant_field_counts", new URLSearchParams())).json();
@@ -175,18 +154,9 @@ export async function readOverlayData(now = new Date(), request?: Request): Prom
         };
       }
     } catch {
-      // RPC migration not applied yet; fall back to PostgREST HEAD counts below.
+      // RPC not installed or timed out: gaps, never a table scan
     }
-    const total = await count("telemetry_participants");
-    const shardUnindexed = total !== null && total >= PARTICIPANT_SHARD_THRESHOLD;
-    const fields = await Promise.all(
-      PARTICIPANT_FIELDS.map(({ column, filter }) =>
-        shardUnindexed && column !== "champion_slug"
-          ? shardedParticipantCount(column, filter)
-          : count("telemetry_participants", [[column, filter]]),
-      ),
-    );
-    return { participants: total, fields };
+    return { participants: null, fields: PARTICIPANT_FIELDS.map(() => null) };
   }
 
   async function* rows<T>(table: string, params: URLSearchParams): AsyncGenerator<T> {

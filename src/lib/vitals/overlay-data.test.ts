@@ -63,9 +63,7 @@ test("reads exact counts, walks the patch list, pages devices, and leaves an unr
   expect(data.byPatch).toEqual([{ patch: "26.23", games: 2 }, { patch: "26.22", games: 1 }, { patch: "26.5", games: 1 }]);
   expect(data.days.at(-1)).toEqual({ day: "2026-11-27", games: 2, partial: true });
   expect(data.days[0].games).toBe(0);
-  expect(data.fields.find((f) => f.column === "heals_on_teammates")?.filled).toBeNull();
-  expect(data.fields.find((f) => f.column === "item_ids")?.filled).toBeNull();
-  expect(data.fields.find((f) => f.column === "champion_slug")?.filled).toBe(1);
+  expect(data.fields.every((f) => f.filled === null)).toBe(true); // no RPC in this fake: gaps, no scans
   expect(data.uploaders).toBe(2);
   expect(data.versions).toEqual([{ version: "0.3.12", devices: 2 }, { version: "not reported", devices: 1 }]);
   expect(heads).toContain("telemetry_batches?status=eq.quarantined");
@@ -105,35 +103,20 @@ test("uses the single-pass telemetry_participant_field_counts RPC when installed
   expect(participantHeads).toEqual([]);
 });
 
-test("shards unindexed participant counts across 16 primary-key game_hash slices when RPC is absent on 250k+ rows, reporting null if any slice fails", async () => {
-  const augmentSlices: string[] = [];
+test("without the RPC, participant counts are gaps and telemetry_participants is never scanned", async () => {
+  const participantReads: string[] = [];
   const request = async (path: string, params: URLSearchParams, method = "GET") => {
     const table = path.replace("/rest/v1/", "");
     if (table === "rpc/telemetry_participant_field_counts") throw new Error("404 not installed yet");
-    if (method === "HEAD") {
-      if (table === "telemetry_participants" && [...params.keys()].every((k) => k === "select")) {
-        return new Response(null, { headers: { "content-range": "0-0/967560" } });
-      }
-      if (table === "telemetry_participants" && params.has("augment_slugs")) {
-        expect(params.has("game_hash")).toBe(true);
-        augmentSlices.push(params.getAll("game_hash").join(","));
-        return new Response(null, { headers: { "content-range": "0-0/60000" } });
-      }
-      if (table === "telemetry_participants" && params.has("heals_on_teammates")) {
-        if (params.getAll("game_hash").includes("gte.f")) throw new Error("slice timeout");
-        return new Response(null, { headers: { "content-range": "0-0/100" } });
-      }
-      return new Response(null, { headers: { "content-range": "0-0/967560" } });
-    }
+    if (table === "telemetry_participants") participantReads.push(`${method} ${params}`);
+    if (method === "HEAD") return new Response(null, { headers: { "content-range": "0-0/967560" } });
     return Response.json([]);
   };
   const data = await readOverlayData(new Date("2026-12-07T00:00:00Z"), request);
-  expect(data.participants).toBe(967_560);
-  expect(augmentSlices).toHaveLength(16);
-  expect(augmentSlices[0]).toBe("lt.1");
-  expect(augmentSlices[15]).toBe("gte.f");
-  expect(data.fields.find((f) => f.column === "augment_slugs")?.filled).toBe(16 * 60_000);
-  expect(data.fields.find((f) => f.column === "heals_on_teammates")?.filled).toBeNull();
+  expect(participantReads).toEqual([]);
+  expect(data.participants).toBeNull();
+  expect(data.fields.every((f) => f.filled === null)).toBe(true);
+  expect(data.games).toBe(967_560);
 });
 
 test("the limiter never runs more than n tasks at once and runs every task", async () => {
