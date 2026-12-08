@@ -4,7 +4,7 @@ import { writeFileSync } from "node:fs";
 
 // Rebuilds src/app/admin/vitals/globe/land.json. Needs world-atlas@2.0.2 and topojson-client@3.1.0 in NM (not app deps):
 //   npm i --prefix /tmp/landgen world-atlas@2.0.2 topojson-client@3.1.0
-//   node scripts/build_globe_land.mjs 0.6 grid src/app/admin/vitals/globe/land.json 0.4 10m
+//   node scripts/build_globe_land.mjs 0.6 grid src/app/admin/vitals/globe/land.json 0.12 10m
 const NM = process.env.LAND_NM || "/tmp/landgen/node_modules/";
 const require = createRequire(import.meta.url);
 const tc = require(NM + "topojson-client");
