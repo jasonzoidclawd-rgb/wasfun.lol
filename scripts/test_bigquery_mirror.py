@@ -129,5 +129,70 @@ class SummaryTests(unittest.TestCase):
             self.assertIn(f"AS field_{column}", sql)
 
 
+class FakeBigQuery(m.BigQuery):
+    """Records loads and queries; MAX(created_at) answers `last` (epoch seconds as BigQuery returns it)."""
+
+    def __init__(self, last=None):
+        self.project, self.loads, self.queries, self.last = "p", [], [], last
+
+    def ensure(self):
+        pass
+
+    def load(self, table, rows, truncate):
+        self.loads.append((table, len(rows), truncate))
+
+    def query(self, sql):
+        self.queries.append(sql)
+        return [{"at": self.last}] if "MAX(created_at)" in sql else []
+
+
+def fake_pg(tables, seen):
+    def run(argv):
+        sql = argv[-1]
+        seen.append(sql)
+        table = sql.split(" from public.")[1].split()[0].rstrip(")")
+        for row in tables.get(table, []):
+            yield json.dumps(row) + "\n"
+    return m.Postgres("postgres://x", "psql", run=run)
+
+
+class PostgresTests(unittest.TestCase):
+    def test_full_copy_streams_every_table_once_in_chunks(self):
+        old = m.LOAD_CHUNK
+        m.LOAD_CHUNK = 2
+        try:
+            seen = []
+            parts = [{"game_hash": "g", "slot": str(i), "augment_slugs": None} for i in range(5)]
+            pg = fake_pg({"telemetry_participants": parts, "telemetry_batches": [{"id": "b"}]}, seen)
+            bq = FakeBigQuery()
+            report = m.copy_pg(pg, bq, full=True)
+        finally:
+            m.LOAD_CHUNK = old
+        self.assertEqual(report["rows"]["telemetry_participants"], 5)
+        self.assertEqual([l for l in bq.loads if l[0] == "telemetry_participants"],
+                         [("telemetry_participants", 2, True), ("telemetry_participants", 2, False),
+                          ("telemetry_participants", 1, False)])
+        self.assertTrue(all(" where " not in sql for sql in seen))
+        self.assertEqual(bq.loads[-1][0], "telemetry_batches")  # the cursor table goes last
+        self.assertTrue(any(q.startswith("TRUNCATE TABLE `p.wasfun_mirror.telemetry_matches`") for q in bq.queries))
+
+    def test_incremental_selects_only_games_of_batches_since_the_cursor_minus_overlap(self):
+        seen = []
+        pg = fake_pg({"telemetry_matches": [{"game_hash": "g", "batch_id": "b"}]}, seen)
+        bq = FakeBigQuery(last=str(datetime(2026, 12, 8, 12, tzinfo=timezone.utc).timestamp()))
+        report = m.copy_pg(pg, bq, full=False)
+        self.assertEqual(report["mode"], "incremental")
+        games = [sql for sql in seen if "telemetry_batches where created_at >= '2026-12-08T06:00:00+00'" in sql]
+        self.assertEqual(len(games), 4)
+        self.assertTrue(any(q.startswith("MERGE `p.wasfun_mirror.telemetry_matches`") for q in bq.queries))
+        self.assertFalse(any("MERGE `p.wasfun_mirror.telemetry_participants`" in q for q in bq.queries))
+
+    def test_select_names_only_the_copied_columns(self):
+        sql = m.Postgres("u", "psql").sql("devices")
+        self.assertIn("select id, platform, kind, overlay_version", sql)
+        for private in ("user_id", "device_token_hash", "label", "city", "lat", "lon"):
+            self.assertNotIn(private, sql.split(" from ")[0])
+
+
 if __name__ == "__main__":
     unittest.main()

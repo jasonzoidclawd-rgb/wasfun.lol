@@ -11,9 +11,14 @@ Runs in .github/workflows/bigquery-mirror.yml on the Mac mini, hourly. Every Sup
 - --full (Sundays): every table again, keyset by primary key, so rows changed after their first copy (e.g. a
   participant's augment damage added later by the replay crawler) are refreshed at least weekly.
 
+With SUPABASE_DB_URL (the session pooler URI the backup also uses) every read is instead one plain SELECT through
+psql, streamed: a sequential scan reads a table once, where index-order paging over PostgREST touched heap pages
+at random and timed out while the Disk IO budget was throttled (first run, 2026-12-08 20:23Z: 7 s per 1,000 rows).
+
 Only columns the counts need leave Supabase: no user ids, device tokens, labels, R2 keys or device locations.
 
-Env: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, BQ_MIRROR_PROJECT_ID, BQ_MIRROR_SA_JSON (service account key JSON).
+Env: BQ_MIRROR_PROJECT_ID, BQ_MIRROR_SA_JSON (service account key JSON), and SUPABASE_DB_URL (+ psql, or PSQL=path)
+or else SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY.
 Deliberately not GCP_PROJECT_ID / GOOGLE_APPLICATION_CREDENTIALS_JSON: those switch on
 scripts/telemetry/load_bigquery.ts, which would compete with the upload route for `stored` batches.
 """
@@ -22,6 +27,8 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
+import subprocess
 import sys
 import time
 import urllib.parse
@@ -36,6 +43,7 @@ OVERLAP = timedelta(hours=6)
 PAGE = 1000
 HASH_CHUNK = 60   # 64-hex game hashes per in.() filter: keeps the URL under ~4.5 KB
 UUID_CHUNK = 80
+LOAD_CHUNK = 50_000  # rows per BigQuery load job: keeps each upload around 15 MB
 TAIPEI = timezone(timedelta(hours=8))
 
 # Participant columns /admin/vitals reports a fill count for, with how "has a value" is tested in BigQuery.
@@ -183,6 +191,57 @@ def read_all_games(db: Supabase) -> dict[str, list[dict]]:
     return {"telemetry_matches": matches, **read_children(db, [m["game_hash"] for m in matches])}
 
 
+# --- Postgres (psql, streamed) ------------------------------------------------------------------------------------
+
+def find_psql() -> str | None:
+    for path in (os.environ.get("PSQL"), "/opt/homebrew/opt/libpq/bin/psql", "/usr/local/opt/libpq/bin/psql",
+                 shutil.which("psql")):
+        if path and os.access(path, os.X_OK):
+            return path
+    return None
+
+
+class Postgres:
+    """Plain SELECTs through psql, one JSON object per line, fetched 5,000 rows at a time (FETCH_COUNT)."""
+
+    def __init__(self, url: str, psql: str, run: Callable[[list[str]], Iterator[str]] | None = None):
+        self.url, self.psql = url, psql
+        self._run = run or self._popen
+        self.queries = 0
+
+    @staticmethod
+    def _popen(argv: list[str]) -> Iterator[str]:
+        with subprocess.Popen(argv, stdout=subprocess.PIPE, text=True) as proc:
+            assert proc.stdout is not None
+            yield from proc.stdout
+        if proc.returncode:
+            raise RuntimeError(f"psql exited {proc.returncode}")
+
+    def sql(self, table: str, where: str = "") -> str:
+        cols = ", ".join(source_columns(table))
+        return (f"select row_to_json(t)::text from (select {cols} from public.{table}"
+                f"{' where ' + where if where else ''}) t")
+
+    def stream(self, table: str, where: str = "") -> Iterator[dict]:
+        self.queries += 1
+        argv = [self.psql, self.url, "-X", "-q", "-A", "-t", "-v", "ON_ERROR_STOP=1", "-v", "FETCH_COUNT=5000",
+                "-c", "set statement_timeout = '15min'", "-c", self.sql(table, where)]
+        for line in self._run(argv):
+            if line.strip():
+                yield json.loads(line)
+
+
+def new_batches_where(since: datetime) -> str:
+    return f"created_at >= '{since.strftime('%Y-%m-%dT%H:%M:%S')}+00'"
+
+
+def new_games_where(table: str, since: datetime) -> str:
+    batches = f"select id from public.telemetry_batches where {new_batches_where(since)}"
+    if table == "telemetry_matches":
+        return f"batch_id in ({batches})"
+    return f"game_hash in (select game_hash from public.telemetry_matches where batch_id in ({batches}))"
+
+
 def parse_ts(value: str) -> datetime:
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
 
@@ -234,6 +293,21 @@ class BigQuery:
             f"https://bigquery.googleapis.com/upload/bigquery/v2/projects/{self.project}/jobs?uploadType=multipart",
             data=payload.encode(), headers={"Content-Type": f"multipart/related; boundary={boundary}"}), f"load {table}")
         self.wait(job)
+
+    def load_stream(self, table: str, rows: Iterable[dict], truncate: bool) -> int:
+        """Load in LOAD_CHUNK-row jobs (the first replaces the table when `truncate`); returns the row count."""
+        count, part = 0, []
+        for row in rows:
+            part.append(row)
+            if len(part) == LOAD_CHUNK:
+                self.load(table, part, truncate=truncate and count == 0)
+                count, part = count + len(part), []
+        if part:
+            self.load(table, part, truncate=truncate and count == 0)
+            count += len(part)
+        elif truncate and count == 0:
+            self.query(f"TRUNCATE TABLE `{self.project}.{DATASET}.{table}`")
+        return count
 
     def query(self, sql: str) -> list[dict]:
         job = self._ok(self.session.post(f"{self.api}/jobs", json={"configuration": {"query": {
@@ -401,6 +475,33 @@ def copy(db: Supabase, bq: BigQuery, full: bool) -> dict:
             "rows": counts, "supabaseRequests": db.requests}
 
 
+def copy_pg(pg: Postgres, bq: BigQuery, full: bool) -> dict:
+    """copy() over psql: sequential reads, streamed into BigQuery in chunks."""
+    bq.ensure()
+    since = None
+    if not full:
+        last = bq.query(f"SELECT MAX(created_at) AS at FROM `{bq.project}.{DATASET}.telemetry_batches`")
+        value = last[0]["at"] if last else None
+        if value is None:
+            full = True
+        else:
+            since = datetime.fromtimestamp(float(value), tz=timezone.utc) - OVERLAP
+    counts = {}
+    for table in ("telemetry_matches", "telemetry_participants", "telemetry_round_choices", "ingested_games"):
+        rows = (to_row(table, r) for r in pg.stream(table, "" if full else new_games_where(table, since)))
+        if full:
+            counts[table] = bq.load_stream(table, rows, truncate=True)
+        else:
+            counts[table] = bq.load_stream(f"_stage_{table}", rows, truncate=True)
+            if counts[table]:
+                bq.query(merge_sql(bq.project, table))
+    # Batches last: their newest created_at is the next run's cursor, so it only moves once these games are in.
+    for table in ("devices", "telemetry_batches"):
+        counts[table] = bq.load_stream(table, (to_row(table, r) for r in pg.stream(table)), truncate=True)
+    return {"mode": "full" if full else "incremental", "since": since.isoformat() if since else None,
+            "rows": counts, "postgresQueries": pg.queries}
+
+
 def write_summary(bq: BigQuery, now: datetime, copied_at: str, out: Path) -> dict:
     row = bq.query(summary_sql(bq.project, now))
     summary = build_summary(row[0] if row else {}, bq.query(patch_sql(bq.project)),
@@ -421,10 +522,14 @@ def main() -> int:
     if not project or not key:
         print("BigQuery mirror not configured (BQ_MIRROR_PROJECT_ID / BQ_MIRROR_SA_JSON) - skipping.")
         return 0
-    db = Supabase(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_ROLE_KEY"])
     bq = BigQuery.from_key(project, key)
     started = datetime.now(timezone.utc)
-    report = copy(db, bq, args.full)
+    psql, db_url = find_psql(), os.environ.get("SUPABASE_DB_URL")
+    if db_url and psql:
+        report = copy_pg(Postgres(db_url, psql), bq, args.full)
+    else:
+        db = Supabase(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_ROLE_KEY"])
+        report = copy(db, bq, args.full)
     summary = write_summary(bq, datetime.now(timezone.utc), started.strftime("%Y-%m-%dT%H:%M:%SZ"), args.out)
     print(json.dumps({**report, "games": summary["overlay"]["games"], "out": str(args.out)}))
     return 0

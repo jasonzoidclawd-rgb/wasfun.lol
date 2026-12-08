@@ -8,16 +8,22 @@
 # definition and skip its rows. auth holds account e-mails, so the file is encrypted (AES-256, PBKDF2) before it
 # leaves the Mini; without BACKUP_PASSPHRASE nothing is uploaded.
 #
-# Env: SUPABASE_DB_URL (session pooler URI, IPv4), BACKUP_PASSPHRASE, RCLONE_CONF (contents of an rclone.conf
-# with a Drive remote), BACKUP_REMOTE (default wasfun-drive:wasfun-backups/supabase), BACKUP_KEEP_DAYS (default 30),
+# Where: with RCLONE_CONF (an rclone.conf with a Drive remote) to Google Drive; otherwise, with the BigQuery mirror's
+# service account (BQ_MIRROR_SA_JSON + BQ_MIRROR_PROJECT_ID), to the Cloud Storage bucket <project>-backups. The
+# second route exists because rclone's shared Drive sign-in hit Google's rate limit on 2026-12-08.
+# Env: SUPABASE_DB_URL (session pooler URI, IPv4), BACKUP_PASSPHRASE, RCLONE_CONF or BQ_MIRROR_SA_JSON +
+# BQ_MIRROR_PROJECT_ID, BACKUP_REMOTE (overrides the destination), BACKUP_KEEP_DAYS (default 30),
 # BACKUP_FULL=1 to include telemetry_participants rows on any day.
 # Restore: openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in X.dump.enc -out X.dump -pass env:BACKUP_PASSPHRASE
 #          pg_restore --no-owner --no-privileges -d <target> X.dump
 set -euo pipefail
 
-for name in SUPABASE_DB_URL BACKUP_PASSPHRASE RCLONE_CONF; do
+for name in SUPABASE_DB_URL BACKUP_PASSPHRASE; do
   if [ -z "${!name:-}" ]; then echo "Supabase backup not configured ($name missing) - skipping."; exit 0; fi
 done
+if [ -z "${RCLONE_CONF:-}" ] && { [ -z "${BQ_MIRROR_SA_JSON:-}" ] || [ -z "${BQ_MIRROR_PROJECT_ID:-}" ]; }; then
+  echo "Supabase backup not configured (no RCLONE_CONF and no BigQuery service account) - skipping."; exit 0
+fi
 
 PG_DUMP=""
 for candidate in /opt/homebrew/opt/libpq/bin/pg_dump /usr/local/opt/libpq/bin/pg_dump "$(command -v pg_dump || true)"; do
@@ -31,7 +37,16 @@ command -v rclone >/dev/null || { echo "::error::rclone not found (brew install 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 umask 077
-printf '%s\n' "$RCLONE_CONF" > "$work/rclone.conf"
+if [ -n "${RCLONE_CONF:-}" ]; then
+  printf '%s\n' "$RCLONE_CONF" > "$work/rclone.conf"
+  default_remote=wasfun-drive:wasfun-backups/supabase
+else
+  : > "$work/rclone.conf"
+  export RCLONE_CONFIG_WASFUNGCS_TYPE="google cloud storage"
+  export RCLONE_CONFIG_WASFUNGCS_SERVICE_ACCOUNT_CREDENTIALS="$BQ_MIRROR_SA_JSON"
+  export RCLONE_CONFIG_WASFUNGCS_BUCKET_POLICY_ONLY=true
+  default_remote="wasfungcs:$BQ_MIRROR_PROJECT_ID-backups/supabase"
+fi
 export RCLONE_CONFIG="$work/rclone.conf"
 
 full=${BACKUP_FULL:-}
@@ -50,7 +65,7 @@ rm -f "$work/$file"
 head_bytes=$(openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in "$work/$file.enc" -pass env:BACKUP_PASSPHRASE 2>/dev/null | head -c 5 || true)
 [ "$head_bytes" = "PGDMP" ] || { echo "::error::encrypted dump does not decrypt to a pg_dump file"; exit 1; }
 
-remote=${BACKUP_REMOTE:-wasfun-drive:wasfun-backups/supabase}
+remote=${BACKUP_REMOTE:-$default_remote}
 rclone copyto "$work/$file.enc" "$remote/$file.enc"
 size=$(rclone size --json "$remote/$file.enc" | sed -E 's/.*"bytes":([0-9]+).*/\1/')
 local_size=$(wc -c < "$work/$file.enc" | tr -d ' ')
