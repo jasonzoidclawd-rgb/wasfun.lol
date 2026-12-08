@@ -5,7 +5,7 @@
 #   1. brew installs what the two workflows need on the runner: libpq (pg_dump 17+), rclone; and gcloud if missing.
 #   2. gcloud sign-in (use the Google AI Pro account), a project, billing link, BigQuery on, a service account that
 #      can only edit BigQuery data and run jobs, its key straight into the repo secret BQ_MIRROR_SA_JSON.
-#   3. rclone Drive sign-in (same account, access only to files rclone creates) into the secret RCLONE_CONF.
+#   3. A Cloud Storage bucket <project>-backups the same service account can write (no extra sign-in).
 #   4. A random backup passphrase into the secret BACKUP_PASSPHRASE and your login Keychain
 #      (service "wasfun-backup-passphrase"); without it the backups cannot be opened.
 #   5. Asks you to paste the Supabase "Session pooler" connection string -> secret SUPABASE_DB_URL.
@@ -51,11 +51,13 @@ else
   gh secret set BQ_MIRROR_PROJECT_ID -R "$REPO" -b "$PROJECT"
 fi
 
-say "3/5 Google Drive for backups (sign in with the same account)"
-# `rclone config show` exits 0 even for a missing remote (2026-12-08), so ask listremotes.
-rclone listremotes | grep -qx "wasfun-drive:" || rclone config create wasfun-drive drive scope=drive.file
-rclone mkdir wasfun-drive:wasfun-backups/supabase
-rclone config show wasfun-drive | gh secret set RCLONE_CONF -R "$REPO"
+say "3/5 Cloud Storage bucket for backups (owner card 2026-12-08: rclone's shared Drive sign-in was rate-limited)"
+PROJECT=${PROJECT:-${BQ_MIRROR_PROJECT_ID:?run with BQ_MIRROR_PROJECT_ID=<project id> when the BigQuery step was skipped}}
+bucket="gs://$PROJECT-backups"
+gcloud storage buckets describe "$bucket" >/dev/null 2>&1 \
+  || gcloud storage buckets create "$bucket" --project "$PROJECT" --location us-central1 --uniform-bucket-level-access
+gcloud storage buckets add-iam-policy-binding "$bucket" \
+  --member="serviceAccount:$SA@$PROJECT.iam.gserviceaccount.com" --role=roles/storage.objectAdmin >/dev/null
 
 say "4/5 backup passphrase (kept in your Keychain)"
 if ! pass=$(security find-generic-password -s wasfun-backup-passphrase -w 2>/dev/null); then

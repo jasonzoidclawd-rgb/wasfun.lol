@@ -3,7 +3,8 @@ name: Supabase backup to Drive
 # Owner decision 2026-12-08 (card "重查詢搬 BigQuery + 備份到 Drive"): an encrypted pg_dump of Supabase to the
 # owner's Google Drive (AI Pro storage) every night at 04:17 Taipei, kept 30 days. scripts/backup_supabase_drive.sh
 # (what is dumped, the Sunday-only rows of telemetry_participants, restore steps). Needs SUPABASE_DB_URL,
-# BACKUP_PASSPHRASE and RCLONE_CONF; without them the run is a no-op.
+# BACKUP_PASSPHRASE and either RCLONE_CONF (Drive) or the BigQuery mirror's service account (Cloud Storage bucket
+# <project>-backups, used when rclone's Drive sign-in was rate-limited on 2026-12-08); else the run is a no-op.
 
 on:
   schedule:
@@ -43,5 +44,7 @@ jobs:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
           RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+          BQ_MIRROR_PROJECT_ID: ${{ secrets.BQ_MIRROR_PROJECT_ID }}
+          BQ_MIRROR_SA_JSON: ${{ secrets.BQ_MIRROR_SA_JSON }}
           BACKUP_FULL: ${{ inputs.full && '1' || '' }}
         run: bash scripts/backup_supabase_drive.sh
