@@ -97,3 +97,34 @@
 .summary ul { list-style: none; padding: 0; display: grid; gap: 6px; font-size: 1.02rem; line-height: 1.5; }
 .summary li::before { content: "· "; color: var(--jade); }
 .summary .note { margin: 10px 0 0; }
+
+/* Page order (2026-12-08): Now (globe) → Website → Reach → Overlay → Business; the nav stays in view and follows it. */
+.sections { position: sticky; top: 0; z-index: 20; background: rgba(11, 10, 16, .92); backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 2px 18px; }
+.sections::-webkit-scrollbar { display: none; }
+.navGroup { display: flex; align-items: center; gap: 0; flex: none; }
+.navGroup > span { color: #eac77f; font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-right: 2px; }
+.sections .navGroup a { padding: 11px 9px; white-space: nowrap; }
+.main section { scroll-margin-top: 58px; }
+.groupLabel { color: #eac77f; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  border-top: 1px solid var(--edge); padding-top: 14px; margin: 34px 0 6px; }
+.live h2 { margin-bottom: 4px; }
+.globeFrame { position: relative; isolation: isolate; height: min(82vh, 860px); min-height: 520px; margin-top: 10px;
+  border: 1px solid #1d2433; border-radius: 12px; overflow: hidden; background: #0b0a10; }
+.globeFrame:fullscreen { height: 100vh; border: 0; border-radius: 0; }
+.globeStage { position: absolute; inset: 0; }
+.globeStage :global(.earth-stage) { --font-num: var(--font-vitals-number), "DIN Condensed", "Arial Narrow", system-ui, sans-serif; }
+.globeMessage { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px;
+  color: var(--muted); padding: 20px; text-align: center; }
+.globeMessage button, .globeCaption button { border: 1px solid var(--edge); border-radius: 999px; padding: 8px 16px; min-height: 40px;
+  color: #eeebf8; background: var(--surface); cursor: pointer; font: inherit; font-size: .9rem; }
+.globeMessage button:hover, .globeCaption button:hover:not(:disabled) { border-color: var(--jade); color: var(--jade); }
+.globeCaption button:disabled { opacity: .5; cursor: default; }
+.globeCaption { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-top: 10px;
+  color: var(--muted); font-size: .85rem; line-height: 1.55; }
+.globeCaption p { max-width: 110ch; }
+.globeCaption button { flex: none; }
+@media (max-width: 600px) {
+  .globeFrame { height: calc(100svh - 44px); min-height: 620px; margin-inline: calc(-1 * clamp(16px, 4vw, 42px)); border-radius: 0; border-inline: 0; }
+  .globeCaption { flex-direction: column; }
+}
