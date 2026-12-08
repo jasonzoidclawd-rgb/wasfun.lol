@@ -23,6 +23,12 @@ import { nameLocale } from "./itemSet";
  * the core is the route's (most held first, no buy order) and the partners
  * are the other augments leaning there. An augment the routes do not assign
  * gets no direction, even when ARAMKit has a build for it.
+ *
+ * A card with no direction from either still shows what most of its games
+ * built, when one route holds more than half of them (`builds.mostBuilt`,
+ * owner 2026-12-08: many cards had no item recommendation). It is marked
+ * `most`: no lean, so no 同手上/換方向 mark and no partners (most augments
+ * share the champion's main route). The case is the same two shares.
  */
 
 /** How many other augments a card names as leading the same way. */
@@ -66,6 +72,15 @@ export interface CardDirection {
   ordered: boolean;
   /** Other augments whose games built the same direction, most taken by the champion first, not taken yet. */
   partners: string[];
+  /** Not a lean: the route most of the augment's games built, for a card with no direction (`builds.mostBuilt`). */
+  most?: true;
+}
+
+/** What most of the augment's games built, for a card without a direction; null when no route holds most of them. */
+function mostBuiltDirection(builds: OverlayBuilds, slug: string): CardDirection | null {
+  const most = builds.mostBuilt?.[slug];
+  if (!most) return null;
+  return { key: "most", name: "", same: null, share: most.pr, usual: most.usual, core: most.core, ordered: false, partners: [], most: true };
 }
 
 const mostBuiltCore = (family: BuildFamily): string[] =>
@@ -86,7 +101,7 @@ export function cardDirection(
   if (builds.routes) {
     const routed = builds.routes.augments[slug];
     const route = routed ? builds.routes.list.find((candidate) => candidate.id === routed.route) : undefined;
-    if (!routed || !route) return null;
+    if (!routed || !route) return mostBuiltDirection(builds, slug);
     const partners = Object.entries(builds.routes.augments)
       .filter(([other, entry]) => other !== slug && entry.route === route.id && !exclude.has(other))
       .map(([other]) => other)
@@ -104,7 +119,7 @@ export function cardDirection(
     };
   }
   const family = builds.augments[slug];
-  if (!family) return null;
+  if (!family) return mostBuiltDirection(builds, slug);
   const partners = Object.entries(builds.augments)
     .filter(([other, build]) => other !== slug && build.key === family.key && !exclude.has(other))
     .map(([other]) => other)

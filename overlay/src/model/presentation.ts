@@ -632,10 +632,12 @@ const PAIR_LABELS: Record<BadgeLocale, { title: string; mostPlayed: string; comb
  * family its games built, the mark saying whether it stays on the direction
  * of the augments already taken, the case for it in shares of games (`why`:
  * with the augment, and the champion's usual when known), and the word before
- * the other augments leading the same way.
+ * the other augments leading the same way. `most` stands for `title` on a card
+ * with no direction that shows what most of its games built instead.
  */
 export interface DirectionLabels {
   title: string;
+  most: string;
   same: string;
   other: string;
   why: (share: string, usual: string | null) => string;
@@ -645,6 +647,7 @@ export interface DirectionLabels {
 const DIRECTION_LABELS: Record<BadgeLocale, DirectionLabels> = {
   en: {
     title: "Path",
+    most: "Most built",
     same: "Your path",
     other: "New path",
     why: (s, u) => `${s} with it build this${u ? ` · usually ${u}` : ""}`,
@@ -652,6 +655,7 @@ const DIRECTION_LABELS: Record<BadgeLocale, DirectionLabels> = {
   },
   "zh-TW": {
     title: "方向",
+    most: "多數出裝",
     same: "同手上",
     other: "換方向",
     why: (s, u) => `拿它的 ${s} 這樣出${u ? `・平常 ${u}` : ""}`,
@@ -659,6 +663,7 @@ const DIRECTION_LABELS: Record<BadgeLocale, DirectionLabels> = {
   },
   "zh-CN": {
     title: "方向",
+    most: "多数出装",
     same: "同手上",
     other: "换方向",
     why: (s, u) => `拿它的 ${s} 这样出${u ? `・平时 ${u}` : ""}`,
@@ -666,6 +671,7 @@ const DIRECTION_LABELS: Record<BadgeLocale, DirectionLabels> = {
   },
   ja: {
     title: "方向",
+    most: "主な構成",
     same: "今と同じ",
     other: "方向転換",
     why: (s, u) => `取得時 ${s} がこの構成${u ? `・普段 ${u}` : ""}`,
@@ -673,6 +679,7 @@ const DIRECTION_LABELS: Record<BadgeLocale, DirectionLabels> = {
   },
   ko: {
     title: "방향",
+    most: "주력 빌드",
     same: "현재와 같음",
     other: "방향 전환",
     why: (s, u) => `선택 시 ${s}가 이 빌드${u ? ` · 평소 ${u}` : ""}`,
@@ -680,6 +687,7 @@ const DIRECTION_LABELS: Record<BadgeLocale, DirectionLabels> = {
   },
   es: {
     title: "Ruta",
+    most: "Lo más común",
     same: "Tu ruta",
     other: "Nueva ruta",
     why: (s, u) => `${s} con este va así${u ? ` · normalmente ${u}` : ""}`,
@@ -687,6 +695,7 @@ const DIRECTION_LABELS: Record<BadgeLocale, DirectionLabels> = {
   },
   "pt-BR": {
     title: "Rota",
+    most: "Mais comum",
     same: "Sua rota",
     other: "Nova rota",
     why: (s, u) => `${s} com ele vai assim${u ? ` · normalmente ${u}` : ""}`,
@@ -694,6 +703,7 @@ const DIRECTION_LABELS: Record<BadgeLocale, DirectionLabels> = {
   },
   de: {
     title: "Richtung",
+    most: "Meist gebaut",
     same: "Deine Richtung",
     other: "Neue Richtung",
     why: (s, u) => `${s} damit bauen so${u ? ` · sonst ${u}` : ""}`,
@@ -701,6 +711,7 @@ const DIRECTION_LABELS: Record<BadgeLocale, DirectionLabels> = {
   },
   fr: {
     title: "Voie",
+    most: "Le plus joué",
     same: "Ta voie",
     other: "Nouvelle voie",
     why: (s, u) => `${s} avec lui vont ainsi${u ? ` · d'habitude ${u}` : ""}`,
@@ -708,6 +719,7 @@ const DIRECTION_LABELS: Record<BadgeLocale, DirectionLabels> = {
   },
   ru: {
     title: "Путь",
+    most: "Чаще всего",
     same: "Ваш путь",
     other: "Новый путь",
     why: (s, u) => `${s} с ним идут так${u ? ` · обычно ${u}` : ""}`,
@@ -715,6 +727,7 @@ const DIRECTION_LABELS: Record<BadgeLocale, DirectionLabels> = {
   },
   vi: {
     title: "Hướng",
+    most: "Phổ biến nhất",
     same: "Đúng hướng",
     other: "Đổi hướng",
     why: (s, u) => `${s} lấy nó đi hướng này${u ? ` · thường ${u}` : ""}`,
@@ -722,6 +735,7 @@ const DIRECTION_LABELS: Record<BadgeLocale, DirectionLabels> = {
   },
   tr: {
     title: "Yön",
+    most: "En yaygın",
     same: "Senin yönün",
     other: "Yeni yön",
     why: (s, u) => `Alanların ${s} böyle${u ? ` · normalde ${u}` : ""}`,
@@ -729,6 +743,7 @@ const DIRECTION_LABELS: Record<BadgeLocale, DirectionLabels> = {
   },
   pl: {
     title: "Kierunek",
+    most: "Najczęściej",
     same: "Twój kierunek",
     other: "Nowy kierunek",
     why: (s, u) => `${s} z nim gra tak${u ? ` · zwykle ${u}` : ""}`,

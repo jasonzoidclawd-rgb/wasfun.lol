@@ -10,7 +10,7 @@ import zhCN from "../../../messages/zh-CN.json";
 import ja from "../../../messages/ja.json";
 import ko from "../../../messages/ko.json";
 import { computeOverlayBuilds, OVERLAY_LOCALES, type OverlayBuildLabels, type OverlayBuilds } from "./overlay-builds";
-import { computeOverlayRoutes, loadRouteLine, type RouteLine } from "./overlay-routes";
+import { computeMostBuilt, computeOverlayRoutes, loadRouteLine, type RouteLine } from "./overlay-routes";
 import { championChanges, type ChampionChanges, type OverlayChanges } from "./overlay-changes";
 import { loadBuildFeed } from "@/lib/data/build-feed";
 import { checkRateLimit, clientAddress } from "./rate-limit";
@@ -332,9 +332,10 @@ export function handleChampionRates(request: Request, deps: ChampionRatesDeps): 
   const names = deps.buildNames?.();
   const gamePatch = deps.gamePatch?.() ?? null;
   const feedBuilds = feed.champions[champion]?.builds;
+  const routeLine = deps.routes?.(champion);
   const routes = names
     ? computeOverlayRoutes(
-        deps.routes?.(champion),
+        routeLine,
         gamePatch,
         OVERLAY_LOCALES,
         names.items,
@@ -351,6 +352,7 @@ export function handleChampionRates(request: Request, deps: ChampionRatesDeps): 
         RATES_MIN_GAMES,
         (augmentId) => catalog.find((row) => row.augmentId === augmentId)?.slug,
         routes,
+        computeMostBuilt(routeLine, gamePatch),
       )
     : null;
   const additions = deps.additions?.();

@@ -1,10 +1,19 @@
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { beforeEach, describe, expect, test } from "vitest";
 import { createChampionRatesDeps, handleChampionRates, type ChampionRatesDeps } from "../api/champion-rates";
 import { OVERLAY_LOCALES, type OverlayBuildLabels } from "../api/overlay-builds";
-import { computeOverlayRoutes, loadRouteLine, newestRoutesFile, routeFamily, type RouteLine } from "../api/overlay-routes";
+import {
+  BOUGHT_AS,
+  computeMostBuilt,
+  computeOverlayRoutes,
+  loadRouteLine,
+  newestRoutesFile,
+  routeCore,
+  routeFamily,
+  type RouteLine,
+} from "../api/overlay-routes";
 import type { ItemsFile } from "../items/catalog";
 import { resetRateLimits } from "../api/rate-limit";
 
@@ -82,6 +91,56 @@ describe("computeOverlayRoutes", () => {
   });
 });
 
+describe("computeMostBuilt", () => {
+  // Rows as the routes file writes them: the route each augment leans to (top, by lift) and the runner-up, with games on each.
+  const withRows = (patch = "26.23"): RouteLine => {
+    const made = line(patch);
+    made.routes!.augment_routing = [
+      ...made.routes!.augment_routing!,
+      // Leans to the small route, but most of its games build the main one (Xerath's Infinite Recursion, 26.23).
+      { slug: "lean-minor", route_id: 3, top_route_id: 3, top_route_rows: 15, runner_up_route_id: 1, runner_up_rows: 140, champion_eligible_rows: 190 },
+      // Neither route holds half of its games: no build is "most built".
+      { slug: "split", route_id: null, top_route_id: 2, top_route_rows: 20, runner_up_route_id: 1, runner_up_rows: 18, champion_eligible_rows: 60 },
+      // Exactly half is not most.
+      { slug: "half", route_id: null, top_route_id: 1, top_route_rows: 30, champion_eligible_rows: 60 },
+    ];
+    return made;
+  };
+
+  test("names the route more than half of each augment's games built, its core and the two shares, whether or not the augment leans there", () => {
+    const most = computeMostBuilt(withRows(), "26.23");
+    expect(most["big-shot"]).toEqual({ core: ["3031", "6676", "3036"], pr: 74.9, usual: 44.6 });
+    expect(most.eureka).toEqual({ core: ["6653", "2503", "3089"], pr: 90.5, usual: 38.2 });
+    // No lean, but 50 of its 57 games built route 1 (Jeweled Gauntlet on Xerath: 558 of 692).
+    expect(most.donation).toEqual({ core: ["3031", "6676", "3036"], pr: 87.7, usual: 44.6 });
+    expect(most["lean-minor"]).toEqual({ core: ["3031", "6676", "3036"], pr: 73.7, usual: 44.6 });
+  });
+
+  test("a gap, never a guess: no route with half the games, a route the file does not list, too few rows", () => {
+    const most = computeMostBuilt(withRows(), "26.23");
+    expect(most.split).toBeUndefined();
+    expect(most.half).toBeUndefined();
+    expect(most.ghost).toBeUndefined();
+  });
+
+  test("names an item that upgrades in the inventory as the item bought, which the overlay can name", () => {
+    // Ezreal's main route, 26.23: the file counts Manamune as Muramana (3042), which the shop catalog does not hold.
+    const made = withRows();
+    made.routes!.routes![0].core_items = ["3042", "3078", "3161"];
+    expect(computeMostBuilt(made, "26.23").donation?.core).toEqual(["3004", "3078", "3161"]);
+    expect(routeCore(["3042", "3004", "3078", 7, "x"])).toEqual(["3004", "3078"]);
+  });
+
+  test("works for a champion with a single route, and only for the game's patch", () => {
+    const single = withRows();
+    single.routes!.routes = single.routes!.routes!.slice(0, 1);
+    expect(Object.keys(computeMostBuilt(single, "26.23")).sort()).toEqual(["big-shot", "donation", "lean-minor"]);
+    expect(computeMostBuilt(withRows("26.22"), "26.23")).toEqual({});
+    expect(computeMostBuilt(withRows(), null)).toEqual({});
+    expect(computeMostBuilt(null, "26.23")).toEqual({});
+  });
+});
+
 describe("routeFamily", () => {
   const categoriesOf = (id: string) => (names.get(id)?.categories as string[] | undefined) ?? [];
 
@@ -142,6 +201,14 @@ describe("handleChampionRates with routes", () => {
     for (const id of ["3031", "6676", "3036", "6694"]) expect(body.builds.items[id]?.names.en).toBeTruthy();
   });
 
+  test("the builds carry each augment's most built route, the unassigned ones too", async () => {
+    const body = await handleChampionRates(get(), deps()).json();
+    expect(body.builds.mostBuilt.donation).toEqual({ core: ["3031", "6676", "3036"], pr: 87.7, usual: 44.6 });
+    expect(body.builds.mostBuilt["big-shot"]).toEqual({ core: ["3031", "6676", "3036"], pr: 74.9, usual: 44.6 });
+    const other = await handleChampionRates(get(), deps({ gamePatch: () => "26.24" })).json();
+    expect(other.builds.mostBuilt).toEqual({});
+  });
+
   test("no routes while the routes file is another patch's", async () => {
     const body = await handleChampionRates(get(), deps({ gamePatch: () => "26.24" })).json();
     expect(body.builds.routes).toBeNull();
@@ -156,6 +223,30 @@ describe("the routes file", () => {
     writeFileSync(path.join(dir, "26.23-all.jsonl"), `${JSON.stringify(line())}\nnot json\n`);
     expect(loadRouteLine("missfortune", dir)?.routes?.patch).toBe("26.23");
     expect(loadRouteLine("ahri", dir)).toBeNull();
+  });
+
+  test("BOUGHT_AS holds exactly routes.sql's upgraded items the shop catalog lacks, and every real core item can be named", () => {
+    const root = process.cwd();
+    const sql = readFileSync(path.join(root, "scripts", "telemetry", "routes", "routes.sql"), "utf-8");
+    const items = JSON.parse(readFileSync(path.join(root, "public", "data", "items.json"), "utf-8")) as ItemsFile;
+    const catalog = new Set([...items.items, ...items.mayhemExclusive].map((it) => String(it.id)));
+    const expected: Record<string, string> = {};
+    for (const [, id, counted] of sql.matchAll(/\('(\d+)', '(?:[^']|'')*', true, '(\d+)'\)/g)) {
+      if (id !== counted && !catalog.has(counted) && catalog.has(id)) expected[counted] = id;
+    }
+    expect(Object.keys(expected).length).toBeGreaterThan(0);
+    expect(BOUGHT_AS).toEqual(expected);
+    // The class swept: no core item of any champion's real routes is left without a catalog row (and so a name).
+    const dir = path.join(root, "data", "internal", "routes");
+    const file = newestRoutesFile(readdirSync(dir));
+    if (!file) return;
+    const unnamed = new Set<string>();
+    for (const text of readFileSync(path.join(dir, file), "utf-8").split("\n")) {
+      if (!text.trim()) continue;
+      const real = JSON.parse(text) as RouteLine;
+      for (const r of real.routes?.routes ?? []) for (const id of routeCore(r.core_items)) if (!catalog.has(id)) unnamed.add(id);
+    }
+    expect([...unnamed]).toEqual([]);
   });
 
   test("Miss Fortune's real routes read as crit, AP and lethality, in every overlay language", async () => {

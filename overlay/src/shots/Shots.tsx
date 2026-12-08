@@ -26,6 +26,8 @@ import "./shots.css";
  * ?scene=directions  Gangplank's prismatic screen of 2026-12-07: two cards with a play direction, one naming items
  * ?scene=rerollline  Gangplank's earlier screen: the middle card with the reroll line, its neighbours without
  * ?scene=pending  the directions screen with the middle card still being read
+ * ?scene=xerath   Xerath's prismatic screen of 2026-12-08: two cards leaning to a small route, one that leans
+ *                 nowhere and shows what most of its games built
  * &down=1       any scene above with the note that live rates could not be fetched
  * &cards=4      any scene above with a four-card offer (the first card repeated as the fourth)
  */
@@ -123,8 +125,49 @@ type GpCard = {
   direction?: BadgeDirection | null;
   items?: string[] | null;
 };
+// Xerath, 2026-12-08 (Jason's in-game screenshot; shares from data/internal/routes/26.23-all.jsonl): Infinite
+// Recursion and Spell Split lean to the Blackfire route, Jeweled Gauntlet leans nowhere and showed nothing.
+const XERATH_TEXT: Record<string, { route: string; blackfire: string[]; main: string[]; partners: string[] }> = {
+  "zh-TW": {
+    route: "法術・黑焰火炬",
+    blackfire: ["黑焰火炬", "黎安卓的折磨"],
+    main: ["盧登回音", "黯影之炎", "死亡之帽"],
+    partners: ["蜜蜂來襲！！！", "魔法導彈"],
+  },
+  en: {
+    route: "AP・Blackfire Torch",
+    blackfire: ["Blackfire Torch", "Liandry's Torment"],
+    main: ["Luden's Echo", "Shadowflame", "Rabadon's Deathcap"],
+    partners: ["BEES!!!", "Magic Missile"],
+  },
+};
+const xerathScene = (): GpCard[] => {
+  const text = XERATH_TEXT[navigator.language] ?? XERATH_TEXT.en;
+  const named = (names: string[], from: number) => names.map((name, i) => ({ id: String(from + i), name, icon: null }));
+  const lean = (share: number): BadgeDirection => ({
+    key: "route:2",
+    name: text.route,
+    same: null,
+    share,
+    usual: 7.2,
+    ordered: false,
+    core: named(text.blackfire, 2503),
+    partners: text.partners,
+  });
+  return [
+    { tier: "S", rate: plain(49.6, 4.8, 0, 0), reroll: { up: 0, poolSize: 30, best: 0 }, direction: lean(9.9) },
+    { tier: "B", rate: plain(44.7, 0.6, 0, 0), direction: lean(9.1) },
+    {
+      tier: "A",
+      rate: plain(48.1, 4.1, 0, 0),
+      direction: { key: "most", name: "", same: null, share: 80.6, usual: 77.4, ordered: false, core: named(text.main, 6655), partners: [], most: true },
+    },
+  ];
+};
 const gpScene = (scene: string): GpCard[] =>
-  scene === "pending"
+  scene === "xerath"
+    ? xerathScene()
+    : scene === "pending"
     ? [
         {
           tier: "A",
@@ -247,7 +290,7 @@ export function Shots() {
   // Live rates that could not be fetched: the note, and grades without rates (as Overlay.tsx has them then).
   const down = new URLSearchParams(location.search).get("down") === "1";
   const note = down && <RatesNote error="Rates request failed: HTTP 429" />;
-  if (scene === "directions" || scene === "rerollline" || scene === "pending") {
+  if (scene === "directions" || scene === "rerollline" || scene === "pending" || scene === "xerath") {
     return (
       <div className="shot-stage" style={{ width: W, height: H }} data-ready="">
         {anchors.map((a, i) => (

@@ -58,6 +58,11 @@ export interface BuildRoutes {
   /** By augment slug: the route its games lean to and the percent of its games that went that way. */
   augments: Record<string, { route: number; pr: number }>;
 }
+export interface MostBuilt {
+  core: string[];
+  pr: number;
+  usual: number;
+}
 export interface OverlayBuilds {
   families: BuildFamily[];
   /** Best against its slot first; empty from older answers. */
@@ -73,6 +78,14 @@ export interface OverlayBuilds {
    * them instead of `augments`. Null otherwise and from older answers.
    */
   routes: BuildRoutes | null;
+  /**
+   * By augment slug: the route more than half of the games holding it built,
+   * whether or not it leans there (the site's overlay-routes.ts
+   * computeMostBuilt): its core, most held first, the percent of the
+   * augment's games on it and the route's percent of all the champion's
+   * games. Empty from older answers.
+   */
+  mostBuilt: Record<string, MostBuilt>;
   /** Item id ("0" = no boots) to its names, cost and ids. */
   items: Record<string, BuildItem>;
 }
@@ -158,6 +171,19 @@ export function parseRoutes(value: unknown): BuildRoutes | null {
   return { patch: value.patch, list, augments };
 }
 
+/** Each augment's most built route from the site's answer, keeping well-formed entries. */
+export function parseMostBuilt(value: unknown): Record<string, MostBuilt> {
+  const out: Record<string, MostBuilt> = {};
+  if (!isObject(value)) return out;
+  for (const [slug, entry] of Object.entries(value)) {
+    if (!/^[a-z0-9-]{1,80}$/.test(slug) || !isObject(entry) || !Array.isArray(entry.core)) continue;
+    const core = entry.core.filter(isId);
+    if (core.length < 2 || !isNumber(entry.pr) || !isNumber(entry.usual)) continue;
+    out[slug] = { core, pr: entry.pr, usual: entry.usual };
+  }
+  return out;
+}
+
 /** The builds from the site's answer, keeping well-formed rows; null when there are none. */
 export function parseBuilds(value: unknown): OverlayBuilds | null {
   if (!isObject(value) || !Array.isArray(value.families) || !isObject(value.items)) return null;
@@ -187,5 +213,5 @@ export function parseBuilds(value: unknown): OverlayBuilds | null {
           : [],
       )
     : [];
-  return { families, pool, augments, routes: parseRoutes(value.routes), items };
+  return { families, pool, augments, routes: parseRoutes(value.routes), mostBuilt: parseMostBuilt(value.mostBuilt), items };
 }

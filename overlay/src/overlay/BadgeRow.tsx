@@ -4,8 +4,9 @@ import { MIN_BADGE_WIDTH, type BadgeRow as Row } from "./placement";
 /**
  * How many of a badge's lower lines to fold away so the row fits above the
  * cards: 0 shows everything; 1 drops the other augments of the direction, 2
- * also its core items, 3 also the line with its shares, 4 everything below the
- * grade and rates but the reroll line. The lines least needed to choose go first.
+ * also its core items (a "most built" card's share its first line and stay),
+ * 3 also the line with its shares, 4 everything below the grade and rates but
+ * the reroll line. The lines least needed to choose go first.
  */
 export const MAX_FOLD = 4;
 

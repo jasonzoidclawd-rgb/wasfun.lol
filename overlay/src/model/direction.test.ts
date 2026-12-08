@@ -136,3 +136,61 @@ describe("directions from the champion's play routes", () => {
     expect(cardDirection(routed, "big-shot", null, "en-US", rates)?.partners).toEqual(["soul-siphon", "lil-extra-help"]);
   });
 });
+
+describe("what most of a card's games built, for a card with no direction", () => {
+  // Xerath 26.23 in shape: Jeweled Gauntlet leans nowhere, but 558 of its 692 games built the main route.
+  const most = { core: ["6655", "4645", "3089"], pr: 80.6, usual: 77.4 };
+  const xerath = parseBuilds({
+    families: [family("ap", { en: "AP", "zh-TW": "法術" }, 85)],
+    augments: { "only-aramkit": family("ap", { en: "AP" }, 60) },
+    routes: {
+      patch: "26.23",
+      list: [
+        { id: 1, key: "ap", names: { en: "AP", "zh-TW": "法術・盧登的回音" }, pr: 77.4, core: ["6655", "4645", "3089"] },
+        { id: 2, key: "ap", names: { en: "AP", "zh-TW": "法術・黑焰火炬" }, pr: 7.2, core: ["2503", "6653"] },
+      ],
+      augments: { "infinite-recursion": { route: 2, pr: 9.9 } },
+    },
+    mostBuilt: {
+      "jeweled-gauntlet": most,
+      "only-aramkit": most,
+      "infinite-recursion": { core: ["6655", "4645", "3089"], pr: 73.6, usual: 77.4 },
+      // Malformed entries are dropped.
+      broken: { core: ["6655"], pr: 50, usual: 40 },
+      "no-share": { core: ["6655", "4645"], usual: 40 },
+    },
+    items: {},
+  }) as OverlayBuilds;
+
+  it("shows the route most of its games built, with both shares, marked as no lean, with no mark and no partners", () => {
+    expect(cardDirection(xerath, "jeweled-gauntlet", "route:1", "zh-TW", { "only-aramkit": 9 })).toEqual({
+      key: "most",
+      name: "",
+      same: null,
+      share: 80.6,
+      usual: 77.4,
+      core: ["6655", "4645", "3089"],
+      ordered: false,
+      partners: [],
+      most: true,
+    });
+  });
+
+  it("never stands in for a direction: a card that leans keeps its direction", () => {
+    expect(cardDirection(xerath, "infinite-recursion", null, "zh-TW")).toMatchObject({ key: "route:2", share: 9.9 });
+    expect(cardDirection(xerath, "infinite-recursion", null, "zh-TW")?.most).toBeUndefined();
+  });
+
+  it("fills in for a card without an ARAMKit build too, on a champion without routes", () => {
+    const plain = parseBuilds({ families: [family("ap", { en: "AP" }, 85)], mostBuilt: { "jeweled-gauntlet": most }, items: {} }) as OverlayBuilds;
+    expect(cardDirection(plain, "jeweled-gauntlet", null, "zh-TW")?.most).toBe(true);
+  });
+
+  it("is a gap when no route holds most of the card's games, and never counts as the direction the player is on", () => {
+    expect(cardDirection(xerath, "no-games", null, "zh-TW")).toBeNull();
+    expect(xerath.mostBuilt.broken).toBeUndefined();
+    expect(xerath.mostBuilt["no-share"]).toBeUndefined();
+    expect(heldDirection(xerath, ["jeweled-gauntlet"])).toBeNull();
+    expect(builds.mostBuilt).toEqual({});
+  });
+});
