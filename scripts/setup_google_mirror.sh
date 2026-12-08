@@ -25,29 +25,35 @@ command -v gcloud >/dev/null || brew install --cask google-cloud-sdk
 command -v gcloud >/dev/null || export PATH="$(brew --prefix)/share/google-cloud-sdk/bin:$PATH"
 
 say "2/5 Google Cloud (sign in with the Google AI Pro account)"
-gcloud auth login --brief
-PROJECT=${BQ_MIRROR_PROJECT_ID:-wasfun-mirror-$(openssl rand -hex 3)}
-gcloud projects describe "$PROJECT" >/dev/null 2>&1 || gcloud projects create "$PROJECT" --name="wasfun mirror"
-accounts=$(gcloud billing accounts list --filter=open=true --format='value(name)')
-if [ "$(printf '%s\n' "$accounts" | grep -c .)" -ne 1 ]; then
-  echo "Billing accounts found:"; gcloud billing accounts list
-  read -r -p "Billing account id to use (the AI Pro / Developer Program credits one): " accounts
+has_secret() { gh secret list -R "$REPO" --json name --jq '.[].name' | grep -qx "$1"; }
+if has_secret BQ_MIRROR_SA_JSON && has_secret BQ_MIRROR_PROJECT_ID; then
+  echo "BigQuery secrets already set - skipping (a re-run would only add another key)."
+else
+  gcloud auth login --brief
+  PROJECT=${BQ_MIRROR_PROJECT_ID:-wasfun-mirror-$(openssl rand -hex 3)}
+  gcloud projects describe "$PROJECT" >/dev/null 2>&1 || gcloud projects create "$PROJECT" --name="wasfun mirror"
+  accounts=$(gcloud billing accounts list --filter=open=true --format='value(name)')
+  if [ "$(printf '%s\n' "$accounts" | grep -c .)" -ne 1 ]; then
+    echo "Billing accounts found:"; gcloud billing accounts list
+    read -r -p "Billing account id to use (the AI Pro / Developer Program credits one): " accounts
+  fi
+  gcloud billing projects link "$PROJECT" --billing-account="${accounts##*/}"
+  gcloud services enable bigquery.googleapis.com --project "$PROJECT"
+  email="$SA@$PROJECT.iam.gserviceaccount.com"
+  gcloud iam service-accounts describe "$email" --project "$PROJECT" >/dev/null 2>&1 \
+    || gcloud iam service-accounts create "$SA" --project "$PROJECT" --display-name="wasfun BigQuery mirror"
+  for role in roles/bigquery.dataEditor roles/bigquery.jobUser; do
+    gcloud projects add-iam-policy-binding "$PROJECT" --member="serviceAccount:$email" --role="$role" --condition=None >/dev/null
+  done
+  key=$(mktemp); trap 'rm -f "$key"' EXIT
+  gcloud iam service-accounts keys create "$key" --iam-account="$email" --project "$PROJECT"
+  gh secret set BQ_MIRROR_SA_JSON -R "$REPO" < "$key"
+  gh secret set BQ_MIRROR_PROJECT_ID -R "$REPO" -b "$PROJECT"
 fi
-gcloud billing projects link "$PROJECT" --billing-account="${accounts##*/}"
-gcloud services enable bigquery.googleapis.com --project "$PROJECT"
-email="$SA@$PROJECT.iam.gserviceaccount.com"
-gcloud iam service-accounts describe "$email" --project "$PROJECT" >/dev/null 2>&1 \
-  || gcloud iam service-accounts create "$SA" --project "$PROJECT" --display-name="wasfun BigQuery mirror"
-for role in roles/bigquery.dataEditor roles/bigquery.jobUser; do
-  gcloud projects add-iam-policy-binding "$PROJECT" --member="serviceAccount:$email" --role="$role" --condition=None >/dev/null
-done
-key=$(mktemp); trap 'rm -f "$key"' EXIT
-gcloud iam service-accounts keys create "$key" --iam-account="$email" --project "$PROJECT"
-gh secret set BQ_MIRROR_SA_JSON -R "$REPO" < "$key"
-gh secret set BQ_MIRROR_PROJECT_ID -R "$REPO" -b "$PROJECT"
 
 say "3/5 Google Drive for backups (sign in with the same account)"
-rclone config show wasfun-drive >/dev/null 2>&1 || rclone config create wasfun-drive drive scope=drive.file
+# `rclone config show` exits 0 even for a missing remote (2026-12-08), so ask listremotes.
+rclone listremotes | grep -qx "wasfun-drive:" || rclone config create wasfun-drive drive scope=drive.file
 rclone mkdir wasfun-drive:wasfun-backups/supabase
 rclone config show wasfun-drive | gh secret set RCLONE_CONF -R "$REPO"
 
