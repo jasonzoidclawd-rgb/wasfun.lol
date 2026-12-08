@@ -90,6 +90,9 @@ export const copy = {
   recentSessions: "Latest 24h sessions",
   latestSearch: (day: string, provisional: boolean) => `Google clicks · ${day}${provisional ? " (preliminary)" : ""}`,
   activityChecked: (date: string) => `Account and overlay counts checked ${date} Taipei · refreshes every 2 minutes`,
+  heavyChecked: (date: string, bigquery: boolean) => bigquery
+    ? `Upload, game and grade counts: hourly BigQuery copy of Supabase, as of ${date} Taipei`
+    : `Upload, game and grade counts: read from Supabase ${date} Taipei and reused for up to 10 minutes (no fresh BigQuery copy)`,
   billingRecordsMissing: "Billing records unavailable",
   subscriptions: "Active Stripe subscriptions",
   checkout: "Checkout",

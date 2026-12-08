@@ -1,5 +1,11 @@
-/** Owner-only server reads. Only aggregate counts leave this module. */
-export async function readLiveActivity(now = new Date()) {
+import { readOverlayStore, type OverlayStore, type StoreActivity } from "./overlay-store";
+
+/**
+ * Owner-only server reads. Only aggregate counts leave this module. The upload and grade counts scan
+ * ingested_games, telemetry_batches and telemetry_round_choices; pass `heavy` (the BigQuery copy's or a
+ * cached reading) to skip those scans, which used up Supabase's Disk IO budget on 2026-12-08.
+ */
+export async function readLiveActivity(now = new Date(), heavy: StoreActivity | null = null) {
   const at = now.toISOString();
   const day = 86_400_000;
   const weekStart = new Date(now.getTime() - 7 * day).toISOString();
@@ -119,19 +125,44 @@ export async function readLiveActivity(now = new Date()) {
   newAnonymousParams.set("kind", "eq.anonymous");
   const newLinkedParams = windowParams("linked_at", dayStart);
   newLinkedParams.set("kind", "neq.anonymous");
+  const given = heavy ? Promise.resolve(heavy) : null;
   const [accounts, anonymous, linked, newAnonymous, newLinked, games24h, games7d, uploads, grades] = await Promise.all([
     countAccounts(),
     count("devices", new URLSearchParams({ kind: "eq.anonymous" })).catch(() => null),
     count("devices", new URLSearchParams({ kind: "neq.anonymous" })).catch(() => null),
     count("devices", newAnonymousParams).catch(() => null),
     count("devices", newLinkedParams).catch(() => null),
-    count("ingested_games", windowParams("ingested_at", dayStart)).catch(() => null),
-    count("ingested_games", windowParams("ingested_at", weekStart)).catch(() => null),
-    countUploaders().catch(() => null),
-    countGrades().catch(() => null),
+    given ? given.then((h) => h.games24h) : count("ingested_games", windowParams("ingested_at", dayStart)).catch(() => null),
+    given ? given.then((h) => h.games7d) : count("ingested_games", windowParams("ingested_at", weekStart)).catch(() => null),
+    given ?? countUploaders().catch(() => null),
+    given ?? countGrades().catch(() => null),
   ]);
   return { at, ...accounts, anonymous, linked, newAnonymous, newLinked, games24h, games7d,
     uploaders: uploads?.uploaders ?? null, uploaders24h: uploads?.uploaders24h ?? null,
     gradedGames: grades?.gradedGames ?? null, gradedDevices: grades?.gradedDevices ?? null,
     repeatDevices: grades?.repeatDevices ?? null };
 }
+
+export type ActivitySource = { heavyAt: string; heavySource: "bigquery" | "supabase" };
+const HEAVY_KEYS = ["games24h", "games7d", "uploaders", "uploaders24h", "gradedGames", "gradedDevices", "repeatDevices"] as const;
+
+/**
+ * The page's activity counts: accounts and device totals read live (cheap), upload and grade counts from the
+ * fresh BigQuery copy, else from a live reading reused for up to 10 minutes. `heavyAt` says when those were read.
+ */
+export function activityLoader(read: typeof readLiveActivity = readLiveActivity, { freshMs = 10 * 60_000 } = {}) {
+  let kept: { value: StoreActivity; at: string } | null = null;
+  return async function load(now = new Date(), store: (now: Date) => Promise<OverlayStore | null> = readOverlayStore) {
+    const copy = await store(now);
+    if (copy) return { ...(await read(now, copy.activity)), heavyAt: copy.at, heavySource: "bigquery" as const };
+    if (kept && now.getTime() - Date.parse(kept.at) < freshMs) {
+      return { ...(await read(now, kept.value)), heavyAt: kept.at, heavySource: "supabase" as const };
+    }
+    const live = await read(now);
+    const value = Object.fromEntries(HEAVY_KEYS.map((key) => [key, live[key]])) as StoreActivity;
+    if (HEAVY_KEYS.every((key) => value[key] !== null)) kept = { value, at: live.at };
+    return { ...live, heavyAt: live.at, heavySource: "supabase" as const };
+  };
+}
+
+export const loadActivity = activityLoader();

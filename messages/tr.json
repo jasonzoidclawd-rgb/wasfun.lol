@@ -1307,7 +1307,7 @@
     "s5Title": "Veri saklama",
     "s5Body": "Toplayıcıdan gelen ham yüklemeler 30 gün sonra silinir; uzun vadede yalnızca kimliksizleştirilmiş toplu veriler saklanır. Hesap verilerinin silinmesini istediğin zaman talep edebilirsin.",
     "s6Title": "Kimlerle paylaşıyoruz",
-    "s6Body": "Hizmet sağlayıcı olarak Google'ı (giriş, reklamlar ve Google Analytics ile kullanım analizi), Microsoft'u (Clarity ile kullanım analizi), Supabase'i (kimlik doğrulama ve depolama) ve Stripe'ı (abone olan üyeler için ödemeler) kullanırız. Kart bilgileri Stripe'a gider ve asla sunucularımıza ulaşmaz; yalnızca Stripe müşteri ve abonelik kimliklerini ve bunların durumunu saklarız. Kişisel verilerini satmayız.",
+    "s6Body": "Hizmet sağlayıcı olarak Google'ı (giriş, reklamlar ve Google Analytics ile kullanım analizi), Microsoft'u (Clarity ile kullanım analizi), Supabase'i (kimlik doğrulama ve depolama) ve Stripe'ı (abone olan üyeler için ödemeler) kullanırız. Kart bilgileri Stripe'a gider ve asla sunucularımıza ulaşmaz; yalnızca Stripe müşteri ve abonelik kimliklerini ve bunların durumunu saklarız. Kişisel verilerini satmayız. Ayrıca overlay'in yüklediği anonim maç verilerinin bir kopyasını Google Cloud'da (BigQuery), veritabanımızın şifreli bir yedeğini ise Google Drive'da saklıyoruz.",
     "s7Title": "Seçeneklerin",
     "s7Body": "Reklam tercihlerinizi Google'ın izin mesajında (AEA, Birleşik Krallık ve İsviçre) veya Google Reklam Merkezim'de (myadcenter.google.com) değiştirebilir ya da verilerinize erişmek veya silmek için bize ulaşabilirsiniz.",
     "s8Title": "İletişim",

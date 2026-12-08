@@ -1307,7 +1307,7 @@
     "s5Title": "Retenção de dados",
     "s5Body": "Os envios brutos do coletor são excluídos após 30 dias; só agregados sem identificação são mantidos a longo prazo. Você pode pedir a exclusão dos dados da sua conta a qualquer momento.",
     "s6Title": "Com quem compartilhamos",
-    "s6Body": "Usamos o Google (login, anúncios e análise de uso com o Google Analytics), a Microsoft (análise de uso com o Clarity), o Supabase (autenticação e armazenamento) e a Stripe (pagamentos, para assinantes pagos) como prestadores de serviço. Os dados do cartão vão para a Stripe e nunca chegam aos nossos servidores; armazenamos só os IDs de cliente e de assinatura da Stripe e o status deles. Não vendemos seus dados pessoais.",
+    "s6Body": "Usamos o Google (login, anúncios e análise de uso com o Google Analytics), a Microsoft (análise de uso com o Clarity), o Supabase (autenticação e armazenamento) e a Stripe (pagamentos, para assinantes pagos) como prestadores de serviço. Os dados do cartão vão para a Stripe e nunca chegam aos nossos servidores; armazenamos só os IDs de cliente e de assinatura da Stripe e o status deles. Não vendemos seus dados pessoais. Também mantemos uma cópia dos dados anônimos de partidas enviados pelo overlay no Google Cloud (BigQuery) e um backup criptografado do nosso banco de dados no Google Drive.",
     "s7Title": "Suas escolhas",
     "s7Body": "Altere suas escolhas de anúncios na mensagem de consentimento do Google (EEE, Reino Unido e Suíça) ou na Minha Central de Anúncios do Google (myadcenter.google.com), ou fale conosco para acessar ou excluir seus dados.",
     "s8Title": "Contato",

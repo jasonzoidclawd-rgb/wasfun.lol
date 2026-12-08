@@ -24,8 +24,9 @@ export function OverlayDataSection({ data }: { data: OverlayData }) {
   return <details className={styles.releaseDetails}>
     <summary>What the overlay has collected (match store)</summary>
     <p className={styles.note}>
-      Live counts from Supabase telemetry_matches, telemetry_participants, telemetry_round_choices, telemetry_batches and devices,
-      {connected ? ` read ${timestamp.format(new Date(data.at))} (Taipei) and reused for up to 10 minutes`
+      {data.source === "bigquery" ? "Counts from the hourly BigQuery copy of" : "Live counts from"} Supabase telemetry_matches, telemetry_participants, telemetry_round_choices, telemetry_batches and devices,
+      {connected ? data.source === "bigquery" ? ` copied and counted ${timestamp.format(new Date(data.at))} (Taipei)`
+        : ` read ${timestamp.format(new Date(data.at))} (Taipei) and reused for up to 10 minutes`
         : data.status === "counting" ? ": still counting (it takes about 15 seconds); refresh in a minute"
           : " not read: Supabase is not configured on this server or did not answer"}.
       Each number is an exact row count; a dash means it could not be read, never a zero. Win rates are not shown here.

@@ -23,8 +23,8 @@ export const CONTACT_EMAIL =
  * reviews and revises the legal copy. ISO date, rendered per-locale.
  */
 export const LEGAL_LAST_UPDATED = "2026-11-10";
-/** The privacy page changed after the terms did (Google Analytics added). */
-export const PRIVACY_LAST_UPDATED = "2026-11-30";
+/** The privacy page changed after the terms did (Google Analytics added; 2026-12-08 Google Cloud copy and Drive backup). */
+export const PRIVACY_LAST_UPDATED = "2026-12-08";
 
 import { routing, type Locale } from "@/i18n/routing";
 

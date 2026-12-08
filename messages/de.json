@@ -1307,7 +1307,7 @@
     "s5Title": "Speicherdauer",
     "s5Body": "Rohe Collector-Uploads werden nach 30 Tagen gelöscht; langfristig bleiben nur anonymisierte Aggregate gespeichert. Du kannst jederzeit die Löschung deiner Kontodaten beantragen.",
     "s6Title": "Mit wem wir Daten teilen",
-    "s6Body": "Wir nutzen Google (Anmeldung, Werbung und Nutzungsanalyse mit Google Analytics), Microsoft (Nutzungsanalyse mit Clarity), Supabase (Authentifizierung und Speicherung) und Stripe (Zahlungen, für Mitglieder mit Abonnement) als Dienstleister. Kartendaten gehen an Stripe und erreichen nie unsere Server; wir speichern nur die Kunden- und Abonnement-IDs von Stripe und deren Status. Wir verkaufen deine personenbezogenen Daten nicht.",
+    "s6Body": "Wir nutzen Google (Anmeldung, Werbung und Nutzungsanalyse mit Google Analytics), Microsoft (Nutzungsanalyse mit Clarity), Supabase (Authentifizierung und Speicherung) und Stripe (Zahlungen, für Mitglieder mit Abonnement) als Dienstleister. Kartendaten gehen an Stripe und erreichen nie unsere Server; wir speichern nur die Kunden- und Abonnement-IDs von Stripe und deren Status. Wir verkaufen deine personenbezogenen Daten nicht. Außerdem speichern wir eine Kopie der anonymen Matchdaten, die das Overlay hochlädt, in Google Cloud (BigQuery) und eine verschlüsselte Sicherung unserer Datenbank in Google Drive.",
     "s7Title": "Deine Wahlmöglichkeiten",
     "s7Body": "Ändere deine Anzeigeneinstellungen in Googles Einwilligungsmeldung (EWR, Vereinigtes Königreich und Schweiz) oder in Googles „Mein Werbecenter“ (myadcenter.google.com), oder kontaktiere uns, um deine Daten einzusehen oder zu löschen.",
     "s8Title": "Kontakt",

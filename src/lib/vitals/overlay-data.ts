@@ -9,6 +9,8 @@
  * cached reading (loadOverlayData) instead of rescanning every refresh.
  */
 
+import { readOverlayStore, type OverlayStore } from "./overlay-store";
+
 /** Participant columns the page reports a fill count for, with the PostgREST filter that means "has a value". */
 export const PARTICIPANT_FIELDS = [
   { column: "champion_slug", label: "Champion", filter: "not.is.null" },
@@ -30,6 +32,8 @@ export type Count = number | null;
 export type OverlayData = {
   status: "ok" | "not-connected" | "counting";
   at: string;
+  /** Where the counts came from: the hourly BigQuery copy (overlay-store.ts) or a live Supabase reading. */
+  source?: "bigquery" | "supabase";
   games: Count;
   bySource: { ownedHistory: Count; snowball: Count };
   screenGames: Count;
@@ -268,4 +272,11 @@ export function overlayDataCache(read: (now: Date) => Promise<OverlayData> = rea
   };
 }
 
-export const loadOverlayData = overlayDataCache();
+const liveOverlayData = overlayDataCache();
+
+/** The BigQuery copy's counts while that file is fresh; otherwise the cached live Supabase reading. */
+export async function loadOverlayData(now = new Date(), store: (now: Date) => Promise<OverlayStore | null> = readOverlayStore): Promise<OverlayData> {
+  const copy = await store(now);
+  if (copy) return { ...copy.overlay, status: "ok", at: copy.at, source: "bigquery" };
+  return liveOverlayData(now);
+}

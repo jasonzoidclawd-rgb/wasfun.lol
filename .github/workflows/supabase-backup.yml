@@ -1,0 +1,47 @@
+name: Supabase backup to Drive
+
+# Owner decision 2026-12-08 (card "重查詢搬 BigQuery + 備份到 Drive"): an encrypted pg_dump of Supabase to the
+# owner's Google Drive (AI Pro storage) every night at 04:17 Taipei, kept 30 days. scripts/backup_supabase_drive.sh
+# (what is dumped, the Sunday-only rows of telemetry_participants, restore steps). Needs SUPABASE_DB_URL,
+# BACKUP_PASSPHRASE and RCLONE_CONF; without them the run is a no-op.
+
+on:
+  schedule:
+    - cron: '17 20 * * *'
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Include telemetry_participants rows (Sundays do anyway)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: [self-hosted, macOS, wasfun-ci]
+    timeout-minutes: 45
+    steps:
+      - name: Undo a sparse checkout left in the shared work folder
+        run: |
+          if [ -d .git ]; then
+            git sparse-checkout disable 2>/dev/null || true
+            git config --unset-all core.sparseCheckout 2>/dev/null || true
+            git config --unset-all core.sparseCheckoutCone 2>/dev/null || true
+            rm -f .git/info/sparse-checkout
+          fi
+
+      - uses: actions/checkout@v4
+
+      - name: Dump, encrypt, upload
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+          BACKUP_FULL: ${{ inputs.full && '1' || '' }}
+        run: bash scripts/backup_supabase_drive.sh

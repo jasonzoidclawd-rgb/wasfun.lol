@@ -7,7 +7,7 @@ import { collectContentDrift } from "./content-drift";
 import { buildSearchLoop } from "./search-loop";
 import { readAugmentsFile } from "@/lib/data/read-public-file";
 import { readFile } from "node:fs/promises";
-import { readLiveActivity } from "./activity";
+import { loadActivity } from "./activity";
 import { loadRevenue } from "./revenue";
 import { loadChannels } from "./channels";
 import { loadOverlayData } from "./overlay-data";
@@ -89,7 +89,7 @@ export async function loadVitals(days: 7 | 30 | 90, country?: string) {
     readPipeline().catch(() => null),
     readFile("public/.well-known/wasfun-release.txt", "utf8").then((value) => value.trim().split("\n")).catch(() => null),
     subscriptions().catch(() => null),
-    readLiveActivity(),
+    loadActivity(),
     loadRevenue(days),
     loadGoogleAnalytics(days, country),
     readCatalogAndDrift().catch(() => null),

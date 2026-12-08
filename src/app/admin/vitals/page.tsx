@@ -333,6 +333,7 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
           <div><dt>{copy.gradedDevices}</dt><dd>{show(activity.gradedDevices)}</dd></div>
           <div><dt>{copy.repeatDevices}</dt><dd>{show(activity.repeatDevices)}</dd></div>
         </dl>
+        <p className={styles.note}>{copy.heavyChecked(timestamp.format(new Date(activity.heavyAt)), activity.heavySource === "bigquery")}</p>
         <OverlayDataSection data={overlayData} />
         <details className={styles.releaseDetails}>
           <summary>{copy.downloadsTrend}</summary>

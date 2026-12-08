@@ -1239,7 +1239,7 @@
     "s5Title": "資料保留",
     "s5Body": "原始收集器上傳資料於 30 天後刪除；僅長期保留去識別化的彙整資料。你可隨時要求刪除帳號資料。",
     "s6Title": "資料分享對象",
-    "s6Body": "我們使用 Google（登入、廣告與 Google Analytics 使用分析）、Microsoft（Clarity 使用分析）、Supabase（驗證與儲存）與 Stripe（付款，僅限訂閱會員）作為服務供應商。卡片資料直接交由 Stripe，不會經過我們的伺服器；我們僅儲存 Stripe 客戶與訂閱編號及其狀態。我們不會販售你的個人資料。",
+    "s6Body": "我們使用 Google（登入、廣告與 Google Analytics 使用分析）、Microsoft（Clarity 使用分析）、Supabase（驗證與儲存）與 Stripe（付款，僅限訂閱會員）作為服務供應商。卡片資料直接交由 Stripe，不會經過我們的伺服器；我們僅儲存 Stripe 客戶與訂閱編號及其狀態。我們不會販售你的個人資料。我們也將 overlay 上傳的匿名對局資料複製一份存放於 Google Cloud（BigQuery），並將資料庫的加密備份存放於 Google Drive。",
     "s7Title": "你的選擇",
     "s7Body": "可在 Google 的同意訊息（歐洲經濟區、英國與瑞士）或 Google「我的廣告中心」（myadcenter.google.com）變更廣告選擇，或聯絡我們以存取或刪除你的資料。",
     "s8Title": "聯絡方式",
