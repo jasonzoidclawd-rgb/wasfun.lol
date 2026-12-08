@@ -2,7 +2,7 @@
 // The installs globe on /admin/vitals (owner request 2026-12-08: "get the recently built earth view into vitals").
 //
 // Ported from the owner's Claude artifact "Overlay 安裝分佈 3D" (2026-12-08 build): the renderer and HUD below are the
-// Gemini 4 Carbon globe with the fixes made there (land from the precomputed hex grid in land.json, country centres
+// Gemini 4 Carbon globe with the fixes made there (land from the precomputed tile grid in land.json, country centres
 // with no 0,0 default, Apple Metal NaN guards before bloom, the live online and website layers). Kept as plain
 // JavaScript and as close to that build as possible so the two can be compared line by line; only the imports, the
 // data sources (land.json, centroids.json) and the wording about the connector changed. Data never comes from here:
@@ -17,15 +17,22 @@ import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import HEX from "./land.json";
 import CENT from "./centroids.json";
 
-// Land tiles: precomputed from Natural Earth 1:50m land on a row-offset hexagon grid (window.HEX, run-length rows).
+// Land tiles: precomputed from Natural Earth land (land.json, run-length rows; LAND.src says which scale and sampling).
+// Rows are LAND.dy apart in latitude and each row holds round(360 cos(lat) / a) tiles, so every tile covers about the
+// same ground area (true to scale: Taiwan gets as many tiles as its area, not a minimum). LAND.q is each kept tile's
+// land fraction, 0-9, in tile order. LAND_SHAPE picks the tile drawn: "hex", "dot", "square" or "halftone" (dots sized
+// by land fraction).
+const LAND = HEX;
+let LAND_SHAPE = "dot";
 async function buildLandTiles() {
-  const a = HEX.a, dy = a * Math.sqrt(3) / 2, tiles = [];
-  HEX.rows.forEach((runs, r) => {
-    const lat = HEX.lat0 + r * dy, n = Math.max(1, Math.round(360 * Math.cos(lat * Math.PI / 180) / a));
+  const a = LAND.a, dy = LAND.dy || a * Math.sqrt(3) / 2, off = LAND.off !== false, q = LAND.q || "", tiles = [];
+  LAND.rows.forEach((runs, r) => {
+    const lat = LAND.lat0 + r * dy, n = Math.max(1, Math.round(360 * Math.cos(lat * Math.PI / 180) / a));
     for (let k = 0; k < runs.length; k += 2) for (let i = runs[k]; i < runs[k] + runs[k + 1]; i++) {
-      let lon = -180 + (i + (r % 2 ? 0.5 : 0)) * 360 / n;
+      let lon = -180 + (i + (off && r % 2 ? 0.5 : 0)) * 360 / n;
       if (lon > 180) lon -= 360;
-      tiles.push([lat, lon]);
+      const cov = q ? Number(q[tiles.length]) / 9 : 1;
+      tiles.push([lat, lon, cov]);
     }
   });
   return tiles;
@@ -39,6 +46,7 @@ async function buildLandTiles() {
  */
 function carbonEarth(container, earthData, opts) {
   opts = opts || {};
+  if (opts.landShape) LAND_SHAPE = opts.landShape;
   const skipIntro = !!opts.skipIntro;
   if (!container) {
     throw new Error("earth() requires a valid container element.");
@@ -681,30 +689,30 @@ function carbonEarth(container, earthData, opts) {
   }
 
   // Helper: create extruded 3D pointy-top hexagonal prism geometry (no bottom cap needed)
-  function createHexPrismGeometry(radius, includeSkirt) {
+  function createHexPrismGeometry(radius, includeSkirt, sides = 6, startDeg = 30) {
     const positions = [];
     const normals = [];
-    const edgeFactors = []; // 0 at centre, 1 at hex perimeter rim
+    const edgeFactors = []; // 0 at centre, 1 at the tile's perimeter rim
 
     const verts = [];
-    for (let i = 0; i < 6; i++) {
-      const ang = (30 + i * 60) * DEG2RAD;
+    for (let i = 0; i < sides; i++) {
+      const ang = (startDeg + i * 360 / sides) * DEG2RAD;
       verts.push([radius * Math.cos(ang), radius * Math.sin(ang)]);
     }
 
     // Top cap (z = 1.0)
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < sides; i++) {
       const v0 = verts[i];
-      const v1 = verts[(i + 1) % 6];
+      const v1 = verts[(i + 1) % sides];
       positions.push(0, 0, 1, v0[0], v0[1], 1, v1[0], v1[1], 1);
       normals.push(0, 0, 1, 0, 0, 1, 0, 0, 1);
       edgeFactors.push(0, 1, 1);
     }
 
     if (includeSkirt) {
-      for (let i = 0; i < 6; i++) {
+      for (let i = 0; i < sides; i++) {
         const v0 = verts[i];
-        const v1 = verts[(i + 1) % 6];
+        const v1 = verts[(i + 1) % sides];
         const nx = (v0[1] - v1[1]);
         const ny = -(v0[0] - v1[0]);
         const nLen = Math.hypot(nx, ny) || 1;
@@ -752,11 +760,20 @@ function carbonEarth(container, earthData, opts) {
     if (disposed || !Array.isArray(tileCoords) || tileCoords.length === 0) return;
 
     const count = tileCoords.length;
-    const hexRadius = 0.00915;
-    const hexGeo = trackGeo(createHexPrismGeometry(hexRadius, !isLightMode()));
+    // Tile size follows the grid spacing (the 1.1-degree hex build used 0.00915 = 0.477 a in radians).
+    const spacing = LAND.a * DEG2RAD;
+    const shape = LAND_SHAPE;
+    const halftone = shape === "halftone";
+    const hexGeo = trackGeo(
+      shape === "hex" ? createHexPrismGeometry(0.477 * spacing, !isLightMode(), 6, 30)
+        : shape === "square" ? createHexPrismGeometry(0.6 * spacing, !isLightMode(), 4, 45)
+          : createHexPrismGeometry(0.43 * spacing, !isLightMode(), 12, 0)
+    );
+    // Interior tiles have 6 neighbours on the hex grid and 8 (incl. diagonals) on the square grid.
+    const fullNeighbours = LAND.off === false ? 8 : 6;
 
-    // Fast spatial hash solely on [lat, lon] to detect coastal/island tiles (neighbors < 6)
-    const cellDeg = 1.6;
+    // Fast spatial hash solely on [lat, lon] to detect coastal/island tiles (fewer neighbours than an interior tile)
+    const cellDeg = 1.46 * LAND.a;
     const gridCols = Math.ceil(360 / cellDeg);
     const gridMap = new Map();
     for (let i = 0; i < count; i++) {
@@ -920,7 +937,7 @@ function carbonEarth(container, earthData, opts) {
     landMesh = new THREE.InstancedMesh(hexGeo, tileMat, count);
     landMesh.instanceMatrix.setUsage(THREE.StaticDrawUsage);
 
-    const degDistSqThresh = 1.68 * 1.68;
+    const degDistSqThresh = (1.53 * LAND.a) * (1.53 * LAND.a);
 
     for (let i = 0; i < count; i++) {
       const lat = tileCoords[i][0];
@@ -937,6 +954,12 @@ function carbonEarth(container, earthData, opts) {
       }
       north.crossVectors(normal, east).normalize();
 
+      if (halftone) {
+        // Halftone: the dot's area follows the tile's land fraction (coast and small islands get smaller dots).
+        const sc = Math.max(0.3, Math.sqrt(tileCoords[i][2]));
+        east.multiplyScalar(sc);
+        north.multiplyScalar(sc);
+      }
       dummyMat.makeBasis(east, north, normal);
       dummyMat.setPosition(normal.x * 0.9966, normal.y * 0.9966, normal.z * 0.9966);
       landMesh.setMatrixAt(i, dummyMat);
@@ -966,7 +989,7 @@ function carbonEarth(container, earthData, opts) {
           }
         }
       }
-      const coastal = Math.min(1, Math.max(0, (6 - Math.min(6, neighbors)) / 4.0));
+      const coastal = Math.min(1, Math.max(0, (fullNeighbours - Math.min(fullNeighbours, neighbors)) / (fullNeighbours * 2 / 3)));
 
       // Smooth deterministic topographic value noise from spherical coordinates
       const relief = 0.5 + 0.28 * Math.sin(lat * 0.13 + lon * 0.09) + 0.22 * Math.cos(lat * 0.27 - lon * 0.19);
