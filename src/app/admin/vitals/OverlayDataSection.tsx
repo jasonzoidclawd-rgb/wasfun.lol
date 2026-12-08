@@ -21,7 +21,7 @@ export const OVERLAY_DATA_GAPS = [
 
 export function OverlayDataSection({ data }: { data: OverlayData }) {
   const connected = data.status === "ok";
-  return <details className={styles.releaseDetails} open>
+  return <details className={styles.releaseDetails}>
     <summary>What the overlay has collected (match store)</summary>
     <p className={styles.note}>
       Live counts from Supabase telemetry_matches, telemetry_participants, telemetry_round_choices, telemetry_batches and devices,

@@ -13,6 +13,7 @@ import { ChannelsSection } from "./ChannelsSection";
 import { OverlayDataSection } from "./OverlayDataSection";
 import { DemographicsSection } from "./DemographicsSection";
 import { SearchLoopSection } from "./SearchLoopSection";
+import { InstallGlobe } from "./InstallGlobe";
 import { summarize } from "@/lib/vitals/summary";
 import type { RevenueReading } from "@/lib/vitals/revenue";
 import { adYield } from "@/lib/vitals/ad-yield";
@@ -155,7 +156,14 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
       bingStatus: bingHealth,
     },
   });
-  const sectionIds = ["traffic", "demographics", "behavior", "retention", "channels", "overlay", "revenue", "health"] as const;
+  // The nav follows the page: what is happening now, then the website, the channels that bring people, the overlay, money.
+  const sectionGroups = [
+    { label: copy.groupNow, ids: ["live"] },
+    { label: copy.groupWebsite, ids: ["traffic", "search", "demographics", "behavior", "retention"] },
+    { label: copy.groupReach, ids: ["channels"] },
+    { label: copy.groupOverlay, ids: ["overlay"] },
+    { label: copy.groupBusiness, ids: ["revenue", "health"] },
+  ] as const;
   const countryName = googleAnalytics.status === "ok"
     ? googleAnalytics.markets.find(market => market.code === country)?.name ?? country : country;
   const countryListHref = `${path}?range=${selected}#ga4-geography`;
@@ -181,8 +189,17 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
         <p className={styles.note}>每行的來源在滑鼠移上去時顯示；同一份數字也在 <a href={`/api/admin/vitals?range=${selected}`}>/api/admin/vitals</a>（JSON）。</p>
       </section>
       <nav className={styles.sections} aria-label={copy.sections}>
-        {sectionIds.map((name) => <a key={name} href={`#${name}`}>{copy[name]}</a>)}
+        {sectionGroups.map(({ label, ids }) => <div key={label} className={styles.navGroup}>
+          <span>{label}</span>
+          {ids.map((name) => <a key={name} href={`#${name}`}>{copy[name]}</a>)}
+        </div>)}
       </nav>
+      <section id="live" className={styles.live}>
+        <h2>{copy.live}</h2>
+        <p className={styles.note}>{copy.liveNote}</p>
+        <InstallGlobe />
+      </section>
+      <p className={styles.groupLabel}>{copy.groupWebsite}</p>
       <section id="traffic">
         <h2>{copy.traffic}</h2>
         <details className={styles.releaseDetails} id="ga4" open>
@@ -255,6 +272,9 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
             </div>
           </details>
         ) : null}
+      </section>
+      <section id="search">
+        <h2>{copy.search}</h2>
         {(googleQueries.length || googleCountries.length) ? (
           <details className={styles.releaseDetails}>
             <summary>{copy.searchBreakdown}{traffic?.google ? " · " + traffic.google.day : ""}</summary>
@@ -288,7 +308,9 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
       <DemographicsSection reading={demographics} />
       <BehaviorSection reading={behavior} />
       <RetentionSection reading={retention} />
+      <p className={styles.groupLabel}>{copy.groupReach}</p>
       <ChannelsSection reading={channels} days={days} />
+      <p className={styles.groupLabel}>{copy.groupOverlay}</p>
       <section id="overlay">
         <h2>{copy.overlay}</h2>
         <div className={styles.overlayCharts}>
@@ -329,6 +351,7 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
           </tbody></table></div> : <p>{copy.unavailable}</p>}
         </details>
       </section>
+      <p className={styles.groupLabel}>{copy.groupBusiness}</p>
       <div className={styles.pair}>
         <section className={styles.panel} id="revenue">
           <h2>{copy.revenue}</h2>
