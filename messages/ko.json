@@ -1136,7 +1136,20 @@
       "excluded_resource_mismatch": "이 챔피언이 쓰지 않는 자원이 필요",
       "excluded_tag_mismatch": "이 챔피언의 스킬 구성에 맞지 않음",
       "excluded_item_exclusion": "아이템과 충돌"
-    }
+    },
+    "sourceSubscription": "유료 구독",
+    "sourceCode": "코드 사용",
+    "sourceGranted": "관리자 부여",
+    "roleAdmin": "관리자",
+    "adminNote": "이 계정은 멤버십을 부여·취소하고 사이트 현황을 볼 수 있습니다.",
+    "adminOpen": "관리 페이지 열기",
+    "planTitle": "내 요금제: {plan}",
+    "expiredNote": "{kind}이(가) {date}에 만료되었습니다.",
+    "kindMember": "멤버",
+    "kindVip": "VIP",
+    "kindTrial": "멤버 체험",
+    "kindOverlayTester": "wasfun.app 테스터 권한",
+    "benefitAdvisor": "어드바이저: 챔피언과 라운드에 맞춰 증강 3개를 평가"
   },
   "companion": {
     "title": "컴패니언",
@@ -1560,7 +1573,8 @@
       "everythingMember": "멤버의 모든 기능",
       "overlayFull": "전체 wasfun.app: 리롤 확률, 이번 게임 자동 기록, 빌드 순서, 레이아웃 설정",
       "pandora": "보유한 증강 기준으로 평가하는 판도라의 상자"
-    }
+    },
+    "includedInVip": "VIP에 포함"
   },
   "overlay": {
     "metaTitle": "칼바람 아수라장 증강 티어 프로그램·오버레이 (Windows·Mac)",
@@ -1839,7 +1853,9 @@
     "offered": "{count}개 제공",
     "poolNote": "이 목록이 {champion}의 증강 풀입니다: {source}가 {champion}에서 기록한 모든 증강입니다. 게임이 {champion}에게 제시하지 않는 증강은 표시되지 않습니다.",
     "unseenGlobal": "그 외 {count}개 · 데이터 없음",
-    "poolUnavailable": "이 챔피언의 증강 제공 데이터를 현재 불러올 수 없습니다."
+    "poolUnavailable": "이 챔피언의 증강 제공 데이터를 현재 불러올 수 없습니다.",
+    "vip": "VIP · 공략 무제한",
+    "vipShort": "VIP"
   },
   "memberPage": {
     "kicker": "멤버십",

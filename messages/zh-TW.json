@@ -1136,7 +1136,20 @@
       "excluded_resource_mismatch": "需要這隻英雄不使用的資源",
       "excluded_tag_mismatch": "不適合這隻英雄的技能組",
       "excluded_item_exclusion": "與你的裝備衝突"
-    }
+    },
+    "sourceSubscription": "付費訂閱",
+    "sourceCode": "兌換碼",
+    "sourceGranted": "管理員授予",
+    "roleAdmin": "管理員",
+    "adminNote": "這個帳號可以授予與撤銷會員資格，並查看網站數據。",
+    "adminOpen": "前往管理後台",
+    "planTitle": "你的方案：{plan}",
+    "expiredNote": "{kind}已於 {date} 到期。",
+    "kindMember": "會員",
+    "kindVip": "VIP",
+    "kindTrial": "體驗會員",
+    "kindOverlayTester": "wasfun.app 測試權限",
+    "benefitAdvisor": "顧問：依你的英雄與回合為三張增幅裝置評分"
   },
   "companion": {
     "title": "夥伴",
@@ -1560,7 +1573,8 @@
       "everythingMember": "會員的全部內容",
       "overlayFull": "完整 wasfun.app：重骰機率、自動記錄本場、出裝順序與版面設定",
       "pandora": "依你手上的增幅裝置評分潘朵拉魔盒"
-    }
+    },
+    "includedInVip": "已包含在 VIP"
   },
   "overlay": {
     "metaTitle": "大混戰（海克斯大亂鬥、海鬥）輔助程式：增幅裝置評級（Windows、Mac）",
@@ -1839,7 +1853,9 @@
     "offered": "{count} 個可選",
     "poolNote": "此清單就是 {champion} 的增幅裝置池：{source} 在 {champion} 身上記錄到的所有增幅裝置。遊戲不會提供給 {champion} 的增幅裝置不會列出。",
     "unseenGlobal": "另外 {count} 個 · 尚無數據",
-    "poolUnavailable": "目前無法取得此英雄的增幅裝置可用性資料。"
+    "poolUnavailable": "目前無法取得此英雄的增幅裝置可用性資料。",
+    "vip": "VIP · 攻略無限制",
+    "vipShort": "VIP"
   },
   "memberPage": {
     "kicker": "會員",

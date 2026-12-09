@@ -9,7 +9,7 @@ const SHELL_KEYS: Keys = {
   gameText: null,
   dashboard: ["searchTriggerLabel", "searchPlaceholder", "searchKindPatchNote", "searchFailed", "searchNoResults"],
   patchNotes: ["patchLabel", "sections"],
-  planMeter: ["member", "memberShort", "counter"],
+  planMeter: ["member", "memberShort", "vip", "vipShort", "counter"],
 };
 
 // What each route's hydrated controls add to the shell. null = the whole

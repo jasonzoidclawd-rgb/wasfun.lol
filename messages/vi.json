@@ -1218,7 +1218,20 @@
       "excluded_resource_mismatch": "Cần tài nguyên mà tướng này không dùng",
       "excluded_tag_mismatch": "Không hợp bộ kỹ năng của tướng này",
       "excluded_item_exclusion": "Xung đột với trang bị của bạn"
-    }
+    },
+    "sourceSubscription": "Gói trả phí",
+    "sourceCode": "Mã đã đổi",
+    "sourceGranted": "Do quản trị viên cấp",
+    "roleAdmin": "Quản trị viên",
+    "adminNote": "Tài khoản này có thể cấp và thu hồi tư cách thành viên và xem số liệu trang.",
+    "adminOpen": "Mở trang quản trị",
+    "planTitle": "Gói của bạn: {plan}",
+    "expiredNote": "{kind} của bạn đã hết hạn ngày {date}.",
+    "kindMember": "Thành viên",
+    "kindVip": "VIP",
+    "kindTrial": "Dùng thử thành viên",
+    "kindOverlayTester": "Quyền thử nghiệm wasfun.app",
+    "benefitAdvisor": "Cố vấn: chấm ba lõi được đưa ra theo tướng và vòng của bạn"
   },
   "companion": {
     "title": "Đồng hành",
@@ -1560,7 +1573,8 @@
       "everythingMember": "Mọi thứ trong gói Thành viên",
       "overlayFull": "wasfun.app đầy đủ: xác suất đổi lại, Trận này tự động ghi, thứ tự lên đồ và tùy chỉnh bố cục",
       "pandora": "Hộp Pandora được xếp hạng theo những gì bạn đang có"
-    }
+    },
+    "includedInVip": "Đã có trong VIP"
   },
   "overlay": {
     "metaTitle": "Overlay ARAM Hỗn Loạn (ARAM Mayhem) cho Windows và Mac",
@@ -1839,7 +1853,9 @@
     "offered": "{count} được đưa ra",
     "poolNote": "Danh sách này là bể Lõi Nâng Cấp của {champion}: mọi Lõi Nâng Cấp mà {source} ghi nhận trên {champion}. Lõi Nâng Cấp mà trò chơi không đưa ra cho {champion} sẽ không có ở đây.",
     "unseenGlobal": "Thêm {count} · chưa có số liệu",
-    "poolUnavailable": "Hiện chưa có dữ liệu Lõi Nâng Cấp khả dụng cho tướng này."
+    "poolUnavailable": "Hiện chưa có dữ liệu Lõi Nâng Cấp khả dụng cho tướng này.",
+    "vip": "VIP · không giới hạn",
+    "vipShort": "VIP"
   },
   "memberPage": {
     "kicker": "Thành viên",

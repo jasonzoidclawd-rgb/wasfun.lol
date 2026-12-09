@@ -1218,7 +1218,20 @@
       "excluded_resource_mismatch": "Wymaga zasobu, którego ten bohater nie używa",
       "excluded_tag_mismatch": "Nie pasuje do zestawu tego bohatera",
       "excluded_item_exclusion": "Koliduje z twoimi przedmiotami"
-    }
+    },
+    "sourceSubscription": "Płatna subskrypcja",
+    "sourceCode": "Zrealizowany kod",
+    "sourceGranted": "Przyznane przez administratora",
+    "roleAdmin": "Administrator",
+    "adminNote": "To konto może przyznawać i odbierać członkostwo oraz widzieć statystyki witryny.",
+    "adminOpen": "Otwórz panel administracyjny",
+    "planTitle": "Twój plan: {plan}",
+    "expiredNote": "{kind} wygasł(a) {date}.",
+    "kindMember": "Członek",
+    "kindVip": "VIP",
+    "kindTrial": "Okres próbny członka",
+    "kindOverlayTester": "Dostęp testera wasfun.app",
+    "benefitAdvisor": "Doradca: ocenia trzy oferowane ulepszenia dla twojego bohatera i rundy"
   },
   "companion": {
     "title": "Towarzysz",
@@ -1560,7 +1573,8 @@
       "everythingMember": "Wszystko z planu Członkowskiego",
       "overlayFull": "wasfun.app pełny: szanse losowania, automatyczny zapis Tej gry, kolejność budowania i ustawienia układu",
       "pandora": "Puszka Pandory oceniana dla tego, co masz"
-    }
+    },
+    "includedInVip": "W cenie VIP"
   },
   "overlay": {
     "metaTitle": "Overlay do ARAM: Chaos (ARAM Mayhem) – Windows i Mac",
@@ -1839,7 +1853,9 @@
     "offered": "Oferowane: {count}",
     "poolNote": "Lista to pula ulepszeń bohatera {champion}: każde ulepszenie, które {source} odnotował u {champion}. Ulepszeń, których gra nie oferuje bohaterowi {champion}, tu nie ma.",
     "unseenGlobal": "Jeszcze {count} · brak statystyk",
-    "poolUnavailable": "Dane o dostępności ulepszeń dla tego bohatera są obecnie niedostępne."
+    "poolUnavailable": "Dane o dostępności ulepszeń dla tego bohatera są obecnie niedostępne.",
+    "vip": "VIP · bez limitu",
+    "vipShort": "VIP"
   },
   "memberPage": {
     "kicker": "Członkostwo",

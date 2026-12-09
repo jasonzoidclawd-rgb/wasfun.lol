@@ -1136,7 +1136,20 @@
       "excluded_resource_mismatch": "このチャンピオンが使わないリソースが必要",
       "excluded_tag_mismatch": "このチャンピオンのキットに合わない",
       "excluded_item_exclusion": "装備と競合"
-    }
+    },
+    "sourceSubscription": "有料サブスクリプション",
+    "sourceCode": "コード引き換え",
+    "sourceGranted": "管理者が付与",
+    "roleAdmin": "管理者",
+    "adminNote": "このアカウントはメンバー資格の付与・取り消しと、サイトの状況確認ができます。",
+    "adminOpen": "管理画面へ",
+    "planTitle": "あなたのプラン：{plan}",
+    "expiredNote": "{kind}は {date} に期限切れになりました。",
+    "kindMember": "メンバー",
+    "kindVip": "VIP",
+    "kindTrial": "メンバー体験",
+    "kindOverlayTester": "wasfun.app テスター権限",
+    "benefitAdvisor": "アドバイザー：チャンピオンとラウンドに合わせて3枚のオーグメントを評価"
   },
   "companion": {
     "title": "コンパニオン",
@@ -1560,7 +1573,8 @@
       "everythingMember": "メンバーのすべて",
       "overlayFull": "完全な wasfun.app：リロール確率、この試合の自動記録、ビルド順、レイアウト設定",
       "pandora": "手持ちに合わせて評価するパンドラの箱"
-    }
+    },
+    "includedInVip": "VIP に含まれています"
   },
   "overlay": {
     "metaTitle": "ランダムミッド：メイヘム オーバーレイ：オーグメント評価（Windows・Mac）",
@@ -1839,7 +1853,9 @@
     "offered": "{count} 件",
     "poolNote": "この一覧が {champion} のオーグメントプールです：{source} が {champion} で記録したすべてのオーグメント。ゲームが {champion} に提示しないオーグメントは載りません。",
     "unseenGlobal": "ほか {count} 件 · データなし",
-    "poolUnavailable": "このチャンピオンのオーグメント提供データを現在取得できません。"
+    "poolUnavailable": "このチャンピオンのオーグメント提供データを現在取得できません。",
+    "vip": "VIP · 攻略無制限",
+    "vipShort": "VIP"
   },
   "memberPage": {
     "kicker": "メンバーシップ",

@@ -1136,7 +1136,20 @@
       "excluded_resource_mismatch": "需要该英雄不使用的资源",
       "excluded_tag_mismatch": "不适合该英雄的技能组",
       "excluded_item_exclusion": "与你的装备冲突"
-    }
+    },
+    "sourceSubscription": "付费订阅",
+    "sourceCode": "兑换码",
+    "sourceGranted": "管理员授予",
+    "roleAdmin": "管理员",
+    "adminNote": "这个账号可以授予和撤销会员资格，并查看网站数据。",
+    "adminOpen": "前往管理后台",
+    "planTitle": "你的方案：{plan}",
+    "expiredNote": "{kind}已于 {date} 到期。",
+    "kindMember": "会员",
+    "kindVip": "VIP",
+    "kindTrial": "体验会员",
+    "kindOverlayTester": "wasfun.app 测试权限",
+    "benefitAdvisor": "顾问：按你的英雄与回合为三个强化符文选项评分"
   },
   "companion": {
     "title": "伙伴",
@@ -1560,7 +1573,8 @@
       "everythingMember": "会员的全部内容",
       "overlayFull": "完整 wasfun.app：重掷概率、自动记录本局、出装顺序与布局设置",
       "pandora": "按你手上的强化符文评分潘多拉魔盒"
-    }
+    },
+    "includedInVip": "已包含在 VIP"
   },
   "overlay": {
     "metaTitle": "海克斯大乱斗（海斗）助手：强化符文评级悬浮窗（Windows、Mac）",
@@ -1839,7 +1853,9 @@
     "offered": "{count} 个可选",
     "poolNote": "此列表就是 {champion} 的强化符文池：{source} 在 {champion} 身上记录到的所有强化符文。游戏不会提供给 {champion} 的强化符文不会列出。",
     "unseenGlobal": "另外 {count} 个 · 暂无数据",
-    "poolUnavailable": "目前无法获取此英雄的强化符文可用性数据。"
+    "poolUnavailable": "目前无法获取此英雄的强化符文可用性数据。",
+    "vip": "VIP · 攻略无限制",
+    "vipShort": "VIP"
   },
   "memberPage": {
     "kicker": "会员",

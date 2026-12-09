@@ -1218,7 +1218,20 @@
       "excluded_resource_mismatch": "Exige um recurso que este campeão não usa",
       "excluded_tag_mismatch": "Não combina com o kit deste campeão",
       "excluded_item_exclusion": "Conflita com seus itens"
-    }
+    },
+    "sourceSubscription": "Assinatura paga",
+    "sourceCode": "Código resgatado",
+    "sourceGranted": "Concedido por um administrador",
+    "roleAdmin": "Administrador",
+    "adminNote": "Esta conta pode conceder e revogar assinaturas e ver as métricas do site.",
+    "adminOpen": "Abrir administração",
+    "planTitle": "Seu plano: {plan}",
+    "expiredNote": "Seu {kind} expirou em {date}.",
+    "kindMember": "Membro",
+    "kindVip": "VIP",
+    "kindTrial": "teste de Membro",
+    "kindOverlayTester": "acesso de testador do wasfun.app",
+    "benefitAdvisor": "Conselheiro: avalia suas três opções de aumento para seu campeão e rodada"
   },
   "companion": {
     "title": "Companheiro",
@@ -1560,7 +1573,8 @@
       "everythingMember": "Tudo do plano Assinante",
       "overlayFull": "wasfun.app completo: chances de rerrolagem, Esta partida registrada automaticamente, ordem de build e controles de layout",
       "pandora": "Caixa de Pandora com nota para o que você tem"
-    }
+    },
+    "includedInVip": "Incluído no VIP"
   },
   "overlay": {
     "metaTitle": "Overlay do ARAM: Desordem (ARAM Mayhem) para Windows e Mac",
@@ -1839,7 +1853,9 @@
     "offered": "{count} oferecidos",
     "poolNote": "A lista é o conjunto de Aprimoramentos de {champion}: todos os Aprimoramentos que o {source} registrou em {champion}. Um Aprimoramento que o jogo não oferece a {champion} não aparece.",
     "unseenGlobal": "Mais {count} · ainda sem estatísticas",
-    "poolUnavailable": "Os dados de disponibilidade de Aprimoramentos estão indisponíveis no momento para este campeão."
+    "poolUnavailable": "Os dados de disponibilidade de Aprimoramentos estão indisponíveis no momento para este campeão.",
+    "vip": "VIP · planos ilimitados",
+    "vipShort": "VIP"
   },
   "memberPage": {
     "kicker": "Assinatura",
