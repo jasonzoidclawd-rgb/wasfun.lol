@@ -7,7 +7,7 @@ import unittest
 from cdragon_entity_adapters import augment_calculation_trees, augment_numbers
 from game_tooltips import augment_owners
 from patch_text_locales import roster_names
-from scrape_mayhem_augments_cdragon import _roster_rows
+from scrape_mayhem_augments_cdragon import _roster_rows, build_tooltip_index, extract_augments
 
 OLD, NEW = "Ability_SelfAOE_DoubleCast", "EchoCast"
 
@@ -39,6 +39,16 @@ class RenamedAugmentIdTest(unittest.TestCase):
         self.assertEqual(set(augment_numbers(kiwi(NEW))), {OLD})
         self.assertEqual(set(augment_calculation_trees(kiwi(NEW))), {OLD})
         self.assertEqual(set(augment_owners(kiwi(NEW))), {OLD})
+
+    def test_the_snapshot_still_matches_the_string_table_under_riots_new_id(self):
+        # 16.24: string-table keys follow Riot's new id (kiwi_echocast_*); matching them by the old id
+        # dropped Echo Cast from the snapshot and the 26.24 patch page called it removed.
+        stringtable = {"entries": {"kiwi_echocast_name": "Echo Cast", "kiwi_echocast_tooltip": "Recast it."}}
+        rows = extract_augments(
+            [{"id": 2062, "augmentNameId": NEW, "nameTRA": "Echo Cast", "rarity": "kPrismatic"}],
+            build_tooltip_index(stringtable), {}, stringtable=stringtable,
+        )
+        self.assertEqual([(row["nameId"], row["tooltip"]) for row in rows], [(OLD, "Recast it.")])
 
     def test_localized_roster_names_key_by_the_old_id(self):
         self.assertEqual(roster_names([{"augmentNameId": NEW, "nameTRA": "Echo Cast"}]), {OLD: "Echo Cast"})

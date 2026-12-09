@@ -106,6 +106,23 @@ def catalog_names(rows: Any, key_field: str) -> dict[str, dict[str, str]]:
     return lookup
 
 
+def with_catalog_slugs(archive: dict[str, Any] | None, slug_by_id: dict[str, str]) -> dict[str, Any] | None:
+    """The archive with each augment event's slug replaced by the catalog's slug for its id.
+
+    A CommunityDragon snapshot names an augment by a slug made from its id
+    (ARAM_ImTheJuggernaut -> im-the-juggernaut), while the catalog, its pages and
+    the intel rows use the card's name (titans-resolve). Every slug join in the
+    projections (links, live-augment filter, Riot-note labels) needs the catalog's.
+    """
+    if not archive or not slug_by_id:
+        return archive
+    events = []
+    for event in archive.get("events", []):
+        slug = slug_by_id.get(str(event.get("canonical_id"))) if isinstance(event, dict) and event.get("entity_type") == "augment" else None
+        events.append({**event, "slug": slug} if slug and slug != event.get("slug") else event)
+    return {**archive, "events": events}
+
+
 def _catalog_entry(
     catalog: dict[str, dict[str, dict[str, str]]] | None,
     event: dict[str, Any],
@@ -471,12 +488,20 @@ def _publishable_events(
     holds those CommunityDragon ids; 26.21's 35 were live a patch before the
     live files could name them).
     """
+    # The return of an augment whose removal was such a gap is not an addition either
+    # (26.24: Echo Cast fell out of one snapshot when Riot renamed its id, and came
+    # back on the next run).
+    gaps = {
+        str(event.get("canonical_id")) for event in events
+        if event.get("entity_type") == "augment" and event.get("change_kind") == "removed"
+        and str(event.get("slug")) in live_augments
+    }
     kept: list[dict[str, Any]] = []
     for event in events:
         if (
             event.get("entity_type") == "augment"
-            and event.get("change_kind") == "removed"
-            and str(event.get("slug")) in live_augments
+            and event.get("change_kind") in {"added", "removed"}
+            and str(event.get("canonical_id")) in gaps
         ):
             continue
         if (
