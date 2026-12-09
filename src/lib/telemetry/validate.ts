@@ -235,6 +235,9 @@ function plausibleGame(match: SafeMatchExport): boolean {
 // The overlay and the crawler send the lowercase SHA-256 hex of the game id
 // (sanitize.rs game_hash, lcu_crawler.py game_hash). Anything else is refused.
 const GAME_HASH_PATTERN = /^[0-9a-f]{64}$/;
+// A server code (sanitize.rs platform_code): 2 to 6 upper-case letters and
+// digits. A bad one is dropped rather than costing the whole game.
+const PLATFORM_ID_PATTERN = /^[A-Z0-9]{2,6}$/;
 
 function parseMatch(raw: unknown): SafeMatchExport | null {
   if (!raw || typeof raw !== "object") return null;
@@ -278,6 +281,9 @@ function parseMatch(raw: unknown): SafeMatchExport | null {
     participants: participants as SafeMatchExport["participants"],
     ...(contributorRounds ? { contributorRounds } : {}),
     ...(typeof m.contributorSlot === "string" ? { contributorSlot: m.contributorSlot } : {}),
+    ...(typeof m.platformId === "string" && PLATFORM_ID_PATTERN.test(m.platformId)
+      ? { platformId: m.platformId }
+      : {}),
   };
   return plausibleGame(match) ? match : null;
 }

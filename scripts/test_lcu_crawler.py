@@ -133,6 +133,13 @@ class Sanitizer(unittest.TestCase):
         self.assertNotIn("Player0", json.dumps(export))
         self.assertNotIn("7012345678", json.dumps(export))
 
+    def test_server_code_is_kept_only_when_it_is_a_short_code(self):
+        self.assertEqual(sanitize()["platformId"], "TW2")
+        for bad in (None, "TW2 Garena", "x", 7, ""):
+            game = json.loads(json.dumps(GAME))
+            game["platformId"] = bad
+            self.assertNotIn("platformId", sanitize(game), bad)
+
     def test_rejects_non_mayhem_and_broken_games(self):
         for change in (
             {"queueId": 450, "gameMode": "ARAM"},

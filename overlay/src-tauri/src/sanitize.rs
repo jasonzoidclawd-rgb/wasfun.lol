@@ -20,6 +20,11 @@ pub struct SafeMatchExport {
     /// joins to that player's row. Only set alongside `contributor_rounds`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub contributor_slot: Option<String>,
+    /// The server the game was played on (`TW2`, `NA1`, `KR`...), so games
+    /// can be split by server (owner decision 2026-12-09). Only a short
+    /// upper-case code is copied; anything else is left out.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub platform_id: Option<String>,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, Serialize)]
@@ -226,7 +231,19 @@ pub fn sanitize_match(
         participants,
         contributor_rounds,
         contributor_slot: None,
+        platform_id: raw
+            .get("platformId")
+            .and_then(serde_json::Value::as_str)
+            .and_then(platform_code),
     })
+}
+
+/// A server code as the client reports it (`TW2`, `NA1`, `KR`), upper-cased,
+/// or nothing when it is not 2 to 6 letters and digits.
+pub fn platform_code(raw: &str) -> Option<String> {
+    let code = raw.trim().to_ascii_uppercase();
+    let valid = (2..=6).contains(&code.len()) && code.bytes().all(|b| b.is_ascii_alphanumeric());
+    valid.then_some(code)
 }
 
 /// The SHA-256 the export carries for a game id; the same digest as the TW
@@ -401,12 +418,21 @@ mod tests {
                 "gameHash",
                 "participants",
                 "patch",
+                "platformId",
                 "queueId",
                 "schemaVersion",
                 "source",
             ]
         );
-        let text = serialized.to_string();
+        // The server code is the only identifying value allowed out: the
+        // player's tag line (also "TW2" in the fixture) must not leak.
+        assert_eq!(serialized["platformId"], "TW2");
+        let mut without_platform = serialized.clone();
+        without_platform
+            .as_object_mut()
+            .unwrap()
+            .remove("platformId");
+        let text = without_platform.to_string();
         for forbidden in [
             "participantId",
             "participantIdentities",
@@ -447,6 +473,22 @@ mod tests {
                 }
             })
         );
+    }
+
+    #[test]
+    fn server_code_is_left_out_when_missing_or_not_a_short_code() {
+        for bad in [json!(null), json!("TW2 Garena"), json!("x"), json!(7), json!("")] {
+            let mut raw = mayhem_match();
+            raw["platformId"] = bad.clone();
+            let safe = sanitize_match(&raw, &catalog(), MatchSource::OwnedHistory, None).unwrap();
+            assert_eq!(safe.platform_id, None, "kept {bad}");
+            let serialized = serde_json::to_value(safe).unwrap();
+            assert!(serialized.get("platformId").is_none());
+        }
+        let mut raw = mayhem_match();
+        raw["platformId"] = json!("na1");
+        let safe = sanitize_match(&raw, &catalog(), MatchSource::OwnedHistory, None).unwrap();
+        assert_eq!(safe.platform_id.as_deref(), Some("NA1"));
     }
 
     #[test]

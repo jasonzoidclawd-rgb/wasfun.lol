@@ -246,6 +246,37 @@ jobs:
             gh issue close "$existing" --comment "所有 live 增幅裝置的 Wiki 說明在 12 種語言都有對得上的翻譯。"
           fi
 
+      # Internal cross-check against Tencent's 101 data site (owner decision
+      # 2026-12-09: internal only, no Tencent number in any public file).
+      # Champion win rates vs ARAMKit and 101's Mayhem balance change log vs
+      # champion-mode-balance.json. One open "tencent-101-crosscheck" issue:
+      # a comment only when the findings change, closed once none are left.
+      # Reporting only; a 101 outage writes an empty report.
+      - name: Cross-check against Tencent 101 (internal)
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          report="$RUNNER_TEMP/tencent-101.json"
+          md="$RUNNER_TEMP/tencent-101.md"
+          python3 scripts/tencent_101_crosscheck.py report --json "$report" --markdown "$md"
+          python3 -c "import json,sys; sys.exit(0 if 'error' not in json.load(open(sys.argv[1])) else 1)" "$report" || exit 0
+          count=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['findings'])" "$report")
+          mark=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['fingerprint'])" "$report")
+          gh label create tencent-101-crosscheck --color 0E8A16 --description "Internal cross-check against Tencent 101 (never published)" 2>/dev/null || true
+          existing=$(gh issue list --label tencent-101-crosscheck --state open --limit 1 --json number --jq '.[0].number')
+          cat "$md" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$count" -gt 0 ]; then
+            if [ -z "$existing" ]; then
+              gh issue create --title "內部對帳：騰訊 101 與我們的英雄勝率或海鬥平衡不一致" --label tencent-101-crosscheck --body-file "$md"
+            elif ! gh issue view "$existing" --json body,comments --jq '[.body] + [.comments[].body] | join(" ")' | grep -q "tencent-101-crosscheck:$mark"; then
+              gh issue comment "$existing" --body-file "$md"
+            fi
+          elif [ -n "$existing" ]; then
+            gh issue close "$existing" --comment "101 與我們的英雄勝率、海鬥平衡都一致了。"
+          fi
+
       - name: Report freshness and manage staleness issue
         id: freshness
         if: always()

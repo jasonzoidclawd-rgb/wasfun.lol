@@ -40,6 +40,7 @@ import hashlib
 import json
 import os
 import random
+import re
 import secrets
 import sqlite3
 import ssl
@@ -212,7 +213,7 @@ def sanitize_game(
     if {p["team"] for p in participants} != {100, 200}:
         raise ValueError("game does not have two teams")
 
-    return {
+    export = {
         "schemaVersion": 1,
         "gameHash": game_hash(detail["gameId"]),
         "patch": site_patch(client),
@@ -222,6 +223,19 @@ def sanitize_game(
         "source": source,
         "participants": participants,
     }
+    server = platform_code(detail.get("platformId"))
+    if server:
+        export["platformId"] = server
+    return export
+
+
+def platform_code(raw: object) -> str | None:
+    """The game's server code (TW2, NA1, KR) upper-cased, or None when it is
+    not 2-6 letters and digits; the same rule as sanitize.rs platform_code."""
+    if not isinstance(raw, str):
+        return None
+    code = raw.strip().upper()
+    return code if re.fullmatch(r"[A-Z0-9]{2,6}", code) else None
 
 
 def upload_body(matches: list[dict]) -> bytes:
