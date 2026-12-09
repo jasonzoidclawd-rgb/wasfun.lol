@@ -846,8 +846,15 @@
       "rarity": "Rareté",
       "stats": "Stats",
       "passive": "Passif",
-      "active": "Actif"
-    }
+      "active": "Actif",
+      "pool": "Dans le pool d'augments"
+    },
+    "hiddenTitle": "Valeurs internes de Riot ({count})",
+    "hiddenUnnamed": "Sans nom dans l'infobulle du jeu",
+    "hiddenCleared": "Champ de l'ancien format désormais vide",
+    "hiddenUnusedRanks": "Ne change que des rangs que la compétence n'atteint jamais",
+    "poolYes": "Oui",
+    "poolNo": "Non"
   },
   "common": {
     "search": "Rechercher des champions...",

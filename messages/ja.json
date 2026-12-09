@@ -764,8 +764,15 @@
       "rarity": "レアリティ",
       "stats": "ステータス",
       "passive": "自動効果",
-      "active": "発動効果"
-    }
+      "active": "発動効果",
+      "pool": "オーグメントの抽選対象"
+    },
+    "hiddenTitle": "Riotの内部数値（{count}）",
+    "hiddenUnnamed": "ゲーム内の説明に名前がない数値",
+    "hiddenCleared": "旧形式の欄が空になった",
+    "hiddenUnusedRanks": "スキルが到達しないランクだけの変更",
+    "poolYes": "はい",
+    "poolNo": "いいえ"
   },
   "common": {
     "search": "チャンピオンを検索...",

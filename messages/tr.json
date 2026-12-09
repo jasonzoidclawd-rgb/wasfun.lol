@@ -846,8 +846,15 @@
       "rarity": "Nadirlik",
       "stats": "İstatistikler",
       "passive": "Pasif",
-      "active": "Aktif"
-    }
+      "active": "Aktif",
+      "pool": "Eklenti havuzunda"
+    },
+    "hiddenTitle": "Riot'un iç değerleri ({count})",
+    "hiddenUnnamed": "Oyun içi açıklamada adı yok",
+    "hiddenCleared": "Eski biçimli alan artık boş",
+    "hiddenUnusedRanks": "Yalnızca yeteneğin hiç ulaşmadığı seviyeler değişti",
+    "poolYes": "Evet",
+    "poolNo": "Hayır"
   },
   "common": {
     "search": "Şampiyon ara...",

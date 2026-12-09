@@ -846,8 +846,15 @@
       "rarity": "Rzadkość",
       "stats": "Statystyki",
       "passive": "Umiejętność bierna",
-      "active": "Umiejętność użycia"
-    }
+      "active": "Umiejętność użycia",
+      "pool": "W puli ulepszeń"
+    },
+    "hiddenTitle": "Wewnętrzne wartości Riot ({count})",
+    "hiddenUnnamed": "Brak nazwy w opisie w grze",
+    "hiddenCleared": "Pole starego formatu jest teraz puste",
+    "hiddenUnusedRanks": "Zmiana tylko na poziomach, których umiejętność nie osiąga",
+    "poolYes": "Tak",
+    "poolNo": "Nie"
   },
   "common": {
     "search": "Szukaj bohaterów...",

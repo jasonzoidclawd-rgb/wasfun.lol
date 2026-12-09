@@ -18,7 +18,6 @@ import {
 import { patchLocaleChain } from "@/i18n/locales";
 import { patchDetailRoute } from "@/lib/patch-notes/routes";
 import { fileChangeKey } from "@/lib/patch-notes/file-change";
-import { pickMetricText } from "@/lib/patch-notes/locale-text";
 import { formatPbeValue } from "@/lib/patch-notes/pbe";
 import type {
   PatchChange,
@@ -28,8 +27,7 @@ import type {
   PatchSection,
 } from "@/lib/types";
 import { ChangeBadge } from "./ChangeBadge";
-import { EnglishOnly } from "./EnglishOnly";
-import { MetricValueDiff, metricLabelText } from "./MetricDiff";
+import { ChangeBody } from "./ChangeBody";
 import { PatchEntityIcon } from "./PatchEntityIcon";
 
 type DataLocale = PatchLocale;
@@ -204,8 +202,8 @@ async function ChangeRow({
   const rarity = info?.rarity ?? primary?.rarity;
 
   return (
-    <li className="bc-row grid grid-cols-[40px_minmax(0,1fr)] gap-x-4 py-4">
-      <div className="pt-0.5">
+    <li className="bc-row grid grid-cols-[40px_minmax(0,1fr)] gap-x-4 gap-y-2 py-4 lg:grid-cols-[40px_minmax(170px,230px)_minmax(0,1fr)] lg:gap-x-6">
+      <div className="pt-0.5 lg:row-span-2">
         <PatchEntityIcon
           type={primary?.type ?? "unknown"}
           info={info ?? (rarity ? { name, rarity } : null)}
@@ -214,55 +212,45 @@ async function ChangeRow({
           retired={normalizedKind === "removed"}
         />
       </div>
-      <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          {primary?.href && primary.known ? (
-            <Link href={primary.href} className="bc-name hover:text-[var(--color-neon-primary)]">
-              {name}
-            </Link>
-          ) : (
-            <span className="bc-name">{name}</span>
-          )}
+      {/* Desktop: names down the left, what changed beside them; phone: stacked. */}
+      <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5 self-start lg:flex-col lg:items-start">
+        {primary?.href && primary.known ? (
+          <Link href={primary.href} className="bc-name hover:text-[var(--color-neon-primary)]">
+            {name}
+          </Link>
+        ) : (
+          <span className="bc-name">{name}</span>
+        )}
+        <span className="flex flex-wrap items-center gap-2">
           <ChangeBadge kind={change.kind} label={kindLabel} />
           {change.isHotfix ? <ChangeBadge kind="hotfix" label={t("hotfixBadge")} /> : null}
-          {change.landedFromPbe ? (
-            <span className="bc-label text-[11px] text-[var(--color-neon-primary)]">{t("landedFromPbe")}</span>
-          ) : null}
-          {change.riotNotes ? (
-            <span className="bc-label text-[11px] text-[var(--color-neon-primary)]">
-              {t(change.riotNotes === "bugfix" ? "riotBugfixOnly" : "riotNotListed")}
-            </span>
-          ) : null}
-          {change.detail ? (
-            <span className="text-[13px] text-[var(--color-text-muted)]">{change.detail}</span>
-          ) : null}
-        </div>
+        </span>
+        {change.landedFromPbe ? (
+          <span className="bc-label text-[11px] text-[var(--color-neon-primary)]">{t("landedFromPbe")}</span>
+        ) : null}
+        {change.riotNotes ? (
+          <span className="bc-label text-[11px] text-[var(--color-neon-primary)]">
+            {t(change.riotNotes === "bugfix" ? "riotBugfixOnly" : "riotNotListed")}
+          </span>
+        ) : null}
+        {change.detail ? (
+          <span className="text-[13px] text-[var(--color-text-muted)]">{change.detail}</span>
+        ) : null}
+      </div>
 
+      <div className="col-start-2 min-w-0 lg:col-start-3 lg:row-start-1 lg:pt-1">
         {metrics.length ? (
-          <dl className="mt-2.5 grid gap-x-5 gap-y-2 sm:grid-cols-[minmax(120px,190px)_minmax(0,1fr)]">
-            {metrics.map((metric) => {
-              const shown = pickMetricText(metric, chain);
-              const diff = <MetricValueDiff locale={locale} before={shown.before} after={shown.after} />;
-              return (
-                <div key={`${metric.label}-${metric.before}-${metric.after}`} className="contents">
-                  <dt className="bc-label pt-[3px] leading-[1.35] normal-case tracking-[.06em]">
-                    {metricLabelText(metric.label, t)}
-                  </dt>
-                  <dd className="min-w-0 break-words">
-                    {shown.language === "english-only" ? (
-                      <EnglishOnly label={t("textEnglishOnly")} locale={locale}>
-                        {diff}
-                      </EnglishOnly>
-                    ) : (
-                      diff
-                    )}
-                  </dd>
-                </div>
-              );
-            })}
-          </dl>
+          <ChangeBody
+            type={primary?.type ?? "unknown"}
+            augmentId={info?.augmentId}
+            championSlug={primary?.type === "champion" ? primary.slug : undefined}
+            metrics={metrics}
+            locale={locale}
+            chain={chain}
+            side="after"
+          />
         ) : text ? (
-          <p className="mt-2 text-[14px] leading-[1.55] text-[var(--color-text-secondary)]">{text}</p>
+          <p className="text-[14px] leading-[1.55] text-[var(--color-text-secondary)]">{text}</p>
         ) : null}
 
         {related.length || engineRefs.length ? (

@@ -52,6 +52,8 @@ export type TooltipValue = {
   gap?: string;
   /** Filled in by the game itself (the ability an upgrade augment picked, a key binding). */
   live?: "spellName" | "spellKey" | "resource";
+  /** Page-only, never in the data file: the value before a patch changed it (patch notes print was → now). */
+  was?: TooltipValue;
 };
 
 /** A product or a sum of values (Sivir Q: a damage sum × a crit multiplier); a leaf is a plain value. */

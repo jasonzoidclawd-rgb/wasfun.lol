@@ -87,14 +87,44 @@ function Value({
   value,
   percentAfter = false,
   percentSign = false,
+  brief = false,
 }: {
   value: TooltipValue;
+  /** Drop the muted "(based on level)" note: a patch diff prints it once, on the new value. */
+  brief?: boolean;
   /** The text right after starts with "%": the flat number keeps one decimal. */
   percentAfter?: boolean;
   /** Riot's English template prints a "%" beside the slot: the value is a percent (ratio.ts). */
   percentSign?: boolean;
 }) {
   const { t, locale, ratioText, valueText } = useTooltipFormat();
+  if (value.was) {
+    // A patch change inside Riot's sentence: the old value struck, then the new one lit. Melee and
+    // ranged: the melee numbers carry the change (Riot's ranged ones are a fixed share of them).
+    const { was, ...now } = value;
+    const melee = now.split && was.split;
+    return (
+      <span data-patch-diff className="whitespace-normal">
+        <del className="text-[var(--color-text-muted)] decoration-[var(--color-accent-god)]/70">
+          <Value value={melee ? was.split![0] : was} percentAfter={percentAfter} percentSign={percentSign} brief />
+        </del>
+        <span aria-hidden="true" className="mx-1 text-[var(--color-neon-primary)]">
+          →
+        </span>
+        <ins className="bg-[var(--color-neon-primary)]/15 px-0.5 text-[var(--color-text-primary)] no-underline">
+          <Value value={melee ? now.split![0] : now} percentAfter={percentAfter} percentSign={percentSign} />
+        </ins>
+        {melee ? (
+          <>
+            {" "}
+            <span className="text-[var(--color-text-muted)]">{t("melee")}</span> /{" "}
+            <Value value={now.split![1]} percentAfter={percentAfter} percentSign={percentSign} brief />{" "}
+            <span className="text-[var(--color-text-muted)]">{t("ranged")}</span>
+          </>
+        ) : null}
+      </span>
+    );
+  }
   if (value.gap || hasUnknownScale(value))
     return (
       <span
@@ -127,7 +157,8 @@ function Value({
     <>
       {num(value.lv[0], locale, max)}
       {pct}–{num(value.lv[1], locale, max)}
-      {pct} <span className="text-[var(--color-text-muted)]">{t("byLevel")}</span>
+      {pct}
+      {brief ? null : <> <span className="text-[var(--color-text-muted)]">{t("byLevel")}</span></>}
     </>
   ) : value.b && value.lva ? (
     <>

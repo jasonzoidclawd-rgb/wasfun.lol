@@ -40,6 +40,7 @@ export const METRIC_FIELD_KEYS = [
   "stats",
   "passive",
   "active",
+  "pool",
 ] as const;
 
 export type MetricFieldKey = (typeof METRIC_FIELD_KEYS)[number];
@@ -221,12 +222,12 @@ export function diffRanks(before: number[], after: number[], locale: string): Ra
   if (before.length !== after.length || before.length === 0) return null;
   const b = before.map((value) => formatNumber(value, locale));
   const a = after.map((value) => formatNumber(value, locale));
-  // "16/16/16/16/16" collapses to one value, as Riot writes flat values.
+  // "16/16/16/16/16" collapses to one value, as Riot writes flat values; each
+  // side on its own, so "45/50/55/60/65 → 45" reads the way Riot's notes do.
   const flat = (values: string[]) => values.every((value) => value === values[0]);
-  if (flat(b) && flat(a)) {
-    return { before: [b[0]], after: [a[0]], changed: [b[0] !== a[0]] };
-  }
-  return { before: b, after: a, changed: a.map((value, idx) => value !== b[idx]) };
+  const shownBefore = flat(b) ? [b[0]] : b;
+  if (flat(a)) return { before: shownBefore, after: [a[0]], changed: [b.some((value) => value !== a[0])] };
+  return { before: shownBefore, after: a, changed: a.map((value, idx) => value !== b[idx]) };
 }
 
 export interface TagDiff {

@@ -764,8 +764,15 @@
       "rarity": "稀有度",
       "stats": "属性",
       "passive": "被动",
-      "active": "主动"
-    }
+      "active": "主动",
+      "pool": "在强化符文池中"
+    },
+    "hiddenTitle": "Riot 内部数值（{count}）",
+    "hiddenUnnamed": "游戏内说明没有这个字段名称",
+    "hiddenCleared": "旧格式字段已清空",
+    "hiddenUnusedRanks": "只改到技能升不到的等级",
+    "poolYes": "是",
+    "poolNo": "否"
   },
   "common": {
     "search": "搜索英雄...",

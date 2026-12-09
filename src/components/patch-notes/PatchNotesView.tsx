@@ -33,8 +33,8 @@ export interface RemovedPatchAugment {
 
 /**
  * The Patch destination body (prototype "Patch"): the live patch's counts,
- * then its change list beside a rail with the next patch's PBE preview and
- * the patch history.
+ * its change list, the next patch's PBE preview, then the patch history,
+ * each at full width.
  */
 export async function PatchNotesView({
   data,
@@ -68,21 +68,19 @@ export async function PatchNotesView({
   const [current, ...history] = data.patches;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       {mayhem}
       <PatchSummary patch={current} hotfixEventCount={hotfixEventCount} />
-      <div className="grid items-start gap-x-10 gap-y-10 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <div className="min-w-0 space-y-12">
-          {/* PatchSummary above already names this patch's state. */}
-          <PatchCard patch={current} locale={locale} entities={entities} explainEmpty={false} />
-          <RemovedAugments augments={removedAugments} locale={locale} entities={entities} />
-        </div>
-        <aside className="min-w-0 space-y-8">
-          {preview}
-          <PatchHistory patches={history} locale={locale} />
-          {/* Under 1024px only, where this column closes the page: beside the changes it would only lengthen it. */}
-          <V3AdSlot slot="patch-notes-end" variant="box" className="mx-auto lg:hidden" />
-        </aside>
+      {/* One column: the live patch's changes at full width, then the next patch's PBE preview, then history.
+          A 360px rail beside the changes squeezed the preview into an unreadable strip. */}
+      <div className="min-w-0 space-y-12">
+        {/* PatchSummary above already names this patch's state. */}
+        <PatchCard patch={current} locale={locale} entities={entities} explainEmpty={false} />
+        {preview}
+        <RemovedAugments augments={removedAugments} locale={locale} entities={entities} />
+        <PatchHistory patches={history} locale={locale} />
+        {/* Under 1024px only, as before this layout: it closes the page there. */}
+        <V3AdSlot slot="patch-notes-end" variant="box" className="mx-auto lg:hidden" />
       </div>
     </div>
   );
@@ -165,11 +163,11 @@ async function PatchHistory({ patches, locale }: { patches: PatchNote[]; locale:
       <h2 id="patch-history" className="bc-label border-b border-[var(--color-border-default)] px-5 py-4 text-[13px]">
         {t("historyTitle")}
       </h2>
-      <ul>
+      <ul className="grid sm:grid-cols-2 lg:grid-cols-4">
         {patches.map((patch) => {
           const state = patchChangeState(patch);
           return (
-            <li key={patch.version} className="bc-row last:border-b-0">
+            <li key={patch.version} className="bc-row last:border-b-0 sm:border-r sm:border-[var(--color-border-default)]">
               <Link
                 href={patchDetailRoute(patch.version)}
                 className="group flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-[var(--color-bg-card-hover)]"

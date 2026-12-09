@@ -6,12 +6,13 @@ import {
   type PatchEntityIndex,
 } from "@/lib/patch-notes/entity-index";
 import { describeFreshness } from "@/lib/patch-notes/freshness";
-import { isTextMetric } from "@/lib/patch-notes/locale-text";
 import { pbePatchVersion } from "@/lib/patch-notes/pbe";
 import { patchLocaleChain } from "@/i18n/locales";
+import type { PatchLocale } from "@/lib/types";
 import { ChangeBadge } from "./ChangeBadge";
+import { ChangeBody } from "./ChangeBody";
 import { EnglishOnly } from "./EnglishOnly";
-import { MetricValueDiff, metricLabelText } from "./MetricDiff";
+import { MetricValueDiff } from "./MetricDiff";
 import { PatchEntityIcon } from "./PatchEntityIcon";
 
 type PreviewEvent = {
@@ -40,8 +41,6 @@ export type PbePreviewData = {
 const TYPE_ORDER: Record<string, number> = { augment: 0, champion: 1, item: 2 };
 const KIND_ORDER: Record<string, number> = { added: 0, removed: 1 };
 const RARITIES = new Set(["silver", "gold", "prismatic"]);
-/** Above this many field rows an event lists its fields by name only. */
-const MAX_FIELD_ROWS = 3;
 
 function previewKind(changeKind: string): "added" | "removed" | "changed" {
   return changeKind === "added" || changeKind === "removed" ? changeKind : "changed";
@@ -74,7 +73,7 @@ export async function PbePreview({
 
   return (
     <section id="pbe" aria-labelledby="pbe-title" className="bc-card scroll-mt-24">
-      <header className="border-b border-[var(--color-border-default)] px-5 pb-4 pt-5">
+      <header className="border-b border-[var(--color-border-default)] px-5 pb-4 pt-5 md:px-7">
         <div className="bc-kicker text-[12px]">{t("pbeKicker")}</div>
         <h2 id="pbe-title" className="bc-h2 mt-2 text-[30px]">
           {version ? t("pbeTitleVersion", { patch: version }) : t("pbeTitle")}
@@ -123,7 +122,8 @@ export async function PbePreview({
           {!events.length ? (
             <p className="px-5 py-5 text-sm text-[var(--color-text-muted)]">{t("pbeNoChanges")}</p>
           ) : (
-            <ul className="px-5">
+            // Two columns from desktop up: a full-width card, never a narrow rail.
+            <ul className="grid gap-x-10 px-5 md:px-7 lg:grid-cols-2">
               {events.map((event) => (
                 <PreviewRow
                   key={`${event.entity_type}-${event.canonical_id}-${event.fields_changed.join("-")}`}
@@ -166,28 +166,8 @@ function PreviewRow({
   // An augment only on the PBE has no catalog row yet: its own CommunityDragon art stands in.
   const art = info?.icon || !(info || rarity || event.icon) ? info : { ...info, name, rarity, icon: event.icon };
   const fields = kind === "changed" ? event.fields_changed : [];
-  const showValues = fields.length <= MAX_FIELD_ROWS;
   // Preview text exists in English only: another language's page folds it away.
   const readsEnglish = patchLocaleChain(locale)[0] === "en";
-  const values = (
-    <dl className="mt-2 space-y-1.5">
-      {fields.map((field) => (
-        <div key={field}>
-          <dt className="bc-label text-[11px] normal-case tracking-[.06em]">{metricLabelText(field, t)}</dt>
-          <dd className="mt-0.5 break-words">
-            {isTextMetric(field) && !readsEnglish ? (
-              <EnglishOnly label={t("textEnglishOnly")} locale={locale}>
-                <MetricValueDiff locale={locale} before={event.before[field]} after={event.after[field]} />
-              </EnglishOnly>
-            ) : (
-              <MetricValueDiff locale={locale} before={event.before[field]} after={event.after[field]} />
-            )}
-          </dd>
-        </div>
-      ))}
-    </dl>
-  );
-
   return (
     <li className="bc-row grid grid-cols-[32px_minmax(0,1fr)] gap-x-3 py-3.5 last:border-b-0">
       <div className="pt-0.5">
@@ -212,16 +192,20 @@ function PreviewRow({
           <ChangeBadge kind={kind} label={t(`kinds.${kind}`)} />
           <span className="bc-label text-[10.5px]">{t(`objectTypes.${event.entity_type}`)}</span>
         </div>
-        {fields.length && showValues ? (
-          values
-        ) : fields.length ? (
-          // A long row (a rework) folds its numbers behind the list of what changed.
-          <details className="mt-1.5">
-            <summary className="cursor-pointer text-[13px] leading-normal text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]">
-              {[...new Set(fields.map((field) => metricLabelText(field, t)))].join(" · ")}
-            </summary>
-            {values}
-          </details>
+        {fields.length ? (
+          <div className="mt-2">
+            <ChangeBody
+              type={event.entity_type}
+              augmentId={event.entity_type === "augment" ? event.canonical_id : undefined}
+              championSlug={event.entity_type === "champion" ? event.slug : undefined}
+              metrics={fields.map((field) => ({ label: field, before: event.before[field], after: event.after[field] }))}
+              locale={locale}
+              chain={patchLocaleChain(locale) as PatchLocale[]}
+              // The in-game tooltip files are the live patch: the side before the PBE change.
+              side="before"
+              compact
+            />
+          </div>
         ) : kind === "added" && typeof event.after.tooltip === "string" && event.after.tooltip ? (
           <p className="mt-1.5 text-[13px] leading-normal text-[var(--color-text-secondary)]">
             {readsEnglish ? (
