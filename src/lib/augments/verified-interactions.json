@@ -585,6 +585,268 @@
         }
       }
     ],
+    "one-hit-wonder": [
+      {
+        "targets": [
+          "bread-and-butter",
+          "bread-and-jam",
+          "bread-and-cheese",
+          "dashing",
+          "pursuit-of-haste",
+          "spin-to-win"
+        ],
+        "source": {
+          "kind": "wiki"
+        },
+        "basis": {
+          "self": {
+            "wiki": [
+              "deals 7.5% increased damage per 10 ability haste you have",
+              "Augments that grant ability haste on the ability count",
+              "Bread and Butter/Cheese/Jam, Dashing, Pursuit of Haste",
+              "Spin To Win"
+            ]
+          }
+        },
+        "text": {
+          "en": "Ability-specific haste from Bread And Butter, Bread And Jam, Bread and Cheese, Dashing, Pursuit of Haste, and Spin To Win counts toward the 7.5% damage bonus per 10 ability haste on the upgraded ability.",
+          "zh-TW": "土司和奶油、土司和果醬、土司和起司、衝鋒、疾速追擊與一轉就贏給該技能的專屬技能加速，會計入每 10 技能加速增加 7.5% 傷害的倍率。",
+          "zh-CN": "面包和黄油、面包和果酱、面包和奶酪、全凭身法、急速之追求与旋转至胜给该技能的专属技能急速，会计入每 10 技能急速提升 7.5% 伤害的比例。",
+          "ja": "パンとバター、パンとジャム、パンとチーズ、疾走、素早さの追求、勝利への回転による個別スキルヘイストは、強化対象スキルのスキルヘイスト10ごとの7.5%ダメージ増加に加算される。",
+          "ko": "빵과 버터, 빵과 잼, 빵과 치즈, 돌진, 가속 추구, 승리를 위한 회전이 부여하는 개별 스킬 가속은 강화된 스킬의 스킬 가속 10당 7.5% 피해량 증가 계산에 포함됩니다.",
+          "de": "Fähigkeitsspezifisches Fähigkeitstempo durch Das A und Q, Das A und W, Das A und E, Ungestüm, Streben nach Hast und Abgedreht zählt für den Schadensbonus von 7,5 % pro 10 Fähigkeitstempo der aufgewerteten Fähigkeit.",
+          "es": "La aceleración específica de habilidad de Pan y mantequilla, Pan y mermelada, Pan y Queso, Destellante, Buscando la Aceleración y Gira y Gana cuenta para el 7,5% de daño adicional por cada 10 de aceleración de habilidades de la habilidad mejorada.",
+          "fr": "L'accélération de compétence spécifique octroyée par Maîtrise du A, Maîtrise du Z, Maîtrise du E, Ruée des braves, Quête de hâte et Tourbilol compte dans le bonus de 7,5% de dégâts tous les 10 d'accélération de compétence de la compétence améliorée.",
+          "pl": "Przyspieszenie konkretnej umiejętności z ulepszeń Bułka z Masłem, Bułka z Dżemem, Bułka z Serem, Skoczność, Pogoń za Przyspieszeniem oraz Młyniec wlicza się do premii 7,5% obrażeń za każde 10 pkt. przyspieszenia umiejętności ulepszonej umiejętności.",
+          "pt-BR": "A Aceleração específica de habilidade de Pão com Manteiga, Pão com Geleia, Pão com Queijo, Avançar, Busca por Aceleração e Giro da Vitória conta para o bônus de 7,5% de dano a cada 10 de Aceleração de Habilidade da habilidade aprimorada.",
+          "ru": "Специальное ускорение умений от аугментаций Хлеб с маслом, Хлеб с вареньем, Хлеб с сыром, Стремительность, Жажда ускорения и Опасный поворот учитывается в бонусе 7,5% урона за каждые 10 ускорения умений улучшенного умения.",
+          "tr": "Yağlı Ekmek, Reçelli Ekmek, Peynirli Ekmek, Atılgan, Sürat Peşinde ve Dön Kazan eklentilerinden gelen yeteneğe özel yetenek hızı, geliştirilen yeteneğin her 10 yetenek hızı başına %7,5 hasar artışına dahil edilir.",
+          "vi": "Điểm hồi kỹ năng riêng biệt từ Bánh Mỳ & Bơ, Bánh Mỳ & Mứt, Bánh Mỳ & Phô-mai, Thân Thủ Lả Lướt, Theo Đuổi Tốc Độ và Xoay Là Thắng được tính vào tỉ lệ tăng 7,5% sát thương mỗi 10 điểm hồi kỹ năng của kỹ năng được nâng cấp."
+        }
+      }
+    ],
+    "bread-and-butter": [
+      {
+        "targets": [
+          "one-hit-wonder"
+        ],
+        "source": {
+          "kind": "wiki"
+        },
+        "basis": {
+          "partners": {
+            "one-hit-wonder": {
+              "wiki": [
+                "deals 7.5% increased damage per 10 ability haste you have",
+                "Augments that grant ability haste on the ability count",
+                "Bread and Butter/Cheese/Jam, Dashing, Pursuit of Haste",
+                "Spin To Win"
+              ]
+            }
+          }
+        },
+        "text": {
+          "en": "Its ability-specific haste counts toward One Hit Wonder's 7.5% damage bonus per 10 ability haste when it goes to the ability One Hit Wonder upgraded.",
+          "zh-TW": "它給的專屬技能加速若加在受一片歌手強化的技能上，會計入一片歌手每 10 技能加速增加 7.5% 傷害的倍率。",
+          "zh-CN": "它给的专属技能急速若加在受单曲红人强化的技能上，会计入单曲红人每 10 技能急速提升 7.5% 伤害的比例。",
+          "ja": "この個別スキルヘイストが一発屋で強化されたスキルに付く場合、一発屋のスキルヘイスト10ごとの7.5%ダメージ増加に加算される。",
+          "ko": "이 증강의 개별 스킬 가속이 원 히트 원더로 강화된 스킬에 붙으면 원 히트 원더의 스킬 가속 10당 7.5% 피해량 증가 계산에 포함됩니다.",
+          "de": "Liegt dieses fähigkeitsspezifische Fähigkeitstempo auf der durch One-Hit-Wonder aufgewerteten Fähigkeit, zählt es für dessen Schadensbonus von 7,5 % pro 10 Fähigkeitstempo.",
+          "es": "Si su aceleración específica de habilidad va a la habilidad mejorada por Artista de un solo éxito, cuenta para su 7,5% de daño adicional por cada 10 de aceleración de habilidades.",
+          "fr": "Si son accélération de compétence spécifique porte sur la compétence améliorée par Tube unique, elle compte dans son bonus de 7,5% de dégâts tous les 10 d'accélération de compétence.",
+          "pl": "Jeśli to przyspieszenie trafia na umiejętność ulepszoną przez Artystę Jednego Hitu, wlicza się do jego premii 7,5% obrażeń za każde 10 pkt. przyspieszenia umiejętności.",
+          "pt-BR": "Se a sua Aceleração específica de habilidade for para a habilidade aprimorada por Estrela de Um Sucesso Só, ela conta para o bônus de 7,5% de dano a cada 10 de Aceleração de Habilidade.",
+          "ru": "Если это специальное ускорение приходится на умение, улучшенное Группой одного хита, оно учитывается в ее бонусе 7,5% урона за каждые 10 ускорения умений.",
+          "tr": "Yeteneğe özel bu yetenek hızı Tek Kişilik Dev Kadro ile geliştirilen yeteneğe gelirse, her 10 yetenek hızı başına %7,5 hasar artışına dahil edilir.",
+          "vi": "Nếu điểm hồi kỹ năng riêng biệt này rơi vào kỹ năng được nâng cấp bởi Một Bài Nổi Luôn, nó được tính vào tỉ lệ tăng 7,5% sát thương mỗi 10 điểm hồi kỹ năng."
+        }
+      }
+    ],
+    "bread-and-jam": [
+      {
+        "targets": [
+          "one-hit-wonder"
+        ],
+        "source": {
+          "kind": "wiki"
+        },
+        "basis": {
+          "partners": {
+            "one-hit-wonder": {
+              "wiki": [
+                "deals 7.5% increased damage per 10 ability haste you have",
+                "Augments that grant ability haste on the ability count",
+                "Bread and Butter/Cheese/Jam, Dashing, Pursuit of Haste",
+                "Spin To Win"
+              ]
+            }
+          }
+        },
+        "text": {
+          "en": "Its ability-specific haste counts toward One Hit Wonder's 7.5% damage bonus per 10 ability haste when it goes to the ability One Hit Wonder upgraded.",
+          "zh-TW": "它給的專屬技能加速若加在受一片歌手強化的技能上，會計入一片歌手每 10 技能加速增加 7.5% 傷害的倍率。",
+          "zh-CN": "它给的专属技能急速若加在受单曲红人强化的技能上，会计入单曲红人每 10 技能急速提升 7.5% 伤害的比例。",
+          "ja": "この個別スキルヘイストが一発屋で強化されたスキルに付く場合、一発屋のスキルヘイスト10ごとの7.5%ダメージ増加に加算される。",
+          "ko": "이 증강의 개별 스킬 가속이 원 히트 원더로 강화된 스킬에 붙으면 원 히트 원더의 스킬 가속 10당 7.5% 피해량 증가 계산에 포함됩니다.",
+          "de": "Liegt dieses fähigkeitsspezifische Fähigkeitstempo auf der durch One-Hit-Wonder aufgewerteten Fähigkeit, zählt es für dessen Schadensbonus von 7,5 % pro 10 Fähigkeitstempo.",
+          "es": "Si su aceleración específica de habilidad va a la habilidad mejorada por Artista de un solo éxito, cuenta para su 7,5% de daño adicional por cada 10 de aceleración de habilidades.",
+          "fr": "Si son accélération de compétence spécifique porte sur la compétence améliorée par Tube unique, elle compte dans son bonus de 7,5% de dégâts tous les 10 d'accélération de compétence.",
+          "pl": "Jeśli to przyspieszenie trafia na umiejętność ulepszoną przez Artystę Jednego Hitu, wlicza się do jego premii 7,5% obrażeń za każde 10 pkt. przyspieszenia umiejętności.",
+          "pt-BR": "Se a sua Aceleração específica de habilidade for para a habilidade aprimorada por Estrela de Um Sucesso Só, ela conta para o bônus de 7,5% de dano a cada 10 de Aceleração de Habilidade.",
+          "ru": "Если это специальное ускорение приходится на умение, улучшенное Группой одного хита, оно учитывается в ее бонусе 7,5% урона за каждые 10 ускорения умений.",
+          "tr": "Yeteneğe özel bu yetenek hızı Tek Kişilik Dev Kadro ile geliştirilen yeteneğe gelirse, her 10 yetenek hızı başına %7,5 hasar artışına dahil edilir.",
+          "vi": "Nếu điểm hồi kỹ năng riêng biệt này rơi vào kỹ năng được nâng cấp bởi Một Bài Nổi Luôn, nó được tính vào tỉ lệ tăng 7,5% sát thương mỗi 10 điểm hồi kỹ năng."
+        }
+      }
+    ],
+    "bread-and-cheese": [
+      {
+        "targets": [
+          "one-hit-wonder"
+        ],
+        "source": {
+          "kind": "wiki"
+        },
+        "basis": {
+          "partners": {
+            "one-hit-wonder": {
+              "wiki": [
+                "deals 7.5% increased damage per 10 ability haste you have",
+                "Augments that grant ability haste on the ability count",
+                "Bread and Butter/Cheese/Jam, Dashing, Pursuit of Haste",
+                "Spin To Win"
+              ]
+            }
+          }
+        },
+        "text": {
+          "en": "Its ability-specific haste counts toward One Hit Wonder's 7.5% damage bonus per 10 ability haste when it goes to the ability One Hit Wonder upgraded.",
+          "zh-TW": "它給的專屬技能加速若加在受一片歌手強化的技能上，會計入一片歌手每 10 技能加速增加 7.5% 傷害的倍率。",
+          "zh-CN": "它给的专属技能急速若加在受单曲红人强化的技能上，会计入单曲红人每 10 技能急速提升 7.5% 伤害的比例。",
+          "ja": "この個別スキルヘイストが一発屋で強化されたスキルに付く場合、一発屋のスキルヘイスト10ごとの7.5%ダメージ増加に加算される。",
+          "ko": "이 증강의 개별 스킬 가속이 원 히트 원더로 강화된 스킬에 붙으면 원 히트 원더의 스킬 가속 10당 7.5% 피해량 증가 계산에 포함됩니다.",
+          "de": "Liegt dieses fähigkeitsspezifische Fähigkeitstempo auf der durch One-Hit-Wonder aufgewerteten Fähigkeit, zählt es für dessen Schadensbonus von 7,5 % pro 10 Fähigkeitstempo.",
+          "es": "Si su aceleración específica de habilidad va a la habilidad mejorada por Artista de un solo éxito, cuenta para su 7,5% de daño adicional por cada 10 de aceleración de habilidades.",
+          "fr": "Si son accélération de compétence spécifique porte sur la compétence améliorée par Tube unique, elle compte dans son bonus de 7,5% de dégâts tous les 10 d'accélération de compétence.",
+          "pl": "Jeśli to przyspieszenie trafia na umiejętność ulepszoną przez Artystę Jednego Hitu, wlicza się do jego premii 7,5% obrażeń za każde 10 pkt. przyspieszenia umiejętności.",
+          "pt-BR": "Se a sua Aceleração específica de habilidade for para a habilidade aprimorada por Estrela de Um Sucesso Só, ela conta para o bônus de 7,5% de dano a cada 10 de Aceleração de Habilidade.",
+          "ru": "Если это специальное ускорение приходится на умение, улучшенное Группой одного хита, оно учитывается в ее бонусе 7,5% урона за каждые 10 ускорения умений.",
+          "tr": "Yeteneğe özel bu yetenek hızı Tek Kişilik Dev Kadro ile geliştirilen yeteneğe gelirse, her 10 yetenek hızı başına %7,5 hasar artışına dahil edilir.",
+          "vi": "Nếu điểm hồi kỹ năng riêng biệt này rơi vào kỹ năng được nâng cấp bởi Một Bài Nổi Luôn, nó được tính vào tỉ lệ tăng 7,5% sát thương mỗi 10 điểm hồi kỹ năng."
+        }
+      }
+    ],
+    "dashing": [
+      {
+        "targets": [
+          "one-hit-wonder"
+        ],
+        "source": {
+          "kind": "wiki"
+        },
+        "basis": {
+          "partners": {
+            "one-hit-wonder": {
+              "wiki": [
+                "deals 7.5% increased damage per 10 ability haste you have",
+                "Augments that grant ability haste on the ability count",
+                "Bread and Butter/Cheese/Jam, Dashing, Pursuit of Haste",
+                "Spin To Win"
+              ]
+            }
+          }
+        },
+        "text": {
+          "en": "Its ability-specific haste counts toward One Hit Wonder's 7.5% damage bonus per 10 ability haste when it goes to the ability One Hit Wonder upgraded.",
+          "zh-TW": "它給的專屬技能加速若加在受一片歌手強化的技能上，會計入一片歌手每 10 技能加速增加 7.5% 傷害的倍率。",
+          "zh-CN": "它给的专属技能急速若加在受单曲红人强化的技能上，会计入单曲红人每 10 技能急速提升 7.5% 伤害的比例。",
+          "ja": "この個別スキルヘイストが一発屋で強化されたスキルに付く場合、一発屋のスキルヘイスト10ごとの7.5%ダメージ増加に加算される。",
+          "ko": "이 증강의 개별 스킬 가속이 원 히트 원더로 강화된 스킬에 붙으면 원 히트 원더의 스킬 가속 10당 7.5% 피해량 증가 계산에 포함됩니다.",
+          "de": "Liegt dieses fähigkeitsspezifische Fähigkeitstempo auf der durch One-Hit-Wonder aufgewerteten Fähigkeit, zählt es für dessen Schadensbonus von 7,5 % pro 10 Fähigkeitstempo.",
+          "es": "Si su aceleración específica de habilidad va a la habilidad mejorada por Artista de un solo éxito, cuenta para su 7,5% de daño adicional por cada 10 de aceleración de habilidades.",
+          "fr": "Si son accélération de compétence spécifique porte sur la compétence améliorée par Tube unique, elle compte dans son bonus de 7,5% de dégâts tous les 10 d'accélération de compétence.",
+          "pl": "Jeśli to przyspieszenie trafia na umiejętność ulepszoną przez Artystę Jednego Hitu, wlicza się do jego premii 7,5% obrażeń za każde 10 pkt. przyspieszenia umiejętności.",
+          "pt-BR": "Se a sua Aceleração específica de habilidade for para a habilidade aprimorada por Estrela de Um Sucesso Só, ela conta para o bônus de 7,5% de dano a cada 10 de Aceleração de Habilidade.",
+          "ru": "Если это специальное ускорение приходится на умение, улучшенное Группой одного хита, оно учитывается в ее бонусе 7,5% урона за каждые 10 ускорения умений.",
+          "tr": "Yeteneğe özel bu yetenek hızı Tek Kişilik Dev Kadro ile geliştirilen yeteneğe gelirse, her 10 yetenek hızı başına %7,5 hasar artışına dahil edilir.",
+          "vi": "Nếu điểm hồi kỹ năng riêng biệt này rơi vào kỹ năng được nâng cấp bởi Một Bài Nổi Luôn, nó được tính vào tỉ lệ tăng 7,5% sát thương mỗi 10 điểm hồi kỹ năng."
+        }
+      }
+    ],
+    "pursuit-of-haste": [
+      {
+        "targets": [
+          "one-hit-wonder"
+        ],
+        "source": {
+          "kind": "wiki"
+        },
+        "basis": {
+          "partners": {
+            "one-hit-wonder": {
+              "wiki": [
+                "deals 7.5% increased damage per 10 ability haste you have",
+                "Augments that grant ability haste on the ability count",
+                "Bread and Butter/Cheese/Jam, Dashing, Pursuit of Haste",
+                "Spin To Win"
+              ]
+            }
+          }
+        },
+        "text": {
+          "en": "Its ability-specific haste counts toward One Hit Wonder's 7.5% damage bonus per 10 ability haste when it goes to the ability One Hit Wonder upgraded.",
+          "zh-TW": "它給的專屬技能加速若加在受一片歌手強化的技能上，會計入一片歌手每 10 技能加速增加 7.5% 傷害的倍率。",
+          "zh-CN": "它给的专属技能急速若加在受单曲红人强化的技能上，会计入单曲红人每 10 技能急速提升 7.5% 伤害的比例。",
+          "ja": "この個別スキルヘイストが一発屋で強化されたスキルに付く場合、一発屋のスキルヘイスト10ごとの7.5%ダメージ増加に加算される。",
+          "ko": "이 증강의 개별 스킬 가속이 원 히트 원더로 강화된 스킬에 붙으면 원 히트 원더의 스킬 가속 10당 7.5% 피해량 증가 계산에 포함됩니다.",
+          "de": "Liegt dieses fähigkeitsspezifische Fähigkeitstempo auf der durch One-Hit-Wonder aufgewerteten Fähigkeit, zählt es für dessen Schadensbonus von 7,5 % pro 10 Fähigkeitstempo.",
+          "es": "Si su aceleración específica de habilidad va a la habilidad mejorada por Artista de un solo éxito, cuenta para su 7,5% de daño adicional por cada 10 de aceleración de habilidades.",
+          "fr": "Si son accélération de compétence spécifique porte sur la compétence améliorée par Tube unique, elle compte dans son bonus de 7,5% de dégâts tous les 10 d'accélération de compétence.",
+          "pl": "Jeśli to przyspieszenie trafia na umiejętność ulepszoną przez Artystę Jednego Hitu, wlicza się do jego premii 7,5% obrażeń za każde 10 pkt. przyspieszenia umiejętności.",
+          "pt-BR": "Se a sua Aceleração específica de habilidade for para a habilidade aprimorada por Estrela de Um Sucesso Só, ela conta para o bônus de 7,5% de dano a cada 10 de Aceleração de Habilidade.",
+          "ru": "Если это специальное ускорение приходится на умение, улучшенное Группой одного хита, оно учитывается в ее бонусе 7,5% урона за каждые 10 ускорения умений.",
+          "tr": "Yeteneğe özel bu yetenek hızı Tek Kişilik Dev Kadro ile geliştirilen yeteneğe gelirse, her 10 yetenek hızı başına %7,5 hasar artışına dahil edilir.",
+          "vi": "Nếu điểm hồi kỹ năng riêng biệt này rơi vào kỹ năng được nâng cấp bởi Một Bài Nổi Luôn, nó được tính vào tỉ lệ tăng 7,5% sát thương mỗi 10 điểm hồi kỹ năng."
+        }
+      }
+    ],
+    "spin-to-win": [
+      {
+        "targets": [
+          "one-hit-wonder"
+        ],
+        "source": {
+          "kind": "wiki"
+        },
+        "basis": {
+          "partners": {
+            "one-hit-wonder": {
+              "wiki": [
+                "deals 7.5% increased damage per 10 ability haste you have",
+                "Augments that grant ability haste on the ability count",
+                "Bread and Butter/Cheese/Jam, Dashing, Pursuit of Haste",
+                "Spin To Win"
+              ]
+            }
+          }
+        },
+        "text": {
+          "en": "Its ability-specific haste counts toward One Hit Wonder's 7.5% damage bonus per 10 ability haste when it goes to the ability One Hit Wonder upgraded.",
+          "zh-TW": "它給的專屬技能加速若加在受一片歌手強化的技能上，會計入一片歌手每 10 技能加速增加 7.5% 傷害的倍率。",
+          "zh-CN": "它给的专属技能急速若加在受单曲红人强化的技能上，会计入单曲红人每 10 技能急速提升 7.5% 伤害的比例。",
+          "ja": "この個別スキルヘイストが一発屋で強化されたスキルに付く場合、一発屋のスキルヘイスト10ごとの7.5%ダメージ増加に加算される。",
+          "ko": "이 증강의 개별 스킬 가속이 원 히트 원더로 강화된 스킬에 붙으면 원 히트 원더의 스킬 가속 10당 7.5% 피해량 증가 계산에 포함됩니다.",
+          "de": "Liegt dieses fähigkeitsspezifische Fähigkeitstempo auf der durch One-Hit-Wonder aufgewerteten Fähigkeit, zählt es für dessen Schadensbonus von 7,5 % pro 10 Fähigkeitstempo.",
+          "es": "Si su aceleración específica de habilidad va a la habilidad mejorada por Artista de un solo éxito, cuenta para su 7,5% de daño adicional por cada 10 de aceleración de habilidades.",
+          "fr": "Si son accélération de compétence spécifique porte sur la compétence améliorée par Tube unique, elle compte dans son bonus de 7,5% de dégâts tous les 10 d'accélération de compétence.",
+          "pl": "Jeśli to przyspieszenie trafia na umiejętność ulepszoną przez Artystę Jednego Hitu, wlicza się do jego premii 7,5% obrażeń za każde 10 pkt. przyspieszenia umiejętności.",
+          "pt-BR": "Se a sua Aceleração específica de habilidade for para a habilidade aprimorada por Estrela de Um Sucesso Só, ela conta para o bônus de 7,5% de dano a cada 10 de Aceleração de Habilidade.",
+          "ru": "Если это специальное ускорение приходится на умение, улучшенное Группой одного хита, оно учитывается в ее бонусе 7,5% урона за каждые 10 ускорения умений.",
+          "tr": "Yeteneğe özel bu yetenek hızı Tek Kişilik Dev Kadro ile geliştirilen yeteneğe gelirse, her 10 yetenek hızı başına %7,5 hasar artışına dahil edilir.",
+          "vi": "Nếu điểm hồi kỹ năng riêng biệt này rơi vào kỹ năng được nâng cấp bởi Một Bài Nổi Luôn, nó được tính vào tỉ lệ tăng 7,5% sát thương mỗi 10 điểm hồi kỹ năng."
+        }
+      }
+    ],
     "crimson-cobalt": [
       {
         "targets": [],
