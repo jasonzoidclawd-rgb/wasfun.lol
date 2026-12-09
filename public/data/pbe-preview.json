@@ -9,7 +9,7 @@
     {
       "entity_type": "augment",
       "canonical_id": "Snowbomb",
-      "slug": "snowbomb",
+      "slug": "snowblast",
       "names": {
         "en": "Snowblast",
         "zh-TW": "雪爆",
@@ -44,12 +44,13 @@
       "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
-      "known": false
+      "known": true,
+      "href": "/augments/snowblast"
     },
     {
       "entity_type": "augment",
       "canonical_id": "TitansPulse",
-      "slug": "titans-pulse",
+      "slug": "stay-resolute",
       "names": {
         "en": "Stay Resolute",
         "zh-TW": "果斷",
@@ -81,12 +82,13 @@
       "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
-      "known": false
+      "known": true,
+      "href": "/augments/stay-resolute"
     },
     {
       "entity_type": "augment",
       "canonical_id": "Upgrade_Stormsurge",
-      "slug": "upgrade_-stormsurge",
+      "slug": "upgrade-stormsurge",
       "names": {
         "de": "Sturmblitz aufwerten",
         "en": "Upgrade Stormsurge",
@@ -118,7 +120,8 @@
       "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "landed": false,
       "is_hotfix": false,
-      "known": false
+      "known": true,
+      "href": "/augments/upgrade-stormsurge"
     },
     {
       "entity_type": "champion",

@@ -358,17 +358,24 @@ def _arena_index(arena_en: dict | list) -> dict[str, list[dict]]:
     return index
 
 
+def _riot_name_id(augment: dict) -> str:
+    """Riot's own id for a roster row (string-table keys follow it), before any rename mapping."""
+    return str(augment.get("riotAugmentNameId") or augment.get("augmentNameId") or "")
+
+
 def _roster_rows(roster: dict | list) -> list[dict]:
     """Registry rows that can be Mayhem cards; Headliner upgrade rows never are.
 
-    A row whose id Riot renamed comes back under the id our data already uses.
+    A row whose id Riot renamed comes back under the id our data already uses;
+    `riotAugmentNameId` keeps Riot's id, which the string-table keys follow.
     """
     augments = roster.get("augments", roster) if isinstance(roster, dict) else roster
     if not isinstance(augments, list):
         return []
     return [
         augment if canonical_augment_name_id(augment["augmentNameId"]) == augment["augmentNameId"]
-        else {**augment, "augmentNameId": canonical_augment_name_id(augment["augmentNameId"])}
+        else {**augment, "augmentNameId": canonical_augment_name_id(augment["augmentNameId"]),
+              "riotAugmentNameId": augment["augmentNameId"]}
         for augment in augments
         if isinstance(augment, dict) and augment.get("augmentNameId") and not is_non_card_roster_row(augment)
     ]
@@ -385,7 +392,7 @@ def _mayhem_roster_augments(
         augment_id = augment.get("augmentNameId", "")
         if augment_id:
             registry_by_id[augment_id] = augment
-        token = registry_token(augment.get("augmentNameId", ""))
+        token = registry_token(_riot_name_id(augment))
         if token:
             registry_by_token.setdefault(token, []).append(augment)
 
@@ -496,12 +503,13 @@ def _slug_from_name_id(name_id: str) -> str:
 def _roster_tokens(
     augment: dict, stringtable_index: dict[str, dict], kiwi_definition: dict | None = None
 ) -> list[str]:
-    name_id = augment.get("augmentNameId", "")
+    name_id = _riot_name_id(augment)
     values = [
         name_id,
         name_id.removeprefix("ARAM_"),
         augment.get("nameTRA", ""),
         _slug_from_name_id(name_id),
+        augment.get("augmentNameId", ""),
     ]
     tokens = [registry_token(value) for value in values]
     tokens.extend(kiwi_definition.get("tokens", []) if kiwi_definition else [])

@@ -27,60 +27,6 @@
           "changes": [
             {
               "subject": {
-                "en": "Echo Cast",
-                "zh-tw": "共鳴施放",
-                "zh-cn": "回响施放",
-                "ja-jp": "エコー キャスト",
-                "ko-kr": "메아리 시전",
-                "es-mx": "Lanzamiento en Eco",
-                "pt-br": "Conjuração Ecoante",
-                "de-de": "Echo-Aktivierung",
-                "fr-fr": "Écho",
-                "ru-ru": "Отзвук умения",
-                "vi-vn": "Thi Triển Dội Âm",
-                "tr-tr": "Yankılı Yetenek",
-                "pl-pl": "Użycie Echa"
-              },
-              "text": {
-                "en": "Removed in the CommunityDragon snapshot."
-              },
-              "kind": "removed",
-              "detectedAt": "2026-12-09T13:31:21.939113Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "augment",
-                  "slug": "ability_-self-a-o-e_-double-cast",
-                  "name": "Echo Cast",
-                  "known": false,
-                  "names": {
-                    "zh-tw": "共鳴施放",
-                    "zh-cn": "回响施放",
-                    "ja-jp": "エコー キャスト",
-                    "ko-kr": "메아리 시전",
-                    "es-mx": "Lanzamiento en Eco",
-                    "pt-br": "Conjuração Ecoante",
-                    "de-de": "Echo-Aktivierung",
-                    "fr-fr": "Écho",
-                    "ru-ru": "Отзвук умения",
-                    "vi-vn": "Thi Triển Dội Âm",
-                    "tr-tr": "Yankılı Yetenek",
-                    "pl-pl": "Użycie Echa"
-                  }
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [],
-              "labels": [],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
                 "en": "Big Shot",
                 "zh-tw": "狂暴一擊",
                 "zh-cn": "大腕",
@@ -413,68 +359,6 @@
             },
             {
               "subject": {
-                "en": "Titan's Resolve",
-                "zh-tw": "泰坦的決意",
-                "zh-cn": "泰坦的坚决",
-                "ja-jp": "巨人の誓い",
-                "ko-kr": "거인의 결의",
-                "es-mx": "Valor del Titán",
-                "pt-br": "Determinação Titânica",
-                "de-de": "Entschlossenheit des Titanen",
-                "fr-fr": "Détermination du titan",
-                "ru-ru": "Решимость титана",
-                "vi-vn": "Quyền Năng Khổng Lồ",
-                "tr-tr": "Titanın Azmi",
-                "pl-pl": "Determinacja Kolosa"
-              },
-              "text": {
-                "en": "values.Stacks_Max: 7.0 → 8.0"
-              },
-              "kind": "changed",
-              "detectedAt": "2026-12-09T13:31:21.939113Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "augment",
-                  "slug": "im-the-juggernaut",
-                  "name": "Titan's Resolve",
-                  "known": false,
-                  "names": {
-                    "zh-tw": "泰坦的決意",
-                    "zh-cn": "泰坦的坚决",
-                    "ja-jp": "巨人の誓い",
-                    "ko-kr": "거인의 결의",
-                    "es-mx": "Valor del Titán",
-                    "pt-br": "Determinação Titânica",
-                    "de-de": "Entschlossenheit des Titanen",
-                    "fr-fr": "Détermination du titan",
-                    "ru-ru": "Решимость титана",
-                    "vi-vn": "Quyền Năng Khổng Lồ",
-                    "tr-tr": "Titanın Azmi",
-                    "pl-pl": "Determinacja Kolosa"
-                  }
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "values.Stacks_Max",
-                  "before": "7.0",
-                  "after": "8.0"
-                }
-              ],
-              "labels": [
-                "values.Stacks_Max"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
                 "en": "Slime Time",
                 "zh-tw": "史萊姆時間",
                 "zh-cn": "史莱姆时间",
@@ -609,6 +493,70 @@
                 "formulas.{0c0f49f5}.0.StartValue",
                 "formulas.{0c0f49f5}.1.Coefficient",
                 "formulas.{0c0f49f5}.1.Stat"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              },
+              "riotNotes": "not-listed"
+            },
+            {
+              "subject": {
+                "en": "Titan's Resolve",
+                "zh-tw": "泰坦的決意",
+                "zh-cn": "泰坦的坚决",
+                "ja-jp": "巨人の誓い",
+                "ko-kr": "거인의 결의",
+                "es-mx": "Valor del Titán",
+                "pt-br": "Determinação Titânica",
+                "de-de": "Entschlossenheit des Titanen",
+                "fr-fr": "Détermination du titan",
+                "ru-ru": "Решимость титана",
+                "vi-vn": "Quyền Năng Khổng Lồ",
+                "tr-tr": "Titanın Azmi",
+                "pl-pl": "Determinacja Kolosa"
+              },
+              "text": {
+                "en": "values.Stacks_Max: 7.0 → 8.0"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-12-09T13:31:21.939113Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "augment",
+                  "slug": "titans-resolve",
+                  "name": "Titan's Resolve",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "泰坦的決意",
+                    "zh-cn": "泰坦的坚决",
+                    "ja-jp": "巨人の誓い",
+                    "ko-kr": "거인의 결의",
+                    "es-mx": "Valor del Titán",
+                    "pt-br": "Determinação Titânica",
+                    "de-de": "Entschlossenheit des Titanen",
+                    "fr-fr": "Détermination du titan",
+                    "ru-ru": "Решимость титана",
+                    "vi-vn": "Quyền Năng Khổng Lồ",
+                    "tr-tr": "Titanın Azmi",
+                    "pl-pl": "Determinacja Kolosa"
+                  },
+                  "href": "/augments/titans-resolve"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "values.Stacks_Max",
+                  "before": "7.0",
+                  "after": "8.0"
+                }
+              ],
+              "labels": [
+                "values.Stacks_Max"
               ],
               "impact": {
                 "damageRelevant": false,
@@ -1205,14 +1153,13 @@
         }
       ],
       "summary": {
-        "totalChanges": 15,
+        "totalChanges": 14,
         "byKind": {
-          "removed": 1,
           "changed": 13,
           "added": 1
         },
         "byEntityType": {
-          "augment": 7,
+          "augment": 6,
           "champion": 7,
           "item": 1
         },
@@ -2990,9 +2937,9 @@
               "targets": [
                 {
                   "type": "augment",
-                  "slug": "poro-charge_-active",
+                  "slug": "poro-stampede",
                   "name": "Poro Stampede",
-                  "known": false,
+                  "known": true,
                   "names": {
                     "zh-tw": "普羅衝鋒",
                     "zh-cn": "魄罗蛮冲",
@@ -3006,7 +2953,8 @@
                     "vi-vn": "Poro Càn Quét",
                     "tr-tr": "Poro Sürüsü",
                     "pl-pl": "Pęd Poro"
-                  }
+                  },
+                  "href": "/augments/poro-stampede"
                 }
               ],
               "relatedEntities": [],
@@ -3016,7 +2964,8 @@
                 "damageRelevant": false,
                 "modelSignals": [],
                 "engineRefs": []
-              }
+              },
+              "riotNotes": "not-listed"
             }
           ]
         },

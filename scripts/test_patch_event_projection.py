@@ -20,6 +20,7 @@ from patch_event_projection import (
     catalog_names,
     patch_boundary_lanes,
     whole_patch_diff_available,
+    with_catalog_slugs,
 )
 
 
@@ -134,6 +135,33 @@ class PatchEventProjectionTests(unittest.TestCase):
         self.assertEqual(historical["version"], "26.12")
         self.assertEqual(historical["sections"], [])
         self.assertNotIn("comparison", json.dumps(projection))
+
+    def test_an_augment_row_links_by_the_catalog_slug_for_its_id(self):
+        # 26.24: the snapshot slugs Titan's Resolve from its id (im-the-juggernaut); the catalog page is titans-resolve.
+        titans = event(entity_type="augment", canonical_id="ARAM_ImTheJuggernaut", slug="im-the-juggernaut",
+                       names={"en": "Titan's Resolve"}, fields_changed=["values.Stacks_Max"],
+                       before={"values.Stacks_Max": 7}, after={"values.Stacks_Max": 8})
+        patch_events = {"current_open_cycle": "26.13", "comparisons": comparisons(ADJACENT, "26.13"), "events": [titans]}
+        projection = build_patch_notes_projection(
+            with_catalog_slugs(patch_events, {"ARAM_ImTheJuggernaut": "titans-resolve"}),
+            {"patches": [{"version": "26.13"}]},
+            known={"champion": set(), "item": set(), "augment": {"titans-resolve"}},
+        )
+        target = projection["patches"][0]["sections"][0]["changes"][0]["targets"][0]
+        self.assertEqual((target["slug"], target["known"], target.get("href")),
+                         ("titans-resolve", True, "/augments/titans-resolve"))
+
+    def test_the_return_of_a_live_augment_after_a_file_gap_is_not_an_addition(self):
+        common = {"entity_type": "augment", "canonical_id": "Ability_SelfAOE_DoubleCast", "slug": "echo-cast",
+                  "names": {"en": "Echo Cast"}, "fields_changed": [], "before": {}, "after": {}}
+        patch_events = {"current_open_cycle": "26.13", "comparisons": comparisons(ADJACENT, "26.13"),
+                        "events": [event(**common, change_kind="removed"), event(**common, change_kind="added")]}
+        metadata = {"patches": [{"version": "26.13"}]}
+        live = build_patch_notes_projection(patch_events, metadata, live_augments={"echo-cast"})
+        self.assertEqual(live["patches"][0]["sections"], [])
+        # Not listed as live: both rows stay, as before.
+        gone = build_patch_notes_projection(patch_events, metadata)
+        self.assertEqual(sorted(c["kind"] for c in gone["patches"][0]["sections"][0]["changes"]), ["added", "removed"])
 
     def test_projection_keeps_only_current_open_live_cycle(self):
         projection = build_patch_notes_projection(

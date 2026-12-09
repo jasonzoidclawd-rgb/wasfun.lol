@@ -21,6 +21,7 @@ from patch_event_projection import (
     build_patch_notes_projection,
     build_preview_projection,
     catalog_names,
+    with_catalog_slugs,
 )
 
 PUBLIC_DATA_DIR = ROOT / "public" / "data"
@@ -375,6 +376,15 @@ def build_live_entity_lookup(internal_dir: Path) -> dict[str, set[str]]:
     }
 
 
+def build_augment_slug_by_id(internal_dir: Path) -> dict[str, str]:
+    """{CommunityDragon augment id: catalog slug}, for patch events keyed by id."""
+    return {
+        str(row["augmentId"]): str(row["slug"])
+        for row in read_json(internal_dir / "augments.json").get("augments", [])
+        if isinstance(row, dict) and row.get("augmentId") and row.get("slug")
+    }
+
+
 def build_live_augment_slugs(internal_dir: Path) -> set[str]:
     """Augments the catalog lists as live today: a patch-notes "removed" row for
     one of these is a gap in the game files, not a removal."""
@@ -528,7 +538,8 @@ def export_public_catalog(
     known_entities = build_live_entity_lookup(internal_dir)
     locale_text = read_optional_json(internal_dir / "patch-text-locales.json")
     catalog = build_catalog_names(internal_dir, locale_text.get("names"))
-    patch_events = read_json(internal_dir / "patch-events.json")
+    augment_slugs = build_augment_slug_by_id(internal_dir)
+    patch_events = with_catalog_slugs(read_json(internal_dir / "patch-events.json"), augment_slugs)
     patch_metadata = read_json(internal_dir / "patch-metadata.json")
     write_json(
         public_dir / "patch-notes.json",
@@ -536,7 +547,7 @@ def export_public_catalog(
             patch_events,
             patch_metadata,
             known=known_entities,
-            pbe_archive=read_json(internal_dir / "pbe-preview.json"),
+            pbe_archive=with_catalog_slugs(read_json(internal_dir / "pbe-preview.json"), augment_slugs),
             live_augments=build_live_augment_slugs(internal_dir),
             catalog=catalog,
             locale_text=locale_text,
@@ -544,7 +555,7 @@ def export_public_catalog(
             riot_notes=riot_status_index(read_optional_json(internal_dir / "undocumented-changes.json")),
         ),
     )
-    pbe_archive = read_json(internal_dir / "pbe-preview.json")
+    pbe_archive = with_catalog_slugs(read_json(internal_dir / "pbe-preview.json"), augment_slugs)
     write_json(
         public_dir / "pbe-preview.json",
         build_preview_projection(
