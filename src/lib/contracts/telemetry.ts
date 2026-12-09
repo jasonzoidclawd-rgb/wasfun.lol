@@ -71,4 +71,10 @@ export interface SafeMatchExport {
   }>;
   /** The `slot` of the uploader's row; only alongside `contributorRounds`. */
   contributorSlot?: string;
+  /**
+   * The server the game was played on, as the client names it (`TW2`, `NA1`,
+   * `KR`), so games can be split by server. Overlay builds after 0.3.19 send
+   * it; older uploads and the crawler before the same change leave it out.
+   */
+  platformId?: string;
 }

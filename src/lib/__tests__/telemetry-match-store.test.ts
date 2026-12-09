@@ -31,6 +31,11 @@ function match(overrides: Partial<SafeMatchExport> = {}): SafeMatchExport {
 }
 
 describe("toStoreRows", () => {
+  test("names the server column only when the upload sent a server code", () => {
+    expect(toStoreRows([match({ platformId: "NA1" })], BATCH_ID).matches[0].platform_id).toBe("NA1");
+    expect("platform_id" in toStoreRows([match()], BATCH_ID).matches[0]).toBe(false);
+  });
+
   test("one match row and ten participant rows, tied to the batch", () => {
     const rows = toStoreRows([match()], BATCH_ID);
     expect(rows.matches).toEqual([

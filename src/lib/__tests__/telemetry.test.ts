@@ -210,6 +210,17 @@ describe("parseBatch (server-side allowlist re-validation)", () => {
     expect(parseBatch([validMatch({ contributorSlot: "nobody", contributorRounds: [round] })]).ok).toBe(false);
   });
 
+  test("keeps a server code and drops a bad one without losing the game", () => {
+    const kept = parseBatch([validMatch({ platformId: "TW2" })]);
+    expect(kept.ok).toBe(true);
+    if (kept.ok) expect(kept.matches[0].platformId).toBe("TW2");
+    for (const platformId of ["tw2", "TW2 Garena", "X", 7, "", "ABCDEFG"]) {
+      const result = parseBatch([validMatch({ platformId })]);
+      expect(result.ok, JSON.stringify(platformId)).toBe(true);
+      if (result.ok) expect("platformId" in result.matches[0], JSON.stringify(platformId)).toBe(false);
+    }
+  });
+
   test("keeps the play-style numbers when sent and still accepts uploads without them", () => {
     const sent = validMatch();
     const extras = {
@@ -739,7 +750,9 @@ describe("telemetry upload handler", () => {
     exported.participants.forEach((player: { slot: string }, index: number) => {
       player.slot = `crawler-slot-${index}`;
     });
-    expect(parseBatch([exported]).ok).toBe(true);
+    const parsed = parseBatch([exported]);
+    expect(parsed.ok).toBe(true);
+    if (parsed.ok) expect(parsed.matches[0].platformId).toBe("TW2");
     const request = new Request("http://test.local", {
       method: "POST",
       headers: { authorization: "Bearer good-token", "content-encoding": "gzip" },

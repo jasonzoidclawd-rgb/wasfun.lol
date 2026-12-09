@@ -13,6 +13,9 @@ export interface StoreMatchRow {
   source: string;
   collected_at: string | null;
   contributor_slot: string | null;
+  // Only on rows that sent it, so a database without the column still takes
+  // older uploads (migration 20261209_telemetry_platform_id.sql).
+  platform_id?: string;
 }
 
 export interface StoreParticipantRow {
@@ -109,6 +112,7 @@ export function toStoreRows(matches: SafeMatchExport[], batchId: string): StoreR
       source: match.source,
       collected_at: timestampOrNull(match.collectedAt),
       contributor_slot: match.contributorSlot ?? null,
+      ...(match.platformId ? { platform_id: match.platformId } : {}),
     });
     for (const participant of match.participants) {
       rows.participants.push({
