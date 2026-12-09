@@ -17,8 +17,11 @@ afterEach(() => {
   for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
 
-/** A fake `gh` that logs what it was asked and answers `run list` with a count. */
-function run(queued: number, inProgress: number) {
+/**
+ * A fake `gh` that logs what it was asked and answers `run list` with a count,
+ * or, for the "--limit 1" age query, with the seconds since that workflow's last run.
+ */
+function run(queued: number, inProgress: number, ages: Record<string, number> = {}) {
   const dir = mkdtempSync(path.join(tmpdir(), "trigger-"));
   dirs.push(dir);
   const log = path.join(dir, "calls.log");
@@ -28,7 +31,12 @@ function run(queued: number, inProgress: number) {
     `#!/bin/bash
 echo "$@" >> "${log}"
 if [ "$1 $2" = "run list" ]; then
-  case "$*" in *"--status queued"*) echo ${queued};; *) echo ${inProgress};; esac
+  case "$*" in
+${Object.entries(ages).map(([wf, age]) => `    *"--workflow ${wf} --limit 1"*) echo ${age};;`).join("\n")}
+    *"--limit 1"*) echo 999999999;;
+    *"--status queued"*) echo ${queued};;
+    *) echo ${inProgress};;
+  esac
 fi
 `,
   );
@@ -60,12 +68,32 @@ describe("Mac mini workflow trigger", () => {
     }
   });
 
-  test("only the cheap, safe-anytime workflow is on the list; the long jobs stay on cron", () => {
+  test("starts the BigQuery mirror at most hourly and the Supabase backup at most daily", () => {
+    const due = run(0, 0);
+    expect(due.calls).toContain("workflow run bigquery-mirror.yml -R jasonzoidclawd-rgb/wasfun.lol --ref main");
+    expect(due.calls).toContain("workflow run supabase-backup.yml -R jasonzoidclawd-rgb/wasfun.lol --ref main");
+
+    const recent = run(0, 0, { "bigquery-mirror.yml": 1800, "supabase-backup.yml": 20 * 3600 });
+    expect(recent.result.status).toBe(0);
+    expect(recent.calls).toContain("workflow run feedback-to-issues.yml");
+    expect(recent.calls).not.toContain("workflow run bigquery-mirror.yml");
+    expect(recent.calls).not.toContain("workflow run supabase-backup.yml");
+
+    const later = run(0, 0, { "bigquery-mirror.yml": 3300, "supabase-backup.yml": 23 * 3600 });
+    expect(later.calls).toContain("workflow run bigquery-mirror.yml");
+    expect(later.calls).toContain("workflow run supabase-backup.yml");
+  });
+
+  test("only cheap, safe-anytime workflows are on the list; the long jobs stay on cron", () => {
     const text = readFileSync(script, "utf-8");
-    expect(text).toContain("WORKFLOWS=(feedback-to-issues.yml)");
+    expect(text).toContain("WORKFLOWS=(feedback-to-issues.yml:0 bigquery-mirror.yml:3300 supabase-backup.yml:82800)");
     expect(text).not.toContain("update-data");
-    const feedback = readFileSync(path.join(root, ".github/workflows/feedback-to-issues.yml"), "utf-8");
-    expect(feedback).toContain("workflow_dispatch:");
+    for (const file of ["feedback-to-issues.yml", "bigquery-mirror.yml", "supabase-backup.yml"]) {
+      const workflow = readFileSync(path.join(root, ".github/workflows", file), "utf-8");
+      expect(workflow).toContain("workflow_dispatch:");
+      // A second dispatch while one runs must wait, not run two copies against Supabase.
+      if (file !== "feedback-to-issues.yml") expect(workflow).toMatch(/concurrency:\s*\n\s*group:/);
+    }
   });
 
   test("the setup script installs a per-user agent without sudo", () => {

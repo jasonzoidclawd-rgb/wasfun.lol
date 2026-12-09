@@ -103,6 +103,16 @@ function parseJson(text: string): unknown {
   }
 }
 
+/**
+ * The upload route drains only when `WASFUN_TELEMETRY_DRAIN=1` (owner choice
+ * 2026-12-09: the drain's steady random writes kept the free-plan Supabase
+ * disk IO budget from recovering). Paused, uploads are still answered and kept
+ * in R2 as "stored" receipts, so a later drain picks them all up.
+ */
+export function telemetryDrainEnabled(env: Record<string, string | undefined> = process.env): boolean {
+  return env.WASFUN_TELEMETRY_DRAIN === "1";
+}
+
 let running = false;
 // Kept for the life of this server process; a restart retries every batch once.
 const failedAt: FailedBatches = new Map();

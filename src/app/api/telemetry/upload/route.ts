@@ -1,15 +1,15 @@
 import { after } from "next/server";
 import { handleTelemetryUpload } from "@/lib/api/telemetry";
 import { createTelemetryDeps } from "@/lib/api/telemetry-deps";
-import { drainOnce } from "@/lib/telemetry/drain";
+import { drainOnce, telemetryDrainEnabled } from "@/lib/telemetry/drain";
 import { createDrainDeps } from "@/lib/telemetry/drain-deps";
 
 export async function POST(request: Request): Promise<Response> {
   const response = await handleTelemetryUpload(request, createTelemetryDeps());
   // After the answer is sent, sort stored games into the match store. A
   // failure here never reaches the overlay: the receipt stays "stored" and the
-  // next upload tries again.
-  if (response.ok) {
+  // next upload tries again. Paused unless WASFUN_TELEMETRY_DRAIN=1.
+  if (response.ok && telemetryDrainEnabled()) {
     after(async () => {
       try {
         const result = await drainOnce(createDrainDeps());
