@@ -338,6 +338,11 @@ def schema(table: str) -> dict:
     return {"fields": [{"name": n, "type": t, "mode": m} for n, t, m in TABLES[table][1]]}
 
 
+def last_batch_sql(project: str) -> str:
+    """Newest copied upload; the alias avoids AT, a BigQuery reserved keyword (run 48216866667 failed on `AS at`)."""
+    return f"SELECT MAX(created_at) AS last_at FROM `{project}.{DATASET}.telemetry_batches`"
+
+
 def merge_sql(project: str, table: str) -> str:
     keys, cols = TABLES[table]
     names = [n for n, _, _ in cols]
@@ -345,7 +350,7 @@ def merge_sql(project: str, table: str) -> str:
     sets = ", ".join(f"{n} = s.{n}" for n in names if n not in keys)
     return (f"MERGE `{project}.{DATASET}.{table}` t USING "
             f"(SELECT * FROM `{project}.{DATASET}._stage_{table}` "
-            f"QUALIFY ROW_NUMBER() OVER (PARTITION BY {', '.join(keys)}) = 1) s ON {on} "
+            f"WHERE TRUE QUALIFY ROW_NUMBER() OVER (PARTITION BY {', '.join(keys)}) = 1) s ON {on} "
             f"WHEN MATCHED THEN UPDATE SET {sets} "
             f"WHEN NOT MATCHED THEN INSERT ({', '.join(names)}) VALUES ({', '.join('s.' + n for n in names)})")
 
@@ -450,8 +455,8 @@ def copy(db: Supabase, bq: BigQuery, full: bool) -> dict:
     bq.ensure()
     since = None
     if not full:
-        last = bq.query(f"SELECT MAX(created_at) AS at FROM `{bq.project}.{DATASET}.telemetry_batches`")
-        value = last[0]["at"] if last else None
+        last = bq.query(last_batch_sql(bq.project))
+        value = last[0]["last_at"] if last else None
         if value is None:
             full = True
         else:
@@ -480,8 +485,8 @@ def copy_pg(pg: Postgres, bq: BigQuery, full: bool) -> dict:
     bq.ensure()
     since = None
     if not full:
-        last = bq.query(f"SELECT MAX(created_at) AS at FROM `{bq.project}.{DATASET}.telemetry_batches`")
-        value = last[0]["at"] if last else None
+        last = bq.query(last_batch_sql(bq.project))
+        value = last[0]["last_at"] if last else None
         if value is None:
             full = True
         else:

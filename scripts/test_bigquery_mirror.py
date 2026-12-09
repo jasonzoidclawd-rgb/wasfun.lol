@@ -1,4 +1,5 @@
 import json
+import re
 import unittest
 from datetime import datetime, timezone
 
@@ -143,7 +144,43 @@ class FakeBigQuery(m.BigQuery):
 
     def query(self, sql):
         self.queries.append(sql)
-        return [{"at": self.last}] if "MAX(created_at)" in sql else []
+        if "MAX(created_at)" not in sql:
+            return []
+        # Answer under the alias the SQL asks for, as BigQuery does.
+        alias = re.search(r"MAX\(created_at\) AS (\w+)", sql).group(1)
+        return [{alias: self.last}]
+
+
+# BigQuery GoogleSQL reserved keywords (cloud.google.com/bigquery/docs/reference/standard-sql/lexical#reserved_keywords).
+RESERVED = set("""ALL AND ANY ARRAY AS ASC ASSERT_ROWS_MODIFIED AT BETWEEN BY CASE CAST COLLATE CONTAINS CREATE CROSS
+CUBE CURRENT DEFAULT DEFINE DESC DISTINCT ELSE END ENUM ESCAPE EXCEPT EXCLUDE EXISTS EXTRACT FALSE FETCH FOLLOWING FOR
+FROM FULL GROUP GROUPING GROUPS HASH HAVING IF IGNORE IN INNER INTERSECT INTERVAL INTO IS JOIN LATERAL LEFT LIKE LIMIT
+LOOKUP MERGE NATURAL NEW NO NOT NULL NULLS OF ON OR ORDER OUTER OVER PARTITION PRECEDING PROTO QUALIFY RANGE RECURSIVE
+RESPECT RIGHT ROLLUP ROWS SELECT SET SOME STRUCT TABLESAMPLE THEN TO TREAT TRUE UNBOUNDED UNION UNNEST USING WHEN WHERE
+WINDOW WITH WITHIN""".split())
+
+
+class BigQuerySqlTests(unittest.TestCase):
+    def all_sql(self):
+        now = datetime(2026, 12, 9, 8, 0, tzinfo=timezone.utc)
+        yield m.last_batch_sql("p")
+        yield m.summary_sql("p", now)
+        yield m.patch_sql("p")
+        yield m.version_sql("p")
+        for table in m.TABLES:
+            yield m.merge_sql("p", table)
+
+    def test_no_alias_or_column_is_a_reserved_keyword(self):
+        for sql in self.all_sql():
+            for alias in re.findall(r"\bAS\s+(\w+)", sql):
+                self.assertNotIn(alias.upper(), RESERVED, sql[:80])
+        for table, (_keys, cols) in m.TABLES.items():
+            for name, _type, _mode in cols:
+                self.assertNotIn(name.upper(), RESERVED, f"{table}.{name}")
+
+    def test_qualify_has_a_where_clause(self):
+        for table in m.TABLES:
+            self.assertIn("WHERE TRUE QUALIFY", m.merge_sql("p", table))
 
 
 def fake_pg(tables, seen):
