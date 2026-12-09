@@ -24,3 +24,19 @@ Collected 2026-12-09 from the Mac mini with curl (read-only; no game client).
 - Patch file names are zero-padded (26.01 = patch 26.1).
 
 wiki.py and riot.py are the scripts that produced these files.
+
+## riot/html and riot/attributed (added for the champion-name pass)
+- html/<patch>.<n>.html: raw HTML of each h2 section whose title contains "ARAM" (any case) or "Mid-Patch",
+  from the h2 to the next h2, numbered in page order. 25.10 and 25.14 have none.
+- attributed/<patch>.txt: every `<li>` containing ⇒ / → / => in those sections, as
+  `section | sub-heading path | name | change line`. The name comes from the markup Riot uses:
+  a `<strong>` outside any `<li>` (bare, in `<span>` or alone in a `<p>`), an `<img alt>`, or a heading
+  that directly precedes the list (prose in between allowed) and is not a group title (Buffs, Champions, Augments...).
+  In SR-style mid-patch blocks the champion is in the sub-heading path and the name column is the ability.
+- Mid-Patch lines are not filtered to ARAM here: all change lines of the section are listed.
+- Unattributed (`?`): 1 line, 26.22 "ARAM: Mayhem | Systems | ? | Butcher's Bridge and Koeshin's Crossing: Unavailable ⇒ Enabled"
+  (a map toggle; the source has no name for it).
+- Check: per patch, ARAM/Mayhem change-line counts equal the earlier text extract (riot/<patch>.txt);
+  only Mid-Patch sections have more, because those are no longer filtered. 25.09, 25.23 (13 Mayhem Champion
+  Changes lines) and 26.01 were read against the raw HTML.
+- attributed/summary.json: per patch sections, change lines, unattributed count.
