@@ -2944,89 +2944,85 @@
       "basis": [
         {
           "wiki": [
-            "The cooldown of one of your champion's abilities is no longer affected by ability haste",
-            "The cooldown of the ability can still be reduced by basic ability haste as well as augments that grant haste on them",
-            "Dashing, Pursuit of Haste"
+            "The cooldown of one of your champion's abilities is no longer affected by ability haste"
           ]
         },
         {
           "wiki": [
-            "that ability now deals 7.5% increased damage per 10 ability haste you have",
-            "These same sources of haste will also not count for the damage increase ratio"
+            "that ability now deals 7.5% increased damage per 10 ability haste you have"
           ]
         },
         {
           "wiki": [
-            "7.5% increased damage per 10 ability haste",
-            "These same sources of haste will also not count for the damage increase ratio"
+            "7.5% increased damage per 10 ability haste"
           ]
         }
       ],
       "points": {
         "en": [
-          "Ability haste no longer shortens one of your abilities' cooldown. Basic ability haste and haste from augments such as Dashing or Pursuit of Haste still do.",
-          "In return, that ability deals 7.5% more damage per 10 ability haste you have; the haste that still shortens its cooldown does not count toward this.",
-          "With 100 ability haste, not counting that haste, the ability deals 75% more damage."
+          "Ability haste no longer shortens one of your abilities' cooldown.",
+          "In return, that ability deals 7.5% more damage per 10 ability haste you have.",
+          "With 100 ability haste, the ability deals 75% more damage."
         ],
         "zh-TW": [
-          "技能加速不再縮短你其中一個技能的冷卻；基本技能加速，以及衝鋒、疾速追擊這類增幅裝置給的加速仍然有效。",
-          "作為交換，你每有 10 技能加速，這個技能的傷害就提高 7.5%；仍能縮短它冷卻的那些加速不算在內。",
-          "不算那些加速、有 100 技能加速時，這個技能多造成 75% 傷害。"
+          "技能加速不再縮短你其中一個技能的冷卻。",
+          "作為交換，你每有 10 技能加速，這個技能的傷害就提高 7.5%。",
+          "有 100 技能加速時，這個技能多造成 75% 傷害。"
         ],
         "zh-CN": [
-          "技能急速不再缩短你其中一个技能的冷却；基础技能急速，以及全凭身法、急速之追求这类强化符文给的急速仍然有效。",
-          "作为交换，你每有 10 技能急速，这个技能的伤害就提高 7.5%；仍能缩短它冷却的那些急速不算在内。",
-          "不算那些急速、有 100 技能急速时，这个技能多造成 75% 伤害。"
+          "技能急速不再缩短你其中一个技能的冷却。",
+          "作为交换，你每有 10 技能急速，这个技能的伤害就提高 7.5%。",
+          "有 100 技能急速时，这个技能多造成 75% 伤害。"
         ],
         "ja": [
-          "スキルヘイストでスキルひとつのクールダウンが短くならなくなる。通常スキルヘイストと、疾走や素早さの追求などのオーグメントによるヘイストは引き続き効く。",
-          "その代わり、スキルヘイスト10につき、そのスキルのダメージが7.5%増える。引き続きクールダウンを短くするヘイストはこれに含まれない。",
-          "それらのヘイストを除いてスキルヘイスト100なら、そのスキルのダメージは75%増える。"
+          "スキルヘイストでスキルひとつのクールダウンが短くならなくなる。",
+          "その代わり、スキルヘイスト10につき、そのスキルのダメージが7.5%増える。",
+          "スキルヘイスト100なら、そのスキルのダメージは75%増える。"
         ],
         "ko": [
-          "스킬 가속이 더 이상 스킬 하나의 재사용 대기시간을 줄이지 않습니다. 기본 스킬 가속과 돌진, 가속 추구 같은 증강이 주는 가속은 여전히 줄여 줍니다.",
-          "대신 스킬 가속 10당 그 스킬의 피해량이 7.5% 늘어납니다. 재사용 대기시간을 계속 줄여 주는 가속은 여기에 포함되지 않습니다.",
-          "그런 가속을 빼고 스킬 가속이 100이면 그 스킬은 피해량이 75% 늘어납니다."
+          "스킬 가속이 더 이상 스킬 하나의 재사용 대기시간을 줄이지 않습니다.",
+          "대신 스킬 가속 10당 그 스킬의 피해량이 7.5% 늘어납니다.",
+          "스킬 가속이 100이면 그 스킬은 피해량이 75% 늘어납니다."
         ],
         "de": [
-          "Fähigkeitstempo verkürzt die Abklingzeit einer deiner Fähigkeiten nicht mehr. Fähigkeitstempo für Standardfähigkeiten und Tempo aus Augmentierungen wie Ungestüm oder Streben nach Hast verkürzen sie weiterhin.",
-          "Dafür verursacht diese Fähigkeit pro 10 Fähigkeitstempo 7,5 % mehr Schaden; das Tempo, das ihre Abklingzeit weiter verkürzt, zählt dabei nicht.",
-          "Mit 100 Fähigkeitstempo, dieses Tempo nicht mitgezählt, verursacht die Fähigkeit 75 % mehr Schaden."
+          "Fähigkeitstempo verkürzt die Abklingzeit einer deiner Fähigkeiten nicht mehr.",
+          "Dafür verursacht diese Fähigkeit pro 10 Fähigkeitstempo 7,5 % mehr Schaden.",
+          "Mit 100 Fähigkeitstempo verursacht die Fähigkeit 75 % mehr Schaden."
         ],
         "es": [
-          "La aceleración de habilidad ya no reduce el enfriamiento de una de tus habilidades. La aceleración de habilidades básicas y la de aumentos como Destellante o Buscando la Aceleración sí lo siguen reduciendo.",
-          "A cambio, esa habilidad inflige un 7.5% más de daño por cada 10 de aceleración de habilidad que tengas; la aceleración que sigue reduciendo su enfriamiento no cuenta.",
-          "Con 100 de aceleración de habilidad, sin contar esa aceleración, la habilidad inflige un 75% más de daño."
+          "La aceleración de habilidad ya no reduce el enfriamiento de una de tus habilidades.",
+          "A cambio, esa habilidad inflige un 7.5% más de daño por cada 10 de aceleración de habilidad que tengas.",
+          "Con 100 de aceleración de habilidad, la habilidad inflige un 75% más de daño."
         ],
         "fr": [
-          "L'accélération de compétence ne réduit plus le délai de récupération d'une de vos compétences. L'accélération des compétences de base et celle d'optimisations comme Ruée des braves ou Quête de hâte continuent de le réduire.",
-          "En échange, cette compétence inflige 7,5% de dégâts en plus pour 10 d'accélération de compétence ; l'accélération qui réduit encore son délai de récupération ne compte pas.",
-          "Avec 100 d'accélération de compétence, sans compter celle-là, la compétence inflige 75% de dégâts en plus."
+          "L'accélération de compétence ne réduit plus le délai de récupération d'une de vos compétences.",
+          "En échange, cette compétence inflige 7,5% de dégâts en plus pour 10 d'accélération de compétence.",
+          "Avec 100 d'accélération de compétence, la compétence inflige 75% de dégâts en plus."
         ],
         "pl": [
-          "Przyspieszenie umiejętności nie skraca już czasu odnowienia jednej z twoich umiejętności. Przyspieszenie podstawowych umiejętności i przyspieszenie z ulepszeń takich jak Skoczność czy Pogoń za Przyspieszeniem nadal go skracają.",
-          "W zamian ta umiejętność zadaje o 7,5% więcej obrażeń za każde 10 pkt. przyspieszenia umiejętności; przyspieszenie, które nadal skraca jej czas odnowienia, nie wlicza się do tego.",
-          "Przy 100 pkt. przyspieszenia umiejętności, nie licząc tamtego przyspieszenia, umiejętność zadaje o 75% więcej obrażeń."
+          "Przyspieszenie umiejętności nie skraca już czasu odnowienia jednej z twoich umiejętności.",
+          "W zamian ta umiejętność zadaje o 7,5% więcej obrażeń za każde 10 pkt. przyspieszenia umiejętności.",
+          "Przy 100 pkt. przyspieszenia umiejętności umiejętność zadaje o 75% więcej obrażeń."
         ],
         "pt-BR": [
-          "A Aceleração de Habilidade não reduz mais o Tempo de Recarga de uma das suas habilidades. A Aceleração de Habilidades Básicas e a de Aprimoramentos como Avançar ou Busca por Aceleração continuam reduzindo.",
-          "Em troca, essa habilidade causa 7,5% a mais de dano a cada 10 de Aceleração de Habilidade que você tiver; a Aceleração que ainda reduz o Tempo de Recarga dela não conta.",
-          "Com 100 de Aceleração de Habilidade, sem contar essa Aceleração, a habilidade causa 75% a mais de dano."
+          "A Aceleração de Habilidade não reduz mais o Tempo de Recarga de uma das suas habilidades.",
+          "Em troca, essa habilidade causa 7,5% a mais de dano a cada 10 de Aceleração de Habilidade que você tiver.",
+          "Com 100 de Aceleração de Habilidade, a habilidade causa 75% a mais de dano."
         ],
         "ru": [
-          "Ускорение умений больше не сокращает перезарядку одного из ваших умений. Ускорение обычных умений и ускорение от аугментаций вроде «Стремительность» или «Жажда ускорения» по-прежнему ее сокращают.",
-          "Взамен это умение наносит на 7,5% больше урона за каждые 10 ускорения умений; ускорение, которое все еще сокращает его перезарядку, не учитывается.",
-          "При 100 ускорения умений без учета этого ускорения умение наносит на 75% больше урона."
+          "Ускорение умений больше не сокращает перезарядку одного из ваших умений.",
+          "Взамен это умение наносит на 7,5% больше урона за каждые 10 ускорения умений.",
+          "При 100 ускорения умений умение наносит на 75% больше урона."
         ],
         "tr": [
-          "Yetenek hızı artık yeteneklerinden birinin bekleme süresini kısaltmaz. Temel yetenek hızı ve Atılgan ya da Sürat Peşinde gibi eklentilerin verdiği hız hâlâ kısaltır.",
-          "Karşılığında bu yetenek, sahip olduğun her 10 yetenek hızı başına %7,5 fazla hasar verir; bekleme süresini hâlâ kısaltan hız buna dahil edilmez.",
-          "O hız sayılmadan 100 yetenek hızıyla yetenek %75 fazla hasar verir."
+          "Yetenek hızı artık yeteneklerinden birinin bekleme süresini kısaltmaz.",
+          "Karşılığında bu yetenek, sahip olduğun her 10 yetenek hızı başına %7,5 fazla hasar verir.",
+          "100 yetenek hızıyla yetenek %75 fazla hasar verir."
         ],
         "vi": [
-          "Điểm Hồi Kỹ Năng không còn giảm thời gian hồi chiêu của một trong các kỹ năng của bạn. Điểm Hồi Kỹ Năng Cơ Bản và điểm hồi từ các Nâng Cấp như Thân Thủ Lả Lướt hay Theo Đuổi Tốc Độ vẫn giảm được.",
-          "Đổi lại, cứ mỗi 10 Điểm Hồi Kỹ Năng, kỹ năng đó gây thêm 7,5% sát thương; phần điểm hồi vẫn giảm hồi chiêu của nó không được tính.",
-          "Với 100 Điểm Hồi Kỹ Năng, không tính phần đó, kỹ năng gây thêm 75% sát thương."
+          "Điểm Hồi Kỹ Năng không còn giảm thời gian hồi chiêu của một trong các kỹ năng của bạn.",
+          "Đổi lại, cứ mỗi 10 Điểm Hồi Kỹ Năng, kỹ năng đó gây thêm 7,5% sát thương.",
+          "Với 100 Điểm Hồi Kỹ Năng, kỹ năng gây thêm 75% sát thương."
         ]
       }
     },
@@ -4171,16 +4167,14 @@
         {
           "riot": {
             "values:Stacks_Max": 5.0,
-            "formulas:{0c0f49f5}.0.Number": 0.17,
             "formulas:{0c0f49f5}.RangedMultiplier.Number": 0.5,
             "formulas:{c1fb65e1}.0.Number": 0.67,
             "formulas:{c1fb65e1}.RangedMultiplier.Number": 0.5
           },
-          "tooltip": [
-            "Damaging an enemy that has @Stacks_Max@ stacks consumes them to deal <magicDamage>@Calc_Damage_Consume@ missing Health magic damage</magicDamage> and <healing>you restore health equal to @Calc_Healing@ of the damage dealt</healing>"
-          ],
           "wiki": [
-            "The fifth stack against a target consumes them all to deal additional magic damage equal to ( 17% / 8.5%) of the target's missing health and heal you for ( 67% / 33.5%) of the post-mitigation damage dealt"
+            "The fifth stack against a target consumes them all to deal",
+            "of the target's missing health",
+            "heal you for ( 67% / 33.5%) of the post-mitigation damage dealt"
           ]
         }
       ],
@@ -4188,67 +4182,67 @@
         "en": [
           "Attacks and abilities apply refreshing 5-second stacks and deal 5 to 30 plus 35% bonus attack damage and 15% ability power as magic damage for melee, halved for ranged.",
           "Each existing stack adds 1 to 6 plus 7% bonus attack damage and 3% ability power in extra magic damage for melee, halved for ranged.",
-          "At 5 stacks, consuming them deals 17% of the target's missing health as magic damage and heals you for 67% of damage dealt for melee champions; both are halved for ranged."
+          "At 5 stacks, the next hit consumes them for extra magic damage based on the target's missing health and heals you for 67% of the damage dealt for melee champions; both are halved for ranged."
         ],
         "zh-TW": [
           "普攻和技能會附加持續 5 秒且可重整的層數，近戰英雄會造成 5 至 30 加上 35% 額外物攻與 15% 魔攻的魔法傷害，遠程英雄減半。",
           "目標身上每層既有層數都會讓近戰英雄額外造成 1 至 6 加上 7% 額外物攻與 3% 魔攻的魔法傷害，遠程英雄減半。",
-          "達 5 層時會消耗所有層數，近戰英雄會造成目標已損失生命 17% 的魔法傷害，並依造成傷害的 67% 回復生命；遠程英雄的兩項效果皆減半。"
+          "達 5 層時會消耗所有層數，近戰英雄會額外造成依目標已損失生命計算的魔法傷害，並依造成傷害的 67% 回復生命；遠程英雄的兩項效果皆減半。"
         ],
         "zh-CN": [
           "普攻和技能会施加持续 5 秒且可刷新的层数，近战英雄会造成 5 至 30 加上 35% 额外攻击力和 15% 法术强度的魔法伤害，远程英雄减半。",
           "目标身上每层已有层数都会让近战英雄额外造成 1 至 6 加上 7% 额外攻击力和 3% 法术强度的魔法伤害，远程英雄减半。",
-          "达到 5 层时会消耗所有层数，近战英雄会造成目标已损失生命值 17% 的魔法伤害，并按造成伤害的 67% 回复生命值；远程英雄的两项效果均减半。"
+          "达到 5 层时会消耗所有层数，近战英雄会额外造成按目标已损失生命值计算的魔法伤害，并按造成伤害的 67% 回复生命值；远程英雄的两项效果均减半。"
         ],
         "ja": [
           "通常攻撃とスキルが5秒間持続し更新されるスタックを付与し、近接チャンピオンは5から30に増加攻撃力の35%と魔力の15%を加えた魔法ダメージを与え、遠隔は半減する。",
           "対象に付与済みのスタックごとに、近接チャンピオンは1から6に増加攻撃力の7%と魔力の3%を加えた追加魔法ダメージを与え、遠隔は半減する。",
-          "5スタックに達するとすべて消費し、近接チャンピオンは対象の減少体力の17%の魔法ダメージを与え与ダメージの67%分体力を回復し、遠隔チャンピオンは両方とも半減する。"
+          "5スタックに達するとすべて消費し、近接チャンピオンは対象の減少体力に応じた追加魔法ダメージを与え与ダメージの67%分体力を回復し、遠隔チャンピオンは両方とも半減する。"
         ],
         "ko": [
           "기본 공격과 스킬이 5초간 유지되며 갱신되는 중첩을 쌓고, 근접 챔피언 기준 5에서 30에 추가 공격력의 35%와 주문력의 15%를 더한 마법 피해를 입히며 원거리는 절반입니다.",
           "대상에 쌓인 중첩마다 근접 챔피언 기준 1에서 6에 추가 공격력의 7%와 주문력의 3%를 더한 추가 마법 피해를 입히며 원거리는 절반입니다.",
-          "5중첩에 도달해 모두 소모하면 근접 챔피언은 대상 잃은 체력의 17% 마법 피해를 입히고 입힌 피해량의 67%만큼 체력을 회복하며, 원거리 챔피언은 둘 다 절반입니다."
+          "5중첩에 도달해 모두 소모하면 근접 챔피언은 대상 잃은 체력에 비례한 추가 마법 피해를 입히고 입힌 피해량의 67%만큼 체력을 회복하며, 원거리 챔피언은 둘 다 절반입니다."
         ],
         "es": [
           "Los ataques y habilidades aplican acumulaciones renovables de 5 segundos e infligen de 5 a 30 más un 35% de Daño de Ataque adicional y un 15% de Poder de Habilidad como daño mágico si eres campeón cuerpo a cuerpo, la mitad si eres campeón a distancia.",
           "Cada acumulación previa añade de 1 a 6 más un 7% de Daño de Ataque adicional y un 3% de Poder de Habilidad en daño mágico si eres campeón cuerpo a cuerpo, la mitad si eres campeón a distancia.",
-          "Con 5 acumulaciones, si eres campeón cuerpo a cuerpo, consumirlas inflige un 17% de la vida faltante del objetivo como daño mágico y te cura un 67% del daño infligido; ambos valores se reducen a la mitad si eres campeón a distancia."
+          "Con 5 acumulaciones, si eres campeón cuerpo a cuerpo, consumirlas inflige daño mágico adicional según la vida faltante del objetivo y te cura un 67% del daño infligido; ambos valores se reducen a la mitad si eres campeón a distancia."
         ],
         "pt-BR": [
           "Ataques e habilidades aplicam acúmulos renováveis de 5 segundos e causam de 5 a 30 mais 35% de Dano de Ataque adicional e 15% de Poder de Habilidade como Dano Mágico para Campeões corpo a corpo, reduzido pela metade para Campeões à distância.",
           "Cada acúmulo existente soma de 1 a 6 mais 7% de Dano de Ataque adicional e 3% de Poder de Habilidade em Dano Mágico extra para Campeões corpo a corpo, reduzido pela metade para Campeões à distância.",
-          "Com 5 acúmulos, para Campeões corpo a corpo, consumi-los causa 17% da Vida perdida do alvo como Dano Mágico e cura você em 67% do dano causado; ambos os valores são reduzidos pela metade para Campeões à distância."
+          "Com 5 acúmulos, para Campeões corpo a corpo, consumi-los causa Dano Mágico adicional com base na Vida perdida do alvo e cura você em 67% do dano causado; ambos os valores são reduzidos pela metade para Campeões à distância."
         ],
         "de": [
           "Angriffe und Fähigkeiten fügen erneuerbare Steigerungen für 5 Sekunden hinzu und verursachen für Nahkämpfer 5 bis 30 plus 35 % zusätzlichen Angriffsschaden und 15 % Fähigkeitsstärke als magischen Schaden, halbiert für Fernkämpfer.",
           "Jede vorhandene Steigerung fügt für Nahkämpfer 1 bis 6 plus 7 % zusätzlichen Angriffsschaden und 3 % Fähigkeitsstärke als zusätzlichen magischen Schaden hinzu, halbiert für Fernkämpfer.",
-          "Bei 5 Steigerungen werden sie verbraucht, um für Nahkämpfer 17 % des fehlenden Lebens des Ziels als magischen Schaden zu verursachen und dich um 67 % des verursachten Schadens zu heilen; für Fernkämpfer werden beide Werte halbiert."
+          "Bei 5 Steigerungen werden sie verbraucht, um für Nahkämpfer zusätzlichen magischen Schaden abhängig vom fehlenden Leben des Ziels zu verursachen und dich um 67 % des verursachten Schadens zu heilen; für Fernkämpfer werden beide Werte halbiert."
         ],
         "fr": [
           "Les attaques et compétences appliquent des effets cumulables de 5 secondes rafraîchis à chaque coup et infligent de 5 à 30 plus 35% de dégâts d'attaque bonus et 15% de puissance en dégâts magiques pour les champions de mêlée, moitié moins pour les champions à distance.",
           "Chaque effet déjà présent ajoute de 1 à 6 plus 7% de dégâts d'attaque bonus et 3% de puissance en dégâts magiques supplémentaires pour les champions de mêlée, moitié moins pour les champions à distance.",
-          "À 5 effets cumulés, les consommer inflige 17% des PV manquants de la cible en dégâts magiques et vous soigne à hauteur de 67% des dégâts infligés pour les champions de mêlée ; les deux valeurs sont réduites de moitié pour les champions à distance."
+          "À 5 effets cumulés, les consommer inflige des dégâts magiques supplémentaires basés sur les PV manquants de la cible et vous soigne à hauteur de 67% des dégâts infligés pour les champions de mêlée ; les deux valeurs sont réduites de moitié pour les champions à distance."
         ],
         "ru": [
           "Автоатаки и умения накладывают обновляемые заряды на 5 секунд и у чемпионов ближнего боя наносят от 5 до 30 плюс 35% дополнительной силы атаки и 15% силы умений в виде магического урона, а у чемпионов дальнего боя — вдвое меньше.",
           "У чемпионов ближнего боя каждый уже имеющийся заряд добавляет от 1 до 6 плюс 7% дополнительной силы атаки и 3% силы умений дополнительного магического урона, а у чемпионов дальнего боя — вдвое меньше.",
-          "При 5 зарядах их поглощение у чемпионов ближнего боя наносит 17% недостающего здоровья цели магическим уроном и лечит вас на 67% нанесенного урона; у чемпионов дальнего боя оба значения уменьшаются вдвое."
+          "При 5 зарядах их поглощение у чемпионов ближнего боя наносит дополнительный магический урон, зависящий от недостающего здоровья цели, и лечит вас на 67% нанесенного урона; у чемпионов дальнего боя оба значения уменьшаются вдвое."
         ],
         "vi": [
           "Đòn Đánh và Kỹ Năng gắn cộng dồn kéo dài 5 giây có thể làm mới; tướng cận chiến gây 5 đến 30 cộng 35% Sức Mạnh Công Kích cộng thêm và 15% Sức Mạnh Phép Thuật thành sát thương phép, còn tướng đánh xa gây một nửa.",
           "Mỗi cộng dồn sẵn có giúp tướng cận chiến gây thêm 1 đến 6 cùng 7% Sức Mạnh Công Kích cộng thêm và 3% Sức Mạnh Phép Thuật sát thương phép, còn tướng đánh xa gây một nửa.",
-          "Khi đủ 5 cộng dồn, nếu là tướng cận chiến, tiêu hao chúng gây 17% Máu đã mất của mục tiêu thành sát thương phép và hồi cho bạn 67% lượng sát thương gây ra; nếu là tướng đánh xa, cả hai giá trị đều giảm một nửa."
+          "Khi đủ 5 cộng dồn, nếu là tướng cận chiến, tiêu hao chúng gây thêm sát thương phép dựa trên Máu đã mất của mục tiêu và hồi cho bạn 67% lượng sát thương gây ra; nếu là tướng đánh xa, cả hai giá trị đều giảm một nửa."
         ],
         "tr": [
           "Saldırılar ve yetenekler 5 saniye süren ve yenilenen yükler uygular; yakın dövüşçüler için 5 ila 30 artı %35 ilave saldırı gücü ve %15 yetenek gücü kadar büyü hasarı verir, menzilliler için yarıya iner.",
           "Hedefteki her mevcut yük yakın dövüşçüler için 1 ila 6 artı %7 ilave saldırı gücü ve %3 yetenek gücü kadar ilave büyü hasarı ekler, menzilliler için yarıya iner.",
-          "5 yüke ulaşıldığında bunları tüketmek yakın dövüşçüler için hedefin eksik canının %17 kadarı büyü hasarı verir ve verdiğin hasarın %67 kadarı can yeniler; menzilliler için her iki değer de yarıya iner."
+          "5 yüke ulaşıldığında bunları tüketmek yakın dövüşçüler için hedefin eksik canına bağlı ilave büyü hasarı verir ve verdiğin hasarın %67 kadarı can yeniler; menzilliler için her iki değer de yarıya iner."
         ],
         "pl": [
           "Ataki i umiejętności nakładają odnawiane ładunki na 5 sekund, a bohaterowie walczący w zwarciu zadają od 5 do 30 plus 35% dodatkowych obrażeń od ataku i 15% mocy umiejętności jako obrażenia magiczne, natomiast bohaterowie walczący z dystansu zadają o połowę mniej.",
           "Każdy istniejący ładunek sprawia, że bohaterowie walczący w zwarciu zadają od 1 do 6 plus 7% dodatkowych obrażeń od ataku i 3% mocy umiejętności dodatkowych obrażeń magicznych, a bohaterowie walczący z dystansu zadają o połowę mniej.",
-          "Przy 5 ładunkach ich zużycie przez bohaterów walczących w zwarciu zadaje 17% brakującego zdrowia celu jako obrażenia magiczne i leczy cię za 67% zadanych obrażeń; u bohaterów walczących z dystansu obie wartości są zmniejszone o połowę."
+          "Przy 5 ładunkach ich zużycie przez bohaterów walczących w zwarciu zadaje dodatkowe obrażenia magiczne zależne od brakującego zdrowia celu i leczy cię za 67% zadanych obrażeń; u bohaterów walczących z dystansu obie wartości są zmniejszone o połowę."
         ]
       }
     }
