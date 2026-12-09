@@ -131,6 +131,17 @@ def kit_mismatch(profile: str | None, champion_damage_type: str | None) -> int:
     return 0
 
 
+def _unreviewed(augment: dict, catalog: dict) -> dict:
+    """A tag waiting for review. An OVERRIDES entry keeps its hand-set profile
+    (the derived one is what it overrides; 26.24 ADAPt text moved and re-deriving
+    dropped its "ap"), but it is still unreviewed, so it counts as neutral."""
+    derived = derive_profile(augment)
+    entry = {"profile": derived, "derived": derived, "reviewed": False, "textHash": text_hash(augment, catalog)}
+    if augment.get("augmentId") in OVERRIDES:
+        entry["profile"], entry["override"] = OVERRIDES[augment["augmentId"]]
+    return entry
+
+
 def refresh(catalog: dict, existing: dict, today: str) -> dict:
     tags = dict(existing.get("tags", {}))
     for augment in catalog.get("augments", []):
@@ -141,12 +152,9 @@ def refresh(catalog: dict, existing: dict, today: str) -> dict:
         if augment_id in tags:
             if tags[augment_id].get("textHash") != text_hash(augment, catalog):
                 # The text it was reviewed against changed: re-derive, and wait for a new review.
-                derived = derive_profile(augment)
-                tags[augment_id] = {"profile": derived, "derived": derived, "reviewed": False,
-                                    "textHash": text_hash(augment, catalog), "staleReview": tags[augment_id]}
+                tags[augment_id] = {**_unreviewed(augment, catalog), "staleReview": tags[augment_id]}
             continue
-        derived = derive_profile(augment)
-        tags[augment_id] = {"profile": derived, "derived": derived, "reviewed": False, "textHash": text_hash(augment, catalog)}
+        tags[augment_id] = _unreviewed(augment, catalog)
     return {
         "schemaVersion": 1,
         "profiles": list(PROFILES),

@@ -282,6 +282,16 @@ class KitTagTests(unittest.TestCase):
         tag = refresh(catalog, reviewed, "d")["tags"]["X"]
         self.assertEqual((tag["reviewed"], tag["profile"]), (False, "ap"))
 
+    def test_an_overridden_augment_keeps_its_override_when_its_text_moves(self):
+        # 26.24: ADAPt's text moved; re-deriving gave "neutral" and dropped the "ap" override.
+        aug = {"augmentId": "ARAM_ADAPt", "availability": {"status": "confirmed_live"},
+               "effectText": {"desc": "Convert Bonus Attack Damage to Ability Power."}}
+        catalog = {"augments": [aug]}
+        reviewed = {"tags": {"ARAM_ADAPt": {"profile": "ap", "derived": "neutral", "reviewed": True,
+                                            "textHash": "old", "override": OVERRIDES["ARAM_ADAPt"][1]}}}
+        tag = refresh(catalog, reviewed, "d")["tags"]["ARAM_ADAPt"]
+        self.assertEqual((tag["reviewed"], tag["profile"], tag["override"]), (False, "ap", OVERRIDES["ARAM_ADAPt"][1]))
+
     def test_new_augments_are_never_marked_reviewed(self):
         aug = {"augmentId": "Y", "availability": {"status": "confirmed_live"}, "effectText": {"desc": "Gain Armor."}}
         self.assertFalse(refresh({"augments": [aug]}, {"tags": {}}, "d")["tags"]["Y"]["reviewed"])
