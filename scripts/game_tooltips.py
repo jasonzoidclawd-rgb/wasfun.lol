@@ -868,7 +868,8 @@ def _item_values(entries: Any) -> dict[str, float]:
 
 
 def is_mayhem_item_id(item_id: int) -> bool:
-    """Base items and the 22xxxx range (Mayhem's own items), as src/lib/items/catalog.ts reads them."""
+    """Base items and the 22xxxx range, as src/lib/items/catalog.ts reads them. Mayhem sells the base row;
+    a 22xxxx copy of a base item is Arena's, only 22xxxx rows with no base item (Ultra Hydra) are Mayhem's."""
     return item_id < 100_000 or 220_000 <= item_id < 230_000
 
 

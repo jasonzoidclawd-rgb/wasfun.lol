@@ -570,7 +570,19 @@
     "nextSource": "theo số trận trên {source}",
     "interactionsTitle": "Tương tác và quy tắc cộng dồn đã xác minh",
     "interactionSourcePatch": "Nguồn: ghi chú bản cập nhật {patch}",
-    "interactionSourceWiki": "Nguồn: LoL Wiki"
+    "interactionSourceWiki": "Nguồn: LoL Wiki",
+    "wodTitle": "Mỗi lần nâng cấp thêm bao nhiêu cho từng trang bị",
+    "wodLead": "Mỗi lần nâng cấp, trang bị được gắn nhận thêm chỉ số trị giá {gold} vàng, chia đều cho các chỉ số có thể tăng: càng ít chỉ số thì mỗi bước càng lớn.",
+    "wodFixed": "Không tăng:",
+    "wodShowAll": "Hiện cả {count} trang bị",
+    "wodNote": "Lượng mỗi chỉ số là giá trị trong dữ liệu game của Riot bản {patch}; cách chia đều theo LoL Wiki.",
+    "wodNoteNoPatch": "Lượng mỗi chỉ số là giá trị trong dữ liệu game của Riot; cách chia đều theo LoL Wiki.",
+    "wodChecked": "đã đối chiếu trong game",
+    "wodBasis": "✓ {checked}/{total} trang bị khớp với bảng trang bị trong game; các dòng còn lại tính theo cách chia này và chưa kiểm tra trong game.",
+    "wodChanged": "Thay đổi ở {patch}",
+    "wodBefore": "Ở {patch}:",
+    "wodAdded": "Không có trong danh sách này ở {patch}.",
+    "wodChangedCount": "{count} trang bị thay đổi ở {patch} (so với {since}), được xếp lên đầu."
   },
   "items": {
     "title": "Trang bị ARAM Mayhem",

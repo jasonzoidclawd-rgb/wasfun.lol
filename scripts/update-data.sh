@@ -328,6 +328,12 @@ run_game_tooltips() {
 }
 run_lane game-tooltips optional run_game_tooltips
 
+step "13e/19 CommunityDragon latest  →  Weapon of Destiny upgrade values"
+# Riot's gold per takedown and stat per 1000 gold for the augment page's
+# item-by-item table (src/lib/augments/weapon-of-destiny.ts). A failed read
+# keeps the previous file.
+run_lane weapon-of-destiny optional python3 scripts/weapon_of_destiny.py
+
 step "14/19 patch-note removed augment tombstones  →  augment resolver input"
 python3 scripts/apply_removed_augment_tombstones.py
 
@@ -592,6 +598,11 @@ step "19b/19 entity aliases  →  public/data/aliases/<locale>.json (names playe
 # Reads the catalogs step 19 just exported, data/aliases/ and the Tencent hero
 # list. Optional: on failure the previous alias files stay published.
 run_lane entity-aliases optional python3 scripts/build_entity_aliases.py
+
+step "19c/19 Weapon of Destiny  →  per-item gains on this patch and the one before"
+# Reads the exported items.json and game tooltips plus step 13e's values, so the
+# augment page can mark the rows a patch moved (scripts/weapon_of_destiny_changes.ts).
+run_lane weapon-of-destiny-changes optional npx --yes tsx scripts/weapon_of_destiny_changes.ts
 
 step "20/20 Data Dragon  →  active champion roster coverage gate"
 python3 scripts/check_roster_coverage.py

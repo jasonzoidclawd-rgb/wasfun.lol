@@ -5,8 +5,9 @@ The item pages printed Riot's English item text (stats such as "Attack Damage"
 and effects such as "Death: Your damage executes…") on all thirteen languages,
 because the catalog (scrape_community_dragon.py) reads CommunityDragon's
 `default` (English) items.json only. CommunityDragon serves the same file per
-language, built from the same client data, so the Mayhem copies of an item
-(22xxxx ids) come with their Mayhem numbers in every language too.
+language, built from the same client data, so the 22xxxx rows come in every
+language too (a 22xxxx copy of a base item is Arena's; Mayhem sells the base
+row: src/lib/items/catalog.ts).
 
 For each catalog item and language this reads the description and splits it
 into stat lines and named effects. A language's text is kept only when its

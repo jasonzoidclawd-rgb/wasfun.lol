@@ -570,7 +570,19 @@
     "nextSource": "par parties sur {source}",
     "interactionsTitle": "Interactions et règles de cumul vérifiées",
     "interactionSourcePatch": "Source : notes du patch {patch}",
-    "interactionSourceWiki": "Source : LoL Wiki"
+    "interactionSourceWiki": "Source : LoL Wiki",
+    "wodTitle": "Ce que chaque amélioration ajoute à chaque objet",
+    "wodLead": "Chaque amélioration ajoute {gold} PO de statistiques à l'objet lié, réparties à parts égales entre les statistiques qui peuvent augmenter : moins l'objet en a, plus chaque palier est grand.",
+    "wodFixed": "N'augmente pas :",
+    "wodShowAll": "Afficher les {count} objets",
+    "wodNote": "Les montants par statistique sont les valeurs du jeu de Riot au patch {patch} ; le partage égal suit le LoL Wiki.",
+    "wodNoteNoPatch": "Les montants par statistique sont les valeurs du jeu de Riot ; le partage égal suit le LoL Wiki.",
+    "wodChecked": "vérifié en jeu",
+    "wodBasis": "✓ {checked} objets sur {total} correspondent à une fiche d'objet en jeu ; les autres lignes sont calculées avec ce partage et n'ont pas été vérifiées en jeu.",
+    "wodChanged": "Modifié en {patch}",
+    "wodBefore": "En {patch} :",
+    "wodAdded": "Absent de cette liste en {patch}.",
+    "wodChangedCount": "{count, plural, one {# objet a changé} other {# objets ont changé}} en {patch} (par rapport à {since}) ; ils sont affichés en premier."
   },
   "items": {
     "title": "Objets ARAM : Chaos",

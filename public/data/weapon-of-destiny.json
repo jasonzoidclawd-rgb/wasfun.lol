@@ -1,0 +1,26 @@
+{
+  "patch": "26.23",
+  "gameVersion": "16.23.8418428",
+  "goldValue": 200.0,
+  "baselineGold": 1000.0,
+  "upgrades": {
+    "UpgradeAD": 30.0,
+    "UpgradeAH": 20.0,
+    "UpgradeAP": 50.0,
+    "UpgradeAR": 50.0,
+    "UpgradeAS": 0.4,
+    "UpgradeArmorPenFlat": 20.0,
+    "UpgradeArmorPenPercent": 0.15,
+    "UpgradeCritChance": 0.25,
+    "UpgradeCritDamage": 0.06,
+    "UpgradeHSPower": 0.2,
+    "UpgradeHealth": 375.0,
+    "UpgradeLifesteal": 0.25,
+    "UpgradeMR": 50.0,
+    "UpgradeMSPercent": 0.15,
+    "UpgradeMagicPenFlat": 15.0,
+    "UpgradeMagicPenPercent": 0.09,
+    "UpgradeMana": 1000.0,
+    "UpgradeOmnivamp": 0.25
+  }
+}

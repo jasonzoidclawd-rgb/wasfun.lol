@@ -488,7 +488,19 @@
     "nextSource": "{source} の試合数順",
     "interactionsTitle": "確認済みの相互作用と重複ルール",
     "interactionSourcePatch": "出典: パッチ {patch} パッチノート",
-    "interactionSourceWiki": "出典: LoL Wiki"
+    "interactionSourceWiki": "出典: LoL Wiki",
+    "wodTitle": "1回のアップグレードでアイテムごとに増える量",
+    "wodLead": "アップグレードごとに、対象アイテムのステータスが{gold}ゴールド分増え、成長できる各ステータスに均等に分けられる。ステータスが少ないアイテムほど1回の伸びが大きい。",
+    "wodFixed": "成長しない：",
+    "wodShowAll": "全{count}アイテムを表示",
+    "wodNote": "ステータスごとの換算はRiotのパッチ{patch}のゲームデータの値。均等配分はLoL Wikiによる。",
+    "wodNoteNoPatch": "ステータスごとの換算はRiotのゲームデータの値。均等配分はLoL Wikiによる。",
+    "wodChecked": "ゲーム画面で確認済み",
+    "wodBasis": "✓の{checked}アイテム（全{total}）はゲーム内のアイテム表示と一致。残りはこの均等配分で計算した値で、ゲーム内では未確認。",
+    "wodChanged": "{patch}で変更",
+    "wodBefore": "{patch}では：",
+    "wodAdded": "{patch}ではこの一覧にありませんでした。",
+    "wodChangedCount": "{count}件が{patch}で変わりました（{since}との比較）。先頭に表示しています。"
   },
   "items": {
     "title": "ランダムミッド：メイヘム アイテム",

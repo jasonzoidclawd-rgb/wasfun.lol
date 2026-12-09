@@ -488,7 +488,19 @@
     "nextSource": "{source} 판수 기준",
     "interactionsTitle": "확인된 상호작용 및 중첩 규칙",
     "interactionSourcePatch": "출처: {patch} 패치 노트",
-    "interactionSourceWiki": "출처: LoL Wiki"
+    "interactionSourceWiki": "출처: LoL Wiki",
+    "wodTitle": "업그레이드 1회당 아이템별 증가량",
+    "wodLead": "업그레이드마다 지정된 아이템의 능력치가 {gold}골드만큼 늘어나 성장 가능한 능력치에 똑같이 나뉩니다. 능력치가 적은 아이템일수록 한 번에 더 많이 오릅니다.",
+    "wodFixed": "성장하지 않음:",
+    "wodShowAll": "{count}개 아이템 모두 보기",
+    "wodNote": "능력치별 환산은 Riot {patch} 패치 게임 데이터 값이며, 균등 분배는 LoL Wiki를 따릅니다.",
+    "wodNoteNoPatch": "능력치별 환산은 Riot 게임 데이터 값이며, 균등 분배는 LoL Wiki를 따릅니다.",
+    "wodChecked": "게임 화면 확인",
+    "wodBasis": "✓ 표시 {checked}개(전체 {total}개)는 게임 내 아이템 창과 일치합니다. 나머지는 이 균등 분배로 계산한 값이며 게임에서 확인하지 않았습니다.",
+    "wodChanged": "{patch} 변경",
+    "wodBefore": "{patch}:",
+    "wodAdded": "{patch}에는 이 목록에 없었습니다.",
+    "wodChangedCount": "{count}개 아이템이 {patch}에서 바뀌었습니다({since} 대비). 맨 위에 표시합니다."
   },
   "items": {
     "title": "아수라장 아이템",
