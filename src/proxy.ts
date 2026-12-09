@@ -15,7 +15,8 @@ const homeIntlMiddleware = createIntlMiddleware(routing);
 const pageIntlMiddleware = createIntlMiddleware({ ...routing, localeDetection: false, localeCookie: false });
 const canonicalSite = new URL(SITE_URL);
 const AUTH_CALLBACK_PATH = "/auth/callback";
-const VITALS_PATH = "/admin/vitals";
+/** Owner-only pages outside the locale routes: no language middleware, never cached or indexed. */
+const OWNER_PAGES = new Set(["/admin/vitals", "/admin/offer-odds"]);
 
 /**
  * Every route is an ASCII slug, so a path with other characters (a link
@@ -122,7 +123,7 @@ export default async function proxy(request: NextRequest) {
   }
 
   // Run intl middleware first to get locale cookies / redirects.
-  const privateVitals = request.nextUrl.pathname === VITALS_PATH;
+  const privateVitals = OWNER_PAGES.has(request.nextUrl.pathname);
   const intlResponse = privateVitals || request.nextUrl.pathname === AUTH_CALLBACK_PATH
     ? undefined
     : request.nextUrl.pathname === "/"
