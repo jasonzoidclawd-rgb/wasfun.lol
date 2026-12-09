@@ -487,7 +487,13 @@
     "nextSource": "按 {source} 场数",
     "interactionsTitle": "已查证互动与叠加规则",
     "interactionSourcePatch": "来源：{patch} 版本说明",
-    "interactionSourceWiki": "来源：LoL Wiki"
+    "interactionSourceWiki": "来源：LoL Wiki",
+    "wodTitle": "每次升级各装备加多少",
+    "wodLead": "每次升级为绑定的装备增加价值 {gold} 金币的属性，平分给可成长的各项属性：装备的属性越少，每项加得越多。",
+    "wodFixed": "不会成长：",
+    "wodShowAll": "显示全部 {count} 件装备",
+    "wodNote": "每项属性的换算是 Riot {patch} 版本游戏文件的数值；平分方式依据 LoL Wiki。",
+    "wodNoteNoPatch": "每项属性的换算是 Riot 游戏文件的数值；平分方式依据 LoL Wiki。"
   },
   "items": {
     "title": "海克斯大乱斗装备",

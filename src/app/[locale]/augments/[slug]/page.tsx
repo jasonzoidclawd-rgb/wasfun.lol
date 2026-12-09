@@ -71,10 +71,13 @@ import { formatDecimal } from "@/lib/i18n/format-decimal";
 import { EntityFaq } from "@/components/seo/EntityFaq";
 import { longDate, type FaqItem } from "@/lib/seo/faq";
 import { getStatsProvider } from "@/lib/data/stats-provider";
-import { augmentTooltip, championTooltips, type TooltipValue } from "@/lib/game-tooltips/data";
+import { augmentTooltip, championTooltips, itemTooltip, type TooltipValue } from "@/lib/game-tooltips/data";
 import { abilityTerms, mentioningAbilities, wikiAbilityList, wikiNamedAbilities, type AbilityText } from "@/lib/augments/ability-mentions";
 import { GameTooltip } from "@/components/game/GameTooltip";
 import { EntityOpen } from "@/components/analytics/EntityOpen";
+import { WeaponOfDestinyTable, type WodTableRow } from "@/components/augments/WeaponOfDestinyTable";
+import { itemStatParts, readWodConstants, statSetKey, upgradeRow, wodItems } from "@/lib/augments/weapon-of-destiny";
+import { itemClass, mayhemCatalog } from "@/lib/items/catalog";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -425,6 +428,29 @@ export default async function AugmentDetailPage({
   if (common) {
     const info = resolveBuildItems(common.items.map((it) => it.id), await readItemsFile<ItemsFile>(), locale);
     for (const it of common.items) if (info[it.id]) commonRows.push({ id: it.id, ...info[it.id], share: it.share });
+  }
+  // Weapon of Destiny: what one upgrade adds to each item it can bind (Riot's values,
+  // the wiki's equal split; src/lib/augments/weapon-of-destiny.ts). Not a statistic.
+  const wod = augment.slug === "weapon-of-destiny" ? readWodConstants() : null;
+  let wodRows: WodTableRow[] = [];
+  if (wod?.goldValue) {
+    const data = await readItemsFile<ItemsFile>();
+    const stats = (id: number) => itemStatParts(itemTooltip(id, locale) ?? itemTooltip(id, "en"));
+    const items = wodItems(data, mayhemCatalog(data), (id) => statSetKey(itemStatParts(itemTooltip(id, "en"))), (i) => itemClass(i) === "legendary");
+    const info = resolveBuildItems(items.flatMap((it) => (it.id != null ? [String(it.id)] : [])), data, locale);
+    // the items players who held it finished with come first, then fewest stats (biggest steps), then by name
+    const first = new Map(commonRows.map((r, i) => [r.id, i]));
+    const collator = new Intl.Collator(locale);
+    const built: { row: WodTableRow; shares: number; first: number }[] = [];
+    for (const it of items) {
+      const id = it.id == null ? null : String(it.id);
+      if (id == null || it.ambiguous || !info[id]) continue;
+      const up = upgradeRow(stats(it.id!), wod);
+      if ("gap" in up) continue;
+      built.push({ row: { id, ...info[id], gains: up.gains, fixed: up.fixed }, shares: up.shares, first: first.get(id) ?? Infinity });
+    }
+    built.sort((a, b) => a.first - b.first || a.shares - b.shares || collator.compare(a.row.name, b.row.name));
+    wodRows = built.map((b) => b.row);
   }
   // The first-screen next step: build plans of the champions that play it most
   // (the provider's game counts, no rate shown; off with the kill switch).
@@ -856,6 +882,9 @@ export default async function AugmentDetailPage({
           </div>
 
           <div className={`flex min-w-0 flex-col gap-10 lg:col-start-1 ${guide ? "lg:row-start-3" : "lg:row-start-2"}`}>
+            {wod && wodRows.length > 0 && (
+              <WeaponOfDestinyTable rows={wodRows} gold={formatDecimal(wod.goldValue ?? 0, 0, locale)} patch={wod.patch} />
+            )}
             {eligible.length > 0 && eligiblePatch && offeredCounts && (
               <AugmentEligibleChampions name={augmentName} champions={eligible} roster={offeredCounts.roster} patch={eligiblePatch} source={getStatsProvider().name} marksAbilities={!!terms} />
             )}

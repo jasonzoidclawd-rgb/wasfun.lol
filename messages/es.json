@@ -569,7 +569,13 @@
     "nextSource": "por partidas en {source}",
     "interactionsTitle": "Interacciones y reglas de acumulación verificadas",
     "interactionSourcePatch": "Fuente: notas de la versión {patch}",
-    "interactionSourceWiki": "Fuente: Wiki de LoL"
+    "interactionSourceWiki": "Fuente: Wiki de LoL",
+    "wodTitle": "Lo que suma cada mejora a cada objeto",
+    "wodLead": "Cada mejora añade {gold} de oro en estadísticas al objeto vinculado, repartido a partes iguales entre las estadísticas que pueden crecer: cuantas menos tenga, mayor es cada paso.",
+    "wodFixed": "No crece:",
+    "wodShowAll": "Mostrar los {count} objetos",
+    "wodNote": "Las cantidades por estadística son valores del juego de Riot de la versión {patch}; el reparto igualitario sigue la LoL Wiki.",
+    "wodNoteNoPatch": "Las cantidades por estadística son valores del juego de Riot; el reparto igualitario sigue la LoL Wiki."
   },
   "items": {
     "title": "Objetos de ARAM: Caos",

@@ -569,7 +569,13 @@
     "nextSource": "por partidas no {source}",
     "interactionsTitle": "Interações e regras de acúmulo verificadas",
     "interactionSourcePatch": "Fonte: notas da atualização {patch}",
-    "interactionSourceWiki": "Fonte: LoL Wiki"
+    "interactionSourceWiki": "Fonte: LoL Wiki",
+    "wodTitle": "Quanto cada aprimoramento adiciona a cada item",
+    "wodLead": "Cada aprimoramento adiciona {gold} de ouro em atributos ao item vinculado, divididos igualmente entre os atributos que podem crescer: quanto menos atributos, maior cada passo.",
+    "wodFixed": "Não cresce:",
+    "wodShowAll": "Mostrar todos os {count} itens",
+    "wodNote": "Os valores por atributo são dados do jogo da Riot da atualização {patch}; a divisão igual segue a LoL Wiki.",
+    "wodNoteNoPatch": "Os valores por atributo são dados do jogo da Riot; a divisão igual segue a LoL Wiki."
   },
   "items": {
     "title": "Itens do ARAM: Desordem",

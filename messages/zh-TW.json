@@ -487,7 +487,13 @@
     "nextSource": "依 {source} 場數",
     "interactionsTitle": "已查證互動與疊加規則",
     "interactionSourcePatch": "來源：{patch} 版本說明",
-    "interactionSourceWiki": "來源：LoL Wiki"
+    "interactionSourceWiki": "來源：LoL Wiki",
+    "wodTitle": "每次升級各道具加多少",
+    "wodLead": "每次升級為綁定的道具增加價值 {gold} 金幣的能力值，平分給可成長的各項能力值：道具的能力值越少，每項加得越多。",
+    "wodFixed": "不會成長：",
+    "wodShowAll": "顯示全部 {count} 件道具",
+    "wodNote": "每項能力值的換算是 Riot {patch} 版本遊戲檔的數值；平分方式依 LoL Wiki。",
+    "wodNoteNoPatch": "每項能力值的換算是 Riot 遊戲檔的數值；平分方式依 LoL Wiki。"
   },
   "items": {
     "title": "隨機單中：大混戰裝備",

@@ -569,7 +569,13 @@
     "nextSource": "by games on {source}",
     "interactionsTitle": "Verified interactions & stacking rules",
     "interactionSourcePatch": "Source: Patch {patch} Notes",
-    "interactionSourceWiki": "Source: LoL Wiki"
+    "interactionSourceWiki": "Source: LoL Wiki",
+    "wodTitle": "What one upgrade adds to each item",
+    "wodLead": "Each upgrade adds {gold} gold worth of stats to the bound item, shared equally among the stats that can grow: the fewer stats an item has, the bigger each step.",
+    "wodFixed": "Doesn't grow:",
+    "wodShowAll": "Show all {count} items",
+    "wodNote": "Amounts per stat come from Riot's files for patch {patch}; the equal split follows the LoL Wiki.",
+    "wodNoteNoPatch": "Amounts per stat come from Riot's game files; the equal split follows the LoL Wiki."
   },
   "items": {
     "title": "ARAM Mayhem Items",

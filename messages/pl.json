@@ -569,7 +569,13 @@
     "nextSource": "według gier na {source}",
     "interactionsTitle": "Potwierdzone interakcje i zasady kumulacji",
     "interactionSourcePatch": "Źródło: opis patcha {patch}",
-    "interactionSourceWiki": "Źródło: LoL Wiki"
+    "interactionSourceWiki": "Źródło: LoL Wiki",
+    "wodTitle": "Co jedno ulepszenie daje każdemu przedmiotowi",
+    "wodLead": "Każde ulepszenie dodaje powiązanemu przedmiotowi statystyki warte {gold} szt. złota, dzielone po równo między statystyki, które mogą rosnąć: im mniej statystyk, tym większy każdy krok.",
+    "wodFixed": "Nie rośnie:",
+    "wodShowAll": "Pokaż wszystkie przedmioty ({count})",
+    "wodNote": "Wartości na statystykę to dane gry Riot z patcha {patch}; równy podział według LoL Wiki.",
+    "wodNoteNoPatch": "Wartości na statystykę to dane gry Riot; równy podział według LoL Wiki."
   },
   "items": {
     "title": "Przedmioty ARAM: Chaos",

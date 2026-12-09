@@ -569,7 +569,13 @@
     "nextSource": "{source} maç sayısına göre",
     "interactionsTitle": "Doğrulanmış etkileşimler ve birikme kuralları",
     "interactionSourcePatch": "Kaynak: {patch} yama notları",
-    "interactionSourceWiki": "Kaynak: LoL Wiki"
+    "interactionSourceWiki": "Kaynak: LoL Wiki",
+    "wodTitle": "Bir geliştirme her eşyaya ne ekler",
+    "wodLead": "Her geliştirme bağlı eşyaya {gold} altın değerinde nitelik ekler ve artabilen niteliklere eşit bölünür: eşyanın niteliği ne kadar azsa her adım o kadar büyük olur.",
+    "wodFixed": "Artmaz:",
+    "wodShowAll": "{count} eşyanın tümünü göster",
+    "wodNote": "Nitelik başına miktarlar Riot'un {patch} yaması oyun verileridir; eşit bölme LoL Wiki'ye göredir.",
+    "wodNoteNoPatch": "Nitelik başına miktarlar Riot'un oyun verileridir; eşit bölme LoL Wiki'ye göredir."
   },
   "items": {
     "title": "ARAM: Şamata Eşyaları",

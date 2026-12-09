@@ -328,6 +328,12 @@ run_game_tooltips() {
 }
 run_lane game-tooltips optional run_game_tooltips
 
+step "13e/19 CommunityDragon latest  →  Weapon of Destiny upgrade values"
+# Riot's gold per takedown and stat per 1000 gold for the augment page's
+# item-by-item table (src/lib/augments/weapon-of-destiny.ts). A failed read
+# keeps the previous file.
+run_lane weapon-of-destiny optional python3 scripts/weapon_of_destiny.py
+
 step "14/19 patch-note removed augment tombstones  →  augment resolver input"
 python3 scripts/apply_removed_augment_tombstones.py
 

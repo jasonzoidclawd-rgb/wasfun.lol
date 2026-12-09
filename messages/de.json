@@ -569,7 +569,13 @@
     "nextSource": "nach Spielen auf {source}",
     "interactionsTitle": "Bestätigte Interaktionen & Stapelregeln",
     "interactionSourcePatch": "Quelle: Patchnotes {patch}",
-    "interactionSourceWiki": "Quelle: LoL Wiki"
+    "interactionSourceWiki": "Quelle: LoL Wiki",
+    "wodTitle": "Was ein Upgrade jedem Gegenstand bringt",
+    "wodLead": "Jedes Upgrade gibt dem gebundenen Gegenstand Werte im Wert von {gold} Gold, gleichmäßig auf die Werte verteilt, die wachsen können: Je weniger Werte, desto größer jeder Schritt.",
+    "wodFixed": "Wächst nicht:",
+    "wodShowAll": "Alle {count} Gegenstände zeigen",
+    "wodNote": "Die Beträge pro Wert sind Riots Spielwerte aus Patch {patch}; die gleichmäßige Verteilung folgt dem LoL Wiki.",
+    "wodNoteNoPatch": "Die Beträge pro Wert sind Riots Spielwerte; die gleichmäßige Verteilung folgt dem LoL Wiki."
   },
   "items": {
     "title": "Gegenstände in ARAM: Chaos",
