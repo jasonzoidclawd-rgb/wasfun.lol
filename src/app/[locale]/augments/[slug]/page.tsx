@@ -76,7 +76,7 @@ import { abilityTerms, mentioningAbilities, wikiAbilityList, wikiNamedAbilities,
 import { GameTooltip } from "@/components/game/GameTooltip";
 import { EntityOpen } from "@/components/analytics/EntityOpen";
 import { WeaponOfDestinyTable, type WodTableRow } from "@/components/augments/WeaponOfDestinyTable";
-import { itemStatParts, panelChecked, readWodConstants, statSetKey, upgradeRow, wodItems } from "@/lib/augments/weapon-of-destiny";
+import { itemStatParts, panelChecked, readWodChanges, readWodConstants, statSetKey, upgradeRow, withGains, wodItems, wodRowChange } from "@/lib/augments/weapon-of-destiny";
 import { itemClass, mayhemCatalog } from "@/lib/items/catalog";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -436,6 +436,7 @@ export default async function AugmentDetailPage({
   if (wod?.goldValue) {
     const data = await readItemsFile<ItemsFile>();
     const stats = (id: number) => itemStatParts(itemTooltip(id, locale) ?? itemTooltip(id, "en"));
+    const wodChanges = readWodChanges();
     const items = wodItems(data, mayhemCatalog(data), (id) => statSetKey(itemStatParts(itemTooltip(id, "en"))), (i) => itemClass(i) === "legendary");
     const info = resolveBuildItems(items.flatMap((it) => (it.id != null ? [String(it.id)] : [])), data, locale);
     // the items players who held it finished with come first, then fewest stats (biggest steps), then by name
@@ -447,9 +448,14 @@ export default async function AugmentDetailPage({
       if (id == null || it.ambiguous || !info[id]) continue;
       const up = upgradeRow(stats(it.id!), wod);
       if ("gap" in up) continue;
-      built.push({ row: { id, ...info[id], gains: up.gains, fixed: up.fixed, checked: panelChecked(id, up) }, shares: up.shares, first: first.get(id) ?? Infinity });
+      // a row the latest patch moved carries the older patch's numbers (scripts/weapon_of_destiny_changes.ts)
+      const moved = wodRowChange(id, up, wodChanges, wod.patch);
+      const change = moved && { patch: moved.patch, since: moved.since, before: moved.before && withGains(up.gains, moved.before) };
+      built.push({ row: { id, ...info[id], gains: up.gains, fixed: up.fixed, checked: panelChecked(id, up), change }, shares: up.shares, first: first.get(id) ?? Infinity });
     }
-    built.sort((a, b) => a.first - b.first || a.shares - b.shares || collator.compare(a.row.name, b.row.name));
+    // rows the latest patch moved come first, then as below
+    const movedFirst = (b: { row: WodTableRow }) => (b.row.change ? 0 : 1);
+    built.sort((a, b) => movedFirst(a) - movedFirst(b) || a.first - b.first || a.shares - b.shares || collator.compare(a.row.name, b.row.name));
     wodRows = built.map((b) => b.row);
   }
   // The first-screen next step: build plans of the champions that play it most

@@ -577,7 +577,11 @@
     "wodNote": "Las cantidades por estadística son valores del juego de Riot de la versión {patch}; el reparto igualitario sigue la LoL Wiki.",
     "wodNoteNoPatch": "Las cantidades por estadística son valores del juego de Riot; el reparto igualitario sigue la LoL Wiki.",
     "wodChecked": "comprobado en el juego",
-    "wodBasis": "✓ {checked} de {total} objetos coinciden con un panel del objeto en el juego; el resto se calcula con ese reparto y no se ha comprobado en el juego."
+    "wodBasis": "✓ {checked} de {total} objetos coinciden con un panel del objeto en el juego; el resto se calcula con ese reparto y no se ha comprobado en el juego.",
+    "wodChanged": "Cambió en {patch}",
+    "wodBefore": "En {patch}:",
+    "wodAdded": "No estaba en esta lista en {patch}.",
+    "wodChangedCount": "{count, plural, one {# objeto cambió} other {# objetos cambiaron}} en {patch} (frente a {since}); aparecen primero."
   },
   "items": {
     "title": "Objetos de ARAM: Caos",

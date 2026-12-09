@@ -577,7 +577,11 @@
     "wodNote": "Amounts per stat come from Riot's files for patch {patch}; the equal split follows the LoL Wiki.",
     "wodNoteNoPatch": "Amounts per stat come from Riot's game files; the equal split follows the LoL Wiki.",
     "wodChecked": "checked in game",
-    "wodBasis": "✓ {checked} of {total} items match an in-game item panel; the other rows are computed from that split and have not been checked in game."
+    "wodBasis": "✓ {checked} of {total} items match an in-game item panel; the other rows are computed from that split and have not been checked in game.",
+    "wodChanged": "Changed in {patch}",
+    "wodBefore": "In {patch}:",
+    "wodAdded": "Not on this list in {patch}.",
+    "wodChangedCount": "{count, plural, one {# item} other {# items}} changed in {patch} (compared with {since}), listed first."
   },
   "items": {
     "title": "ARAM Mayhem Items",

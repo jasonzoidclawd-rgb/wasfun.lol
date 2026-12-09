@@ -577,7 +577,11 @@
     "wodNote": "Die Beträge pro Wert sind Riots Spielwerte aus Patch {patch}; die gleichmäßige Verteilung folgt dem LoL Wiki.",
     "wodNoteNoPatch": "Die Beträge pro Wert sind Riots Spielwerte; die gleichmäßige Verteilung folgt dem LoL Wiki.",
     "wodChecked": "im Spiel geprüft",
-    "wodBasis": "✓ {checked} von {total} Gegenständen stimmen mit einem Gegenstandsfenster im Spiel überein; die übrigen Zeilen sind nach dieser Verteilung berechnet und im Spiel nicht geprüft."
+    "wodBasis": "✓ {checked} von {total} Gegenständen stimmen mit einem Gegenstandsfenster im Spiel überein; die übrigen Zeilen sind nach dieser Verteilung berechnet und im Spiel nicht geprüft.",
+    "wodChanged": "Geändert in {patch}",
+    "wodBefore": "In {patch}:",
+    "wodAdded": "In {patch} nicht in dieser Liste.",
+    "wodChangedCount": "{count, plural, one {# Gegenstand hat sich} other {# Gegenstände haben sich}} in {patch} geändert (gegenüber {since}); sie stehen oben."
   },
   "items": {
     "title": "Gegenstände in ARAM: Chaos",

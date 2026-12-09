@@ -495,7 +495,11 @@
     "wodNote": "每項能力值的換算是 Riot {patch} 版本遊戲檔的數值；平分方式依 LoL Wiki。",
     "wodNoteNoPatch": "每項能力值的換算是 Riot 遊戲檔的數值；平分方式依 LoL Wiki。",
     "wodChecked": "對過遊戲畫面",
-    "wodBasis": "標 ✓ 的 {checked} 件（共 {total} 件）與遊戲內道具面板對得上；其餘依此平分規則計算，未在遊戲內驗證。"
+    "wodBasis": "標 ✓ 的 {checked} 件（共 {total} 件）與遊戲內道具面板對得上；其餘依此平分規則計算，未在遊戲內驗證。",
+    "wodChanged": "{patch} 變更",
+    "wodBefore": "{patch} 時：",
+    "wodAdded": "{patch} 時不在此列表。",
+    "wodChangedCount": "有 {count} 件在 {patch} 版本有變動（與 {since} 相比），排在最前面。"
   },
   "items": {
     "title": "隨機單中：大混戰裝備",

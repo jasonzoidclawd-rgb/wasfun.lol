@@ -577,7 +577,11 @@
     "wodNote": "Nitelik başına miktarlar Riot'un {patch} yaması oyun verileridir; eşit bölme LoL Wiki'ye göredir.",
     "wodNoteNoPatch": "Nitelik başına miktarlar Riot'un oyun verileridir; eşit bölme LoL Wiki'ye göredir.",
     "wodChecked": "oyunda doğrulandı",
-    "wodBasis": "✓ {total} eşyadan {checked} tanesi oyun içi eşya panosuyla eşleşir; diğer satırlar bu bölmeyle hesaplanmıştır ve oyunda doğrulanmamıştır."
+    "wodBasis": "✓ {total} eşyadan {checked} tanesi oyun içi eşya panosuyla eşleşir; diğer satırlar bu bölmeyle hesaplanmıştır ve oyunda doğrulanmamıştır.",
+    "wodChanged": "{patch} sürümünde değişti",
+    "wodBefore": "{patch} sürümünde:",
+    "wodAdded": "{patch} sürümünde bu listede yoktu.",
+    "wodChangedCount": "{count} eşya {patch} sürümünde değişti ({since} ile karşılaştırıldığında); en üstte gösteriliyor."
   },
   "items": {
     "title": "ARAM: Şamata Eşyaları",

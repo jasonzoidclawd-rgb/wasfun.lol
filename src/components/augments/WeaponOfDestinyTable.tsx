@@ -15,12 +15,16 @@ export type WodTableRow = {
   fixed: TooltipPart[];
   /** An in-game item panel showed these gains (lib PANEL_CHECKED); the rest are computed only. */
   checked: boolean;
+  /** The latest patch moved this row: the older patch's numbers, or null when the item was not listed then. */
+  change?: { patch: string; since: string; before: TooltipPart[] | null } | null;
 };
 
 /** Rows shown before "show all": enough for the items players bind most. */
 const FIRST = 12;
 
-function Row({ row, fixedLabel, checkedLabel }: { row: WodTableRow; fixedLabel: string; checkedLabel: string }) {
+type Labels = { fixed: string; checked: string; changed: (patch: string) => string; before: (since: string) => string; added: (since: string) => string };
+
+function Row({ row, labels }: { row: WodTableRow; labels: Labels }) {
   const head = (
     <>
       <EntityFrame src={row.icon} name={row.name} grade={null} size={32} decorative />
@@ -28,7 +32,12 @@ function Row({ row, fixedLabel, checkedLabel }: { row: WodTableRow; fixedLabel: 
         {row.name}
         {row.checked && (
           <span className="ml-2 inline-block border border-[#5ed67a] px-1.5 py-px align-[0.1em] text-[11px] font-semibold uppercase tracking-wide text-[#5ed67a]">
-            ✓ {checkedLabel}
+            ✓ {labels.checked}
+          </span>
+        )}
+        {row.change && (
+          <span className="ml-2 inline-block border border-[#f0b35a] px-1.5 py-px align-[0.1em] text-[11px] font-semibold uppercase tracking-wide text-[#f0b35a]">
+            {labels.changed(row.change.patch)}
           </span>
         )}
       </span>
@@ -47,9 +56,20 @@ function Row({ row, fixedLabel, checkedLabel }: { row: WodTableRow; fixedLabel: 
         <p data-game-text>
           <TooltipText parts={row.gains} />
         </p>
+        {row.change && (
+          <p className="mt-1 text-[12.5px] text-[var(--color-text-muted)]">
+            {row.change.before?.length ? (
+              <>
+                {labels.before(row.change.since)} <s><TooltipText parts={row.change.before.map((p) => (typeof p === "string" ? p.replace(/<br\s*\/?>/gi, " · ") : p))} /></s>
+              </>
+            ) : (
+              labels.added(row.change.since)
+            )}
+          </p>
+        )}
         {row.fixed.length > 0 && (
           <p className="mt-1 text-[12.5px] text-[var(--color-text-muted)]">
-            {fixedLabel} <TooltipText parts={row.fixed.map((p) => (typeof p === "string" ? p.replace(/<br\s*\/?>/gi, " · ") : p))} />
+            {labels.fixed} <TooltipText parts={row.fixed.map((p) => (typeof p === "string" ? p.replace(/<br\s*\/?>/gi, " · ") : p))} />
           </p>
         )}
       </div>
@@ -64,9 +84,15 @@ function Row({ row, fixedLabel, checkedLabel }: { row: WodTableRow; fixedLabel: 
 export async function WeaponOfDestinyTable({ rows, gold, patch }: { rows: WodTableRow[]; gold: string; patch: string | null }) {
   if (!rows.length) return null;
   const t = await getTranslations("augments");
-  const fixedLabel = t("wodFixed");
-  const checkedLabel = t("wodChecked");
+  const labels: Labels = {
+    fixed: t("wodFixed"),
+    checked: t("wodChecked"),
+    changed: (patch) => t("wodChanged", { patch }),
+    before: (since) => t("wodBefore", { patch: since }),
+    added: (since) => t("wodAdded", { patch: since }),
+  };
   const checked = rows.filter((r) => r.checked).length;
+  const moved = rows.filter((r) => r.change);
   return (
     <section aria-labelledby="augment-wod-items" className="min-w-0" data-track-section="wod-items">
       <h2 id="augment-wod-items" className="bc-h2">
@@ -75,10 +101,11 @@ export async function WeaponOfDestinyTable({ rows, gold, patch }: { rows: WodTab
       <p className="mt-3 max-w-[68ch] text-[15px] leading-[1.6] text-[var(--color-text-secondary)]">{t("wodLead", { gold })}</p>
       <p className="mt-2 max-w-[68ch] text-[12.5px] leading-snug text-[var(--color-text-muted)]">
         {patch ? t("wodNote", { patch }) : t("wodNoteNoPatch")} {t("wodBasis", { checked, total: rows.length })}
+        {moved.length > 0 && <> {t("wodChangedCount", { count: moved.length, patch: moved[0].change!.patch, since: moved[0].change!.since })}</>}
       </p>
       <ul className="mt-4 flex flex-col gap-1.5">
         {rows.slice(0, FIRST).map((row) => (
-          <Row key={row.id} row={row} fixedLabel={fixedLabel} checkedLabel={checkedLabel} />
+          <Row key={row.id} row={row} labels={labels} />
         ))}
       </ul>
       {rows.length > FIRST && (
@@ -88,7 +115,7 @@ export async function WeaponOfDestinyTable({ rows, gold, patch }: { rows: WodTab
           </summary>
           <ul className="flex flex-col gap-1.5">
             {rows.slice(FIRST).map((row) => (
-              <Row key={row.id} row={row} fixedLabel={fixedLabel} checkedLabel={checkedLabel} />
+              <Row key={row.id} row={row} labels={labels} />
             ))}
           </ul>
         </details>

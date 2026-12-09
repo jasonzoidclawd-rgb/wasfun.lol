@@ -577,7 +577,11 @@
     "wodNote": "Os valores por atributo são dados do jogo da Riot da atualização {patch}; a divisão igual segue a LoL Wiki.",
     "wodNoteNoPatch": "Os valores por atributo são dados do jogo da Riot; a divisão igual segue a LoL Wiki.",
     "wodChecked": "conferido no jogo",
-    "wodBasis": "✓ {checked} de {total} itens batem com um painel do item no jogo; os demais são calculados com essa divisão e não foram conferidos no jogo."
+    "wodBasis": "✓ {checked} de {total} itens batem com um painel do item no jogo; os demais são calculados com essa divisão e não foram conferidos no jogo.",
+    "wodChanged": "Mudou em {patch}",
+    "wodBefore": "Em {patch}:",
+    "wodAdded": "Não estava nesta lista em {patch}.",
+    "wodChangedCount": "{count, plural, one {# item mudou} other {# itens mudaram}} em {patch} (em relação a {since}); aparecem primeiro."
   },
   "items": {
     "title": "Itens do ARAM: Desordem",

@@ -495,7 +495,11 @@
     "wodNote": "ステータスごとの換算はRiotのパッチ{patch}のゲームデータの値。均等配分はLoL Wikiによる。",
     "wodNoteNoPatch": "ステータスごとの換算はRiotのゲームデータの値。均等配分はLoL Wikiによる。",
     "wodChecked": "ゲーム画面で確認済み",
-    "wodBasis": "✓の{checked}アイテム（全{total}）はゲーム内のアイテム表示と一致。残りはこの均等配分で計算した値で、ゲーム内では未確認。"
+    "wodBasis": "✓の{checked}アイテム（全{total}）はゲーム内のアイテム表示と一致。残りはこの均等配分で計算した値で、ゲーム内では未確認。",
+    "wodChanged": "{patch}で変更",
+    "wodBefore": "{patch}では：",
+    "wodAdded": "{patch}ではこの一覧にありませんでした。",
+    "wodChangedCount": "{count}件が{patch}で変わりました（{since}との比較）。先頭に表示しています。"
   },
   "items": {
     "title": "ランダムミッド：メイヘム アイテム",

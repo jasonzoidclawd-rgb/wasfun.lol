@@ -495,7 +495,11 @@
     "wodNote": "每项属性的换算是 Riot {patch} 版本游戏文件的数值；平分方式依据 LoL Wiki。",
     "wodNoteNoPatch": "每项属性的换算是 Riot 游戏文件的数值；平分方式依据 LoL Wiki。",
     "wodChecked": "对过游戏画面",
-    "wodBasis": "标 ✓ 的 {checked} 件（共 {total} 件）与游戏内装备面板对得上；其余按此平分规则计算，未在游戏内验证。"
+    "wodBasis": "标 ✓ 的 {checked} 件（共 {total} 件）与游戏内装备面板对得上；其余按此平分规则计算，未在游戏内验证。",
+    "wodChanged": "{patch} 变更",
+    "wodBefore": "{patch} 时：",
+    "wodAdded": "{patch} 时不在此列表。",
+    "wodChangedCount": "有 {count} 件在 {patch} 版本有变动（与 {since} 相比），排在最前面。"
   },
   "items": {
     "title": "海克斯大乱斗装备",

@@ -599,6 +599,11 @@ step "19b/19 entity aliases  →  public/data/aliases/<locale>.json (names playe
 # list. Optional: on failure the previous alias files stay published.
 run_lane entity-aliases optional python3 scripts/build_entity_aliases.py
 
+step "19c/19 Weapon of Destiny  →  per-item gains on this patch and the one before"
+# Reads the exported items.json and game tooltips plus step 13e's values, so the
+# augment page can mark the rows a patch moved (scripts/weapon_of_destiny_changes.ts).
+run_lane weapon-of-destiny-changes optional npx --yes tsx scripts/weapon_of_destiny_changes.ts
+
 step "20/20 Data Dragon  →  active champion roster coverage gate"
 python3 scripts/check_roster_coverage.py
 

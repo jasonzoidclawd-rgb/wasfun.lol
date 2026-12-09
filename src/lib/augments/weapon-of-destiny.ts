@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import type { TooltipPart, TooltipValue } from "@/lib/game-tooltips/data";
+import { itemTooltip, type TooltipPart, type TooltipValue } from "@/lib/game-tooltips/data";
+import { itemClass, mayhemCatalog, type ItemsFile } from "@/lib/items/catalog";
 import type { Item } from "@/lib/types";
 
 /**
@@ -231,4 +232,70 @@ export function panelChecked(id: string, row: WodRow): boolean {
   const now = gainsByStat(row);
   const keys = Object.keys(seen);
   return keys.length === Object.keys(now).length && keys.every((k) => now[k] != null && Math.abs(now[k] - seen[k]) < 1e-6);
+}
+
+/** Every bindable item's gains by Riot stat field (English lines; the numbers are the same in every language). */
+export function wodGainTable(data: ItemsFile, wod: WodConstants): Record<string, Record<string, number>> {
+  const stats = (id: number) => itemStatParts(itemTooltip(id, "en"));
+  const items = wodItems(data, mayhemCatalog(data), (id) => statSetKey(stats(id)), (i) => itemClass(i) === "legendary");
+  const out: Record<string, Record<string, number>> = {};
+  for (const it of items) {
+    if (it.id == null || it.ambiguous) continue;
+    const row = upgradeRow(stats(it.id), wod);
+    if (!("gap" in row)) out[String(it.id)] = gainsByStat(row);
+  }
+  return out;
+}
+
+/** One patch's gains, item by item (public/data/weapon-of-destiny-changes.json). */
+export type WodGainSnapshot = { patch: string; gains: Record<string, Record<string, number>> };
+/** The gains of the current patch and of the patch before it, kept by scripts/weapon_of_destiny_changes.ts. */
+export type WodChanges = { current: WodGainSnapshot; previous: WodGainSnapshot | null };
+
+/**
+ * The next changes file after a data run: a run on a new patch moves the
+ * current snapshot to `previous`; a second run on the same patch only
+ * replaces `current` and keeps the older patch as the comparison.
+ */
+export function nextWodChanges(existing: WodChanges | null, now: WodGainSnapshot): WodChanges {
+  if (!existing?.current) return { current: now, previous: null };
+  if (existing.current.patch === now.patch) return { current: now, previous: existing.previous };
+  return { current: now, previous: existing.current };
+}
+
+export function readWodChanges(): WodChanges | null {
+  try {
+    // literal path for the file tracer
+    return JSON.parse(readFileSync(path.join(process.cwd(), "public", "data", "weapon-of-destiny-changes.json"), "utf-8"));
+  } catch {
+    return null;
+  }
+}
+
+const sameGains = (a: Record<string, number>, b: Record<string, number>) =>
+  Object.keys(a).length === Object.keys(b).length && Object.keys(a).every((k) => b[k] != null && Math.abs(a[k] - b[k]) < 1e-6);
+
+/**
+ * How a row moved since the previous patch: `before` holds the old gains,
+ * `added` means the item was not in the list then. Null when nothing moved,
+ * when there is no older patch, or when the changes file is not about the
+ * patch the page shows (a failed data run leaves it behind).
+ */
+export function wodRowChange(
+  id: string,
+  row: WodRow,
+  changes: WodChanges | null,
+  patch: string | null,
+): { patch: string; since: string; before: Record<string, number> | null } | null {
+  const prev = changes?.previous;
+  if (!prev || !patch || changes.current.patch !== patch || prev.patch === patch || "gap" in row) return null;
+  const before = prev.gains[id];
+  if (before && sameGains(before, gainsByStat(row))) return null;
+  return { patch, since: prev.patch, before: before ?? null };
+}
+
+/** Riot's stat lines of a row with the older patch's gains put back (stats the item no longer has are left out). */
+export function withGains(parts: TooltipPart[], gains: Record<string, number>): TooltipPart[] {
+  const lines = statLines(parts).filter((l) => l.value?.n && gains[l.value.n] != null);
+  return joinLines(lines.map((l) => ({ parts: l.parts.map((p) => (p === l.value ? { n: l.value.n, b: [gains[l.value.n!]] } : p)), value: null })));
 }

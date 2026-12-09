@@ -577,7 +577,11 @@
     "wodNote": "Wartości na statystykę to dane gry Riot z patcha {patch}; równy podział według LoL Wiki.",
     "wodNoteNoPatch": "Wartości na statystykę to dane gry Riot; równy podział według LoL Wiki.",
     "wodChecked": "sprawdzone w grze",
-    "wodBasis": "✓ {checked} z {total} przedmiotów zgadza się z oknem przedmiotu w grze; pozostałe wiersze są wyliczone według tego podziału i nie zostały sprawdzone w grze."
+    "wodBasis": "✓ {checked} z {total} przedmiotów zgadza się z oknem przedmiotu w grze; pozostałe wiersze są wyliczone według tego podziału i nie zostały sprawdzone w grze.",
+    "wodChanged": "Zmiana w {patch}",
+    "wodBefore": "W {patch}:",
+    "wodAdded": "W {patch} nie było na tej liście.",
+    "wodChangedCount": "Zmiany w {patch} (w porównaniu z {since}): {count, plural, one {# przedmiot} few {# przedmioty} many {# przedmiotów} other {# przedmiotu}}; są na górze listy."
   },
   "items": {
     "title": "Przedmioty ARAM: Chaos",

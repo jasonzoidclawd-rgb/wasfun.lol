@@ -8,12 +8,18 @@ import {
   panelChecked,
   PANEL_CHECKED,
   NOT_UPGRADED,
+  nextWodChanges,
+  readWodChanges,
   readWodConstants,
   statLines,
   statSetKey,
   UPGRADE_OF_STAT,
   upgradeRow,
+  withGains,
+  wodGainTable,
   wodItems,
+  wodRowChange,
+  type WodChanges,
   type WodConstants,
 } from "@/lib/augments/weapon-of-destiny";
 
@@ -131,5 +137,45 @@ describe("Weapon of Destiny upgrade per item", () => {
     // and the live data still matches all three
     const wod = readWodConstants()!;
     for (const id of Object.keys(PANEL_CHECKED)) expect(panelChecked(id, upgradeRow(itemStatParts(itemTooltip(Number(id), "en")), wod))).toBe(true);
+  });
+
+  it("moves the stored patch to previous only when the patch changes", () => {
+    const a = { patch: "26.23", gains: { "1": { FlatPhysicalDamageMod: 3 } } };
+    const b = { patch: "26.24", gains: { "1": { FlatPhysicalDamageMod: 2.5 } } };
+    expect(nextWodChanges(null, a)).toEqual({ current: a, previous: null });
+    const first = nextWodChanges({ current: a, previous: null }, b);
+    expect(first).toEqual({ current: b, previous: a });
+    // a second run on 26.24 keeps 26.23 as the comparison
+    const rerun = { patch: "26.24", gains: { "1": { FlatPhysicalDamageMod: 2.5 }, "2": { FlatMagicDamageMod: 5 } } };
+    expect(nextWodChanges(first, rerun)).toEqual({ current: rerun, previous: a });
+  });
+
+  it("labels only the rows the latest patch moved, with the older numbers", () => {
+    const hunger = upgradeRow(HUNGER, WOD); // 3 AD / 2.5% omnivamp
+    const was = (gains: Record<string, number>, prevPatch = "26.23", curPatch = "26.24"): WodChanges => ({
+      current: { patch: curPatch, gains: {} },
+      previous: { patch: prevPatch, gains: { "2517": gains } },
+    });
+    expect(wodRowChange("2517", hunger, was({ FlatPhysicalDamageMod: 3, PercentOmnivampMod: 2.5 }), "26.24")).toBeNull();
+    const moved = wodRowChange("2517", hunger, was({ FlatPhysicalDamageMod: 4, PercentOmnivampMod: 2.5 }), "26.24");
+    expect(moved).toEqual({ patch: "26.24", since: "26.23", before: { FlatPhysicalDamageMod: 4, PercentOmnivampMod: 2.5 } });
+    // not in the older list: labelled, no old numbers
+    expect(wodRowChange("9999", hunger, was({}), "26.24")).toEqual({ patch: "26.24", since: "26.23", before: null });
+    // a changes file about another patch (its lane failed) labels nothing
+    expect(wodRowChange("2517", hunger, was({ FlatPhysicalDamageMod: 4 }), "26.25")).toBeNull();
+    expect(wodRowChange("2517", hunger, null, "26.24")).toBeNull();
+    // the old numbers go back into Riot's own lines
+    const before = withGains("gap" in hunger ? [] : hunger.gains, moved!.before!);
+    expect(gainsByStat({ gains: before, fixed: [], shares: 2 })).toEqual({ FlatPhysicalDamageMod: 4, PercentOmnivampMod: 2.5 });
+    expect(before.filter((p) => typeof p === "string").join("")).toContain("Attack Damage");
+  });
+
+  it("keeps a changes file that matches the published table", () => {
+    const changes = readWodChanges();
+    const wod = readWodConstants();
+    if (!changes || !wod?.goldValue || changes.current.patch !== wod.patch) return; // a failed optional lane: pages label nothing
+    const items = JSON.parse(readFileSync("public/data/items.json", "utf-8")) as ItemsFile;
+    expect(changes.current.gains).toEqual(wodGainTable(items, wod));
+    if (changes.previous) expect(changes.previous.patch).not.toBe(changes.current.patch);
   });
 });
