@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+"""Fit the augment offer model (which cards a champion is shown each round) from overlay OCR screens.
+
+Input: a JSON list exported from Supabase, one object per overlay round row:
+
+    select left(r.game_hash,12) g, r.round k, r.ocr_confidence c, r.offered_augment_slugs f,
+           r.rerolled_from rf, r.selected_augment_slug s, p.champion_slug ch, r.offset_seconds t
+    from telemetry_round_choices r join telemetry_matches m using (game_hash)
+    left join telemetry_participants p on p.game_hash=m.game_hash and p.slot=m.contributor_slot
+    where m.patch='<patch>' order by 1,2;
+
+`f` is the final screen, `rf` the earlier screens in order (rf[0] is the first screen shown).
+
+Output: data/internal/augment-offer-model.json (internal: never copied to public/data).
+
+What the model is, and what each part rests on (labels from CLAUDE.md "Claims about correctness"):
+- deck = the champion's ARAMKit augment list (champion-build-feed.json) of the round's rarity,
+  limited to ARAMKit availableStages, minus every card already shown this game ("dead cards").
+  Pool membership and stage limits are checked against our OCR screens (two independent sources);
+  dead cards are measured on our screens.
+- the round's rarity follows the rarity chain counted on our first screens (measured in game).
+- cards are drawn without replacement with one weight per augment, fitted here with shrinkage
+  toward 1 (tau chosen by two-fold cross-validation on games) - measured in game, our data only.
+Everything the model then predicts per champion is unverified.
+
+Usage: python3 scripts/augment_offer_model.py --rounds rounds.json --patch 26.23
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+import math
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RARITIES = ("silver", "gold", "prismatic")
+MERGE_GAP_SECONDS = 60
+# Round 1 opens at level 3, under a minute in (median 38 s on 26.23). A first screen later than
+# this means the overlay started late and missed round 1, so its rounds cannot be numbered.
+MAX_FIRST_ROUND_START = 120
+# Cards left out of every deck: too rare on our screens to weigh, offer rule unknown.
+# 26.23: 0 of ~32 expected first-screen sightings each; picked in 243 and 278 of 1,156,090
+# end-of-game augment lists (bees: 10,926). Both effects need Flash; whether the game offers
+# them only with Flash is not measured (telemetry has no summoner spells).
+UNMODELLED = ("flash-2", "flashbang")
+TAUS = (2, 5, 10, 20, 40, 80)
+
+
+def row_cards(row: dict) -> set[str]:
+    cards = {x for x in row["f"] if x}
+    for screen in row.get("rf") or []:
+        cards |= {x for x in screen if x}
+    return cards
+
+
+def row_screens(row: dict) -> list[list[str]]:
+    return [[x or "" for x in screen] for screen in (row.get("rf") or [])] + [[x or "" for x in row["f"]]]
+
+
+def physical_rounds(rows: list[dict]) -> list[dict]:
+    """Merge overlay rows that are one real round.
+
+    The overlay sometimes splits one offer screen into two `round` rows: the second shares
+    cards with the first and starts seconds later. Real rounds are minutes apart and never
+    share a card (dead cards), so a shared card within MERGE_GAP_SECONDS means the same round.
+    """
+    out: list[dict] = []
+    for row in sorted(rows, key=lambda r: r["k"]):
+        cards = row_cards(row)
+        if out:
+            prev = out[-1]
+            if (prev["cards"] & cards and row.get("t") is not None and prev["t_last"] is not None
+                    and row["t"] - prev["t_last"] < MERGE_GAP_SECONDS):
+                prev["screens"] += row_screens(row)
+                prev["cards"] |= cards
+                prev["t_last"] = row["t"]
+                prev["conf"] = min(prev["conf"], row.get("c") or 0)
+                if row.get("s"):
+                    prev["sel"] = row["s"]
+                continue
+        out.append({"screens": row_screens(row), "cards": cards, "t_first": row.get("t"), "t_last": row.get("t"),
+                    "conf": row.get("c") or 0, "sel": row.get("s")})
+    for p in out:
+        p["init"] = p["screens"][0]
+    return out
+
+
+def screen_rarity(screen: list[str], rarity: dict[str, str]) -> str | None:
+    """The rarity of a three-card screen, or None when it is unreadable or mixed."""
+    if len(screen) != 3 or not all(screen) or len(set(screen)) != 3:
+        return None
+    found = {rarity.get(x) for x in screen}
+    return found.pop() if len(found) == 1 and None not in found else None
+
+
+def load_catalog():
+    augments = json.loads((ROOT / "data/internal/augments.json").read_text())["augments"]
+    rarity = {a["slug"]: a["rarity"] for a in augments}
+    by_roster = {a["cdragon"]["rosterId"]: a["slug"] for a in augments
+                 if a.get("cdragon") and a["cdragon"].get("rosterId") is not None}
+    feed = json.loads((ROOT / "data/internal/champion-build-feed.json").read_text())
+    champions = feed["feed"]["champions"] if "champions" in feed.get("feed", {}) else feed["champions"]
+    pools: dict[str, set[str]] = {}
+    stages: dict[tuple[str, str], tuple[int, ...]] = {}
+    for champ, data in champions.items():
+        pools[champ] = set()
+        for row in data["augments"]:
+            slug = by_roster.get(int(row["sourceSlug"]))
+            if slug is None or slug not in rarity:
+                continue
+            pools[champ].add(slug)
+            stages[(champ, slug)] = tuple(row.get("availableStages") or (1, 2, 3, 4))
+    return rarity, pools, stages, feed.get("patch")
+
+
+def p_in_three(weights: dict[str, float], cands: list[str]) -> dict[str, float]:
+    """Approximate chance each candidate is among three weighted draws (used only for fitting)."""
+    total = sum(weights.get(a, 1.0) for a in cands)
+    return {a: 1 - (1 - weights.get(a, 1.0) / total) ** 3 for a in cands}
+
+
+def screens_for(games, rarity, pools, stages):
+    """(candidates, first-screen cards) for every readable first screen, with dead cards removed."""
+    out = []
+    for g in games:
+        dead: set[str] = set()
+        for i, p in enumerate(g["rounds"]):
+            lab = screen_rarity(p["init"], rarity)
+            if lab:
+                cands = [a for a in pools[g["ch"]] if rarity[a] == lab
+                         and (i + 1) in stages[(g["ch"], a)] and a not in dead]
+                if set(p["init"]) <= set(cands):
+                    out.append((cands, set(p["init"])))
+            dead |= p["cards"]
+    return out
+
+
+def fit_weights(screens, tau: float, iters: int = 40) -> dict[str, float]:
+    weights: dict[str, float] = collections.defaultdict(lambda: 1.0)
+    observed = collections.Counter(a for _, seen in screens for a in seen)
+    for _ in range(iters):
+        expected: collections.Counter = collections.Counter()
+        for cands, _ in screens:
+            for a, p in p_in_three(weights, cands).items():
+                expected[a] += p
+        new = {a: (observed[a] + tau) / (expected[a] / weights[a] + tau) for a in expected}
+        mean = sum(new.values()) / len(new)
+        weights = collections.defaultdict(lambda: 1.0, {a: v / mean for a, v in new.items()})
+    return dict(weights)
+
+
+def log_likelihood(screens, weights) -> float:
+    total = 0.0
+    for cands, seen in screens:
+        for a, p in p_in_three(weights, cands).items():
+            p = min(max(p, 1e-6), 1 - 1e-6)
+            total += math.log(p) if a in seen else math.log(1 - p)
+    return total
+
+
+def build(rows: list[dict], patch: str) -> dict:
+    rarity, pools, stages, feed_patch = load_catalog()
+    by_game: dict[str, list[dict]] = collections.defaultdict(list)
+    for row in rows:
+        by_game[row["g"]].append(row)
+    games = [{"g": g, "ch": rs[0].get("ch"), "rounds": physical_rounds(rs)} for g, rs in by_game.items()]
+    clean = [g for g in games if g["ch"] in pools and len(g["rounds"]) <= 4
+             and all(p["conf"] == 1 for p in g["rounds"])
+             and g["rounds"][0]["t_first"] is not None and g["rounds"][0]["t_first"] <= MAX_FIRST_ROUND_START]
+
+    # rarity chain on first screens
+    first: collections.Counter = collections.Counter()
+    nxt: dict[str, dict[str, collections.Counter]] = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
+    sync = collections.Counter()
+    for g in clean:
+        labels = [screen_rarity(p["init"], rarity) for p in g["rounds"]]
+        for i, lab in enumerate(labels):
+            sync["single" if lab else "other"] += 1
+            if i == 0 and lab:
+                first[lab] += 1
+            if i > 0 and lab and labels[i - 1]:
+                nxt[f"{i}-{i + 1}"][labels[i - 1]][lab] += 1
+
+    # dead cards: a card shown earlier coming back in a later first screen of its rarity
+    back = expected_back = 0.0
+    for g in clean:
+        for i, p in enumerate(g["rounds"]):
+            for later in g["rounds"][i + 1:]:
+                lab = screen_rarity(later["init"], rarity)
+                if not lab:
+                    continue
+                n = sum(1 for a in pools[g["ch"]] if rarity[a] == lab)
+                for x in p["cards"]:
+                    if rarity.get(x) == lab and x in pools[g["ch"]]:
+                        back += x in later["init"]
+                        expected_back += 3 / n
+
+    # pool and stage coverage of first-screen cards
+    cards = in_pool = off_stage = 0
+    for g in clean:
+        for i, p in enumerate(g["rounds"]):
+            if not screen_rarity(p["init"], rarity):
+                continue
+            for x in p["init"]:
+                cards += 1
+                in_pool += x in pools[g["ch"]]
+                off_stage += x in pools[g["ch"]] and (i + 1) not in stages[(g["ch"], x)]
+
+    # weights with tau chosen by two-fold cross-validation over games
+    half_a = [g for g in clean if int(g["g"][:2], 16) % 2 == 0]
+    half_b = [g for g in clean if int(g["g"][:2], 16) % 2 == 1]
+    sa, sb = screens_for(half_a, rarity, pools, stages), screens_for(half_b, rarity, pools, stages)
+    base = log_likelihood(sa, {}) + log_likelihood(sb, {})
+    cv = {}
+    for tau in TAUS:
+        cv[tau] = round(log_likelihood(sb, fit_weights(sa, tau)) + log_likelihood(sa, fit_weights(sb, tau)) - base, 1)
+    tau = max(cv, key=cv.get)
+    all_screens = screens_for(clean, rarity, pools, stages)
+    weights = fit_weights(all_screens, tau)
+
+    pools = {c: p - set(UNMODELLED) for c, p in pools.items()}
+    slugs = sorted({a for p in pools.values() for a in p})
+    index = {s: i for i, s in enumerate(slugs)}
+    return {
+        "schemaVersion": 1,
+        "patch": patch,
+        "poolSource": {"provider": "aramkit", "file": "data/internal/champion-build-feed.json", "patch": feed_patch},
+        "sample": {"source": "telemetry_round_choices (overlay OCR)", "games": len(games), "cleanGames": len(clean),
+                   "cleanRounds": sum(len(g["rounds"]) for g in clean), "fittedScreens": len(all_screens)},
+        "rarityChain": {"first": dict(first), "next": {k: {r: dict(c) for r, c in v.items()} for k, v in sorted(nxt.items())}},
+        "tau": tau,
+        "crossValidation": {"logLikelihoodGainVsUniform": cv},
+        "weights": {a: round(w, 4) for a, w in sorted(weights.items())},
+        "checks": {
+            "singleRarityScreens": dict(sync),
+            "deadCards": {"reappeared": int(back), "expectedIfNotRemoved": round(expected_back, 1)},
+            "firstScreenCards": {"total": cards, "inChampionList": in_pool, "outsideAvailableStages": off_stage},
+        },
+        "unmodelled": list(UNMODELLED),
+        "slugs": slugs,
+        "rarity": {s: rarity[s] for s in slugs},
+        "pools": {c: sorted(index[a] for a in p) for c, p in sorted(pools.items())},
+        "stageLimits": {c: {a: list(st) for (cc, a), st in sorted(stages.items()) if cc == c and st != (1, 2, 3, 4)}
+                        for c in sorted(pools)},
+    }
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--rounds", required=True, help="exported rows JSON (see module docstring)")
+    ap.add_argument("--patch", required=True)
+    ap.add_argument("--out", default=str(ROOT / "data/internal/augment-offer-model.json"))
+    args = ap.parse_args()
+    model = build(json.loads(Path(args.rounds).read_text()), args.patch)
+    Path(args.out).write_text(json.dumps(model, ensure_ascii=False, separators=(",", ":")) + "\n")
+    print(json.dumps({k: model[k] for k in ("patch", "sample", "tau", "checks")}, indent=1))
+
+
+if __name__ == "__main__":
+    main()
