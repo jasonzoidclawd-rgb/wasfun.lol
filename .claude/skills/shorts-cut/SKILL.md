@@ -12,7 +12,9 @@ detailed craft notes. This file is the checklist of what must hold every time.
 
 For titles, length, descriptions and closing questions per language (zh-TW, KR, EN, zh-CN/Bilibili), read
 `markets.md`. It is market data read on video pages on 2026-11-26, not Jason's words, and `taste.md` wins
-where the two disagree.
+where the two disagree. For how the top KR, CN and EN Mayhem creators cut (shot beats, cut rhythm, caption
+wording, hooks, endings), read `creators.md` (watched frame by frame 2026-12-09); it is also market data, and
+`taste.md` and the hard rules below win where it disagrees.
 
 ## Hard rules
 
