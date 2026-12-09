@@ -74,6 +74,11 @@ pub struct Settings {
     /// (`visibility::hide_key`). Kept as text so a key a later version
     /// offers never makes an older version drop the whole file.
     pub hide_key: String,
+    /// Owner test features not yet ready for players (owner decision
+    /// 2026-12-09: the offer odds are his alone until he says they are
+    /// ready). No tray switch: set `"owner_preview": true` in settings.json by
+    /// hand. Off for everyone else.
+    pub owner_preview: bool,
 }
 
 impl Default for Settings {
@@ -86,6 +91,7 @@ impl Default for Settings {
             teammate_scores: true,
             build_card: BuildCardMode::Auto,
             hide_key: crate::visibility::SHORTCUT_KEY.to_string(),
+            owner_preview: false,
         }
     }
 }
@@ -197,6 +203,7 @@ mod tests {
             teammate_scores: false,
             build_card: BuildCardMode::Hidden,
             hide_key: "PageDown".to_string(),
+            owner_preview: true,
         };
 
         let saved = state.set(wanted.clone()).unwrap();
@@ -215,6 +222,14 @@ mod tests {
         assert_eq!(on_disk["import_item_sets"], false);
         assert_eq!(on_disk["teammate_scores"], false);
         assert_eq!(on_disk["build_card"], "hidden");
+        assert_eq!(on_disk["owner_preview"], true);
+    }
+
+    #[test]
+    fn owner_preview_is_off_unless_the_file_turns_it_on() {
+        assert!(!Settings::default().owner_preview);
+        assert!(!parse_settings(r#"{"overlay_enabled": true}"#).owner_preview);
+        assert!(parse_settings(r#"{"owner_preview": true}"#).owner_preview);
     }
 
     #[test]

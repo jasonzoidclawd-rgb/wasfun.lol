@@ -1,0 +1,81 @@
+import { describe, expect, it } from "vitest";
+import { NO_OFFER_MEMORY, recordOfferLook, type OfferInputs, type OfferLook } from "../model/offerOdds";
+import { offerPanelLines, percent } from "./offerPanel";
+
+const offer: OfferInputs = {
+  patch: "26.23",
+  rarityChain: { first: { gold: 3, prismatic: 1 }, next: { "1-2": { gold: { silver: 1, gold: 1 } } } },
+  cards: {
+    "g-a": { rarity: "gold", weight: 1 },
+    "g-b": { rarity: "gold", weight: 1 },
+    "g-c": { rarity: "gold", weight: 1 },
+    "g-d": { rarity: "gold", weight: 1 },
+    "s-a": { rarity: "silver", weight: 1 },
+    "p-a": { rarity: "prismatic", weight: 1 },
+  },
+};
+const look = (overrides: Partial<OfferLook>): OfferLook => ({
+  game: "yasuo",
+  gameTime: 30,
+  screen: null,
+  round: null,
+  slugs: [],
+  ...overrides,
+});
+const base = { offer, gamePatch: "26.23", pickOpen: false, reroll: null, name: (slug: string) => slug.toUpperCase() };
+
+describe("offerPanelLines", () => {
+  it("shows nothing but the reason when the model is for another patch", () => {
+    const lines = offerPanelLines({ ...base, gamePatch: "26.24", memory: recordOfferLook(NO_OFFER_MEMORY, look({})) });
+    expect(lines).toHaveLength(2);
+    expect(lines[1]).toContain("不顯示");
+  });
+
+  it("gives the first screen's rarity and likeliest cards before any pick", () => {
+    const lines = offerPanelLines({ ...base, memory: recordOfferLook(NO_OFFER_MEMORY, look({})) });
+    expect(lines).toContain("下一輪（第 1 輪）：稜鏡 25% · 金 75%");
+    expect(lines.find((line) => line.startsWith("最可能"))).toBe("最可能出現：G-A 56% · G-B 56% · G-C 56% · G-D 56% · P-A 25%");
+    expect(lines.at(-1)).toContain("額外選擇");
+  });
+
+  it("drops cards already shown and follows the round before", () => {
+    let memory = recordOfferLook(NO_OFFER_MEMORY, look({}));
+    memory = recordOfferLook(memory, look({ screen: 1, round: 1, slugs: ["g-a", "g-b", "g-c"] }));
+    memory = recordOfferLook(memory, look({ screen: 1, round: 1, slugs: ["g-a", "g-d", "g-c"] }));
+    const lines = offerPanelLines({ ...base, memory });
+    expect(lines).toContain("本局已出現 4 張，不會再出現");
+    expect(lines).toContain("下一輪（第 2 輪）：金 50% · 銀 50%");
+    // every gold card was shown, so the gold half has no card left
+    expect(lines.find((line) => line.startsWith("最可能出現"))).toBe("最可能出現：S-A 50%");
+  });
+
+  it("says so when the overlay started late, and on the open screen shows the reroll", () => {
+    const memory = recordOfferLook(NO_OFFER_MEMORY, look({ gameTime: 500 }));
+    const between = offerPanelLines({ ...base, memory });
+    expect(between).toContain("overlay 開局後才開：前面的畫面沒看到，機率不完整");
+    expect(between).toContain("還沒看到選擇畫面，不知道下一輪是第幾輪");
+    const open = offerPanelLines({ ...base, memory, pickOpen: true, reroll: { up: 0.125, poolSize: 8, best: 0, dead: 2 } });
+    expect(open.at(-1)).toBe("重骰換到更好評級：13%（8 張候選，已排除本局出現過的 2 張）");
+  });
+
+  it("cannot work out a round whose round before it did not see", () => {
+    let memory = recordOfferLook(NO_OFFER_MEMORY, look({ gameTime: 500 }));
+    memory = recordOfferLook(memory, look({ screen: 2, round: 2, slugs: ["s-a", "g-a", "g-b"], gameTime: 510 }));
+    // round 2 seen; round 3 needs a 2-3 row, which this model lacks
+    expect(offerPanelLines({ ...base, memory })).toContain("第 3 輪：上一輪的稀有度沒看到，算不出來");
+  });
+
+  it("counts extra picks without using them", () => {
+    let memory = recordOfferLook(NO_OFFER_MEMORY, look({}));
+    memory = recordOfferLook(memory, look({ screen: 1, round: null, slugs: ["p-a", "s-a", "g-a"] }));
+    expect(offerPanelLines({ ...base, memory })).toContain("額外選擇 1 次：稀有度規則未知，不計入");
+  });
+});
+
+describe("percent", () => {
+  it("rounds to whole points and never shows a real chance as 0%", () => {
+    expect(percent(0.004)).toBe("<1%");
+    expect(percent(0)).toBe("0%");
+    expect(percent(0.255)).toBe("26%");
+  });
+});

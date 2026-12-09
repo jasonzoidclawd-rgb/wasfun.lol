@@ -7,6 +7,10 @@ import { allNames, displayName } from "../model/names";
 import { keyAugments } from "../model/keyAugments";
 import { badgeLocale, cardTier, tierLetter } from "../model/presentation";
 import { poolIsCurrent, rerollBeatsBest, withheldRates } from "../model/reroll";
+import { weightedReroll } from "../model/offerOdds";
+import { offerPanelLines } from "./offerPanel";
+import { useOfferMemory } from "./useOfferMemory";
+import { useOwnerPreview } from "./useOwnerPreview";
 import { compareSwap } from "../model/swap";
 import { problemKey, problemsOf, setupChecks } from "../setup/checks";
 import { Badge, type BadgeCombo, type BadgeDirection, type BadgeSwap } from "./Badge";
@@ -229,6 +233,16 @@ export default function Overlay() {
     taken,
   );
   const ocrReady = ocrChecked === null ? null : ocrChecked && !scan.ocrBlocked;
+  // Owner test (settings.rs owner_preview): every card read this game, for
+  // the offer odds. Recorded for everyone (it is only memory), shown to the owner alone.
+  const ownerPreview = useOwnerPreview();
+  const offerMemory = useOfferMemory({
+    game: mayhemLive ? championSlug : null,
+    gameTime: live?.game_time ?? null,
+    screen: scan.pickOpen ? (pick?.screen ?? null) : null,
+    round: pick?.stats ?? null,
+    slugs: scan.pickOpen ? scan.cards.map((card) => card.augment.slug) : [],
+  });
   // The cards of this game's earlier augment screens: what a card can pair with.
   const earlier = useEarlierCards(
     mayhemLive ? championSlug : null,
@@ -333,14 +347,31 @@ export default function Overlay() {
     () => new Map((fetched?.live ?? []).map((augment) => [augment.slug, augment.rarity])),
     [fetched],
   );
-  const reroll = poolIsCurrent(fetched)
-    ? rerollBeatsBest(
-        scan.cards.map((card) => card.augment.slug),
-        scan.cards.map((card) => fetched.tiers?.[card.augment.slug] ?? null),
-        fetched.pool,
-        rarityOf,
-      )
-    : null;
+  // The owner's test swaps in the fitted weights and this game's dead cards
+  // (model/offerOdds.ts) on regular screens, when the model is this patch's.
+  const ownerOffer =
+    ownerPreview && fetched?.offer && fetched.gamePatch === fetched.offer.patch ? fetched.offer : null;
+  const weighted =
+    ownerOffer && poolIsCurrent(fetched) && pick?.stats
+      ? weightedReroll(
+          ownerOffer,
+          pick.stats,
+          scan.cards.map((card) => card.augment.slug),
+          scan.cards.map((card) => fetched.tiers?.[card.augment.slug] ?? null),
+          fetched.pool,
+          offerMemory.dead,
+        )
+      : null;
+  const reroll =
+    weighted ??
+    (poolIsCurrent(fetched)
+      ? rerollBeatsBest(
+          scan.cards.map((card) => card.augment.slug),
+          scan.cards.map((card) => fetched.tiers?.[card.augment.slug] ?? null),
+          fetched.pool,
+          rarityOf,
+        )
+      : null);
 
   // An augment's name as the game shows it, for the partner a badge names.
   const augmentName = useMemo(() => {
@@ -393,6 +424,8 @@ export default function Overlay() {
           screen: pick.screen,
           augmentSlugs: offer,
           ocrConfidence: offerConfidence(offer),
+          // The level at first sight; collector.rs keeps the first one per screen.
+          champLevel: live?.level ?? null,
           ...collectorGrades(offer, tierOf, tierTableName(fetched, loaded?.version)),
         })
       : null;
@@ -472,6 +505,19 @@ export default function Overlay() {
 
       {inFront && mayhemLive && cardShown && !scan.pickOpen && card && (
         <BuildCardView card={card} icons={itemIcons} locale={navigator.language} className="build-card-ingame" />
+      )}
+
+      {inFront && mayhemLive && ownerPreview && fetched?.offer && (
+        <pre className={showDiagnostics ? "offer-odds offer-odds-low" : "offer-odds"}>
+          {offerPanelLines({
+            offer: fetched.offer,
+            gamePatch: fetched.gamePatch,
+            memory: offerMemory,
+            pickOpen: scan.pickOpen,
+            reroll: weighted,
+            name: augmentName,
+          }).join("\n")}
+        </pre>
       )}
 
       {showDiagnostics && (

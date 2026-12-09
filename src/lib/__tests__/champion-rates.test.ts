@@ -414,6 +414,32 @@ describe("computeOverlayBuilds", () => {
 });
 
 describe("handleChampionRates", () => {
+  test("sends the offer-odds inputs only while the owner test switch is on", async () => {
+    const offer = { patch: "26.23", rarityChain: { first: { gold: 1 }, next: {} }, cards: { deft: { rarity: "silver" as const, weight: 1.2 } } };
+    const off = await handleChampionRates(get("?champion=garen"), deps({ offer: () => offer })).json();
+    expect("offer" in off).toBe(false);
+    resetRateLimits();
+    const on = await handleChampionRates(get("?champion=garen"), deps({ offer: () => offer, offerOddsOn: () => true })).json();
+    expect(on.offer).toEqual(offer);
+    resetRateLimits();
+    const none = await handleChampionRates(get("?champion=garen"), deps({ offer: () => null, offerOddsOn: () => true })).json();
+    expect("offer" in none).toBe(false);
+  });
+
+  test("the switch reads WASFUN_OFFER_ODDS_OVERLAY and the real model has the champion's cards", () => {
+    vi.stubEnv("WASFUN_OFFER_ODDS_OVERLAY", "");
+    const real = createChampionRatesDeps();
+    expect(real.offerOddsOn?.()).toBe(false);
+    vi.stubEnv("WASFUN_OFFER_ODDS_OVERLAY", "1");
+    expect(real.offerOddsOn?.()).toBe(true);
+    vi.unstubAllEnvs();
+    const yasuo = real.offer?.("yasuo");
+    expect(yasuo?.patch).toMatch(/^\d+\.\d+$/);
+    expect(Object.keys(yasuo?.cards ?? {}).length).toBeGreaterThan(50);
+    expect(Object.values(yasuo?.cards ?? {}).every((card) => card.weight > 0)).toBe(true);
+    expect(real.offer?.("not-a-champion")).toBeNull();
+  });
+
   test("returns the champion's rates, cached only by the caller", async () => {
     const response = handleChampionRates(get("?champion=garen"), deps());
     expect(response.status).toBe(200);

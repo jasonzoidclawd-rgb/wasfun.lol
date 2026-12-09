@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { augmentStatsDisabledResponse, augmentStatsEnabled } from "@/lib/stats/kill-switch";
+import { loadOfferModel } from "@/lib/offer-odds/load";
+import { overlayOffer, type OverlayOffer } from "@/lib/offer-odds/overlay";
 import { resolveBuildItems, type FeedBuilds } from "@/lib/champions/champion-builds";
 import { computeChampionLoadout, type FeedLoadout } from "@/lib/champions/champion-loadout";
 import type { ItemsFile } from "@/lib/items/catalog";
@@ -291,6 +293,13 @@ export interface ChampionRatesDeps {
   changes?: () => OverlayChanges | null;
   /** The champion's line of the newest play-routes file (overlay-routes.ts). */
   routes?: (champion: string) => RouteLine | null;
+  /**
+   * The champion's offer-odds inputs (offer-odds/overlay.ts) for the owner's
+   * overlay test; sent only when `offerOddsOn` says so.
+   */
+  offer?: (champion: string) => OverlayOffer | null;
+  /** WASFUN_OFFER_ODDS_OVERLAY=1: owner test only, off by default. */
+  offerOddsOn?: () => boolean;
   now?: () => number;
 }
 
@@ -359,7 +368,8 @@ export function handleChampionRates(request: Request, deps: ChampionRatesDeps): 
   if (additions && gamePatch !== null && additions.patch === gamePatch) {
     rates.live = liveAugments(catalog, new Set(additions.augmentIds));
   }
-  return Response.json({ ...rates, gamePatch, builds }, { headers });
+  const offer = deps.offerOddsOn?.() ? (deps.offer?.(champion) ?? null) : null;
+  return Response.json({ ...rates, gamePatch, builds, ...(offer ? { offer } : {}) }, { headers });
 }
 
 // Literal paths, one per file: Vercel's file tracer bundles only what it can resolve.
@@ -380,6 +390,14 @@ export function createChampionRatesDeps(): ChampionRatesDeps {
         readFileSync(path.join(process.cwd(), "public", "data", "augments.json"), "utf-8"),
       )?.augments ?? [],
     routes: (champion) => loadRouteLine(champion),
+    offerOddsOn: () => process.env.WASFUN_OFFER_ODDS_OVERLAY === "1",
+    offer: (champion) => {
+      try {
+        return overlayOffer(loadOfferModel(), champion);
+      } catch {
+        return null;
+      }
+    },
     changes: () =>
       parseOrNull<OverlayChanges>(() =>
         readFileSync(path.join(process.cwd(), "data", "internal", "champion-augment-changes.json"), "utf-8"),

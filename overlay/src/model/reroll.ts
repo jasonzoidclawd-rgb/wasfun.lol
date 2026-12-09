@@ -1,5 +1,6 @@
 import { parseBuilds, type OverlayBuilds } from "./builds";
 import { parsePairs, type AugmentPair } from "./combos";
+import { parseOffer, type OfferInputs } from "./offerOdds";
 
 /**
  * What a reroll is worth on a pick screen, in ARAMKit's tiers for the
@@ -118,6 +119,11 @@ export interface ChampionRates {
   builds: OverlayBuilds | null;
   /** The champion's best augment pairs (model/combos.ts), best first; empty when the site sends none. */
   pairs: AugmentPair[];
+  /**
+   * The offer-odds inputs (model/offerOdds.ts), sent only while the site's
+   * owner test switch is on; null otherwise.
+   */
+  offer: OfferInputs | null;
 }
 
 /**
@@ -128,7 +134,7 @@ export interface ChampionRates {
  */
 export function withheldRates(rates: ChampionRates, augmentStatsWithheld: boolean): ChampionRates {
   if (!augmentStatsWithheld) return rates;
-  return { ...rates, augments: {}, tiers: null, pool: null, pairs: [] };
+  return { ...rates, augments: {}, tiers: null, pool: null, pairs: [], offer: null };
 }
 
 const RARITIES = new Set(["silver", "gold", "prismatic"]);
@@ -177,6 +183,7 @@ export function parseChampionRates(body: unknown, champion: string): ChampionRat
     changeSince: text(record.changeSince),
     builds: parseBuilds(record.builds),
     pairs: parsePairs(record.pairs),
+    offer: parseOffer(record.offer),
   };
 }
 

@@ -291,6 +291,7 @@ describe("diagnosticLines", () => {
         gamePatch: "26.21",
         builds: null,
         pairs: [],
+        offer: null,
       },
     } as RatesState,
     grades: {
