@@ -32,6 +32,7 @@ function ChangeList({ changes, lang }: { changes: BalanceAbilityChange["changes"
  * damage, healing, shielding, tenacity and haste modifiers ARAM: Mayhem runs
  * with, the ARAM value an override replaced, and which abilities Mayhem
  * changes. Game balance from the League of Legends Wiki, never a statistic.
+ * A key the wiki and Riot's notes do not agree on is named as unconfirmed, not shown as a number.
  */
 export async function ChampionModeBalance({
   championName,
@@ -55,7 +56,8 @@ export async function ChampionModeBalance({
   const linked = changes.filter((c) => c.key);
   const inline = changes.filter((c) => !c.key);
   const english = locale === "en" ? undefined : "en";
-  const empty = rows.length === 0 && changes.length === 0;
+  const masked = balance?.masked ?? [];
+  const empty = rows.length === 0 && changes.length === 0 && masked.length === 0;
 
   return (
     <section aria-labelledby="champion-balance" className="mt-8 border-y border-[var(--color-border-default)]">
@@ -67,6 +69,13 @@ export async function ChampionModeBalance({
           <p className="mt-2 text-[13.5px] leading-[1.45] text-[var(--color-text-muted)]">
             {empty ? t("none", { name: championName }) : t("lead")}
           </p>
+          {masked.length > 0 && (
+            <p className="mt-2 text-[12.5px] leading-[1.45] text-[var(--color-text-muted)]">
+              {t("masked", {
+                keys: new Intl.ListFormat(locale, { type: "conjunction" }).format(masked.map((key) => t(`key.${key}`))),
+              })}
+            </p>
+          )}
         </div>
         {rows.length > 0 && (
           <dl className="flex flex-[999_1_auto] flex-wrap">

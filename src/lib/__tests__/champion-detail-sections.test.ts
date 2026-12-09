@@ -85,12 +85,34 @@ describe("Mayhem balance", () => {
   });
 
   test("less damage taken is a buff; neutral keys without an override are hidden", () => {
-    const rows = balanceRows({ aram: { dmg_taken: 1.1 }, mayhem: { dmg_taken: 0.95, healing: 1 }, overridden: ["dmg_taken"], abilities: [] });
+    const rows = balanceRows({ aram: { dmg_taken: 1.1 }, mayhem: { dmg_taken: 0.95, healing: 1 }, overridden: ["dmg_taken"], abilities: [], masked: [] });
     expect(rows).toEqual([{ key: "dmg_taken", delta: -5, aramDelta: 10, tone: "buff", unit: "%" }]);
     expect(formatDelta(-5, "%", "en")).toBe("−5%");
     expect(formatDelta(2.5, "%", "en")).toBe("+2.5%");
     expect(formatDelta(2.5, "%", "de")).toBe("+2,5%");
     expect(formatDelta(-15, "", "en")).toBe("−15");
+  });
+
+  test("Riot 26.23 set Yasuo's Mayhem attack speed bonus to 0%", () => {
+    // Riot 26.23 notes, ARAM: Mayhem: "Yasuo Total Attack Speed Increase: 2.5% ⇒ 0%".
+    expect(file.champions.yasuo.mayhem.total_as).toBe(1);
+    expect(balanceRows(file.champions.yasuo).map((r) => [r.key, r.delta, r.aramDelta])).toEqual([["total_as", 0, 2.5]]);
+  });
+
+  test("a masked value is never shown as a number", () => {
+    const rows = balanceRows({
+      aram: { dmg_dealt: 1.05 },
+      mayhem: { dmg_dealt: 1.05, dmg_taken: 0.95 },
+      overridden: ["dmg_taken"],
+      abilities: [],
+      masked: ["dmg_dealt"],
+    });
+    expect(rows.map((r) => r.key)).toEqual(["dmg_taken"]);
+    for (const [slug, entry] of Object.entries(file.champions)) {
+      for (const key of entry.masked) {
+        expect(balanceRows(entry).map((r) => r.key), `${slug}.${key}`).not.toContain(key);
+      }
+    }
   });
 
   test("ability changes attach to the ability they name", () => {
@@ -109,7 +131,7 @@ describe("Mayhem balance", () => {
     expect(slugs.length).toBeGreaterThan(100);
     expect(file.source.license).toContain("CC BY-SA");
     for (const entry of Object.values(file.champions)) {
-      expect(Object.keys(entry).sort()).toEqual(["abilities", "aram", "mayhem", "overridden"]);
+      expect(Object.keys(entry).sort()).toEqual(["abilities", "aram", "masked", "mayhem", "overridden"]);
     }
   });
 

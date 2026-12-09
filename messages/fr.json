@@ -1981,6 +1981,7 @@
       "title": "Équilibrage Mayhem",
       "lead": "Les ajustements par champion de Riot en ARAM Mayhem, actifs à chaque partie. Les stats de base et valeurs des compétences ci-dessous sont avant ces ajustements.",
       "none": "Aucun ajustement d'équilibrage Mayhem : {name} joue avec les valeurs standard.",
+      "masked": "Non affiché : {keys}. Les notes de patch de Riot et le wiki ne concordent pas, ou Riot n'a jamais donné la valeur en ARAM Mayhem : nous l'omettons plutôt que de deviner.",
       "aram": "ARAM {value}",
       "abilityChanges": "Modifications des compétences",
       "abilityTag": "Changement Mayhem",

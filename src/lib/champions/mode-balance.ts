@@ -30,6 +30,11 @@ export interface ChampionModeBalance {
   mayhem: Partial<Record<BalanceKey, number>>;
   overridden: BalanceKey[];
   abilities: BalanceAbilityChange[];
+  /**
+   * Keys left out because the wiki and Riot's patch notes disagree, or Riot never stated the Mayhem
+   * value (scripts/scrape_mode_balance.py crosscheck_riot). Shown as a gap, never as a number.
+   */
+  masked: BalanceKey[];
 }
 
 export interface ModeBalanceFile {
@@ -74,7 +79,7 @@ export function balanceRows(entry: ChampionModeBalance): BalanceRow[] {
   const rows: BalanceRow[] = [];
   for (const key of BALANCE_KEYS) {
     const value = entry.mayhem[key];
-    if (value === undefined) continue;
+    if (value === undefined || entry.masked?.includes(key)) continue;
     const delta = toDelta(key, value);
     const aram = entry.aram[key];
     const overridden = entry.overridden.includes(key);

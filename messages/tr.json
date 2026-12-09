@@ -1981,6 +1981,7 @@
       "title": "Şamata dengesi",
       "lead": "Riot'un ARAM: Şamata'daki şampiyon başına ayarları; her oyunda etkindir. Aşağıdaki temel istatistikler ve yetenek değerleri bu ayarlar öncesidir.",
       "none": "Şamata denge ayarı yok: {name} standart değerlerle oynanır.",
+      "masked": "Gösterilmiyor: {keys}. Riot'un yama notları ile wiki uyuşmuyor ya da Riot ARAM: Şamata değerini hiç açıklamadı; tahmin etmek yerine göstermiyoruz.",
       "aram": "ARAM {value}",
       "abilityChanges": "Yetenek değişiklikleri",
       "abilityTag": "Şamata değişikliği",

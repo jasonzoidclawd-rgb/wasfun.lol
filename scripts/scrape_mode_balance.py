@@ -18,6 +18,13 @@ Mayhem's effective modifier = the Mayhem override where one exists, else the
 ARAM value. Ability changes are kept as the wiki's English text, attached to
 the ability they name.
 
+Riot's patch notes are the official record the wiki follows. Every value Riot
+has stated (data/crosschecks/mode-balance-riot.json, a sweep of 25.05-26.24,
+plus the Mayhem champion lines scrape_patch_notes.py reads each new patch) is
+compared with what we publish; a disagreement, an unreadable wiki line, or a
+Mayhem value Riot never stated after an ARAM change is masked (`masked`) and
+listed under `checks.gaps`, never guessed and never a stopped publish.
+
 Writes data/internal/champion-mode-balance.json (export_public_catalog.py
 publishes it). Validation failures exit non-zero and leave the previous file
 in place, so an optional lane keeps the last good data.
@@ -49,6 +56,11 @@ OVERRIDES_PAGE = "ARAM: Mayhem"
 OVERRIDES_SECTION = "list of mode overrides"
 OUT = INTERNAL_DATA_DIR / "champion-mode-balance.json"
 CHAMPIONS = INTERNAL_DATA_DIR / "champions.json"
+PATCH_METADATA = INTERNAL_DATA_DIR / "patch-metadata.json"
+# Riot's own statements of these modifiers, swept from every patch note since 25.05 (see the file's source).
+# First patch whose ARAM changes Riot's Mayhem lines show Mayhem did not take (see crosscheck_riot).
+FORKED_TABLE_PATCH = "25.09"
+RIOT_LEDGER = Path(__file__).resolve().parent.parent / "data" / "crosschecks" / "mode-balance-riot.json"
 
 # Multipliers stored as 1.05 = +5%; ability haste is flat.
 MULTIPLIER_KEYS = ("dmg_dealt", "dmg_taken", "healing", "shielding", "tenacity", "energyregen_mod", "total_as")
@@ -66,6 +78,7 @@ OVERRIDE_LABELS = {
     "tenacity": "tenacity",
     "ability haste": "ability_haste",
     "total attack speed": "total_as",
+    "total attack speed increase": "total_as",
     "attack speed": "total_as",
     "energy regeneration": "energyregen_mod",
 }
@@ -213,6 +226,7 @@ def expand_wikitext(text: str) -> str:
 
 
 AI_HEADER = re.compile(r"^\{\{ai\|([^|}]+)\|[^}]*\}\}\s*$")
+GENERAL_HEADER = "special modifiers"
 MODIFIER_LINE = re.compile(
     r"^(?P<label>[A-Za-z ]+?) changed to (?P<to>[+-]?\d+(?:\.\d+)?)%? from (?P<from>[+-]?\d+(?:\.\d+)?)%?\.?$",
     re.I,
@@ -242,14 +256,20 @@ def parse_mayhem_table(wikitext: str) -> dict[str, dict]:
         general = after[0] if after else ""
         ability_cells = after[1:]
         overrides: dict[str, float] = {}
+        unread: list[str] = []
         for line in general.splitlines():
-            line = line.strip().lstrip("*").strip()
-            m = MODIFIER_LINE.match(line)
-            if not m:
+            # Templates first: the wiki writes "+{{fd|2.5}}%" for 2.5%.
+            text = expand_wikitext(line.strip().lstrip("*").strip())
+            if not text or text.lower() == GENERAL_HEADER:
                 continue
-            key = OVERRIDE_LABELS.get(m.group("label").strip().lower())
+            m = MODIFIER_LINE.match(text)
+            key = OVERRIDE_LABELS.get(m.group("label").strip().lower()) if m else None
             if key:
                 overrides[key] = _modifier_value(key, float(m.group("to")))
+            else:
+                # A line we cannot read is a gap, never a silent skip: the
+                # champion's modifiers are masked (build_balance).
+                unread.append(text)
         abilities: list[dict] = []
         current: dict | None = None
         for line in "\n".join(ability_cells).splitlines():
@@ -268,6 +288,7 @@ def parse_mayhem_table(wikitext: str) -> dict[str, dict]:
         rows[name] = {
             "overrides": overrides,
             "abilities": [a for a in abilities if a["changes"]],
+            "unread": unread,
         }
     return rows
 
@@ -276,6 +297,7 @@ def build_balance(module_rows: dict[str, dict], mayhem_rows: dict[str, dict], ch
     by_id = {str(c.get("id")): c["slug"] for c in champions if c.get("id")}
     out: dict[str, dict] = {}
     unmatched: list[str] = []
+    gaps: list[dict] = []
     for name, row in module_rows.items():
         slug = by_id.get(str(row.get("id")))
         if not slug:
@@ -284,17 +306,22 @@ def build_balance(module_rows: dict[str, dict], mayhem_rows: dict[str, dict], ch
             continue
         if slug in out:  # sub-forms such as "Kled & Skaarl" share an id
             continue
-        out[slug] = {"aram": row["aram"], "mayhem": dict(row["aram"]), "overridden": [], "abilities": []}
+        out[slug] = _entry(row["aram"])
     for name, row in mayhem_rows.items():
         module = module_rows.get(name)
         slug = by_id.get(str(module.get("id"))) if module else None
         if not slug:
             unmatched.append(f"mayhem:{name}")
             continue
-        entry = out.setdefault(slug, {"aram": {}, "mayhem": {}, "overridden": [], "abilities": []})
+        entry = out.setdefault(slug, _entry({}))
         entry["mayhem"].update(row["overrides"])
         entry["overridden"] = sorted(row["overrides"])
         entry["abilities"] = row["abilities"]
+        if row.get("unread"):
+            # We cannot tell which modifier an unread line changes, so none of
+            # this champion's Mayhem modifiers can be trusted.
+            entry["masked"] = sorted(KEYS)
+            gaps.extend({"champion": slug, "reason": "unread wiki line", "text": t} for t in row["unread"])
     for entry in out.values():
         # Neutral ARAM keys carry no information; overridden keys stay so the
         # page can say "cancelled in Mayhem".
@@ -302,8 +329,156 @@ def build_balance(module_rows: dict[str, dict], mayhem_rows: dict[str, dict], ch
         entry["mayhem"] = {
             k: v for k, v in entry["mayhem"].items() if v != NEUTRAL[k] or k in entry["overridden"]
         }
-    out = {slug: e for slug, e in sorted(out.items()) if e["aram"] or e["mayhem"] or e["abilities"]}
-    return {"champions": out, "unmatched": sorted(unmatched)}
+    out = {
+        slug: e for slug, e in sorted(out.items()) if e["aram"] or e["mayhem"] or e["abilities"] or e["masked"]
+    }
+    return {"champions": out, "unmatched": sorted(unmatched), "gaps": gaps}
+
+
+def _entry(aram: dict) -> dict:
+    return {"aram": dict(aram), "mayhem": dict(aram), "overridden": [], "abilities": [], "masked": []}
+
+
+# ---------------------------------------------------------------- Riot cross-check
+
+# Riot's patch-note labels for the modifiers (ARAM and ARAM: Mayhem sections).
+RIOT_LABELS = {
+    "damage dealt": "dmg_dealt",
+    "damage modifier": "dmg_dealt",
+    "damage taken": "dmg_taken",
+    "damage received": "dmg_taken",
+    "healing": "healing",
+    "healing done": "healing",
+    "healing modifier": "healing",
+    "shielding": "shielding",
+    "shielding done": "shielding",
+    "shield modifier": "shielding",
+    "tenacity": "tenacity",
+    "ability haste": "ability_haste",
+    "total attack speed": "total_as",
+    "total attack speed increase": "total_as",
+    "attack speed": "total_as",
+    "energy regen": "energyregen_mod",
+    "energy regeneration": "energyregen_mod",
+}
+
+
+def riot_value(key: str, text: str) -> float | None:
+    """One side of Riot's "old ⇒ new" as our stored value, or None when it is not a plain number.
+
+    Riot writes a multiplier two ways: "110%" (the multiplier itself) and "10%" / "-5%" (the change
+    from 100%). A value of 50 or more is read as the multiplier, anything smaller as the change.
+    The change form of Damage Taken is a reduction (26.15: "Mordekaiser -2% ⇒ 0%" for an ARAM
+    102%, and 15 of its 16 change-form lines match the wiki only read that way), so its sign flips.
+    """
+    m = re.fullmatch(r"\s*([+-]?\d+(?:\.\d+)?)\s*(%?)\s*", text)
+    if not m:
+        return None
+    number = float(m.group(1))
+    if key in FLAT_KEYS:
+        return round(number, 4)
+    if abs(number) >= 50:
+        return round(number / 100, 4)
+    return round(1 - number / 100 if key == "dmg_taken" else 1 + number / 100, 4)
+
+
+def _patch_key(patch: str) -> tuple[int, ...]:
+    return tuple(int(part) for part in re.findall(r"\d+", patch))
+
+
+def riot_expectations(lines: list[dict]) -> dict[tuple[str, str, str], dict]:
+    """(layer, champion, key) → Riot's latest statement: {"value", "patch", "line"}."""
+    latest: dict[tuple[str, str, str], dict] = {}
+    for line in sorted(lines, key=lambda l: (_patch_key(l["patch"]), l.get("order", 0))):
+        value = riot_value(line["key"], line["new"])
+        if value is None:
+            continue
+        latest[(line["layer"], line["champion"], line["key"])] = {
+            "value": value, "patch": line["patch"], "line": f'{line["label"]}: {line["old"]} ⇒ {line["new"]}',
+        }
+    return latest
+
+
+def crosscheck_riot(result: dict, lines: list[dict]) -> dict:
+    """Compare each published value Riot has stated with Riot's latest statement; mask disagreements.
+
+    Riot's notes are the official record and the wiki follows them, so a disagreement is a gap to
+    report, not a value to pick: the key is masked on the page (never a guess, never a stopped publish).
+    """
+    champions = result["champions"]
+    checked: list[dict] = []
+    for (layer, slug, key), riot in sorted(riot_expectations(lines).items()):
+        entry = champions.get(slug)
+        ours = (entry or {}).get(layer, {}).get(key, NEUTRAL[key])
+        agrees = abs(ours - riot["value"]) < 1e-9
+        checked.append({"layer": layer, "champion": slug, "key": key, "ours": ours, "riot": riot["value"],
+                        "patch": riot["patch"], "line": riot["line"], "agrees": agrees})
+        if not agrees:
+            if entry is None:
+                entry = champions[slug] = _entry({})
+            if key not in entry["masked"]:
+                entry["masked"] = sorted({*entry["masked"], key})
+            result["gaps"].append({"champion": slug, "reason": f"Riot {riot['patch']} {layer}", "text": riot["line"],
+                                   "ours": ours, "riot": riot["value"]})
+    # Mayhem keeps its own copy of the ARAM table: from 25.09 on, Riot's Mayhem lines start from the
+    # ARAM value before an ARAM change (Lux shielding: ARAM 80% ⇒ 90% in 25.11, Mayhem 80% ⇒ 100% in
+    # 26.23), so a later ARAM change does not reach Mayhem. Where the wiki has no Mayhem override and
+    # Riot never stated the Mayhem value, the value we would inherit from ARAM is unknown.
+    stale: list[dict] = []
+    for line in lines:
+        if line["layer"] != "aram" or _patch_key(line["patch"]) < _patch_key(FORKED_TABLE_PATCH):
+            continue
+        slug, key = line["champion"], line["key"]
+        entry = champions.get(slug)
+        if entry is not None and key in entry["overridden"]:
+            continue
+        if any(
+            other["layer"] == "mayhem" and other["champion"] == slug and other["key"] == key
+            and _patch_key(other["patch"]) >= _patch_key(line["patch"])
+            for other in lines
+        ):
+            continue
+        if entry is None:
+            entry = champions[slug] = _entry({})
+        if key not in entry["masked"]:
+            entry["masked"] = sorted({*entry["masked"], key})
+            stale.append({"champion": slug, "key": key, "patch": line["patch"]})
+            result["gaps"].append({"champion": slug, "reason": f"ARAM changed in {line['patch']}, Mayhem value unstated",
+                                   "text": f'{line["label"]}: {line["old"]} ⇒ {line["new"]}'})
+    return {
+        "pairs": len(checked),
+        "agree": sum(1 for c in checked if c["agrees"]),
+        "disagree": [c for c in checked if not c["agrees"]],
+        "stale": stale,
+    }
+
+
+def _name_key(name: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", name.lower())
+
+
+def load_riot_lines(champions: list[dict], path: Path | None = None, patch_metadata: Path | None = None) -> list[dict]:
+    """The frozen sweep of Riot's notes plus the Mayhem champion lines scrape_patch_notes.py reads each patch."""
+    path = path or RIOT_LEDGER
+    patch_metadata = patch_metadata or PATCH_METADATA
+    lines: list[dict] = []
+    if path.exists():
+        lines.extend(json.loads(path.read_text("utf-8"))["lines"])
+    if not patch_metadata.exists():
+        return lines
+    slugs = {_name_key(c["name"]): c["slug"] for c in champions if c.get("name")}
+    seen = {(_patch_key(l["patch"]), l["layer"], l["champion"], l["key"]) for l in lines}
+    for patch in json.loads(patch_metadata.read_text("utf-8")).get("patches", []):
+        changes = patch.get("mayhemChampionChanges", [])
+        for order, change in enumerate(changes):
+            slug = slugs.get(_name_key(change["name"]))
+            key = RIOT_LABELS.get(change["label"].strip().lower())
+            if not slug or not key or (_patch_key(patch["version"]), "mayhem", slug, key) in seen:
+                continue
+            lines.append({"patch": patch["version"], "layer": "mayhem", "champion": slug, "key": key,
+                          "label": change["label"], "old": change["old"], "new": change["new"], "order": 10_000 + order,
+                          "url": patch.get("sourceUrl")})
+    return lines
 
 
 def validate(result: dict) -> list[str]:
@@ -333,6 +508,7 @@ def main() -> int:
     wikitext, mayhem_rev = fetch_mayhem_section()
     champions = json.loads(CHAMPIONS.read_text("utf-8"))["champions"]
     result = build_balance(parse_module(lua), parse_mayhem_table(wikitext), champions)
+    riot = crosscheck_riot(result, load_riot_lines(champions))
 
     problems = validate(result)
     if result["unmatched"]:
@@ -352,7 +528,15 @@ def main() -> int:
             "mayhem": {"title": OVERRIDES_PAGE, "section": "List of mode overrides", "revision": mayhem_rev},
         },
         "champions": result["champions"],
+        # Every masked value and why: an unread wiki line, or a value Riot's notes state differently.
+        "checks": {
+            "riot_notes": {"pairs": riot["pairs"], "agree": riot["agree"]},
+            "gaps": result["gaps"],
+        },
     }
+    for gap in result["gaps"]:
+        print(f"  ⚠ masked {gap['champion']}: {gap['reason']}: {gap['text']}")
+    print(f"Riot notes cross-check: {riot['agree']}/{riot['pairs']} stated values agree")
     aram_rows = sum(1 for e in result["champions"].values() if e["aram"])
     mayhem_rows = sum(1 for e in result["champions"].values() if e["overridden"] or e["abilities"])
     print(f"Mode balance: {aram_rows} champions with ARAM modifiers, {mayhem_rows} with Mayhem overrides")
