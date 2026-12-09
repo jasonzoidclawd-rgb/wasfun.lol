@@ -299,6 +299,8 @@ export interface PatchNote {
     byLabel: Record<string, number>;
     damageRelevant: number;
   };
+  /** Item rows the diff found that the Mayhem shop does not sell (other modes' items and copies), left off `sections`. */
+  otherModeItems?: number;
   sections: PatchSection[];
 }
 

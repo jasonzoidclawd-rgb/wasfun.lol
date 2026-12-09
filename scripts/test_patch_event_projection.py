@@ -12,6 +12,7 @@ from generate_pool_rules import (
     comparison_is_patch_adjacent,
     comparison_is_within_one_client_patch,
 )
+from mayhem_item_shop import mayhem_item_shop
 from patch_event_projection import (
     _dated_events,
     _metric_is_publishable,
@@ -808,7 +809,7 @@ class TruthfulRowsTests(unittest.TestCase):
     summary counts exactly the rows that survive.
     """
 
-    def project(self, events: list[dict], known: dict | None = None) -> dict:
+    def project(self, events: list[dict], known: dict | None = None, item_shop=None) -> dict:
         projection = build_patch_notes_projection(
             {
                 "current_open_cycle": "26.13",
@@ -818,6 +819,7 @@ class TruthfulRowsTests(unittest.TestCase):
             },
             {"patches": [{"version": "26.13", "articleTitle": "Patch 26.13 Notes"}]},
             known=known,
+            item_shop=item_shop,
         )
         return projection["patches"][0]
 
@@ -1000,24 +1002,55 @@ class TruthfulRowsTests(unittest.TestCase):
         self.assertEqual(card["summary"]["byEntityType"], {"champion": 1})
         self.assertEqual(card["summary"]["byKind"], {"changed": 1})
 
-    def test_an_item_and_its_aram_variant_that_changed_alike_show_once(self):
-        def dawncore(item_id: str, text: str) -> dict:
+    def test_the_mayhem_shop_row_is_shown_and_other_modes_copies_are_counted(self):
+        # 26.24: Iceborn Gauntlet 6662 (50 Armor) and its Arena copy 226662 (45 Armor)
+        # both changed; the card printed the copy's 45 Armor.
+        def item(item_id: str, name: str, text: str) -> dict:
             return event(
                 entity_type="item",
                 canonical_id=item_id,
-                slug="dawncore",
-                names={"en": "Dawncore"},
+                slug=name.lower().replace(" ", "-"),
+                names={"en": name},
                 change_kind="text",
                 fields_changed=["description"],
                 before={"description": "Old"},
                 after={"description": text},
             )
 
-        card = self.project([dawncore("6621", "New"), dawncore("226621", "New aram")])
+        shop = mayhem_item_shop({
+            "mayhemExclusive": [],
+            "items": [
+                {"id": 6662, "name": "Iceborn Gauntlet", "cost": 2900},
+                {"id": 226662, "name": "Iceborn Gauntlet", "cost": 2900},
+                {"id": 1204, "name": "Jungle Quest", "cost": 0, "categories": ["Jungle"]},
+            ],
+        })
+        card = self.project(
+            [
+                item("6662", "Iceborn Gauntlet", "50 Armor"),
+                item("226662", "Iceborn Gauntlet", "45 Armor"),
+                item("1204", "Jungle Quest", "Quest"),
+            ],
+            item_shop=shop,
+        )
 
         (row,) = self.rows(card)
-        self.assertEqual(row["text"]["en"], "description: Old → New aram")
+        self.assertEqual(row["text"]["en"], "description: Old → 50 Armor")
         self.assertEqual(card["summary"]["totalChanges"], 1)
+        self.assertEqual(card["otherModeItems"], 2)
+
+    def test_without_a_catalog_no_item_row_is_dropped(self):
+        def dawncore(item_id: str) -> dict:
+            return event(
+                entity_type="item", canonical_id=item_id, slug="dawncore", names={"en": "Dawncore"},
+                change_kind="text", fields_changed=["description"],
+                before={"description": "Old"}, after={"description": "New " + item_id},
+            )
+
+        card = self.project([dawncore("6621"), dawncore("226621")])
+
+        self.assertEqual(len(self.rows(card)), 2)
+        self.assertNotIn("otherModeItems", card)
 
     def test_a_base_item_with_no_aram_variant_is_kept(self):
         base = event(
