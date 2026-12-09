@@ -16,7 +16,8 @@
   - 研究 TikTok 第 2、3 名各 3 支：@augment_lab 7702681051876904222、7705240636806434078、7708088003171831071；@tradertaco 7711365916461698335、7704319162394463519、7709890646814805278。
   - @aramcore 低播對照：7712997339136298262（30.4K）、7706291688267861270（33.1K）、7712636893011119382（36.1K），窗口內 25 則裡最低的 3 則；3/3 有 #arammayhem、是海鬥遊戲畫面、沒有業配。是不是轉載從清單看不出來（未驗證）。
 - 我自己抽查：7702681051876904222 的 0–6 秒 10 fps 截圖（封面標題只在 0–0.2 秒、單字塊字幕、紅色關鍵字「CRIT」）和 7712997339136298262（頂欄「MUST'VE BEEN THE WIND」、沒字幕、約 2 秒和 4 秒切），和報告一致。其他是 agent 報告。
-- 缺口：Whisper 只完成 8 支（6 支可用）；13 支切點裡只有 6 支逐刀確認；沒人用耳朵聽。
+- Whisper：agent 報告時完成 8 支；之後跑完的 8 支（7708088003171831071、7711365916461698335、vX4Ync7wcus、er-CgMaf43U、V772ojs1VBQ、hQkPlQjgmy8、@aramcore 低播 2 支）是我用同一套篩法（no_speech < 0.5、log-prob > −0.8、壓縮比 ≤ 2.4）讀的。17 支新片只缺 HPia_aT2e0I。
+- 缺口：切點見最後；沒人用耳朵聽。
 
 ## YouTube Shorts 和 TikTok 差在哪
 
@@ -34,7 +35,7 @@
 
 - 看到：@aramcore 高播 6/7、低播 3/3 第 0 格就在打架中間，只有頂欄標題。
 - 看到：@augment_lab 3/3 和 STheHero 2/2（新）第 0–0.2 秒閃一張封面標題卡（例「EVERY BULLET / IS A CRIT」＋傷害數字「1980」），再進遊戲。這張是給 TikTok／YouTube 縮圖用的 [推論]。
-- 看到：有配音的 6/6 支從 0.0 秒就開口（Whisper）。
+- 看到：創作者有配音的 9 支裡 7 支從 0.0 秒開口（@augment_lab 3/3、STheHero 2/2、BTF drBo 和 P2sPh）；BTF er-CgMaf43U 可信段落 27.5 秒才開始（1.5 秒已有字幕「you guys」，前段被篩掉）；@tradertaco 7711365916461698335 13 秒才講話。@tradertaco 7704319162394463519 那 6 個字可能是遊戲聲，不算。
 - 推論：第 0 秒是結果畫面＋第一句配音直接講結果（taste.md §2）；可以學第 0–0.2 秒閃一張封面卡當縮圖，但要在安全區內。
 
 ## 剪輯節奏
@@ -61,7 +62,7 @@
 
 - 看到：響度：@augment_lab −14.1 到 −14.4 LUFS（LRA 1.6–2.3，很平）；@aramcore −14 到 −20；STheHero −23 到 −26；Vandiril −18.7 到 −21.8。
 - 看到：STheHero 和 Vandiril 說明欄寫曲名（任天堂遊戲配樂、古典樂、Zero-project），@aramcore 每支一首不同的 TikTok 音樂（低播 3/3 也是）。
-- 看到：音效起點落在切點上：@augment_lab 8/11、11/12、2/5；Vandiril 0/15、0/22、1/33；@aramcore 低播 0/5。
+- 看到：響度起點（**含講話音節**，不只音效）在切點 0.15 秒內：@augment_lab 8/11、11/12、2/5，但它 75–78% 時間在講話，起點每 10 秒 11–14 個，所以**不能當成音效卡在切點上**；Vandiril 0/15、0/22、1/33；@aramcore 低播 0/5。
 - 推論：不要用版權音樂（任天堂配樂、TikTok 熱門曲我們不能用）；SKILL.md 和 taste.md 已經規定只用遊戲檔裡的聲音。
 
 ## 標題公式
@@ -74,8 +75,9 @@
 ## 結尾
 
 - 看到：@aramcore 10/10 打到一半結束，沒有 CTA。
-- 看到：@augment_lab 2/2 有轉寫的以口說問句收：「What should I try next?」（其中一支前一句「Tell me if you took destiny before or after finishing it.」）；第三支停在排名表。
-- 看到：STheHero 第一輪 3/3 說「Like, follow, and subscribe for more tech.」；新的 2 支 0/2 有畫面上的 CTA（配音沒轉完）。
+- 看到：@augment_lab 3/3 以口說問句收：2 支「What should I try next?」（其中一支前一句「Tell me if you took destiny before or after finishing it.」），7708088003171831071 畫面停在排名表、口說「Which silver would you take over these?」。
+- 看到：STheHero 第一輪 3/3 說「Like, follow, and subscribe for more tech.」；新的 2 支 0/2：最後一句是結論（7tr3「It's pretty much an AP attack speed augment.」、vX4Y「Which is still quite strong, I would say.」）。
+- 看到：Vandiril 新的兩支沒有旁白：hQkPlQjgmy8 Whisper 0 段；V772ojs1VBQ 12 段只有 5 段可信、共 8.7 秒，像遊戲台詞（未驗證，沒用耳朵聽）。
 - 看到：BTF P2sPhpISIE8 最後 9 秒是預測市場業配（代碼、QR code）。
 - 推論：SKILL.md 的結尾問題和 @augment_lab 一致；問具體的事，例「Would you take it before or after Rabadon's?」。
 
@@ -96,8 +98,8 @@
 
 ## 缺口
 
-- Whisper 只完成 8 支（6 支可用）：Vandiril 3 支、BTF er-CgMaf43U、STheHero vX4Ync7wcus、@tradertaco 7711365916461698335、@augment_lab 7708088003171831071、@aramcore 低播 2 支沒有。
-- 切點：13 支裡 6 支逐刀確認，其他是門檻數，@tradertaco 是上限。
+- Whisper：HPia_aT2e0I 沒轉；後來補讀的 8 支沒有做和燒錄字幕的逐字比對。
+- 切點（新片 14 支＋@aramcore 低播 3 支）：逐刀看過的是 @aramcore 低播 3 支、7711365916461698335、7tr3C9wKv8g；7702681051876904222、V772ojs1VBQ、hQkPlQjgmy8 抽看了幾段；其他 9 支是門檻數，@tradertaco 7704319、7709890 是上限，7708088 少算。
 - @augment_lab 清單只讀到 10-30 以後的 50 則。
 - 除了 STheHero，沒找其他人的 YouTube／TikTok 雙平台版本。
 - 曲目沒用耳朵確認，響度和起點都是工具量的。
