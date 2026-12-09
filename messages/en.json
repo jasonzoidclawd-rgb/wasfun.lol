@@ -1964,6 +1964,7 @@
       "title": "Mayhem balance",
       "lead": "Riot's per-champion adjustments in ARAM: Mayhem, active every game. Base stats and ability numbers below are before them.",
       "none": "No Mayhem balance adjustments: {name} plays with standard numbers.",
+      "masked": "Not shown: {keys}. Riot's patch notes and the wiki disagree on it, or Riot never stated its Mayhem value, so we leave it out rather than guess.",
       "aram": "ARAM {value}",
       "abilityChanges": "Ability changes",
       "abilityTag": "Mayhem change",

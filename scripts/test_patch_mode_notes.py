@@ -142,6 +142,27 @@ class MayhemNotesTests(unittest.TestCase):
 
         self.assertIsNone(self.notes(article(bare)))
 
+    def test_champion_modifier_lines_keep_riots_numbers_with_the_champion_above_them(self):
+        # 26.23 markup; 26.6 separates champions with divider rules, which must not end the list.
+        champions = (
+            '<hr class="divider"><h4 class="change-detail-title"><strong>Champions</strong></h4>'
+            "<p><strong>Brand</strong></p><ul><li><strong>Damage Taken</strong>: 110% ⇒ <strong>105%</strong></li></ul>"
+            '<hr class="divider"><p><strong>Yasuo</strong></p>'
+            "<ul><li><strong>Total Attack Speed Increase</strong>: 2.5% ⇒ <strong>0%</strong></li>"
+            "<li>Invented prose without an arrow.</li></ul>"
+        )
+        lines = scraper.extract_mayhem_champion_changes(article(mayhem_section(extra=champions)))
+
+        self.assertEqual(
+            lines,
+            [
+                {"name": "Brand", "label": "Damage Taken", "old": "110%", "new": "105%"},
+                {"name": "Yasuo", "label": "Total Attack Speed Increase", "old": "2.5%", "new": "0%"},
+            ],
+        )
+        self.assertEqual(scraper.extract_mayhem_champion_changes(article(mayhem_section())), [])
+        self.assertNotIn("championChanges", json.dumps(self.notes(article(mayhem_section(extra=champions)))))
+
     def test_an_augment_with_an_unknown_rarity_word_keeps_no_rarity(self):
         section = mayhem_section().replace("<strong>Gold</strong> ", "<strong>Mythic</strong> ")
 

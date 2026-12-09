@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "fetched_at": "2026-12-08T07:23:47Z",
+  "fetched_at": "2026-12-09T10:03:07Z",
   "source": {
     "name": "League of Legends Wiki",
     "license": "CC BY-SA 3.0",
     "aram": {
       "title": "Module:ChampionData/data",
-      "revision": 4098040
+      "revision": 4100521
     },
     "mayhem": {
       "title": "ARAM: Mayhem",
@@ -23,7 +23,8 @@
         "dmg_dealt": 1.05
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "ahri": {
       "aram": {
@@ -35,7 +36,8 @@
       "overridden": [
         "healing"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "akali": {
       "aram": {
@@ -49,7 +51,8 @@
         "tenacity": 1.2
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "akshan": {
       "aram": {
@@ -64,7 +67,8 @@
         "dmg_dealt",
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "alistar": {
       "aram": {
@@ -81,7 +85,8 @@
         "dmg_dealt",
         "healing"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "ambessa": {
       "aram": {
@@ -93,7 +98,8 @@
       "overridden": [
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "anivia": {
       "aram": {
@@ -103,7 +109,8 @@
         "dmg_dealt": 1.05
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "annie": {
       "aram": {
@@ -120,7 +127,8 @@
         "dmg_taken",
         "shielding"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "ashe": {
       "aram": {
@@ -132,7 +140,8 @@
       "overridden": [
         "dmg_dealt"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "aurora": {
       "aram": {
@@ -142,7 +151,10 @@
         "ability_haste": 10.0
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": [
+        "ability_haste"
+      ]
     },
     "azir": {
       "aram": {
@@ -156,7 +168,8 @@
         "ability_haste": 20.0
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "bard": {
       "aram": {
@@ -205,7 +218,8 @@
             }
           ]
         }
-      ]
+      ],
+      "masked": []
     },
     "brand": {
       "aram": {
@@ -221,7 +235,10 @@
       "overridden": [
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": [
+        "ability_haste"
+      ]
     },
     "briar": {
       "aram": {
@@ -233,7 +250,11 @@
         "healing": 1.1
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": [
+        "dmg_taken",
+        "healing"
+      ]
     },
     "camille": {
       "aram": {
@@ -251,7 +272,8 @@
         "ability_haste": 10.0
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "chogath": {
       "aram": {
@@ -263,7 +285,8 @@
       "overridden": [
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "corki": {
       "aram": {
@@ -277,7 +300,8 @@
       "overridden": [
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "darius": {
       "aram": {
@@ -287,7 +311,8 @@
         "dmg_dealt": 1.05
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "draven": {
       "aram": {
@@ -299,7 +324,8 @@
         "dmg_taken": 0.95
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "drmundo": {
       "aram": {
@@ -313,7 +339,8 @@
         "healing": 0.9
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "ekko": {
       "aram": {
@@ -328,7 +355,8 @@
         "dmg_dealt",
         "tenacity"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "elise": {
       "aram": {
@@ -342,7 +370,8 @@
         "tenacity": 1.1
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "evelynn": {
       "aram": {
@@ -356,7 +385,8 @@
         "tenacity": 1.2
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "fiddlesticks": {
       "aram": {
@@ -371,7 +401,8 @@
         "dmg_dealt",
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "fiora": {
       "aram": {
@@ -381,7 +412,8 @@
         "dmg_taken": 0.95
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "fizz": {
       "aram": {
@@ -399,7 +431,8 @@
         "dmg_taken",
         "tenacity"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "galio": {
       "aram": {
@@ -411,7 +444,8 @@
         "dmg_taken": 1.05
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "gangplank": {
       "aram": {
@@ -421,7 +455,8 @@
         "dmg_dealt": 1.05
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "garen": {
       "aram": {
@@ -458,7 +493,8 @@
             }
           ]
         }
-      ]
+      ],
+      "masked": []
     },
     "gnar": {
       "aram": {
@@ -472,7 +508,8 @@
         "dmg_taken": 0.95
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "gragas": {
       "aram": {
@@ -482,7 +519,8 @@
         "dmg_taken": 0.95
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "gwen": {
       "aram": {
@@ -496,7 +534,8 @@
         "dmg_dealt",
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "hecarim": {
       "aram": {
@@ -514,7 +553,8 @@
       "overridden": [
         "ability_haste"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "heimerdinger": {
       "aram": {
@@ -526,7 +566,8 @@
         "dmg_taken": 1.1
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "hwei": {
       "aram": {
@@ -546,7 +587,8 @@
             }
           ]
         }
-      ]
+      ],
+      "masked": []
     },
     "illaoi": {
       "aram": {
@@ -563,7 +605,8 @@
         "dmg_taken",
         "healing"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "irelia": {
       "aram": {
@@ -575,7 +618,10 @@
         "ability_haste": 20.0
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": [
+        "dmg_dealt"
+      ]
     },
     "ivern": {
       "aram": {
@@ -590,7 +636,8 @@
         "dmg_dealt",
         "shielding"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "janna": {
       "aram": {
@@ -610,7 +657,8 @@
         "healing",
         "shielding"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "jax": {
       "aram": {
@@ -625,7 +673,8 @@
         "dmg_dealt",
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "jayce": {
       "aram": {
@@ -635,7 +684,8 @@
         "dmg_dealt": 1.05
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "jhin": {
       "aram": {
@@ -649,7 +699,10 @@
       "overridden": [
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": [
+        "dmg_dealt"
+      ]
     },
     "jinx": {
       "aram": {
@@ -661,7 +714,8 @@
         "dmg_taken": 1.05
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "kaisa": {
       "aram": {
@@ -675,7 +729,8 @@
       "overridden": [
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "kalista": {
       "aram": {
@@ -689,7 +744,8 @@
         "dmg_dealt",
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "karma": {
       "aram": {},
@@ -705,7 +761,8 @@
             }
           ]
         }
-      ]
+      ],
+      "masked": []
     },
     "karthus": {
       "aram": {
@@ -717,7 +774,10 @@
         "dmg_taken": 1.05
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": [
+        "dmg_dealt"
+      ]
     },
     "kassadin": {
       "aram": {
@@ -727,7 +787,8 @@
         "dmg_taken": 0.95
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "katarina": {
       "aram": {
@@ -739,7 +800,8 @@
         "ability_haste": 10.0
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "kayle": {
       "aram": {
@@ -751,7 +813,8 @@
         "dmg_taken": 1.1
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "kayn": {
       "aram": {
@@ -763,7 +826,8 @@
         "tenacity": 1.2
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "kennen": {
       "aram": {
@@ -773,7 +837,10 @@
         "energyregen_mod": 1.2
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": [
+        "dmg_dealt"
+      ]
     },
     "khazix": {
       "aram": {
@@ -789,7 +856,8 @@
         "tenacity": 1.2
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "kindred": {
       "aram": {
@@ -805,7 +873,8 @@
       "overridden": [
         "dmg_dealt"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "kled": {
       "aram": {
@@ -825,7 +894,8 @@
             }
           ]
         }
-      ]
+      ],
+      "masked": []
     },
     "kogmaw": {
       "aram": {
@@ -839,7 +909,8 @@
       "overridden": [
         "dmg_dealt"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "ksante": {
       "aram": {
@@ -872,7 +943,8 @@
             }
           ]
         }
-      ]
+      ],
+      "masked": []
     },
     "leblanc": {
       "aram": {
@@ -886,7 +958,8 @@
         "ability_haste": 20.0
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "leesin": {
       "aram": {
@@ -944,7 +1017,8 @@
             }
           ]
         }
-      ]
+      ],
+      "masked": []
     },
     "leona": {
       "aram": {
@@ -956,7 +1030,8 @@
         "dmg_taken": 1.05
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "lillia": {
       "aram": {
@@ -968,7 +1043,8 @@
         "dmg_taken": 1.05
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "lissandra": {
       "aram": {
@@ -980,7 +1056,8 @@
         "dmg_taken": 1.05
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "locke": {
       "aram": {
@@ -996,7 +1073,8 @@
         "dmg_taken",
         "tenacity"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "lucian": {
       "aram": {
@@ -1014,7 +1092,8 @@
       "overridden": [
         "dmg_dealt"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "lux": {
       "aram": {
@@ -1030,7 +1109,8 @@
       "overridden": [
         "shielding"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "malzahar": {
       "aram": {
@@ -1052,7 +1132,8 @@
             }
           ]
         }
-      ]
+      ],
+      "masked": []
     },
     "maokai": {
       "aram": {
@@ -1067,7 +1148,10 @@
         "dmg_dealt",
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": [
+        "healing"
+      ]
     },
     "mel": {
       "aram": {
@@ -1077,7 +1161,8 @@
         "ability_haste": -10.0
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "milio": {
       "aram": {
@@ -1095,7 +1180,8 @@
         "healing",
         "shielding"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "missfortune": {
       "aram": {
@@ -1109,7 +1195,10 @@
       "overridden": [
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": [
+        "dmg_dealt"
+      ]
     },
     "mordekaiser": {
       "aram": {},
@@ -1119,7 +1208,10 @@
       "overridden": [
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": [
+        "dmg_dealt"
+      ]
     },
     "morgana": {
       "aram": {
@@ -1133,7 +1225,8 @@
       "overridden": [
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "naafiri": {
       "aram": {
@@ -1145,7 +1238,8 @@
         "ability_haste": 10.0
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "nami": {
       "aram": {
@@ -1160,7 +1254,8 @@
         "dmg_dealt",
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "nasus": {
       "aram": {
@@ -1175,7 +1270,8 @@
         "dmg_dealt",
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "nautilus": {
       "aram": {
@@ -1190,7 +1286,8 @@
         "dmg_dealt",
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "nidalee": {
       "aram": {
@@ -1200,7 +1297,8 @@
         "dmg_dealt": 1.1
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "nocturne": {
       "aram": {
@@ -1214,7 +1312,8 @@
         "healing": 1.2
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "nunu": {
       "aram": {
@@ -1232,7 +1331,8 @@
         "tenacity": 1.2
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "olaf": {
       "aram": {
@@ -1242,7 +1342,8 @@
         "dmg_dealt": 1.05
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "ornn": {
       "aram": {
@@ -1264,7 +1365,8 @@
             }
           ]
         }
-      ]
+      ],
+      "masked": []
     },
     "pyke": {
       "aram": {
@@ -1278,7 +1380,8 @@
         "tenacity": 1.2
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "qiyana": {
       "aram": {
@@ -1296,7 +1399,10 @@
       "overridden": [
         "dmg_dealt"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": [
+        "ability_haste"
+      ]
     },
     "quinn": {
       "aram": {
@@ -1312,7 +1418,8 @@
         "tenacity": 1.2
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "rakan": {
       "aram": {
@@ -1324,7 +1431,8 @@
         "ability_haste": 10.0
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "reksai": {
       "aram": {
@@ -1336,7 +1444,8 @@
         "dmg_taken": 0.9
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "rell": {
       "aram": {
@@ -1348,7 +1457,8 @@
         "shielding": 0.9
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "renata": {
       "aram": {
@@ -1364,7 +1474,8 @@
         "dmg_dealt",
         "shielding"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "renekton": {
       "aram": {
@@ -1374,7 +1485,8 @@
         "healing": 1.1
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "rengar": {
       "aram": {
@@ -1388,7 +1500,8 @@
         "tenacity": 1.2
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "riven": {
       "aram": {
@@ -1400,7 +1513,8 @@
         "dmg_taken": 0.92
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "ryze": {
       "aram": {
@@ -1415,7 +1529,8 @@
         "dmg_dealt",
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "samira": {
       "aram": {},
@@ -1425,7 +1540,8 @@
       "overridden": [
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "senna": {
       "aram": {
@@ -1439,7 +1555,8 @@
       "overridden": [
         "dmg_dealt"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "seraphine": {
       "aram": {
@@ -1457,7 +1574,10 @@
       "overridden": [
         "ability_haste"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": [
+        "dmg_dealt"
+      ]
     },
     "sett": {
       "aram": {
@@ -1469,7 +1589,8 @@
       "overridden": [
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "shaco": {
       "aram": {
@@ -1479,7 +1600,8 @@
         "dmg_dealt": 1.05
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "shen": {
       "aram": {
@@ -1491,7 +1613,8 @@
         "dmg_taken": 1.05
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "shyvana": {
       "aram": {
@@ -1513,7 +1636,8 @@
             }
           ]
         }
-      ]
+      ],
+      "masked": []
     },
     "singed": {
       "aram": {
@@ -1525,7 +1649,10 @@
       "overridden": [
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": [
+        "dmg_dealt"
+      ]
     },
     "sion": {
       "aram": {
@@ -1541,7 +1668,8 @@
       "overridden": [
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "sivir": {
       "aram": {
@@ -1556,7 +1684,8 @@
         "dmg_dealt",
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "skarner": {
       "aram": {},
@@ -1578,7 +1707,8 @@
             }
           ]
         }
-      ]
+      ],
+      "masked": []
     },
     "smolder": {
       "aram": {
@@ -1593,7 +1723,8 @@
         "ability_haste",
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "sona": {
       "aram": {},
@@ -1622,7 +1753,8 @@
             }
           ]
         }
-      ]
+      ],
+      "masked": []
     },
     "soraka": {
       "aram": {
@@ -1635,7 +1767,8 @@
       "overridden": [
         "healing"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "swain": {
       "aram": {
@@ -1663,7 +1796,8 @@
             }
           ]
         }
-      ]
+      ],
+      "masked": []
     },
     "sylas": {
       "aram": {
@@ -1673,7 +1807,8 @@
         "dmg_dealt": 1.05
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "syndra": {
       "aram": {
@@ -1685,7 +1820,8 @@
         "ability_haste": 5.0
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "tahmkench": {
       "aram": {
@@ -1697,7 +1833,8 @@
       "overridden": [
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "talon": {
       "aram": {
@@ -1711,7 +1848,8 @@
         "tenacity": 1.2
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "taric": {
       "aram": {
@@ -1721,7 +1859,8 @@
         "dmg_taken": 1.1
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "teemo": {
       "aram": {
@@ -1747,7 +1886,8 @@
             }
           ]
         }
-      ]
+      ],
+      "masked": []
     },
     "thresh": {
       "aram": {
@@ -1778,7 +1918,8 @@
             }
           ]
         }
-      ]
+      ],
+      "masked": []
     },
     "tristana": {
       "aram": {
@@ -1793,7 +1934,8 @@
         "dmg_dealt",
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "trundle": {
       "aram": {
@@ -1805,7 +1947,8 @@
       "overridden": [
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "tryndamere": {
       "aram": {
@@ -1819,7 +1962,8 @@
         "healing": 1.2
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "twitch": {
       "aram": {
@@ -1831,7 +1975,8 @@
       "overridden": [
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "urgot": {
       "aram": {
@@ -1843,7 +1988,8 @@
       "overridden": [
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "varus": {
       "aram": {},
@@ -1853,7 +1999,8 @@
       "overridden": [
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "vayne": {
       "aram": {
@@ -1867,7 +2014,8 @@
         "dmg_dealt",
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "veigar": {
       "aram": {
@@ -1879,7 +2027,10 @@
         "dmg_taken": 1.1
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": [
+        "dmg_dealt"
+      ]
     },
     "velkoz": {
       "aram": {
@@ -1891,7 +2042,8 @@
         "dmg_taken": 1.05
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "vex": {
       "aram": {
@@ -1901,7 +2053,8 @@
         "dmg_dealt": 0.95
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "vi": {
       "aram": {
@@ -1913,7 +2066,8 @@
         "dmg_taken": 0.95
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "viego": {
       "aram": {
@@ -1923,7 +2077,8 @@
         "dmg_dealt": 1.05
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "vladimir": {
       "aram": {},
@@ -1937,7 +2092,8 @@
         "dmg_taken",
         "healing"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "volibear": {
       "aram": {},
@@ -1953,7 +2109,8 @@
             }
           ]
         }
-      ]
+      ],
+      "masked": []
     },
     "warwick": {
       "aram": {
@@ -1965,7 +2122,8 @@
         "dmg_taken": 0.95
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "xayah": {
       "aram": {
@@ -1980,7 +2138,8 @@
         "dmg_dealt",
         "total_as"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "xerath": {
       "aram": {
@@ -1992,7 +2151,8 @@
         "dmg_taken": 1.05
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "xinzhao": {
       "aram": {
@@ -2004,17 +2164,21 @@
       "overridden": [
         "dmg_dealt"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "yasuo": {
       "aram": {
         "total_as": 1.025
       },
       "mayhem": {
-        "total_as": 1.025
+        "total_as": 1.0
       },
-      "overridden": [],
-      "abilities": []
+      "overridden": [
+        "total_as"
+      ],
+      "abilities": [],
+      "masked": []
     },
     "yone": {
       "aram": {
@@ -2031,7 +2195,8 @@
         "dmg_dealt",
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "zaahen": {
       "aram": {
@@ -2046,7 +2211,8 @@
         "dmg_dealt",
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "zac": {
       "aram": {
@@ -2058,7 +2224,8 @@
         "healing": 1.1
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "zed": {
       "aram": {
@@ -2074,7 +2241,8 @@
         "tenacity": 1.2
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "zeri": {
       "aram": {
@@ -2086,7 +2254,8 @@
         "dmg_taken": 0.95
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "ziggs": {
       "aram": {
@@ -2113,7 +2282,8 @@
             }
           ]
         }
-      ]
+      ],
+      "masked": []
     },
     "zilean": {
       "aram": {
@@ -2128,7 +2298,8 @@
         "dmg_dealt",
         "dmg_taken"
       ],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "zoe": {
       "aram": {
@@ -2140,7 +2311,8 @@
         "dmg_taken": 0.95
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
     },
     "zyra": {
       "aram": {
@@ -2154,7 +2326,149 @@
         "ability_haste": -10.0
       },
       "overridden": [],
-      "abilities": []
+      "abilities": [],
+      "masked": []
+    },
+    "caitlyn": {
+      "aram": {},
+      "mayhem": {},
+      "overridden": [],
+      "abilities": [],
+      "masked": [
+        "dmg_taken"
+      ]
+    },
+    "nilah": {
+      "aram": {},
+      "mayhem": {},
+      "overridden": [],
+      "abilities": [],
+      "masked": [
+        "dmg_dealt"
+      ]
+    },
+    "belveth": {
+      "aram": {},
+      "mayhem": {},
+      "overridden": [],
+      "abilities": [],
+      "masked": [
+        "dmg_dealt",
+        "dmg_taken",
+        "tenacity"
+      ]
     }
+  },
+  "checks": {
+    "riot_notes": {
+      "pairs": 155,
+      "agree": 153
+    },
+    "gaps": [
+      {
+        "champion": "singed",
+        "reason": "Riot 25.11 aram",
+        "text": "Damage Dealt: 90% ⇒ 95%",
+        "ours": 1.0,
+        "riot": 0.95
+      },
+      {
+        "champion": "brand",
+        "reason": "Riot 25.24 mayhem",
+        "text": "Ability Haste: -10 ⇒ -20",
+        "ours": -10.0,
+        "riot": -20.0
+      },
+      {
+        "champion": "aurora",
+        "reason": "ARAM changed in 25.09, Mayhem value unstated",
+        "text": "Ability Haste: 0 ⇒ 10"
+      },
+      {
+        "champion": "irelia",
+        "reason": "ARAM changed in 25.09, Mayhem value unstated",
+        "text": "Damage Dealt: 100% ⇒ 105%"
+      },
+      {
+        "champion": "jhin",
+        "reason": "ARAM changed in 25.09, Mayhem value unstated",
+        "text": "Damage Dealt: 90% ⇒ 93%"
+      },
+      {
+        "champion": "karthus",
+        "reason": "ARAM changed in 25.09, Mayhem value unstated",
+        "text": "Damage Dealt: 90% ⇒ 93%"
+      },
+      {
+        "champion": "seraphine",
+        "reason": "ARAM changed in 25.09, Mayhem value unstated",
+        "text": "Damage Dealt: 90% ⇒ 95%"
+      },
+      {
+        "champion": "veigar",
+        "reason": "ARAM changed in 25.09, Mayhem value unstated",
+        "text": "Damage Dealt: 90% ⇒ 93%"
+      },
+      {
+        "champion": "maokai",
+        "reason": "ARAM changed in 25.09, Mayhem value unstated",
+        "text": "Healing Done: 90% ⇒ 100%"
+      },
+      {
+        "champion": "caitlyn",
+        "reason": "ARAM changed in 25.11, Mayhem value unstated",
+        "text": "Damage Taken: 105% ⇒ 100%"
+      },
+      {
+        "champion": "missfortune",
+        "reason": "ARAM changed in 25.11, Mayhem value unstated",
+        "text": "Damage Dealt: 93% ⇒ 95%"
+      },
+      {
+        "champion": "nilah",
+        "reason": "ARAM changed in 25.11, Mayhem value unstated",
+        "text": "Damage Dealt: 97% ⇒ 100%"
+      },
+      {
+        "champion": "belveth",
+        "reason": "ARAM changed in 25.12, Mayhem value unstated",
+        "text": "Tenacity: 100% ⇒ 120%"
+      },
+      {
+        "champion": "belveth",
+        "reason": "ARAM changed in 25.12, Mayhem value unstated",
+        "text": "Damage Taken: 100% ⇒ 95%"
+      },
+      {
+        "champion": "kennen",
+        "reason": "ARAM changed in 25.12, Mayhem value unstated",
+        "text": "Damage Dealt: 105% ⇒ 100%"
+      },
+      {
+        "champion": "briar",
+        "reason": "ARAM changed in 25.19, Mayhem value unstated",
+        "text": "Damage Taken: 95% ⇒ 100%"
+      },
+      {
+        "champion": "briar",
+        "reason": "ARAM changed in 25.19, Mayhem value unstated",
+        "text": "Healing Done: 115% ⇒ 110%"
+      },
+      {
+        "champion": "mordekaiser",
+        "reason": "ARAM changed in 25.19, Mayhem value unstated",
+        "text": "Damage Dealt: 95% ⇒ 100%"
+      },
+      {
+        "champion": "qiyana",
+        "reason": "ARAM changed in 26.11, Mayhem value unstated",
+        "text": "Ability Haste: 0 ⇒ 20"
+      },
+      {
+        "champion": "belveth",
+        "reason": "ARAM changed in 26.20, Mayhem value unstated",
+        "text": "Damage Dealt: 105% ⇒ 100%"
+      }
+    ]
   }
 }

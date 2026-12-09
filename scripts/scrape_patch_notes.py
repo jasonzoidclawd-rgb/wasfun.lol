@@ -20,6 +20,10 @@ see them. Each dated entry keeps its names and Riot's "old ⇒ new" lines, per
 language where the numbers match English, labelled as Riot's statement (owner
 decision 2026-10-29); the designer notes are not kept. `digest` lets the hourly
 watcher see an edit to the section.
+
+Third, the champion lines of the ARAM: Mayhem section ("Yasuo / Total Attack Speed
+Increase: 2.5% ⇒ 0%") as `mayhemChampionChanges`, Riot's numbers as written, so
+scrape_mode_balance.py can check the wiki's per-champion modifiers against them.
 """
 
 from __future__ import annotations
@@ -423,6 +427,50 @@ def extract_mayhem_notes(html: str) -> dict[str, object] | None:
     return notes
 
 
+_CHANGE_LINE_RE = re.compile(r"^(?P<label>[^:⇒]+):\s*(?P<old>.+?)\s*⇒\s*(?P<new>.+?)\s*$")
+
+
+def extract_mayhem_champion_changes(html: str) -> list[dict[str, str]]:
+    """Riot's own "old ⇒ new" lines for champions in the ARAM: Mayhem section, as written.
+
+    Kept apart from modeNotes (names and counts): scrape_mode_balance.py checks the wiki's
+    per-champion Mayhem modifiers against them every patch.
+    """
+    section = _mayhem_section_html(html)
+    return _champion_change_lines(section) if section else []
+
+
+def _champion_change_lines(section_html: str) -> list[dict[str, str]]:
+    """Every "Label: old ⇒ new" line under a Champions title, with the champion name in the <p> above it.
+
+    Riot separates champions with divider rules (26.6), so the run ends at the next title, not at a rule.
+    """
+    builder = _TreeBuilder()
+    builder.feed(section_html)
+    builder.close()
+    lines: list[dict[str, str]] = []
+
+    def walk(node: _Node) -> None:
+        in_champions = False
+        name: str | None = None
+        for child in node.elements():
+            if child.tag == "h4":
+                in_champions = "champion" in child.text().lower()
+                name = None
+            elif not in_champions:
+                walk(child)
+            elif child.tag == "p":
+                name = child.text() or name
+            elif child.tag == "ul" and name:
+                for item in child.elements("li"):
+                    match = _CHANGE_LINE_RE.match(item.text())
+                    if match:
+                        lines.append({"name": name, **{k: match.group(k).strip() for k in ("label", "old", "new")}})
+
+    walk(builder.root)
+    return lines
+
+
 _MIDPATCH_HEADING_RE = re.compile(r'<h2\b[^>]*\bid="patch-midpatch-updates"', re.IGNORECASE)
 # The dated entry's id spells the English date in every language: "patch-october-22,-2026-updates".
 _MIDPATCH_ENTRY_ID_RE = re.compile(r"^patch-([a-z]+)-(\d{1,2}),?-(\d{4})-updates$")
@@ -546,6 +594,7 @@ def extract_article_metadata(html: str, en_path: str) -> dict[str, object]:
     intro = _INTRO_RE.search(html)
     mayhem = extract_mayhem_notes(html)
     midpatch = extract_midpatch_updates(html)
+    champion_changes = extract_mayhem_champion_changes(html)
     return {
         "version": patch_version(en_path),
         "articleTitle": strip_tags(title.group(1)) if title else "",
@@ -559,6 +608,7 @@ def extract_article_metadata(html: str, en_path: str) -> dict[str, object]:
         "intro": strip_tags(intro.group(1)) if intro else "",
         **({"modeNotes": {"mayhem": mayhem}} if mayhem else {}),
         **({"midPatchUpdates": midpatch} if midpatch else {}),
+        **({"mayhemChampionChanges": champion_changes} if champion_changes else {}),
     }
 
 
