@@ -2,6 +2,10 @@ const TAG_RE = /<[^>]+>/g;
 // @Value@ placeholders and %i:icon% glyphs. A bare "%" after a placeholder
 // ("@Crit*100@% damage") is a unit, not the start of an icon token.
 const TOKEN_RE = /@[^@]+@%?|%i:[^%\s]+%/g;
+// {{SpellName}} is filled in game with the chosen ability's name; a change
+// line has no champion, so it names the slot. Any other {{Token}} is dropped.
+const SPELL_NAME_RE = /\{\{\s*SpellName\s*\}\}/g;
+const BRACE_TOKEN_RE = /\{\{\s*[A-Za-z0-9_]+\s*\}\}/g;
 
 /** Turn CDragon markup/template strings into readable public change text. */
 export function formatPbeValue(value: unknown): string {
@@ -10,6 +14,8 @@ export function formatPbeValue(value: unknown): string {
     .replace(/<br\s*\/?\s*>/gi, " ")
     .replace(TAG_RE, " ")
     .replace(TOKEN_RE, " ")
+    .replace(SPELL_NAME_RE, "[ability]")
+    .replace(BRACE_TOKEN_RE, " ")
     .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")

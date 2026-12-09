@@ -29,13 +29,8 @@ describe("verified augment interactions", () => {
       "adapt",
       "weapon-of-destiny",
       "bees",
-      "one-hit-wonder",
-      "bread-and-butter",
-      "bread-and-jam",
-      "bread-and-cheese",
-      "dashing",
-      "pursuit-of-haste",
-      "spin-to-win",
+      // one-hit-wonder and its six haste partners left 2026-12-09: the wiki now says
+      // ability-specific haste counts toward the damage ratio, the opposite of those rows
       "crimson-cobalt",
       "tickle-monster",
       "quest-wooglets-witchcap",

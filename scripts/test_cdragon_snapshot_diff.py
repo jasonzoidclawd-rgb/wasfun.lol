@@ -97,6 +97,29 @@ class CDragonSnapshotDiffTests(unittest.TestCase):
         self.assertEqual(events[0]["lane"], "live")
         self.assertEqual(events[0]["comparison"]["base_version"], "16.13.1")
 
+    def test_an_augment_riot_only_re_keyed_is_not_announced_as_new(self):
+        # 26.24: Echo Cast's id went Ability_SelfAOE_DoubleCast -> EchoCast,
+        # same name, rarity and numbers. Not a removal plus a new augment.
+        def echo(entity_id: str, delay: float = 0.25) -> dict:
+            row = entity(entity_id, "echo-cast", rarity="prismatic", tooltip="Clone", values={"DelayTime": delay})
+            row["names"] = {"en": "Echo Cast"}
+            return row
+
+        before = snapshot("augment", "latest", "16.23.1", [echo("Ability_SelfAOE_DoubleCast")])
+        same = snapshot("augment", "latest", "16.24.1", [echo("EchoCast")])
+        self.assertEqual(compare_snapshots(before, same, detected_at="2026-12-09T00:00:00Z"), [])
+
+        tuned = snapshot("augment", "latest", "16.24.1", [echo("EchoCast", delay=0.5)])
+        events = compare_snapshots(before, tuned, detected_at="2026-12-09T00:00:00Z")
+        self.assertEqual([(e["canonical_id"], e["change_kind"], e.get("previous_id")) for e in events],
+                         [("EchoCast", "numeric", "Ability_SelfAOE_DoubleCast")])
+
+        # Two added rows sharing the name: ambiguous, so it stays add + remove.
+        other = echo("EchoCast2")
+        twins = snapshot("augment", "latest", "16.24.1", [echo("EchoCast"), other])
+        kinds = sorted(e["change_kind"] for e in compare_snapshots(before, twins, detected_at="2026-12-09T00:00:00Z"))
+        self.assertEqual(kinds, ["added", "added", "removed"])
+
     def test_champion_addition_removal_and_numeric_ability_change(self):
         before = snapshot(
             "champion",

@@ -294,8 +294,9 @@ def compare_snapshots(
         "target_version": current["source_version"],
     }
     events: list[dict[str, Any]] = []
+    renamed = _augment_id_renames(previous, old_by_id, new_by_id)
 
-    for entity_id in sorted(new_by_id.keys() - old_by_id.keys()):
+    for entity_id in sorted(new_by_id.keys() - old_by_id.keys() - set(renamed)):
         row = new_by_id[entity_id]
         icon = cdragon_icon_url(row.get("icon"), current["branch"])
         events.append({
@@ -317,7 +318,7 @@ def compare_snapshots(
             "comparison": comparison,
         })
 
-    for entity_id in sorted(old_by_id.keys() - new_by_id.keys()):
+    for entity_id in sorted(old_by_id.keys() - new_by_id.keys() - set(renamed.values())):
         row = old_by_id[entity_id]
         events.append({
             "entity_type": current["entity_type"],
@@ -337,8 +338,10 @@ def compare_snapshots(
             "comparison": comparison,
         })
 
-    for entity_id in sorted(old_by_id.keys() & new_by_id.keys()):
-        old = old_by_id[entity_id]
+    pairs = [(entity_id, entity_id) for entity_id in sorted(old_by_id.keys() & new_by_id.keys())]
+    pairs += sorted((old_id, new_id) for new_id, old_id in renamed.items())
+    for old_id, entity_id in pairs:
+        old = old_by_id[old_id]
         new = new_by_id[entity_id]
         old_fields = _flatten(old["fields"])
         new_fields = _flatten(new["fields"])
@@ -371,9 +374,46 @@ def compare_snapshots(
             "landed": False,
             "is_hotfix": _is_hotfix(previous, current),
             "comparison": comparison,
+            **({"previous_id": old_id} if old_id != entity_id else {}),
         })
 
     return sorted(events, key=_event_sort_key)
+
+
+def _augment_id_renames(
+    previous: dict[str, Any],
+    old_by_id: dict[str, dict[str, Any]],
+    new_by_id: dict[str, dict[str, Any]],
+) -> dict[str, str]:
+    """New augment id -> old id, for an augment Riot only re-keyed.
+
+    26.24 renamed Echo Cast's internal id (Ability_SelfAOE_DoubleCast ->
+    EchoCast) with the same name, rarity and numbers. Keyed by id alone that
+    reads as one augment removed and a new one added, and the patch page
+    would announce a "new" Echo Cast. A removed and an added augment are the
+    same one when they share the English name and rarity, and that pair is
+    unique on both sides; anything ambiguous stays an add plus a remove.
+    """
+    if previous.get("entity_type") != "augment":
+        return {}
+
+    def key(row: dict[str, Any]) -> tuple[str, Any] | None:
+        name = (row.get("names") or {}).get("en")
+        if not isinstance(name, str) or not name.strip():
+            return None
+        return (" ".join(name.split()).casefold(), (row.get("fields") or {}).get("rarity"))
+
+    def unique(ids: set[str], rows: dict[str, dict[str, Any]]) -> dict[tuple[str, Any], str]:
+        seen: dict[tuple[str, Any], list[str]] = {}
+        for entity_id in ids:
+            k = key(rows[entity_id])
+            if k is not None:
+                seen.setdefault(k, []).append(entity_id)
+        return {k: v[0] for k, v in seen.items() if len(v) == 1}
+
+    added = unique(new_by_id.keys() - old_by_id.keys(), new_by_id)
+    removed = unique(old_by_id.keys() - new_by_id.keys(), old_by_id)
+    return {added[k]: removed[k] for k in added.keys() & removed.keys()}
 
 
 def _event_identity(event: dict[str, Any]) -> tuple[str, str, str, tuple[str, ...]]:
