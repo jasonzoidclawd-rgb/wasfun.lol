@@ -1,0 +1,55 @@
+https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-16-notes/ published 2026-08-11T18:00:00.000Z
+## ARAM: Mayhem
+Hello Mayhemers! In this patch, we're focusing on improving the fighter experience. We've added two new Gold Augments that upgrade fighter items: Upgrade Sundered Sky and Upgrade Ravenous Hydra. Our goal is to give fighters more options for sustaining themselves during extended team fights and to better support their frontline playstyle. We're also continuing to improve the quality of Augments. We've noticed that some of them lacked a clear audience or gameplay fantasy, so we've updated Augments like Nature is Healing and Night Stalking to better define their intended use cases and make them more satisfying to pick. On the bug-fixing front, we've resolved an issue where form swapping champions such as Jayce and Nidalee could enjoy the melee stats from Augments like Scopiest Weapon and Glass Cannon when they're in range form. We'll continue improving the quality and clarity of Gold Augments. Thanks for playing, and we'll see you on the Bridge! (or Abyss, or Crossing)
+#### CHAMPIONS
+Locke
+- Damage Dealt: 100% ⇒ 105%
+- Damage Taken: 100% ⇒ 95%
+- Tenacity: 0 ⇒ 20
+#### AUGMENTS
+Skilled Sniper and Quest Bang Bang
+- Snipe Range: 700 ⇒ 600
+Soul Eater
+- NEW Second Augment Bonus Health: 300
+Nightstalking
+- NEW Move Speed During the Buff: 40%
+Snowbomb
+- NEW Radius: 30% larger
+- NEW Knockup Duration: Increased
+Shark Bait
+- Base Damage: 80-300 ⇒ 120-350
+- Missing Health Damage: 20% ⇒ 30%
+Critical Missile
+- Per Missile Damage: 15-85 ⇒ 15-65
+Chain Reaction
+- Tier: Prismatic ⇒ Gold
+Nature is Healing
+- Each bush has an independent cooldown and heals only on entry.
+- NEW Heal: 40-300 +15% missing Health
+- NEW Cooldown: 20 seconds
+Upgrade Sundered Sky
+- NEW Item Cooldown Per Target: 5 seconds
+- NEW Missing Health Healing: 9%
+Upgrade Ravenous Hydra
+- NEW Cleave Application: Your spell applies the cleave effect with no cooldown
+- NEW Life Steal: 18%
+#### BUGFIXES
+- Fixed a bug where Summoner Cleanse and Summoner Clarity were not pickable in ARAM.
+- Fixed a bug where Pursuit of Power affected Locke (P) damage after its quest was completed.
+- Fixed a bug where Veigar's W in ARAM Mayhem did not trigger Archmage's cooldown refund effect.
+- Fixed a bug where Archmage did not refund Azir (W) properly.
+- Fixed a bug where Marksmage did not apply its damage to certain empowered attacks in Mayhem, including Blitzcrank (E), Nasus (Q), and Trundle (Q).
+- Fixed a bug where Annie's (R) would go on cooldown if the first Tibbers died when having Ultimate Revolution.
+- Fixed a bug where champions would lose Hellbent cooldown if they have revive passives.
+- Fixed a bug where Augment damages can stack Samira passive (P).
+- Fixed a bug where Lissandra passive (P) consumes gold from Yowch My Coins.
+- Fixed a bug where Dashing did not apply to Lee Sin Q, Kled Q, and Rek'Sai E.
+- Fixed a bug where Skilled Sniper did not trigger on Vel'Koz's split Q.
+- Fixed a bug where form-swapping champions had incorrect damage ratio for Glass Cannon.
+- Fixed a bug where Scoped Weapon family did not adapt the attack range increase when form-swapping champions swap form.
+- Fixed a bug where Typhoon fails to fire a missile when no enemy champions are in range.
+- Fixed a bug where Infernal Conduit base damage and scaling is higher than tooltip.
+- Fixed a bug where Volibear (R)'s turret-disabling debuff applied by the Echo Cast version visually refreshes while the duration does not.
+- Fixed a bug where Neeko regains bonus attack speed after exiting disguising when having Purist Caster.
+- Fixed a bug where Bel'Veth (E) fails to trigger Drop Kick's execution.
+- Fixed a bug where From Downtown's enemy VFX warning is bigger than intended.

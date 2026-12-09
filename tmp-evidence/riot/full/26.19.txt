@@ -1,0 +1,501 @@
+https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-19-notes/ published 2026-09-22T18:00:00.000Z
+# League of Legends Patch 26.19 Notes
+We're soon coming up on the Worlds patch (which is the patch after this one), so our first round of pro-focused Summoner's Rift changes are coming up here. We've identified some potential fringe picks for the tournament that could also provide some normal play variety without becoming disruptive with a nudge up in power, and knocking some individual meta outliers as well (and also Nasus). Systemically, the top lane role quest has been quite successful at freeing up top laners to skip Teleport, so we think increasing their map influence through that spell (both if you take it from the start of game or just through the quest) is a fair place to give the role some power. Looking for more information on all things League of Legends? Check out our community-run wiki here! Wrong patch notes? You can find the TFT patch notes here!
+## Patch Highlights
+Coven Janna, Coven Mel, Old God Anivia, Old God Urgot will be available September 23, 2026.
+## Team Voice
+First up, we wanted to share an update on the rollout of Team Voice, which is our planned expansion to the existing pre-made party voice chat allowing you to chat with everyone on your team. While we originally announced this as coming to North America and Oceania in Patch 26.20, after extensive testing, we've made the call to postpone this a bit to make sure we're hitting the quality bar you deserve for the experience. We don't have a target patch just yet, but we're prioritizing ironing out the kinks as efficiently as we can, since we know this is a long awaited feature we need to get right.
+## Champions
+### Aatrox
+We think The Darkin Blade has lost a fair bit of power with Sundered Sky nerfs that were aimed more at opening up the jungle meta, so we are giving him a bump so he remains a world-ending threat.
+#### W - Infernal Chains
+- Cooldown: 20 / 18 / 16 / 14 / 12 seconds ⇒ 18 / 16.5 / 15 / 13.5 / 12 seconds
+#### E - Umbral Dash
+- Health Heal Ratio: 1.1% per 100 bonus health ⇒ 1.3% per 100 bonus health
+### Aphelios
+Aphelios has been kiting the spotlight for a while now, even though he's a hypercarry in an enchanter meta that should favor him, so we're looking to give him a little boost to encourage him to get out of his comfort zone.
+#### Calibrum
+- Moonshot Damage: 70 - 160 (+42 - 60% bonus AD) (+100% AP) ⇒ 80 - 170 (+42 - 60% bonus AD) (+100% AP)
+#### Severum
+- Healing: 2 - 7.1%, increased to 5 - 17.75% ⇒ 2 - 8%, increased to 5 - 20%
+#### Gravitum
+- Slow: 30% for 2.5 seconds, decaying to 10% after 0.7 seconds ⇒ 30% for 2.5 seconds, decaying to 15% after 0.7 seconds
+#### Infernum
+- Duskwave Cooldown: 9 / 8.25 / 7.5 / 6.75 / 6 seconds ⇒ 8 / 7.25 / 6.5 / 5.75 / 5 seconds
+#### Crescendum
+- Mini-Crescendum Damage: 15% AD, decreasing by 1.5% AD to a minimum of 5% AD for the 8th+ chakram ⇒ 16% AD, decreasing by 1.5% AD to a minimum of 5% AD for the 9th+ chakram
+### Aurora
+Despite not receiving any changes since last year, Aurora has fallen off as we've had to nerf Rocketbelt into a fairer state. We're giving our favorite Bryni a bit more power in her waveclear and outplay potential with her ultimate.
+#### E - The Weirding
+- Base Damage: 70 / 110 / 150 / 190 / 230 ⇒ 80 / 120 / 160 / 200 / 240
+#### R - Between Worlds
+- Rift Duration: 1.75 / 2.5 / 3.25 seconds ⇒ 2.25 / 2.75 / 3.25 seconds
+### Draven
+Since all bot laners received significantly increased gold income thanks to role quests, Draven's potential to gain a gold advantage through his Adoration stacks has lost some of its impact. We're giving him a helping hand (axe?) by tapping up his early game damage.
+#### Base Stats
+- Attack Damage: 62 ⇒ 64
+### Elise
+This year started strong for AP junglers that could use Dusk and Dawn, but others like Elise have been in a weak spot for a while, so we are helping out our friendly neighborhood spider with clear speed and damage.
+#### Passive - Spider Queen
+- Passive Magic Damage On-Hit: 12 / 22 / 32 / 42 ⇒ 14 / 24 / 34 / 44
+#### W - Skittering Frenzy
+- Bonus Attack Speed: 60 / 75 / 90 / 105 / 120% ⇒ 70 / 85 / 100 / 115 / 130%
+### Fiora
+Our Grand Duelist has room to shine a bit more when she succeeds after finding her opening, without giving her sharper 1v1 tools.
+#### Base Stats
+- Health Growth: 99 ⇒ 105
+#### R - Grand Challenge
+- Heal Range: 550 ⇒ 600
+- Heal Per Tick: 18.75 / 25 / 31.25 (+15% bonus AD) ⇒ 20 / 26.25 / 32.5 (+17.5% bonus AD)
+- Maximum Heal: 375 / 500 / 625 (+300% bonus AD) ⇒ 400 / 525 / 650 (+350% bonus AD)
+### Kha'Zix
+Kha'Zix has been on the fringe of the meta now that the jungle is no longer dominated by Sundered Sky users. We are taking this opportunity to buff some of his weaker evolves to give him the flexibility to adapt and overcome.
+#### Passive - Unseen Threat
+- Damage: 17 - 136 (+50% bonus AD) ⇒ 22 - 141 (+50% bonus AD)
+#### W - Void Spike
+- Evolved Slow Duration: 2 seconds ⇒ 2.25 seconds
+#### E - Leap
+- Evolved Range Bonus: +200 ⇒ +300
+### Lillia
+Lillia is on the edge of being viable at higher levels of play and we believe her current pattern requires her to get in danger's way, so we're helping her durability. We also want to give Lillia opportunities to really be a playmaker so we're making the enemies she lullabies a little extra sleepy.
+#### Base Stats
+- Armor: 22 ⇒ 24
+#### R - Lilting Lullaby
+- Sleep Duration: 2 seconds ⇒ 2.5 seconds
+### Lucian
+Years ago, we added the Vigilance Passive so Lucian bot players didn't feel like their champ was being nerfed because of mid laners, which ended up being super effective. We think now is a good opportunity to adjust the tuning of the passive and strike a balance between both roles.
+#### Passive - Vigilance
+- Empowered On-Hit Damage: 15 (+20% AD) ⇒ 5 (+15% AD)
+#### Q - Piercing Light
+- Base Damage: 80 / 115 / 150 / 185 / 220 (+100% bonus AD) ⇒ 90 / 130 / 170 / 210 / 250 (+100% bonus AD)
+### Master Yi
+Somewhat overdue, but because Duskblade was removed a while ago, we're removing the Ability Haste penalty we had to apply to his Q CDR mechanic. This should have minimal impact on Summoner's Rift, but we see you Mayhem and Arena!
+#### Q - Alpha Strike
+- Cooldown Refund on Hit: -1 second, scaling down with Ability Haste ⇒ 1 second
+### Nasus
+Nasus is difficult to keep down these days, and part of that is how quickly getting his early stacks leads to more reliable stacking. These higher highs will be compensated with some lower lows through some more vulnerability early on with lower damage and lifesteal lane sustain values off of that, and a bit longer before he really comes online.
+#### Q - Siphoning Strike
+- Bonus Damage: 40 / 60 / 80 / 100 / 120 ⇒ 30 / 50 / 70 / 90 / 110
+### Nocturne
+Nocturne has been a popular and powerful jungler in both pro and solo-queue for a while, so we're hitting the map presence and dueling power he benefits from through his ultimate.
+#### R - Paranoia
+- Cooldown: 140 / 115 / 90 seconds ⇒ 160 / 130 / 100 seconds
+### Poppy
+Poppy's flex potential and jungle presence has been a bit problematic, suppressing many champions across the board as a strong counterpick. For this change, we're targeting her flexibility by reverting a previous buff to jungle clear.
+#### Q - Hammer Shock
+- Minion/Monster Maximum Health Cap: 85 / 120 / 155 / 190 / 225 ⇒ 70 / 105 / 140 / 175 / 210
+### Rumble
+At higher levels of play, we've seen Rumble continue to take over games, even after our changes earlier this year designed to hit his power in lane. Here, we're making some modifications to his passive that's much more elite-skewed, while giving Rumble in the Jungle some compensation.
+#### Passive - Junkyard Titan
+- Overheat Attack Speed: 50 - 130% ⇒ 30 - 100%
+- Monster Cap: 65 - 150 ⇒ 90 - 175
+### Ryze
+Between strong itemization options and best-in-class skirmish and roam potential demonstrated by his most skilled players, it's high time we put some restraints on the archmage, while giving him some help with bad solo queue matchups.
+#### Base Stats
+- Armor Growth: 4.2 ⇒ 4.7
+#### Q - Overload
+- Flux Bonus Damage: 25 / 50 / 75 / 100% increased damage ⇒ 15 / 40 / 65 / 90% increased damage
+#### E - Spell Flux
+- Mana Cost: 35 / 45 / 55 / 65 / 75 ⇒ 40 / 50 / 60 / 70 / 80
+### Vi
+Vi has been a meta staple for the entire year, and now that Sundered Sky is in a better spot, we're going after her durability and early clear speed to make her a riskier pick who can still bring the pain if you are willing to build for it.
+#### Base Stats
+- Attack Damage: 63 + 3.5/Level ⇒ 61 + 3.9/Level
+#### Passive - Blast Shield
+- Shield: 12% Maximum Health ⇒ 10% Maximum Health
+### Volibear
+This year we've been carefully buffing up AD Volibear, but he remains on the weak side even with his very unique AP build. We're tuning him up to help him out across both the fringe AD build and his core AP build.
+#### Passive - The Relentless Storm
+- Attack Speed per Stack: 5% (+3% per 100 AP) ⇒ 5% (+4% per 100 AP)
+- Lightning On-Hit Damage: 11 - 60 (Levels 1-18) (+45% AP) ⇒ 11 - 60 (Levels 1-18) (+45% AP) (+20% bonus AD)
+## Items
+#### World Atlas and Runic Compass
+We think melee supports have too much of their power in roaming and all-ins and are too weak in sustained laning. In response, we're shifting the flat health to health regen on World Atlas and Runic Compass, which will benefit them more due to their higher base health regen values.
+- Health: 30 / 100 / 200 ⇒ 0 / 60 / 200
+- Health Regeneration: 25% / 50% / 75% ⇒ 50% / 75% / 75%
+## Systems
+#### Teleport Cooldown
+As the meta has continued to adjust to role quests, it's become clear that top lane is slightly weak, especially for split pushing. We're in turn buffing the cooldown of both the free role quest Teleport and upgraded Unleashed Teleport to promote those alternative strategies.
+- Top Role Quest's Free Teleport Cooldown: 420 seconds ⇒ 390 seconds
+- Top Role Quest's Upgraded Unleashed Teleport Cooldown: 330 - 240 seconds ⇒ 300 - 210 seconds
+- Non-Top Unleashed Teleport Cooldown: 330 - 240 seconds ⇒ Unchanged
+## Classic
+We've got our third big champion "drop" this patch (get it? They're water-themed) with four fresh faces and the highlight is a long-lost favorite, Graves! We've also got our first set of actions from the previous Council poll. Welcome back, Cloak and Dagger, Moonflair Spellblade, and Zz'Rot Portal. Our fourth patch for Classic also contains more bugfixing, balance changes, and client quality. Check out those sweet new rune effects when you socket them in!
+#### Champions
+NEW Fizz
+Fizz came out back in 2011 and was finally reworked in late 2016. Though many of you remember all his buttons being in the same place, he's got a missing HP bleed on his W passive, so maybe build a Sunfire Cape or two?
+Passive - Nimble Fighter
+- Fizz can move through units and takes reduced damage from basic attacks.
+Q - Urchin Strike
+- Fizz dashes a fixed distance through an enemy, damaging them and applying on-hit effects.
+W - Seastone Trident
+- Passive: Fizz's basic attacks deal additional damage over time, scaling with his target's missing health.
+- Active: For the next few seconds, Fizz's basic attacks deal bonus damage on-hit and apply Grievous Wounds for a few seconds, reducing healing by 50%.
+E - Playful/Trickster
+- First cast: Fizz hops up on his trident, becoming untargetable. After a short delay, he will crash down, damaging and slowing enemies around him.
+- Second cast: Fizz can hop off the trident early to dash farther but deal damage in a smaller area and doesn't slow.
+R - Chum the Waters
+- Fizz throws out bait that clings onto the first enemy champion it hits. After a short delay, a mighty shark stalks its prey, dealing tons of damage, knocking up, and slowing enemies in the area.
+NEW Graves
+Welcome back, pre-rework Graves! This version from 2011-2015 is a true-to-live bot lane ADC, rewarded for long duration fights and deadly burst damage against short-range enemies. Careful though, his bonus resists take time to stack up, so assassins can still jump you in the jungle.
+Passive - True Grit
+- While in combat, Graves gains stacking Armor and Magic Resist every second, up to a cap.
+Q - Buckshot
+- Graves fires out three bullets that damage all enemies in a line. Multiple hits on the same target deal reduced damage.
+W - Smokescreen
+- Graves launches a smoke grenade that damages, slows, and nearsights enemies in an area.
+E - Quickdraw
+- Graves dashes a short distance and gains bonus attack speed for several seconds. Basic attacks reduce Quickdraw's cooldown.
+R - Collateral Damage
+- Graves fires an explosive shell that damages enemies in a line. It explodes on the first enemy champion hit, dealing reduced damage in a cone behind them.
+NEW Nami
+Nami is back in action and not much has changed since her release in 2013. For those of you coming right from the modern game, her E buff is attack-only, so the modern Nami-Karthus synergy is gone.
+Passive - Surging Tides
+- Allies struck by Nami's abilities briefly gain bonus move speed.
+Q - Aqua Prison
+- Nami lobs a bubble that damages and stuns enemies where it lands.
+W - Ebb and Flow
+- Nami unleashes a stream of water that bounces, alternating between enemies and allies. Enemies take damage while allies are healed. Each bounce is less effective than the hit before it.
+E - Tidecaller's Blessing
+- Nami empowers an ally, causing their next three attacks to deal bonus damage and slow their target.
+R - Tidal Wave
+- Nami unleashes a massive tidal wave that damages, knocks up, and slows all enemies it crashes into.
+NEW Nautilus
+Nautilus came out back in 2012 and as with Nami, his kit has stood the test of time. Remember that you can buy multiple Doran's Rings if you want your laning phase to work out, and he used to be quite the jungler back in the day. The biggest difference you'll find is that his ultimate is much less disruptive to targets hit by the traveling portion.
+Passive - Staggering Blow
+- Nautilus's basic attacks deal bonus damage and root their enemies. Each enemy can only be Staggered once every few seconds.
+Q - Dredge Line
+- Nautilus throws out his anchor, colliding with the first enemy or piece of terrain it hits. Enemies are damaged and pulled in, while Nautilus pulls himself to his target. Hitting terrain refunds part of Dredge Line's cooldown.
+W - Titan's Wrath
+- Nautilus gains a shield. While it holds, his attacks deal damage over time to enemies in the area.
+E - Riptide
+- Nautilus slams the ground, sending out cascading shockwaves that damage and slow enemies. Enemies may be hit by multiple shockwaves, taking reduced damage for subsequent hits.
+R - Depth Charge
+- Nautilus fires a shockwave into the earth that damages and knocks up enemies in its path. When it reaches his target, it damages, knocks up, and stuns all enemies in the immediate area.
+Akali
+As the dust has settled, Akali appears weak, so we're swinging by for some buffs. Crescent Slash can feel like it's a waste of energy, so we're both improving its late-game energy efficiency and its overall DPS, which are buffs from 2012 and 2015, respectively.
+E - Crescent Slash
+- Energy Cost: 60 / 60 / 60 / 60 / 60 ⇒ 60 / 55 / 50 / 45 / 40
+- Cooldown: 7 / 6 / 5 / 4 / 3s ⇒ 5 / 4 / 3 / 2 / 1s
+- Ability Power Ratio: 30% ⇒ 40%
+Fiora
+Fiora is doing far too well, so it's nerf time. First up, we're fixing several bugs and implementation mismatches compared to her 3.11 version, which is why you're seeing some low-impact changes here. For her balance, we're pulling in an adjustment from 2014 and reverting a buff from 2012. The change to her ultimate will deal similar damage to a single isolated target but weaken her AoE teamfighting.
+W - Riposte
+- Bugfix: Fixed a bug where the reflected damage could be blocked by enemies in the way.
+R - Blade Waltz
+- Damage: 160 / 330 / 500 (+115% bonus AD) ⇒ 125 / 255 / 385 (+85% bonus AD)
+- Maximum Single Target Damage: 320 / 660 / 1000 (+230% bonus AD) ⇒ 325 / 663 / 1001 (+221% bonus AD)
+- Cooldown: 130 / 120 / 110s ⇒ 150 / 130 / 110s
+- Damage Timing: Starts dealing damage 0.25s later into the animation.
+- Target Prioritization: Now always tries to prioritize unstruck enemies if possible.
+- Maximum Return Range: 1500 ⇒ 2500
+- Bugfix: Fixed a bug where Fiora could be locked out of attacking or moving for 2 seconds if her target immediately became untargetable.
+Galio
+While Fiora landed as pretty much the strongest champion in the game, Galio is arguably the weakest. We're delivering a huge swath of buffs and some bugfixes for his initial state.
+W - Bulwark
+- Bugfix: Fixed a bug where the first heal was receiving the -20% heal reduction.
+E - Righteous Gust
+- Cast Time: 0.4s ⇒ 0.25s
+- Missile Speed: 1200 ⇒ 1300
+- Missile Width: 60 ⇒ 160
+- Missile Range: 1100 ⇒ 1175
+- Bugfix: Fixed a bug where it was dealing 15 more damage than it should have.
+- Bugfix: Fixed a bug where it was applying the wrong VFX on its target.
+Kassadin
+As we've buffed up the bottom end of the mid lane pool, Kassadin has wound up as the actual worst-performing mid laner. Our primary buff is increasing his Riftwalk range. Instead of using his formerly Dominion-only 600 max range, he's regaining his full Summoner's Rift 700 range Riftwalk. We're also shipping adjustments that adhere more closely to his tuning during Worlds 2013.
+Q - Null Sphere
+- Ability Power Ratio: 60% ⇒ 70%
+E - Force Pulse
+- Damage: 60 / 120 / 180 / 240 / 300 (+80% AP) ⇒ 80 / 130 / 180 / 230 / 280 (+70% AP)
+- Slow: 20 / 30 / 40 / 50 / 60% ⇒ 30 / 35 / 40 / 45 / 50%
+R - Riftwalk
+- Range: 600 ⇒ 700
+Malphite
+We've got a few historical-accuracy changes and bugfixes for Malphite this patch. Crit AD Malphite now has sweet AoE damage and he no longer halves Dragon's attack speed. Infinity Edge is calling to you.
+W - Brutal Strikes
+- Splash Damage: Now crits if the main attack does.
+- Activation: No longer interrupts Malphite's attack mid-swing.
+E - Ground Slam
+- Bugfix: Fixed a bug where it could slow Epic Monster attack speed.
+R - Unstoppable Force
+- Bugfix: Fixed a bug where Malphite could get locked out of casting Flash for too long.
+Morgana
+Morgana is one of the strongest mid laners in the game and is a little too good in support as well, so we're pushing in some mid-skewed nerfs by reverting some of her 2010-2012 era buffs and adjustments.
+W - Tormented Soil
+- Mana Cost: 70 / 85 / 100 / 115 / 130 ⇒ 80 / 100 / 120 / 140 / 160
+- Cooldown: 10s ⇒ 12s
+E - Black Shield
+- Shield: 95 / 160 / 225 / 290 / 355 ⇒ 100 / 150 / 200 / 250 / 300
+R - Soul Shackles
+- Cooldown: 120 / 110 / 100s ⇒ 120 / 120 / 120s
+Nidalee
+We're putting in a few more historical-accuracy changes for Nidalee this patch. There won't be a huge power gain here, but it will allow oldschool expert Nidalee players to activate their old combos.
+W - Bushwhack
+- Vision: Now gives 250u of vision for 0.5s when cast.
+- Damage Duration: 4s ⇒ 2.5s. Total damage unchanged.
+R - Aspect of the Cougar
+- Attack Timer: Now resets Nidalee's basic attack timer.
+Poppy
+Poppy re-released fairly balanced but had a few bugs and oversights in her scripts. Both of these changes represent period-accurate power to Season Three and constitute small buffs.
+Q - Devastating Blow
+- Critical Strike: Now crits her total AD ratio if she crits.
+- Spellblade Damage: Now converts all Spellblade damage to magic.
+- Tooltip: Updated to clarify crit damage, damage cap, and the Spellblade interaction.
+Shyvana
+Shyvana isn't doing too hot, so it's time for buffs. We're leading with a revert of some nerfs from 2012, which should help her stay in step with her opponents.
+W - Burnout
+- Maximum Duration Extension: 4 ⇒ 6
+R - Dragon's Descent
+- Bonus Resistances: 10 / 15 / 20 ⇒ 15 / 20 / 25, still doubled during dragon form.
+Twisted Fate
+Twisted Fate is too good in both mid and support, so it's nerf time. As support is the better-performing role, we're lowering his map-wide omnipresence and frontloading the nerfs. These nerfs come in the form of patch 3.7's Destiny cooldown and 1.0.0.75's Gate cooldown, the last time it was ever its own spell. We're also matching his passive's behavior with other global passives: It's disabled while he's dead.
+Passive - Loaded Dice
+- Bonus Gold While Dead: Allies no longer gain bonus gold while Twisted Fate is dead.
+E - Gate
+- Cooldown: 120 / 105 / 90 / 75 / 60s ⇒ 135 / 120 / 105 / 90 / 75s
+R - Destiny
+- Cooldown: 130 / 110 / 90s ⇒ 180 / 150 / 120s
+- Mana Cost: 150 ⇒ 150 / 125 / 100
+Zilean
+Zilean has some small anachronisms in his cast paradigms and ability functionality, which we're fixing this patch.
+Passive - Heightened Learning
+- Bonus Experience While Dead: No longer grants bonus XP while Zilean is dead.
+Q - Time Bomb
+- Cast Visibility: Casting the spell now reveals Zilean if cast from fog of war.
+E - Time Warp
+- Cast Range: 550 edge to edge (around 650 in practical use) ⇒ 700 center to center
+#### Items
+NEW Cloak and Dagger
+- Recipe: Cloak of Agility + Dagger. 1130 total cost.
+- Attack Speed: 20%
+- Critical Strike Chance: 20%
+- Unique Passive: 35% Tenacity, shared with Mercury's Treads, Zephyr, and Moonflair Spellblade.
+NEW Moonflair Spellblade
+- Recipe: Seeker's Armguard + Negatron Cloak. 2300 total cost.
+- Ability Power: 50
+- Armor: 50
+- Magic Resistance: 50
+- Unique Passive: 35% Tenacity, shared with Mercury's Treads, Zephyr, and Cloak and Dagger.
+NEW Zz'Rot Portal
+- Recipe: Chain Vest + Negatron Cloak + Rejuvenation Bead. 2700 total cost.
+- Armor: 50
+- Magic Resistance: 50
+- Health Regeneration: 5 per 5 seconds
+- Active: Place down a void gate for 150 seconds. Voidlings with decaying health periodically spawn and march down the nearest lane, damaging enemies in their path. 150-second cooldown.
+#### Systems
+Council Vote
+Welcome to our second League Classic community poll! This time around, we want your feedback on six specific areas, including which champion's kit we prioritize restoring next. Head over to "The Council" tab in the League client to cast your votes! Voting will be open for seven days and you're free to update your answers while the poll is active. And keep an eye out, as poll results will be published in the next Patch Notes. In case you missed it, we previously posted the results of our inaugural Council vote in the Patch 26.18 Notes, and some of those results are starting to go to live, including the three items you voted to revive in this patch!
+Miscellaneous
+- Added more in-game negative behavior detections.
+- Updated in-game pings to use oldschool art.
+- Updated start-of-champion select visuals to make team and position more apparent.
+- Updated the loading screen to look more classic.
+- Improved visual clarity in The Council voting.
+- Added a new "Recommended" sort in the Runes store, making it easier for new players to identify good early-account runes.
+#### Bugfixes
+- Fixed a bug where Janna's Tailwind could persist on allies for up to 5 seconds after death.
+- Fixed a bug where the Overview, Abilities, and Skins tabs in Classic champion profiles were misaligned and unclickable.
+- Fixed a bug where purchasing Royal Guard Fiora did not grant the associated Classic chroma.
+- Fixed a bug where Release Date sorting did not sort Classic Store runes from newest to oldest or oldest to newest.
+- Fixed a bug where Recommended was missing from the Classic Store Runes sort options.
+- Fixed a bug where Classic homepage images loaded when logging into a non-Classic mode tab.
+- Fixed a bug where the Imperial Classic chroma name was missing in Champion Select for Xin Zhao.
+- Fixed a bug where Runaan's Hurricane Volley could trigger minions' Call for Help when hitting enemy champions near minions.
+- Fixed a bug where Sona's Song of Celerity description incorrectly stated that its effect applied only to champions.
+- Fixed a bug where rapidly pressing Recall granted Guinsoo's Rageblade stacks.
+- Fixed a bug where Sivir's Spell Shield did not block damage from Miss Fortune's Double Up.
+- Fixed a bug where Tristana's Explosive Charge did not trigger its explosion when bonus damage killed a minion.
+- Fixed a bug where Release Date ascending and descending sorting had the same effect in Classic Collection portraits.
+## ARAM: Mayhem
+Hello Mayhemers! In this patch, we're focusing on bugfixes and small quality-of-life improvements. We're continuing to assess Augment offerings so that each Augment you're offered feels like a reasonable and meaningful option for your champion. For balance, High Roller has caught our attention for how powerful it can be when picked up early in the game. We're giving it another nerf to bring down some of that early snowballing potential. See you on the Bridge!
+#### Augments
+High Roller
+- Drop Rate: Further reduced.
+#### Bugfixes
+- Fixed a bug where Clown College used the wrong text color for true damage.
+- Fixed a bug where King Me had debug Augment name shoutouts, including Hellbent, Overloaded, Surge Field, and Spirit Bomb.
+- Fixed a bug where Mad Scientist granted both +30% Attack Damage and Ability Power instead of 30% Adaptive Force.
+- Fixed a bug where Multishot had extra quest step requirements for Nami's and Ezreal's ultimate abilities.
+- Fixed a bug where Yuumi could spam Bilgewater Cannon landing effects when she was attached to a unit.
+- Fixed a bug where Bursting Teeth did not trigger due to a per-target cooldown.
+- Fixed a bug where Bel'Veth's Q did not reset after using her ultimate when she had Ultimate Awakening.
+- Fixed a bug where Item Quest Progress broke when re-adding quest Augment offerings.
+- Fixed a bug where Vel'Koz's W did not get the correct refund with Skilled Sniper.
+- Fixed a bug where removing Upgrade Ravenous resulted in negative Life Steal for all your items.
+## Arena
+We've got something special for this Arena patch. We've created three Guests of Honor, brought over ten Augments from Mayhem, and we've got two brand-new Augments (Death Dealer and Got That Dog In Em) created in collaboration with the champions, VestionOCE and SoyJamiie, from the For The Win Creator Invitational we held in Season 2! For balance, we're tapping down the power level of some of the strongest and most consistent champions while buffing up some who were struggling. We've also targeted some of the strongest and weakest Augments to bring them closer into line so there's a little bit more freedom of choice.
+#### Champions
+#### Aphelios
+Base Stats
+- Health Growth: 102 ⇒ 114
+- Attack Damage Growth: 2.3 ⇒ 3.3
+- Move Speed: 325 ⇒ 330
+#### Bard
+Passive - Traveler's Call
+- Chimes per Upgrade: 4 ⇒ 3
+#### Bel'Veth
+E - Royal Maelstrom
+- On-Hit/Attack Effectiveness: 12 - 24 ⇒ 8 - 16
+R - Endless Banquet
+- Passive Bonus Attack Damage Ratio: 3 ⇒ 1
+#### Dr. Mundo
+E - Blunt Force Trauma
+- Active Minimum-Health Ratio: 5 ⇒ 4
+- Passive Health Ratio: 2 - 3.2 ⇒ 1.5 - 2.7
+#### Elise
+E - Cocoon
+- Cooldown: 12 / 11.5 / 11 / 10.5 / 10s ⇒ 8 / 7.5 / 7 / 6.5 / 6s
+W - Skittering Frenzy
+- Cooldown: 12s ⇒ 10s
+#### Ezreal
+Q - Mystic Shot
+- Refund: 1.5 ⇒ 2.5
+#### Lee Sin
+W - Safeguard
+- Ability Power Ratio: 80% ⇒ 120%
+#### Lillia
+Passive - Dream-Laden Bough
+- Percentage Maximum Health: 4% ⇒ 3%
+#### Locke
+Passive - Silver Stake
+- Minimum Damage: 7.5 - 60 ⇒ 10 - 80
+- Maximum Damage: 15 - 120 ⇒ 20 - 160
+R - Purgatory
+- Percentage per Stack: 0.5 ⇒ 1
+#### Neeko
+Q - Blooming Burst
+- Secondary-Hit Ability Power Ratio: 25% ⇒ 50%
+#### Ornn
+Passive - Living Forge
+- Stat Discount: 100 ⇒ 75
+- Legendary Discount: 200 ⇒ 150
+#### Rammus
+Q - Powerball
+- Cooldown: 11 / 9.5 / 8 / 6.5 / 5s ⇒ 12 / 10.5 / 9 / 7.5 / 6s
+#### Rell
+Passive - Break The Mold
+- Stat Steal: 3 - 15% ⇒ 2 - 10%
+#### Sion
+Passive - Glory in Death
+- Stacks per Round: 133 ⇒ 111
+#### Veigar
+Passive - Phenomenal Evil Power
+- Stacks per Round: 12 ⇒ 10
+E - Event Horizon
+- Cooldown: 23 / 21.75 / 20.5 / 19.25 / 18s ⇒ 24 / 23 / 22 / 21 / 20s
+#### Zed
+Q - Razor Shuriken
+- Bonus Attack Damage Ratio: 110% ⇒ 100%
+W - Living Shadow
+- Cooldown: 18 - 15s ⇒ 20 - 16s
+#### Zeri
+Q - Burst Fire
+- Attack Damage Ratio: 102 - 110% ⇒ 107 - 115%
+E - Spark Surge
+- Refund: 0.75 ⇒ 1
+#### Augments
+NEW Archmage
+- Whenever you cast an ability, refund the cooldown of another, randomly selected ability by 30% of the cast ability's cooldown.
+NEW Crit N Cast
+- Gain Ability Haste equal to 40% of your Critical Strike Chance.
+NEW Death Dealer
+- Replacement: Replaces Flee.
+- Activate on a target champion to enter the Death Realm for 4 / 8 seconds. Entering the Death Realm causes you to become invisible for the first 2 seconds.
+- Cap Stone: At Max Level, killing your target grants your team another revive and delays the slain player's revive by 1 second.
+NEW Got That Dog In Em
+- Every 3 seconds spawn a nearby hot dog. This can be picked up by anyone, causing them to breathe fire.
+- Enemies who pick this up can damage their allies.
+- If you die while breathing fire, you explode, dealing magic damage per stack.
+NEW Hellbent
+Generate a stack of Revivemaxxing for each enemy champion you hit with basic attacks or abilities, lasting for 6 seconds, refreshing on subsequent hits, and stacking up to 10 times. At maximum stacks, you become Hellbent.
+- Hellbent: Upon taking lethal damage, you enter resurrection for 4 seconds, during which you are invulnerable, untargetable, and unable to act. Afterwards, you revive with 35 - 75% (based on level) of your maximum health with a 90-second cooldown. Additionally, you become empowered for the next 15 seconds, granting you 15 - 120 (based on level) bonus Attack Damage or 25 - 200 (based on level) Ability Power (Adaptive), 20% - 40% (based on level) bonus Move Speed while facing toward nearby enemy champions, and 15% - 30% (based on level) Omnivamp for the duration.
+NEW Nature Is Healing
+Upon entering a patch of brush, you are healed for 40 - 300 (based on level) (+15% of your missing health) over 1.5 seconds. This has a 10-second cooldown per brush patch.
+NEW Rite of Ascension
+Scoring a takedown against an enemy champion within 3 seconds of damaging them causes them to leave behind their Essence for 8 seconds. You can basic attack the Essence within 400 units to consume it, causing you to blink to its location after winding up for 1.25 seconds, during which you are untargetable, displacement immune, and unable to act.
+- Upon consumption of the Essence, you gain 100% bonus Move Speed decaying over 2 seconds, heal yourself for 75 - 300 (based on level) (+50% bonus AD) (+25% AP), and reset the cooldowns of your basic abilities. The heal is increased by 0% - 100% (based on your missing health), for a maximum heal of 150 - 600 (based on level) (+100% bonus AD) (+50% AP).
+NEW Shark Bait
+Upon taking fatal damage, you become a Shark Bait, causing you to enter a zombie state for 3.5 seconds, during which your Move Speed is set to a static 400, you gain Ghosting, and enemies within 400 units of you are slowed by 40%.
+- At the end of the duration, a massive shark emerges from beneath you that lets out a powerful chomp in a 400 radius, dealing 120 - 350 (based on level) (+10 / 30% of the target's missing health) magic damage to all enemies within the area and knocking them up for 1 second.
+- While under the zombie state, you are able to move and become invulnerable, untargetable, and immune to crowd control, but you are also rendered unable to declare basic attacks, cast abilities, use summoner spells, and activate items.
+- At Max Level, everyone on your team will turn into a shark on death.
+NEW Sonata
+Alternate between automatically casting a modified version of Sona's Aria of Perseverance and modified Song of Celerity, with the former being cast first on a 7.5-second cooldown.
+- Aria of Perseverance: Heal yourself for 60 (+60% AP) and send out a tone to the most wounded allied champion within 1000 units that heals them for the same amount. Additionally, generate an aura that grants you and tagged allied champions an 80 (+40% AP) shield for 1.5 seconds.
+- Song of Celerity: Gain 30% bonus Move Speed for 7 seconds. If you take damage during this time, the duration ends prematurely once or if 3 seconds have elapsed. Additionally, generate an aura that grants tagged allied champions 20% bonus Move Speed for 3 seconds.
+NEW Surge Field
+Upon casting your ultimate ability, you spawn a surge zone beneath you that has a 300 radius. While you are within the zone, you gain 50 Ability Haste and 40% bonus Move Speed, and your damage dealt to enemy champions fires missiles at them that deal 20% of the triggering damage instance pre-mitigation as bonus magic damage.
+- The missile effect cannot trigger from itself.
+- The zone lasts indefinitely as long as you stay within its radius.
+- If you leave the zone's radius for the first time, it moves to your current location.
+- Exiting the zone a second time causes it to disappear if you do not re-enter the area within 1.25 seconds.
+NEW Titan's Resolve
+Dealing and receiving champion damage grants you 1 stack of Juggernauting for 6 seconds. For every 10 stacks of Juggernauting you gain 25-75 Adaptive Force, 5-10 Armor and Magic Resist, Size, and 8% Tenacity.
+- Rank 1 Stacks Gained: 1
+- Rank 2 Stacks Gained: 2
+NEW Warlock Juicebox
+Gain Omnivamp based on your Ability Power.
+NEW Wee Woo Wee Woo
+Gain up to 50% Move Speed toward nearby allies based on their missing Health. Your healing and shielding are also increased up to 50% based on the target's missing Health.
+Angel of Retribution
+- Health Scaling Ratio: 350 ⇒ 450
+Chroma Flux
+- Rarity: Prismatic ⇒ Gold
+Giant Slayer
+- Rank 1 Damage Bonus: 10 - 30 ⇒ 5 - 25
+- Rank 2 Damage Bonus: 15 - 35 ⇒ 10 - 30
+- Rank 3 Damage Bonus: 20 - 40 ⇒ 15 - 35
+Protein Shake
+- Base Health Scaling: 15 ⇒ 25
+Scavenger
+- Gold: 500 ⇒ 1000
+Spellcraft
+- Cooldown: 15 seconds ⇒ 10 seconds
+- Base Damage: 100 ⇒ 150
+#### Systems
+Bonus Energy Regen Based on Missing Health
+- Maximum Bonus Energy Regeneration: Up to 100% ⇒ Up to 400%
+#### Guests of Honor
+NEW Ivern
+- When a team loses a round, spawn a brush at each of their locations. This brush lasts the rest of the game.
+NEW Senna
+- Opens up 3 portals to the Death Realm. Anyone can enter the portal to go to the Death Realm. While in the Death Realm, you can go through any of the portals to return to the living realm.
+NEW Thresh
+- While downed, throw a lantern to your allies every few (8) seconds. This grants allies near the lantern a shield. Anyone can click the lantern to be pulled to the downed player.
+## Bugfixes & QoL Changes
+- Fixed a bug where Renata's R would not amp damage caused by Berserk targets.
+- Updated the Practice Tool Stack Item cheat to include: Dark Seal, Mejai's, Heartsteel, Gluttonous Greaves, and Force of Nature.
+- Fixed a bug where Taliyah's W terrain was smaller than the hitbox.
+- Fixed a bug where Yone's R warning VFX was not visible in very specific circumstances.
+- Fixed a bug where Yunara's auto resets would not extend Hail of Blades appropriately.
+- Fixed a bug where Renekton would not gain 20 fury from his ult when it was cast immediately after W.
+- Fixed a bug where Nunu & Willump could unlock his camera during W.
+- Fixed a bug where clones would not receive Homeguards after running back to the fountain
+- Fixed a bug where Target Champions Only could be toggled on unexpectedly
+- Fixed a bug where Camille's W would count as two hits when triggering bone plating.
+- Fixed a bug where Camille's Passive would sometimes not proc Shield Bash.
+- Fixed a bug where Aatrox Q sweetspots use crit text instead of enhanced damage text.
+## Upcoming Skins & Chromas
+The following skins will be released in this patch:
+#### Coven Janna
+#### Coven Mel
+#### Old God Anivia
+#### Old God Urgot
+The following chromas will be released this patch:
+#### Coven Ahri
+#### Coven Ashe
+#### Coven Janna
+#### Coven Mel
+#### Coven Morgana
+#### Old God Anivia
+#### Old God Urgot
+## Related Articles
+- Game Updates2026-12-08T19:00:00.000ZLeague of Legends Patch 26.24 NotesWelcome to the last patch of 2026!
+- Game Updates2026-11-17T19:00:00.000ZLeague of Legends Patch 26.23 NotesWinter map returns, balance updates galore, and a little musical Mayhem.
+- Game Updates2026-11-09T17:00:00.000ZUnleash Your Ravenous FlockSwain, Volibear, and Elise are now available in League Classic.
+- Game Updates2026-11-03T19:00:00.000ZLeague of Legends Patch 26.22 NotesPatch 26.22 is at the top of the charts. K/DA is starting fires, Mel got a midscope, and plenty of changes are in for SR, Mayhem, and Classic.
+- Game Updates2026-10-06T18:00:00.000ZLeague of Legends Patch 26.20 NotesBee woo woop - the Worlds patch is here! Plenty of pro tuning, more champs return to Classic, and HEARTSTEEL are living their lives.
+- Game Updates2026-09-22T18:00:00.000ZLeague of Legends Patch 26.19 NotesWorlds is right around the corner, more “new” champs join Classic, and Arena’s got fresh Augments!
+- Game Updates2026-09-09T18:00:00.000ZLeague of Legends Patch 26.18 NotesEverything is where it belongs: Caps is in the Hall of Legends, Demacians are back in Classic, and ARAM Mayhem augments are on the right champions!
+- Game Updates2026-08-25T18:00:00.000ZLeague of Legends Patch 26.17 NotesArenas, Bridges, Summoner’s Rifts new and old… change comes for us all.
+- Game Updates2026-08-11T18:00:00.000ZLeague of Legends Patch 26.16 NotesChampion and system updates, the ninjas have come to Classic, and more!

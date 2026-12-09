@@ -1,0 +1,47 @@
+https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-9-notes/ published 2026-04-28T18:00:00.000Z
+## Mid-Patch Updates   [filtered: ARAM/Mayhem lines + their headings only]
+
+## ARAM
+#### Items
+Hubris
+- Attack Damage: 60 ⇒ 55
+- Ability Haste: 15 ⇒ 10
+
+## ARAM: Mayhem
+We have a few small adjustments for Mayhem focused on time-based abilities for Bard and Ornn, Health Relic improvements, and a few balance tweaks for some Augments.
+#### Champions
+Bard
+- Caretaker's Shrine W Move Speed: 20 / 22.5 / 25 / 27.5 / 30% (+ 6% per 100 AP) ⇒ 25 / 27.5 / 30 / 32.5 / 35% (+ 7.5% per 100 AP)
+- Caretaker's Shrine W Ammo Cooldown: 10 ⇒ 8
+Ornn
+- Living Forge P Cooldown: 120 seconds ⇒ 90 - 10 seconds (based on level)
+#### Systems
+Health Relic
+- [UNCHANGED] 8% Missing Health / Mana on Pickup
+- AOE Effect - Missing Health and Mana: 16% ⇒ 22%
+#### Augments
+Upgrade Sword of Blossoming Dawn
+- [REMOVED] Basic attacks against champions now deal 50% damage
+Prom Queen
+- Cooldown: 25 seconds ⇒ 35 seconds
+Grandma's Chili Oil
+- Base Damage per second:100 ⇒ 150
+- Bonus Damage per burn source: 60 ⇒ 50
+- Base Heal per second: 60 - 150 (based on level) ⇒ 30 - 75 (based on level)
+- Bonus heal per burn source: 50 ⇒ 25
+#### Bugfixes
+- Fixed a bug where Lightning Strikes granted 20% bonus attack speed instead of 20% total attack speed in Mayhem.
+- Fixed a bug where Kaenic Rookern and Opportunity did not benefit from Item Haste.
+- Fixed a bug where Azir's mana costs appeared doubled with Overflow but were not actually increased in Mayhem ARAM.
+- Fixed a bug where Ekko stayed invisible after using Clown College followed by E in Mayhem ARAM.
+- Fixed a bug champions with recasts were charged for their recast spell with the Augment Overflow.
+- Fixed a bug where selecting Buff Buddies before Ocean Soul caused Red Brambleback to become ineffective in Mayhem ARAM.
+- Fixed a bug where Taliyah T-posed after dying to Empowered by the Faithful's execution in Mayhem ARAM.
+- Fixed a bug where some champions could not trigger the Marksmage effect with empowered attacks in Mayhem ARAM.
+- Fixed a bug where Vel'Koz's Q mana cost was not doubled after selecting Overflow in Hextech Mayhem ARAM.
+- Fixed a bug where Shaco's clone did not display a health bar or model at high Shrink Engine stacks in Mayhem ARAM.
+- Fixed a bug where Empowered by the Faithful effect was lost if revived by Zilean's R in Mayhem ARAM.
+- Fixed a bug where Droppybara's actual damage range exceeded its indicator range.
+- Fixed a bug where Xayah and Aphelios could continuously trigger ReEnergize without cooldown in Mayhem ARAM.
+- Fixed a bug where selecting Hextech Biggest Snowball Ever followed by Hextech Pinball caused Pinball to lose its true damage in Mayhem.
+- Fixed a bug where Neeko displayed Draw Your Sword VFX while disguised as a non-champion.

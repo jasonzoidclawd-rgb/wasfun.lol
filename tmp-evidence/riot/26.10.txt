@@ -1,0 +1,57 @@
+https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-10-notes/ published 2026-05-12T18:00:00.000Z
+## ARAM
+#### Champions
+Viktor
+- Damage Dealt: 95% ⇒ 100%
+- Damage Taken: 105% ⇒ 100%
+- Passive Stacks per Kill
+- Champion: 20 ⇒ 8
+- Cannon 10 ⇒ 5
+- NEW In ARAM maps, Viktor gains 1 stack every 5 seconds.
+#### System Changes
+Bilgewater Cannon QoL
+- Movement lockout from not taking the canon: 2s ⇒ 0.5s
+- Movement lockout from landing after taking the canon: removed
+
+## ARAM: Mayhem
+Hello ARAMers! In this patch, we’re focusing on quality-of-life improvements for both augments and maps. For augments, Upgrade Zhonya’s now grants a bit more movement speed, helping you reposition more fluidly in fights. We’ve also smoothed out usability for Fan the Hammer, Big Brain, and Outlaw’s Grit, making them more intuitive and reliable to use. On the map side, Bilgewater Cannons will now have a much shorter delay if you accidentally dismount early, and we’ve removed the brief immobility on landing to keep movement feeling responsive. On Howling Abyss, we fixed an issue where Qiyana could not access her Earth element. Our lovely friend Viktor is also getting a small update in ARAM and Mayhem. He now gains stacks over time, with reduced reliance on minion and champion takedowns. This should give him a smoother and more consistent power progression throughout the game. See you on the Bridge!
+#### Augments
+Big Brain
+- NEW Refresh on Respawn or every 70 seconds
+Fan the Hammer
+- No longer triggers on minions
+Outlaw's Grit NEW Stacks now reset based on a 15s duration instead of a fixed timer
+- Stacks show up on buff bar
+Upgrade Zhonya's
+- NEW Grants 50% Bonus MS during Stasis
+#### Champions
+Viktor
+- Damage Dealt: 95% ⇒ 100%
+- Damage Taken: 105% ⇒ 100%
+- Passive Stacks per Kill
+- Champion: 20 ⇒ 8
+- Cannon 10 ⇒ 5
+- NEW In ARAM maps, Viktor gains 1 stack every 5 seconds.
+#### System Changes
+Bilgewater Cannon QoL
+- Movement lockout from not taking the canon: 2s ⇒ 0.5s
+- Movement lockout from landing after taking the canon: removed
+#### ARAM: Mayhem Bugfixes
+- Fixed a bug where Dropkick could permanently reveal an enemy killed by it under specific circumstances.
+- Fixed a bug where Qiyana would be given water when using W on walls.
+- Fixed a bug where using Bilgewater’s Cannon would trigger health relics when flying over them.
+- Fixed a bug where killing a unit with Snowball would sometimes not trigger Upgrade: Snowball’s effect.
+- Fixed a bug where Azir’s soldiers did not trigger Marksmage.
+- Fixed a bug where Outlaw’s Grit would be granted stacks by each map’s unique transportation.
+- Fixed a bug where Gangplank would gain multiplicative amounts of Damage reduction or increase when chaining barrels.
+- Fixed a bug where Snowball benefited from Item Damage increases.
+- Fixed a bug where Clones of a champion with Slow and Steady did not have their Attack Speed limited.
+- Fixed a bug where Bounce of the Poro King went through spellshields.
+- Fixed a bug where taking certain snowball augments would reset your non-snowball summoner spell’s cooldown.
+- Fixed a bug where Laser Heal would erroneously reset cooldowns of spells that should have stayed sealed, such as Riven R or Rumble while Overheated.
+- Fixed a bug where Ultimate Awakening would erroneously reset cooldowns of spells that should have stayed sealed.
+- Fixed a bug where Dropkick dealt bonus damage to ALL units below the execute threshold, not just champions.
+- Fixed a bug where Briar could get snowball permanently disabled when using at the same time as her R.
+- Fixed a bug with various augments where resetting cooldowns of Ammo spells would grant you 1 more charge than the maximum allowed of charges.
+- Fixed a bug where Neeko would apply Mad Scientist’s size change to her clone twice.
+- Fixed a bug where Tank Engine incorrectly displayed its granted health in the tooltip.

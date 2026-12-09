@@ -1,0 +1,58 @@
+https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-5-notes/ published 2026-03-03T19:00:00.000Z
+## ARAM: Mayhem
+Hello Mayhem enjoyers! In this patch, we’re focusing on tank experience improvements and a few quality-of-life updates. Over the past few patches, we’ve seen some overall power inflation, and tanks have been finding it harder to truly hold the frontline. To address this, we’re systematically buffing tank-oriented Augments, including both health-focused and durability-focused options. Our goal is to help tanks feel sturdier and more reliable in their role. We’ll continue monitoring their performance and plan to follow up with more targeted adjustments in future patches if needed. We’ve reworked Wee Woo Wee Woo to better deliver on the “true ambulance” fantasy. It now gives you stronger burst-healing potential to save your allies in critical moments. To give support players even more options, we’re also introducing an Upgraded Sword of Blossoming Dawn Augment, which alters your healing pattern and opens up new ways to sustain your team. We’ve noticed that players often don’t have enough time to fully enjoy their power once they’ve completed their builds and Augments. To address this, we’re adjusting Nexus and Nexus turret health. These changes aim to: Provide more comeback opportunities for the losing team. Give the winning team a bit more time to show off their full power spike. And avoid games ending too abruptly while still preventing stalled-out hostage scenarios. We’ll continue monitoring other systems to ensure late-game pacing remains satisfying. Hope you enjoy the updates, and see you on the Bridge!
+#### Augments and Set Changes
+- Gold per tick: 10 ⇒ 12
+- Damage scaling off max HP: 1.5% ⇒ 2%
+- Max Health Gain: 1250 ⇒ 1500
+- Heal amount from immobilizing / grounding enemy: 10-150 (+ 1.5% Max HP) ⇒ 30-250 (+ 1.5% Max HP)
+- Base regen: 8 Health / sec ⇒ 10 Health / sec
+- Low HP regen: 16 Health / sec ⇒ 20 Health / sec
+- Shield: 100-300 + 4%HP ⇒ 150-450 + 4%HP
+- MR / armor gained per immobilizing / grounding enemy: 8 ⇒ 10
+- Aftershock and Glacial CD: 15s ⇒ 20s
+- Post-taunt damage mitigation: 40% ⇒ 50%
+- Execute threshold AD scaling: .03% ⇒ .035%
+- Cooldown: 75s ⇒ 45s
+- Invulnerability duration: 1s ⇒ 1.5s
+- Move speed increase: 25% ⇒ 40%
+- Damage reduction: 85% ⇒ 70%
+- Damage: 100-300 + 5% Bonus HP + 100% Bonus AD + 50% Bonus AP ⇒ 100-700
+- Damage: 75-350 + 450% Lethality + 450% Magic Pen ⇒ 100-450 + 550% Lethality + 550% Magic Pen
+- Width: 210 ⇒ 250
+- Removed CD reset on death
+- Damage: 11 - 40+7% bonus AD + 10% AP ⇒ 20 - 100 per missile
+- Gain 100% Attack Speed
+- When you have Sword of Blossoming Dawn, your attacks against champions deal 50% damage but increase Sword of Blossoming Dawn’s healing by 250%
+- Set Bonus: Gain Bonus effects towards allies below 50% health
+- (2) Gain 50% Movement Speed
+- (3) Your next heal or shield restores 12% of the target’s missing health (10 seconds cooldown)
+#### Systems
+- REMOVED: Removed Augment Set icons from player HUD
+- Nexus base HP: 5500 ⇒ 3000
+- Nexus Tower base HP: 1800 ⇒ 3000
+#### Items
+- Garlic: Moonstone’s chain healing will not select targets with Vampirism
+- Silver: Diadem’s healing missile will not select targets with Vampirism
+#### Bugfixes
+- Fixed a bug where Divine Intervention had no cooldown.
+- Fixed a bug where Grandma’s Chili Oil buff/debuff was missing icons and tooltips.
+- Fixed a bug where Grandma’s Chili Oil pool effects stopped being applied when multiple players were standing in it.
+- Fixed a bug where Inferno Conduit’s damage did not trigger Grandma’s Chili Oil.
+- Fixed a bug so that Void Immolation counts as 2 burn sources for Grandma’s Chili Oil.
+- Fixed a bug where Zilean could infinitely proc Ultimate Revolution by self-casting Chronoshift (R) after reviving.
+- Fixed a bug where Empowered by the Faithful had debug buffs on allies.
+- Fixed a bug where Empowered by the Faithful’s shockwave could cause champions to become invisible.
+- Fixed a bug where champions could be knocked back further than intended when combining Inferno Triggered and Poro Blaster.
+- Fixed a bug where the Sonata gained cooldown reduction from Ability Haste despite being at the Set 2 bonus for Fully Automated.
+- Fixed a bug where The Butcher’s Bridge cannon did not show its range indicator on the minimap.
+- Fixed a bug where The Golden Spatula could be lost if you had full items and completed the mission after selecting Quest: Urf’s Champion and using Poro-Snax.
+- Fixed a bug where Poro King removed Cho’Gath ult stacks or Sion W stacks.
+- Fixed a bug where Upgrade Immolate did not work with Void Immolation.
+- Fixed a bug where Red Envelope did not grant Attack Damage.
+- Fixed a bug where Droppybara and Poro King worked on Aurora’s and Zaahen’s passives. Aurora’s and Zaahen’s passives will no longer be procced by augment damage.
+- Fixed a bug where Upgrade Sheen did not heal on proc.
+- Fixed a bug where using a Stat Anvil Voucher before the first augment offering caused the augment offering to break.
+- Fixed a bug where Upgrade Thornmail's effect exists if you don't have the items.
+- Fixed a bug where Upgrade Thornmail's Shield can be proc by minions.
+- Fixed a bug where taking Pinball Snowball broke Hexgate’s repositioning function.

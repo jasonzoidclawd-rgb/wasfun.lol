@@ -1,0 +1,1334 @@
+[[File:ARAM Mayhem Journey to Stardom Promo.jpg|right|400px|thumb|Set 3: Journey to Stardom Promotional art. From left to right: {{csl|K'Sante|HEARTSTEEL Live My Life}}, {{csl|Akali|True Damage Know My Name}}, {{csl|Evelynn|KDA FIRESTARTER}}, and {{csl|Mordekaiser|Pentakill}}.]]
+'''ARAM: Mayhem''' (also ARAMM or AARAM, and referred to as just '''Mayhem''') is a [[Featured Game Mode]] in {{tip|League of Legends}} and an altered version of the regular [[ARAM]] mode. Its queue was released alongside the launch of [[Trials of Twilight|Trials of Twilight: Act II]] on October 22nd, 2025 and was originally supposed to remain available until the end of the [[2025 Annual Cycle]], however, overwhelmingly positive feedback resulted in an extension of the mode's run.
+
+The most prominent feature of '''ARAM: Mayhem''' is the addition of a multitude of ''[[#Augments|augments]]'', unique power-ups that greatly enhance champions' capabilities.
+
+Riot Games' For the Win platform has launched a challenge for Set 3: Journey to Stardom in all regions from October 22nd to 13th November, 2026, granting a variety of in-game rewards including band skins for {{univ|True Damage}}, {{univ|KDA}} and {{univ|HEARTSTEEL}}. The challenge also hosts a fanart and content creation competition that may be showcased in Riot art projects.<ref>Riot Games: For the Win — [https://ftw.riotgames.com/en-us/league-of-legends/challenges/battle-of-the-bands Battle of the Bands Challenge]</ref>
+
+== Overview ==
+* {{sbc|Draft type:}} [[All random]], blind, no bans
+* {{sbc|Maps:}} [[Howling Abyss]], [[Butcher's Bridge]], [[Koeshin's Crossing]]
+* {{sbc|Mode:}} {{tip|Classic}}
+
+== Champion Select ==
+:''See [[ARAM#Champion_Select]] for all details.''
+Champion select functions the same as regular ARAM, with some slight tweaks to the loadout.
+
+=== Loadout ===
+;Runes
+* [[Rune]]s are entirely disabled. Some Keystone runes are accessible through ''[[#Augments|Augments]]'' but may have small differences from their default ({{tip|Summoner's Rift}}) versions.
+
+;Summoner spells
+* {{si|Exhaust}} has been disabled.
+
+== Gameplay ==
+:''See [[ARAM#Gameplay]] for all details.''
+All regular ARAM rules also apply to ARAM: Mayhem.
+
+=== Augments ===
+<big>'''''For the list of all augments, see [[ARAM: Mayhem/Augments]].'''''</big>
+
+Players can equip a number of [[File:Arena Augment selection.png|25px|link=]] '''augments''' which grant stat or effect enhancements, or new abilities altogether. Augments have different quality tiers, or rarities (from lowest to highest): ''Silver'', ''Gold'', and ''Prismatic''. ''Silver'' augments are the least potent, ''Gold'' augments are moderately powerful, and ''Prismatic'' augments are the rarest and grant extraordinary effects.
+
+There are 5 '''augment''' slots in the player's equipped augments HUD. Four of them are always filled from the initial selection screen and the ones granted from reaching the level breakpoints. The extra slot may be filled by a select few special '''augments'''.
+
+==== Selection screens & rerolling ====
+[[File:ARAM Mayhem augment selection screen.png|thumb|400px|Augment selection screen]]
+'''Augments''' are offered via selection screens that are unlocked upon reaching certain levels: the first selection screen ensues at the start of the game (level 3) when spawning in, and the others upon achieving at least level 7, 11, and 15, respectively for each one. A selection screen contains three offerings of augments, one of which can be selected (default: {{LMB}} MB1/left-click) by the player to receive its augment and close the screen. Every player is offered the same tier of augments in each selection screen; the tier itself is random each time. Augments are offered only once; once an augment appears in a selection screen, it is not offered again in future ones. The first and second selection screens cannot both offer ''Silver''-tier augments in a given game.
+
+An augment offering can be [[File:Arena Reward Reroll.png|24px|Reroll icon]] ''rerolled'' once at most to receive a different augment of the same tier, for a total of six possible augment choices in a given selection screen. The reroll can be used by clicking the button under the respective offering slot. The ''Command Line'' headliner converts rerolls into ''Hacked Rerolls'', a special type of reroll that upgrades an offering to an augment offering one tier higher. Using a ''Hacked Reroll'' causes the rerolls for the other two offerings to revert to normal rerolls.
+
+Selection screens will only appear if the [[shop]] is enabled, which is the case for when the player is [[death|dead]] or their champion is within shopping range at the [[spawn]] platform after they respawn. When meeting the level requirement for a selection screen while the shop is disabled, the player will receive the selection as soon as the shop is enabled for them. If the level requirement for multiple selections are met, the player will be offered multiple augment selections, one after another and in order. The player can temporarily hide the selection screen by clicking a blue button located below the selection HUD, but they will become unable to use the shop.
+
+=== Headliners ===
+[[File:ARAM Mayhem Headliner stage.png|325px|right|thumb|Headliner stage]]
+At the start of each game, a Headliner band will take the stage to feature their performance. Each Headliner will apply a unique twist to the match or grant special rewards to champions when completing an objective:
+
+{| class="article-table"
+! style="width: 150px;" | Headliner
+! style="width: 700px;" | <center>Objective/Effect<center>
+|-
+|style="text-align:center;"| [[File:Bit Rush Headliner mayhem logo.png|125px|link=]]<br>{{sbc|Bit Rush}}
+|Champion {{tip|takedown|takedowns}} have a small chance of granting you a [[File:Bit Rush Headliner token icon.png|26px|link=]] ''Token'', up to 4. While you are dead and have 4 [[File:Bit Rush Headliner token icon.png|26px|link=]] ''Tokens'', both of your summoner spell slots are replaced with [[File:Bit Rush Headliner Revive summoner spell icon.png|20px|link=]] '''Revive'''.<br><br>[[File:Bit Rush Headliner Revive summoner spell icon.png|20px|link=]] {{sbc|Revive:}} Redeem 4 [[File:Bit Rush Headliner token icon.png|26px|link=]] ''Tokens'' to revive yourself at your team's [[spawn]]. Additionally, upon respawning, you gain {{sti|{{as|125% '''bonus''' movement speed}}}} that decays over 10 seconds.
+|-
+|style="text-align:center;"| [[File:Cafe Cuties Logo.png|85px|link=]]<br>{{sbc|Cafe Cuties}}
+|Transforms [[health relic]]s into large cups of tea, improving their effects:
+* Area of effect light beam {{tip|heals}} for an additional {{as|20% '''missing''' health}}.
+** Total heal is {{as|42% '''missing''' health}}.
+* Champions hit by the beam of light gain {{sti|{{as|25% '''bonus''' movement speed}}}} that decays over 6 seconds.
+Additionally, a health relic is added to each team's base, located between the two Nexus turrets.
+<br><br>This Headliner replaces the in-game background music with the background music with the following songs:
+* Café Cuties (Magic n' Mayhem)
+* Dance with the Bunnies (Magic n' Mayhem)
+{{Hidden
+|content=
+* {{sm2|ARAM Mayhem Cafe Cuties Ceremony.ogg}} ''Ceremony''
+* {{sm2|ARAM Mayhem Cafe Cuties Augment Pick.ogg}} ''Augment Pick 1''{{tt|*|Also used to get a head start before the midgame phase}}
+* {{sm2|ARAM Mayhem Cafe Cuties Ceremony.ogg}} ''Augment Pick 2''
+* {{sm2|ARAM Mayhem Cafe Cuties Structure Takedown 1.ogg}} ''Structure Takedown 1''
+* {{sm2|ARAM Mayhem Cafe Cuties Structure Takedown 2.ogg}} ''Structure Takedown 2''
+* {{sm2|ARAM Mayhem Cafe Cuties Structure Team Ace.ogg}} ''Team Ace''
+* {{sm2|ARAM Mayhem Cafe Cuties Structure Enemy Ace.ogg}} ''Enemy Ace''
+* {{sm2|ARAM Mayhem Cafe Cuties Early 1.ogg}} ''Early Game 1''
+* {{sm2|ARAM Mayhem Cafe Cuties Early 2.ogg}} ''Early Game 2''
+* {{sm2|ARAM Mayhem Cafe Cuties Mid 1.ogg}} ''Mid Game 1''
+* {{sm2|ARAM Mayhem Cafe Cuties Mid 2.ogg}} ''Mid Game 2''
+* {{sm2|ARAM Mayhem Cafe Cuties Victory.ogg}} ''Victory''
+* {{sm2|ARAM Mayhem Cafe Cuties Defeat.ogg}} ''Defeat''
+}}
+|-
+|style="text-align:center;"| [[File:Command Line PROJECT Logo.png|85px|link=]]<br>{{sbc|Command Line}}
+|Augment selections can now only offer Silver- or Gold- tier augments, and rerolls are turned into ''Hacked Rerolls''. This special type of reroll can be used to upgrade an offering into an augment offering one tier higher. Silver-tier offerings are upgraded into Gold-tier ones, and Gold-tier offerings are upgraded into Prismatic-tier ones. Using a ''Hacked Reroll'' causes the rerolls for the other two offerings to revert to normal rerolls.<br><br>This Headliner replaces the in-game background music with the following songs:
+* PsyØps Music Theme
+* PROJECT (2021)
+* PROJECT: Hunters
+* PROJECT: Overcharge - Map Suite
+{{Hidden
+|content=
+* {{sm2|ARAM Mayhem Command Line Ceremony.ogg}} ''Ceremony''
+* {{sm2|ARAM Mayhem Command Line Augment Pick 1.ogg}} ''Augment Pick 1''
+* {{sm2|ARAM Mayhem Command Line Augment Pick 2.ogg}} ''Augment Pick 2''
+* {{sm2|ARAM Mayhem Command Line Structure Takedown.ogg}} ''Structure Takedown 1''
+* {{sm2|ARAM Mayhem Command Line Victory.ogg}} ''Structure Takedown 2''
+* {{sm2|ARAM Mayhem Command Line Team Ace.ogg}} ''Team Ace''
+* {{sm2|ARAM Mayhem Command Line Enemy Ace.ogg}} ''Enemy Ace''
+* {{sm2|ARAM Mayhem Command Line Early.ogg}} ''Early Game''
+* {{sm2|ARAM Mayhem Command Line Mid 1.ogg}} ''Mid Game 1''
+* {{sm2|ARAM Mayhem Command Line Mid 2.ogg}} ''Mid Game 2''
+* {{sm2|ARAM Mayhem Command Line Victory.ogg}} ''Victory''
+* {{sm2|ARAM Mayhem Command Line Enemy Ace.ogg}} ''Defeat''
+}}
+|-
+|style="text-align:center;"| [[File:Debonair Headliner mayhem logo.png|125px|link=]]<br>{{sbc|Debonair Zed}}
+|Augment offerings additionally grant {{g|gold}} and a number of {{ii|Cappa Juice|hats}}, with the gold amounts being either {{g|200}}, {{as|350|gold}}, {{as|500|gold}}, or {{as|700|gold}}, set randomly for each offering. 
+|-
+|style="text-align:center;"| [[File:HEARTSTEEL Logo 03.png|85px|link=]]<br>{{sbc|HEARTSTEEL}}
+|Members of the HEARTSTEEL band will place their stickers on some of the augment card offerings in selection screens. Picking an augment with a sticker grants a bonus:<br><div>
+<div style="display: flex; align-items: center; gap: 8px;">
+<div style="width: 125px; flex-shrink: 0; text-align: center;">[[File:Heartsteel Aphelios mayhem augment card decoration.png|125px|link=]]<br>[[File:Heartsteel Aphelios mayhem augment card sticker.png|80px|link=]]</div>
+<div>'''{{csl|Aphelios|HEARTSTEEL Live My Life|Aphelios:}}''' Gain 2 {{ii|Stat Bonus (ARAM: Mayhem)|Stat Anvils}}.</div>
+</div>
+<div style="display: flex; align-items: center; gap: 8px;">
+<div style="width: 125px; flex-shrink: 0; text-align: center;">[[File:Heartsteel Ezreal mayhem augment card decoration.png|130px|link=]]<br>[[File:Heartsteel Ezreal mayhem augment card sticker.png|80px|link=]]</div>
+<div>'''{{csl|Ezreal|HEARTSTEEL Live My Life|Ezreal:}}''' Gain {{pp|4 to 72}} {{sti|{{as|'''bonus''' attack damage}}}} and {{sti|{{as|ability power}}}}.</div>
+</div>
+<div style="display: flex; align-items: center; gap: 8px;">
+<div style="width: 125px; flex-shrink: 0; text-align: center;">[[File:Heartsteel Kayn mayhem augment card decoration.png|130px|link=]]<br>[[File:Heartsteel Kayn mayhem augment card sticker.png|80px|link=]]</div>
+<div>'''{{csl|Kayn|HEARTSTEEL Live My Life|Kayn:}}''' Gain {{sti|{{as|5% omnivamp}}}}.</div>
+</div>
+<div style="display: flex; align-items: center; gap: 8px;">
+<div style="width: 125px; flex-shrink: 0; text-align: center;">[[File:Heartsteel K'Sante mayhem augment card decoration.png|130px|link=]]<br>[[File:Heartsteel K'Sante mayhem augment card sticker.png|80px|link=]]</div>
+<div>'''{{csl|K'Sante|HEARTSTEEL Live My Life|K'Sante:}}''' Gain +1 [[Experience (champion)|Level]] and increase the level cap by 1 (from 18 to 19).</div>
+</div>
+<div style="display: flex; align-items: center; gap: 8px;">
+<div style="width: 125px; flex-shrink: 0; text-align: center;">[[File:Heartsteel Sett mayhem augment card decoration.png|130px|link=]]<br>[[File:Heartsteel Sett mayhem augment card sticker.png|80px|link=]]</div>
+<div>'''{{csl|Sett|Prestige HEARTSTEEL Live My Life|Sett:}}''' Gain {{sti|{{as|{{pp|30 to 540}} '''bonus''' health}}}}.</div>
+</div>
+<div style="display: flex; align-items: center; gap: 8px;">
+<div style="width: 125px; flex-shrink: 0; text-align: center;">[[File:Heartsteel Yone mayhem augment card decoration.png|130px|link=]]<br>[[File:Heartsteel Yone mayhem augment card sticker.png|80px|link=]]</div>
+<div>'''{{csl|Yone|HEARTSTEEL Live My Life|Yone:}}''' Gain {{sti|{{as|40% '''bonus''' attack speed}}}} and {{sti|{{as|20 ability haste}}}}.</div>
+</div>
+</div>
+This Headliner replaces the in-game background music with the instrumental versions of the following songs:
+* Doing Too Much (Remix Rumble)
+* Live My Life
+* No Chill (Remix Rumble)
+* PARANOIA
+{{Hidden
+|content=
+* {{sm2|ARAM Mayhem HEARTSTEEL Ceremony.ogg}} ''Ceremony''
+* {{sm2|ARAM Mayhem HEARTSTEEL Augment Pick 1.ogg}} ''Augment Pick 1''
+* {{sm2|ARAM Mayhem HEARTSTEEL Augment Pick 2.ogg}} ''Augment Pick 2''
+* {{sm2|ARAM Mayhem HEARTSTEEL Augment Pick 3.ogg}} ''Augment Pick 3''
+* {{sm2|ARAM Mayhem HEARTSTEEL Structure Takedown 1.ogg}} ''Structure Takedown 1''
+* {{sm2|ARAM Mayhem HEARTSTEEL Structure Takedown 2.ogg}} ''Structure Takedown 2''
+* {{sm2|ARAM Mayhem HEARTSTEEL Team Ace.ogg}} ''Team Ace''
+* {{sm2|ARAM Mayhem HEARTSTEEL Enemy Ace.ogg}} ''Enemy Ace''
+* {{sm2|ARAM Mayhem HEARTSTEEL Early 1.ogg}} ''Early Game 1''
+* {{sm2|ARAM Mayhem HEARTSTEEL Early 2.ogg}} ''Early Game 2''
+* {{sm2|ARAM Mayhem HEARTSTEEL Mid 1.ogg}} ''Mid Game 1''
+* {{sm2|ARAM Mayhem HEARTSTEEL Mid 2.ogg}} ''Mid Game 2''
+* {{sm2|ARAM Mayhem HEARTSTEEL Structure Takedown 2.ogg}} ''Victory''
+* {{sm2|ARAM Mayhem HEARTSTEEL Enemy Ace.ogg}} ''Defeat''
+}}
+|-
+|style="text-align:center;"| [[File:KDA Firestarter logo.png|175px|link=]]<br>{{sbc|K/DA}}
+|Every 12 seconds, a different member of the K/DA group throws their ''Photocard'' onto the battlefield, which lands after 3 seconds and remains on the ground. Champions can collect ''Photocards'' by walking over them. When a champion collects the ''Photocards'' of all 4 K/DA members, they complete their collection and are rewarded with an augment selection screen (the next time they die), granting them an additional augment. The tier of the offerings in the selection screen is random. Champions cannot collect a ''Photocard'' they already own. This effect activates after 30 seconds of game time.<br>
+<gallery mode="packed" navigation=true widths="150" heights="100" align="center">
+KDA Firestarter Ahri mayhem photocard.png|<center>'''{{csl|Ahri|KDA FIRESTARTER|Ahri}}''' Photocard</center>
+KDA Firestarter Akali mayhem photocard.png|<center>'''{{csl|Akali|KDA FIRESTARTER Ignition|Akali}}''' Photocard</center>
+KDA Firestarter Evelynn mayhem photocard.png|<center>'''{{csl|Evelynn|KDA FIRESTARTER|Evelynn}}''' Photocard</center>
+KDA Firestarter Kai'Sa mayhem photocard.png|<center>'''{{csl|Kai'Sa|KDA FIRESTARTER|Kai'Sa}}''' Photocard</center>
+</gallery>
+{{#tag:tabber|
+Current=
+This Headliner replaces the in-game background music with the instrumental versions of the following songs:
+* FIRESTARTER
+* GIRLS
+* NEVER GOING BACK
+* WATCH ME
+{{Hidden
+|content=
+* {{sm2|ARAM Mayhem KDA2 Ceremony.ogg}} ''Ceremony''
+* {{sm2|ARAM Mayhem KDA2 Augment Pick 1.ogg}} ''Augment Pick 1''
+* {{sm2|ARAM Mayhem KDA2 Augment Pick 2.ogg}} ''Augment Pick 2''
+* {{sm2|ARAM Mayhem KDA2 Structure Takedown 1.ogg}} ''Structure Takedown 1''
+* {{sm2|ARAM Mayhem KDA2 Structure Takedown 2.ogg}} ''Structure Takedown 2''
+* {{sm2|ARAM Mayhem KDA2 Team Ace.ogg}} ''Team Ace''
+* {{sm2|ARAM Mayhem KDA2 Enemy Ace.ogg}} ''Enemy Ace''
+* {{sm2|ARAM Mayhem KDA2 Early 1.ogg}} ''Early Game 1''
+* {{sm2|ARAM Mayhem KDA2 Early 2.ogg}} ''Early Game 2''
+* {{sm2|ARAM Mayhem KDA2 Mid 1.ogg}} ''Mid Game 1''
+* {{sm2|ARAM Mayhem KDA2 Mid 2.ogg}} ''Mid Game 2''
+* {{sm2|ARAM Mayhem KDA2 Victory.ogg}} ''Victory''
+* {{sm2|ARAM Mayhem KDA2 Defeat.ogg}} ''Defeat''
+}}
+{{!}}-{{!}}
+Previous=
+This Headliner replaces the in-game background music with the instrumental versions of the following songs:
+* POP/STARS
+* MORE
+* BADDEST
+* VILLAIN
+* I'LL SHOW YOU
+* DRUM GO DUM
+{{Hidden
+|content=
+* {{sm2|ARAM Mayhem KDA Ceremony.ogg}} ''Ceremony''
+* {{sm2|ARAM Mayhem KDA Augment Pick 1.ogg}} ''Augment Pick 1''
+* {{sm2|ARAM Mayhem KDA Augment Pick 2.ogg}} ''Augment Pick 2''
+* {{sm2|ARAM Mayhem KDA Augment Pick 3.ogg}} ''Augment Pick 2''
+* {{sm2|ARAM Mayhem KDA Structure Takedown 1.ogg}} ''Structure Takedown 1''
+* {{sm2|ARAM Mayhem KDA Structure Takedown 2.ogg}} ''Structure Takedown 2''
+* {{sm2|ARAM Mayhem KDA Structure Takedown 3.ogg}} ''Structure Takedown 2''
+* {{sm2|ARAM Mayhem KDA Team Ace.ogg}} ''Team Ace''
+* {{sm2|ARAM Mayhem KDA Enemy Ace.ogg}} ''Enemy Ace''
+* {{sm2|ARAM Mayhem KDA Early 1.ogg}} ''Early Game 1''
+* {{sm2|ARAM Mayhem KDA Early 2.ogg}} ''Early Game 2''
+* {{sm2|ARAM Mayhem KDA Early 3.ogg}} ''Early Game 2''
+* {{sm2|ARAM Mayhem KDA Mid 1.ogg}} ''Mid Game 1''
+* {{sm2|ARAM Mayhem KDA Mid 2.ogg}} ''Mid Game 2''
+* {{sm2|ARAM Mayhem KDA Mid 3.ogg}} ''Mid Game 2''
+* {{sm2|ARAM Mayhem KDA Victory.ogg}} ''Victory''
+* {{sm2|ARAM Mayhem KDA Defeat.ogg}} ''Defeat''
+}}
+}}
+|-
+|style="text-align:center;"| [[File:La Ilusion Headliner mayhem logo.png|125px|link=]]<br>{{sbc|La Ilusión}}
+|Allied champions that die drop a candle that lands near the closest allied champion and lasts for 10 seconds. The candle can be picked up by an allied champion to {{tip|shield}} themselves for 250 {{as|(+ 35% '''maximum''' health)}} and allied champions within 1500 units for 150 {{as|(+ 15% '''maximum''' health)}}, decaying over 4 seconds.
+|-
+|style="text-align:center;"| [[File:Maestro Jhin Headliner mayhem logo.png|125px|link=]]<br>{{sbc|Maestro}}
+|Augment selection screens now contain four offerings of augments, rather than three.
+|-
+|style="text-align:center;"| [[File:Pentakill Logo 02.png|100px|link=]]<br>{{sbc|Pentakill}}
+|All champions are granted an exclusive selection screen (from the start of the game, is shown after the first selection screen) where they can choose from one of the following augments:
+* [[File:Pentakill HEAVY mayhem augment.png|40px|link=]]'''HEAVY:''' Your champion's first basic ability ''(Q)'' gains {{as|20 ability haste}} and 10% increased damage, {{tip|heal|healing}}, and {{tip|shield|shielding}}.
+* [[File:Pentakill HEAVY mayhem augment.png|40px|link=]]'''POWER:''' Your champion's second basic ability ''(W)'' gains {{as|20 ability haste}} and 10% increased damage, {{tip|heal|healing}}, and {{tip|shield|shielding}}.
+* [[File:Pentakill HEAVY mayhem augment.png|40px|link=]]'''THRASH:''' Your champion's third basic ability ''(E)'' gains {{as|20 ability haste}} and 10% increased damage, {{tip|heal|healing}}, and {{tip|shield|shielding}}.
+At level 18, they receive the same selection screen again but with the two offerings they did not pick plus an additional one:
+* [[File:Pentakill HEAVY mayhem augment.png|40px|link=]]'''DOOM:''' Your champion's ultimate ability gains {{as|20 ability haste}} and 10% increased damage, {{tip|heal|healing}}, and {{tip|shield|shielding}}.
+<br>This Headliner replaces the in-game background music with the instrumental versions of the following songs:
+* Blade of the Ruined King
+* Cull
+* Dead Man's Plate
+* Edge of Night
+* Frozen Heart
+* Lightbringer (2WEI Epic Chorus Cover version from [[The Mageseeker]])
+* Mortal Reminder
+* Stormrazor
+* Tear of the Goddess
+{{Hidden
+|content=
+* {{sm2|ARAM Mayhem Pentakill Ceremony.ogg}} ''Ceremony''
+* {{sm2|ARAM Mayhem Pentakill Augment Pick 1.ogg}} ''Augment Pick 1''
+* {{sm2|ARAM Mayhem Pentakill Victory.ogg}} ''Augment Pick 2''
+* {{sm2|ARAM Mayhem Pentakill Augment Pick 2.ogg}} ''Augment Pick 3''
+* {{sm2|ARAM Mayhem Pentakill Augment Pick 3.ogg}} ''Augment Pick 4''
+* {{sm2|ARAM Mayhem Pentakill Structure Takedown 1.ogg}} ''Structure Takedown 1''
+* {{sm2|ARAM Mayhem Pentakill Structure Takedown 2.ogg}} ''Structure Takedown 2''
+* {{sm2|ARAM Mayhem Pentakill Structure Takedown 3.ogg}} ''Structure Takedown 3''
+* {{sm2|ARAM Mayhem Pentakill Team Ace.ogg}} ''Team Ace''
+* {{sm2|ARAM Mayhem Pentakill Enemy Ace.ogg}} ''Enemy Ace''
+* {{sm2|ARAM Mayhem Pentakill Early 1.ogg}} ''Early Game 1''
+* {{sm2|ARAM Mayhem Pentakill Early 2.ogg}} ''Early Game 2''
+* {{sm2|ARAM Mayhem Pentakill Early 3.ogg}} ''Early Game 3''
+* {{sm2|ARAM Mayhem Pentakill Mid 1.ogg}} ''Mid Game 1''
+* {{sm2|ARAM Mayhem Pentakill Mid 2.ogg}} ''Mid Game 2''
+* {{sm2|ARAM Mayhem Pentakill Victory.ogg}} ''Victory''
+* {{sm2|ARAM Mayhem Pentakill Defeat.ogg}} ''Defeat''
+}}
+|-
+|style="text-align:center;"| [[File:Space Groove Logo.png|125px|link=]]<br>{{sbc|Space Groove}}
+|A disco ball along with a dance floor will be present on the middle of the map in the center lane. Champions can play their [[Emoting|dance]] emote while on the dance floor to increase the size of the disco ball. Once it grows big enough in size, it explodes and all champions on both teams gain {{g|100}} every {{fd|0.5}} seconds, up to {{g|1000}}.<br><br>''Champions that do not participate in the dance party or participated but are no longer within range will still receive the gold, as long as they exit the shop and move beyond the center point between the inhibitor and the Nexus turrets in their base.''
+This Headliner replaces the in-game background music with the following songs:
+* Neon Nightlife (Remix Rumble)
+* Slow Groovin' (Remix Rumble)
+* Space Groove Lobby Music
+* Space Groove Theme Music
+{{Hidden
+|content=
+* {{sm2|ARAM Mayhem Space Groove Ceremony.ogg}} ''Ceremony''
+* {{sm2|ARAM Mayhem Space Groove Augment Pick 1.ogg}} ''Augment Pick 1''
+* {{sm2|ARAM Mayhem Space Groove Augment Pick 2.ogg}} ''Augment Pick 1''
+* {{sm2|ARAM Mayhem Space Groove Structure Takedown 1.ogg}} ''Structure Takedown 1''
+* {{sm2|ARAM Mayhem Space Groove Structure Takedown 2.ogg}} ''Structure Takedown 2''
+* {{sm2|ARAM Mayhem Space Groove Team Ace.ogg}} ''Team Ace''
+* {{sm2|ARAM Mayhem Space Groove Enemy Ace.ogg}} ''Enemy Ace''
+* {{sm2|ARAM Mayhem Space Groove Early 0.ogg}} ''Early Game (Intro)''
+* {{sm2|ARAM Mayhem Space Groove Early 1.ogg}} ''Early Game (Loop)''
+* {{sm2|ARAM Mayhem Space Groove Mid 0.ogg}} ''Mid Game 1 (Intro)''
+* {{sm2|ARAM Mayhem Space Groove Mid 1.ogg}} ''Mid Game 1 (Loop)''
+* {{sm2|ARAM Mayhem Space Groove Mid 2.ogg}} ''Mid Game 2''
+* {{sm2|ARAM Mayhem Space Groove Team Ace.ogg}} ''Victory''
+* {{sm2|ARAM Mayhem Space Groove Enemy Ace.ogg}} ''Defeat''
+}}
+|-
+|style="text-align:center;"| [[File:Bee Happy Emote.png|85px|link=]]<br>{{sbc|The Bee Band}}
+|Every 3 to 10 seconds, a bee or globule of honey will fly across the map from the left or right side. Champions can be hit by these bees and honey globules when in their direct path, causing them to explode upon collision and trigger certain effects:
+* '''Regular Bee:''' Explosion deals {{as|10% of the target's '''maximum''' health}} {{as|true damage}} to champions hit.
+** Has a missile width of 100 units.
+* '''Giga Bee:''' Explosion deals {{as|20% of the target's '''maximum''' health}} {{as|true damage}} to champions hit.
+** Has a missile width of 120 units.
+* '''Regular Honey:''' Explosion {{tip|heals}} all champions hit for {{as|15% of their '''maximum''' health}} and grants them {{g|25}}.
+** Has a missile width of 125 units.
+* '''Giga Honey:''' Explosion {{tip|heals}} all champions hit for {{as|30% of their '''maximum''' health}} and grants them {{g|100}}.
+** Has a missile width of 150 units.
+This Headliner replaces the in-game background music with the Country-style parody versions (like banjo and kazoo instruments) of the following songs:
+* Worlds Orchestral Theme
+* GODS (Worlds 2023)
+{{Hidden
+|content=
+* {{sm2|ARAM Mayhem The Bee Band Theme.ogg}} ''Ceremony, Early Game & Mid Game''
+* {{sm2|ARAM Mayhem The Bee Band Augment Pick.ogg}} ''Augment Pick''
+* {{sm2|ARAM Mayhem The Bee Band Structure Takedown 1.ogg}} ''Structure Takedown 1''
+* {{sm2|ARAM Mayhem The Bee Band Structure Takedown 2.ogg}} ''Structure Takedown 2''
+* {{sm2|ARAM Mayhem The Bee Band Team Ace.ogg}} ''Team Ace''
+* {{sm2|ARAM Mayhem The Bee Band Enemy Ace.ogg}} ''Enemy Ace & Defeat''
+* {{sm2|ARAM Mayhem The Bee Band Victory.ogg}} ''Victory & Augment Pick''
+}}
+|-
+|style="text-align:center;"| [[File:True Damage Logo.png|85px|link=]]<br>{{sbc|True Damage}}
+|{{tip|takedown|Taken down}} champions and {{tip|turrets}} that are destroyed have a chance to drop a {{ii|Stat Bonus (ARAM: Mayhem)|Stat Anvil}} of a random tier on the ground. All champions on both teams can pick up this anvil. Obtained {{ii|Stat Bonus (ARAM: Mayhem)|Stat Anvils}} are consumed once the shop is enabled again (after death). Prismatic Stat Anvil drops are limited to 1 per team per game.
+This Headliner replaces the in-game background music with the instrumental versions of the following songs:
+* GIANTS
+* Turn It Up (Remix Rumble)
+* Know My Name
+* Worldwide Hu$tle (Remix Rumble)
+{{Hidden
+|content=
+* {{sm2|ARAM Mayhem True Damage Ceremony.ogg}} ''Ceremony''
+* {{sm2|ARAM Mayhem True Damage Augment Pick 1.ogg}} ''Augment Pick 1''
+* {{sm2|ARAM Mayhem True Damage Augment Pick 2.ogg}} ''Augment Pick 1''
+* {{sm2|ARAM Mayhem True Damage Structure Takedown 1.ogg}} ''Structure Takedown 1''
+* {{sm2|ARAM Mayhem True Damage Structure Takedown 2.ogg}} ''Structure Takedown 2''
+* {{sm2|ARAM Mayhem True Damage Team Ace.ogg}} ''Team Ace''
+* {{sm2|ARAM Mayhem True Damage Enemy Ace.ogg}} ''Enemy Ace''
+* {{sm2|ARAM Mayhem True Damage Early 1.ogg}} ''Early Game 1''
+* {{sm2|ARAM Mayhem True Damage Early 2.ogg}} ''Early Game 2''
+* {{sm2|ARAM Mayhem True Damage Mid 1.ogg}} ''Mid Game 1''
+* {{sm2|ARAM Mayhem True Damage Mid 2.ogg}} ''Mid Game 2''
+* {{sm2|ARAM Mayhem True Damage Augment Pick 1.ogg}} ''Victory''
+* {{sm2|ARAM Mayhem True Damage Enemy Ace.ogg}} ''Defeat''
+}}
+|-
+|style="text-align:center;"| [[File:Worlds Headliner mayhem logo.png|85px|link=]]<br>{{sbc|Superfans}}
+|The [[Experience (champion)|Level]] cap of all champions is raised to 21 and champions gain {{sti|{{as|60% increased experience}}}}. When a champion reaches level 21, they are rewarded with an augment selection screen (the next time they die), granting them an additional augment.
+This Headliner replaces the in-game background music with the instrumental versions of the following songs:
+* Worlds Orchestral Theme
+* Worlds Collide (Worlds 2015)
+* Legends Never Die (Worlds 2017)
+* RISE (Worlds 2018)
+* Awaken (Season 2019)
+* Phoenix (Worlds 2019)
+* GODS (Worlds 2023)
+* Sacrifice (Worlds 2025)
+{{Hidden
+|content=
+* {{sm2|ARAM Mayhem Superfans Ceremony.ogg}} ''Ceremony''
+* {{sm2|ARAM Mayhem Superfans Augment Pick 1.ogg}} ''Augment Pick 1''
+* {{sm2|ARAM Mayhem Superfans Augment Pick 2.ogg}} ''Augment Pick 2''
+* {{sm2|ARAM Mayhem Superfans Structure Takedown 1.ogg}} ''Structure Takedown 1''
+* {{sm2|ARAM Mayhem Superfans Structure Takedown 2.ogg}} ''Structure Takedown 2''
+* {{sm2|ARAM Mayhem Superfans Structure Takedown 3.ogg}} ''Structure Takedown 3''
+* {{sm2|ARAM Mayhem Superfans Team Ace.ogg}} ''Team Ace''
+* {{sm2|ARAM Mayhem Superfans Enemy Ace.ogg}} ''Enemy Ace''
+* {{sm2|ARAM Mayhem Superfans Early 1.ogg}} ''Early Game 1''
+* {{sm2|ARAM Mayhem Superfans Early 2.ogg}} ''Early Game 2''
+* {{sm2|ARAM Mayhem Superfans Early 3.ogg}} ''Early Game 3''
+* {{sm2|ARAM Mayhem Superfans Mid 1.ogg}} ''Mid Game 1''
+* {{sm2|ARAM Mayhem Superfans Mid 2.ogg}} ''Mid Game 2''
+* {{sm2|ARAM Mayhem Superfans Victory.ogg}} ''Victory''
+* {{sm2|ARAM Mayhem Superfans Defeat.ogg}} ''Defeat''
+}}
+|}
+
+=== Items ===
+The following items are only available in ARAM when playing ARAM: Mayhem:
+
+;Mayhem-Exclusive Legendary Items
+* {{ii|Atma's Reckoning}}
+* {{ii|Rite of Ruin}}
+* {{ii|Sword of Blossoming Dawn}}
+
+;Anvil Consumable
+* {{ii|Stat Bonus (ARAM: Mayhem)|Stat Bonus}}
+
+;Augment Quest Rewards
+* {{ii|Jarvan I's}}
+* {{ii|The Golden Spatula}}
+* {{ii|Ultra Hydra}}
+* {{ii|Void Immolation}}
+* {{ii|Wooglet's Witchcap}}
+
+=== Summoner Spells ===
+The following summoner spells are exclusive to ARAM: Mayhem:
+* {{si|A Dance with Death}}
+* {{si|Brass Blast}}
+* {{si|Get Jinxed!}}
+* {{si|Growth Spurt}}
+* {{si|Poltergeist}}
+{{clr}}
+
+== Mayhem Progression Track ==
+[[File:Mayhem Progression Track Set 3 in client.png|450px|right|thumb|Superstar Status tab in the client.]]
+[[File:Mayhem Progression Track Set 3 Band Track in client.png|450px|right|thumb|Band Track tab in the client.]]
+Players are set on a ''Journey to Stardom'' where they engage in a milestone-based progression system for ARAM: Mayhem.<ref>ARAM: Mayhem - Journey to Stardom — [https://support.riotgames.com/en-us/league-of-legends/events/aram-mayhem-journey-to-stardom]</ref> Their main task is to earn [[File:Superstar Fame icon.png|20px|link=]] {{as|'''Fame'''|armor}} to reach certain ''Superstar Stasuses''. Each ''Superstar Status'' features a special progression track full of unique rewards, including augments and cosmetic items, as well as a Band Track and Audition Missions. Some of these rewards are [[summoner icon]]s that come with an exclusive, colored name tag that can be activated by equipping the icon. The name tag will appear before the player's Riot ID in-game of all non-ranked queues.
+
+Band Tracks are audition groups that players join after reaching a certain ''Superstar Status'', and they consist of the infamous musical bands Pentakill, HEARTSTEEL, True Damage, and K/DA, as well as Worlds. Each Band Track assigns the player with six Audition Missions they need to complete in order to hit milestones.
+
+Audition Missions are in-game requests made by members of the band in the current Band Track. They must be completed in a single game of ARAM: Mayhem (request progression does not accumulate over multiple games). Some Audition Missions have tiers, where Tier 2 always slightly raises the goal posts of Tier 1. Completing Tier 1 automatically unlocks Tier 2 after the current game. When the request of an Audition Mission is fulfilled, the mission is completed and the player successfully hits a milestone. Hitting a milestone in a Band Track yields the player [[File:Superstar Fame icon.png|20px|link=]] {{as|80 '''Fame'''|armor}} and grants them a unique reward in the progression track of the ''Superstar Status'' they're in.
+
+[[File:Superstar Fame icon.png|20px|link=]] {{as|'''Fame'''|armor}} can be earned by clearing specific Audition Missions, completing objectives, and playing games of ARAM: Mayhem. Players rank up their ''Superstar Status'' after earning enough {{as|'''Fame'''|armor}}, unlocking a new Band Track and more exclusive rewards.
+
+''Click "Expand" below to see the {{as|'''Fame'''|armor}} earning amounts from playing games and completing a certain objective.''
+{| class="wikitable mw-collapsible mw-collapsed"
+!Objective
+!Availability
+!colspan="2"|Fame Reward
+|-
+|Play an ARAM: Mayhem game.
+|<center>''Always available''</center>
+|Gain {{as|3 '''Fame'''|armor}} per minute of the match.
+|-
+|Play a game of ARAM: Mayhem as one of two specified roles:
+* Tank
+* Assassin
+* Mage
+* Support
+* Marksman
+* Fighter
+Two of the roles are randomly selected each day.
+|<center>''Daily''</center>
+|Gain {{as|50 '''Fame'''|armor}}.
+|-
+|Play 6 games of ARAM: Mayhem.
+|<center>''Weekly''</center>
+|Gain {{as|300 '''Fame'''|armor}}.
+|-
+|Play 10 games of ARAM: Mayhem.
+|<center>''Weekly''</center>
+|Gain {{as|300 '''Fame'''|armor}}.
+|}
+{{clr}}
+{| class="article-table"
+! style="width: 150px;" | Superstar Status
+! style="width: 150px;" | Total Required Fame
+! style="width: 200px;" | Unlocked Band Track
+! style="width: 400px;" | Audition Missions
+! colspan="2" style="width: 500px;" | Obtainable Milestone Rewards
+|-
+|<center>Newbie<br></center>
+|<center>[[File:Superstar Fame icon.png|20px|link=]] {{as|0 '''Fame'''|armor}}</center>
+|style="text-align:center;"| [[File:Pentakill Band Track logo.png|140px|link=]]<br>Pentakill
+|<center>{{sbc|Tier 1:}}</center><ul><li>Dance in the middle of the map.<li>Score 45 {{tip|takedowns}} against champions.<li>Land 45 skillshots.<ul><li>Once completed, unlocks Tier 2 variant.</ul><li>Hit enemy champions with {{si|Mark}} 15 times.<ul><li>Once completed, unlocks Tier 2 variant.</ul></ul><center><br>{{sbc|Tier 2:}}</center><ul><li>Land 65 skillshots.<li>Hit enemy champions with {{si|Mark}} 20 times.
+| colspan="2" |
+<div style="display:flex; flex-direction:column; gap:5px; padding:0; margin:0;">
+<div style="display:flex; align-items:center;">
+[[File:Fruitify mayhem augment.png|80px|link=]]
+<span style="margin-left:5px;">Unlock the "Fruitify" augment.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:No Mana, No Problem mayhem augment.png|80px|link=]]
+<span style="margin-left:5px;">Unlock the "No Mana, No Problem" augment.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:BONK! mayhem augment.png|80px|link=]]
+<span style="margin-left:5px;">Unlock the "Hands off the Talent" augment.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:Pentakill Prospect profileicon.jpg|80px|link=]]
+<span style="margin-left:5px;">Unlock the "Pentakill Prospect" profile icon.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:Hextech Crafting Orange Essence.png|80px|link=]]
+<span style="margin-left:5px;">Gain {{OE|100}} [[Hextech_Crafting#Crafting_Material|Orange Essence]].</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:Pentakill Member profileicon.jpg|80px|link=]]
+<span style="margin-left:5px;">Unlock the "Pentakill Member" profile icon and "PK" name tag.</span>
+</div>
+</div>
+|-
+|<center>Recognized</center>
+|<center>[[File:Superstar Fame icon.png|20px|link=]] {{as|1,000 '''Fame'''|armor}}</center>
+|style="text-align:center;"| [[File:Heartsteel Band Track logo.png|140px|link=]]<br>HEARTSTEEL
+|<center>{{sbc|Tier 1:}}</center><ul><li>Hit enemy champions with abilities while located at least {{tip|er|icononly=true}} 600 units away from them (at the time of the hit) 50 times.<li>Score 15 {{tip|takedowns}} against champions within a short period after using a {{tip|dash}}.<li>{{tip|Heal}} yourself for a total of 3,000.<ul><li>Once completed, unlocks Tier 2 variant.</ul><li>Deal a total of 5,000 damage with augments.<ul><li>Once completed, unlocks Tier 2 variant.</ul></ul><center><br>{{sbc|Tier 2:}}</center><ul><li>{{tip|Heal}} yourself for a total of 6,000.<li>Deal a total of 7,000 damage with augments.
+| colspan="2" |
+<div style="display:flex; flex-direction:column; gap:5px; padding:0; margin:0;">
+<div style="display:flex; align-items:center;">
+[[File:Lich Brain mayhem augment.png|80px|link=]]
+<span style="margin-left:5px;">Unlock the "Lich Brain" augment.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:Sap Magic mayhem augment.png|80px|link=]]
+<span style="margin-left:5px;">Unlock the "Sap Magic" augment.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:Upgrade Stormsurge mayhem augment.png|80px|link=]]
+<span style="margin-left:5px;">Unlock the "Upgrade Stormsurge" augment.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:HEARTSTEEL Prospect profileicon.jpg|80px|link=]]
+<span style="margin-left:5px;">Unlock the "HEARTSTEEL Prospect" profile icon.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:Hextech Crafting Orange Essence.png|80px|link=]]
+<span style="margin-left:5px;">Gain {{OE|100}} [[Hextech_Crafting#Crafting_Material|Orange Essence]].</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:HEARTSTEEL Member profileicon.jpg|80px|link=]]
+<span style="margin-left:5px;">Unlock the "HEARTSTEEL Member" profile icon and "HS" name tag.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:Pentakill Poro Emote.png|80px|link=]]
+<span style="margin-left:5px;">Unlock the "Pentakill Poro" emote.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:Disco Ball Candy mayhem.png|80px|link=]]
+<div style="margin-left:5px;">
+Unlock the "Disco Ball Hard Candy" upgrade which replaces your {{ii|Poro-Snax}} with a candy that you can feed to [[Poro]]s.
+</div>
+</div>
+</div>
+|-
+|<center>Lowkey Famous</center>
+|<center>[[File:Superstar Fame icon.png|20px|link=]] {{as|3,200 '''Fame'''|armor}}</center>
+|style="text-align:center;"| [[File:True Damage Band Track logo.png|140px|link=]]<br>True Damage
+|<center>{{sbc|Tier 1:}}</center><ul><li>Use an augment reroll 6 times.<li>Gain {{sti|{{as|5,000 '''bonus''' health}}}}.<li>{{tip|Slow}} or {{tip|immobilize}} enemy champions 75 times.<ul><li>Once completed, unlocks Tier 2 variant.</ul><li>Gain 300 {{sti|{{as|'''bonus''' attack damage}}}} or {{sti|{{as|ability power}}}}.<ul><li>Once completed, unlocks Tier 2 variant.</ul></ul><center><br>{{sbc|Tier 2:}}</center><ul><li>{{tip|Slow}} or {{tip|immobilize}} enemy champions 100 times.<li>Gain 400 {{sti|{{as|'''bonus''' attack damage}}}} or {{sti|{{as|ability power}}}}.
+| colspan="2" |
+<div style="display:flex; flex-direction:column; gap:5px; padding:0; margin:0;">
+<div style="display:flex; align-items:center;">
+[[File:Lonely Warrior mayhem augment.png|80px|link=]]
+<span style="margin-left:5px;">Unlock the "Lonely Warrior" augment.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:Weapon of Destiny mayhem augment.png|80px|link=]]
+<span style="margin-left:5px;">Unlock the "Weapon of Destiny" augment.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:Third Times the Harm mayhem augment.png|80px|link=]]
+<span style="margin-left:5px;">Unlock the "Third Times the Harm" augment.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:True Damage Prospect profileicon.jpg|80px|link=]]
+<span style="margin-left:5px;">Unlock the "True Damage Prospect" profile icon.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:Hextech Crafting Orange Essence.png|80px|link=]]
+<span style="margin-left:5px;">Gain {{OE|100}} [[Hextech_Crafting#Crafting_Material|Orange Essence]].</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:True Damage Member profileicon.jpg|80px|link=]]
+<span style="margin-left:5px;">Unlock the "True Damage Member" profile icon and "TD" name tag.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:HEARTSTEEL Poro Emote.png|80px|link=]]
+<span style="margin-left:5px;">Unlock the "HEARTSTEEL Poro" emote.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:Superstar Trail mayhem.png|80px|link=]]
+<div style="margin-left:5px;">
+Unlock the "Superstar Music Trail" upgrade which plays a musical trail VFX behind your champion while they are traversing through a {{tip|gate}}, {{si|Dash|Dashing}} from {{si|Mark}}, or have the {{aug|mayhem|Homeguard}} augment.
+</div>
+</div>
+</div>
+|-
+|<center>Icon</center>
+|<center>[[File:Superstar Fame icon.png|20px|link=]] {{as|5,800 '''Fame'''|armor}}</center>
+|style="text-align:center;"| [[File:KDA Band Track logo.png|140px|link=]]<br>K/DA
+|<center>{{sbc|Tier 1:}}</center><ul><li>After marking an enemy with {{si|Mark}}, use one of your champion's [[Emoting|emotes]] and then activate {{si|Dash}}.<li>Gain {{sti|{{as|200% '''bonus''' attack speed}}}}.<li>Deal a total of 4,000 damage with your ultimate ability.<ul><li>Once completed, unlocks Tier 2 variant.</ul><li>Hit multiple enemy champions with one ability 25 times.<ul><li>Once completed, unlocks Tier 2 variant.</ul></ul><center><br>{{sbc|Tier 2:}}</center><ul><li>Deal a total of 6,000 damage with your ultimate ability.<li>Hit multiple enemy champions with one ability 45 times.
+| colspan="2" |
+<div style="display:flex; flex-direction:column; gap:5px; padding:0; margin:0;">
+<div style="display:flex; align-items:center;">
+[[File:Sound Barrier mayhem augment.png|80px|link=]]
+<span style="margin-left:5px;">Unlock the "Sound Barrier" augment.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:Gift of the Drowned mayhem augment.png|80px|link=]]
+<span style="margin-left:5px;">Unlock the "Gift of the Drowned" augment.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:Arcane Axiom mayhem augment.png|80px|link=]]
+<span style="margin-left:5px;">Unlock the "Arcane Axiom" augment.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:KDA Prospect profileicon.jpg|80px|link=]]
+<span style="margin-left:5px;">Unlock the "K/DA Prospect" profile icon.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:Hextech Crafting Orange Essence.png|80px|link=]]
+<span style="margin-left:5px;">Gain {{OE|100}} [[Hextech_Crafting#Crafting_Material|Orange Essence]].</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:KDA Member profileicon.jpg|80px|link=]]
+<span style="margin-left:5px;">Unlock the "K/DA Member" profile icon and "KDA" name tag.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:True Damage Poro Emote.png|80px|link=]]
+<span style="margin-left:5px;">Unlock the "True Damage Poro" emote.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:Fancy Red Hat mayhem.png|80px|link=]]
+<span style="margin-left:5px;">Unlock the "Fancy Red Hat" for {{ii|Cappa Juice}}.</span>
+</div>
+</div>
+|-
+|<center>Legend</center>
+|<center>[[File:Superstar Fame icon.png|20px|link=]] {{as|8,800 '''Fame'''|armor}}</center>
+|style="text-align:center;"| [[File:Worlds Band Track logo.png|140px|link=]]<br>Worlds
+|<center>{{sbc|Tier 1:}}</center><ul><li>Deal a total of 15,000 damage with {{tip|critical strike|critical strikes}} to enemy champions.<li>Gain {{sti|{{as|250 '''bonus''' movement speed}}}}.<li>{{tip|Heal}} or {{tip|shield}} allies a combined total of 10,000.<ul><li>Once completed, unlocks Tier 2 variant.</ul><li>As a team, score 10 multi-kills (Double Kill, Triple Kill, etc) against enemy champions.<ul><li>Once completed, unlocks Tier 2 variant.</ul></ul><center><br>{{sbc|Tier 2:}}</center><ul><li>{{tip|Heal}} or {{tip|shield}} allies a combined total of 15,000.<li>As a team, score 12 multi-kills (Double Kill, Triple Kill, etc) against enemy champions.
+| colspan="2" |
+<div style="display:flex; flex-direction:column; gap:5px; padding:0; margin:0;">
+<div style="display:flex; align-items:center;">
+[[File:Tickle Monster mayhem augment.png|80px|link=]]
+<span style="margin-left:5px;">Unlock the "Tickle Monster" augment.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:Salvation mayhem augment.png|80px|link=]]
+<span style="margin-left:5px;">Unlock the "Salvation" augment.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:Bouncing Bees mayhem augment.png|80px|link=]]
+<span style="margin-left:5px;">Unlock the "Bouncing Bees" augment.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:Your Biggest Fan profileicon.jpg|80px|link=]]
+<span style="margin-left:5px;">Unlock the "Your Biggest Fan" profile icon.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:Hextech Crafting Orange Essence.png|80px|link=]]
+<span style="margin-left:5px;">Gain {{OE|100}} [[Hextech_Crafting#Crafting_Material|Orange Essence]].</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:Worlds Performer profileicon.jpg|80px|link=]]
+<span style="margin-left:5px;">Unlock the "Worlds Performer" profile icon.<!-- and "?" name tag.--></span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:KDA Poro Emote.png|80px|link=]]
+<span style="margin-left:5px;">Unlock the "K/DA Poro" emote.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:Hextech Crafting Orange Essence.png|80px|link=]]
+<span style="margin-left:5px;">Gain {{OE|500}} [[Hextech_Crafting#Crafting_Material|Orange Essence]].</span>
+</div>
+</div>
+|-
+|<center>Superstar</center>
+|<center>[[File:Superstar Fame icon.png|20px|link=]] {{as|14,000 '''Fame'''|armor}}</center>
+|<center>-</center>
+|<center>-</center>
+| colspan="2" |
+<div style="display:flex; flex-direction:column; gap:5px; padding:0; margin:0;">
+<div style="display:flex; align-items:center;">
+[[File:Bouncer Poro Emote.png|80px|link=]]
+<span style="margin-left:5px;">Unlock the "Bouncer Poro" emote.</span>
+</div>
+<div style="display:flex; align-items:center;">
+[[File:Superstar Title mayhem.png|80px|link=]]
+<span style="margin-left:5px;">Unlock the "Superstar" title.</span>
+</div>
+</div>
+|-
+|}
+
+== Mode-Specific Changes ==
+=== Global stat changes ===
+* Every {{as|1% critical strike chance}} in excess of {{as|100%|critical strike chance}} grants {{adaptive|0.75}}.
+* Attack speed cap changed to {{fd|5.0}}.
+* All champions gain the following stats:
+** {{rd|pp=true|20 to 600|20 to 400|levels=1 to 18|label=Health|color=hp|formula1=20 + ((600 - 20) / 17) * (level - 1)|formula2=20 + ((400 - 20) / 17) * (level - 1)}} {{sti|health|{{as|'''base''' health}}}}
+** 10% '''bonus''' {{sti|mana regeneration|{{as|mana regeneration}}}} or {{sti|energy regeneration|{{as|energy regeneration}}}}
+** {{rd|15|{{pp|2 to 25|1 to 18|label=Resistances}}}} {{sti|{{as|'''bonus''' armor}}}} and {{sti|{{as|'''bonus''' magic resistance}}}}
+*** {{note}} Currently no {{as|'''bonus''' armor}} and {{as|'''bonus''' magic resistance}} is granted to {{tip|ranged}} champions{{bug}}.
+
+=== Combo Breaker ===
+Being affected by {{tip|immobilized|immobilizing crowd control}} grants X% tenacity with each instance of a disable that is applied outside of a series of concurrent immobilizations, lasting for {{fd|3.25}} seconds and refreshing on subsequent triggers. Additionally, if a champion has been {{tip|immobilized}} for 5 out of the last 7 seconds, they will be {{tip|cleanse|cleansed}} of all {{tip|crowd control}} and become {{tip|Cc-immune|immune to them}} for 3 seconds.
+
+=== Miscellaneous changes ===
+* All champions gain {{ri|Presence of Mind}}.
+* Minion waves spawn only 1 {{ui|Blue Super Minion|link=Super minion|super minion}} while the opposing team's inhibitor is destroyed.
+* {{ui|Blue Siege Minion|Siege minions}} have an aura that grants {{as|20% '''bonus''' attack speed}} and {{as|20% '''bonus''' movement speed}} to nearby allied {{tip|minions}}.
+* Turret adjustments:
+** Outer turret resistances increased to {{pp|120 to 144 for 9|0 to 8|type=minutes}} from {{pp|60 to 81 for 9|0 to 8|type=minutes}}.
+** {{sbc|Removed:}} Outer turret resistances are no longer reduced to 40 after 12 minutes of game time.
+** Inhibitor turret resistances increased to {{pp|120 to 144 for 9|0 to 8|type=minutes}} from  {{pp|63 to 84 for 9|0 to 8|type=minutes}}.
+** Inhibitor turret damage reduction after the Outer turret is destroyed has been changed to 40% and lasts 70 seconds.
+** {{sbc|New Effect:}} Outer and inhibitor turrets now have {{ii|Turret Plating}}.
+*** [[File:Turret Plating.png|20px|link=]] {{sbc|Turret Plating:}}
+**** {{sbc|Unique Passive - Turret Plating:}} This turret has its structural integrity protected by ''plating''. It has three ''plates'' that each represent a segment of its {{sti|{{as|health}}}}, visible on its [[health bar]]. When a champion destroys one of these ''plates'', a reward of {{g|100}} '''local''' gold (split between each champion) is granted.
+**** {{sbc|Unique Passive - Bulwark:}} When this turret loses a plate ({{as|'''current''' health}} gets reduced to {{as|66%|health}} or {{as|33%|health}}), it gains a [[stack]] of ''Bulwark'' for 20 seconds. The duration overlaps upon gaining a new stack while the effect is already active. Each stack grants the turret {{pp|60;60 to 80|0 to 5 by 1|type=number of nearby enemy champions}} {{sti|{{as|'''bonus''' armor}}}} and {{sti|{{as|'''bonus''' magic resistance}}}}, up to a maximum of {{pp|60*2;60*2 to 80*2|0 to 5 by 1|type=number of nearby enemy champions}} '''bonus''' resistances at 2 stacks. Granted resistances increase based on the number of alive enemy champions within {{tip|er|icononly = true}} 850 range of the center of the turret.
+** Nexus turret health increased to 3000 from 1800.
+** Nexus turret resistances increased to {{pp|120 to 144 for 9|0 to 8|type=minutes}} from {{pp|60 to 81 for 9|0 to 8|type=minutes}}.
+** Nexus health reduced to 3000 from 5500.
+* [[Health relic]]:
+** Area of effect heal increased to {{as|22% '''missing''' health}} from {{as|16%|HP}}.
+** Area of effect mana restore increased to {{as|22% '''missing''' mana}} from {{as|16%|mana}}.
+
+=== List of mode overrides ===
+:''See [[ARAM#Mode-Specific_Changes]] for all details.''
+ARAM: Mayhem features all overrides from regular ARAM plus an additional layer of overrides for specific champions, items, and runes. Champion damage dealt modifiers apply to damage dealt by basic attacks, abilities, spells, items, and augments, while damage received modifiers only apply to basic attacks, abilities, and spells.<!--
+In the table below, assume the fork date of the in-game table to be 25.17, per the latest observations -->
+
+<tabber>
+Champions=
+{| class="article-table sortable" cellspacing="1" cellpadding="1""
+! style="width: 75px;" | Champion
+! style="width: 350px;" | General changes
+! style="width: 550px;" | Abilities changes
+|-
+| {{ci|Ahri}}
+| Special modifiers
+* Healing done changed to 0% from -10%.
+| 
+|-
+| {{ci|Akshan}}
+| Special modifiers
+* Damage dealt changed to 0% from +5%.
+* Damage received changed to 0% from -5%.
+| 
+|-
+| {{ci|Alistar}}
+| Special modifiers
+* Damage dealt changed to 0% from -5%.
+* Healing done changed to 0% from -20%.
+| 
+|-
+| {{ci|Ambessa}}
+| Special modifiers
+* Damage received changed to 0% from +5%.
+| 
+|-
+| {{ci|Annie}}
+| Special modifiers
+* Damage received changed to 0% from -5%.
+* Shielding done changed to 0% from -10%.
+| 
+|-
+| {{ci|Ashe}}
+| Special modifiers
+* Damage dealt changed to 0% from +5%.
+| 
+|-
+| {{ci|Bard}}
+| 
+| {{ai|I|Bard}}
+* Meep attack AP ratio changed to {{as|67% AP}}.
+* Base Meep recharge time changed to 5 seconds.
+* Meep attack bonus damage per 3 Chimes changed to 10.
+{{ai|W|Bard}}
+* Base bonus movement speed changed to {{ap|25 to 35}}%.
+* Bonus movement speed AP ratio changed to {{as|{{fd|7.5}}% per 100 AP}}.
+* Recharge changed to 8 seconds.
+|-
+| {{ci|Brand}}
+| Special modifiers
+* Damage received changed to +5% from +10%.
+|
+|-
+| {{ci|Cho'Gath}}
+| Special modifiers
+* Damage received changed to -5% from +10%.
+| 
+|-
+| {{ci|Corki}}
+| Special modifiers
+* Damage received changed to -5% from -10%.
+| 
+|-
+| {{ci|Ekko}}
+| Special modifiers
+* Damage dealt changed to +5% from +10%.
+* Tenacity changed to +10% from +20%.
+| 
+|-
+| {{ci|Fiddlesticks}}
+| Special modifiers
+* Damage dealt changed to 0% from -5%.
+* Damage received changed to 0% from +5%.
+| 
+|-
+| {{ci|Fizz}}
+| Special modifiers
+* Damage dealt changed to 0% from +5%.
+* Damage received changed to 0% from -5%.
+* Tenacity changed to 0% from +10%.
+| 
+|-
+| {{ci|Garen}}
+| 
+| {{ai|I|Garen}}
+* Bonus health regeneration changed to {{pplevel|key=%|2+0.2*(x-1) for 6;then + 0.8*x for 7; then + 0.68*x|formula=2%+0.2% per level up to level 6, then+0.8% up to level 13, then+0.68%|color=health}} {{as|of his '''maximum''' health}}.
+{{ai|W|Garen}}
+* Shield strength health ratio changed to {{as|20% '''bonus''' health}}.
+* Bonus resistances on-kill increased to {{fd|0.75}} from {{fd|0.4}}.
+* Cooldown changed to {{ap|18 to 12}} seconds.
+|-
+| {{ci|Gwen}}
+| Special modifiers
+* Damage dealt changed to 0% from +2%.
+* Damage received changed to +5% from 0%.
+| 
+|-
+| {{ci|Hecarim}}
+| Special modifiers
+* Ability haste changed to 0 from 10.
+|
+|-
+| {{ci|Hwei}}
+| 
+| General
+* Abilities' damage to minions increased to 100% from 60%.
+|-
+| {{ci|Illaoi}}
+| Special modifiers
+* Damage received changed to 0% from +5%.
+* Healing done changed to -10% from -20%.
+| 
+|-
+| {{ci|Ivern}}
+| Special modifiers
+* Damage dealt changed to 0% from -5%.
+* Shielding done changed to 0% from -20%.
+| 
+|-
+| {{ci|Janna}}
+| Special modifiers
+* Damage dealt changed to 0% from -5%.
+* Damage received changed to 0% from +5%.
+* Healing done changed to 0% from -10%.
+* Shielding done changed to 0% from -5%.
+| 
+|-
+| {{ci|Jax}}
+| Special modifiers
+* Damage dealt changed to 0% from +5%.
+* Damage received changed to 0% from -3%.
+| 
+|-
+| {{ci|Jhin}}
+| Special modifiers
+* Damage received changed to 0% from +5%.
+| 
+|-
+| {{ci|K'Sante}}
+| 
+| {{ai|W|K'Sante}}
+* Cooldown changed to 10 seconds at all ranks.
+* Damage reduction changed to 45%.
+{{ai|E|K'Sante}}
+* Shield strength health ratio changed to {{as|15% '''bonus''' health}}.
+|-
+| {{ci|Kai'Sa}}
+| Special modifiers
+* Damage received changed to 0% from -10%.
+| 
+|-
+| {{ci|Kalista}}
+| Special modifiers
+* Damage dealt changed to +5% from +10%.
+* Damage received changed to -5% from -10%.
+| 
+|-
+| {{ci|Karma}}
+|
+| {{ai|Soulflare|Karma}}
+* Bonus primary damage increased to {{ap|40 to 220 4}} from {{ap|40 to 190 4}}.
+|-
+| {{ci|Kindred}}
+| Special modifiers
+* Damage dealt changed to 0% from +10%.
+| 
+|-
+| {{ci|Kled}}
+|
+| {{ai|Skaarl the Cowardly Lizard|Kled}}
+* While at the allied [[Spawn|fountain]], Kled generates 25 {{as|Courage|buzzword}} every {{fd|0.25}} seconds.{{bug|2}}
+|-
+| {{ci|Kog'Maw}}
+| Special modifiers
+* Damage dealt changed to -10% from -8%.
+| 
+|-
+| {{ci|Lee Sin}}
+| 
+| {{ai|I|Lee Sin}}
+* Bonus attack speed changed to 50%.
+* Energy restored on first attack changed to {{ap|30 to 50}}.
+** Energy restored on second attack changed to {{ap|30/2 to 50/2}}.
+{{ai|Resonating Strike|Lee Sin}}
+* Minimum base damage changed to {{ap|80 to 240}}.
+** Maximum base damage changed to {{ap|80*2 to 240*2}}.
+{{ai|W|Lee Sin}}
+* Base shield strength changed to {{ap|80 to 320}}.
+|-
+| {{ci|Locke}}
+| Special modifiers
+* Damage dealt changed to +5% from 0%.
+* Damage received changed to -5% from 0%.
+* Tenacity changed to +20% from 0%.
+| 
+|-
+| {{ci|Lucian}}
+| Special modifiers
+* Damage dealt changed to 0% from +5%.
+| 
+|-
+| {{ci|Lux}}
+| Special modifiers
+* Shielding done changed to 0% from -20%.
+| 
+|-
+| {{ci|Malzahar}}
+| 
+| General
+* Abilities' damage to minions increased to 100% from 60%.
+|-
+| {{ci|Maokai}}
+| Special modifiers
+* Damage dealt changed to -5% from -15%.
+* Damage received changed to 0% from +10%.
+| 
+|-
+| {{ci|Milio}}
+| Special modifiers
+* Ability haste changed to 0 from -10.
+* Healing done changed to 0% from -5%.
+* Shielding done changed to 0% from -10%.
+| 
+|-
+| {{ci|Miss Fortune}}
+| Special modifiers
+* Damage received changed to 0% from +5%.
+| 
+|-
+| {{ci|Mordekaiser}}
+| Special modifiers
+* Damage received changed to 0% from +2%.
+| 
+|-
+| {{ci|Morgana}}
+| Special modifiers
+* Damage received changed to 0% from +10%.
+| 
+|-
+| {{ci|Nami}}
+| Special modifiers
+* Damage dealt changed to 0% from -5%.
+* Damage received changed to 0% from +5%.
+| 
+|-
+| {{ci|Nasus}}
+| Special modifiers
+* Damage dealt changed to 0% from -10%.
+* Damage received changed to 0% from +5%.
+| 
+|-
+| {{ci|Nautilus}}
+| Special modifiers
+* Damage dealt changed to 0% from -5%.
+* Damage received changed to 0% from +10%.
+| 
+|-
+| {{ci|Ornn}}
+| 
+| {{ai|I|Ornn}}
+* Forge cooldown changed to {{pp|90 to 10}} seconds.
+|-
+| {{ci|Qiyana}}
+| Special modifiers
+* Damage dealt changed to +10% from +15%.
+| 
+|-
+| {{ci|Renata Glasc}}
+| Special modifiers
+* Damage dealt changed to 0% from -5%.
+* Shielding done changed to 0% from -20%.
+| 
+|-
+| {{ci|Ryze}}
+| Special modifiers
+* Damage dealt changed to 0% from +5%.
+* Damage received changed to 0% from -5%.
+| 
+|-
+| {{ci|Samira}}
+| Special modifiers
+* Damage received changed to 0% from +5%.
+| 
+|-
+| {{ci|Senna}}
+| Special modifiers
+* Damage dealt changed to 0% from -8%.
+| 
+|-
+| {{ci|Seraphine}}
+| Special modifiers
+* Ability haste changed to 0 from -20.
+| 
+|-
+| {{ci|Sett}}
+| Special modifiers
+* Damage received changed to 0% from +10%.
+| 
+|-
+| {{ci|Shyvana}}
+| Special modifiers
+* Damage received changed to 0% from +5%.
+| {{ai|Dragon's Descent|Shyvana}}
+* Dragon Fury generation per damaging attack or ability changed to {{fd|2.5}}.
+|-
+| {{ci|Singed}}
+| Special modifiers
+* Damage received changed to 0% from +8%.
+| 
+|-
+| {{ci|Sion}}
+| Special modifiers
+* Damage received changed to 0% from +10%.
+| 
+|-
+| {{ci|Sivir}}
+| Special modifiers
+* Damage dealt changed to -5% from -7%.
+* Damage received changed to 0% from +5%.
+| 
+|-
+| {{ci|Skarner}}
+| Special modifiers
+* Damage dealt changed to +5% from 0%.
+* Damage received changed to -5% from 0%.
+| {{ai|Ixtal's Impact|Skarner}}
+* Cooldown changed to {{ap|18 to 14}} seconds (from default).
+|-
+| {{ci|Smolder}}
+| Special modifiers
+* Damage received changed to 0% from +2%.
+* Ability haste changed to 0 from -10.
+| 
+|-
+| {{ci|Sona}}
+| 
+| 
+{{ai|Hymn of Valor|Sona}}
+* Cooldown reduced to 8 seconds from 10.
+{{ai|Aria of Perseverance|Sona}}
+* Heal AP ratio increased to {{as|30% AP}} from {{as|20% AP}}.
+* Shield AP ratio increased to {{as|25% AP}} from {{as|20% AP}}.
+|-
+| {{ci|Soraka}}
+| Special modifiers
+* Healing done changed to 0% from +5%.
+| 
+|-
+| {{ci|Swain}}
+| Special modifiers
+* Damage dealt changed to 0% from -5%.
+* Damage received changed to 0% from +15%.
+* Healing done changed to 0% from -20%.
+| {{ai|I|Swain}}
+* Heal health ratio changed to {{pp|3 to 6|key=%|color=health}}.
+|-
+| {{ci|Tahm Kench}}
+| Special modifiers
+* Damage received changed to 0% from +5%.
+| 
+|-
+| {{ci|Teemo}}
+| Special modifiers
+* Ability haste changed to 0 from -10
+| {{ai|Noxious Trap|Teemo}}
+* Damage dealt to minions increased to 100% from 66%.
+|-
+| {{ci|Thresh}}
+| Special modifiers
+* Damage received changed to 0% from +5%.
+| {{ai|I|Thresh}}
+* Stacks per soul increased to 3 from 2.
+{{ai|W|Thresh}}
+* Cooldown changed to {{ap|19 to 15}} seconds.
+|-
+| {{ci|Tristana}}
+| Special modifiers
+* Damage dealt changed to 0% from +5%.
+* Damage received changed to 0% from -5%.
+| 
+|-
+| {{ci|Trundle}}
+| Special modifiers
+* Damage received changed to 0% from +5%.
+| 
+|-
+| {{ci|Twitch}}
+| Special modifiers
+* Damage received changed to 0% from -5%.
+| 
+|-
+| {{ci|Urgot}}
+| Special modifiers
+* Damage received changed to 0% from +5%.
+| 
+|-
+| {{ci|Varus}}
+| Special modifiers
+* Damage received changed to 0% from +5%.
+|
+|- 
+| {{ci|Vayne}}
+| Special modifiers
+* Damage dealt changed to 0% from +5%.
+* Damage received changed to 0% from -5%.
+| 
+|-
+| {{ci|Vladimir}}
+| Special modifiers
+* Damage dealt changed to 0% from -5%.
+* Damage received changed to 0% from +5%.
+* Healing done changed to 0% from -10%.
+| 
+|-
+| {{ci|Volibear}}
+| 
+| {{ai|Sky Splitter|Volibear}}
+* Shield health ratio increased to {{as|14% of his '''maximum''' health}} from {{as|11%|hp}}.
+|-
+| {{ci|Xayah}}
+| Special modifiers
+* Damage dealt changed to 0% from +5%.
+* Total attack speed changed to 0% from +3%.
+| 
+|-
+| {{ci|Xin Zhao}}
+| Special modifiers
+* Damage dealt changed to 0% from -5%.
+| 
+|- 
+| {{ci|Yasuo}}
+| Special modifiers
+* Total attack speed increase changed to 0% from +{{fd|2.5}}%.
+| 
+|- 
+| {{ci|Yone}}
+| Special modifiers
+* Damage dealt changed to 0% from +5%.
+* Damage received changed to 0% from -3%.
+| 
+|-
+| {{ci|Zaahen}}
+| Special modifiers
+* Damage dealt changed to 0% from -5%.
+* Damage received changed to +5% from 0%.
+| 
+|-
+| {{ci|Ziggs}}
+| Special modifiers
+* Damage dealt changed to -10% from -13%.
+* Damage received changed to +10% from +20%.
+| General
+* Abilities' damage to minions increased to 100% from 60%.
+|-
+| {{ci|Zilean}}
+| Special modifiers
+* Damage dealt changed to 0% from +5%.
+* Damage received changed to 0% from -5%.
+| 
+|}
+|-|
+Items=
+{{ii|Atma's Reckoning}}
+* {{sbc|Recipe:}} {{ii|Giant's Belt}} + {{ii|Cloak of Agility}} + {{ii|Giant's Belt}} + {{g|500}} = {{g|2900}}
+* Ability haste changed to 10.
+{{ii|Blade of the Ruined King}}
+* Mist's Edge damage changed to {{as|{{rd|9%|6%}} of target's '''current''' health|hp}}.
+{{ii|Heartsteel}}
+* Permanent bonus health changed to 10% of damage amount.
+{{ii|Immortal Shieldbow}}
+* Cooldown changed to 60 seconds.
+{{ii|Maw of Malmortius}}
+* Cooldown changed to 60 seconds.
+{{ii|Protoplasm Harness}}
+* Cooldown changed to 60 seconds.
+{{ii|Rite of Ruin}}
+* {{sbc|Recipe:}} {{ii|Cloak of Agility}} + {{ii|Aether Wisp}} + {{ii|Fiendish Codex}} + {{g|650}} = {{g|3000}}
+* Ability haste changed to 10.
+* Ability power changed to 55.
+* Movement speed changed to 4%.
+* {{sbc|New Effect:}} Salvage the Wreckage now has the same chance to also grant an ally the shield if the user's ability cast was targeted on them.
+{{ii|Shurelya's Battlesong}}
+* Cooldown changed to 60 seconds.
+{{ii|Stat Bonus}}
+* {{sbc|New Effect:}} Each purchase also grants a free {{ii|Cappa Juice}} that is consumed automatically.
+* Stat Shard stat values unchanged from the [[Arena]] version, except for:
+** Move Speed shard bonus movement speed changed to 15%.
+* Does not grant Faith Shards nor Shardholder Value shards.
+* Level 9 required to purchase.
+{{ii|Sterak's Gage}}
+* Cooldown changed to 60 seconds.
+{{ii|Stormrazor}}
+* {{sbc|Recipe:}} {{ii|B. F. Sword}} + {{ii|Cloak of Agility}} + {{ii|Scout's Slingshot}} + {{g|500}} = {{g|3000}}
+* Attack damage changed to 50.
+* Attack speed changed to 20%.
+{{ii|Sword of Blossoming Dawn}}
+* {{sbc|Recipe:}} {{ii|Forbidden Idol}} + {{ii|Amplifying Tome}} + {{ii|Kindlegem}} + {{g|550}} = {{g|2350}}
+{{ii|The Golden Spatula}}
+* ''Obtained from the {{aug|mayhem|Quest: Urf's Champion}} augment.''
+* Attack damage changed to 90.
+* Ability power changed to 110.
+* Attack speed changed to 40%.
+* Armor changed to 20.
+* Magic resistance changed to 20.
+* Movement speed changed to 10%.
+* Critical strike chance changed to 15%.
+* Health changed to 200.
+* Base health regeneration changed to 50%.
+* Mana changed to 200.
+* Base mana regeneration changed to 100%.
+* Life steal changed to 10%.
+* {{sbc|Unique Passive - Doing Something:}}
+** Burn radius changed to 400 units.
+** Increased mana regeneration changed to 10%.
+** Increased energy regeneration changed to 20%.
+** {{sbc|Removed:}} No longer reduces the '''remaining''' cooldowns of your abilities by {{fd|0.2}} seconds every {{fd|0.25}} seconds.
+{{ii|Wooglet's Witchcap}}
+* Stasis cooldown changed to 60 seconds.
+|-|
+Runes=
+{{ri|Aftershock}}
+* ''Obtained from the {{aug|mayhem|Impassable}} augment.''
+** Cooldown reduced to 15 seconds from 20.
+{{ri|Conqueror}}
+* ''Obtained from the {{aug|mayhem|Symphony of War}} augment.''
+** Adaptive force per stack changed to {{adaptive|3 to 5.5}}.
+** Healing changed to {{rd|10%|8%}} of damage dealt.
+{{ri|Dark Harvest}}
+* ''Obtained from the {{aug|mayhem|From Beginning to End}} augment.''
+** Base damage changed to {{pp|50 to 100}}.
+** Damage per soul changed to 20.
+** Bonus AD ratio changed to {{as|35% '''bonus''' AD}}.
+** AP ratio changed to {{as|25% AP}}.
+{{ri|First Strike}}
+* ''Obtained from the {{aug|mayhem|From Beginning to End}} augment.''
+** Base gold increased to {{g|20}} from {{g|15}} (ARAM override value).
+** Bonus damage increased to 10% from 7%.
+{{ri|Glacial Augment}}
+* ''Obtained from the {{aug|mayhem|Impassable}} augment.''
+** Cooldown reduced to 15 seconds from 25.
+{{ri|Lethal Tempo}}
+* ''Obtained from the {{aug|mayhem|Symphony of War}} augment.''
+** Bonus attack speed per stack changed to {{rd|13 to 18|8 to 12|pp=true|key=%}}.
+*** Maximum bonus attack speed changed to {{rd|13*6 to 18*6|8*6 to 12*6|pp=true|key=%}}.
+|-|Hide=
+Click on the tabs above for more information.
+</tabber>
+
+== Patch History ==
+<center><big>''For the list of all changes to the mode since its initial release, see '''[[ARAM: Mayhem/Patch history]]'''.''</big></center>
+
+== History ==
+=== Previous content ===
+<big>''For a compilation of old features in ARAM: Mayhem, see the archive at [[ARAM: Mayhem/Old content]].''</big>
+
+== Trivia ==
+* The official internal codename for this game mode is ''Kiwi'', following Riot's trend of naming certain projects after fruit.
+* This game mode originally released in [[League_of_Legends:_Wild_Rift|Wild Rift]] under the name "Hextech Aram" in 2024, which was later renamed to "AAA Aram" with its return on May 15, 2025.
+* During [[V25.21]], players can create a custom ARAM: Mayhem game with any number of players by creating an ARAM custom lobby, but select "Tournament Draft" as the game type. Availability period for different servers are:
+** PBE (RIOT): The second half of run. From Oct. 15<sup>th</sup> (v15.21.718.9689) to Oct. 21<sup>st</sup> (v15.21.720.0925).
+** Live (RIOT): The first half of run. From Oct. 22<sup>nd</sup>{{tt|*|Patch number awaiting supplement}} to {{tt|Oct. 29<sup>th</sup>|May be some time earlied than that}} (v15.21.721.8442).
+** PBE (TENCENT): Whole run. From Oct. 17<sup>th</sup> (v15.21.719.7488) to Oct. 31<sup>st</sup> (v15.21.719.7488).
+** Live (TENCENT): Whole run. From Oct. 23<sup>rd</sup>{{tt|*|Patch number awaiting supplement}} to Nov. 6<sup>th</sup> (v15.21.721.8442).
+* Starting from [[V25.22]] (PBE v15.22.722.7762, Oct. 30<sup>th</sup>), players can create a custom ARAM: Mayhem game in a more ''explicit'' way: select "ARAM: Mayhem" as the game type, compared with the above step.
+* During the {{ccib|Worlds Crest icon.svg|Season 3 (Season 2026)|Season 3 Act II}} event:
+** The list of Headliners that were rejected or discarded (and archived with the in-game) is as follows: {{Univ|God Weapon|Battle Academia}}.
+** The internal codename for '''Superfans''' Headliner  is ''Anthem''.
+** '''Pentakill''' and '''Superfans''' uses a soundtrack that is not part of its content, even though it is included in the source material:
+*** ''Lightbringer'' is the epic choral version created by 2WEI for the game [[Riot Forge]]: {{tip|The Mageseeker}}, even though it is a cover of the original track from their first album, [[Universe:Pentakill: Smite and Ignite|Pentakill: Smite and Ignite]].
+*** ''Awaken'' is the official theme song for the [[Season 2019]], which was later used for the Opening Ceremony of the [https://www.youtube.com/watch?v=6QDWbKnwRcc World Championship Finals that same year].
+** In Latin America Spanish, '''The Bee Band''' is called '''La Abeja de Van Gogh''', referencing {{w|La Oreja de Van Gogh}}, a Spanish pop band.
+** In European Spanish, '''The Bee Band''' is called '''Mielcano''', referencing {{w|Mecano}}, a Spanish pop band.
+** In Brazilian Portuguese, '''The Bee Band''' is called '''Kid Abelhudos''', referencing [https://pt.wikipedia.org/wiki/Kid_Abelha Kid Abelha], a Brazilian pop-rock band.
+
+== Media ==
+<tabber>
+|-|
+Video=
+{{#ev:youtube|id=3gEBQT-YF8g|alignment=center|dimensions=640px}}<br>
+{{VideoGallery
+|{{#ev:youtube|id=r2z_dfH6Dzw|dimensions=240px}}
+}}
+|-|
+Gallery=
+<gallery position=center spacing=small captionalign=center>
+ARAM Mayhem Promo.jpg|Promotional art. From left to right: {{ci|Bard}}, {{ci|Karthus}}, {{ci|Kennen}}, {{ci|Xin Zhao}}, {{ci|Sett}}.
+KDA Ahri mayhem photocard.png|K/DA ALL OUT Ahri Headliner photocard</center>
+KDA Akali mayhem photocard.png|K/DA ALL OUT Akali Headliner photocard</center>
+KDA Evelynn mayhem photocard.png|K/DA ALL OUT Evelynn Headliner photocard
+KDA Kai'Sa mayhem photocard.png|K/DA ALL OUT Kai'Sa Headliner photocard
+</gallery>
+|-|
+Summoner icons=
+{{Main|Summoner icon}}
+<gallery position=center spacing=small widths=70 captionalign=center>
+Spirit Bloom Slumber profileicon.jpg|Spirit Bloom Slumber
+Gift-Giving Poros profileicon.jpg|Gift-Giving Poros
+Celebration Selfie profileicon.jpg|Celebration Selfie
+Blasting Off! profileicon.jpg|Blasting Off!
+Poro Blast! profileicon.jpg|Poro Blast!
+Poro Blaster profileicon.jpg|Poro Blaster
+Dead By Ping profileicon.jpg|Dead By Ping
+On Fire profileicon.jpg|On Fire
+Incoming profileicon.jpg|Incoming
+Droppybara profileicon.jpg|Droppybara
+Pentakill Prospect profileicon.jpg|Pentakill Prospect
+Pentakill Member profileicon.jpg|Pentakill Member
+HEARTSTEEL Prospect profileicon.jpg|HEARTSTEEL Prospect
+HEARTSTEEL Member profileicon.jpg|HEARTSTEEL Member
+True Damage Prospect profileicon.jpg|True Damage Prospect
+True Damage Member profileicon.jpg|True Damage Member
+KDA Prospect profileicon.jpg|K/DA Prospect
+KDA Member profileicon.jpg|K/DA Member
+Your Biggest Fan profileicon.jpg|Your Biggest Fan
+Worlds Performer profileicon.jpg|Worlds Performer
+</gallery>
+|-|
+Emotes=
+{{Main|Emotes}}
+<gallery orientation=none widths=100>
+Poro-Snax, Please Emote.png|Poro-Snax, Please
+So Bright! Emote.png|So Bright!
+Avalanche! Emote.png|Avalanche!
+Pls Send Help Emote.png|Pls Send Help
+Loving Family Emote.png|Loving Family
+Shark Snack Emote.png|Shark Snack
+Pentakill Poro Emote.png|Pentakill Poro
+HEARTSTEEL Poro Emote.png|HEARTSTEEL Poro
+True Damage Poro Emote.png|True Damage Poro
+KDA Poro Emote.png|K/DA Poro
+Bouncer Poro Emote.png|Bouncer Poro
+</gallery>
+</tabber>
+
+{{References}}
+
+== See also ==
+{{Game modes}}
+
+[[Category:League of Legends game modes]]

@@ -1,0 +1,700 @@
+{{LoL navigation}}
+
+==Release version==
+;[[V26.22]]
+* {{ai|Missile Barrage|Corki}}
+** Base damage increased to {{ap|100 to 280 3}} from {{ap|90 to 250 3}}.
+** Bonus AD ratio increased to {{as|90% '''bonus''' AD}} from {{as|85%|AD}}.
+
+;[[V26.16]]
+* Stats
+** Base magic resistance increased to 33 from 30.
+** Magic resistance growth reduced to {{fd|1.1}} from {{fd|1.3}}.
+
+;[[V26.14]]
+* Stats
+** Attack damage growth increased to {{fd|2.5}} from 2.
+* {{ai|Missile Barrage|Corki}}
+** On-hit cooldown reduction increased to {{pp|2 to 6 for 11|0 to 100|type=critical strike chance|color=critical chance|key1=%}} from {{pp|2 to 4 for 11|0 to 100|type=critical strike chance|showtype=false|color=critical chance|key1=%}}.
+
+;[[V26.10]]
+* {{ai|Hextech Munitions|Corki}}
+** {{sbc|Bug Fix:}} Fixed a bug where it was being amplified an additional time from sources of damage amplification.
+
+;[[V26.01]]
+* {{ai|Valkyrie|Corki}}
+** Base damage per tick reduced to {{ap|30 to 90}} from {{ap|40 to 100}}.
+
+;[[V25.19]]
+* {{ai|Phosphorus Bomb|Corki}}
+** Base damage reduced to {{ap|60 to 240}} from {{ap|70 to 250}}.
+** Bonus AD ratio reduced to {{as|125% '''bonus''' AD}} from {{as|130%|ad}}.
+
+;[[V25.15]]
+* {{ai|Phosphorus Bomb|Corki}}
+** Base damage reduced to {{ap|70 to 250}} from {{ap|70 to 270}}.
+** Bonus AD ratio increased to {{as|130% '''bonus''' AD}} from {{as|120%|ad}}.
+* {{ai|Missile Barrage|Corki}}
+** Bonus AD ratio increased to {{as|85% '''bonus''' AD}} from {{as|80%|ad}}.
+*** Big One bonus AD ratio increased to {{as|{{ap|85*2}}% '''bonus''' AD}} from {{as|{{ap|80*2}}%|ad}}.
+
+;[[V25.06]]
+* Stats
+** Base armor reduced to 27 from 30.
+
+;[[V14.24]]
+* {{ai|Phosphorus Bomb|Corki}}
+** {{sbc|Bug Fix:}} No longer reveals the user if cast while the cursor is near an enemy champion.
+* {{ai|Gatling Gun|Corki}}
+** Base damage per tick reduced to {{ap|80/16 to 280/16}} from {{ap|100/16 to 300/16}}.
+*** Total base damage reduced to {{ap|80 to 280}} from {{ap|100 to 300}}.
+** Bonus AD ratio per tick reduced to {{as|{{ap|240/16}}% '''bonus''' AD}} from {{as|{{ap|250/16}}%|ad}}.
+*** Total bonus AD ratio reduced to {{as|240% '''bonus''' AD}} from {{as|250%|ad}}.
+
+;[[V14.22]]
+* Stats
+** Attack damage growth reduced to 2 from {{fd|2.5}}.
+** Mana growth reduced to 40 from 54.
+
+;[[V14.21]]
+* {{ai|Hextech Munitions|Corki}}
+** AD ratio increased to {{as|20% AD}} from {{as|15% AD}}.
+* {{ai|Valkyrie|Corki}}
+** Base damage per tick increased to {{ap|40 to 100}} from {{ap|30 to 90}}.
+*** Total base damage increased to {{ap|200 to 500}} from {{ap|150 to 450}}.
+** Bonus AD ratio per tick increased to {{as|40% '''bonus''' AD}} from {{as|30%|ad}}.
+*** Total bonus AD ratio increased to {{as|200% '''bonus''' AD}} from {{as|150%|ad}}.
+* {{ai|Missile Barrage|Corki}}
+** Base damage increased to {{ap|90 to 250 3}} from {{ap|80 to 240 3}}.
+*** Big One base damage increased to {{ap|90*2 to 250*2 3}} from {{ap|80*2 to 240*2 3}}.
+** Bonus AD ratio increased to {{as|80% '''bonus''' AD}} from {{as|70%|ad}}.
+*** Big One bonus AD ratio increased to {{as|160% '''bonus''' AD}} from {{as|140%|ad}}.
+
+;[[V14.20]]
+* {{ai|Phosphorus Bomb|Corki}}
+** Mana cost reduced to {{ap|60 to 80}} from 80 at all ranks.
+* {{ai|Valkyrie|Corki}}
+** {{sbc|New Effect:}} Now scales with {{as|150% '''bonus''' AD}}.
+* {{ai|Gatling Gun|Corki}}
+** Mana cost reduced to {{ap|50 to 70}} from {{ap|50 to 90}}.
+
+;[[V14.19#September 26th Hotfix|V14.19]] - September 26th Hotfix
+* {{ai|Phosphorus Bomb|Corki}}
+** Base damage increased to {{ap|70 to 270}} from {{ap|70 to 250}}.
+* {{ai|Gatling Gun|Corki}}
+** Base damage per tick increased to {{ap|100/16 to 300/16|round=2}} from {{ap|100/16 to 280/16}}.
+*** Total base damage increased to {{ap|100 to 300}} from {{ap|100 to 280}}.
+
+;[[V14.18]]
+* {{ai|Phosphorus Bomb|Corki}}
+** Base damage reduced to {{ap|70 to 250}} from {{ap|70 to 270}}.
+* {{ai|Missile Barrage|Corki}}
+** Base damage reduced to {{ap|80 to 240 3}} from {{ap|80 to 280 3}}.
+** Bonus AD ratio reduced to {{as|70% '''bonus''' AD}} from {{as|80%|AD}}.
+
+;[[V14.16]]
+* {{ai|Phosphorus Bomb|Corki}}
+** Cooldown increased to {{ap|9 to 7}} seconds from {{ap|8 to 6}}.
+** Mana cost increased to 80 at all ranks from {{ap|60 to 80}}.
+
+;[[V14.14]]
+* Stats
+** Base health reduced to 610 from 640.
+
+;[[V14.12]]
+* Stats
+** Base attack damage reduced to 52 from 55.
+** Attack speed growth increased to {{fd|2.8}}% from {{fd|2.3}}%.
+* {{ai|Phosphorus Bomb|Corki}}
+** Base damage increased to {{ap|70 to 270}} from {{ap|50 to 250}}.
+** AP ratio increased to {{as|100% AP}} from {{as|70% AP}}.
+** Cooldown reduced to {{ap|8 to 6}} seconds from {{ap|9 to 7}}.
+* {{ai|Gatling Gun|Corki}}
+** Mana cost increased to {{ap|50 to 90}} from {{ap|50 to 70}}.
+** Base damage per tick reduced to {{ap|100/16 to 280/16}} from {{ap|100/16 to 300/16}}.
+*** Total damage reduced to {{ap|100 to 280}} from {{ap|100 to 300}}.
+** Resistance reduction per stack reduced to {{ap|12/4 to 20/4}} from {{ap|12/4 to 24/4}}.
+*** Total resistances reduction reduced to {{ap|12 to 20}} from {{ap|12 to 24}}.
+
+;[[V14.11]]
+* {{ai|Missile Barrage|Corki}}
+** {{sbc|Bug Fix:}} After leveling up, the visual ammo count no longer desyncs from his actual ammo count.
+** {{sbc|Bug Fix:}} Upon learning the ability, the visual ammo count now properly displays the ammo '''Corki''' receives (two rockets).
+
+;[[V14.10#May 16th Hotfix|V14.10]] - May 16th Hotfix
+* {{ai|Phosphorus Bomb|Corki}}
+** Base damage increased to {{ap|70 to 250}} from {{ap|70 to 230}}.
+* {{ai|Gatling Gun|Corki}}
+** Bonus AD ratio per tick increased to {{as|{{ap|250/16}}% '''bonus''' AD}} from {{as|{{ap|200/16}}% '''bonus''' AD}}.
+*** Maximum bonus AD ratio increased to {{as|250% '''bonus''' AD}} from {{as|200% '''bonus''' AD}}.
+* {{ai|Missile Barrage|Corki}}
+** Bonus AD ratio increased to {{as|80% '''bonus''' AD}} from {{as|70% '''bonus''' AD}}.
+*** Big One bonus AD ratio increased to {{as|160% '''bonus''' AD}} from {{as|140% '''bonus''' AD}}.
+
+;[[V14.10]] - Gameplay Update
+* Stats
+** Base health reduced to 610 from 640.
+** Health growth reduced to 100 from 103.
+** Mana regeneration growth increased to {{fd|0.7}} from {{fd|0.55}}
+** Base attack damage reduced to 55 from 61.
+** Base attack speed increased to {{fd|0.644}} from {{fd|0.638}}.
+** Attack speed ratio increased to {{fd|0.644}} from {{fd|0.638}}.
+** Attack windup increased to {{fd|11.6}}% from 10%.
+** Base armor increased to 30 from 28.
+** Armor growth reduced to {{fd|4.5}} from {{fd|4.7}}.
+** Acquisition radius increased to 550 units from 500.
+* General
+** Basic attacks re-timed to launch the attack at a more appropriate frame of his attack animation. Basic attacks come out slightly more slowly.
+* {{ai|Hextech Munitions|Corki}}
+** {{sbc|Removed:}} '''Corki's''' basic attacks are no longer modified to deal {{as|80% AD}} {{as|magic damage}} and {{as|20% AD}} {{as|physical damage}}.
+** {{sbc|New Effect:}} '''Corki's''' basic attacks and {{tip|Spellblade}} effects now deal {{as|15% '''bonus''' true damage}}.
+* {{ai|The Package|Corki}} - Removed Innate
+** {{sbc|Removed:}} After {{sbc|10:00}}, ''{{ai|The Package|Corki}}'' is delivered to both corners of the allied fountain, which can be selected by '''Corki''' to pick up after channeling for 1 second. Upon completion of the channel, '''Corki''' gains one cast of {{ai|Special Delivery|Corki}} for 45 seconds, replacing {{ai|Valkyrie|Corki}} for the duration. While holding the ''{{ai|The Package|Corki}}'', '''Corki''' gains {{sti|{{as|40% '''bonus''' movement speed}}}} out of combat and ghosting. '''''Corki''' cannot start the channel to pick up The Package while he is unable to cast abilities.''
+** {{sbc|Removed Ability - {{ai|Special Delivery|Corki}}:}}
+*** {{sbc|Active:}} '''Corki''' dashes with displacement immunity to the target location, knocking aside all enemies in his path 500 units and leaving behind a trail of fire for 5 seconds, which grants sight of the area for its duration and for 3 seconds afterwards. Casting ''Special Delivery'' instantly resets ''{{ais|Valkyrie|Corki}}'' cooldown.
+*** Enemies hit by '''Corki's''' dash or within the trail are burned and slowed by 90% for 2 seconds, refreshing every {{fd|0.25}} seconds while inside the area. The burn deals {{pp|7.5 to 7.5 for 7; then + 1.25*x for 8; then + 2.5*x|formula=static 7.5 until lvl 7; then+1.25 until lvl 15, then+2.5|color=magic damage}} {{as|(+ 50% '''bonus''' AD)}} {{as|(+ 6% AP)}} {{as|magic damage}} every {{fd|0.25}} seconds.
+* {{ai|Phosphorus Bomb|Corki}}
+** Cooldown changed to {{ap|9 to 7}} seconds from 8 at all ranks.
+** Mana cost reduced to {{ap|60 to 80}} from {{ap|60 to 100}}.
+** Missile speed increased to 1100 from 1000.
+** Minimum travel time reduced to {{fd|0.227}} seconds from {{fd|0.25}}.
+** Base damage reduced to {{ap|70 to 230}} from {{ap|75 to 255}}.
+** Bonus AD ratio increased to {{as|120% '''bonus''' AD}} from {{as|70%|ad}}.
+** AP ratio increased to {{as|70% AP}} from {{as|50% AP}}.
+* {{ai|Valkyrie|Corki}}
+** Mana cost increased to {{ap|80 to 100}} from 80 at all ranks.
+** Tick rate changed to {{fd|0.5}} seconds from {{fd|0.25}}.
+** {{sbc|Removed:}} Enemies can no longer take damage from multiple zones.
+** {{sbc|New Effect:}} Now has a minimum dash range of 300.
+** {{sbc|New Effect:}} Damage over time now lingers for 1 second after the target leaves the zone.
+** Particle effects have been scaled up to match the damage radius.
+** Damage particles have been made less spammy.
+* {{ai|Gatling Gun|Corki}}
+** Cooldown reduced to 12 seconds from 16.
+** Mana cost increased to {{ap|50 to 70}} from 50 at all ranks.
+** Damage type changed to physical from 50% physical and 50% magic.
+** Base damage per tick reduced to {{ap|100/16 to 300/16}} from {{ap|120/16 to 320/16}}.
+*** Maximum base damage reduced to {{ap|100 to 300}} from {{ap|120 to 320}}.
+** Bonus AD ratio per tick reduced to {{as|{{ap|200/16}}% '''bonus''' AD|ad}} from {{as|{{ap|240/16}}%|ad}}.
+*** Maximum bonus AD ratio reduced to {{as|200% '''bonus''' AD}} from {{as|240% '''bonus''' AD}}.
+** Maximum number of stacks reduced to 4 from 8.
+** Resistance reduction per stack increased to {{ap|3 to 6}} from {{ap|1 to 2.5}}.
+*** Maximum resistance reduction increased to {{ap|3*4 to 6*4}} from {{ap|1*8 to 2.5*8}}.
+* {{ai|Missile Barrage|Corki}}
+** Recharge timer increased to 20 seconds at all ranks from {{ap|12 to 10 3}}.
+** Mana cost increased to 35 from 20.
+** Maximum ammo reduced to 4 from 7.
+** Damage type changed to physical from magic.
+** Stock upon learning the ability increased to 2 from 1.
+** {{sbc|New Effect:}} Basic attacks on-hit against champions refund {{pp|2 to 4 for 11|0 to 100|type=critical strike chance|color=critical chance|key1=%}} seconds of recharge time.<!-- Since Frank already shared this himself: Dodge and Blind can deny the refund entirely but not Block at the moment.-->
+** Base damage increased to {{ap|80 to 280 3}} from {{ap|80 to 150 3}}.
+*** Big One base damage increased to {{ap|80*2 to 280*2 3}} from {{ap|80*2 to 150*2 3}}.
+** AD ratio changed to {{as|70% '''bonus''' AD}} from {{as|{{ap|25 to 75 3}}% '''total''' AD}}.
+*** Big One AD ratio changed to {{as|{{ap|70*2}}% '''bonus''' AD}} from {{as|{{ap|25*2 to 75*2 3}}% '''total''' AD}}.
+** {{sbc|Removed:}} No longer scales with {{as|12% AP}}, increased to {{as|24% AP}} for the Big One.
+
+;[[V14.3]]
+* {{ai|Valkyrie|Corki}}
+** Cooldown reduced to {{ap|20 to 12}} seconds from {{ap|20 to 16}}.
+** Mana cost reduced to 80 from 100.
+** AP ratio per second increased to {{as|60% AP}} from {{as|40% AP}}.
+* {{ai|Special Delivery|Corki}}
+** Package duration reduced to 45 seconds from 60.
+
+;[[V14.1#January 12th Hotfix|V14.1]] - January 12th Hotfix
+* Stats
+** Base attack damage increased to 61 from 59.
+* {{ai|Missile Barrage|Corki}}
+** AD ratio increased to {{as|{{ap|25 to 75 3}}% AD}} from {{as|{{ap|15 to 75 3}}% AD}}.
+*** Big One AD ratio increased to {{as|{{ap|50 to 150 3}}% AD}} from {{as|{{ap|30 to 150 3}}% AD}}.
+
+;[[V13.24#December 12th Hotfix|V13.24]] - December 12th Hotfix
+* Stats
+** Base health increased to 610 from 588.
+** Health growth reduced to 103 from 105.
+** Base attack damage increased to 59 from 55.
+** Attack damage growth reduced to {{fd|2.5}} from {{fd|2.8}}.
+
+;[[V13.23]]
+* General
+** Now replaces {{ri|Aftershock}} with {{ri|Grasp of the Undying}}.
+** Now replaces {{ri|Glacial Augment}} with {{ri|First Strike}}.
+** Now replaces {{ri|Font of Life}} with {{ri|Demolish}}.
+
+;[[V12.22]]
+* Stats
+** Base mana regeneration reduced to {{fd|7.4}} from {{fd|7.42}}.
+
+;[[V12.21]]
+* Stats
+** Attack damage growth increased to {{fd|2.8}} from {{fd|2.5}}.
+** Health growth increased to 105 from 101.
+
+;[[V12.13]]
+* {{ai|Gatling Gun|Corki}}
+** Bonus AD ratio per tick increased to {{as|15% '''bonus''' AD}} from {{as|10%|AD}}.
+*** Total bonus AD ratio increased to {{as|240% '''bonus''' AD}} from {{as|160%|AD}}.
+* {{ai|Missile Barrage|Corki}}
+** Base damage reduced to {{ap|80 to 150 3}} from {{ap|90 to 160 3}}.
+*** Big One base damage reduced to {{ap|160 to 300 3}} from {{ap|180 to 320 3}}.
+** AP ratio reduced to {{as|12% AP}} from {{as|20% AP}}.
+*** Big One AP ratio reduced to {{as|24% AP}} from {{as|40% AP}}.
+
+;[[V12.10]]
+* Stats
+** Base health increased to 588 from 518.
+** Health growth increased to 101 from 87.
+** Armor growth increased to {{fd|4.7}} from {{fd|3.5}}.
+** Magic resistance growth increased to {{fd|1.3}} from {{fd|0.5}}.
+
+;[[V12.3]]
+* {{ai|Hextech Munitions|Corki}}
+** Package spawn time increased to 10:00 from 8:00.
+** Package respawn timer increased to 300 seconds from 240.
+
+;[[V11.8]]
+* {{ai|Gatling Gun|Corki}}
+** {{sbc|Bug Fix:}} Corrected the tooltip to properly match its actual values.
+
+;[[V10.23]]
+* Stats
+** Base mana reduced to 350 from {{fd|350.16}}.
+** Mana growth increased to 54 from 34.
+
+;[[V10.21]]
+* {{ai|Phosphorus Bomb|Corki}}
+** Bonus AD ratio increased to {{as|70% '''bonus''' AD}} from {{as|50%|AD}}.
+
+;[[V10.7]]
+* {{ai|Special Delivery|Corki}}
+** Minimum DoT duration increased to 2 seconds from {{fd|1.5}}.
+
+;[[V10.3]]
+* {{ai|Special Delivery|Corki}}
+** AD ratio increased to {{as|50% '''bonus''' AD}} from {{as|{{fd|37.5}}%|AD}}.
+** AP ratio increased to {{as|6% AP}} from {{as|5%|AP}}.
+** Minimum DoT duration increased to {{fd|1.5}} seconds from 1.
+** {{sbc|New Effect:}} Now {{tip|slow|slows}} champions that are directly hit and {{tip|airborne|knocked aside}} for {{fd|1.5}} seconds.
+
+;[[V10.1]]
+* {{ai|Missile Barrage|Corki}}
+** Base damage increased to {{ap|90 to 160 3}} from {{ap|90 to 140 3}}.
+
+;[[V9.16]]
+* Stats
+** Base attack damage reduced to 55 from 60.
+** Attack damage growth reduced to {{fd|2.5}} from 3.
+
+;[[V9.14#July 22nd Hotfix|V9.14]] - July 22nd Hotfix
+* {{ai|Hextech Munitions|Corki}}
+** {{sbc|Bug Fix:}} Now properly converts {{iis|Sheen}} entire bonus damage to magic damage.
+
+;[[V9.14]]
+* {{ai|Hextech Munitions|Corki}}
+** {{sbc|Bug Fix:}} The Package no longer spawns only in {{cai|Realm of Death|Mordekaiser}} if '''Corki''' was banished there at the time of its spawn.
+** {{sbc|Undocumented:}} {{iis|Sheen}} bonus damage is no longer split evenly between physical and magic damage. Now only deals physical damage.
+
+;[[V9.13]]
+* {{ai|Hextech Munitions|Corki}}
+** ARAM first package spawn time reduced to 5:00 from 8:00.
+** ARAM package cooldown reduced to 150 seconds from 240.
+* {{ai|Missile Barrage|Corki}}
+** Left missile is now always the next to fire, with new charges loading in from the right.
+
+;[[V9.1]]
+* {{ai|Gatling Gun|Corki}}
+** {{sbc|New Effect:}} Ability icon HUD now shows the remaining duration of the ability.
+
+;[[V8.24b]]
+* {{ai|Missile Barrage|Corki}}
+** Base damage increased to {{ap|90 to 140 3}} from {{ap|75 to 125 3}}.
+
+;[[V8.14]]
+* {{ai|Gatling Gun|Corki}}
+** Total base damage increased to {{ap|120|170|220|270|320}} from {{ap|80|140|200|260|320}}.
+** Total resistance reduction increased to {{ap|8|11|14|17|20}} from {{ap|4|8|12|16|20}}.
+
+;[[V8.12]]
+* General
+** {{sbc|Bug Fix:}} Bolts from {{ii|Runaan's Hurricane}} are now properly converted to partial true damage against champions when they critically strike while he has {{ii|Infinity Edge}}, and no longer partially convert to true damage against non-champions.
+
+;[[V8.6]]
+* {{csl|Corki|Fnatic}}
+** {{ai|The Package|Corki}}
+*** {{sbc|Bug Fix:}} VFX are no longer misplaced when picked up.
+
+;[[V8.3]]
+* Stats
+** Base health regeneration increased to {{fd|5.5}} from {{fd|5.424}}.
+
+;[[V7.24b]]
+* Stats
+** Base attack damage reduced to 60 from 63.
+** Attack damage growth reduced to 3 from {{fd|3.5}}.
+* {{ai|Phosphorus Bomb|Corki}}
+** Base damage reduced to {{ap|75|115|155|195|235}} from {{ap|75|120|165|210|255}}.
+
+;[[V7.24]]
+* {{ai|Hextech Munitions|Corki}}
+** {{sbc|Bug Fix:}} Fixed a bug where the additional damage to minions is also being factored into ''Hextech Munitions''.
+
+;[[V7.22]]
+* Stats
+** Base health increased to 518 from {{fd|512.76}}.
+** Health growth increased to 87 from 82.
+** Base attack damage increased to 63 from 55.
+** Base armor increased to 28 from {{fd|23.38}}.
+* {{ai|Phosphorus Bomb|Corki}}
+** Base damage increased to {{ap|75|120|165|210|255}} from {{ap|70|115|160|205|250}}.
+
+;[[V7.16]]
+* Stats
+** Base attack damage reduced to 55 from 58.
+* {{csl|Corki|Arcade}}
+** {{ai|Gatling Gun|Corki}}
+*** {{sbc|Bug Fix:}} Visuals no longer shoot sideways when under the effect of {{cai|Whimsy|Lulu}}.
+
+;[[V7.12]]
+* Stats
+** Base attack speed increased to {{fd|0.638}} from {{fd|0.625}}.
+** Base attack damage increased to 58 from 56.
+* {{ai|Hextech Munitions|Corki}}
+** Basic attacks now deal 80% magic damage and 20% physical damage from 50% on both types.
+* {{ai|Valkyrie|Corki}}
+** {{sbc|New Effect:}} {{ai|Phosphorus Bomb|Corki}} and {{ai|Missile Barrage|Corki}} can now be buffered during ''Valkyrie's'' travel time.
+
+;[[V7.9]]
+* Stats
+** Magic resistance growth increased to {{fd|0.5}} from 0.
+
+;[[V7.6]]
+* {{csl|Corki|Arcade}}
+** {{ai|Gatling Gun|Corki}}
+*** {{sbc|Bug Fix:}} VFX have been toned down to be less overwhelming.
+** {{ai|Missile Barrage|Corki}}
+*** {{sbc|Bug Fix:}} VFX have been updated to be more recognizable.
+
+;[[V7.4]]
+* General
+** Adjusted splash artwork for {{csl|Corki|Original}}, {{csl|Corki|Ice Toboggan}}, {{csl|Corki|Red Baron}}, {{csl|Corki|Hot Rod}}, {{csl|Corki|Urfrider}}, {{csl|Corki|Dragonwing}} and {{csl|Corki|Fnatic}}.
+* {{csl|Corki|Arcade}}
+** {{sbc|Bug Fix:}} Fixed a bug where his model didn't immediately reappear after his recall animation.
+* {{ai|Missile Barrage|Corki}}
+** Base damage reduced to {{ap|75|100|125}} from {{ap|100|130|160}}.
+** AD ratio reduced to {{as|{{ap|15|45|75}}% AD}} from {{as|{{ap|20|60|100}}% AD}}.
+** AP ratio reduced to {{as|20% AP}} from {{as|30% AP}}.
+** ''Big One'' bonus damage increased to 100% from 50%.
+*** ''Big One'' base damage increased {{ap|150|200|250}} from {{ap|150|195|240}}.
+*** ''Big One'' AD ratio unchanged to {{as|{{ap|30|90|150}}% AD}}.
+*** ''Big One'' AP ratio reduced to {{as|40% AP}} from {{as|45% AP}}.
+** {{sbc|New Effect:}} The number of missiles '''Corki''' has stored is now shown in his secondary resource bar. The resource bar turns red when the next missile is a ''Big One''.
+
+;[[V6.19]]
+* Stats
+** Attack damage growth increased to {{fd|3.5}} from {{ap|2.5}}.
+
+;[[V6.17]]
+* {{ai|Hextech Munitions|Corki}}
+** Attacking wards no longer removes the ''Package's'' out of combat movement speed.
+
+;[[V6.15]]
+* {{ai|Hextech Munitions|Corki}}
+** Package cooldown reduced to 240 seconds from 300.
+
+;[[V6.12]]
+* {{ai|Valkyrie|Corki}}
+** Cooldown changed to {{ap|20|19|18|17|16}} seconds from {{ap|26|23|20|17|14}}.
+* {{ai|Gatling Gun|Corki}}
+** Base damage increased to {{ap|80|140|200|260|320}} from {{ap|80|128|176|224|312}}.
+** Damage ticks per second increased to 4 from 2. ''Stacking resistance reduction cap unchanged''.
+
+;[[V6.11]]
+* {{ai|Missile Barrage|Corki}}
+** AD ratio increased to {{as|{{ap|20|60|100}}% AD}} from {{as|{{ap|20|50|80}}% AD}}.
+
+;[[V6.7]]
+* General
+** New splash artwork for {{csl|Corki|UFO}}.
+** Splash artwork for {{csl|Corki|Red Baron|variant=old2}} updated to the Chinese art.
+
+;[[V6.7]]
+* {{ai|Hextech Munitions|Corki}}
+** {{sbc|Removed:}} 10% increased damage.
+
+;[[V6.3]]
+* {{ai|Phosphorus Bomb|Corki}}
+** Base damage reduced to {{ap|70|115|160|205|250}} from {{ap|80|130|180|230|280}}.
+* {{ai|Missile Barrage|Corki}}
+** Charge time increased to {{ap|12|11|10}} seconds from {{ap|12|10|8}}.
+
+;[[V5.23]]
+* General
+** {{ai|Special Delivery|Corki}}
+*** Sound effects adjusted.
+
+;[[V5.22]]
+* General
+** New ability icons.
+* Stats
+** Attack damage increased to 56 from {{fd|51.24}}.
+** Attack damage growth reduced to {{fd|2.5}} from 3.
+** Mana increased to 280 from {{fd|231.8}}.
+** Mana growth reduced to 34 from 37.
+* {{ai|Hextech Munitions|Corki}} - {{sbc|New Innate}}
+** {{sbc|Hextech Shrapnel Shells:}} Corki's basic attacks deal 110% of his attack damage evenly split between physical and magic damage.
+*** [[Life steal]] will apply to both damage types.
+*** The 55-55 modifiers interact with critical strikes and {{ii|Runaan's Hurricane}}'s {{nie|Wind's Fury}} while other 'bonus damage' effects are applied as normal.
+** {{sbc|The Package:}} After an initial 8 minutes, The Package is delivered to Corki's Fountain, which he can interact with to pick up (~1 second channel time).
+*** Collecting The Package grants Corki 40% out-of-combat movement speed and the ability to cast {{ai|Special Delivery|Corki}} within 60 seconds.
+**** A new Package will be delivery 300 seconds after ''Special Delivery'' is used.
+* {{ai|Valkyrie|Corki}} - {{sbc|Normal W}}
+** Range reduced to 600 from 800.
+* {{ai|Special Delivery|Corki}} - {{sbc|Enhanced W}}
+** {{sbc|Active:}} Corki flies up to 1800 units forward in a line, dropping bombs that knock enemies ~500 units aside and leaving a ~200-units-wide trail of fire in his wake that lingers for 5 seconds. The trail slows enemies by 90% while dealing 30 - 100 (based on level) {{as|(+150% Bonus AD)}} {{as|(+ 20% AP)}} magic damage per second.
+*** {{ai|Valkyrie|Corki}} is instantly ready to cast after Special Delivery is used.
+**** Dash speed: 1500.
+* {{ai|Gatling Gun|Corki}}
+** Base damage increased to {{ap|20|32|44|56|78}} from {{ap|20|32|44|56|68}}.
+** AD ratio increased to {{as|(+ 40% AD)}} from {{as|(+ 20% AD)}}.
+** Damage type changed to half physical and half magic from all physical.
+** {{sbc|New Effect:}} Reduces enemy's magic resistance.
+** Armor and magic resistance shred reduced to {{ap|1|2|3|4|5}} from {{ap|2|4|6|8|10}}.
+* {{ai|Missile Barrage|Corki}}
+** Base damage reduced to {{ap|100|130|160}} from {{ap|100|180|260}}.
+** AD ratio increased to {{as|(+ {{ap|20|50|80}}% AD)}} from {{as|(+ {{ap|20|30|40}}% AD)}}.
+** AP ratio increased to {{as|(+ 30% AP)}} from {{as|(+ 20% AP)}}.
+
+;[[V5.18]]
+* {{ai|Valkyrie|Corki}}
+** Fixed a bug where it was dealing damage too frequently.
+
+;[[V5.1]]
+* {{ai|Valkyrie|Corki}}
+** Mana cost increased to 100 from 50.
+
+;[[V4.21]]
+* {{ai|Phosphorus Bomb|Corki}}
+** Bomb speed reduced to 1000 from 1125.
+
+;[[V4.17]]
+* General 
+** Texture update to Classic, Hot Rod, Ice Toboggan, Red Baron, UFO, and Urfrider.
+
+;[[V4.16]]
+* {{ai|Valkyrie|Corki}}
+** Fixed a bug where it being interrupted would halt Corki's movement but still extend the damage field.
+
+;[[V4.5]]
+* Stats
+** Armor increased to {{fd|17.5}} from {{fd|13.5}}.
+
+;[[V4.3]]
+* {{ai|Phosphorus Bomb|Corki}}
+** {{sbc|New Effect:}} {{as|(+50% Bonus AD)}} ratio.
+** Area of effect indicator is now visible to allies.
+
+;[[V3.14]]
+* {{ai|Phosphorus Bomb|Corki}}
+** Mana cost reduced to {{ap|60|70|80|90|100}} from {{ap|80|90|100|110|120}}.
+** Now lobs a bomb through the air that explodes at the target location instead of instantly damaging the area.
+** Cast range increased to 825 from 600.
+** Now grants vision while the bomb is in the air.
+* {{ai|Gatling Gun|Corki}}
+** Mana cost reduced to 50 at all ranks from {{ap|60|65|70|75|80}}.
+* {{ai|Missile Barrage|Corki}}
+** AD ratio increased to {{as|(+ {{ap|20|30|40}}% AD)}} from {{as|(+ 20% AD)}} at all ranks.
+
+;[[V3.13]]
+* Stats
+** Attack speed reduced to {{fd|0.625}} from {{fd|0.658}}.
+* {{ai|Missile Barrage|Corki}}
+** Cooldown increased to 2 seconds (static) from {{fd|1.2}}.
+** Base damage reduced to {{ap|100|180|260}} from {{ap|120|190|260}}.
+
+;[[V3.9]]
+* {{ai|Valkyrie|Corki}}
+** Mana cost reduced to 50 from 100.
+* {{ai|Missile Barrage|Corki}}
+** Mana cost reduced to 20 at all ranks from {{ap|30|35|40}}.
+
+;[[V3.8]]
+* {{ai|Missile Barrage|Corki}}
+** Fixed a bug where it would sometimes fail to deal damage.
+
+;[[V3.6]]
+* {{ai|Missile Barrage|Corki}}
+** Fixed a bug where using it restarted the cooldown for next missile.
+
+;[[V3.5 (Balance update)]]
+* {{ai|Missile Barrage|Corki}}
+** {{ai|Big One|Corki}} now fires after every 3rd missile from every 4th.
+** Charge time reduced to {{ap|12|10|8}} seconds from 12 at all ranks.
+
+;[[V1.0.0.154]]
+* {{ai|Gatling Gun|Corki}}
+** Mana cost reduced to {{ap|60|65|70|75|80}} from {{ap|60|70|80|90|100}}.
+
+;[[V1.0.0.152]]
+* Stats
+** Movement speed increased to 325 from 300.
+
+;[[V1.0.0.146]]
+* {{ai|Hextech Shrapnel Shells|Corki}}
+** No longer benefits from critical strikes.
+* {{ai|Valkyrie|Corki}}
+** Cooldown increased to {{ap|26|23|20|17|14}} seconds from {{ap|20|18|16|14|12}}.
+* {{ai|Missile Barrage|Corki}}
+** Charge time increased to 12 seconds from 10.
+
+;[[V1.0.0.143]]
+* General
+** New splash artwork for {{csl|Corki|Original}}.
+* {{ai|Valkyrie|Corki}}
+** Targeting indicator now scales with distance from Corki.
+
+;[[V1.0.0.141]]
+* {{ai|Missile Barrage|Corki}}
+** Area of effect and particle now properly centered around point of impact.
+** Icon is now tinted when {{ai|Big One|Corki}} is ready.
+
+;[[V1.0.0.129]]
+* {{ai|Phosphorus Bomb|Corki}}
+** Base damage increased to {{ap|80|130|180|230|280}} from {{ap|70|120|170|220|270}}.
+** Now reveals non-stealthed champions for 6 seconds in addition to revealing the area for the duration.
+
+;[[V1.0.0.127]]
+* {{ai|Gatling Gun|Corki}}
+** Now deals {{ap|20|32|44|56|68}} damage per second.
+** Duration changed to 4 seconds at all ranks.
+** AD ratio changed to Bonus from Total.
+
+;[[V1.0.0.123]]
+* {{ai|Missile Barrage|Corki}}
+** Cooldown before next charge and current stacks now shown in the same buff.
+
+;[[V1.0.0.122]]
+* {{ai|Phosphorus Bomb|Corki}}
+** No longer blinds.
+** Base damage reduced to {{ap|70|120|170|220|270}} from {{ap|80|130|180|230|280}}.
+* {{ai|Gatling Gun|Corki}}
+** AD ratio reduced to {{as|(+ 20% AD)}} from {{as|(+ 25% AD)}}
+* {{ai|Missile Barrage|Corki}}
+** {{ai|Big One|Corki}} bonus damage reduced to 50% from 60.
+
+;[[V1.0.0.118]]
+* {{ai|Valkyrie|Corki}}
+** Fixed a bug that was causing the line missile targeting display to be offset.
+* {{ai|Missile Barrage|Corki}}
+** Fixed a bug causing the line missile targeting display to be offset.
+
+;[[V1.0.0.106]]
+* Stats
+** Movement speed reduced to 300 from 310.
+* {{ai|Phosphorus Bomb|Corki}}
+** No longer reveals stealthed units.
+* {{ai|Gatling Gun|Corki}}
+** Fixed a bug where it could hit unseen non-champion stealthed targets like wards.
+** Fixed a bug where it was dealing too much damage.
+* {{ai|Missile Barrage|Corki}}
+** Tooltip corrected.
+
+;[[V1.0.0.105]]
+* {{ai|Valkyrie|Corki}}
+** Level-up tooltip corrected to show the effects of Corki's current cooldown reduction.
+* {{ai|Gatling Gun|Corki}}
+** Tooltip corrected.
+* {{ai|Missile Barrage|Corki}}
+** Base damage reduced to {{ap|120|190|260}} from {{ap|125|200|275}}.
+** Mana cost increased to {{ap|30|35|40}} from {{ap|25|30|35}}.
+** {{ai|Big One|Corki}} bonus damage reduced to 60% from 100.
+** Tooltip corrected.
+
+;[[V1.0.0.104]]
+* {{ai|Valkyrie|Corki}}
+** Range increased to 800 from 700.
+** Speed increased to 650 from 500.
+* {{ai|Missile Barrage|Corki}}
+** Tooltip updated to reflect {{ai|Big One|Corki}} deals double damage.
+** {{sbc|New Effect:}} {{as|(+20% AD)}} ratio in addition to AP one.
+** {{sbc|New Effect:}} Recharge time is reduced by cooldown reduction effects.
+** {{sbc|New Effect:}} Recharge time does not progress while at maximum missile storage capacity.
+** {{sbc|New Effect:}} Corki respawns with 4 missiles.
+
+;[[V1.0.0.103]]
+* {{ai|Phosphorus Bomb|Corki}}
+** Mana cost reduced to {{ap|80|90|100|110|120}} from {{ap|90|100|110|120|130}}.
+* {{ai|Gatling Gun|Corki}}
+** Mana cost reduced to {{ap|60|70|80|90|100}} from {{ap|60|75|90|105|120}}.
+
+;[[V1.0.0.100]]
+* Stats
+** Attack range increased to 550 from 500.
+** Attack speed per level increased to {{fd|2.3}}% from {{fd|1.86}}.
+* {{ai|Valkyrie|Corki}}
+** Can no longer be cast while rooted.
+* {{ai|Missile Barrage|Corki}}
+** Charge time reduced to 10 seconds from 14.
+
+;[[V1.0.0.94]]
+* {{ai|Missile Barrage|Corki}}
+** {{sbc|New Effect:}} Counter indicating how close to {{ai|Big One|Corki}}.
+** {{sbc|New Effect:}} Grants one missile when unlocking.
+** {{sbc|New Effect:}} Charges while dead and will no longer resets stack count upon death.
+
+;[[V1.0.0.72]]
+* {{ai|Valkyrie|Corki}}
+** Animation improved.
+
+;[[V1.0.0.63]]
+* {{ai|Phosphorus Bomb|Corki}}
+** Area of effect reduced to 225 from 250.
+** Mana cost increased to {{ap|90|100|110|120|130}} from {{ap|70|85|100|115|130}}.
+** Fixed a bug causing the particle to show above the fog of war even without vision of that area.
+** Fixed a bug where using it placed a buff on Corki saying he would miss on attacks.
+** Fixed a bug where the vision granted disappeared upon using a basic attack.
+* {{ai|Valkyrie|Corki}}
+** Cast range reduced to 700 from 900.
+** Mana cost increased to 100 from {{ap|100|90|80|70|60}}.
+* {{ai|Missile Barrage|Corki}}
+** Area of effect reduced to 200 from 225.
+** {{ai|Big One|Corki}} area of effect reduced to 300 from 350.
+** Mana cost increased to {{ap|25|30|35}} from {{ap|20|25|30}}.
+
+;[[V1.0.0.61]]
+* {{ai|Phosphorus Bomb|Corki}}
+** Blind duration reduced to 3 seconds from 4.
+* {{ai|Valkyrie|Corki}}
+** Cast range reduced to 900 from 1000.
+
+;[[V0.9.25.24]]
+* Stats
+** Mana regen reduced to {{fd|0.8}} from {{fd|0.88}}.
+** Mana regen per level reduced to {{fd|0.07}} from {{fd|0.08}}.
+* {{ai|Phosphorus Bomb|Corki}}
+** Target's miss chance reduced to 35% from 50.
+** Mana cost increased to {{ap|70|85|100|115|130}} from {{ap|60|75|90|105|120}}.
+* {{ai|Gatling Gun|Corki}}
+** Base damage reduced to {{as|25% Total AD}} from 33.
+* {{ai|Valkyrie|Corki}}
+** AP ratio reduced to {{as|(+ 40% AP)}} from {{as|(+ 80% AP)}}.
+* {{ai|Missile Barrage|Corki}}
+** Charge time increased to 14 seconds from 12.
+** Mana cost increased to {{ap|20|25|30}} from {{ap|15|20|25}}.
+
+;[[V0.9.25.21]]
+* Added
+** {{ai|Hextech Shrapnel Shells|Corki}} - {{sbc|I}}
+*** Corki's basic attacks deal 20% additional true damage.
+** {{ai|Phosphorus Bomb|Corki}} - {{sbc|Q}}
+*** Corki fires a bomb at a target location. In addition to dealing damage the blast reduces an enemy's chance to hit by 50% and reveals nearby stealthed units for 4 seconds.
+** {{ai|Valkyrie|Corki}} - {{sbc|W}}
+*** Corki surges to target location, dropping bombs that create a trail of destruction for opponents who remain in the fire.
+** {{ai|Gatling Gun|Corki}} - {{sbc|E}}
+*** Corki's gatling gun fires rapidly, dealing 40% of his total damage twice a second in an area in front of him and shredding the armor of enemies who are under continuous fire.
+** {{ai|Missile Barrage|Corki}} - {{sbc|R}}
+*** Corki fires a missile towards his target location that will collide with the first enemy it hits dealing damage to units around the target. Corki stores one missile every 12 seconds up to 7 missiles total. Every fourth missile will be a {{ai|Big One|Corki}}.
+
+<noinclude>{{References}}</noinclude>
+==See also==
+{{Champions}}
+[[Category:Corki]][[Category:LoL patch history]]

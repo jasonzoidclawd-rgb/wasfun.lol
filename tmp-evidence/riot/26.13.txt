@@ -1,0 +1,33 @@
+https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-13-notes/ published 2026-06-23T18:00:00.000Z
+## ARAM: Mayhem
+Hello ARAMers! In this patch, along with several recent hotfixes, we're continuing our work to create a healthier balance between new and existing Augments. In our recent hotfixes, we have meaningfully improved how Ability Augments are offered to champions. These augments are now offered on spells that champions benefit from. We also fixed issues where certain spells could incorrectly receive augments that didn't work on them. We also fixed an issue that prevented several critical strike-related Augments, such as Jeweled Gauntlet and It's Critical, from appearing as often as intended. Additionally, we resolved a bug that significantly reduced the chance of Ability Augments appearing in the third and fourth Augment slots. Over the past week, we've continued tuning our new Augments. Some overperforming options, such as Tooth Fairy and Archmage, have received adjustments to bring them more in line with other choices. Meanwhile, weaker Augments like Glass Cannon and Pin Cushion have received buffs and usability improvements to help them better deliver on their intended fantasies. We'll continue monitoring Augment performance and player sentiment as we work to keep Mayhem feeling fresh, balanced, and exciting. See you on the Bridge!
+#### Augments
+Archmage
+- Tier: Gold ⇒ Prismatic
+Combusting Interest
+- Percent Gold from Damage: 1% ⇒ 0.75%
+From Down Town
+- Added restrictions to the largest Area of Effect size.
+Glass Cannon
+- True Damage Percent: 15% ⇒ 25% / 15% melee / ranged
+Pin Cushion
+- Damage per Nail: 20 - 30 ⇒ 20 - 60
+Pressure Cooker
+- Total Burn Damage: 2% max Health ⇒ 1.5% max Health
+Quickstep
+- Tier: Prismatic ⇒ Gold
+Spirit Bomb
+- Shield Duration: 4s ⇒ 2s
+Tooth Fairy
+- Burst Threshold: 20% ⇒ 25%
+- Lethality and Magic Penetration: 5 ⇒ 4
+Twinfire
+- Critical Chance: 15% ⇒ 25%
+Void Immolation
+- Added Passive Desolate: Killing an enemy deals magic damage around them.
+Youch My Coins
+- Coin Drops: 16 ⇒ 9
+#### Bugfixes
+- Fixed a bug where The Biggest Snowball Ever was dealing double damage to the target.
+- Fixed a bug where missing Health damage was calculated incorrectly.
+- Fixed a bug where two players having Pat on the back can result in infinite shields

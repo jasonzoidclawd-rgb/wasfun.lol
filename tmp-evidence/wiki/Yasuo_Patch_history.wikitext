@@ -1,0 +1,501 @@
+{{LoL navigation}}
+
+==Release version==
+;[[V26.22]]
+* {{ai|Steel Tempest|Yasuo}}
+** AP ratio reduced to {{as|100% AD}}  {{as|105% AD}}.
+
+;[[V26.17]]
+* {{ai|Way of the Wanderer|Yasuo}}
+** Total critical strike damage reduction reduced to 5% from 10%.
+
+;Unknown Patch
+* {{ai|Steel Tempest|Yasuo}}
+** {{sbc|Undocumented / New Effect:}} If the first target hit by ''Steel Tempest'' is a {{tip|champion}}, {{ri|Hail of Blades}} will be triggered or refresh its buff duration.
+** {{sbc|Undocumented / New Effect:}} Once per {{tip|cast instance}}, upon hitting a {{tip|champion}}, ''Steel Tempest'' will consume a stack of {{ri|Hail of Blades}}.
+
+;[[V26.01]]
+* {{ai|Way of the Wanderer|Yasuo}}
+** {{sbc|New Effect:}} Now reduces his total critical strike damage by 10%.
+*** ''Base critical strike damage increased to 180% from 175%.''
+
+;[[V25.14]]
+* Stats
+** Attack damage growth reduced to {{fd|2.5}} from 3.
+
+;[[V25.11]]
+* {{ai|Last Breath|Yasuo}}
+** {{sbc|Bug Fix:}} While he has gained the effects of the bonus-armor penetration, no longer incorrectly deals excessive damage to {{ci|K'Sante}} who is {{ai|All Out|K'Sante}} and has equipped {{ri|Aftershock}}.
+** {{sbc|Undocumented:}} Percentage bonus-armor penetration now stacks additively with other sources of percentage armor penetration.
+
+;[[V25.05]]
+* {{ai|Steel Tempest|Yasuo}}
+** {{sbc|Bug Fix:}} While Gathering Storm stacks and {{ais|Sweeping Blade|Yasuo|Ride the Wind}} stacks are expiring or have expired very close in time to one another, ''Steel Tempest'' no longer fails to cast.
+
+;[[V25.04]]
+* {{ai|Way of the Wanderer|Yasuo}}
+** {{sbc|Removed:}} No longer grants Yasuo a critical damage penalty of 10%.
+*** This penalty would also apply to {{ai|Steel Tempest|Yasuo}}.
+* {{ai|Wind Wall|Yasuo}}
+** {{sbc|Bug Fix:}} {{cai|Hostile Takeover|Renata Glasc}} no longer sometimes bypasses Wind Wall.
+
+;Unknown Patch
+* {{ai|Last Breath|Yasuo}}
+** Now avoids putting Yasuo in range of the {{tip|Nexus Obelisk}}, if possible.
+
+;[[V14.24]]
+* {{ai|Wind Wall|Yasuo}}
+** {{sbc|Bug Fix:}} SFX is no longer audible through the Fog of War.
+
+;[[V14.20]]
+* {{ai|Steel Tempest|Yasuo}}
+** Total critical damage penalty changed to -10% from -20%. No longer applies an ''additional'' critical damage penalty; only applies {{ais|Way of the Wanderer|Yasuo}} penalty.
+*** Critical strike AD ratio increased to {{as|{{tt|{{ap|175*0.9*1.05}}%|175% base critical damage{{times}}Way of the Wanderer's penalty of -10%}} AD}} from {{as|{{tt|{{ap|0.9*0.9333*175|round=1}}%|175% base critical damage{{times}}Way of the Wanderer's penalty of -10%{{times}}Steel Tempest's 93.33% total damage modifier when critically striking}} AD}}.
+* {{ai|Last Breath|Yasuo}}
+** Bonus armor penetration increased to 60% from 50%.
+
+;[[V14.15]]
+* Stats
+** Base armor increased to 32 from 30.
+* {{ai|Sweeping Blade|Yasuo}}
+** Base damage increased to {{ap|70 to 130}} from {{ap|60 to 100}}.
+** Bonus damage per stack increased to 25% at all levels from {{pp|15 to 25|key=%}}.
+
+;[[V14.11]]
+* {{ai|Steel Tempest|Yasuo}}
+** {{sbc|Bug Fix:}} Using {{si|Recall}} during a {{ai|Sweeping Blade|Yasuo}} + ''Steel Tempest'' combo no longer incorrectly delays the knock-up until ''Recall's'' channel ends or is interrupted.
+
+;[[V14.10]]
+* {{ai|Way of the Wanderer|Yasuo}}
+** Critical strike chance multiplier reduced to 2 from {{fd|2.5}}.
+** Bonus attack damage per excess critical strike chance increased to {{fd|0.5}} from {{fd|0.4}}.
+
+;[[V14.9]]
+* Stats
+** Selection radius increased to 120 units from 75.
+
+;[[V13.15]]
+* {{ai|Way of the Wanderer|Yasuo}}
+** Base shield increased to {{pp|125+(475/17*(x-1)*(0.7025+0.0175*(x-1)))}} (now uses level growth formula) from {{pp|125;130;135;140;150;160;170;185;200;220;245;275;300;350;400;450;525;600}}.
+
+;[[V13.14]]
+* {{ai|Way of the Wanderer|Yasuo}}
+** {{sbc|Bug Fix:}} {{ii|Rageknife}} no longer disables the critical strike chance conversion.
+
+;[[V13.10#May 18th Hotfix|V13.10]] - May 18th Hotfix
+* Stats
+** Health growth increased to 110 from 101.
+* {{ai|Way of the Wanderer|Yasuo}}
+** Base shield increased to {{pp|125;130;135;140;150;160;170;185;200;220;245;275;300;350;400;450;525;600}} from {{pp|100;105;110;115;125;135;145;160;175;195;220;250;275;325;375;425;500;575}}.
+* {{ai|Wind Wall|Yasuo}}
+** Cooldown reduced to {{ap|25 to 17}} seconds from {{ap|30 to 18}}.
+
+;[[V13.7]]
+* {{ai|Way of the Wanderer|Yasuo}}
+** Base shield increased to {{pp|100;105;110;115;125;135;145;160;175;195;220;250;275;325;375;425;500;575}} from {{pp|100;105;110;115;120;130;140;150;160;170;180;200;220;250;290;350;410;475}}.
+* {{ai|Sweeping Blade|Yasuo}}
+** Number of stacks increased to 4 from 2.
+** {{sbc|Removed:}} No longer increases base damage by {{ap|15 to 25}} per stack.
+** {{sbc|New Effect:}} Now increases total damage by {{pp|15 to 25|key=%}} per stack.
+
+;[[V12.10]]
+* Stats
+** Base health increased to 590 from 520.
+** Health growth increased to 101 from 87.
+** Armor growth increased to {{fd|4.6}} from {{fd|3.4}}.
+** Magic resistance growth increased to {{fd|2.05}} from {{fd|1.25}}.
+* {{ai|Way of the Wanderer|Yasuo}}
+** Base shield reduced to {{pp|100 to 120 for 5;130 to 180 for 6;200;220;250;290;350;410;475}} from {{pp|115;120;125;130;135;145;155;165;180;195;210;240;270;305;345;395;455;525}}.
+
+;[[V12.7]]
+* Stats
+** Base health increased to 520 from 490.
+* {{ai|Last Breath|Yasuo}}
+** Cooldown reduced to {{ap|70 to 30 3}} seconds from {{ap|80 to 30 3}}.
+
+;[[V12.2]]
+* {{ai|Steel Tempest|Yasuo}}
+** AD ratio increased to {{as|105% AD}} from {{as|100% AD}}.
+** Total critical damage penalty unchanged (-20%). Critical damage modifier increased to {{fd|93.33}}% from {{fd|88.89}}%.
+*** Critical strike AD ratio increased to {{as|{{tt|{{ap|175*0.9*0.9333|round=1}}%|175% base critical damage{{times}}Way of the Wanderer's penalty of -10%{{times}}Steel Tempest's 93.33% total damage modifier when critically striking}} AD|ad}} from {{as|{{tt|{{ap|175*0.9*0.8889|round=1}}%|175% base critical damage{{times}}Way of the Wanderer's penalty of -10%{{times}}Steel Tempest's 88.89% total damage modifier when critically striking}} AD|ad}}.
+
+;[[V11.22]]
+* {{csl|Yasuo|Nightbringer}}
+** {{sbc|Bug Fix:}} Voiceover issues have been fixed.
+
+;[[V11.14]]
+* {{ai|Sweeping Blade|Yasuo}}
+** {{sbc|Bug Fix:}} No longer occasionally fails to plays its proper animation and instead use his moving animation.
+
+;[[V11.10]]
+* {{ai|Steel Tempest|Yasuo}}
+** {{sbc|Bug Fix:}} {{iis|Navori Quickblades}} ''Deft Strikes'' now properly trigger on {{cais|Steel Tempest|Yasuo}} spin (if used while casting {{ai|Sweeping Blade|Yasuo}}) and {{cais|Mortal Steel|Yone}} third cast (whirlwind).
+
+;[[V11.7]]
+* Stats
+** Attack damage growth increased to 3 from {{fd|2.2}}.
+
+;[[V11.6]]
+* {{ai|Steel Tempest|Yasuo}}
+** {{sbc|Undocumented:}} Critical strike damage formula now accounts for {{ais|Way of the Wanderer|Yasuo}} -10% critical damage penalty, instead of applying a single independent modifier. '''''Actual damage unchanged.'''''
+*** New calculation: [{{tt|175%|Base critical damage}}{{times}}(1-{{tt|{{fd|0.1}}|Intent's penalty, 10%}}){{times}}{{tt|{{fd|0.8889}}|Steel Tempest's total damage modifier when critically striking, 88.89%}}] = {{as|{{ap|175*0.9*0.8889|round=2}}% AD|ad}}, for a total critical damage penalty of -20%.
+*** Old calculation: [{{tt|175%|Base critical damage}}{{times}}(1-{{tt|{{fd|0.2}}|Steel Tempest's total critical damage penalty, 20%}})] = {{as|{{ap|175*0.8}}% AD|ad}}, for a critical damage penalty of -20%.
+
+;[[V11.1]]
+* Stats
+** Attack damage growth reduced to {{fd|2.2}} from {{fd|3.2}}.
+* {{ai|Way of the Wanderer|Yasuo}}
+** Bonus critical strike chance increased to 150% from 100%.
+** Bonus attack damage per excess critical strike chance reduced to {{as|{{fd|0.4}} '''bonus''' attack damage}} from {{as|{{fd|0.5}}|AD}}.
+
+;[[V10.25]]
+* Stats
+** Attack speed growth increased to {{fd|3.5}}% from {{fd|2.5}}%.
+
+;[[V10.24]]
+* {{ai|Way of the Wanderer|Yasuo}}
+** {{sbc|New Effect:}} '''Way of the Wanderer's''' critical strike-related effects now wait to activate until any other effects that care about critical strikes have been taken care of.
+
+;[[V10.23]]
+* {{ai|Way of the Wanderer|Yasuo}}
+** {{sbc|New Effect:}} Now converts every 1% excess critical strike chance into {{as|{{fd|0.5}} '''bonus''' AD}}.
+** {{sbc|Bug Fix:}} Shield strength fixed back to {{pp|115;120;125;130;135;145;155;165;180;195;210;240;270;305;345;395;455;525}} from {{pp|120;125;130;135;145;155;165;180;195;210;140;170;305;345;395;455;525;605}}.
+
+;[[V10.21]]
+* {{ai|Way of the Wanderer|Yasuo}}
+** {{sbc|Bug:}} Shield strength changed to {{pp|120;125;130;135;145;155;165;180;195;210;140;170;305;345;395;455;525;605}} from {{pp|115;120;125;130;135;145;155;165;180;195;210;240;270;305;345;395;455;525}}.
+
+;[[V10.18]]
+* General
+** Updated voice over.
+
+;[[V10.16]]
+* General
+** Updated voice over.
+* Stats
+** Base magic resistance increased to 32 from 30.
+* {{ai|Last Breath|Yasuo}}
+** Base damage increased to {{ap|200 to 500 3}} from {{ap|200 to 400 3}}.
+
+;[[V10.12]]
+* Stats
+** Base health reduced to 490 from 523.
+* {{ai|Way of the Wanderer|Yasuo}}
+** Shield increased to {{pp|115;120;125;130;135;145;155;165;180;195;210;240;270;305;345;395;455;525}} from {{pp|100;105;110;115;120;130;140;150;165;180;200;225;255;290;330;380;440;510}}.
+* {{ai|Wind Wall|Yasuo}}
+** Cooldown increased to {{ap|30 to 18}} seconds from {{ap|26 to 18}}.
+
+;[[V10.4]]
+* {{ai|Steel Tempest|Yasuo}}
+** {{sbc|Undocumented:}} Is no longer special cased to consume a stack of {{ri|Hail of Blades}} [[on-hit]] (consuming an additional stack in the process).
+
+;[[V10.3]]
+* {{ai|Steel Tempest|Yasuo}}
+** Now correctly triggers [[on-attack]] effects.
+
+;[[V10.1]]
+* {{ai|Steel Tempest|Yasuo}}
+** {{sbc|Bug Fix:}} Voice over lines restored.
+* {{ai|Sweeping Blade|Yasuo}}
+** {{sbc|Bug Fix:}} Voice over lines restored.
+
+;[[V9.24]]
+* {{ai|Steel Tempest|Yasuo}}
+** {{sbc|Undocumented:}} Now consumes a stack of {{ri|Hail of Blades}} [[on-hit]].
+
+;[[V9.23]]
+* {{csl|Yasuo|True Damage}}
+** Loading screen border is now uniquely colored per True Damage skin.
+
+;[[V9.21]]
+* {{ai|Last Breath|Yasuo}}
+** {{sbc|Bug Fix:}} Dashing through the {{ii|Eye of the Herald}} with ''Last Breath'' no longer has that non-champion entity pick it up.
+
+;[[V9.14]]
+* {{ai|Wind Wall|Yasuo}}
+** {{sbc|Undocumented:}} Projectiles can no longer sometimes go through the wind wall.
+
+;[[V9.9#April 30th Hotfix|V9.9]] - April 30th Hotfix
+* {{ai|Steel Tempest|Yasuo}}
+** {{sbc|Bug Fix:}} Fixed a bug where it would have no cooldown if cast at a far distance during {{ai|Sweeping Blade|Yasuo}}.
+
+;[[V9.6]]
+* {{ai|Steel Tempest|Yasuo}}
+** {{sbc|New Effect:}} Secondary targets hit are now accounted for by runes.
+** {{sbc|New Effect:}} {{ai|Sweeping Blade|Yasuo}} cast secondary targets hit are now accounted for by runes.
+
+;[[V9.4]]
+* Stats
+** Base attack damage reduced to 60 from 63.
+* {{ai|Steel Tempest|Yasuo}}
+** Critical damage penalty changed to -20% from -10%.
+*** Critical strike AD ratio reduced to {{as|{{ap|200*0.8}}% AD}} from {{as|{{ap|200*0.9}}% AD}}.
+
+;[[V9.3]]
+* {{csl|Yasuo|Nightbringer}}
+** {{ai|Last Breath|Yasuo}}
+*** {{sbc|Bug Fix:}} Voiceover has been restored.
+
+;[[V9.2]]
+* {{ai|Steel Tempest|Yasuo}}
+** {{sbc|Bug Fix:}} Restored on-hit VFX for tornado.
+** {{sbc|Bug Fix:}} Restored missing VFX on {{ai|Sweeping Blade|Yasuo}} - ''Steel Tempest'' combo cast.
+* {{ai|Last Breath|Yasuo}}
+** {{sbc|Bug Fix:}} Restored missing buff particles on his sword after casting ''Last Breath''.
+* {{csl|Yasuo|High Noon}}
+** {{sbc|Bug Fix:}} Restored missing swipe trails on basic attacks.
+** {{ai|Steel Tempest|Yasuo}}
+*** {{sbc|Bug Fix:}} Restored on-hit VFX for tornado.
+*** {{sbc|Bug Fix:}} Restored missing VFX on {{ai|Sweeping Blade|Yasuo}} - ''Steel Tempest'' combo cast.
+* {{csl|Yasuo|PROJECT}}
+** {{sbc|Bug Fix:}} Restored missing swipe trails on basic attacks.
+** {{ai|Steel Tempest|Yasuo}}
+*** {{sbc|Bug Fix:}} Restored on-hit VFX for tornado.
+*** {{sbc|Bug Fix:}} Restored missing VFX on {{ai|Sweeping Blade|Yasuo}} - ''Steel Tempest'' combo cast.
+** {{ai|Last Breath|Yasuo}}
+*** {{sbc|Bug Fix:}} Restored missing buff particles on his sword after casting ''Last Breath''.
+
+;[[V9.1]]
+* {{ai|Steel Tempest|Yasuo}}
+** {{sbc|New Effect:}} Ability icon border now shows the remaining time to recast the ability.
+* {{ai|Last Breath|Yasuo}}
+** {{sbc|New Effect:}} Can now ping whether the ability is within range or not.
+
+;[[V8.24]]
+* {{csl|Yasuo|Nightbringer}} and {{csl|Yasuo|PROJECT}}
+** {{ai|Steel Tempest|Yasuo}}
+*** {{sbc|Bug Fix:}} Audio cues have been restored.
+
+;[[V8.18]]
+* General
+** {{sbc|Undocumented:}} Major rescript of all abilities.
+
+;[[V8.18#Hotfixes]] - Unknown Date Hotfix
+* {{ai|Way of the Wanderer|Yasuo}}
+** {{sbc|Bug Fix:}} No longer generates Flow at half the intended rate.
+* {{ai|Steel Tempest|Yasuo}}
+** {{sbc|Undocumented / Bug Fix:}} Fixed a bug where Yasuo could enter a state where every Q cast would be a tornado.
+
+;[[V8.11#June 1st Hotfix|V8.11]] - June 1st Hotfix
+* Stats
+** Base attack damage increased to 63 from 60.
+* {{ai|Way of the Wanderer|Yasuo}}
+** {{sbc|Bug Fix:}} The combination of {{ii|Brawler's Gloves}} and {{ii|Infinity Edge}} now properly grants 40% critical strike chance.
+* {{ai|Steel Tempest|Yasuo}}
+** Critical damage penalty changed to -10% from -25%.
+*** Critical strike AD ratio increased to {{as|{{ap|200*0.9}}% AD}} from {{as|{{ap|200*0.75}}% AD}}.
+
+;[[V8.11]]
+* {{ai|Way of the Wanderer|Yasuo}}
+** {{sbc|Bug Fix:}} Now correctly generates a shield in response to damage from {{cai|Hallucinate|Shaco}} clone.
+
+;[[V8.8]]
+* {{csl|Yasuo|Nightbringer}} and {{csl|Yasuo|PROJECT|PROJECT: Yasuo}}
+** {{ai|Steel Tempest|Yasuo}}
+*** {{sbc|Bug Fix:}} Ground particle no longer clips into the ground on elevation change.
+
+;[[V8.3]]
+* Stats
+** Base health regeneration reduced to {{fd|6.5}} from {{fd|6.512}}.
+
+;[[V8.2]]
+* {{ai|Sweeping Blade|Yasuo}}
+** {{sbc|New Effect:}} Now draws nearby minion aggro when targeting an enemy champion.
+* {{ai|Last Breath|Yasuo}}
+** {{sbc|New Effect:}} Now draws nearby minion aggro when targeting an enemy champion.
+
+;[[V7.24b]]
+* Stats
+** Magic resistance growth increased to {{fd|1.25}} from {{fd|0.5}}.
+* {{ai|Steel Tempest|Yasuo}}
+** Base damage increased to {{ap|20|45|70|95|120}} from {{ap|20|40|60|80|100}}.
+* {{ai|Last Breath|Yasuo}}
+** Range increased to 1400 from 1200.
+
+;[[V7.23]]
+* {{csl|Yasuo|High Noon}} and {{csl|Yasuo|PROJECT|PROJECT: Yasuo}}
+** {{sbc|Bug Fix:}} On-hit VFX have been restored.
+* {{csl|Yasuo|Blood Moon}}
+** {{sbc|Bug Fix:}} Crescent moon VFX no longer disappear when moving the camera away and back.
+
+;[[V7.22]]
+* Stats
+** {{sbc|New:}} Now has +4% '''bonus''' attack speed at level 1.
+** Base attack damage increased to 60 from {{fd|55.376}}.
+** Base armor increased to 30 from {{fd|24.712}}.
+** Base health increased to 523 from {{fd|517.76}}.
+** Health growth increased to 87 from 82.
+
+;[[V7.17]]
+* {{ai|Last Breath|Yasuo}}
+** {{sbc|Bug Fix:}} Can no longer activate {{ii|Zeke's Convergence}} by attempting to casting ''Last Breath'' on enemy who is not currently knocked up.
+
+;[[V7.16]]
+* {{csl|Yasuo|Nightbringer}}
+** {{sbc|Bug Fix:}} No longer faces the wrong direction during his channel animation.
+
+;[[V7.13]]
+* {{csl|Yasuo|Nightbringer}}
+** {{sbc|Bug Fix:}} Fixed special borders being cut off at the bottom during loading screen.
+
+;[[V7.12]]
+* {{csl|Yasuo|High Noon}}
+** {{ai|Sweeping Blade|Yasuo}}
+*** {{sbc|Bug Fix:}} Now correctly shouts his VO when casting it.
+
+;[[V7.11]]
+* {{ai|Steel Tempest|Yasuo}}
+** Stack duration reduced to 6 seconds from 10.
+
+;[[V7.10]]
+* {{ai|Wind Wall|Yasuo}}
+** {{sbc|Bug Fix:}} Enemies no longer lose spell shields when walking through the very edge of ''Wind Wall''.
+
+;[[V7.9]]
+* Stats
+** Magic resistance growth increased to {{fd|0.5}} from 0.
+
+;[[V7.8]]
+* {{csl|Yasuo|High Noon}}
+** {{ai|Way of the Wanderer|Yasuo}}
+*** {{sbc|Bug Fix:}} Chromas no longer use the base skin particles.
+
+;[[V7.2]]
+* {{ai|Sweeping Blade|Yasuo}}
+** Base damage reduced to {{ap|60|70|80|90|100}} from {{ap|70|90|110|130|150}}.
+** {{sbc|New Effect:}} Has a {{as|20% '''bonus''' AD}} ratio.
+
+;[[V6.24]]
+* {{ai|Last Breath|Yasuo}}
+** {{sbc|Bug Fix:}} Targeting enemies displacing themselves/each other with {{ui|Blast Cone}}.
+
+;[[V6.22]]
+* {{csl|Yasuo|PROJECT|PROJECT: Yasuo}}
+** General
+*** {{sbc|Bug Fix:}} Basic attack animation desynchronized with damage application.
+
+;[[V6.21]]
+* {{csl|Yasuo|PROJECT|PROJECT: Yasuo}}
+** {{ai|Steel Tempest|Yasuo}}
+*** {{sbc|Bug Fix:}} Pixelation on third cast's maximum range indicator.
+
+;[[V6.18]]
+* Stats
+** Base attack speed increased to {{fd|0.67}} from {{fd|0.658}}.
+** Attack speed growth reduced to {{fd|2.5}}% from {{fd|3.2}}%.
+* {{ai|Last Breath|Yasuo}}
+** {{sbc|New Effect:}} Bonus armor penetration only applies to Yasuo's critical strikes.
+** {{sbc|Bug Fix:}} Yasuo dealing a basic attack's worth of extra damage when casting.
+
+;[[V6.17]]
+* {{ai|Last Breath|Yasuo}}
+** {{sbc|Bug Fix:}} First basic attack after casting being delayed if critically striking.
+
+;[[V6.16]]
+* {{ai|Sweeping Blade|Yasuo}}
+** {{sbc|Bug Fix:}} {{mi6|Grasp of the Undying}}'s cooldown refreshing when attempting to cast on a target the dash immunity is still active on.
+
+;[[V6.14]]
+* {{ai|Steel Tempest|Yasuo}}
+** {{sbc|Bug Fix:}} Not always critically striking when Yasuo has 100% critical strike chance.
+* {{ai|Wind Wall|Yasuo}}
+** {{sbc|Bug Fix:}} Failing to block projectiles if cast right when Yasuo dies.
+* {{ai|Sweeping Blade|Yasuo}}
+** {{sbc|Bug Fix:}} Yasuo sometimes becoming unable to use basic attack after casting.
+** {{sbc|Bug Fix:}} Yasuo ignoring both cooldown (regular and per target) and cast time if used while displaced and on on multiple targets.
+* {{ai|Last Breath|Yasuo}}
+** {{sbc|Bug Fix:}} Yasuo sometimes becoming unable to use basic attack after casting.
+
+;[[V6.2]]
+* {{ai|Steel Tempest|Yasuo}}
+** {{sbc|Bug Fix:}} Third cast and casts during {{ai|Sweeping Blade|Yasuo}} bypassing {{ii|Banshee's Veil|spell shields}} in certain situations.
+* {{ai|Wind Wall|Yasuo}}
+** {{sbc|Bug Fix:}} Ceasing to block projectiles if Yasuo dies while active.
+
+;[[V6.1]]
+*{{ai|Wind Wall|Yasuo}}
+** {{sbc|Bug Fix:}} Being bypassed by certain unit-targeted abilities ({{ai|Pick a Card|Twisted Fate}}) as it spawns.
+
+;[[V5.14]]
+*{{ai|Steel Tempest|Yasuo}}
+** {{sbc|Bug Fix:}} Third cast not applying on-hit effects.
+
+;[[V5.8]]
+* {{ai|Way of the Wanderer|Yasuo}}
+** Flow generation reduced to 1 stack  per {{pp|59;52;46|1;7;13}} units from 1 per 46 at all levels.
+** Shield strength increased to {{pp|100;105;110;115;120;130;140;150;165;180;200;225;255;290;330;380;440;510}} from {{pp|60;65;70;75;80;90;100;110;125;140;160;185;215;250;290;340;400;470}}.
+
+;[[V4.21]]
+* Stats
+** Movement speed increased to 345 from 340.
+* {{ai|Steel Tempest|Yasuo}}
+** Cooldown reduced to 4 seconds at all ranks from {{ap|5|4.75|4.5|4.25|4}}.
+
+;[[V4.18]]
+* Stats
+** Base health lowered to 462 from 512.
+** Base movement speed lowered to 340 from 350.
+
+;[[V4.17]]
+* {{ai|Steel Tempest|Yasuo}}
+** {{sbc|Bug Fix:}} Going on a shorter cooldown if cast during {{ai|Sweeping Blade|Yasuo}}.
+
+;[[V4.13]]
+* {{ai|Way of the Wanderer|Yasuo}}
+** Shield duration reduced to 1 second from {{fd|1.5}}.
+* {{ai|Steel Tempest|Yasuo}}
+** Minimum cast time increased to {{fd|0.18}} seconds from {{fd|0.13}}.
+** Cooldown reduction from attack speed reduced (maximum amount needed for minimum cast time unchanged).
+** {{sbc|Bug Fix:}} Third cast dealing instant damage in first cast range when used in quick succession.
+* {{ai|Wind Wall|Yasuo}}
+** {{sbc|Removed:}} Passive bonus Flow per {{ai|Sweeping Blade|Yasuo}} cast.
+
+;[[V4.12]]
+* {{ai|Sweeping Blade|Yasuo}}
+** {{sbc|Bug Fix:}} Sometimes not triggering {{nie|Spellblade}}.
+
+;[[V4.11]]
+* {{ai|Sweeping Blade|Yasuo}}
+** Maximum bonus damage reduced to 50% at 2 stacks from 100% at 4.
+
+;[[V4.5]]
+* Stats
+** Base armor increased to 19 from 15.
+
+;[[V4.3]]
+* {{ai|Way of the Wanderer|Yasuo}}
+** Shield strength reduced to {{pp|60;65;70;75;80;90;100;110;125;140;160;185;215;250;290;340;400;470}} from {{pp|60;65;70;75;85;95;110;125;145;170;200;240;290;350;420;500;590;690}}.
+** Shield duration reduced to {{fd|1.5}} seconds from 2.
+
+;[[V4.2]]
+* {{ai|Way of the Wanderer|Yasuo}}
+** Flow generation reduced to 1 stack per 46 units from 1 per 40.
+* {{ai|Steel Tempest|Yasuo}}
+** {{sbc|New Effect:}} Displays a maximum range indicator while third cast is available.
+* {{ai|Wind Wall|Yasuo}}
+** Passive bonus Flow stacks per {{ai|Sweeping Blade|Yasuo}} cast reduced to {{ap|3|6|9|12|15}} from {{ap|4|8|12|16|20}}.
+* {{ai|Last Breath|Yasuo}}
+** Range reduced to 1200 from 1300.
+
+;[[V4.1]]
+* {{ai|Way of the Wanderer|Yasuo}}
+** {{sbc|New Effect:}} 10% reduced damage applies to {{ii|Statikk Shiv}}.
+* {{ai|Steel Tempest|Yasuo}}
+** {{sbc|New Effect:}} Third cast uses smart casting by default.
+** Interaction with {{ai|Sweeping Blade|Yasuo}} updated for reliability.
+* {{ai|Wind Wall|Yasuo}}
+** {{sbc|Removed:}} Blocking allied {{ai|Dark Sphere|Syndra|Dark Spheres}}.
+* {{ai|Last Breath|Yasuo}}
+** {{sbc|New Effect:}} Grants maximum Flow on cast.
+** Animation time reduced by {{fd|0.1}} seconds.
+** {{sbc|Bug Fix:}} Yasuo blinking to targets who {{si|Flash|flashed}} out of a displacement's target location right before being hit.
+** {{sbc|Bug Fix:}} Cooldown timer tracking error in HUD and Spectator Mode.
+
+;[[V3.15]]
+* Added.
+
+<noinclude>{{References}}</noinclude>
+
+==See also==
+{{Champions}}
+[[Category:Yasuo]][[Category:LoL patch history]]

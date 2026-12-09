@@ -1,0 +1,68 @@
+https://www.leagueoflegends.com/en-us/news/game-updates/patch-25-22-notes/ published 2025-11-04T19:00:00.000Z
+## ARAM Mayhem
+Hello Mayhem enjoyers! We’re here to squash some bugs and keep the chaos rolling. Thank you all for the love and the hilarious clips you’ve shared! In this patch, we’re focusing on a few overperforming Augments, tuning down their damage output a bit to keep fights fair. On the flip side, we’re giving some underperforming new Augments a bit more love. We added extra power or functionality to help them shine. Thank you again for your patience and for helping us by reporting bugs. See you on the Bridge! Also, by popular demand, we’re adding the ability to create custom ARAM Mayhem games this patch so grab all your friends and get ready for some of the craziest in-houses you’ve ever played!
+#### Augments
+- Bonus AD: 35% ⇒ 30%
+- Bonus HP: 35% ⇒ 30%
+- Bonus Lifesteal: 25% ⇒ 20%
+- Total Attack Speed: 25% ⇒ 20%
+- Heal Shield Power: 10% ⇒ 15%
+- Cooldown: 40 ⇒ 30
+- Extra Damage Dealt: 12% ⇒ 15%
+- Beam Width: 175 ⇒ 215
+- Heal: 100 - 380 (based on level) ⇒ 150 - 430 (based on level) (ratios unchanged)
+- Damage: 50 - 300 (based on level) ⇒ 100 - 350 (based on level) (ratios unchanged)
+- Buff Duration: 4 ⇒ 5
+- Base Heal: 150 ⇒ 100
+- Heal: 0.2 - 1.2 (based on level) (+ 0.02% Maximum Health) ⇒ 0.2-1.2 (based on level) (+ 0.01% Maximum Health)
+- AD gained: 0.75 AD per 1% Attack Speed ⇒ 25 (+ 0.75 AD per 1% Attack Speed)
+- NEW Gain 100 ability haste on snowball.
+- Buff can now stack on hitting minions and monsters.
+- Shield Duration: 3 ⇒ 2
+- Shield Amount: 100 - 450 (based on level) (+ 100% Bonus AD) (+ 40% AP) ⇒ 65 - 290 (based on level) (+ 65% AD) (+ 26% AP)
+- NEW Gain 30 ability haste on your ultimate ability.
+- Execution Threshold increase: 0.25% per Collector Execution ⇒ 0.5% per Collector Execution
+- Damage Amp: 15% ⇒ 25%
+- Cooldown: 60 ⇒ 45
+- Instead of giving you 1000g it will now give you Mikael’s Blessing.
+- If you already own Mikael’s Blessing, you’ll receive 2300 gold instead.
+- If your inventory is full, we will have a text callout, and then selling 1 inventory item will give you the item.
+- Cooldown: 15 ⇒ 30
+#### ARAM Quality of Life
+While these changes are coming in with the ARAM Mayhem changes, they’ll be applying to regular ARAM as well, so enjoy some off patch ARAM quality of life changes if you’re an ARAM purist!
+- Bilgewater Power Flowers will now heal you equal to 6% of your maximum health.
+- Bilgewater Cannon: Players will gain a shield for 5 seconds when landing. The shield will be equal to 70-350 (based on level) (+ 0.05% Maximum Health).
+- Bilgewater Cannon: Decreased knock up time for user and target by 0.25s.
+- Koeshin’s Crossing: We’ve removed some water elements on the map around the river area to reduce some confusion for Qiyana players. This should cut down on being unable to grab the earth element or those odd situations where you were expecting your Ult to deal earth element damage.
+#### Bug Fixes
+- Fixed a bug where shapeshifting champions like Jayce or Nidalee would gain extra health when transforming.
+- Fixed a bug where Kled, Vi, Master Yi, Yuumi and Sion would be interrupted when casting Laser Heal.
+- Fixed a bug where With Haste resulted in negative movement speed.
+- Fixed a bug where Nightstalk displayed a blank tooltip.
+- Fixed a bug where Slow Cooker displayed incorrect tooltip damage.
+- Fixed a bug where Viego could refresh Goldrend's cooldown when he possessed other champions.
+- Fixed a bug where Goldrend VFX appeared on Neeko when she transformed into other units.
+- Fixed a bug where Edge of Night had incorrect cooldown when the shield is broken by Rell's Q.
+- Fixed a bug where players were offered Flash 2 after having snowball augments.
+- Fixed a bug where Snowball Upgrade was missing the AOE effect if the snowball killed the target.
+- Fixed a bug where Firebrand could stack on turrets.
+- Fixed a bug where Spiritual Purification did not trigger on assists.
+- Fixed a bug where Symphony of War could be extended by attacking minions.
+- Fixed a bug where Biggest Snowball Ever's Knock up was not tagged as a Knock Up effect ( Yes, Yasuo can use his R following a big snowball now).
+- Fixed a bug where Mountain Soul and Protein Shake were missing their name in text call-out.
+- Fixed a bug where Kayle remained range after having Draw Your Sword.
+- Fixed a bug where Fey Magic was triggered by It’s Killing Time’s mark expiration.
+- Fixed a bug where players were polymorphed by non-Ultimate spells if the attacker had both It’s Killing Time and Fey Magic.
+- Fixed a bug where Sneaker Head did not track Berserk status for Mercury’s Treads.
+- Fixed a bug where Viego could obtain multiple Jarvan One boots.
+- Fixed a bug where Sneaker Head’s quest could be completed without owning boots.
+- Fixed a bug where Steel Your Heart did not grant extra health after completing the quest.
+- Fixed a bug where Infernal Conduit caused Rumble to have no cooldown on E.
+- Fixed a bug where Fizz with Ethereal Weapon would infinitely trigger his W passive burn.
+- Fixed a bug where Marksmage damage ignored invulnerability effects such as Kayle R, Zilean R, and Anivia Passive.
+- Fixed a bug where OK Boomerang’s damage ignored invulnerability.
+- Fixed a bug where Dual Wield duplicated On-Hit descriptions in the augment summary.
+- Fixed a bug where Dawnbringer’s Resolve could trigger multiple times in a row.
+- Fixed a bug where Azir’s Soldiers could trigger Typhoon from a much greater range than intended. (Thanks Reddit)
+- Yuumi can now cast Laser Heal when attached to allies.
+- It's Killing time: The detonation now deals true damage instead of physical damage.

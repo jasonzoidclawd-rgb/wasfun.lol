@@ -1,0 +1,555 @@
+=== List of mode overrides ===
+:''See [[ARAM#Mode-Specific_Changes]] for all details.''
+ARAM: Mayhem features all overrides from regular ARAM plus an additional layer of overrides for specific champions, items, and runes. Champion damage dealt modifiers apply to damage dealt by basic attacks, abilities, spells, items, and augments, while damage received modifiers only apply to basic attacks, abilities, and spells.<!--
+In the table below, assume the fork date of the in-game table to be 25.17, per the latest observations -->
+
+<tabber>
+Champions=
+{| class="article-table sortable" cellspacing="1" cellpadding="1""
+! style="width: 75px;" | Champion
+! style="width: 350px;" | General changes
+! style="width: 550px;" | Abilities changes
+|-
+| {{ci|Ahri}}
+| Special modifiers
+* Healing done changed to 0% from -10%.
+| 
+|-
+| {{ci|Akshan}}
+| Special modifiers
+* Damage dealt changed to 0% from +5%.
+* Damage received changed to 0% from -5%.
+| 
+|-
+| {{ci|Alistar}}
+| Special modifiers
+* Damage dealt changed to 0% from -5%.
+* Healing done changed to 0% from -20%.
+| 
+|-
+| {{ci|Ambessa}}
+| Special modifiers
+* Damage received changed to 0% from +5%.
+| 
+|-
+| {{ci|Annie}}
+| Special modifiers
+* Damage received changed to 0% from -5%.
+* Shielding done changed to 0% from -10%.
+| 
+|-
+| {{ci|Ashe}}
+| Special modifiers
+* Damage dealt changed to 0% from +5%.
+| 
+|-
+| {{ci|Bard}}
+| 
+| {{ai|I|Bard}}
+* Meep attack AP ratio changed to {{as|67% AP}}.
+* Base Meep recharge time changed to 5 seconds.
+* Meep attack bonus damage per 3 Chimes changed to 10.
+{{ai|W|Bard}}
+* Base bonus movement speed changed to {{ap|25 to 35}}%.
+* Bonus movement speed AP ratio changed to {{as|{{fd|7.5}}% per 100 AP}}.
+* Recharge changed to 8 seconds.
+|-
+| {{ci|Brand}}
+| Special modifiers
+* Damage received changed to +5% from +10%.
+|
+|-
+| {{ci|Cho'Gath}}
+| Special modifiers
+* Damage received changed to -5% from +10%.
+| 
+|-
+| {{ci|Corki}}
+| Special modifiers
+* Damage received changed to -5% from -10%.
+| 
+|-
+| {{ci|Ekko}}
+| Special modifiers
+* Damage dealt changed to +5% from +10%.
+* Tenacity changed to +10% from +20%.
+| 
+|-
+| {{ci|Fiddlesticks}}
+| Special modifiers
+* Damage dealt changed to 0% from -5%.
+* Damage received changed to 0% from +5%.
+| 
+|-
+| {{ci|Fizz}}
+| Special modifiers
+* Damage dealt changed to 0% from +5%.
+* Damage received changed to 0% from -5%.
+* Tenacity changed to 0% from +10%.
+| 
+|-
+| {{ci|Garen}}
+| 
+| {{ai|I|Garen}}
+* Bonus health regeneration changed to {{pplevel|key=%|2+0.2*(x-1) for 6;then + 0.8*x for 7; then + 0.68*x|formula=2%+0.2% per level up to level 6, then+0.8% up to level 13, then+0.68%|color=health}} {{as|of his '''maximum''' health}}.
+{{ai|W|Garen}}
+* Shield strength health ratio changed to {{as|20% '''bonus''' health}}.
+* Bonus resistances on-kill increased to {{fd|0.75}} from {{fd|0.4}}.
+* Cooldown changed to {{ap|18 to 12}} seconds.
+|-
+| {{ci|Gwen}}
+| Special modifiers
+* Damage dealt changed to 0% from +2%.
+* Damage received changed to +5% from 0%.
+| 
+|-
+| {{ci|Hecarim}}
+| Special modifiers
+* Ability haste changed to 0 from 10.
+|
+|-
+| {{ci|Hwei}}
+| 
+| General
+* Abilities' damage to minions increased to 100% from 60%.
+|-
+| {{ci|Illaoi}}
+| Special modifiers
+* Damage received changed to 0% from +5%.
+* Healing done changed to -10% from -20%.
+| 
+|-
+| {{ci|Ivern}}
+| Special modifiers
+* Damage dealt changed to 0% from -5%.
+* Shielding done changed to 0% from -20%.
+| 
+|-
+| {{ci|Janna}}
+| Special modifiers
+* Damage dealt changed to 0% from -5%.
+* Damage received changed to 0% from +5%.
+* Healing done changed to 0% from -10%.
+* Shielding done changed to 0% from -5%.
+| 
+|-
+| {{ci|Jax}}
+| Special modifiers
+* Damage dealt changed to 0% from +5%.
+* Damage received changed to 0% from -3%.
+| 
+|-
+| {{ci|Jhin}}
+| Special modifiers
+* Damage received changed to 0% from +5%.
+| 
+|-
+| {{ci|K'Sante}}
+| 
+| {{ai|W|K'Sante}}
+* Cooldown changed to 10 seconds at all ranks.
+* Damage reduction changed to 45%.
+{{ai|E|K'Sante}}
+* Shield strength health ratio changed to {{as|15% '''bonus''' health}}.
+|-
+| {{ci|Kai'Sa}}
+| Special modifiers
+* Damage received changed to 0% from -10%.
+| 
+|-
+| {{ci|Kalista}}
+| Special modifiers
+* Damage dealt changed to +5% from +10%.
+* Damage received changed to -5% from -10%.
+| 
+|-
+| {{ci|Karma}}
+|
+| {{ai|Soulflare|Karma}}
+* Bonus primary damage increased to {{ap|40 to 220 4}} from {{ap|40 to 190 4}}.
+|-
+| {{ci|Kindred}}
+| Special modifiers
+* Damage dealt changed to 0% from +10%.
+| 
+|-
+| {{ci|Kled}}
+|
+| {{ai|Skaarl the Cowardly Lizard|Kled}}
+* While at the allied [[Spawn|fountain]], Kled generates 25 {{as|Courage|buzzword}} every {{fd|0.25}} seconds.{{bug|2}}
+|-
+| {{ci|Kog'Maw}}
+| Special modifiers
+* Damage dealt changed to -10% from -8%.
+| 
+|-
+| {{ci|Lee Sin}}
+| 
+| {{ai|I|Lee Sin}}
+* Bonus attack speed changed to 50%.
+* Energy restored on first attack changed to {{ap|30 to 50}}.
+** Energy restored on second attack changed to {{ap|30/2 to 50/2}}.
+{{ai|Resonating Strike|Lee Sin}}
+* Minimum base damage changed to {{ap|80 to 240}}.
+** Maximum base damage changed to {{ap|80*2 to 240*2}}.
+{{ai|W|Lee Sin}}
+* Base shield strength changed to {{ap|80 to 320}}.
+|-
+| {{ci|Locke}}
+| Special modifiers
+* Damage dealt changed to +5% from 0%.
+* Damage received changed to -5% from 0%.
+* Tenacity changed to +20% from 0%.
+| 
+|-
+| {{ci|Lucian}}
+| Special modifiers
+* Damage dealt changed to 0% from +5%.
+| 
+|-
+| {{ci|Lux}}
+| Special modifiers
+* Shielding done changed to 0% from -20%.
+| 
+|-
+| {{ci|Malzahar}}
+| 
+| General
+* Abilities' damage to minions increased to 100% from 60%.
+|-
+| {{ci|Maokai}}
+| Special modifiers
+* Damage dealt changed to -5% from -15%.
+* Damage received changed to 0% from +10%.
+| 
+|-
+| {{ci|Milio}}
+| Special modifiers
+* Ability haste changed to 0 from -10.
+* Healing done changed to 0% from -5%.
+* Shielding done changed to 0% from -10%.
+| 
+|-
+| {{ci|Miss Fortune}}
+| Special modifiers
+* Damage received changed to 0% from +5%.
+| 
+|-
+| {{ci|Mordekaiser}}
+| Special modifiers
+* Damage received changed to 0% from +2%.
+| 
+|-
+| {{ci|Morgana}}
+| Special modifiers
+* Damage received changed to 0% from +10%.
+| 
+|-
+| {{ci|Nami}}
+| Special modifiers
+* Damage dealt changed to 0% from -5%.
+* Damage received changed to 0% from +5%.
+| 
+|-
+| {{ci|Nasus}}
+| Special modifiers
+* Damage dealt changed to 0% from -10%.
+* Damage received changed to 0% from +5%.
+| 
+|-
+| {{ci|Nautilus}}
+| Special modifiers
+* Damage dealt changed to 0% from -5%.
+* Damage received changed to 0% from +10%.
+| 
+|-
+| {{ci|Ornn}}
+| 
+| {{ai|I|Ornn}}
+* Forge cooldown changed to {{pp|90 to 10}} seconds.
+|-
+| {{ci|Qiyana}}
+| Special modifiers
+* Damage dealt changed to +10% from +15%.
+| 
+|-
+| {{ci|Renata Glasc}}
+| Special modifiers
+* Damage dealt changed to 0% from -5%.
+* Shielding done changed to 0% from -20%.
+| 
+|-
+| {{ci|Ryze}}
+| Special modifiers
+* Damage dealt changed to 0% from +5%.
+* Damage received changed to 0% from -5%.
+| 
+|-
+| {{ci|Samira}}
+| Special modifiers
+* Damage received changed to 0% from +5%.
+| 
+|-
+| {{ci|Senna}}
+| Special modifiers
+* Damage dealt changed to 0% from -8%.
+| 
+|-
+| {{ci|Seraphine}}
+| Special modifiers
+* Ability haste changed to 0 from -20.
+| 
+|-
+| {{ci|Sett}}
+| Special modifiers
+* Damage received changed to 0% from +10%.
+| 
+|-
+| {{ci|Shyvana}}
+| Special modifiers
+* Damage received changed to 0% from +5%.
+| {{ai|Dragon's Descent|Shyvana}}
+* Dragon Fury generation per damaging attack or ability changed to {{fd|2.5}}.
+|-
+| {{ci|Singed}}
+| Special modifiers
+* Damage received changed to 0% from +8%.
+| 
+|-
+| {{ci|Sion}}
+| Special modifiers
+* Damage received changed to 0% from +10%.
+| 
+|-
+| {{ci|Sivir}}
+| Special modifiers
+* Damage dealt changed to -5% from -7%.
+* Damage received changed to 0% from +5%.
+| 
+|-
+| {{ci|Skarner}}
+| Special modifiers
+* Damage dealt changed to +5% from 0%.
+* Damage received changed to -5% from 0%.
+| {{ai|Ixtal's Impact|Skarner}}
+* Cooldown changed to {{ap|18 to 14}} seconds (from default).
+|-
+| {{ci|Smolder}}
+| Special modifiers
+* Damage received changed to 0% from +2%.
+* Ability haste changed to 0 from -10.
+| 
+|-
+| {{ci|Sona}}
+| 
+| 
+{{ai|Hymn of Valor|Sona}}
+* Cooldown reduced to 8 seconds from 10.
+{{ai|Aria of Perseverance|Sona}}
+* Heal AP ratio increased to {{as|30% AP}} from {{as|20% AP}}.
+* Shield AP ratio increased to {{as|25% AP}} from {{as|20% AP}}.
+|-
+| {{ci|Soraka}}
+| Special modifiers
+* Healing done changed to 0% from +5%.
+| 
+|-
+| {{ci|Swain}}
+| Special modifiers
+* Damage dealt changed to 0% from -5%.
+* Damage received changed to 0% from +15%.
+* Healing done changed to 0% from -20%.
+| {{ai|I|Swain}}
+* Heal health ratio changed to {{pp|3 to 6|key=%|color=health}}.
+|-
+| {{ci|Tahm Kench}}
+| Special modifiers
+* Damage received changed to 0% from +5%.
+| 
+|-
+| {{ci|Teemo}}
+| Special modifiers
+* Ability haste changed to 0 from -10
+| {{ai|Noxious Trap|Teemo}}
+* Damage dealt to minions increased to 100% from 66%.
+|-
+| {{ci|Thresh}}
+| Special modifiers
+* Damage received changed to 0% from +5%.
+| {{ai|I|Thresh}}
+* Stacks per soul increased to 3 from 2.
+{{ai|W|Thresh}}
+* Cooldown changed to {{ap|19 to 15}} seconds.
+|-
+| {{ci|Tristana}}
+| Special modifiers
+* Damage dealt changed to 0% from +5%.
+* Damage received changed to 0% from -5%.
+| 
+|-
+| {{ci|Trundle}}
+| Special modifiers
+* Damage received changed to 0% from +5%.
+| 
+|-
+| {{ci|Twitch}}
+| Special modifiers
+* Damage received changed to 0% from -5%.
+| 
+|-
+| {{ci|Urgot}}
+| Special modifiers
+* Damage received changed to 0% from +5%.
+| 
+|-
+| {{ci|Varus}}
+| Special modifiers
+* Damage received changed to 0% from +5%.
+|
+|- 
+| {{ci|Vayne}}
+| Special modifiers
+* Damage dealt changed to 0% from +5%.
+* Damage received changed to 0% from -5%.
+| 
+|-
+| {{ci|Vladimir}}
+| Special modifiers
+* Damage dealt changed to 0% from -5%.
+* Damage received changed to 0% from +5%.
+* Healing done changed to 0% from -10%.
+| 
+|-
+| {{ci|Volibear}}
+| 
+| {{ai|Sky Splitter|Volibear}}
+* Shield health ratio increased to {{as|14% of his '''maximum''' health}} from {{as|11%|hp}}.
+|-
+| {{ci|Xayah}}
+| Special modifiers
+* Damage dealt changed to 0% from +5%.
+* Total attack speed changed to 0% from +3%.
+| 
+|-
+| {{ci|Xin Zhao}}
+| Special modifiers
+* Damage dealt changed to 0% from -5%.
+| 
+|- 
+| {{ci|Yasuo}}
+| Special modifiers
+* Total attack speed increase changed to 0% from +{{fd|2.5}}%.
+| 
+|- 
+| {{ci|Yone}}
+| Special modifiers
+* Damage dealt changed to 0% from +5%.
+* Damage received changed to 0% from -3%.
+| 
+|-
+| {{ci|Zaahen}}
+| Special modifiers
+* Damage dealt changed to 0% from -5%.
+* Damage received changed to +5% from 0%.
+| 
+|-
+| {{ci|Ziggs}}
+| Special modifiers
+* Damage dealt changed to -10% from -13%.
+* Damage received changed to +10% from +20%.
+| General
+* Abilities' damage to minions increased to 100% from 60%.
+|-
+| {{ci|Zilean}}
+| Special modifiers
+* Damage dealt changed to 0% from +5%.
+* Damage received changed to 0% from -5%.
+| 
+|}
+|-|
+Items=
+{{ii|Atma's Reckoning}}
+* {{sbc|Recipe:}} {{ii|Giant's Belt}} + {{ii|Cloak of Agility}} + {{ii|Giant's Belt}} + {{g|500}} = {{g|2900}}
+* Ability haste changed to 10.
+{{ii|Blade of the Ruined King}}
+* Mist's Edge damage changed to {{as|{{rd|9%|6%}} of target's '''current''' health|hp}}.
+{{ii|Heartsteel}}
+* Permanent bonus health changed to 10% of damage amount.
+{{ii|Immortal Shieldbow}}
+* Cooldown changed to 60 seconds.
+{{ii|Maw of Malmortius}}
+* Cooldown changed to 60 seconds.
+{{ii|Protoplasm Harness}}
+* Cooldown changed to 60 seconds.
+{{ii|Rite of Ruin}}
+* {{sbc|Recipe:}} {{ii|Cloak of Agility}} + {{ii|Aether Wisp}} + {{ii|Fiendish Codex}} + {{g|650}} = {{g|3000}}
+* Ability haste changed to 10.
+* Ability power changed to 55.
+* Movement speed changed to 4%.
+* {{sbc|New Effect:}} Salvage the Wreckage now has the same chance to also grant an ally the shield if the user's ability cast was targeted on them.
+{{ii|Shurelya's Battlesong}}
+* Cooldown changed to 60 seconds.
+{{ii|Stat Bonus}}
+* {{sbc|New Effect:}} Each purchase also grants a free {{ii|Cappa Juice}} that is consumed automatically.
+* Stat Shard stat values unchanged from the [[Arena]] version, except for:
+** Move Speed shard bonus movement speed changed to 15%.
+* Does not grant Faith Shards nor Shardholder Value shards.
+* Level 9 required to purchase.
+{{ii|Sterak's Gage}}
+* Cooldown changed to 60 seconds.
+{{ii|Stormrazor}}
+* {{sbc|Recipe:}} {{ii|B. F. Sword}} + {{ii|Cloak of Agility}} + {{ii|Scout's Slingshot}} + {{g|500}} = {{g|3000}}
+* Attack damage changed to 50.
+* Attack speed changed to 20%.
+{{ii|Sword of Blossoming Dawn}}
+* {{sbc|Recipe:}} {{ii|Forbidden Idol}} + {{ii|Amplifying Tome}} + {{ii|Kindlegem}} + {{g|550}} = {{g|2350}}
+{{ii|The Golden Spatula}}
+* ''Obtained from the {{aug|mayhem|Quest: Urf's Champion}} augment.''
+* Attack damage changed to 90.
+* Ability power changed to 110.
+* Attack speed changed to 40%.
+* Armor changed to 20.
+* Magic resistance changed to 20.
+* Movement speed changed to 10%.
+* Critical strike chance changed to 15%.
+* Health changed to 200.
+* Base health regeneration changed to 50%.
+* Mana changed to 200.
+* Base mana regeneration changed to 100%.
+* Life steal changed to 10%.
+* {{sbc|Unique Passive - Doing Something:}}
+** Burn radius changed to 400 units.
+** Increased mana regeneration changed to 10%.
+** Increased energy regeneration changed to 20%.
+** {{sbc|Removed:}} No longer reduces the '''remaining''' cooldowns of your abilities by {{fd|0.2}} seconds every {{fd|0.25}} seconds.
+{{ii|Wooglet's Witchcap}}
+* Stasis cooldown changed to 60 seconds.
+|-|
+Runes=
+{{ri|Aftershock}}
+* ''Obtained from the {{aug|mayhem|Impassable}} augment.''
+** Cooldown reduced to 15 seconds from 20.
+{{ri|Conqueror}}
+* ''Obtained from the {{aug|mayhem|Symphony of War}} augment.''
+** Adaptive force per stack changed to {{adaptive|3 to 5.5}}.
+** Healing changed to {{rd|10%|8%}} of damage dealt.
+{{ri|Dark Harvest}}
+* ''Obtained from the {{aug|mayhem|From Beginning to End}} augment.''
+** Base damage changed to {{pp|50 to 100}}.
+** Damage per soul changed to 20.
+** Bonus AD ratio changed to {{as|35% '''bonus''' AD}}.
+** AP ratio changed to {{as|25% AP}}.
+{{ri|First Strike}}
+* ''Obtained from the {{aug|mayhem|From Beginning to End}} augment.''
+** Base gold increased to {{g|20}} from {{g|15}} (ARAM override value).
+** Bonus damage increased to 10% from 7%.
+{{ri|Glacial Augment}}
+* ''Obtained from the {{aug|mayhem|Impassable}} augment.''
+** Cooldown reduced to 15 seconds from 25.
+{{ri|Lethal Tempo}}
+* ''Obtained from the {{aug|mayhem|Symphony of War}} augment.''
+** Bonus attack speed per stack changed to {{rd|13 to 18|8 to 12|pp=true|key=%}}.
+*** Maximum bonus attack speed changed to {{rd|13*6 to 18*6|8*6 to 12*6|pp=true|key=%}}.
+|-|Hide=
+Click on the tabs above for more information.
+</tabber>

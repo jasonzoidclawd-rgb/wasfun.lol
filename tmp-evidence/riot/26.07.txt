@@ -1,0 +1,86 @@
+https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-7-notes/ published 2026-03-31T18:00:00.000Z
+## ARAM: Mayhem
+Our Poros have evolved…ARMS? Welcome to the April Fools patch! This patch brings a variety of easter eggs to the Bridge, including a buffed Poro and rainbow-colored health bars. Keep an eye out and things might not be quite what they seem.
+#### Gameplay & Systems Updates
+- This patch focuses on reducing frustration around Augments and champion quality of life.
+- For Poro Blaster, we've adjusted its knockback behavior to be less punishing for melee champions. It will now only knock back once when you have 5 Poros, and we've reduced the respawn timer to keep the action flowing. We've also made a small adjustment to Void Rift to make its periodic damage less overwhelming.
+#### Bugfixes & Improvements
+- This patch includes fixes for several champion-specific interactions, particularly around the shop and Augment behavior. We've also continued improving overall Augment usability, including fixes for: Prom Queen's charm interaction, Shyvana with Final City Transit, Neeko with firefox issue and Azir's Minion Mancer behavior.
+We'll continue improving the Mayhem experience. Cheers, and see you on the Bridge!
+#### Augments
+- NEW Knocks back enemies once only when you have 5 poros.
+- Poro respawn time: 5s ⇒ 3.5s
+- Added 0.75 second cooldown per target.
+#### Champions
+- Fury Generation: 1.25 ⇒ 2.5
+#### April Fool's
+- Poros now use their muscular arms to move and attack players who hoard poro snax, dealing 1 true damage repeatedly until one of them gets fed.
+- A Poro (or Wharf Rat) will welcome players in chat at game start.
+- Poro Snax now visually look like cheeseburgers.
+- Flash leaves behind an emoting afterimage.
+- Healthbars scale with champion size.
+- Turrets flash Mastery when they kill a champion and use an emote when destroyed. Dying to a turret has a chance to self-ping Missing.
+- There's a small chance for an automatic chat message addressed to Karthus when Karthus reaches level 6.
+- There's a small chance for Lissandra to send a message at the end of the game.
+- New Item, Party Favor, is in the shop. Using it starts or joins a dance party. The more the merrier!
+- New Item, Custom Healthbars, is in the shop. Purchase automatically changes the color of the buyers healthbar to the corresponding color.
+#### Quality of Life Changes
+- All champion abilities that directly interact with stats (Yasuo Q Cooldown, Kai'sa Evolutions) now scale with stat anvils in Mayhem.
+- Vampirism is no longer offered if you have Warmog's Armor.
+- Draw Your Sword is no longer offered if you have Runaan's Hurricane.
+- Kayn no longer loses the ability to shop after choosing a form.
+- Yuumi no longer loses the ability to shop after attaching to an ally.
+- Dropkick no longer overrides a champion's execute indicator if they have one.
+- Little Legends no longer display an icon on the minimap.
+#### Bugfixes
+- Fixed a bug where Shyvana lost fury on death with Final City Transit.
+- Fixed a bug where Azir's W soldier damage was not increased by Minionmancer.
+- Fixed a bug where Katarina's Q and W would trigger Stuck Here With Me.
+- Fixed a bug where Mel could reflect Heads Up Cupcakes with W and gain gold from the generated cupcakes.
+- Fixed a bug where Neeko selecting Firefox would interrupt her form transformation.
+- Fixed a bug where Gangplank's E had no cooldown after selecting certain augments.
+- Fixed an issue where Shaco with Hextech Vampirism could leave a clone at 0 health indefinitely if R was cast before death.
+- Fixed a bug where Viego with King Me would upgrade ALL his items after exiting possession.
+- Kog'Maw W now properly applies on the missile from the Dual Wield Augment.
+- Fixed an issue where Mel Q would last too long after taking Cheating and Pandora's Box.
+- Fixed an issue where Ultimate Awakening did not refresh Rengar's basic ability cooldowns.
+- Fixed an issue where Sion with Ultimate Revolution could refresh R duration incorrectly when casting R again in zombie form.
+- Fixed an issue where Fiddlesticks' W cooldown was not properly refunded from a full cast when selecting Bread and Jam.
+- Fixed an issue where Samira's Q cooldown was not properly refunded after using her EQ combo.
+- Fixed an issue where Lightning Strikes attack speed did not reduce Yasuo's Q cooldown.
+- Fixed a bug where Taliyah with Rabble Rousing could spam R to heal.
+- Fixed a bug where using Clown College's Deceive spell with Rell's abilities could cause her model to become stuck underground.
+- Fixed a bug where Graves' R cooldown was not reduced after selecting Dashing.
+- Fixed a bug where Kindred's abilities did not reset after casting R with Ultimate Awakening.
+- Fixed a bug where Heimerdinger could trigger It's Killing Time by simply toggling R.
+- Fixed a bug where Tahm Kench with It's Killing Time would fail to cast R but still trigger the rune.
+- Fixed a bug where Renekton could remain invisible after using W with Clown College's Deceive.
+- Fixed a bug where Udyr could remain invisible after using R with Clown College's Deceive.
+- Fixed an issue where Skilled Sniper sometimes failed to refund cooldowns when hitting enemies with multiple spells at once.
+- Fixed an issue where after Viego transforms into a champion with Heartsteel and then transforms back, enemies would still see the Heartsteel icon.
+- Fixed an issue where Courage of the Colossus would trigger on self-crowd control.
+- Fixed an issue where purchasing multiple Anvils before selecting a Hex could cause the Hex to disappear.
+- Fixed an issue where Runaan's Hurricane could be purchased after selecting Draw Your Sword.
+- Fixed an issue where Little Legends were visible in the enemy base when their owner was dead.
+- Fixed a bug where Quantum Computing's cooldown could activate while dead.
+- Fixed a bug where Draw your Sword still counted you as Melee after being transformed into a different augment by Pandora's Box.
+- Fixed a bug where Impassible's Glacial Augment could be triggered multiple times before going on cooldown.
+- Fixed a bug where the actual cooldown of Ultimate Awakening was 35 seconds instead of the described 20 seconds.
+- Fixed a bug where Crit 'n Cast was tagged as a damage augment.
+- Fixed a bug where Empowered By The Faithful could break movement when using WASD.
+- Fixed a bug where Atma's did not display its granted Ability Haste.
+- Fixed a bug where Restless Restoration would restore excessive health when first selected.
+- Fixed a bug where Poro Blaster could knock back untargetable champions.
+- Fixed a bug where Upgrade Snowball tooltip incorrectly stated that the area around hit enemies is revealed.
+- Fixed a bug where Snowball Upgrade slow was not applied when hitting an enemy with Mark while Biggest Snowball Ever was equipped.
+- Fixed a bug where selecting a Snowball augment while having Snowball with Dash available could grant two Snowball summoner spells.
+- Fixed a bug where upgraded Lich Bane passive tooltip had incorrect spacing.
+- Fixed a bug where Prom Queen could charm nearby champions and minions on death.
+- Fixed a bug where some Flash SFX was missing after casting Flash 2.
+- Inferno Triggered now properly checks for unique casts.
+- Fixed a bug where selecting Self-Destruct while dead would trigger an immediate cast of the augment.
+- Fixed a bug where Banshee's Veil would go on cooldown and not restore health when interacting with Heads Up Cupcakes.
+- Fixed a bug where Heads up Cupcakes were destroyed by windwalls.
+- Fixed a bug where Tap Dancer was missing its name when displayed in chat.
+- Fixed a bug where gaining Hand of Baron while dead caused VFX spam.
+- Fixed a bug where Hand of Baron's VFX were not removed while dead.

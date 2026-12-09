@@ -1,0 +1,44 @@
+https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-24-notes/ published 2026-12-08T19:00:00.000Z
+## ARAM: Mayhem
+Patch 26.24 is here with another round of Augment balance adjustments and a slew of bug fixes! We're bringing down some of our biggest outliers while giving a few underperforming options some love. For nerfs, we're hitting damage outliers in sustained, percent health, and multiplicative scaling categories. Ultra Hydra is simply providing too much damage on its own, so we're tamping it down. Take 'em Down Down Down's high missing health percent damage is being shifted to a combination of flat and percent damage so it doesn't invalidate tanks quite so badly. Big Shot is getting an adjustment to move some of its percent bonus Attack Damage into flat Attack Damage to rein in the extreme multiplicative interactions. We've also seen Titan's Resolve creating a few too many monstrous juggernauts, so we're pulling back slightly on our previous buff. For buffs, we're focusing on Augments with exciting fantasies that haven't quite had the power to deliver on them. Hands Off the Talent and Upgrade Sundered Sky are getting some help to make them more competitive choices. We're also reworking Surge Field to make its gameplay more straightforward and its effects easier to understand. As always, we'll be keeping an eye on how these changes play out so let us know what you think!
+#### AUGMENTS
+#### Hands Off The Talent
+- Additional On-Hit Damage at Max Range: 15% bonus AD + 20% AP ⇒ 22% bonus AD + 20% AP
+#### Brass Blast
+- Damage: 120 - 140 (+70% bonus AD) (+50% AP) - 200 - 600 (+115% bonus AD) (+80% AP) ⇒ 90 - 160 (+80% bonus AD) (+60% AP) - 200 - 700 (+125% bonus AD) (+90% AP)
+#### Upgrade Sundered Sky
+- Missing Health Healing: 9% ⇒ 15%
+#### Ultra Hydra
+- Active Damage: 6% max HP bonus physical Damage to target + 10% max HP bonus physical damage to other enemies ⇒ 4% max HP bonus physical damage to target + 7% max HP physical damage to other enemies
+- Passive Damage: 80% AD + 2% maximum health physical damage ⇒ 60% AD + 2% maximum health physical damage
+#### Take 'em Down Down Down
+- Proc Damage: 17% Missing HP ⇒ (75 - 275) + 10% Missing HP
+#### Titan's Resolve
+- Stacks per Level of Juggernautmaxxing: 7 ⇒ 8
+#### Big Shot
+- Attack Damage Bonus: 25% bonus AD ⇒ 10% bonus AD + 40 bonus AD
+#### One-Hit Wonder
+- NEW Effect: Converts slot Ability Haste in addition to Ability Haste
+#### Surge Field
+- NEW Effect: Gain Surge Field Summoner Spell - On cast, spawn a Zone for 10 seconds. While in it, gain 40% Movement Speed, 150 Ability Haste, and fire missiles that deal 30% of damage dealt to enemies. (60 seconds cooldown)
+#### BUGFIXES
+- Fixed a bug where Dashing fail to work on some champion's spells such as Fizz E, Aurora R, and Pyke R
+- Fixed a bug where Yuumi R did not trigger Fey Magic
+- Fixed a bug where Udyr's awakening abilities fail to trigger Fey Magic or Ultimate Awakening
+- Fixed a bug where Karma's Enhanced Inner Flame wasn't applying Crimson Cobalt marks
+- Fixed a bug where Ezreal's first Q wasn't triggering Bouncing Bees
+- Fixed a bug while takedowns with Arcane Axiom weren't reducing the cooldown of Riven R
+- Fixed a bug where Bouncing Bees damage with Corki basic attacks was much lower than expected
+- Fixed a bug with the Bitrush headliner where players could permanently have the revive summoner spell
+- Fixed a bug with the Bitrush headliner where players snowball could stop working if replaced by revive while dead
+- Fixed a bug where Yuumi E was not granting resourceless champs a shield with the Augment Group Hug
+- Fixed a bug with the Pentakill headliner where players would have to wait until their next death to receive the level 18 upgrade
+- Fixed a bug where Corki did less damage than expected with Bouncing Bees
+- Fixed a bug where Viego was getting additional ability upgrades from the Pentakill headliner
+- Fixed a bug where the snowball model was visually larger than expected with certain Augments
+- Fixed a bug with Pandora's Box and Ultra Hydra where a player's Tiamat would be removed
+- Fixed a bug with Nidalee not getting cooldown reduced with Archmage
+- Fixed a bug where Brand's R with Tripleshot would fizzle if bouncing to the same target
+- Fixed a bug with where players with Clown College and One Hit Wonder could do unexpectedly high damage on death
+- Fixed a bug where Pyke R would not execute enemies if Pyke uses the Totentanz Augment
+- Fixed a visual bug with champion attack animations with The Boom and The Bass

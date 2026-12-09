@@ -1,0 +1,290 @@
+https://www.leagueoflegends.com/en-us/news/game-updates/patch-25-08-notes/ published 2025-04-15T18:00:00.000Z
+# Patch 25.08 Notes
+Here comes patch 25.08! Bringing some balance changes across all the currently active queues. This is also the last patch of the current Ranked Season so make sure to get your 15 wins to lock in Victorious Twisted Fate! This patch sees improvements to some items that have fallen out of the spotlight like Cryptbloom, Opportunity and Overlord's Bloodmail. As well as Mel and Zoe coming back into the meta after being out of it for a while. We're also shipping some larger work to Annie to make her a bit more satisfying by moving damage out of Tibbers' sustained damage that can be hard to feel, and into her spellcasts. For Ahri and Syndra, we feel like their builds are a little off; Ahri is building more tanky than we'd like and Syndra is able to opt too easily into lower damage purchases and still be very effective, so we're tweaking that a little. Other changes include follow-up balance to champions we've done larger work on recently like Gwen and Yorick. TFT patch notes here!
+## Patch Highlights
+Sahn-Uzal Mordekaiser, Fatebreaker Taric, Fatebreaker Malzahar, Fatemaker Nasus will be available April 16th, 2025 at 19:00:00 UTC.
+The Reckoner Nexus Finisher will be available in the Mythic Shop for 250 ME on April 16th 2025 at 19:00:00 UTC.
+## Summoner's Rift Ranked Season 1 End
+SR Ranked Season 1 will end April 29 midnight, regional local time, which is the last day of patch 25.08. Ranked progression will not reset with the start of season 2 (which is patch 25.09), but the Ranked Reward Mission will be refreshed. Don't forget to complete the Victorious Twisted Fate mission by winning 15 ranked games (solo/duo or Flex) before the season ends! Ranked rewards will be granted sometime during patch 25.9.
+## Champions
+### Ahri
+Armor Growth decreased. W damage adjusted, and cooldown increased. E damage increased.
+We're making some Ahri adjustments aimed at weakening her currently popular and overperforming Rod of Ages + Liandry's build and we'd like to push her toward optimally building high-threat AP burst. We're generally increasing AP ratios and devaluing level scaling, with a reduced armor pool making the bonus HP less significant overall.
+#### Base Stats
+- Armor Growth: 4.7 ⇒ 4.2
+#### W - Fox-Fire
+- Damage: 45 / 70 / 95 / 120 / 145 (+ 30% AP) ⇒ 40 / 60 / 80 / 100 / 120 (+ 40% AP)
+- Max Damage: 72 / 112 / 152 / 192 / 232 (+48% AP) ⇒ 64 / 96 / 128 / 160 / 192 (+ 64% AP)
+- Cooldown: 9 / 8 / 7 / 6 / 5 ⇒ 10 / 9 / 8 / 7 / 6
+#### E - Charm
+- Damage: 80 / 120 / 160 / 200 / 240 (+ 75% AP) ⇒ 80 / 120 / 160 / 200 / 240(+ 85% AP)
+### Annie
+Health Growth decreased. Q damage increased. W damage increased, cooldown decreased. R new magic pen passive, and damage decreased.
+For a while now, too much of Annie's power budget has been in Tibbers, especially his ability to passively stand next to enemies and burn them over time while applying multiple proc item effects. While this sort of play style will still exist to some degree, we wanted to shift the power back into Annie herself and give her the ability to burst enemies harder and still have a fighting chance when Tibbers is on cooldown. Additionally we are adding a new passive to her R that grants Annie percent magic pen that affects all of her damage. We want Annie to still be able to play the game when flash is on cooldown, and that means having a bit more target freedom and being able to get a little more value on frontline targets, this magic pen will help her in that department.
+#### Base Stats
+- Health Growth: 102 ⇒ 96
+#### Q - Disintegrate
+- Damage: 70 / 105 / 140 / 175 / 210 (+ 75% AP) ⇒ 70 / 105 / 140 / 175 / 210 (+ 80% AP)
+#### W - Incinerate
+- Damage: 70 / 115 / 160 / 205 / 250 (+ 85% AP) ⇒ 70 / 120 / 170 / 220 / 270 (+ 85% AP)
+- Cooldown: 8 ⇒ 7
+#### R - Summon: Tibbers
+- NEW Passive Bonus Magic Penetration: 10 / 12.5 / 15%
+- Flame Aura: 20/ 30 / 40 (+ 12% AP) ⇒ 8 / 12 / 16 (+ 4% AP)
+- Tibbers Auto Attack Damage: 50 / 75 / 100 (+ 15% AP) ⇒ 30 / 45 / 60 (+ 10% AP)
+### Blitzcrank
+Passive Shield Increased. Q damage increased.
+Blitzcrank is sad, with lower winrate, pickrate, and banrate than we would expect. We're buffing up his hook damage to make it a bit easier to actually kill targets that you land the grab on, and giving him a bit more durability on his passive to make buying mana more attractive and to give him a bit easier of a time committing for big plays.
+#### Passive - Mana Barrier
+- Shield: 30% of Max Mana ⇒ 35% of Max Mana
+#### Q - Rocket Grab
+- Damage: 105 / 150 / 195 / 240 / 285 (+ 120% AP) ⇒ 110 / 160 / 210 / 260 / 310 (+ 120% AP)
+### Brand
+Passive damage per tick to monsters increased.
+We buffed the damage cap per tick last patch but didn't quite see the win rate movement we were shooting for and brand jungle is still extremely weak. We are buffing the actual percent damage amplification per tick to monsters to help hit those now higher caps sooner.
+#### Passive - Blaze
+- Ablaze damage per tick to monsters: 215% ⇒ 240%
+### Gwen
+E damage decreased.
+Gwen's new power curve has added a lot of agency to her early game, but she's still a little too high-power for her current shape and slightly too powerful earlygame.
+#### E - Skip 'N Slash
+- On-Hit Damage: 12 / 14 / 16 / 18 / 20 (+ 25% AP) ⇒ 8 / 11 / 14 / 17 / 20 (+ 25% AP)
+### Hwei
+Passive damage increased. R damage increased.
+Hwei could use a bit of a touch up relative to the rest of the mage roster. His early game is strong and in a good spot, but his late game power leaves a bit to be desired to be a true carry threat. Giving him a bit more of a punch to push more of those games over the line.
+#### Passive - Signature of the Visionary
+- Damage: 30-180 (based on level) (+ 30% AP) ⇒ 35-230 (based on level) (+ 30% AP)
+#### R - Spiraling Despair
+- Explosion Damage: 200 / 300 / 400 (+ 80% AP) ⇒ 200 / 325 / 450 (+ 80% AP)
+### Lulu
+Base Health decreased.
+Lulu ended up winning more games due to her Q bugfixes being more important than the direct nerfs she received last patch. So we're back once again to ship some Lulu nerfs. As an enchanter, it should be reasonable for assassins, especially AD assassins, to jump in and kill her before she can force-multiply her team, so we're taking a meaningful swing to ensure she's squishy against all flat penetration-building classes equally
+#### Base Stats
+- Health: 595 ⇒ 565
+### Mel
+Attack Speed and Base Health increased.
+Mel was previously nerfed due to the banrate she was seeing, but she's weak and we are looking to cautiously bring some power back in areas that players hopefully don't find frustrating.
+#### Base Stats
+- Health: 600 ⇒ 630
+#### Passive - Searing Brillance
+- Damage per Stack: 5-20 (based on level) (+1% AP) ⇒ 8-25 (based on level) (+ 1% AP)
+### Renekton
+R damage increased at higher ranks.
+Renekton has been underperforming and has been less present in pro play lately, giving us some room for a small buff for solo queue. Renekton is a dominant laner so we're targeting a part of his kit that wont impact his lane or level 6 spike much but still be felt late game.
+#### R - Dominus
+- Damage: 30 / 60 / 90 (+5% Bonus AD) (+5% AP) ⇒ 30 / 75 / 120 (+ 5% Bonus AD) (+ 5% AP)
+### Shen
+Q slow increased. W cooldown decreased.
+Despite recent increases to his tower damage, Shen is still underperforming. We're giving him some more access to tools to let him scrap it out in toplane.
+#### Q - Twilight Assault
+- Slow when moving away from Shen: 15 / 20 / 25 / 30 / 35% ⇒ 25 / 30 / 35 / 40 / 45%
+#### W - Spirit's Refuge
+- Cooldown: 18 / 16.5 / 15 / 13.5 / 12 ⇒ 16 / 14.5 / 13 / 11.5 / 10
+### Singed
+Passive per target cooldown decreased.
+Last patch's changes were directionally positive, but ended up being slightly more power down than intended. Reverting the passive cooldown change as it's the more fun thing for Singed players to have access to.
+#### Passive - Noxious Slipstream
+- Per-target Cooldown: 10 ⇒ 8
+### Sona
+Q Bolt damage increased at higher ranks.
+We're giving Sona some easy to access baseline functionality buffs to give her some power across her core skills since she's been underperforming in general.
+#### Q - Hymn of Valor
+- Bolt Damage: 50 / 80 / 110 / 140 / 170 (+ 40% AP) ⇒ 50 / 85 / 120 / 155 / 190 (+ 40% AP)
+### Syndra
+W Slow reduced at higher ranks. E damage adjusted. R damage adjusted.
+We're adjusting Syndra's incentives to make her more of a burst mage and less of a high-uptime full mobility kiter who relies on high haste to whittle her opponents down. In order to make burst builds competitive to high high-haste ones, we're tweaking some of her numbers
+#### W - Force of Will
+- Slow: 25 / 30 / 35 / 40 / 45% ⇒ 25%
+#### E - Scatter the Weak
+- Damage: 75 / 115 / 155 / 195 / 235 (+ 45% AP) ⇒ 60 / 95 / 130 / 165 / 200 (+ 60% AP)
+#### R - Unleashed Power
+- Damage per Sphere: 100 / 140 / 180 (+17% AP) ⇒ 90 / 130 / 170 (+ 20% AP)
+### Tristana
+R damage decreased.
+Tristana is strong at virtually all points of the game and suppressing some of the other botlaners due to her combination of laning burst damage and lategame DPS. We're nerfing her ultimate to make snowballing through the level 6 spike less consistent.
+#### R - Buster Shot
+- Damage: 275 / 325 / 375 (+ 70% Bonus AD) (+ 100% AP) ⇒ 225 / 275 / 325 (+ 70% Bonus AD) (+ 100% AP)
+### Xerath
+Passive cooldown refund increased. Q damage increased.
+The Xerath adjustment from last patch meant to buff mid and nerf support landed closer to neutral than desired, and both landed slightly win rate negative despite intending mid to be buffed. The power shift in the last list was a good foundation to build on and in this change we are pushing the mid exclusive lever of mana restoration on kill to make sure the list is clearly skewed towards the mid lane. Additionally adding some power back into Xerath's base damages to make up for some of the early game power removed from the previous base damage removals.
+#### Passive - Mana Surge
+- Cooldown Reduction on Kill: 2.5 seconds ⇒ 3.5 seconds
+#### Q - Arcanopulse
+- Damage: 70 / 110 / 150 / 190 / 230 (+ 90% AP) ⇒ 75 / 115 / 155 / 195 / 235 (+ 90% AP)
+### Zeri
+R chain lightning damage increased.
+Though Zeri's numbers look reasonable, she has completely fallen out of the bot lane meta despite being popular in the past, so we're giving her a shot in the arm. We're juicing her high-power team fighting to make her live out those carry fantasies better.
+#### R - Lightning Crash
+- Chain Lightning Damage: 25% Total AD ⇒ 30% Total AD
+### Yone
+W damage decreased.
+We expected last patch to buff Yone, but based on how it went for Yasuo, we expected a much smaller impact to the changes than what we got. As a result, we're throwing in a small Yone nerf to land where we expected to. The intent of this nerf is to make him more reliant on auto-attack uptime, exposing himself to greater risks in the process.
+#### W - Spirit Cleave
+- Damage: 10 / 20 / 30 / 40 / 50 (+ 10 / 11 / 12 / 13 / 14% target max HP) ⇒ 10 / 20 / 30 / 40 / 50(+ 8 / 9 / 10 / 11 / 12% target max HP)
+### Yorick
+Passive monster damage taken increased. E damage formula adjusted. R mark only affects champions.
+While last patch's Yorick update was largely successful at giving Yorick more access to his Mist Walkers and a fighting chance in the early lane, it also managed to significantly skew him toward the jungle, where he's really overperforming. This follow-up patch is intended to give us better jungle-vs-lane levers so that we can tune him for his separate roles more effectively. We expect these changes to be somewhat power down for jungle Yorick and mostly neutral for his top lane gameplay.
+#### Passive - Shepherd of Souls
+- Monster Damage Taken: 60% ⇒ 100%
+- Minion damage taken: Unchanged.
+#### E - Mourning Mist
+- Damage: 70 / 105 / 140 / 175 / 210 (+ 100% AP) ⇒ 6 / 6.5 / 7 / 7.5 / 8% target max HP (+ 3% per 100 AP)
+- NEW Monster Damage Cap: 50 / 75 / 100 / 125 / 150 (+ 100% AP)
+- NEW Lane Minion Minimum Damage: 70 / 105 / 140 / 175 / 210 (+ 100% AP)
+#### R - Eulogy of the Isles
+- NEW Mark only affects champions.
+### Zoe
+Q secondary damage falloff removed.
+Zoe struggles with wave clear more than most mid lane mages. We want this downside of Zoe to still exist, but the extent of the downside has some room to be lessened, so we're removing the damage reduction to targets beyond the first struck by Q.
+#### Q - Paddle Star
+- Damage Fall off to secondary targets: Removed
+### Yuumi
+Passive Heal decreased at lower levels. E Shield decreased.
+Yuumi has risen up as one of the best supports recently, especially in higher skill brackets. As she's a little too dominant in the very early laning phase, we're tapping down her super early outputs to retain her weak laning identity reliant on scaling up.
+#### Passive - Feline Friendship
+- Heal: 25-110 (based on level) (+ 25% AP) ⇒ 20-110 (based on level) (+ 25% AP)
+#### E - Zoomies
+- Shield: 80 / 105 / 130 / 155 / 180 (+ 30% AP) ⇒ 65 / 90 / 115 / 140 / 165 (+ 30% AP)
+## Items
+#### Cryptbloom
+Cryptbloom has fallen completely behind Void Staff for mages and we'd like this comparison to be fairer. As a result, we're delivering a light buff to Cryptbloom that should help to keep it distinct based on what you're looking for.
+- Ability Haste: 15 ⇒ 20
+#### Dead Man's Plate
+The slow resistance stat on Dead Man's Plate has been too effective at covering a few champion's core weakness lately and we feel like this is a good time to reduce the potency of the slow resist on a single purchase.
+- Slow Resist: 25% ⇒ 15%
+#### Opportunity
+Opportunity has dropped in popularity over time and could use a buff to make it a more competitive option in the Lethality item space. Additionally we're lowering the passive Lethality gain on the ranged split so ranged users don't benefit quite as much from the base stat buffs as melee users do.
+- Lethality: 15 ⇒ 18
+- Preparation: After being out-of-combat with enemy champions for 8 seconds, gain 11 (melee) / 7 (ranged) lethality. ⇒ After being out-of-combat with enemy champions for 8 seconds, gain 11 (melee) / 5 (ranged) lethality.
+#### Overlord's Bloodmail
+Overlord's has been fine, but not exceptionally powerful, for most of its lifetime. Looking to buff it into a position where it's clearly better than some other items for heavier fighters, especially in the later slots.
+- Tyranny: Bonus AD equal to 2% of bonus health ⇒ Bonus AD equal to 2.5% of bonus health
+- Retribution: 0-10% (based on missing health) bonus AD ⇒ 0-12% (based on missing health) bonus AD
+## ARAM
+Hello ARAMers, For this patch, we're reassessing some poke champions who were previously over-nerfed and have since lost their core gameplay fantasy on the ARAM map. We're aiming to bring back some of their identity while keeping them balanced. For other champions, we're focusing on specific spell buffs to improve their engagement tools and overall durability in teamfights.
+#### Buffs
+- R Void Coral Duration: 15 seconds ⇒ 40 seconds
+- Damage Taken: 95% ⇒ 90%
+- R Cooldown: 110 / 100 / 90 ⇒ 90 / 80 / 70
+- Damage Dealt: 90% ⇒ 93%
+- Damage Dealt: 98% ⇒ 100%
+#### Adjustments
+- R Cooldown: 60 / 50 / 40 ⇒ 80 / 70 / 60
+- Damage Dealt: 85% ⇒ 90%
+## Arena
+#### Champions
+- E (unempowered) Max HP% Base Damage: 5% ⇒ 4%
+- E (Empowered) Max HP% Base Damage: 7% ⇒ 6%
+- Q Silence Duration: 1 second ⇒ 1.5 seconds
+- W Damage Reduction: 20% ⇒ 30%
+- Health Growth: 128 ⇒ 119.5
+- E AP Ratio: 80% ⇒ 65%
+- R Bonus Damage Per Stack: 45 / 55 / 65 ⇒ 35 / 45 / 55
+- W Cooldown: 22 / 21 / 20 / 19 / 18 ⇒ 18 / 17 / 16 / 15 / 14
+- R Cooldown: 110 / 95 / 80 ⇒ 70 / 60 / 50
+- Passive Mana Ratio: 7.5% ⇒ 6.5%
+- R Overload Amp Damage: 40 / 70 / 100% ⇒ 40 / 60 / 80%
+- Base AD Growth: 4 ⇒ 3
+- W AD Reduction: 30 / 52.5 / 75 / 97.5 / 120 ⇒ 30 / 45 / 60 / 75 / 90
+- Health Growth: 138 ⇒ 114
+- Q AP Ratio: 80% ⇒ 70%
+- Health Growth: 92 ⇒ 102
+- Armor Growth: 4.4 ⇒ 5
+- AD Growth: 3 ⇒ 4
+- Health Growth: 133 ⇒ 123
+- Q Damage: 125 / 175 / 225 / 275 / 325 (+ 80% AP) ⇒ 105 / 155 / 205 / 255 / 305 (+ 70% AP)
+#### Augments
+- Cooldown: 8 seconds ⇒ 12 seconds
+- Damage: 60 - 225 (+ 100% AD) (+ 60% AP) ⇒ 60 - 200 (+ 80% AD) (+ 45% AP)
+- NEW Now grants 80 - 250 (+ 5% max HP) shield for the caster and ally for 4 seconds on use.
+- Now grants its Movement Speed boost to your ally as well.
+- On hit Ratio: 40% ⇒ 30%
+- Damage: 15 - 150 (+20% Bonus AD) (+ 10% AP) ⇒ 15 / 125 (+ 20% Bonus AD) (+10& AP)
+- Damage: 50% ⇒ 40%
+- On-hit damage: 50% of effectiveness ⇒ 40% of effectiveness
+- NEW Now deals damage on your first hit out of stealth.
+- Damage: 60 - 200 (+ 40% AP) (+ 60% Bonus AD) magic damage on first hit.
+- NEW You gain 100% decaying movement speed for a short duration upon revealing.
+- Buff is now active at the round start (You will not see where they spawn).
+- AP per spell hit: 2 ⇒ 1
+- Takedowns required: 10 ⇒ 8
+#### Items
+- Reality Fracture: The Void Grub's HP bar is hidden and their opacity will now match their lifetime.
+- Staff of Flowing Water AP: 55 ⇒ 45-85 (based on level)
+- Black Hole Gauntlet damage: 30-100 (+ 70% Armor) (+70% Magic Resistance) ⇒ 30-100 (+6.5% Max HP)
+- NEW Warmog's Armor: Now heals .8% of your max health per second.
+- Turbo Chemtank Stats: 600 Health, 15% Movement Speed ⇒ 600 Health, 80 Adaptive Force
+- Removing the repeat cast penalty from Locket and Redemption.
+#### Guest of Honor
+- Vote Phase time reduced from 25 seconds to 20 seconds.
+- Swain Guest of Honor: Raven's granted while on a Bye increased from 6 to 8.
+#### Bugfixes & QoL Changes
+- Fiddlestick's healthbar no longer vanishes after entering combat.
+- Fortune Shard no longer grants you gold after you are eliminated.
+- Rite of Ruin: Tracker properly tracks Damage Blocked.
+- Nesting Doll no longer knocks back on enemy first down
+- TapDancer and Marksmage now show the stats they give you in their tooltip.
+- Courage of the Colossus no longer defaults to showing you all of its scaling on the augment card. (You can still see it if you look at the augment tooltip)
+- Updated a bunch of tooltips to use format coloring.
+- Hexbolt Companion range indicator corrected
+- Jeweled Gauntlet + Vulnerability, Crit Damage no longer has a chance to stack. If the damage can crit with both, it will use the higher crit damage mod. Abilities that can crit with Vuln but not JG will no longer stop critting if you have both.
+- Updated the Sahn Uzal bark and vote event icon to match the new skin.
+## Skin Updates
+- Grand Reckoning Sion: We've made some adjustments to his model and rig to make his armor look, move, and feel more like armor.
+- Grand Reckoning Sion: We've also made some adjustments to his fire and VFX elements throughout his kit.
+- Grand Reckoning Talon: We've made some adjustments to his fire and VFX elements throughout his kit.
+#### Sahn-Uzal Mordekaiser
+Sahn-Uzal Mordekaiser will be arriving in the Sanctum in 25.08, but there are a few bits of polish still on their way that you should see by 25.09.
+- Cleaning up some unintended VFX when Viego is possessing Sahn-Uzal Mordekaiser.
+- Ensuring each form's VO filter to trigger properly on activation.
+- Ensuring SFX now behaves correctly when emerging from Fog of War.
+- Making sure the proper Homeguard VFX appears in each form.
+- Ensuring no unintended VFXs far visible when two Mordekaisers stack their ults.
+## Bugfixes & QoL Changes
+- Atakhan's full VO script is now enabled with all the interactions with certain champions. Head to the rift and see if you can experience them all!
+- Fixed a Practice Tool bug where minion waves are not reset after using the Reset Game function.
+- Fixed an issue that caused Unleashed Teleport to grant move speed even when cancelling the teleport.
+- Fixed an issue that caused Abyssal Mask and World Atlas to be displayed in the shop under the wrong category.
+- Fixed an issue that caused Unsealed Spellbook to be temporarily disabled when attacking ward-type units.
+- Fixed an issue where the range indicator didn't match the actual range of Oracle Lens.
+- Fixed an issue where Sivir's E would fail to block Rengar's E.
+- Fixed an issue where Garen's Q on a target with a Spell Shield and a method to review would cause the target to live with 0 hp.
+- Fixed an issue where Bloodsong would amplify the bleed damage from Death's Dance.
+- Fixed an issue where LeBlanc's Ability Video's didn't reflect her new update. She now looks fabulous there too.
+- Fixed an issue where Akali's W smoke VFX would flicker on elevated terrain.
+- Fixed an issue where Twitch could go inside Herald with Q active and cause the Herald Charge animation to not correctly appear.
+- Fixed an issue where tapping Pyke's Q could refund the incorrect amount of mana.
+- Fixed an issue where Ivern's W could conceal Atakhan and Voidgrubs models.
+- Fixed an issue that caused Viktor's Evolutions to be greyed out.
+- Fixed an issue where Zed's E could reduce his W cooldown by 2 seconds instead of 3.
+- Fixed an issue where Jax's E would sometimes not work on towers.
+- Fixed an issue where Yorick's Mist Walkers are unable to jump over the terrain after casting Mourning Mist on an enemy on the other side of terrain.
+- Fixed an issue with Announce VO not playing
+## Blue Essence Emporium Last Chance!
+The Blue Essence Emporium will be active through 25.08 and will be turning off when 25.09 goes live! Be sure to check out the catalog and spend your Blue Essence before the Emporium goes away until later this year!
+## Upcoming Skins & Chromas
+The following skins will be released in this patch:
+#### Sahn-Uzal Mordekaiser
+#### Victorious Twisted Fate
+#### Fatebreaker Taric
+#### Fatebreaker Malzahar
+#### Fatemaker Nasus
+The following chromas will be released this patch:
+#### Fatebreaker Taric
+#### Fatebreaker Malzahar
+#### Fatemaker Nasus
+#### Victorious Twisted Fate (Ranked)
+#### High Noon Samira (Paragon)
+#### Withered Rose Elise (Paragon)
+#### Grand Reckoning Draven (Paragon)
+#### Battle Bunny Prime Riven (Paragon)
+## Related Articles
+- Game Updates2026-12-08T19:00:00.000ZLeague of Legends Patch 26.24 NotesWelcome to the last patch of 2026!
+- Game Updates2026-11-17T19:00:00.000ZLeague of Legends Patch 26.23 NotesWinter map returns, balance updates galore, and a little musical Mayhem.
+- Game Updates2026-11-03T19:00:00.000ZLeague of Legends Patch 26.22 NotesPatch 26.22 is at the top of the charts. K/DA is starting fires, Mel got a midscope, and plenty of changes are in for SR, Mayhem, and Classic.
+- Game Updates2026-10-20T18:00:00.000ZLeague of Legends Patch 26.21 NotesTrue Damage has arrived with style! Plus tons to look forward to across SR, Mayhem, Classic, and Arena.
+- Game Updates2026-10-06T18:00:00.000ZLeague of Legends Patch 26.20 NotesBee woo woop - the Worlds patch is here! Plenty of pro tuning, more champs return to Classic, and HEARTSTEEL are living their lives.
+- Game Updates2026-09-22T18:00:00.000ZLeague of Legends Patch 26.19 NotesWorlds is right around the corner, more “new” champs join Classic, and Arena’s got fresh Augments!
+- Game Updates2026-09-09T18:00:00.000ZLeague of Legends Patch 26.18 NotesEverything is where it belongs: Caps is in the Hall of Legends, Demacians are back in Classic, and ARAM Mayhem augments are on the right champions!
+- Game Updates2026-08-25T18:00:00.000ZLeague of Legends Patch 26.17 NotesArenas, Bridges, Summoner’s Rifts new and old… change comes for us all.
+- Game Updates2026-08-11T18:00:00.000ZLeague of Legends Patch 26.16 NotesChampion and system updates, the ninjas have come to Classic, and more!

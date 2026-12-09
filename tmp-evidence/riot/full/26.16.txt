@@ -1,0 +1,560 @@
+https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-16-notes/ published 2026-08-11T18:00:00.000Z
+# League of Legends Patch 26.16 Notes
+With this patch, we have a bunch of systems adjustments aimed at some of the strategies that have been emerging in bot lane, as well as opening up some space for itemization diversity in jungle. Recently we've been seeing increased support roaming really early into the game, to the point where they seem to be operating as a second jungler. While this may be interesting as a strategic option, we feel it is damaging to game integrity when it's the default approach and supports are no longer meaningfully participating in a lane, so we're making higher tradeoffs for this playstyle by tweaking role quest progress for supports and directly addressing specific champions like Camille who have moved into the support role leading this meta. Related, mages are picking up as a prominent class selection in bot lane in both pro and regular play. While they've been niche but powerful picks for a long time, both from your feedback and the stats, it's clear that it's time for some adjustments to equalize the power here a bit between mages and ADCs. Similar to the approach with supports above, they'll still be viable, just not clearly dominant. Additionally, we are tweaking the AD fighter itemization space and the jungle pets to encourage a more diverse meta beyond Sundered Sky users to include more AP and Tank junglers. We're excited to see what shakes out next! Looking for more information on all things League of Legends? Check out our community-run wiki here! Wrong patch notes? You can find the TFT patch notes here!
+## Patch Highlights
+Faerie Court Bel'Veth, Faerie Court Gwen, and Faerie Court Lulu will be available August 12, 2026.
+## Champions
+### Azir
+We are continuing to monitor Azir, especially as players continue to pick up Press The Attack as his optimal keystone. For now however, we are going to give him a moderate buff to his laning to help him out.
+#### Q - Conquering Sands
+- Damage: 60 / 80 / 100 / 120 / 140 (+35 / 40 / 45 / 50 / 55% AP) ⇒ 75 / 95 / 115 / 135 / 155 (+35 / 40 / 45 / 50 / 55% AP)
+### Bel'Veth
+Bel'Veth has come out with the scaling curve of Kayle and Aurelion Sol. Her power is rapidly growing across all skill brackets and given her early game is already quite weak, we've opted to make her late game a bit less sharp.
+#### Base Stats
+- Health Growth: 110 ⇒ 105
+#### R - Endless Banquet
+- True Form Total Attack Speed: 5 / 15 / 25% ⇒ 6 / 13 / 20%
+- NEW True Form Remora Indicator: Resource bar now turns purple when True Form can spawn Remora
+### Camille
+With roaming supports all the rage, Camille has been queen. We are simultaneously looking to nerf her support roaming power while keeping or (hopefully) actually buffing her top lane. This means trading the raw all in power behind her passive shield early game in favor of significantly lowered cooldowns for better repeatable trading.
+#### Base Stats
+- Mana: 339 ⇒ 375
+#### Passive - Adaptive Defenses
+- Shield: 20% Maximum Health ⇒ 10 / 15 / 20 / 25% Maximum Health (levels 1 / 7 / 13 / 19)
+- Cooldown: 18 / 14 / 10 / 6s (levels 1 / 7 / 13 / 19) ⇒ 14 / 11 / 8s (levels 1 / 7 / 13)
+#### W - Tactical Sweep
+- Cooldown: 15 / 14 / 13 / 12 / 11s ⇒ 12 / 11.5 / 11 / 10.5 / 10s
+- Outer Cone Bonus Damage: 6 / 6.5 / 7 / 7.5 / 8% (+2.5% per 100 bonus Attack Damage) Target Maximum Health ⇒ 7 / 7.5 / 8 / 8.5 / 9% (+2.5% per 100 bonus Attack Damage) Target Maximum Health
+### Gwen
+Gwen has remained slightly weak since her nerfs earlier this year. We are buffing her passive sustain back up towards where it has previously been, which should help her be a powerful threat in some of her stronger matchups without making her feel uncounterable.
+#### Passive - A Thousand Cuts
+- Healing On Champions: 50% post-mitigation, capped to 10-25 (based on level) (+6.5% AP) ⇒ 67% post-mitigation, capped to 12-40 (based on level) (+7% AP)
+### Kennen
+With the reshape to Hextech Rocketbelt to prevent it from becoming the ubiquitous mage legendary, Kennen came out behind the pack. We are buffing him to compensate, making sure he is rewarded well when he does find the right flanks for those huge team-deleting ults.
+#### R - Slicing Maelstrom
+- Bonus Resistances: 20 / 40 / 60 ⇒ 25 / 50 / 75
+- Damage: 40 / 75 / 110 (+22.5% AP) ⇒ 40 / 80 / 120 (+25% AP)
+- Maximum Damage: 300 / 562.5 / 825 (+168.75% AP) ⇒ 300 / 600 / 900 (+187.5% AP)
+### Nasus
+Nasus has been a distinct jungle pick that we think is pretty exciting to see; however his top lane has lagged very far behind. We are adjusting his Q stack generation to bring these two roles closer to each other in raw power.
+#### Q - Siphoning Strike
+- Stacks: 3, increased to 12 on champions / large minions / monsters ⇒ 4, increased to 10 on champions / large minions / monsters
+### Poppy
+Poppy is meant to be a tank whose gameplay has leaned too far into early game snowball fighter, to the point she's choosing Hail of Blades and Sundered Sky over more tank runes and items. We're looking to shift power out of her early game AD fighter pattern and enable her tank pattern by significantly increasing her scaling with durability and giving her enough mana growth that sustained combat doesn't immediately run her out of resources.
+#### Base Stats
+- Attack Damage: 60 ⇒ 56
+- Health Regeneration: 8 ⇒ 9
+- Mana: 280 + 40/level ⇒ 300 + 45/level
+#### Q - Hammer Shock
+- Damage: 30 / 55 / 80 / 105 / 130 (+100% bonus Attack Damage) (+9% Target Maximum Health), twice ⇒ 30 / 55 / 80 / 105 / 130 (+75% bonus Attack Damage) (+7 / 7.5 / 8 / 8.5 / 9% Target Maximum Health), twice
+- Target Maximum Health Monster Cap: 75 / 105 / 135 / 165 / 195 ⇒ 85 / 120 / 155 / 190 / 225
+- Slow Amount: 20 / 25 / 30 / 35 / 40% ⇒ 20 / 23 / 26 / 29 / 32% (+8% per 1000 bonus Health)
+#### W - Steadfast Presence
+- Total Armor and Magic Resistance: 12%, doubled below 40% Maximum Health ⇒ 16%, doubled below 40% Maximum Health
+## Items
+### Berserker's Greaves
+Berserker's Greaves have been sitting at a particularly low state of power for a while now, and with the state of AD champions in both bot and mid, we feel this is the right time to buff them.
+- Attack Speed: 25% ⇒ 30%
+- T3 Attack Speed: 40% ⇒ 45%
+### Black Cleaver
+Black Cleaver has become a Smolder / Senna item more than a core AD fighter item. We are re-adding the Melee / Ranged split on the move speed effect to buy space to buff it for AD fighters without pushing it over the top for its ranged user base.
+- Attack Damage: 40 ⇒ 45
+- Fervor Move Speed: 20 for 2s ⇒ [20 Melee || 10 Ranged] for 2s
+### Eclipse
+Eclipse has similarly fallen behind as an option for AD champions as a high ticket early AD item that isn't in the Lethality space. We feel it has clear space for a buff.
+- Damage: [6% Melee || 4% Ranged] Target Maximum Health ⇒ [8% Melee || 5% Ranged] Target Maximum Health
+- Shield: [160 + 40% bonus Attack Damage Melee || 80 + 20% bonus Attack Damage Ranged] ⇒ [150 + 40% bonus Attack Damage Melee || 75 + 20% bonus Attack Damage Ranged]
+### Runaan's Hurricane
+Runaan's Hurricane has lost all of its core users over the course of the year as ADCs have moved to a wider variety of AS Crit itemization. We are buffing its unique effect and movespeed to help players capitalize on the positioning requirements of that unique effect.
+- Move Speed: 4% ⇒ 5%
+- Wind's Fury Bolt Damage: 55% Attack Damage ⇒ 65% Attack Damage
+### Sterak's Gage
+Sterak's Gage has also lost its position as the premium juggernaut / diver teamfight item, with Guardian Angel taking its place. We think Sterak's is a much healthier fit for these champions to take.
+- Bonus Attack Damage: 45% of Base Attack Damage ⇒ 50% of Base Attack Damage
+### Sundered Sky
+Sundered Sky, on the other hand, has been the meta dominant AD fighter item for the last year. While we do find it exciting to see when players manage to chain its triggers through a teamfight and barely survive risky engages, we think it's a bit too performant when optimized to the point where it's healing for more than even lifesteal based items.
+- Recipe: Tunneler (1150g) + Caulfield's (1050g) + Ruby Crystal (400g) + 500g ⇒ Tunneler (1150g) + Caulfield's (1050g) + 900g
+- Healing: [100% Melee || 50% Ranged] Base Attack Damage + 6% Missing Health ⇒ [90% Melee || 45% Ranged] Base Attack Damage + 4% Missing Health
+- Health: 400 ⇒ 450
+### Sunfire Cape
+Sunfire Cape has remained a powerful item in League, both in purchase and winrate, but players have repeatedly called out dissatisfaction with the item because of how directly it's compared against Hollow Radiance. We are upping its cost to match Hollow Radiance and shifting its power towards PvP damage to give the item more comparable advantages.
+- Damage: 20 (+1% bonus Health) ⇒ 20 (+1.5% bonus Health)
+- Minion / Monster Modifier: 160% Minion, 200% Monster ⇒ 150% Minion, 180% Monster
+- Recipe: 600g ⇒ 700g
+### Chainlaced Crushers
+We continue to feel that defensive boot optimizations in mid lane stifle action. Since we are looking to shift mage power back from bot lane to mid lane this patch, we are also taking the time to nerf down mid lane counter itemization against mages.
+- Magic Resistance: 30 ⇒ 25
+### Spellslinger's Shoes
+Along with Chainlaced Crushers' change, we are buffing Spellslinger's Shoes to further affect mid vs bot mage balance.
+- Magic Penetration: 18 + 8% ⇒ 20 + 8%
+### Tiamat
+Tiamat has ended up in a state where even if you are buying a Hydra item, it's optimal NOT to purchase it until you have all the other components. That's pretty lame, yo.
+- Attack Damage: 20 ⇒ 25
+## Runes
+### Fleet Footwork
+Fleet Footwork has been a relatively weaker and underutilized Precision keystone, and we feel like it has room to be a decent option for sustaining against harass past early laning and onwards.
+- Healing: 10-130 ( +[10% bonus AD Melee || 6% bonus AD Ranged]) ( +[5% AP Melee || 3% AP Ranged]) ⇒ 15-160 ( +[10% bonus AD Melee || 6% bonus AD Ranged]) ( +[5% AP Melee || 3% AP Ranged])
+### Hail of Blades
+Hail of Blades is currently contributing significantly to the extreme early game roaming meta with its super front loaded power skew. We are pushing its power back towards scaling to help soften this impact.
+- Attack Speed: 120% Melee || 60% Ranged ⇒ 90% Melee || 60% Ranged
+- Bonus True Damage: 4-20 (+8% bonus AD) (+6% AP) ⇒ 2-20 (+12% bonus AD) (+10% AP)
+## Systems
+#### ADC MAGIC RESISTANCE
+Finally, next to the changes to boot rewards in midlane, we are also adjusting MR for all ADC champions to help them out against mages early game. We also hope this will help a few of them in mid lane, where we believe a healthier pool of AD champions (including potentially Akshan and Tristana) will also help create a more diverse jungle meta beyond AD fighters.
+- Affected Champions: Akshan, Aphelios, Ashe, Caitlyn, Corki, Draven, Ezreal, Graves, Jhin, Jinx, Kai'Sa, Kalista, Kindred, Kog'Maw, Lucian, Miss Fortune, Quinn, Samira, Senna, Sivir, Smolder, Twitch, Varus, Vayne, Xayah, Yunara, Zeri
+- Magic Resistance: 30 + 1.3/level ⇒ 33 + 1.1/level
+- Tristana Magic Resistance: 28 + 1.3/level ⇒ 33 + 1.1/level
+#### JUNGLE PETS
+Speaking of a more diverse jungle Meta, we are adjusting the way jungle pets scales to help mage and tank junglers against the current AD fighter meta.
+- Damage Per Attack: 20 - 150 (based on level) (+10% bonus Attack Damage) (+12% Ability Power) (+20% bonus Armor) (+20% bonus Magic Resistance) (+3% bonus Health) ⇒ 20 - 150 (based on level) (+10% bonus Attack Damage) (+16% Ability Power) (+25% bonus Armor) (+25% bonus Magic Resistance) (+4% bonus Health)
+#### SUPPORT ROLE QUEST
+Finally, we are adjusting Support Role Quest progress to penalize heavy early game roaming by increasing the penalty while outside of bot lane, and removing the bonus progress gained from champion combat over minion last hitting.
+- Stack Consumption On Champion / Turret Damage: 22 Melee || 20 Ranged and 24 Melee || 22 Ranged ⇒ 18 and 21
+- Stack Consumption On Creep Score: 15 and 20 ⇒ 18 and 21
+- Minion Creep Score Experience / Gold Penalty: -25% outside of bot lane until level 3 ⇒ -33% outside of bot lane until level 5
+## Classic
+Welcome to our first patch update for League Classic! We're delivering brand new old champions, brand new old runes, and a suite of balance changes aimed at the game's biggest outliers. Are you excited to be a flippin' Ninja?
+#### CHAMPIONS
+#### NEW Akali
+Akali is flying in with invisibility, targeted dashes, invisibility, and tons of damage. Better buy a Pink Ward!
+Passive - Twin Disciplines
+- After gaining 20 Ability Power, gain a percent of your total Attack Damage as bonus damage on-hit.
+- After gaining 10 bonus Attack Damage, gain Spell Vamp.
+Q - Mark of the Assassin
+- Throw a kama, damaging and marking your target. Attack the marked target to deal more damage and refund some energy.
+W - Twilight Shroud
+- Throw down a smoke bomb, which gives Akali Invisibility and bonus resists while in the area. Enemies in the area are slowed.
+E - Crescent Slash
+- Slice all nearby enemies, dealing damage.
+- Be careful, this can empty your energy reserves quickly.
+R - Shadow Dance
+- Dash at an enemy, dealing damage upon arrival. This ability can hold a maximum of 3 dashes at a time, like ammo.
+#### NEW Kennen
+Kennen makes his return in a somewhat familiar form, ready to dive-bomb into enemy teams with Slicing Maelstrom or play it cool as an AD auto-attacker.
+Passive - Mark of the Storm
+- Kennen's abilities add stacking marks to their targets. Upon reaching 3 stacks, they're stunned and Kennen refunds some energy.
+Q - Thundering Shuriken
+- Throw a shuriken in a straight line, damaging and marking the first enemy hit.
+W - Electrical Surge
+- Passive: Every few attacks, Kennen's attack deals bonus damage and marks his target.
+- Active: Kennen damages and applies an additional mark to all nearby marked enemies.
+E - Lightning Rush
+- Kennen becomes a ball of lightning, gaining bonus movement speed and resistances. Enemies he collides with while a ball of lightning are damaged and marked.
+R - Slicing Maelstrom
+- A maelstrom follows Kennen for a few seconds, damaging and marking a random enemy champion several times per second.
+#### NEW Shen
+Shen subscribes to the philosophy that one can hide in plain sight. He's still the same dashing, taunting ninja he's always been, but has the added benefit of providing healing for himself and his allies.
+Passive - Ki Strike
+- Every few seconds, Shen's next attack deals bonus damage and restores some energy.
+- Further basic attacks ready his next empowered attack sooner.
+Q - Vorpal Blade
+- Throw a blade, damaging and marking the targeted enemy. Any time Shen or his allies attack the marked enemy, they restore some health over time.
+- If the blade kills the target outright, Shen gets a partial heal.
+W - Feint
+- Gain a shield. While it persists, attacks refresh Ki Strike faster.
+E - Shadow Dash
+- Dash in a straight line, taunting and damaging all champions Shen collides with and restoring energy for each one.
+R - Stand United
+- Target an allied champion anywhere on the map to grant them a shield. After a few seconds, if they're still alive, teleport to that ally.
+#### Alistar
+Alistar's pretty decent in both solo lanes, whether played as AP burst or as a Headbutt-autoattacker. However, he's quite weak at support, so we're looking for some support-skewed buffs.
+E - Triumphant Roar
+- Allied Heal Effectiveness: 50% ⇒ 75%
+#### Amumu
+Amumu is performing worse than he ought to, so we're looking to return him back to normalcy. We're reverting some nerfs from 2012-2013, ensuring he has a strong strategic niche of helping AP teams destroy squishy targets
+Passive - Cursed Touch
+- Magic Resistance Shred: 15 / 20 / 25 ⇒ 15 / 25 / 35 (levels 1 / 7 / 13)
+- Shred Duration: 3s ⇒ 4s
+Q - Bandage Toss
+- Base Damage: 80 / 130 / 280 / 230 / 280 ⇒ 80 / 140 / 200 / 260 / 320
+#### Blitzcrank
+Blitzcrank is the #1 support in the game right now, topping all three of win rate, pick rate, and ban rate. So yeah, it's time for some nerfs to pull him down. We're digging up the history books and reverting some of their “recent” buffs from 2011-2012. We're targeting early pressure and overall cooldowns, due to how impactful their abilities can be. If a hook attempt misses, their opponents should have plenty of time to punish.
+Q - Rocket Grab
+- Base Damage: 80 / 135 / 190 / 245 / 300 ⇒ 60 / 120 / 180 / 240 / 300
+- Cooldown: 20 / 19 / 18 / 17 / 16 ⇒ 22 / 21 / 20 / 19 / 18
+W - Overdrive
+- Cooldown: 15 ⇒ 20
+R - Static Field
+- Active Damage: 250 / 375 / 500 ⇒ 200 / 300 / 400
+#### Dr. Mundo
+Dr. Mundo's faring even worse than his patients, and that's saying something! He's receiving a suite of buffs to both damage and durability to allow him to soak up as much punishment as possible while still dishing out the pain. These buffs manifest as reverts to nerfs from early 2012.
+W - Burning Agony
+- Damage Per Second: 35 / 50 / 65 / 80 / 95 ⇒ 40 / 55 / 70 / 85 / 100
+- Tenacity: 10 / 15 / 20 / 25 / 30% ⇒ 15 / 20 / 25 / 30 / 35%
+R - Sadism
+- Health Regained: 40 / 50 / 60% ⇒ 40 / 55 / 70%
+#### Garen
+Garen's doing quite poorly at the moment, so we're here to buff him up to snuff. We want him to feel advantaged in early laning, so we're buffing his early regeneration to enable more aggressive trading and allowing him more frequent access to his rank 1 ultimate to let him convert those fights into kills.
+Base Stats
+- Base Health Regeneration: 8.2 ⇒ 9.0
+Passive - Perseverance
+- Maximum Health Per Second Regeneration: 0.4% ⇒ 0.5%
+R - Demacian Justice
+- Cooldown: 160 / 120 / 80 ⇒ 140 / 110 / 80
+#### Heimerdinger
+Heimerdinger is the single best-performing mid laner, and he's way up there in top lane, too. We expect him to do well for now, considering how rusty the average player is, and how strong his turrets are, but he's still outperforming our expectations. We want to make him more vulnerable early in his turret fortress and create a larger window without his pocket crowd control. For the rockets, they simply lack the early game counter-play required for a base damage this high.
+Q - H-28G Evolution Turret
+- Base Attack Damage: 30 / 38 / 46 / 54 / 62 ⇒ 28 / 36 / 44 / 52 / 60
+W - Hextech Micro-Rockets
+- Base Damage: 85 / 135 / 185 / 235 / 285 ⇒ 70 / 120 / 170 / 220 / 270
+E - CH-1 Concussion Grenade
+- Cooldown: 13 / 12 / 11 / 10 / 9 ⇒ 14 / 13 / 12 / 11 / 10
+#### Janna
+Janna is the second of our support nerfs this patch as she's performing a little better than she ought to, so we're dropping some small nerfs. We want her high impact ultimate to have high a impact mana cost and want to make sure that she isn't just using her strong safety tools to bully her enemies out of the lane.
+Base Stats
+- Attack Damage: 51.95 + 2.95 ⇒ 49 + 3
+R - Monsoon
+- Mana Cost: 100 / 150 / 200 ⇒ 200 / 275 / 350
+#### Jarvan IV
+Jarvan is one of the game's strongest junglers and deserving of a nerf. Considering how good the reliably Flag and Drag combo is, we're leaving that intact. Instead, we're swinging for his late game to ensure he isn't the best at all points in time.
+Base Stats
+- Armor Per Level: 3.6 ⇒ 3
+W - Golden Aegis
+- Bonus Shield Per Nearby Champion: 20 / 30 / 40 / 50 / 60 ⇒ 20 / 25 / 30 / 35 / 40
+E - Demacian Standard
+- Mana Cost: 55 ⇒ 55 / 60 / 65 / 70 / 75
+#### Katarina
+Katarina is performing much better than she ought to, especially for a difficult champion whom no one has played for approximately a decade. We always want high-mastery champions to be worth mastering, but if rookies are winning this much without practice, something's wrong. Ultimately we're fixing our own bug here: She's supposed to be throwing 10 daggers over 2.5 seconds, not 12, so both the DPS and maximum damage of her ultimate is being reduced.
+R - Death Lotus
+- Maximum Damage: 480 / 690 / 900 + 450% bonus Attack Damage + 300% Ability Power ⇒ 400 / 575 / 750 + 375% bonus Attack Damage + 250% Ability Power
+- Damage Per Dagger: Unchanged
+#### Lux
+Lux is our single worst mid laner AND support right now, so she's due for some very real buffs. We're going back on a move speed and ult CD nerf from early in 2013, as well as an AP ratio nerf from 2011, with the hopes that Lux can keep up with all the mobility these “modern” (released after 2010) champions have.
+Base Stats
+- Move Speed: 330 ⇒ 340
+R - Final Spark
+- Cooldown: 80 / 65 / 50 ⇒ 80 / 60 / 40
+- Damage: 300 / 400 / 500 + 75% Ability Power ⇒ 300 / 400 / 500 + 85% Ability Power
+#### Miss Fortune
+Miss Fortune is performing the worst of all conventional bot laners, so we're delivering some buffs. To start, we're improving both her sustained auto-attack damage and her spell casting ult playstyle, partially or fully reverting changes from patches 3.1 and 3.7.
+W - Impure Shots
+- Bonus Damage Per Stack: 4 / 6 / 8 / 10 / 12 ⇒ 6 / 8 / 10 / 12 / 14
+- Maximum Stacks: 5 ⇒ 4
+- Maximum Bonus Damage: 20 / 30 / 40 / 50 / 60 ⇒ 24 / 32 / 40 / 48 / 56
+R - Bullet Time
+- Damage Per Wave: 65 / 95 / 125 + 35% bonus Attack Damage ⇒ 65 / 95 / 125 + 40% bonus Attack Damage
+#### Nasus
+Nasus is performing better than he ought to, even for a champion with a shallow learning curve and a playstyle that hasn't changed much over the years. We still want his infinitely-stacking late game bonking to be his biggest strength, which means pulling out power elsewhere. We're reverting a few buffs from the Skarner launch patch in 2011, making his early game weaker and making him think more carefully about using Wither.
+Passive - Soul Eater
+- Life Steal: 14 / 17 / 20% ⇒ 10 / 15 / 20%
+W - Wither
+- Mana Cost: 80 ⇒ 100
+#### Skarner
+Skarner has been one of the weakest junglers so we're here to buff him back up. We've got a small bugfix to his E's missile radius, which made it harder to hit than it should have been. Otherwise, we're reverting a few nerfs that Skarner received early in his release.
+Passive - Energize
+- NEW Structure Interaction: Once again works on structures
+Q - Crystal Slash
+- Slow: 20 / 25 / 30 / 35 / 40% ⇒ 25 / 30 / 35 / 40 / 45%
+W - Crystalline Exoskeleton
+- Cooldown: 18 ⇒ 14
+E - Fracture
+- Missile Width: 70 ⇒ 120
+#### Soraka
+Soraka is one of our weakest supports at the moment, and while she performs better in solo lanes, she's not strong there either. As a result we're looking for some meaningful support-skewed buffs and it's fine if she gets a little stronger in top lane or mid lane. As support Soraka maxes her W first while solo lane Soraka does not, this should be a meaningful buff for where she's played most.
+W - Astral Blessing
+- Armor Buff: 25 / 45 / 65 / 85 / 105 ⇒ 25 / 50 / 75 / 100 / 125
+- Armor Buff Duration: 3 seconds ⇒ 5 seconds
+#### Tryndamere
+Tryndamere has wound up as the single most performant champion in the game, both in top lane and jungle, which means he's up for some substantial nerfs. We want to retain his late game big crit fantasy but he should take longer to get there and be more peelable when he does. As with many of our nerfs, these are reverts of buffs from back when Lux launched in 2010.
+Q - Bloodlust
+- Cooldown: 12 / 11 / 10 / 9 / 8 ⇒ 14 / 12.5 / 11 / 9.5 / 8
+- Bonus Attack Damage Per Fury: 5 ⇒ 3
+- Maximum Bonus Attack Damage: 40 ⇒ 24
+E - Spinning Slash
+- Cooldown: 8 ⇒ 9
+#### Twitch
+Twitch is the strongest bot laner in the game right now. To start, our nerfs are going to be reverting his buffs from 1.0.0.144 and 1.0.0.146, both from 2012. Because his late game can be so potent, we're doubling down on his scaling archetype and making his laning phase even more difficult.
+Base Stats
+- Attack Damage: 52 ⇒ 50
+W - Venom Cask
+- Projectile Speed: 1400 ⇒ 1300
+E - Expunge
+- Mana Cost: 50 / 60 / 70 / 80 / 90 ⇒ 70 / 75 / 80 / 85 / 90
+R - Spray And Pray
+- Missile Speed: 5000 ⇒ 4000
+#### Veigar
+Veigar is one of the very worst mid laners in the game, so it's time for some buffs. Due to how core Q-spamming on every minion is to his playstyle, we want to make sure it feels supported, while still requiring him to buy some mana items to keep up.
+Q - Baleful Strike
+- Mana Cost: 60 / 65 / 70 / 75 / 80 ⇒ 50 / 55 / 60 / 65 / 70
+- Damage: 80 / 125 / 170 / 215 / 260 + 60% Ability Power ⇒ 80 / 125 / 170 / 215 / 260 + 65% Ability Power
+#### Warwick
+Warwick is the best-performing jungler in the game right now, and while his resilience in the face of a dangerous jungle is likely a contributor, he's performing above our expectations for such a straightforward jungler. We're reverting an attack speed buff from early 2012, as he has access to much better on-hit itemization than he used to.
+Base Stats
+- Attack Speed: .679 ⇒ .644
+#### RUNES
+Rune Balance
+We're increasing the default stat value of the placeholder rune slots in Classic to be 80% of the equivalent rune rather than 66%.
+- Default Placeholder Rune Power: 66% ⇒ 80%
+- Scaling Armor Seals: Increased to 0.17 armor per level from 0.15 Armor per level.
+New Runes
+We've added the following runes to the Classic Store:
+Marks
+- Minor Mark of Ability Power: 0.7 AP
+Seals
+- Seal of Energy Regeneration: 0.7 Energy per 5s
+Glyphs
+- Glyph of Energy: 2.3 Max Energy
+- Minor Glyph of Mana Regeneration: 0.33 Mana per 5s
+Quintessences
+- Quintessence of Energy: 6 Max Energy
+- Quintessence of Energy Regeneration: 1.8 Energy per 5s
+- Quintessence of Health Regeneration: 1.3 Health per 5s
+- Quintessence of Mana: 38 Maximum Health
+#### SYSTEMS
+Classic Gold Generation
+League Classic has higher stakes and is generally more snowbally than Season 2026 and that's intentional. We also want players to have a fighting chance at comebacks without adding systems like Objective Bounties that players have to identify and play around. We also don't want to inflate total gold in the game too heavily. So we're raising the floor on passive gold income and reducing the income of those who farm the best. As a whole, these changes will result in all champions having about 215 more gold passively, with the average laner roughly treading water.
+- Start of Ambient Gold Generation: 65 seconds ⇒ 90 seconds
+- Passive Gold Per 5 Seconds: 8 / 10.5 / 11.5 / 13 at 1 / 10 / 15 / 25 minutes ⇒ 10.5 / 11.5 / 13 at 1 / 15 / 25 minutes
+- Melee Minion Base Gold Value: 20 ⇒ 19
+- Ranged Minion Base Gold Value: 15 ⇒ 14
+Classic Homeguards
+We want the early game to have high stakes but that doesn't mean a single kill should spell doom for the next 30 minutes straight. As a result, there's a careful balance to strike between properly rewarding the victor for an early kill and helping losing players have something to look forward to. One of our attempts to strike that balance was early game Homeguards, which shipped with Classic last patch. This moderate 10% move speed buff should only shave a second or two off of someone's walk back to lane but your feedback that it feels too modern has been heard. We're keeping the mid-game version of Homeguard, which exists to help winning teams cross the map and continue sieging, but the early game one is being removed. In its place, we're reducing early game death timers by a couple seconds. No new mechanics to learn and winners still get ahead, but losers can get back in there and earn XP and gold to look for their comeback.
+- Homeguard Activation: 0 minutes ⇒ 15 minutes
+- Death Timers: 12 / 14 / 16 / 19 / 22 / 25 / 28 / 30 ⇒ 10 / 12 / 14 / 17 / 20 / 23 / 26 / 29 (levels 1-8)
+- Death Timers At Levels 9+: Unchanged ⇒ Unchanged
+Classic Jungle Tuning
+When porting over jungle monsters to modern systems, we miscalculated how durable regular jungle monsters would become in the mid and late game. This global health scaling buff will make camps more closely match their histories. Your first clear won't be affected at all, and non-epic monsters will scale up to 5-25% more health than they had before.
+- Maximum Health Scaling: 250% ⇒ 315%
+Classic Turrets
+Despite having the same effective HP they had in 2013, player feedback has been overwhelming that turrets feel too squishy. And they're certainly much frailer than 2026's norms. As we want turrets to matter and feel important, we agree that they could stand to hold up better, so we're buffing their health by around 15% across the board and nerfing the AP ratio to on-hit damage conversion against towers.
+- Outer Turret Health: 3000 ⇒ 3500
+- Inner Turret Health: 3250 ⇒ 3750
+- Inhibitor Turret Health: 3500 ⇒ 4000
+- Nexus Turret Health: 2600 ⇒ 2750
+- Champion Damage To Turrets: 100% total Attack Damage + 40% Ability Power ⇒ 100% total Attack Damage + 20% Ability Power
+#### BUGFIXES & QoL CHANGES
+- Classic Level Progression has been added to the Classic Home tab
+- In champion select, players can hover on another player to mute chat or report
+- Fixed a bug where Wukong would gain gold from Twisted Fate passive from his own clones
+- Fixed a bug where Trinity Force / Phage would play a sound effect whenever they trigger movespeed buff
+- Fixed multiple bugs with show minimap on the left option
+- Fixed a bug where Tibbers would heal enemy champions and drain their mana
+- Fixed a bug where Tear of the Goddess would not stack from spell casts that don't cost mana
+- Fixed a bug where Tear of the Goddess would stack multiple times from abilities like Corki Gatling Gun
+- Fixed a bug where Manamune Awe passive would not properly grant AD from mana
+- Fixed a bug where Master Yi E cooldown was lower than intended
+- Fixed a bug where Warwicks Hunter's call (W) duration was higher than intended
+- Fixed a bug where Ezreal had lower base AD than intended
+- Fixed a bug where Kassadin's Rift Walk (R) had a higher AP Ratio than intended
+- Fixed a bug where the Cold Steel passive was not unique
+- Fixed a bug where Sivir Q was interrupted by CC
+- Fixed multiple bugs with Sivir E not blocking certain spells
+- Fixed a bug where Spellsword mastery was not scaling with AP
+- Fixed a bug where Ancient Golem's attack damage was lower than intended
+- Fixed a bug where Ashe would gain additional attack damage at certain levels
+- Fixed a bug where Amumu's R would stop unstoppable units
+- Fixed a bug where Sivir passive procced on non-champion units
+#### CLASSIC SKINS AND COSMETICS
+Miss Fortune and all three of our new old ninja champions have updated base classic skins, as well as new looks for Akali and Shen that can be selected as chromas for players who own the skins:
+- Classic Akali (Stinger)
+- Classic Miss Fortune (Waterloo)
+- Classic Shen (Yellowjacket)
+## ARAM: Mayhem
+Hello Mayhemers! In this patch, we're focusing on improving the fighter experience. We've added two new Gold Augments that upgrade fighter items: Upgrade Sundered Sky and Upgrade Ravenous Hydra. Our goal is to give fighters more options for sustaining themselves during extended team fights and to better support their frontline playstyle. We're also continuing to improve the quality of Augments. We've noticed that some of them lacked a clear audience or gameplay fantasy, so we've updated Augments like Nature is Healing and Night Stalking to better define their intended use cases and make them more satisfying to pick. On the bug-fixing front, we've resolved an issue where form swapping champions such as Jayce and Nidalee could enjoy the melee stats from Augments like Scopiest Weapon and Glass Cannon when they're in range form. We'll continue improving the quality and clarity of Gold Augments. Thanks for playing, and we'll see you on the Bridge! (or Abyss, or Crossing)
+#### CHAMPIONS
+Locke
+- Damage Dealt: 100% ⇒ 105%
+- Damage Taken: 100% ⇒ 95%
+- Tenacity: 0 ⇒ 20
+#### AUGMENTS
+Skilled Sniper and Quest Bang Bang
+- Snipe Range: 700 ⇒ 600
+Soul Eater
+- NEW Second Augment Bonus Health: 300
+Nightstalking
+- NEW Move Speed During the Buff: 40%
+Snowbomb
+- NEW Radius: 30% larger
+- NEW Knockup Duration: Increased
+Shark Bait
+- Base Damage: 80-300 ⇒ 120-350
+- Missing Health Damage: 20% ⇒ 30%
+Critical Missile
+- Per Missile Damage: 15-85 ⇒ 15-65
+Chain Reaction
+- Tier: Prismatic ⇒ Gold
+Nature is Healing
+- Each bush has an independent cooldown and heals only on entry.
+- NEW Heal: 40-300 +15% missing Health
+- NEW Cooldown: 20 seconds
+Upgrade Sundered Sky
+- NEW Item Cooldown Per Target: 5 seconds
+- NEW Missing Health Healing: 9%
+Upgrade Ravenous Hydra
+- NEW Cleave Application: Your spell applies the cleave effect with no cooldown
+- NEW Life Steal: 18%
+#### BUGFIXES
+- Fixed a bug where Summoner Cleanse and Summoner Clarity were not pickable in ARAM.
+- Fixed a bug where Pursuit of Power affected Locke (P) damage after its quest was completed.
+- Fixed a bug where Veigar's W in ARAM Mayhem did not trigger Archmage's cooldown refund effect.
+- Fixed a bug where Archmage did not refund Azir (W) properly.
+- Fixed a bug where Marksmage did not apply its damage to certain empowered attacks in Mayhem, including Blitzcrank (E), Nasus (Q), and Trundle (Q).
+- Fixed a bug where Annie's (R) would go on cooldown if the first Tibbers died when having Ultimate Revolution.
+- Fixed a bug where champions would lose Hellbent cooldown if they have revive passives.
+- Fixed a bug where Augment damages can stack Samira passive (P).
+- Fixed a bug where Lissandra passive (P) consumes gold from Yowch My Coins.
+- Fixed a bug where Dashing did not apply to Lee Sin Q, Kled Q, and Rek'Sai E.
+- Fixed a bug where Skilled Sniper did not trigger on Vel'Koz's split Q.
+- Fixed a bug where form-swapping champions had incorrect damage ratio for Glass Cannon.
+- Fixed a bug where Scoped Weapon family did not adapt the attack range increase when form-swapping champions swap form.
+- Fixed a bug where Typhoon fails to fire a missile when no enemy champions are in range.
+- Fixed a bug where Infernal Conduit base damage and scaling is higher than tooltip.
+- Fixed a bug where Volibear (R)'s turret-disabling debuff applied by the Echo Cast version visually refreshes while the duration does not.
+- Fixed a bug where Neeko regains bonus attack speed after exiting disguising when having Purist Caster.
+- Fixed a bug where Bel'Veth (E) fails to trigger Drop Kick's execution.
+- Fixed a bug where From Downtown's enemy VFX warning is bigger than intended.
+## Arena
+Hey Arenaheads! This Arena patch comes with many champion balance changes, primarily bringing up those that have been struggling for a while so that they get their chance in the spotlight, along with tapping down a few of the most dominant champions. As for some exciting highlights, Rek'Sai's tunnels will have a 0 second used cooldown when maxed, allowing for some rapid in and out gameplay, Gnar's tired time is being removed so that you're constantly swapping back and forth, and Now You See Me level 2 spawns a clone where you vanished from. Last but definitely not least, we're bringing back Bravery Arena! For the foreseeable future, Arena will be embracing Bravery and Crowd Favorites every Wednesday. For those that didn't get the chance to play during Bravery weekends, here's the rundown: On Wednesdays, each player will only be able to select Bravery, or choose from their pool of Crowd Favorite champions. The number of Crowd Favorites you're offered is based on how many champions you own. We know that while a lot of people love Bravery, others enjoy picking from their pool of favorite champions. Our hope is that by having Bravery and Crowd Favorites at a consistent time players will be able to plan when they play to get the experience they are looking for, as well as being open to experimenting with new builds they might not have tried yet.
+#### CHAMPIONS
+#### Aurelion Sol
+Q - Breath of Light
+- Burst Damage Health Ratio: 4% ⇒ 3.1% Stardust%
+E - Singularity
+- Cooldown: 8 ⇒ 12
+#### Bel'Veth
+Passive - Death in Lavender
+- Attack Speed Per Stack: 0.2%-2% ⇒ 0.2%-1.5%
+R - Endless Banquet
+- Bonus Health: 250-450 ⇒ 100-400
+#### Gnar
+Passive - Rage Gene
+- Tired Duration: 5s ⇒ 0s
+W - Hyper
+- Mini Percent Health Damage: 6%-14% ⇒ 10%-18%
+E - Hop / Crunch
+- Health Ratio: 6% ⇒ 8%
+- Mini Attack Speed: 40%-60% ⇒ 50%-70%
+R - GNAR!
+- Cooldown: 90-30 ⇒ 70-30
+#### Heimerdinger
+H-28 G Evolution Turret
+- Q Base Damage: 4-12 ⇒ 7-23
+#### LeBlanc
+Passive - Mirror Image
+- Cooldown: 10s ⇒ 5s
+Q - Sigil of Malice
+- Refund: 60% ⇒ 100%
+- Base Damage: 85-185 ⇒ 105-205
+- NEW Damage Per Level Scaling: Now scales past level 18
+E - Ethereal Chains
+- Cooldown: 14s-11s ⇒ 12s-9s
+#### Mordekaiser
+R - Realm of Death
+- Stat Steal: 8% ⇒ 10%
+#### Ornn
+W - Bellows Breath
+- Cooldown: 10s ⇒ 11s-8.5s
+#### Poppy
+Q - Hammer Shock
+- Target Maximum Health Ratio: 8% ⇒ 9%
+W - Steadfast Presence
+- Increased Resistances: 8%-16% ⇒ 12%-24%
+- Cooldown: 26-16 ⇒ 20-12
+#### Rek'Sai
+Passive - Fury of the Xer'Sai
+- Healing: 9%-20% ⇒ 10%-45%
+Q - Prey Seeker
+- Cooldown: 10s ⇒ 7.5s
+W - Burrow
+- Move Speed: 15-35 ⇒ 20-60
+E - Tunnel
+- Tunnel Cooldown: 18s-14s ⇒ 9s-5s
+- Tunnel Reuse Cooldown: 6s-2s ⇒ 4s-0s
+#### Samira
+R - Inferno Trigger
+- Base Damage: 15-45 ⇒ 20-60
+#### Shaco
+Q - Deceive
+- Bonus Attack Damage Ratio: 60% ⇒ 85%
+E - Two-Shiv Poison
+- Bonus Attack Damage Ratio: 80% ⇒ 100%
+#### Sona
+Passive - Power Chord
+- Stacks Per Round: 11.5 ⇒ 10
+W - Aria of Perseverance
+- Cooldown: 10s ⇒ 13s
+#### Soraka
+W - Astral Infusion
+- Cooldown: 6s-2s ⇒ 7s-3s
+#### Swain
+R - Demonic Ascension
+- Heal Health Ratio: 1.5% ⇒ 1%
+#### Varus
+W - Blighted Quiver
+- Cooldown: 40s ⇒ 20s
+E - Hail of Arrows
+- Cooldown: 18s-10s ⇒ 16s-8s
+#### Volibear
+Q - Thundering Smash
+- Bonus Attack Damage Ratio: 60% ⇒ 100%
+W - Frenzied Maul
+- Damage Health Ratio: 5% ⇒ 6%
+- Base Heal: 10-70 ⇒ 20-80
+- Heal Health Ratio: 6%-14% ⇒ 8%-20%
+E - Sky Splitter
+- Shield Health Ratio: 11% ⇒ 14%
+- Shield Ability Power Ratio: 65% ⇒ 75%
+- Base Damage: 60-160 ⇒ 80-200
+- Percent Damage: 9%-13% ⇒ 11%-15%
+#### Warwick
+Q - Jaws of the Beast
+- Cooldown: 8s-6s ⇒ 7s-5s
+E - Primal Howl
+- Cooldown: 15s-11s ⇒ 13s-9s
+#### ITEMS
+Black Cleaver
+- Attack Damage: 40 ⇒ 45
+- Fervor Move Speed: 20 for 2s ⇒ [20 Melee || 15 Ranged] for 2s
+Eclipse
+- Damage: [6% Melee || 4% Ranged] Target Maximum Health ⇒ [8% Melee || 5% Ranged] Target Maximum Health
+Sterak's Gage
+- Bonus Attack Damage: 45% of Base Attack Damage ⇒ 50% of Base Attack Damage
+Sundered Sky
+- Healing: [100% Melee || 50% Ranged] Base Attack Damage + 6% Missing Health ⇒ [90% Melee || 45% Ranged] Base Attack Damage + 4% Missing Health
+- Health: 350 ⇒ 400
+Void Immolation
+- Aura Bonus Health Ratio: 7% ⇒ 10%
+#### AUGMENTS
+Nesting Doll
+- Time Until You Can Revive: 2 seconds ⇒ 3 seconds
+Now You See Me
+- NEW Maximum Level Clone: At maximum level this leaves behind a clone at your previous location, lasts for 4 seconds
+- Move Speed Boost: 50% / 75% ⇒ 75%
+Three Sacred Treasures
+- Ability Power Ratio: 60% ⇒ 50%
+- Attack Damage Ratio: 75% ⇒ 60%
+#### BUGFIXES
+- Fixed an issue where Combo breaker was triggering after 3s instead of 4s of being crowd controlled.
+## Bugfixes & QoL Changes
+#### QoL CHANGES
+- Reduced the volume of base Locke (Q) missile cast sound effects to better sit in the overall game mix.
+#### BUGFIXES
+- Fixed a bug where Viego with the Bot lane Role Quest would be able to steal his possessed target's boots.
+- Fixed a bug where upgrading from Hexdrinker to Maw of Malmortius did not reset the cooldown of the item.
+- Fixed a bug where killing a ward would display debug text for spectators.
+- Fixed a bug where Locke picking up his (R) artifact would refund based on its current cooldown instead of the total cooldown.
+- Fixed a bug where in certain circumstances Taunt and Berserk effects could be ignored using WASD controls.
+- Fixed a bug where Support players' Control wards would be consumed when trying to place them while dead.
+- Fixed a bug where Ambessa's omnivamp would apply on turrets when driving Rift Herald into them.
+- Fixed a bug where Mordekaiser (R) improperly gains Ability Haste.
+- Fixed a bug where Bel'Veth's resource bar would incorrectly update if she hit 80 stacks while already in True Form.
+- Fixed a bug where Locke (R) execution would be considered a spell cast.
+- Fixed a bug where Viktor (R) lightning VFX would stretch across the screen in certain situations.
+## Upcoming Skins & Chromas
+The following skins will be released in this patch:
+#### Faerie Court Bel'Veth
+#### Faerie Court Lulu & Faerie Court Gwen
+The following chromas will be released this patch:
+#### Faerie Court Bel'Veth
+#### Faerie Court Gwen
+#### Faerie Court Lulu
+## Related Articles
+- Game Updates2026-12-08T19:00:00.000ZLeague of Legends Patch 26.24 NotesWelcome to the last patch of 2026!
+- Game Updates2026-11-17T19:00:00.000ZLeague of Legends Patch 26.23 NotesWinter map returns, balance updates galore, and a little musical Mayhem.
+- Game Updates2026-11-09T17:00:00.000ZUnleash Your Ravenous FlockSwain, Volibear, and Elise are now available in League Classic.
+- Game Updates2026-11-03T19:00:00.000ZLeague of Legends Patch 26.22 NotesPatch 26.22 is at the top of the charts. K/DA is starting fires, Mel got a midscope, and plenty of changes are in for SR, Mayhem, and Classic.
+- Game Updates2026-10-20T18:00:00.000ZLeague of Legends Patch 26.21 NotesTrue Damage has arrived with style! Plus tons to look forward to across SR, Mayhem, Classic, and Arena.
+- Game Updates2026-10-06T18:00:00.000ZLeague of Legends Patch 26.20 NotesBee woo woop - the Worlds patch is here! Plenty of pro tuning, more champs return to Classic, and HEARTSTEEL are living their lives.
+- Game Updates2026-09-22T18:00:00.000ZLeague of Legends Patch 26.19 NotesWorlds is right around the corner, more “new” champs join Classic, and Arena’s got fresh Augments!
+- Game Updates2026-08-25T18:00:00.000ZLeague of Legends Patch 26.17 NotesArenas, Bridges, Summoner’s Rifts new and old… change comes for us all.
+- Game Updates2026-08-11T18:00:00.000ZLeague of Legends Patch 26.16 NotesChampion and system updates, the ninjas have come to Classic, and more!

@@ -1,0 +1,119 @@
+https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-15-notes/ published 2026-07-28T18:00:00.000Z
+## ARAM: Mayhem
+Hello Mayhemers! In this patch, we're making a systematic update to champion balance modifiers. For a long time, champion damage modifiers only affected spells and attack damage by champions. This led to some extreme cases where champions could overperform because their item and Augment damage wasn't affected. With this update, damage dealt modifiers now apply to spell, attack, item, and Augment damage. Our goal is for these modifiers to better reflect a champion's overall performance while allowing underperforming champions to benefit more consistently from the rest of the game's systems. As a result, we're able to remove many existing champion specific modifiers. Over time, we hope to continue reducing the number of individual champion mods and make future balance changes more targeted and easier to maintain. For Augments, we're continuing to buff underperforming options to make their payoffs more satisfying in combat. On the other hand, Critical Missile has proven to be a bit too reliable on critical strike ADCs, so we're tuning it down to make it less frustrating to play against. Thanks for playing, and we'll see you on the Bridge!
+#### Champions
+Ahri
+- Healing: 90% ⇒ 100%
+Akshan
+- Damage Dealt: 105% ⇒ 100%
+- Damage Taken: 5% ⇒ 0%
+Alistar
+- Healing: 80% ⇒ 100%
+- Damage Modifier: 95% ⇒ 100%
+Ambessa
+- Damage Taken: -5% ⇒ 0%
+Annie
+- Shielding: 90% ⇒ 100%
+- Damage Taken: -5% ⇒ 0%
+Ashe
+- Damage Dealt: 105% ⇒ 100%
+Corki
+- Damage Taken: 10% ⇒ 5%
+Ekko
+- Damage Dealt: 110% ⇒ 105%
+Hwei
+- Damage Dealt to Minions: 60% ⇒ 100%
+Jhin
+- Damage Taken: -5% ⇒ 0%
+Kai'Sa
+- Damage Taken: 10% ⇒ 0%
+Kindred
+- Damage Dealt: 110% ⇒ 100%
+Kog'Maw
+- Damage Dealt: 88% ⇒ 90%
+Lucian
+- Damage Dealt: 105% ⇒ 100%
+Malzahar
+- Damage Dealt to Minions: 60% ⇒ 100%
+Miss Fortune
+- Damage Taken: -5% ⇒ 0%
+Mordekaiser
+- Damage Taken: -2% ⇒ 0%
+Morgana
+- Damage Taken: -10% ⇒ 0%
+Nasus
+- Damage Taken: -5% ⇒ 0%
+Qiyana
+- Damage Dealt: 115% ⇒ 110%
+Ryze
+- Damage Dealt: 105% ⇒ 100%
+- Damage Taken: 5% ⇒ 0%
+Senna
+- Damage Dealt: 97% ⇒ 100%
+Singed
+- Damage Taken: -8% ⇒ 0%
+Smolder
+- Ability Haste: -10 ⇒ 0
+Soraka
+- Healing: 105% ⇒ 100%
+Teemo
+- Ability Haste: -10 ⇒ 0
+- Damage Dealt to Minions: 60% ⇒ 100%
+Trundle
+- Damage Taken: -5% ⇒ 0%
+Xin Zhao
+- Damage Dealt: 95% ⇒ 100%
+Zilean
+- Damage Dealt: 105% ⇒ 100%
+- Damage Taken: 5% ⇒ 0%
+Ziggs
+- Damage Dealt: 87% ⇒ 90%
+- Damage Dealt to Minions: 60% ⇒ 100%
+#### Augments
+Warding Weapon
+- Resists per Stack: 5 / 6.25 / 7.5 / 8.75 / 10 ⇒ 7 / 8.25 / 9.5 / 10.75 / 12
+Squishy Slappy Grab
+- Cooldown: 45 ⇒ 35
+Titan's Resolve
+- Adaptive Force: 25 / 31.25 / 37.5 / 43.75 / 50 ⇒ 25 / 37.5 / 50 / 62.5 / 75
+- Armor and Magic Resistance per 10 Stacks: 4 / 5 / 6 / 7 / 8 ⇒ 5 / 6.25 / 7.5 / 8.75 / 10
+Hellbent
+- Cooldown: 120 ⇒ 90
+Earthwake
+- Base Damage: 70 / 105 / 140 / 175 / 210 ⇒ 90 / 130 / 170 / 210 / 250
+Endless Decimation
+- Missing Health Healing: 15% ⇒ 18%
+Chain Reaction
+- NEW Ultimate Ability Damage Increase: Damage increased to 250% for ultimate abilities
+Critical Missile
+- Damage per Missile: 20 / 40 / 60 / 80 / 100 ⇒ 15 / 32.5 / 50 / 67.5 / 85
+Drop Bear
+- Stun Duration: 1.5s ⇒ 0.5s
+- Tibbers Bonus Health: 0 / 1125 / 2250 / 3375 / 4500 ⇒ 1000 / 2375 / 3750 / 5125 / 6500
+Pat on the Back
+- NEW Stacking Availability: Can now be taken by multiple players on the same team
+Mercy's Strike
+- NEW Turret Interaction: Mercy's Strike's buff will be consumed on attacking turrets.
+- NEW Turret Damage: Turrets take 2.5% maximum health damage.
+#### Bugfixes
+- Fixed a bug where Vel'Koz's (Q) first hit failed to trigger Skilled Sniper.
+- Fixed a bug where Anivia's (Q) failed to trigger Skilled Sniper when passing through units.
+- Fixed a bug where Locke's (Q) received a refund in between ammo for Skilled Sniper.
+- Fixed a bug where you cannot attack during Rite of Ascension possession time.
+- Fixed an issue where Morgana's (R) Echo cast always sends the clone towards the bottom of the screen.
+- Fixed a bug where Apex Inventor did not reduce Wooglet's Witchcap's cooldown.
+- Fixed a bug where Twitch's (R) bolts disappear upon recasting Spray and Pray (R) before the ability ends.
+- Fixed a bug where Ekko's (Q) failed to split with Spell Split on missile end.
+- Fixed a bug where Combusting Interest failed to generate gold if you have burn items or Augments.
+- Fixed a bug where Diadem of Songs does not appear in the shop and builds into section.
+- Fixed a bug where Milio's (W) did not grant Support Main quest progress in Mayhem when healing themself or allies.
+- Fixed a bug where Locke's (E) second dash did not grant Pursuit of Power or Pursuit of Haste quest progress in Mayhem.
+- Fixed a bug where Master Yi's (Q) and Viego's (R) could retain Dashing's Ability Haste in Mayhem after taking Pandora's Box.
+- Fixed a bug where Overloaded could be offered to Katarina's (E) and Shaco's (E).
+- Fixed a bug where Little Extra Help removed Scoped, Scopier and Scopiest Weapon's VFX after the effect ends.
+- Fixed a bug where Nidalee's human-form Javelin Toss (Q) did not trigger Missile Split in Mayhem if the augment was selected while in cougar form.
+- Fixed a bug where Pursuit of Haste and Pursuit of Power is offered to Akshan's (E).
+- Fixed a bug where Mercy Strike could be offered to non-support champions in Mayhem like Vladimir.
+- Fixed a bug where Warding Weapon could still be offered to Akshan's (E) in Mayhem.
+- Fixed a bug where Pursuit of Power is offered to Akshan's (E), Draven's (Q), Illaoi's (E), and Malphite's (W).
+- Fixed a bug where Trusty Weapon could still be offered to Akshan's (E) in Mayhem.

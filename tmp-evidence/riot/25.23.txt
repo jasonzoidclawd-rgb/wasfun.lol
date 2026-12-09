@@ -1,0 +1,46 @@
+https://www.leagueoflegends.com/en-us/news/game-updates/patch-25-23-notes/ published 2025-11-18T19:00:00.000Z
+## ARAM Mayhem
+Hello Mayhem enjoyers! We're excited to bring you a new round of updates to the Bridge. In this patch, we've focused on improving Augments that felt a bit tricky to use or lacked excitement. We've given them mechanical updates to make them more engaging and impactful. On the systems side, we're making some changes to early game augments to remove the possibility of getting back to back silver augments in your first and second round of choices, and we're lowering the frequency of seeing silver augments as your first augment choice. We saw a ton of feedback on these points and we agreed, it's way more exciting to pull those powerful build influencing augments earlier in the game so you can decide how or what you want to start building around. We've also updated the Bloom Portal to a traditional Hexgate interaction. This change aims to give you more control when teleporting while still keeping in-combat plays possible. For Mayhem's overall pacing, we're closely monitoring early-game excitement and late-game stalling. These adjustments are designed to give losing teams more comeback opportunities and keep matches feeling dynamic throughout. We've also introduced a new item: the Stat Anvil. This item lets you spend extra gold in the late game to boost your stats. Stat Anvils become available at level 9, and currently, there's no Shard Holder that increases their effects. Thank you for playing the Mayhem and see you on the bridges!
+#### Systems
+- Silver Tier augments will now appear less frequently in the first round of augment choices.
+- It's now no longer possible to get silver augments back to back for the first and second rounds.
+- Koeshin's Crossing Portals have been changed from touch to teleport to traditional click to teleport with an instant cast time. This is for both ARAM and Mayhem.
+- Stat Anvils have been added for 750 gold each, which can be purchased after level 9. Silver, Gold, and Prismatic Anvils are available, but the Shardholder Value Shard is not included. Also… each Anvil comes with a hat!
+- Double Super minions have been removed to prevent some late-game stalling.
+- Passive XP/Gold values have been modified to prevent games from ending a little too soon.
+#### Mayhem Augment Changes
+- AD: 15% ⇒ 20%
+- Additionally gain 50% Attack Speed.
+- For non-english languages there was a typo in this tooltip change that we couldn't quite fix in time for all languages but it will be corrected in a later build.
+- Attack Speed Requirement for Bonus: 4 ⇒ 3.5
+- Base Heal and Shield Power: 20% ⇒ 25%
+- Armor and Magic Resist Conversion Rate: 30% ⇒ 35%
+- NEW Every 25 seconds, attach a bomb to yourself that explodes dealing damage and knocking up enemies.
+- NEW Cast a random harmful Summoner Spell on your target when your snowball hits an enemy target. Cast a random beneficial Summoner Spell on yourself when you take your snowball dash.
+- Stack requirement: 350 ⇒ 300
+- NEW When dropping below 35% health, knock back enemies and slow them for 90% for 1.5 seconds. (25 second cooldown or refresh on death)
+- Takedowns required: 22 ⇒ 18
+#### Mayhem Champion Changes
+- Damage Taken: 100% ⇒ 95%
+- Damage Taken: 110% ⇒ 100%
+- Damage Dealt: 85% ⇒ 95%
+- Damage Dealt: 90% ⇒ 100%
+- Damage Taken: 110% ⇒ 100%
+- Damage Dealt: 95% ⇒ 100%
+- Ability Haste: -20 ⇒ 0
+- Damage Taken: 100% ⇒ 95%
+- Damage Dealt: 100% ⇒ 105%
+- E Cooldown: 22 / 21 / 20 / 19 / 18 ⇒ 18 / 17 / 16 / 15 / 14
+- Damage Taken: 105% ⇒ 100%
+- Damage Taken: 105% ⇒ 100%
+- E Shield Amount: 11% Max Health ⇒ 14% Max Health
+#### Mayhem Bug Fixes
+- Fixed a bug where Get Excited can be triggered if your clone died.
+- Fixed a bug where Neeko does not lose attack range when she disguises as melee champion and pick Draw Your Sword.
+- Fixed a bug where champions in zombie status can get extra augment when they have Augment Cheating.
+- Fixed a bug where Viego can sell items when possessing other champions when he has Augment Cheating.
+- Fixed a bug where Augment Cheating is restoring resources other than mana and energy.
+- Fixed a bug where Vampirism with Zilean R will cause champions to revive with 0 health and be non-attackable by enemies.
+- Fixed a bug where Gangplank with Infernal Conduit can have 0 cooldown on his E spell.
+- Fixed a bug where Zac can deal damage with Circle of Death when he transforms into his passive blobs.
+- Fixed a bug where Upgrade Collector let Collector execute people under 15% health.

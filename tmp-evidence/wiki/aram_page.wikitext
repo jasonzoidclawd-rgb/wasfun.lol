@@ -1,0 +1,221 @@
+: {{Hatnote|''For the {{tip|Legends of Runeterra}} game mode, see [[LoR:ARAM]].''}}
+[[File:ARAM Queue.png|right|thumb|ARAM Queue]]
+'''ARAM''' ('''All Random, All Mid''') is a permanent 5v5 [[Normal game]] [[queue]] and {{tip|Classic}} game mode in {{tip|League of Legends}}. It is played on [[Howling Abyss]], [[Butcher's Bridge]] or [[Koeshin's Crossing]], randomized every lobby with equal probability of appearing. During [[champion select]], all ten players are given 2 or 3 random champions to pick from. Then, when in game, the two teams battle in one [[lane]] which resembles the middle lane of {{tip|Summoner's Rift}}. Each side has four [[turret]]s, one [[inhibitor]], their [[Nexus]], as well as two [[Health Relic|health relics]] and a [[shop]] stall available. The objective is to destroy the enemy [[Nexus]].
+
+As of patch [[V14.22]], players returning to ''League of Legends'' by playing ARAM games are matched against [[bots]] to ease their transition back into playing the game. Active players [[Queuing and Matchmaking|queuing]] with returning players will usually be matched with bots, and there is also always a chance they are matched with returning players thus facing bots as well.<ref>[https://www.leagueoflegends.com/en-us/news/game-updates/patch-14-22-notes/ Patch 14.22 Official Notes]</ref>
+
+With the launch of [[Trials of Twilight|Trials of Twilight: Act II]] in [[V25.21]], an altered version of ARAM called [[ARAM: Mayhem]] was released as a separate queue. In this mode, players are offered a unique spin on the ARAM experience that revolves around powering their champions up with ''[[#Augments|augments]]'', which are special effects they can equip to greatly enhance their champions' capabilities.<ref>[https://www.leagueoflegends.com/en-us/news/dev/dev-bringing-mayhem-to-aram/ /dev: Bringing Mayhem to ARAM]</ref>
+
+__TOC__
+== History ==
+=== Origin ===
+ARAM was initially a popular community-made spin on {{tip|Custom|Custom games}} using [[Summoner's Rift]], where it was often called ''ARAM'', or [[Crystal Scar]], where it was often called ''ARAB''. In these matches, players agreed to select a random champion using the “Random Champion” button, buy items as usual and focus on 5v5 fights in a single area: usually the middle lane on Summoner's Rift (as it was the shortest path from [[spawn]]) or the bottom half of the [[Crystal Scar]] on Dominion (by consensus). The growing popularity of the mode led to a dedicated subset of the player base developing a tight-knit culture around the “ARAM/ARAB” rule set.
+
+After the first-ever [[Thunderdome]] event at Riot in 2012, the [[Proving Grounds]] map—previously used solely for the original League of Legends tutorials—was revamped and re-released on June 29th, 2012 as a Custom game map, in addition to its use in tutorials. From that point onward, ARAM would feature an enforced and standardized ruleset, better suited for single-lane gameplay and shorter matches compared to Classic Summoner's Rift. Players began playing ARAM on this map instead of Summoner's Rift.
+
+Following the conclusion of the {{fi|Freljord}} event<ref>League of Legends Boards — Riot kitae (15 August 2013) [https://web.archive.org/web/20130817215119/http://forums.na.leagueoflegends.com/board/showthread.php?p=40716395 Freljord Event Results]. Retrieved 2013-08-17 21:51:19 UTC.</ref> in April [[Season Three|2013]] with the release of patch [[V3.6#The_Howling_Abyss|V3.6]], the ''[[Howling Abyss]]'' was introduced, completely replacing the Proving Grounds in both tutorials and Custom games (the old tutorial remained in place until the launch of the [[Tutorial|modern tutorial]]). An official ARAM queue was also launched on the Howling Abyss map at the same time, and it has remained available ever since.
+
+An installation of ''Dev Doodles'' about early development of ARAM was published on October 13th, 2025 on the official Youtube channel, viewable [https://www.youtube.com/watch?v=PlgzbRf312s here].
+
+=== Butcher's Bridge & Experimentation ===
+From July 22nd, 2015, until August 10th, 2015 ([[V5.14]]–[[V5.15]]), the Howling Abyss was reskinned for the {{fi|Bilgewater}}-themed ''Burning Tides: Part Two'' event, creating the [[Butcher's Bridge]]. The (also) {{fi|Bilgewater}}-themed ''Curse of the Drowned'' event, which ran from May 31st to June 18th, 2018 ([[V8.11]]–[[V8.12]]), brought back an updated version of Butcher's Bridge with visual improvements, four exclusive items ({{ii|Ghostwalkers}}, {{ii|Bloodletter's Veil}}, {{ii|Lifeline}}, and {{ii|Spectral Cutlass}}), the addition of Health Relic heal beams, and the removal of the notoriously frustrating items {{ii|Banner of Command}} and {{ii|Warmog's Armor}}.<ref>League of Legends Nexus — Riot Popcorner, Riot Vitzkrieg (17 May 2018) [https://nexus.leagueoflegends.com/en-us/2018/05/dev-aram-changes-incoming/ /dev: ARAM Changes Incoming]</ref> After the event ended, a nerfed version of {{ii|Warmog's Armor}} was reinstated but the exclusive items were removed. Some of them would later return in ARAM and other game modes.
+
+Butcher's Bridge returned once again with patch [[V9.7]], from April 4th to April 15th, 2019, for a dedicated "ARAM event". This gave Riot the opportunity to test more significant changes and additions to the mode, such as blind bans during champion select, adjusted minion rules, champion-specific balancing, a global anti–long-range poke mechanic, and more. The bans, exclusive items, and the summoner spell {{si|Backtrack}} were later reverted, but many other changes from this period have remained as permanent fundamentals of ARAM balancing and gameplay.
+
+=== Further Development ===
+ARAM has been played on the [[Howling Abyss]] for the longest time, so much so that the map has become synonymous with the mode and its gameplay loop, from champion select to the end of the game. Since the queue's launch in 2013 and up until June 2025 ([[V25.13]]), the only change to champion select rules occurred in [[V8.11]], when a "bench" was added that allows players to swap their rolled champion for any other one re-rolled by them or their team.
+
+A number of significant changes and quality-of-life improvements were implemented alongside patch [[V12.23]]. The Howling Abyss lane was widened slightly, and ''Frost Gates'' were introduced, the Howling Abyss–themed equivalent of {{tip|Hex-gates}} found on the [[Summoner's Rift]] Hextech Rift, to reduce repetitive travel time from the fountain to the action. [[Turret]]s received a revamp where they would collapse when destroyed, creating new [[terrain]] on the map called rubble, which partially constricted the lane. Players quickly voiced concerns and frustration about turret rubble, as the single narrow lane already limited fights, movement, and vision—giving [[zoning]] champions a constant advantage. In a blog post on February 16th, 2023,<ref>League of Legends — Riot Sakaar, Riot Maxw3ll, Riot Cadmus (16 February 2023) [https://www.leagueoflegends.com/en-us/news/dev/dev-state-of-modes-2023/ /dev: State of Modes 2023]</ref> Riot acknowledged that turret rubble negatively impacted the player experience and stated that a change or removal is necessary. Turret rubble was ultimately removed in patch [[V13.5]].
+
+In addition to the changes introduced in [[V12.23]], Riot hosted the first-ever ARAM Cup for [[Clash]] on December 10th and 11th, 2022 as a token of appreciation for the ARAM community. ARAM Cup tournaments were later incorporated into the regular Clash schedule, starting on August 19th and 20th, 2023 ([[V13.16]]).<ref>League of Legends — Developer Team (8 June 2023) [https://www.leagueoflegends.com/en-us/news/dev/clash-changes-and-split-2-schedule/ Clash Changes and Split 2 Schedule]</ref>
+
+Prior to 2024, the map had only changed on three occasions, each time being replaced by Butcher's Bridge. To celebrate the {{tip|Arcane}} Season 2 event ([[V14.22]]–[[V14.24]]), Riot introduced the [[Bridge of Progress]], a new spin on ARAM that featured unique buffs, custom terrain, and thematic visuals.
+
+On June 9th, 2025, during [[Spirit Blossom Beyond]], Riot published an article unveiling an experimental "map rotation" system, where players receive not only random champions but a random map too. Each map in the rotation features small to moderate changes or additions to the core ARAM gameplay on the Howling Abyss, alongside new visuals. For this purpose, a new map called ''[[Koeshin's Crossing]]'' was created, themed around {{univ|Spirit Blossom}}. Additionally, Butcher's Bridge returned once again, now featuring one [[Catapult|Cannon Launcher]] next to each team's fountain and a restorative {{ui|Power Flower}}, first introduced in [[Arena]]. Finally, the All Random draft in champion select was overhauled: instead of being forced to re-roll for potential choices one by one, all players are now presented all their possible champion options at once, from which they can choose one.<!-- https://www.reddit.com/r/leagueoflegends/comments/1llw4k0/were_the_team_behind_leagues_newest_aram_updates/
+https://x.com/LoLDev/status/1938678304091054231 -->
+
+With the conclusion of [[Spirit Blossom Beyond]] in [[V25.17]], the randomized map rotation—originally scheduled to end after 25.16—was continued, now with equalized chances for all maps. In a blog post released on October 6th, 2025, this map rotation system was made permanent following a ton of positive feedback.<ref>League of Legends — Pabro, Meddler (October 6th 2025) [https://www.youtube.com/watch?v=r2z_dfH6Dzw ARAM Mayhem, Smurfing & More]</ref>
+
+== Overview ==
+* {{sbc|Draft type:}} [[All random]], blind, no bans
+* {{sbc|Maps:}} [[Howling Abyss]], [[Butcher's Bridge]], [[Koeshin's Crossing]]
+* {{sbc|Mode:}} {{tip|Classic}}
+* {{sbc|Average Game Time:}} 20 minutes
+
+== Champion Select ==
+[[File:Blessed Card aram.png|200px|right]]
+[[File:ARAM champion cards.png|350px|thumb|<center>Champion cards interface</center>]]
+[[File:ARAM champion card blessing info.png|150px|thumb|"Blessing" info]]
+In the first 15 seconds of [[champion select]], a reveal phase takes place during which players will be presented a selection of two champions picked randomly from their [[#Available_Champions|available champion pool]], with '''''approximately''''' a {{pp|5 to 30|key=%|0 to 100 by 10|key1=%|label=Chance of 3rd card|label1=percent of unlocked champions|type=number of player's unlocked champions|formula=Linear interpolation between 5% and 30%.}} chance of being ''blessed'' with three instead.<ref>X — Riot Cadmus / @ed_corte (9 June 2025) [https://x.com/ed_corte/status/1932142696896086246 The 3rd card appearance rate scales for the more champs you own - idea is to favor wider rosters with choices whereas accounts with less will mostly stick to just 2 choices with 3 every once in a while.]</ref><ref>Reddit — Riot Camus / u/Riot_Cadmus (10 June 2025) [https://www.reddit.com/r/ARAM/comments/1l7iiy1/the_new_card_system_is_a_massive_buff_for_aram/mx22fcl/?context=3 Cadmus on Third Champion Card Chances] under ''"The new card system is a massive buff for ARAM accounts and a nerf to those with all the champions unlocked"'' by u/MonstrousYi. ''Retrieved 2025-06-30 11:54 UTC''</ref> The champions are presented as "cards" that can be clicked on by the player to acquire them. The third champion card to be offered is referred to as a "blessing" and is marked by a blue icon. After each player makes a selection from their offered cards, the unselected champions in their offerings will be moved to the allied team's Available Champion Pool (aka the ''Bench''), shown at the top of the client.
+
+Once 3 seconds have elapsed since making their initial selection, players can freely swap to a champion that was originally in their selection by clicking on them in the Bench, moving their current champion to the pool and becoming unable to swap again for 3 seconds if done so. Other allied players' unselected/swapped out champions will be visible in the Bench but be locked out of swapping to teammates for the remainder of the reveal phase. The reveal phase will end prematurely after 3 seconds of the last player making their selection. If a player does not make a selection by the end of the phase, one of the champions in their offering is selected randomly by the client.
+
+After the reveal phase, there will be a 45-second finalization phase for players to prepare their loadout or choose a different champion from the Bench. All champions in the Bench will become unlocked to all players after 3 seconds of this phase ensuing. Players can swap to another champion in the Bench only if it is part of their available champion pool. When a player swaps out their current champion, it is moved to the Bench and a 3-second swap cooldown for that champion is incurred to other players, and the player cannot swap champions again for 3 seconds.
+
+[[File:ARAM champion swap pool.png|700px|thumb|center|<center>Available Champion Pool (Bench) interface</center>]]
+
+Teams are blind to the enemy team's picks and Bench. The same champion cannot appear twice between the two teams.
+{{Anchor|Available Champions}}
+Available champions to be offered include:
+* Unlocked champions.
+* The current plus last 4 [[Free champion rotation]]s combined (''free ARAM roster'').
+** This means a maximum of 100 champions, assuming no repeat appearances.
+
+=== Skin Boosts ===
+In a matchmade game, players can grant a '''Skin Boost''' to their team, which unlocks a random skin for any champion they pick for one game only. Skin Boosts cost {{RP|95}} and become available for purchase during the finalization phase of champion select. Only one Skin Boost can be active at a time.
+* If the game is [[Queue dodging|dodged]], the used {{RP}} is refunded.
+* Skins are pre-determined each lobby:
+** If the player swaps their pick to a different champion, that champion will also have a random skin unlocked.
+** Skins are not rolled again when the player picks the same champion a second time after a Skin Boost was purchased.
+* The player who purchased a Skin Boost is announced in chat.
+* Skin Boosts become unavailable for purchase in the last 10 seconds of the finalization phase.
+
+Upon completing the game, the player who granted the team a Skin Boost is awarded {{BE|200}}, while their teammates receive {{BE|100}} each.
+
+=== ARAM Warddrobe ===
+Currently testing on the Oceania and Brazilian servers, players can pay {{RP|1350}} to unlock all Epic-tier and below skins for every champion for one month in ARAM and [[ARAM: Mayhem]]. Once the subscription ends, they can renew it at the next period.
+
+== {{Anchor|Features|Map}}Gameplay ==
+All ARAM rules apply to both matchmade and {{tip|Custom}} games.
+
+=== General Rules ===
+* Players begin the game with {{g|1400}} gold.
+* Gold generation starts at {{sbc|1:00}} and is equal to {{g|60}} per 10 seconds.
+* {{si|Recall}} becomes non-functional.
+* {{sbc|Platform Regen Disabled:}} The [[fountain]] does not restore any health or resources.
+** [[Health Relic|Health relics]] exist throughout the map instead.
+* {{sbc|Limited Shopping:}} Item purchases and sales cannot be performed after exiting the shop area or entering combat. Shopping is enabled again only upon [[death|dying]].
+** The distance at which the shop becomes unavailable is slightly beyond the [[Turret#Nexus_turret|Nexus turrets]].
+* Surrendering is available from {{sbc|08:00}} and can only pass with a majority Yes vote (4/5 or 70%).
+
+Each ARAM map features a unique method of fast travel that can be interacted with. In the Howling Abyss, there are [[File:Hex-gate icon.png|20px|link=Howling Abyss#Gameplay|An icon representing Frost-gates in ARAM.]] [[Howling Abyss#Gameplay|''Frost-gates'']] right in front of spawn, for example.
+
+=== Minions ===
+* Minions start spawning at {{sbc|0:50}}.
+* {{tip|Area damage}} effects deal 75% damage to minions.
+* Minion health upgrades changed to every 50 seconds.
+* Waves spawn every {{pp|type=minutes|25;25 to 13 for 13|0;18 to 30}} seconds (speeding up in the late-game).
+* Minions have {{pp|type=minutes|325;325 to 425 for 13|0;18 to 30}} movement speed (speeding up in the late-game).
+* Siege minions spawn every two waves, starting with the third wave.
+* Siege minions and super minions are passively empowered by ''Blackout''.
+** {{sbc|Passive Effect - Blackout:}} When a {{tip|stealthed trap}} is detected within {{tip|cr|icononly=true}} 1100 units, {{tip|true sight|reveal}} and {{tip|expose|expose}} all stealthed traps within the same area. ''Blackout'' lingers for 4 seconds after there are no longer any traps nearby.
+* Minion-specific adjustments:
+** Melee minion
+<!--*** Total health changed to {{pp|type=upgrades|455+27.25*x for 3; then+29*x for 6; then +45*x;...;10,000|0;x for 15;...;211|formula=482.25 + 27.25 per upgrade for upgrades 1-2; then + 29 per upgrade for upgrades 3-5; then + 42.25 per upgrade, capped at 10,000 health}}. ''Upgrades occur every 50 seconds.''-->
+*** Base health changed to 455.
+*** Base attack damage changed to 12.
+*** Base movement speed changed to 325.
+*** Base experience changed to 64.
+** Caster minion
+<!--*** Total health changed to {{pp|type=upgrades|290+9*x;...;10,000|x for 15;...;1,063|formula=299 + 9 per upgrade for upgrades 1-5; then + 19 per upgrade, capped at 10,000 health}}. ''Upgrades occur every 50 seconds.''-->
+*** Base health changed to 290.
+*** Base attack damage changed to 23.
+*** Base movement speed changed to 325.
+*** Base experience changed to 32.
+*** Base bounty changed to {{g|17}}.
+** Siege minion
+<!--*** Total health changed to {{pp|type=upgrades|839+34*x;...;10,000|x for 15;...;1,063|formula=299 + 9 per upgrade for upgrades 1-5; then + 19 per upgrade, capped at 10,000 health}}. ''Upgrades occur every 50 seconds.''-->
+*** Base health changed to 805.
+*** Base attack damage changed to 40.
+*** Base movement speed changed to 325.
+*** Base experience changed to 94.
+*** Base bounty changed to {{g|52}}.
+** Super minion
+*** Base attack damage changed to 306.
+*** Base attack speed changed to {{fd|0.694}}.
+*** Attack speed ratio changed to {{fd|0.694}}.
+*** Base armor changed to 60.
+*** Base magic resistance changed to 10.
+*** Base experience changed to 100.
+*** Base bounty changed to {{g|45}}.
+*** Base movement speed changed to 325.
+
+=== Champions ===
+* Champions begin the game at [[Experience (champion)|level 3]].
+* Champions receive {{pp|85 to 70 for 11|key=%|1000 to 2000|type=distance}} damage from enemy champions further than 1000 units away, excluding damage dealt by [[damage over time]] and [[champion ability|ultimate abilities]].
+* Champions deal {{pp|key=%|type=minutes|0 to 25 for 13|18 to 30}} '''bonus''' damage to structures in the late-game.
+* Champions gain a {{tip|Howling abyss aura|global buff|edit=true|nolink=true}} in all ARAM maps that does the following:
+<ul>{{tip data/Howling abyss aura|pst2|description}}</ul>
+
+=== {{Anchor|Bounties}}Champion Gold Bounties ===
+* [[Champion gold bounties|Champion kills]] are worth {{g|180}} '''base''' gold.
+* Bounties accrue at a rate of {{plus}}{{g|1 bounty gold}}&nbsp;:&nbsp;{{g|2 gold earned}} from kills and assists, up to {{g|600}} more than the base amount.
+* Bounties depreciate at a rate of {{minus}}{{g|1 bounty gold}}&nbsp;:&nbsp;{{g|4 gold distributed}} to the killers and assistors.
+* Assists always generate an additional {{g|90}}, split among all assisting allies.
+* First Blood generates 50% more gold toward the kill and assist bounties.
+* All bounties are reduced to {{pp|type=Game Time|label1=Game Time (seconds)|key=%|50;50 to 100 for 11;100|0;90 to 210;∞|formula=Starts at 50% and increases by 0.416% per second after minute 1:30 up to minute 3:30}} early in the game.
+
+=== Death Timers ===
+Champions respawn {{pp|11;13 to 21 by 2;22 to 40 by 2|3 to 18|label=seconds|formula=9 base (level 1), then +1 per level until level 3, then +2 per level until level 8, then exactly 22 at level 9, then +2 per level until level 18.|showtype=false|changedisplay=true}} seconds after dying.
+
+=== Items ===
+The following [[item]]s are exclusive to ARAM:
+* {{ii|Cappa Juice}}
+* {{ii|Guardian's Blade}}
+* {{ii|Guardian's Hammer}}
+* {{ii|Guardian's Horn}}
+* {{ii|Guardian's Orb}}
+* {{ii|Lifeline}} / {{ii|Spectral Cutlass}}
+* {{ii|Poro-Snax}} (automatically occupies the [[trinket item]] slot)
+** 1 charge is granted upon the start of the game, as well as the first time your team destroys an enemy turret.
+** {{ci|Braum}} and {{csl|Sejuani|Poro Rider}} specifically start the game with 2 charges.
+** Limited to 2 ''Poro-Snax'' equipped at a time.
+
+=== Summoner Spells ===
+The following [[summoner spell]]s are exclusive to ARAM.
+* {{si|Clarity}}
+* {{si|Mark}} / {{si|Dash}}
+
+== Mode-Specific Changes ==
+{{map changes|table|aram}}
+
+== Patch History ==
+<center><big>''For the list of all changes to the mode from [[Season 2016]] ([[V6.12]]) onward, see '''[[ARAM/Patch history]]'''.''</big></center>
+
+== Media ==
+<center>'''Champion Select Music'''</center>
+{{#ev:youtube|id=YvBcsFMgoy8|alignment=center|dimensions=640px}}
+;Related Music
+{{VideoGallery
+|{{#ev:youtube|id=0P5QCHHY1kw|dimensions=240px}}
+|{{#ev:youtube|id=mchlUzQBqXY|dimensions=240px}}
+}}
+
+== {{Anchor|Reroll}}Reroll (Historical) ==
+Before [[V25.13]], each player could roll for a new champion that has not been rolled by anyone in the lobby via a Reroll button in the middle of the screen. This required a '''reroll credit'''.
+
+When a player rerolled their champion, their previous one would be placed into their team's Available Champion Pool (AKA the ''Bench''). The team's rerolled champions were added to the Bench sequentially. Any player could swap their champion with one from the ''Bench'' if they owned it or it was part of the Free champion rotation.
+
+Each account could have up to 2 reroll credits, and a credit is rewarded for earning 250 ''ARAM points'', earned by completing matchmade ARAM games. The number of points granted is based on the player's [[#Available_Champions|available champions]]; the ARAM free roster exists as a constant factor.
+
+:<math>{\rm Reroll\ Points}= 65 + 1.5 \times {\it Available}</math><br/>
+* 65 = ARAM free roster
+* {{fd|1.5}} = Multiplier
+* ''The result is rounded <u>down</u> to the nearest integer.''
+
+;Notes
+* The number of points granted after every match can be seen on the post-game screen above the "Dice" icon tooltip.
+* Any points that reach in excess of the credit reward goal will rollover to count towards a second credit, if available. A roll credit is ensured every two matches.
+* To ensure a reroll credit every single match, a player needs to have unlocked at least 57 champions who are not part of the free ARAM roster. To ensure this at all times, a player needs 122 unlocked champions.
+* Gaining '''[[LeaverBuster|Leaver / AFK]]''' status will disable point rewards for that match.
+* If the game is [[Queue dodging|dodged]], any used reroll credits will be refunded to all other players.
+** This does not occur for the dodging player and their premade party, who will lose all spent reroll credits.
+
+== Trivia ==
+* ARAM rules have been employed in modes such as [[Legend of the Poro King]] and [[One for All|One for All: Mirror Mode]]. Both of these were played on the Howling Abyss as well.
+* Even though {{si|Recall}} is disabled, players can still use the [[hotkey]] to play their champion's Recall animation.
+** They will also gain a fake "{{tip|channel|channeling}}" status, which can actually be interrupted the same way that a normal Recall channel would.
+
+{{References}}
+
+== See Also ==
+{{Game modes}}
+
+[[pt-br:ARAM]]
+[[cs:ARAM]]
+[[de:ARAM]]
+[[es:ARAM]]
+[[fr:ARAM]]
+[[pl:ARAM]]
+[[ru:ARAM]]
+[[Category:League of Legends game modes]]

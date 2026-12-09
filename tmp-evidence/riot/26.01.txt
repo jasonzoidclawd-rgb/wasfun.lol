@@ -1,0 +1,50 @@
+https://www.leagueoflegends.com/en-us/news/game-updates/patch-26-1-notes/ published 2026-01-07T19:00:00.000Z
+## Mid-Patch Updates   [filtered: ARAM/Mayhem lines + their headings only]
+#### 1/9/2026 Mid-Patch Updates
+We have a few changes to 26.1 that we wanted to get out before the weekend. We have a few early balance changes, some quick fixes to ARAM Mayhem, and some bugfixes that we have ready to go. Appreciate all your reports and your early feedback on the new season!
+### Tryndamere
+#### ARAM/ARAM Mayhem Updates
+- We've disabled the Bastionbreaker item from ARAM and ARAM Mayhem.
+- We've temporarily disabled the Executioner augment from appearing for Gangplank due to an unintended interaction.
+- We've temporarily disabled the Flashy augment while we resolve some bugs that have popped up with it.
+- Fixed an issue that allowed the ability to roll multiples of the same augment and stack them.
+- We've identified an issue that caused two Stormrazors to appear in the shop.
+- Fixed an issue where Zeri could reach over the attack speed cap. (This was actually fixed in the original 16.1 patch but was missing from the notes)
+
+## ARAM Mayhem
+#### Champions
+- Damage Dealt: 95% ⇒ 100%
+- Shielding Done: 80% ⇒ 100%
+- Damage Dealt: 95% ⇒ 100%
+- Damage Taken: 105% ⇒ 100%
+- Healing: 90% ⇒ 100%
+- Shielding: 95% ⇒ 100%
+- RQ Bonus Damage: 40 / 90 / 140 / 190 ⇒ 40 / 100 / 160 / 220
+- Healing: 95% ⇒ 100%
+- Shielding: 90% ⇒ 100%
+- Ability Haste: -10 ⇒ 0
+- Damage Dealt: 95% ⇒ 100%
+- Damage Taken: 105% ⇒ 100%
+- Damage Dealt: 95% ⇒ 100%
+- Shielding: 80% ⇒ 100%
+- W Heal Ratio: 20% ⇒ 30%
+- W Shield Ratio: 20% ⇒ 25%
+- Q Cooldown: 10s ⇒ 8s
+#### Augments
+- Augment Tier: Prismatic ⇒ Gold
+- Instead of storing damage from all sources, now only store from the augment owner.
+- Instead of refreshing 1 charge every 180s, will now refresh all 3 charges every 120 seconds.
+- We've updated the functionality of the reward to now multiply future stacks by 3 and not just the stacks at the time of completion.
+- The tooltip implied this but it didn't actually work this way, so we're just making it do that to match the expectation and so Heartsteel can go brr.
+- Golden Spatula Stats:
+- Attack Damage: 60 ⇒ 90
+- Ability Power: 80 ⇒ 110
+- Movement Speed: 5% ⇒ 10%
+- Immolate Range: 300 ⇒ 400
+#### Bug Fixes
+- Fixed a bug where Ultimate's Awakening's buff bar is displaying incorrect Ability Haste.
+- Add a cooldown tracker for Ultimate Awakening.
+- Fixed a bug where Executioner is not working with Renger's basic abilities.
+- Fixed a bug where Orbital Laser's Ground damage is doing incorrect damage to minions.
+- Fixed a bug where Orbital Laser is tracking damage dealt to minions.
+- Fixed a bug where Gold Rend fails to function if your ally also takes it.

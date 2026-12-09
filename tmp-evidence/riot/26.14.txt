@@ -1,0 +1,36 @@
+https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-14-notes/ published 2026-07-14T18:00:00.000Z
+## ARAM: Mayhem
+Hey Mayhemers! We're bringing down some of the high frustration Augments this patch as well as buffing up a number of the struggling ones. Dropkick in particular was getting to the point where it was taking over the game too reliably. We want it to be able to high roll and feel insane, but it was doing that far more often than other comparable Augments. Also, we're adjusting the Augment RNG system a bit this patch, as we've seen that recently it's been offering the same kinds of Augments too often and makes games feel more samey / low variety. We'll be tuning this over the next few patches to get it just right so let us know what you think!
+#### Augments
+Dimension Shift
+- Cooldown: 108s ⇒ 75s
+- Attack Damage: 25–100 ⇒ 35–150
+- Ability Power: 25–100 ⇒ 35–150
+- Health: 200–1000 ⇒ 300–1500
+- NEW Structure Damage: Now deals 1 damage to structures.
+Poro Stampede
+- Time Between Spawn: 35–20 ⇒ 25–15
+- Base Damage: 50–100 ⇒ 100–200
+Squishy Slappy Grab
+- Shield Per Slappee: 25–75 ⇒ 35–150
+Overkill
+- NEW Execute: Now executes if the accumulated damage would kill.
+Dropkick
+- Base Value: 5% ⇒ 4%
+- Base Attack Damage Scaling: 0.035% ⇒ 0.055%
+- Bonus Health Scaling: 0.002% ⇒ 0.0001%
+Tooth Fairy
+- Penetration per Tooth: 4 ⇒ 3
+Infernal Conduit
+- Cooldown Reduction on Non-Champions: Enabled ⇒ No longer reduces cooldowns when affecting non-champions
+Stackosaurus Rex
+- Effect: Will not affect augment or item effects
+#### Bugfixes
+- Fixed a bug where Divine Domain could grant infinite Attack Range.
+- Fixed a bug where Combusting Interest did not grant gold to champions' damage over time effects like Darius, Teemo, and Twitch.
+- Fixed a bug where Smolder could be offered Combusting Interest.
+- Fixed a bug where It's Go Time did not correctly grant bonus move speed with Master Yi's E, Ashe's Q, and Twitch's Q.
+- Fixed a bug where High Roller sometimes failed to drop an Anvil when a unit died.
+- Fixed a bug where Drop Bear could sometimes die immediately after spawning.
+- Fixed a bug where you could still get another active summoner after choosing Shark Tempest and SnowBomb.
+- Fixed a bug where Pursuit of Haste was offered to Yasuo E.

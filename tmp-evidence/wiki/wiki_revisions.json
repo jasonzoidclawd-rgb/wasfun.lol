@@ -1,0 +1,3800 @@
+{
+ "Module:ChampionData/data": [
+  {
+   "revid": 4100521,
+   "parentid": 4100520,
+   "user": "Tylobic",
+   "timestamp": "2026-12-08T20:23:08Z",
+   "comment": "[[V26.24]]"
+  },
+  {
+   "revid": 4100520,
+   "parentid": 4098040,
+   "user": "TylobicBot",
+   "timestamp": "2026-12-08T20:21:10Z",
+   "comment": "[[V26.24]]"
+  },
+  {
+   "revid": 4098040,
+   "parentid": 4095247,
+   "user": "AnataBakka",
+   "timestamp": "2026-11-28T06:58:22Z",
+   "comment": ""
+  },
+  {
+   "revid": 4095247,
+   "parentid": 4095246,
+   "user": "Tylobic",
+   "timestamp": "2026-11-17T22:50:10Z",
+   "comment": "[[V26.23]]"
+  },
+  {
+   "revid": 4095246,
+   "parentid": 4092926,
+   "user": "TylobicBot",
+   "timestamp": "2026-11-17T22:49:19Z",
+   "comment": "[[V26.23]]"
+  },
+  {
+   "revid": 4092926,
+   "parentid": 4092073,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2026-11-06T13:09:32Z",
+   "comment": ""
+  },
+  {
+   "revid": 4092073,
+   "parentid": 4092072,
+   "user": "Tylobic",
+   "timestamp": "2026-11-03T21:24:33Z",
+   "comment": "[[V26.22]]"
+  },
+  {
+   "revid": 4092072,
+   "parentid": 4088335,
+   "user": "TylobicBot",
+   "timestamp": "2026-11-03T21:23:08Z",
+   "comment": "[[V26.22]]"
+  },
+  {
+   "revid": 4088335,
+   "parentid": 4088334,
+   "user": "Tylobic",
+   "timestamp": "2026-10-20T23:26:16Z",
+   "comment": "[[V26.21]]"
+  },
+  {
+   "revid": 4088334,
+   "parentid": 4085876,
+   "user": "TylobicBot",
+   "timestamp": "2026-10-20T23:25:03Z",
+   "comment": "[[V26.21]]"
+  },
+  {
+   "revid": 4085876,
+   "parentid": 4085867,
+   "user": "Tylobic",
+   "timestamp": "2026-10-16T16:36:40Z",
+   "comment": ""
+  },
+  {
+   "revid": 4085867,
+   "parentid": 4078215,
+   "user": "Tylobic",
+   "timestamp": "2026-10-16T16:31:37Z",
+   "comment": "Updated Kai'Sa utility score to 0 (matching the client)"
+  },
+  {
+   "revid": 4078215,
+   "parentid": 4078211,
+   "user": "Tylobic",
+   "timestamp": "2026-10-06T20:25:04Z",
+   "comment": "[[V26.20]] ARAM"
+  },
+  {
+   "revid": 4078211,
+   "parentid": 4078210,
+   "user": "Tylobic",
+   "timestamp": "2026-10-06T20:23:38Z",
+   "comment": "[[V26.20]]"
+  },
+  {
+   "revid": 4078210,
+   "parentid": 4065639,
+   "user": "TylobicBot",
+   "timestamp": "2026-10-06T20:22:07Z",
+   "comment": "[[V26.20]]"
+  },
+  {
+   "revid": 4065639,
+   "parentid": 4064831,
+   "user": "BadActor69",
+   "timestamp": "2026-09-23T20:05:17Z",
+   "comment": "not a tank"
+  },
+  {
+   "revid": 4064831,
+   "parentid": 4064830,
+   "user": "Tylobic",
+   "timestamp": "2026-09-22T18:51:27Z",
+   "comment": "[[V26.19]]"
+  },
+  {
+   "revid": 4064830,
+   "parentid": 4060467,
+   "user": "TylobicBot",
+   "timestamp": "2026-09-22T18:49:49Z",
+   "comment": "[[V26.19]]"
+  },
+  {
+   "revid": 4060467,
+   "parentid": 4060356,
+   "user": "BigDiesel2m",
+   "timestamp": "2026-09-10T03:44:37Z",
+   "comment": "Changed protection settings for \"[[Module:ChampionData/data]]\": [bot] setting autoconfirmed protection on high-traffic transcludes ([Edit=Allow only autoconfirmed users] (indefinite))"
+  },
+  {
+   "revid": 4060356,
+   "parentid": 4060355,
+   "user": "Tylobic",
+   "timestamp": "2026-09-09T19:53:23Z",
+   "comment": "[[V26.18]]"
+  },
+  {
+   "revid": 4060355,
+   "parentid": 4060319,
+   "user": "TylobicBot",
+   "timestamp": "2026-09-09T19:51:43Z",
+   "comment": "[[V26.18]]"
+  },
+  {
+   "revid": 4060319,
+   "parentid": 4060313,
+   "user": "AnataBakka",
+   "timestamp": "2026-09-09T17:07:54Z",
+   "comment": "api"
+  },
+  {
+   "revid": 4060313,
+   "parentid": 4057479,
+   "user": "~2026-SonaBrandSecond5913",
+   "temp": true,
+   "timestamp": "2026-09-09T16:13:22Z",
+   "comment": "Updated Vlad's aram buffs/nerfs"
+  },
+  {
+   "revid": 4057479,
+   "parentid": 4057471,
+   "user": "Tylobic",
+   "timestamp": "2026-08-27T09:15:46Z",
+   "comment": "[[V26.17]]"
+  },
+  {
+   "revid": 4057471,
+   "parentid": 4057461,
+   "user": "Tylobic",
+   "timestamp": "2026-08-27T09:11:51Z",
+   "comment": "[[V26.17]]"
+  },
+  {
+   "revid": 4057461,
+   "parentid": 4052622,
+   "user": "TylobicBot",
+   "timestamp": "2026-08-27T09:05:53Z",
+   "comment": "[[V26.17]]"
+  },
+  {
+   "revid": 4052622,
+   "parentid": 4052589,
+   "user": "Tylobic",
+   "timestamp": "2026-08-19T14:42:50Z",
+   "comment": "[[V26.16]]"
+  },
+  {
+   "revid": 4052589,
+   "parentid": 4052446,
+   "user": "TylobicBot",
+   "timestamp": "2026-08-19T14:23:52Z",
+   "comment": "[[V26.16]]"
+  },
+  {
+   "revid": 4052446,
+   "parentid": 4052219,
+   "user": "CaptainDanger",
+   "timestamp": "2026-08-19T07:46:52Z",
+   "comment": "Updating all the MR changes for the Marksman class"
+  },
+  {
+   "revid": 4052219,
+   "parentid": 4051822,
+   "user": "~2026-VexAlacrityJax5629",
+   "temp": true,
+   "timestamp": "2026-08-16T02:35:56Z",
+   "comment": "[[Project:Revert policy|Undid]] revision 4051822 by [[Special:Contributions/AnataBakka|AnataBakka]] ([[User talk:AnataBakka|talk]]) Maokai has consistently hovered around .5% pick rate in both roles. Removing him from the role due to his pick rate dropping by 0.05 and rising by 0.05 every patch seems pointless"
+  },
+  {
+   "revid": 4051822,
+   "parentid": 4051472,
+   "user": "AnataBakka",
+   "timestamp": "2026-08-14T01:58:01Z",
+   "comment": "V26.16 all ranks global maokai has above 0.5% pickrate just on support https://lolalytics.com/lol/maokai/build/?tier=all"
+  },
+  {
+   "revid": 4051472,
+   "parentid": 4051471,
+   "user": "TheRealKlasik",
+   "timestamp": "2026-08-12T18:33:05Z",
+   "comment": "Updated Poppy's mana and regen stats"
+  },
+  {
+   "revid": 4051471,
+   "parentid": 4050173,
+   "user": "TheRealKlasik",
+   "timestamp": "2026-08-12T18:28:46Z",
+   "comment": "Updated Poppy's base AD to 56"
+  },
+  {
+   "revid": 4050173,
+   "parentid": 4050172,
+   "user": "~2026-VexAlacrityJax5629",
+   "temp": true,
+   "timestamp": "2026-08-05T06:22:10Z",
+   "comment": ""
+  },
+  {
+   "revid": 4050172,
+   "parentid": 4046574,
+   "user": "~2026-VexAlacrityJax5629",
+   "temp": true,
+   "timestamp": "2026-08-05T06:19:24Z",
+   "comment": ""
+  },
+  {
+   "revid": 4046574,
+   "parentid": 4046573,
+   "user": "Tylobic",
+   "timestamp": "2026-07-28T19:54:02Z",
+   "comment": "[[V26.15]]"
+  },
+  {
+   "revid": 4046573,
+   "parentid": 4044890,
+   "user": "TylobicBot",
+   "timestamp": "2026-07-28T19:50:36Z",
+   "comment": "[[V26.15]]"
+  },
+  {
+   "revid": 4044890,
+   "parentid": 4042886,
+   "user": "Lukirby",
+   "timestamp": "2026-07-21T18:00:13Z",
+   "comment": "Changed most used/client position from support to top"
+  },
+  {
+   "revid": 4042886,
+   "parentid": 4042861,
+   "user": "Tylobic",
+   "timestamp": "2026-07-14T19:39:51Z",
+   "comment": "[[V26.14]]"
+  },
+  {
+   "revid": 4042861,
+   "parentid": 4042853,
+   "user": "Tylobic",
+   "timestamp": "2026-07-14T19:34:45Z",
+   "comment": "[[V26.14]]"
+  },
+  {
+   "revid": 4042853,
+   "parentid": 4042334,
+   "user": "TylobicBot",
+   "timestamp": "2026-07-14T19:31:16Z",
+   "comment": "[[V26.14]]"
+  },
+  {
+   "revid": 4042334,
+   "parentid": 4042333,
+   "user": "Tylobic",
+   "timestamp": "2026-07-13T17:24:26Z",
+   "comment": "Removed empty client_tags"
+  },
+  {
+   "revid": 4042333,
+   "parentid": 4042307,
+   "user": "Tylobic",
+   "timestamp": "2026-07-13T17:22:14Z",
+   "comment": "Added client_tags (credits to SpringBossLP on Discord)"
+  },
+  {
+   "revid": 4042307,
+   "parentid": 4035853,
+   "user": "Tylobic",
+   "timestamp": "2026-07-13T16:17:15Z",
+   "comment": "Added client_tags for Aatrox"
+  },
+  {
+   "revid": 4035853,
+   "parentid": 4035746,
+   "user": "~2026-PantheonNasusSmite5281",
+   "temp": true,
+   "timestamp": "2026-06-26T05:31:00Z",
+   "comment": "set Locke release date"
+  },
+  {
+   "revid": 4035746,
+   "parentid": 4035741,
+   "user": "Tyranitar12",
+   "timestamp": "2026-06-25T18:27:30Z",
+   "comment": "[[Project:Revert policy|Undid]] revision 4035741 by [[Special:Contributions/~2026-ZileanLuluKindred5279|~2026-ZileanLuluKindred5279]] ([[User talk:~2026-ZileanLuluKindred5279|talk]])"
+  },
+  {
+   "revid": 4035741,
+   "parentid": 4034706,
+   "user": "~2026-ZileanLuluKindred5279",
+   "temp": true,
+   "timestamp": "2026-06-25T17:55:39Z",
+   "comment": ""
+  },
+  {
+   "revid": 4034706,
+   "parentid": 4034685,
+   "user": "Tylobic",
+   "timestamp": "2026-06-23T21:21:41Z",
+   "comment": "[[V26.13]]"
+  },
+  {
+   "revid": 4034685,
+   "parentid": 4034682,
+   "user": "Tylobic",
+   "timestamp": "2026-06-23T21:09:39Z",
+   "comment": "[[V26.13]]"
+  },
+  {
+   "revid": 4034682,
+   "parentid": 4028581,
+   "user": "TylobicBot",
+   "timestamp": "2026-06-23T21:04:32Z",
+   "comment": "[[V26.13]]"
+  },
+  {
+   "revid": 4028581,
+   "parentid": 4027931,
+   "user": "TheGreatMustard",
+   "timestamp": "2026-06-13T23:52:11Z",
+   "comment": ""
+  },
+  {
+   "revid": 4027931,
+   "parentid": 4027929,
+   "user": "Dryoscens",
+   "timestamp": "2026-06-13T04:24:03Z",
+   "comment": "Updated Locke's Style"
+  },
+  {
+   "revid": 4027929,
+   "parentid": 4026532,
+   "user": "Dryoscens",
+   "timestamp": "2026-06-13T04:10:58Z",
+   "comment": "Updated Locke"
+  },
+  {
+   "revid": 4026532,
+   "parentid": 4026531,
+   "user": "Tyranitar12",
+   "timestamp": "2026-06-09T22:51:54Z",
+   "comment": "[[Project:Revert policy|Undid]] revision 4026531 by [[Special:Contributions/Dannenheim|Dannenheim]] ([[User talk:Dannenheim|talk]]) wrong champ lol"
+  },
+  {
+   "revid": 4026531,
+   "parentid": 4026435,
+   "user": "Dannenheim",
+   "timestamp": "2026-06-09T22:49:58Z",
+   "comment": ""
+  },
+  {
+   "revid": 4026435,
+   "parentid": 4026381,
+   "user": "Tylobic",
+   "timestamp": "2026-06-09T21:54:30Z",
+   "comment": "[[V26.12]]"
+  },
+  {
+   "revid": 4026381,
+   "parentid": 4026295,
+   "user": "TylobicBot",
+   "timestamp": "2026-06-09T21:47:27Z",
+   "comment": "[[V26.12]]"
+  },
+  {
+   "revid": 4026295,
+   "parentid": 4026291,
+   "user": "Krante1",
+   "timestamp": "2026-06-09T21:01:11Z",
+   "comment": "added locke stats"
+  },
+  {
+   "revid": 4026291,
+   "parentid": 4025803,
+   "user": "Tyranitar12",
+   "timestamp": "2026-06-09T20:57:18Z",
+   "comment": "added Locke, temporary stats and data"
+  },
+  {
+   "revid": 4025803,
+   "parentid": 4025730,
+   "user": "BadActor69",
+   "timestamp": "2026-06-07T16:06:23Z",
+   "comment": "unknown date of change"
+  },
+  {
+   "revid": 4025730,
+   "parentid": 4025708,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2026-06-06T23:54:24Z",
+   "comment": "This is truncated/rounded in most places you see on the wiki, no point in changing his real attack speed ratio // [[Project:Revert policy|Undid]] revision 4025708 by [[Special:Contributions/~2026-RelentlessSejuaniNami5142|~2026-RelentlessSejuaniNami5142]] ([[User talk:~2026-RelentlessSejuaniNami5142|talk]])"
+  },
+  {
+   "revid": 4025708,
+   "parentid": 4023945,
+   "user": "~2026-RelentlessSejuaniNami5142",
+   "temp": true,
+   "timestamp": "2026-06-06T19:14:30Z",
+   "comment": ""
+  },
+  {
+   "revid": 4023945,
+   "parentid": 4022969,
+   "user": "ZickTron",
+   "timestamp": "2026-05-30T03:03:45Z",
+   "comment": ""
+  },
+  {
+   "revid": 4022969,
+   "parentid": 4022968,
+   "user": "Tylobic",
+   "timestamp": "2026-05-27T20:57:59Z",
+   "comment": "[[V26.11]]"
+  },
+  {
+   "revid": 4022968,
+   "parentid": 4021120,
+   "user": "TylobicBot",
+   "timestamp": "2026-05-27T20:56:17Z",
+   "comment": "[[V26.11]]"
+  },
+  {
+   "revid": 4021120,
+   "parentid": 4018309,
+   "user": "Spideraxe30",
+   "timestamp": "2026-05-20T23:09:37Z",
+   "comment": ""
+  },
+  {
+   "revid": 4018309,
+   "parentid": 4016960,
+   "user": "Jekekkttt3",
+   "timestamp": "2026-05-15T00:42:04Z",
+   "comment": "Smolder: Added in combination both the micropatch adjustment and the nerf of patch 26.10"
+  },
+  {
+   "revid": 4016960,
+   "parentid": 4016958,
+   "user": "Tylobic",
+   "timestamp": "2026-05-13T14:25:54Z",
+   "comment": "[[V26.10]]"
+  },
+  {
+   "revid": 4016958,
+   "parentid": 4016901,
+   "user": "TylobicBot",
+   "timestamp": "2026-05-13T14:21:22Z",
+   "comment": "[[V26.10]]"
+  },
+  {
+   "revid": 4016901,
+   "parentid": 4016900,
+   "user": "~2026-VoidgrubSejuaniWolf4972",
+   "temp": true,
+   "timestamp": "2026-05-13T12:40:30Z",
+   "comment": ""
+  },
+  {
+   "revid": 4016900,
+   "parentid": 4016899,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2026-05-13T12:38:33Z",
+   "comment": "I believe you changed the wrong variable, this is her Arena health override // [[Project:Revert policy|Undid]] revision 4016899 by [[Special:Contributions/~2026-VoidgrubSejuaniWolf4972|~2026-VoidgrubSejuaniWolf4972]] ([[User talk:~2026-VoidgrubSejuaniWolf4972|talk]])"
+  },
+  {
+   "revid": 4016899,
+   "parentid": 4013231,
+   "user": "~2026-VoidgrubSejuaniWolf4972",
+   "temp": true,
+   "timestamp": "2026-05-13T12:36:49Z",
+   "comment": ""
+  },
+  {
+   "revid": 4013231,
+   "parentid": 4013228,
+   "user": "Tylobic",
+   "timestamp": "2026-04-28T21:18:59Z",
+   "comment": "[[V26.09]]"
+  },
+  {
+   "revid": 4013228,
+   "parentid": 4009169,
+   "user": "TylobicBot",
+   "timestamp": "2026-04-28T21:08:52Z",
+   "comment": "[[V26.09]]"
+  },
+  {
+   "revid": 4009169,
+   "parentid": 4008764,
+   "user": "Spideraxe30",
+   "timestamp": "2026-04-15T23:25:17Z",
+   "comment": "Subclass updated for VGU"
+  },
+  {
+   "revid": 4008764,
+   "parentid": 4008752,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2026-04-15T11:54:49Z",
+   "comment": "These are taken from the client ratings, they are not the wiki's interpretation // [[Project:Revert policy|Undid]] revision 4008752 by [[Special:Contributions/~2026-QuinnViegoLee4807|~2026-QuinnViegoLee4807]] ([[User talk:~2026-QuinnViegoLee4807|talk]])"
+  },
+  {
+   "revid": 4008752,
+   "parentid": 4008485,
+   "user": "~2026-QuinnViegoLee4807",
+   "temp": true,
+   "timestamp": "2026-04-15T11:25:13Z",
+   "comment": "in the wheel of champion characteristics, i changed ambessa's control from 1 to 2 to reflect the fact that she has an aoe slow, and a single target suppress/stun. further in many team comps she's used as a primary catcher, to lock down a single target allowing the rest to follow up."
+  },
+  {
+   "revid": 4008485,
+   "parentid": 4008446,
+   "user": "Tylobic",
+   "timestamp": "2026-04-14T20:38:57Z",
+   "comment": ""
+  },
+  {
+   "revid": 4008446,
+   "parentid": 4008439,
+   "user": "Tylobic",
+   "timestamp": "2026-04-14T19:12:30Z",
+   "comment": ""
+  },
+  {
+   "revid": 4008439,
+   "parentid": 4008437,
+   "user": "Tylobic",
+   "timestamp": "2026-04-14T19:05:40Z",
+   "comment": "[[V26.08]]"
+  },
+  {
+   "revid": 4008437,
+   "parentid": 4007775,
+   "user": "TylobicBot",
+   "timestamp": "2026-04-14T19:04:30Z",
+   "comment": "[[V26.08]]"
+  },
+  {
+   "revid": 4007775,
+   "parentid": 4007370,
+   "user": "FrostFist",
+   "timestamp": "2026-04-12T14:52:19Z",
+   "comment": ""
+  },
+  {
+   "revid": 4007370,
+   "parentid": 4007344,
+   "user": "Tyranitar12",
+   "timestamp": "2026-04-11T15:22:31Z",
+   "comment": "[[Project:Revert policy|Undid]] revision 4007344 by [[Special:Contributions/~2026-ViegoLuluGrasp4777|~2026-ViegoLuluGrasp4777]] ([[User talk:~2026-ViegoLuluGrasp4777|talk]])"
+  },
+  {
+   "revid": 4007344,
+   "parentid": 4004069,
+   "user": "~2026-ViegoLuluGrasp4777",
+   "temp": true,
+   "timestamp": "2026-04-11T12:19:02Z",
+   "comment": ""
+  },
+  {
+   "revid": 4004069,
+   "parentid": 4004068,
+   "user": "Tylobic",
+   "timestamp": "2026-03-31T19:48:08Z",
+   "comment": "[[V26.07]]"
+  },
+  {
+   "revid": 4004068,
+   "parentid": 4004047,
+   "user": "TylobicBot",
+   "timestamp": "2026-03-31T19:44:38Z",
+   "comment": "[[V26.07]]"
+  },
+  {
+   "revid": 4004047,
+   "parentid": 4003285,
+   "user": "TylobicBot",
+   "timestamp": "2026-03-31T19:41:15Z",
+   "comment": "[[V26.06]]"
+  },
+  {
+   "revid": 4003285,
+   "parentid": 4003262,
+   "user": "ZickTron",
+   "timestamp": "2026-03-29T11:49:20Z",
+   "comment": "[[Project:Revert policy|Undid]] revision 4003262 by [[Special:Contributions/~2026-UltimateJinxBaron1520|~2026-UltimateJinxBaron1520]] ([[User talk:~2026-UltimateJinxBaron1520|talk]])"
+  },
+  {
+   "revid": 4003262,
+   "parentid": 4001963,
+   "user": "~2026-UltimateJinxBaron1520",
+   "temp": true,
+   "timestamp": "2026-03-29T04:24:49Z",
+   "comment": ""
+  },
+  {
+   "revid": 4001963,
+   "parentid": 4001139,
+   "user": "178.233.164.93",
+   "anon": true,
+   "timestamp": "2026-03-23T00:47:37Z",
+   "comment": ""
+  },
+  {
+   "revid": 4001139,
+   "parentid": 4001138,
+   "user": "BadActor69",
+   "timestamp": "2026-03-19T17:04:30Z",
+   "comment": "mb"
+  },
+  {
+   "revid": 4001138,
+   "parentid": 4001117,
+   "user": "BadActor69",
+   "timestamp": "2026-03-19T17:03:44Z",
+   "comment": ""
+  },
+  {
+   "revid": 4001117,
+   "parentid": 4000714,
+   "user": "BadActor69",
+   "timestamp": "2026-03-19T15:46:14Z",
+   "comment": ""
+  },
+  {
+   "revid": 4000714,
+   "parentid": 4000713,
+   "user": "192.91.144.6",
+   "anon": true,
+   "timestamp": "2026-03-18T18:25:32Z",
+   "comment": "shyv as ratio is actually .69 per yelough"
+  },
+  {
+   "revid": 4000713,
+   "parentid": 4000678,
+   "user": "192.91.144.6",
+   "anon": true,
+   "timestamp": "2026-03-18T18:24:21Z",
+   "comment": ""
+  },
+  {
+   "revid": 4000678,
+   "parentid": 4000220,
+   "user": "2001:861:3A01:8900:9CAE:B1C:7B4E:9584",
+   "anon": true,
+   "timestamp": "2026-03-18T14:14:42Z",
+   "comment": ""
+  },
+  {
+   "revid": 4000220,
+   "parentid": 4000215,
+   "user": "Tylobic",
+   "timestamp": "2026-03-17T20:49:21Z",
+   "comment": "[[V26.06]]"
+  },
+  {
+   "revid": 4000215,
+   "parentid": 3997636,
+   "user": "TylobicBot",
+   "timestamp": "2026-03-17T20:46:08Z",
+   "comment": "[[V26.06]]"
+  },
+  {
+   "revid": 3997636,
+   "parentid": 3997635,
+   "user": "TestBugBounty2026",
+   "timestamp": "2026-03-09T01:25:25Z",
+   "comment": "Reverting security test edit - bug bounty"
+  },
+  {
+   "revid": 3997635,
+   "parentid": 3997583,
+   "user": "TestBugBounty2026",
+   "timestamp": "2026-03-09T01:25:11Z",
+   "comment": "Bug bounty permission test"
+  },
+  {
+   "revid": 3997583,
+   "parentid": 3996952,
+   "user": "BadActor69",
+   "timestamp": "2026-03-09T00:06:33Z",
+   "comment": "[[Project:Revert policy|Undid]] revision 3996951 by [[Special:Contributions/APFSDS|APFSDS]] ([[User talk:APFSDS|talk]])"
+  },
+  {
+   "revid": 3996952,
+   "parentid": 3996951,
+   "user": "Tyranitar12",
+   "timestamp": "2026-03-05T23:29:42Z",
+   "comment": "fixed changes for Kha'Zix to 26.05"
+  },
+  {
+   "revid": 3996951,
+   "parentid": 3996257,
+   "user": "APFSDS",
+   "timestamp": "2026-03-05T23:27:09Z",
+   "comment": ""
+  },
+  {
+   "revid": 3996257,
+   "parentid": 3995713,
+   "user": "FrostFist",
+   "timestamp": "2026-03-04T04:53:31Z",
+   "comment": ""
+  },
+  {
+   "revid": 3995713,
+   "parentid": 3995709,
+   "user": "Tylobic",
+   "timestamp": "2026-03-03T20:50:34Z",
+   "comment": "[[V26.05]]"
+  },
+  {
+   "revid": 3995709,
+   "parentid": 3995680,
+   "user": "TylobicBot",
+   "timestamp": "2026-03-03T20:49:47Z",
+   "comment": "[[V26.05]]"
+  },
+  {
+   "revid": 3995680,
+   "parentid": 3993885,
+   "user": "TylobicBot",
+   "timestamp": "2026-03-03T20:48:19Z",
+   "comment": "[[V26.04]]"
+  },
+  {
+   "revid": 3993885,
+   "parentid": 3993019,
+   "user": "BadActor69",
+   "timestamp": "2026-02-24T15:00:07Z",
+   "comment": ""
+  },
+  {
+   "revid": 3993019,
+   "parentid": 3993016,
+   "user": "DarkIntaqt",
+   "timestamp": "2026-02-20T19:27:08Z",
+   "comment": "[[Project:Revert policy|Undid]] revision 3993016 by [[Special:Contributions/2A09:BAC5:49A:25B9:0:0:3C2:9|2A09:BAC5:49A:25B9:0:0:3C2:9]] ([[User talk:2A09:BAC5:49A:25B9:0:0:3C2:9|talk]])"
+  },
+  {
+   "revid": 3993016,
+   "parentid": 3992650,
+   "user": "2A09:BAC5:49A:25B9:0:0:3C2:9",
+   "anon": true,
+   "timestamp": "2026-02-20T19:19:06Z",
+   "comment": ""
+  },
+  {
+   "revid": 3992650,
+   "parentid": 3992582,
+   "user": "Tylobic",
+   "timestamp": "2026-02-18T20:38:26Z",
+   "comment": "[[V26.04]]"
+  },
+  {
+   "revid": 3992582,
+   "parentid": 3991601,
+   "user": "Tyranitar12",
+   "timestamp": "2026-02-18T19:39:41Z",
+   "comment": "updated patch changes to 26.04"
+  },
+  {
+   "revid": 3991601,
+   "parentid": 3991437,
+   "user": "TylobicBot",
+   "timestamp": "2026-02-15T09:53:56Z",
+   "comment": "[[V26.03]]"
+  },
+  {
+   "revid": 3991437,
+   "parentid": 3991367,
+   "user": "BadActor69",
+   "timestamp": "2026-02-14T14:25:06Z",
+   "comment": "undocumented difficulty change on kled, who knows what else was changed"
+  },
+  {
+   "revid": 3991367,
+   "parentid": 3991138,
+   "user": "Buck's bunny",
+   "timestamp": "2026-02-13T23:32:06Z",
+   "comment": "Added bottom to Corki's role"
+  },
+  {
+   "revid": 3991138,
+   "parentid": 3990754,
+   "user": "FrostFist",
+   "timestamp": "2026-02-11T23:07:35Z",
+   "comment": "[[V26.03]] ARAM February 10th Hotfix"
+  },
+  {
+   "revid": 3990754,
+   "parentid": 3990362,
+   "user": "Lukirby",
+   "timestamp": "2026-02-09T19:09:48Z",
+   "comment": "update aurora price"
+  },
+  {
+   "revid": 3990362,
+   "parentid": 3990352,
+   "user": "Tyranitar12",
+   "timestamp": "2026-02-07T19:32:53Z",
+   "comment": "updated patch changes for Mel to 26.03"
+  },
+  {
+   "revid": 3990352,
+   "parentid": 3990351,
+   "user": "Spideraxe30",
+   "timestamp": "2026-02-07T17:51:28Z",
+   "comment": "Mel health is updated, this Zyra's health"
+  },
+  {
+   "revid": 3990351,
+   "parentid": 3990333,
+   "user": "Ianzangi",
+   "timestamp": "2026-02-07T17:46:38Z",
+   "comment": "[[Project:Revert policy|Undid]] revision 3990333 by [[Special:Contributions/BadActor69|BadActor69]] ([[User talk:BadActor69|talk]]) https://www.leagueoflegends.com/en-us/news/game-updates/patch-26-3-notes/ Midpatch Update to Mel Specifies HP/lvl update from 93 to 99"
+  },
+  {
+   "revid": 3990333,
+   "parentid": 3990326,
+   "user": "BadActor69",
+   "timestamp": "2026-02-07T17:28:35Z",
+   "comment": "would you kindly undo false edits in the future"
+  },
+  {
+   "revid": 3990326,
+   "parentid": 3990325,
+   "user": "Ianzangi",
+   "timestamp": "2026-02-07T14:49:50Z",
+   "comment": "Hotfix Change for Patch 26.03"
+  },
+  {
+   "revid": 3990325,
+   "parentid": 3990089,
+   "user": "Ianzangi",
+   "timestamp": "2026-02-07T14:48:07Z",
+   "comment": "Hotfix for Patch 26.03"
+  },
+  {
+   "revid": 3990089,
+   "parentid": 3989874,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2026-02-05T09:16:50Z",
+   "comment": "For revision 3990087 ([[V26.03]])"
+  },
+  {
+   "revid": 3989874,
+   "parentid": 3989851,
+   "user": "Tyranitar12",
+   "timestamp": "2026-02-03T23:25:09Z",
+   "comment": "updating changes tag for 26.03"
+  },
+  {
+   "revid": 3989851,
+   "parentid": 3989801,
+   "user": "Tylobic",
+   "timestamp": "2026-02-03T23:14:20Z",
+   "comment": "[[V26.03]]"
+  },
+  {
+   "revid": 3989801,
+   "parentid": 3989671,
+   "user": "TylobicBot",
+   "timestamp": "2026-02-03T23:07:25Z",
+   "comment": "[[V26.02]]"
+  },
+  {
+   "revid": 3989671,
+   "parentid": 3987993,
+   "user": "213.188.225.86",
+   "anon": true,
+   "timestamp": "2026-02-03T11:21:04Z",
+   "comment": ""
+  },
+  {
+   "revid": 3987993,
+   "parentid": 3986645,
+   "user": "Tylobic",
+   "timestamp": "2026-01-26T11:22:08Z",
+   "comment": ""
+  },
+  {
+   "revid": 3986645,
+   "parentid": 3985866,
+   "user": "BadActor69",
+   "timestamp": "2026-01-22T19:28:14Z",
+   "comment": "this is pointless"
+  },
+  {
+   "revid": 3985866,
+   "parentid": 3982833,
+   "user": "Tylobic",
+   "timestamp": "2026-01-21T21:25:25Z",
+   "comment": "[[V26.02]]"
+  },
+  {
+   "revid": 3982833,
+   "parentid": 3982557,
+   "user": "Spideraxe30",
+   "timestamp": "2026-01-10T01:26:53Z",
+   "comment": ""
+  },
+  {
+   "revid": 3982557,
+   "parentid": 3982541,
+   "user": "Tylobic",
+   "timestamp": "2026-01-09T08:57:19Z",
+   "comment": "[[V26.01]]"
+  },
+  {
+   "revid": 3982541,
+   "parentid": 3982236,
+   "user": "TylobicBot",
+   "timestamp": "2026-01-09T08:29:45Z",
+   "comment": "[[V26.01]]"
+  },
+  {
+   "revid": 3982236,
+   "parentid": 3981666,
+   "user": "2A02:1810:4E2E:6100:E00E:9CC7:9A11:22FE",
+   "anon": true,
+   "timestamp": "2026-01-08T19:50:17Z",
+   "comment": ""
+  },
+  {
+   "revid": 3981666,
+   "parentid": 3981661,
+   "user": "94.226.10.35",
+   "anon": true,
+   "timestamp": "2026-01-07T21:20:14Z",
+   "comment": ""
+  },
+  {
+   "revid": 3981661,
+   "parentid": 3981658,
+   "user": "94.226.10.35",
+   "anon": true,
+   "timestamp": "2026-01-07T21:13:12Z",
+   "comment": ""
+  },
+  {
+   "revid": 3981658,
+   "parentid": 3981656,
+   "user": "94.226.10.35",
+   "anon": true,
+   "timestamp": "2026-01-07T21:11:20Z",
+   "comment": ""
+  },
+  {
+   "revid": 3981656,
+   "parentid": 3981654,
+   "user": "94.226.10.35",
+   "anon": true,
+   "timestamp": "2026-01-07T21:10:20Z",
+   "comment": ""
+  },
+  {
+   "revid": 3981654,
+   "parentid": 3980006,
+   "user": "94.226.10.35",
+   "anon": true,
+   "timestamp": "2026-01-07T21:03:03Z",
+   "comment": ""
+  },
+  {
+   "revid": 3980006,
+   "parentid": 3980001,
+   "user": "TheGreatMustard",
+   "timestamp": "2025-12-28T21:50:27Z",
+   "comment": ""
+  },
+  {
+   "revid": 3980001,
+   "parentid": 3980000,
+   "user": "2600:4040:153A:F600:1B4B:FC59:B231:9495",
+   "anon": true,
+   "timestamp": "2025-12-28T21:49:20Z",
+   "comment": ""
+  },
+  {
+   "revid": 3980000,
+   "parentid": 3976867,
+   "user": "2600:4040:153A:F600:1B4B:FC59:B231:9495",
+   "anon": true,
+   "timestamp": "2025-12-28T21:48:13Z",
+   "comment": ""
+  },
+  {
+   "revid": 3976867,
+   "parentid": 3976500,
+   "user": "Spideraxe30",
+   "timestamp": "2025-12-18T01:45:53Z",
+   "comment": ""
+  },
+  {
+   "revid": 3976500,
+   "parentid": 3976304,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-12-16T03:25:34Z",
+   "comment": "Katarina [[V25.24]] changes bump"
+  },
+  {
+   "revid": 3976304,
+   "parentid": 3973645,
+   "user": "TylobicBot",
+   "timestamp": "2025-12-15T17:34:45Z",
+   "comment": "[[V25.24]]"
+  },
+  {
+   "revid": 3973645,
+   "parentid": 3973644,
+   "user": "ZickTron",
+   "timestamp": "2025-12-11T20:12:57Z",
+   "comment": ""
+  },
+  {
+   "revid": 3973644,
+   "parentid": 3973631,
+   "user": "ZickTron",
+   "timestamp": "2025-12-11T20:10:36Z",
+   "comment": "This should do"
+  },
+  {
+   "revid": 3973631,
+   "parentid": 3972802,
+   "user": "Hailfire805",
+   "timestamp": "2025-12-11T17:51:58Z",
+   "comment": "changing \"the\" to \"The\" to standardize titles. Could have unexpected oddities due to using mass replace"
+  },
+  {
+   "revid": 3972802,
+   "parentid": 3972800,
+   "user": "VanishMe",
+   "timestamp": "2025-12-07T11:23:01Z",
+   "comment": ""
+  },
+  {
+   "revid": 3972800,
+   "parentid": 3972798,
+   "user": "VanishMe",
+   "timestamp": "2025-12-07T11:14:19Z",
+   "comment": ""
+  },
+  {
+   "revid": 3972798,
+   "parentid": 3972777,
+   "user": "VanishMe",
+   "timestamp": "2025-12-07T10:40:57Z",
+   "comment": ""
+  },
+  {
+   "revid": 3972777,
+   "parentid": 3972750,
+   "user": "VanishMe",
+   "timestamp": "2025-12-07T10:32:42Z",
+   "comment": ""
+  },
+  {
+   "revid": 3972750,
+   "parentid": 3972344,
+   "user": "VanishMe",
+   "timestamp": "2025-12-07T09:39:28Z",
+   "comment": ""
+  },
+  {
+   "revid": 3972344,
+   "parentid": 3971834,
+   "user": "Rdfiasco",
+   "timestamp": "2025-12-06T06:36:45Z",
+   "comment": "add zaahen changes patch"
+  },
+  {
+   "revid": 3971834,
+   "parentid": 3971833,
+   "user": "Zernomis",
+   "timestamp": "2025-12-04T04:37:16Z",
+   "comment": ""
+  },
+  {
+   "revid": 3971833,
+   "parentid": 3971832,
+   "user": "Zernomis",
+   "timestamp": "2025-12-04T04:35:25Z",
+   "comment": ""
+  },
+  {
+   "revid": 3971832,
+   "parentid": 3971831,
+   "user": "Zernomis",
+   "timestamp": "2025-12-04T04:33:06Z",
+   "comment": ""
+  },
+  {
+   "revid": 3971831,
+   "parentid": 3971830,
+   "user": "Zernomis",
+   "timestamp": "2025-12-04T04:28:58Z",
+   "comment": ""
+  },
+  {
+   "revid": 3971830,
+   "parentid": 3971829,
+   "user": "Zernomis",
+   "timestamp": "2025-12-04T04:26:38Z",
+   "comment": ""
+  },
+  {
+   "revid": 3971829,
+   "parentid": 3971828,
+   "user": "Zernomis",
+   "timestamp": "2025-12-04T04:20:13Z",
+   "comment": ""
+  },
+  {
+   "revid": 3971828,
+   "parentid": 3971346,
+   "user": "Zernomis",
+   "timestamp": "2025-12-04T04:09:21Z",
+   "comment": ""
+  },
+  {
+   "revid": 3971346,
+   "parentid": 3971340,
+   "user": "Tylobic",
+   "timestamp": "2025-12-02T21:34:04Z",
+   "comment": "[[V25.24]]"
+  },
+  {
+   "revid": 3971340,
+   "parentid": 3971304,
+   "user": "Tylobic",
+   "timestamp": "2025-12-02T21:31:14Z",
+   "comment": "[[V25.24]]"
+  },
+  {
+   "revid": 3971304,
+   "parentid": 3970124,
+   "user": "TylobicBot",
+   "timestamp": "2025-12-02T21:14:09Z",
+   "comment": "[[V25.23]]"
+  },
+  {
+   "revid": 3970124,
+   "parentid": 3969557,
+   "user": "Tyranitar12",
+   "timestamp": "2025-11-26T23:42:01Z",
+   "comment": "patch changes updated to 25.23"
+  },
+  {
+   "revid": 3969557,
+   "parentid": 3969104,
+   "user": "BadActor69",
+   "timestamp": "2025-11-25T10:07:22Z",
+   "comment": "fixed"
+  },
+  {
+   "revid": 3969104,
+   "parentid": 3968425,
+   "user": "AnataBakka",
+   "timestamp": "2025-11-23T03:29:16Z",
+   "comment": "\"the way they are presented on pages\""
+  },
+  {
+   "revid": 3968425,
+   "parentid": 3968422,
+   "user": "Rdfiasco",
+   "timestamp": "2025-11-20T00:51:46Z",
+   "comment": "pre-seeding Zaahen external position"
+  },
+  {
+   "revid": 3968422,
+   "parentid": 3968364,
+   "user": "Rdfiasco",
+   "timestamp": "2025-11-20T00:45:21Z",
+   "comment": "fix Zaahen release date"
+  },
+  {
+   "revid": 3968364,
+   "parentid": 3968363,
+   "user": "ZickTron",
+   "timestamp": "2025-11-19T20:43:29Z",
+   "comment": "[[Project:Revert policy|Undid]] revision 3968363 by [[Special:Contributions/172.56.167.88|172.56.167.88]] ([[User talk:172.56.167.88|talk]])"
+  },
+  {
+   "revid": 3968363,
+   "parentid": 3967366,
+   "user": "172.56.167.88",
+   "anon": true,
+   "timestamp": "2025-11-19T20:42:39Z",
+   "comment": ""
+  },
+  {
+   "revid": 3967366,
+   "parentid": 3967364,
+   "user": "Krante1",
+   "timestamp": "2025-11-18T22:20:50Z",
+   "comment": "riot themselves said he only started as a support and they decided against keeping him as one, the pbe code is (most likely) residual from that time"
+  },
+  {
+   "revid": 3967364,
+   "parentid": 3967345,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-11-18T22:06:52Z",
+   "comment": "BTW Zaahen is still tagged as support, in fact the only role he is tagged as currently lol"
+  },
+  {
+   "revid": 3967345,
+   "parentid": 3966979,
+   "user": "Tylobic",
+   "timestamp": "2025-11-18T20:51:22Z",
+   "comment": "[[V25.23]]"
+  },
+  {
+   "revid": 3966979,
+   "parentid": 3966219,
+   "user": "Frostarium",
+   "timestamp": "2025-11-18T03:23:03Z",
+   "comment": "updated stats to actual per 5 seconds rather than per second"
+  },
+  {
+   "revid": 3966219,
+   "parentid": 3966218,
+   "user": "BadActor69",
+   "timestamp": "2025-11-16T17:44:49Z",
+   "comment": "fine let's wait to ask a rioter (somewhere between multi-language support and half life 3)"
+  },
+  {
+   "revid": 3966218,
+   "parentid": 3965272,
+   "user": "BadActor69",
+   "timestamp": "2025-11-16T17:37:58Z",
+   "comment": "I'm sorry but he's VERY OBVIOUSLY a juggernaut (also he isn't listed as a support for client challenges)"
+  },
+  {
+   "revid": 3965272,
+   "parentid": 3965239,
+   "user": "FrostFist",
+   "timestamp": "2025-11-11T23:24:37Z",
+   "comment": ""
+  },
+  {
+   "revid": 3965239,
+   "parentid": 3965046,
+   "user": "TylobicBot",
+   "timestamp": "2025-11-11T19:58:39Z",
+   "comment": "[[V25.22]]"
+  },
+  {
+   "revid": 3965046,
+   "parentid": 3965045,
+   "user": "Dannenheim",
+   "timestamp": "2025-11-11T09:17:05Z",
+   "comment": ""
+  },
+  {
+   "revid": 3965045,
+   "parentid": 3964970,
+   "user": "Rdfiasco",
+   "timestamp": "2025-11-11T08:26:22Z",
+   "comment": "Insert Zaahen's confirmed release date"
+  },
+  {
+   "revid": 3964970,
+   "parentid": 3964895,
+   "user": "FrostFist",
+   "timestamp": "2025-11-11T01:36:31Z",
+   "comment": ""
+  },
+  {
+   "revid": 3964895,
+   "parentid": 3964836,
+   "user": "Krante1",
+   "timestamp": "2025-11-10T23:16:27Z",
+   "comment": ""
+  },
+  {
+   "revid": 3964836,
+   "parentid": 3964803,
+   "user": "Dannenheim",
+   "timestamp": "2025-11-10T21:59:57Z",
+   "comment": ""
+  },
+  {
+   "revid": 3964803,
+   "parentid": 3964784,
+   "user": "Krante1",
+   "timestamp": "2025-11-10T20:40:35Z",
+   "comment": ""
+  },
+  {
+   "revid": 3964784,
+   "parentid": 3964238,
+   "user": "Krante1",
+   "timestamp": "2025-11-10T20:19:54Z",
+   "comment": ""
+  },
+  {
+   "revid": 3964238,
+   "parentid": 3964235,
+   "user": "Krante1",
+   "timestamp": "2025-11-09T14:57:46Z",
+   "comment": "from his reveal video description"
+  },
+  {
+   "revid": 3964235,
+   "parentid": 3964224,
+   "user": "Krante1",
+   "timestamp": "2025-11-09T14:52:40Z",
+   "comment": ""
+  },
+  {
+   "revid": 3964224,
+   "parentid": 3964218,
+   "user": "Krante1",
+   "timestamp": "2025-11-09T14:01:15Z",
+   "comment": ""
+  },
+  {
+   "revid": 3964218,
+   "parentid": 3963295,
+   "user": "Krante1",
+   "timestamp": "2025-11-09T13:47:22Z",
+   "comment": "placeholder"
+  },
+  {
+   "revid": 3963295,
+   "parentid": 3960995,
+   "user": "Tylobic",
+   "timestamp": "2025-11-04T19:41:52Z",
+   "comment": "[[V25.22]]"
+  },
+  {
+   "revid": 3960995,
+   "parentid": 3960994,
+   "user": "ZickTron",
+   "timestamp": "2025-10-25T06:11:59Z",
+   "comment": "[[Project:Revert policy|Undid]] revision 3960994 by [[Special:Contributions/66.189.96.255|66.189.96.255]] ([[User talk:66.189.96.255|talk]])"
+  },
+  {
+   "revid": 3960994,
+   "parentid": 3960619,
+   "user": "66.189.96.255",
+   "anon": true,
+   "timestamp": "2025-10-25T06:07:06Z",
+   "comment": ""
+  },
+  {
+   "revid": 3960619,
+   "parentid": 3960468,
+   "user": "TylobicBot",
+   "timestamp": "2025-10-22T15:57:52Z",
+   "comment": "[[V25.21]]"
+  },
+  {
+   "revid": 3960468,
+   "parentid": 3960444,
+   "user": "Spideraxe30",
+   "timestamp": "2025-10-21T23:30:12Z",
+   "comment": ""
+  },
+  {
+   "revid": 3960444,
+   "parentid": 3959726,
+   "user": "Tylobic",
+   "timestamp": "2025-10-21T20:02:17Z",
+   "comment": "[[V25.21]]"
+  },
+  {
+   "revid": 3959726,
+   "parentid": 3959700,
+   "user": "BadActor69",
+   "timestamp": "2025-10-15T18:29:49Z",
+   "comment": "[[Project:Revert policy|Undid]] revision 3959700 by [[Special:Contributions/ImMasterOfWuJu|ImMasterOfWuJu]] ([[User talk:ImMasterOfWuJu|talk]])"
+  },
+  {
+   "revid": 3959700,
+   "parentid": 3959621,
+   "user": "ImMasterOfWuJu",
+   "timestamp": "2025-10-15T13:56:15Z",
+   "comment": ""
+  },
+  {
+   "revid": 3959621,
+   "parentid": 3959619,
+   "user": "ZickTron",
+   "timestamp": "2025-10-14T20:57:18Z",
+   "comment": "[[Project:Revert policy|Undid]] revision 3959619 by [[Special:Contributions/187.122.62.211|187.122.62.211]] ([[User talk:187.122.62.211|talk]])"
+  },
+  {
+   "revid": 3959619,
+   "parentid": 3959318,
+   "user": "187.122.62.211",
+   "anon": true,
+   "timestamp": "2025-10-14T20:25:44Z",
+   "comment": ""
+  },
+  {
+   "revid": 3959318,
+   "parentid": 3958188,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-10-13T19:58:15Z",
+   "comment": "Morgana is now listed as a midlaner"
+  },
+  {
+   "revid": 3958188,
+   "parentid": 3958118,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-10-07T20:49:07Z",
+   "comment": "[[V25.20]] changes"
+  },
+  {
+   "revid": 3958118,
+   "parentid": 3956927,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-10-07T18:16:48Z",
+   "comment": "[[V25.20]] (SR stat changes only)"
+  },
+  {
+   "revid": 3956927,
+   "parentid": 3956919,
+   "user": "BadActor69",
+   "timestamp": "2025-10-03T09:03:01Z",
+   "comment": "[[Project:Revert policy|Undid]] revision 3956919 it's 55"
+  },
+  {
+   "revid": 3956919,
+   "parentid": 3956835,
+   "user": "2402:800:61B3:1560:3132:55DE:671B:685A",
+   "anon": true,
+   "timestamp": "2025-10-03T06:14:48Z",
+   "comment": ""
+  },
+  {
+   "revid": 3956835,
+   "parentid": 3956751,
+   "user": "TylobicBot",
+   "timestamp": "2025-10-01T16:36:48Z",
+   "comment": "[[V25.19]]"
+  },
+  {
+   "revid": 3956751,
+   "parentid": 3956750,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-10-01T10:33:40Z",
+   "comment": "[[w:Help:Reverting|Reverted]] edits by [[Special:Contributions/92.40.193.106|92.40.193.106]] ([[User talk:92.40.193.106|talk]] | [[Special:Block/92.40.193.106|block]]) to last version by [[User:Linode|Linode]]"
+  },
+  {
+   "revid": 3956750,
+   "parentid": 3956749,
+   "user": "92.40.193.106",
+   "anon": true,
+   "timestamp": "2025-10-01T10:22:01Z",
+   "comment": ""
+  },
+  {
+   "revid": 3956749,
+   "parentid": 3956554,
+   "user": "92.40.193.106",
+   "anon": true,
+   "timestamp": "2025-10-01T10:21:05Z",
+   "comment": ""
+  },
+  {
+   "revid": 3956554,
+   "parentid": 3956486,
+   "user": "Linode",
+   "timestamp": "2025-09-29T20:36:09Z",
+   "comment": "Bump \"Last changed\" of champions changed in 25.19"
+  },
+  {
+   "revid": 3956486,
+   "parentid": 3955340,
+   "user": "BadActor69",
+   "timestamp": "2025-09-28T17:46:15Z",
+   "comment": "remind me to check this again if they ever change pyke's base hp"
+  },
+  {
+   "revid": 3955340,
+   "parentid": 3955136,
+   "user": "Tylobic",
+   "timestamp": "2025-09-23T19:58:04Z",
+   "comment": "[[V25.19]] (ARAM)"
+  },
+  {
+   "revid": 3955136,
+   "parentid": 3953494,
+   "user": "Tylobic",
+   "timestamp": "2025-09-23T19:44:08Z",
+   "comment": "[[V25.19]]"
+  },
+  {
+   "revid": 3953494,
+   "parentid": 3953468,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-09-13T08:34:40Z",
+   "comment": "Taliyah"
+  },
+  {
+   "revid": 3953468,
+   "parentid": 3953386,
+   "user": "TylobicBot",
+   "timestamp": "2025-09-12T17:43:52Z",
+   "comment": "[[V25.18]]"
+  },
+  {
+   "revid": 3953386,
+   "parentid": 3953296,
+   "user": "Spideraxe30",
+   "timestamp": "2025-09-11T23:45:32Z",
+   "comment": ""
+  },
+  {
+   "revid": 3953296,
+   "parentid": 3953222,
+   "user": "Tyranitar12",
+   "timestamp": "2025-09-11T14:03:05Z",
+   "comment": ""
+  },
+  {
+   "revid": 3953222,
+   "parentid": 3953112,
+   "user": "BadActor69",
+   "timestamp": "2025-09-11T10:02:19Z",
+   "comment": "lowkey none of these are growth"
+  },
+  {
+   "revid": 3953112,
+   "parentid": 3952936,
+   "user": "BadActor69",
+   "timestamp": "2025-09-10T21:03:49Z",
+   "comment": "removed kled and jax (these are flat and don't use growth)"
+  },
+  {
+   "revid": 3952936,
+   "parentid": 3952889,
+   "user": "Tyranitar12",
+   "timestamp": "2025-09-10T15:12:24Z",
+   "comment": "patch 25.18 changes"
+  },
+  {
+   "revid": 3952889,
+   "parentid": 3952865,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-09-10T12:02:49Z",
+   "comment": "[[V25.18]] Arena Kled change"
+  },
+  {
+   "revid": 3952865,
+   "parentid": 3952751,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-09-10T08:32:45Z",
+   "comment": "[[Project:Revert policy|Undid]] revision 3952751 by [[Special:Contributions/2804:D51:740F:5E00:F806:A707:E4F2:A553|2804:D51:740F:5E00:F806:A707:E4F2:A553]] ([[User talk:2804:D51:740F:5E00:F806:A707:E4F2:A553|talk]])"
+  },
+  {
+   "revid": 3952751,
+   "parentid": 3952557,
+   "user": "2804:D51:740F:5E00:F806:A707:E4F2:A553",
+   "anon": true,
+   "timestamp": "2025-09-09T22:59:40Z",
+   "comment": ""
+  },
+  {
+   "revid": 3952557,
+   "parentid": 3951617,
+   "user": "Tylobic",
+   "timestamp": "2025-09-09T20:03:46Z",
+   "comment": "[[V25.18]]"
+  },
+  {
+   "revid": 3951617,
+   "parentid": 3951187,
+   "user": "Krante1",
+   "timestamp": "2025-09-06T16:05:30Z",
+   "comment": "as discussed on the discor server, leblanc is an assassin"
+  },
+  {
+   "revid": 3951187,
+   "parentid": 3951185,
+   "user": "Spideraxe30",
+   "timestamp": "2025-09-01T20:10:36Z",
+   "comment": "Leaving values at 1 if no mode specific changes were made"
+  },
+  {
+   "revid": 3951185,
+   "parentid": 3950666,
+   "user": "Gurimarukin",
+   "timestamp": "2025-09-01T19:28:20Z",
+   "comment": "Yunara has no balance changes, fields should not be filled with zeros"
+  },
+  {
+   "revid": 3950666,
+   "parentid": 3950334,
+   "user": "TylobicBot",
+   "timestamp": "2025-08-29T12:51:42Z",
+   "comment": "[[V25.17]]"
+  },
+  {
+   "revid": 3950334,
+   "parentid": 3950117,
+   "user": "Tyranitar12",
+   "timestamp": "2025-08-27T23:26:11Z",
+   "comment": ""
+  },
+  {
+   "revid": 3950117,
+   "parentid": 3949953,
+   "user": "FrostFist",
+   "timestamp": "2025-08-27T13:57:13Z",
+   "comment": ""
+  },
+  {
+   "revid": 3949953,
+   "parentid": 3949867,
+   "user": "FrostFist",
+   "timestamp": "2025-08-27T02:16:55Z",
+   "comment": ""
+  },
+  {
+   "revid": 3949867,
+   "parentid": 3947690,
+   "user": "Tylobic",
+   "timestamp": "2025-08-26T19:32:19Z",
+   "comment": "[[V25.17]]"
+  },
+  {
+   "revid": 3947690,
+   "parentid": 3947321,
+   "user": "TylobicBot",
+   "timestamp": "2025-08-17T08:33:33Z",
+   "comment": "[[V25.16]]"
+  },
+  {
+   "revid": 3947321,
+   "parentid": 3945331,
+   "user": "2A02:2F0D:C13:3B00:9063:6B87:7970:A03A",
+   "anon": true,
+   "timestamp": "2025-08-15T17:56:13Z",
+   "comment": "Changed Bard difficulty from 2 to 3 to match the champion's page from League's client."
+  },
+  {
+   "revid": 3945331,
+   "parentid": 3945321,
+   "user": "Tyranitar12",
+   "timestamp": "2025-08-12T21:21:32Z",
+   "comment": "updating changes tag for 25.16"
+  },
+  {
+   "revid": 3945321,
+   "parentid": 3943768,
+   "user": "Tylobic",
+   "timestamp": "2025-08-12T21:00:24Z",
+   "comment": "[[V25.16]]"
+  },
+  {
+   "revid": 3943768,
+   "parentid": 3943767,
+   "user": "Tyranitar12",
+   "timestamp": "2025-08-10T21:18:12Z",
+   "comment": "[[Project:Revert policy|Undid]] revision 3943767 by [[Special:Contributions/178.208.234.44|178.208.234.44]] ([[User talk:178.208.234.44|talk]])"
+  },
+  {
+   "revid": 3943767,
+   "parentid": 3943103,
+   "user": "178.208.234.44",
+   "anon": true,
+   "timestamp": "2025-08-10T21:16:07Z",
+   "comment": ""
+  },
+  {
+   "revid": 3943103,
+   "parentid": 3942428,
+   "user": "Tyranitar12",
+   "timestamp": "2025-08-08T13:42:15Z",
+   "comment": "fixing Renekton, E is still called Slice and Dice and isn't seperated"
+  },
+  {
+   "revid": 3942428,
+   "parentid": 3942367,
+   "user": "Krenny",
+   "timestamp": "2025-08-07T12:38:16Z",
+   "comment": ""
+  },
+  {
+   "revid": 3942367,
+   "parentid": 3940219,
+   "user": "TylobicBot",
+   "timestamp": "2025-08-06T18:42:46Z",
+   "comment": "[[V25.15]]"
+  },
+  {
+   "revid": 3940219,
+   "parentid": 3940215,
+   "user": "Tyranitar12",
+   "timestamp": "2025-08-01T17:41:14Z",
+   "comment": ""
+  },
+  {
+   "revid": 3940215,
+   "parentid": 3940213,
+   "user": "Tyranitar12",
+   "timestamp": "2025-08-01T17:37:09Z",
+   "comment": ""
+  },
+  {
+   "revid": 3940213,
+   "parentid": 3939793,
+   "user": "Tyranitar12",
+   "timestamp": "2025-08-01T17:03:12Z",
+   "comment": "Awakening is not an ability similar in vein to Rev'd up, for Yuumi's Change of Plan i checked her data and found no trace of such an ability name"
+  },
+  {
+   "revid": 3939793,
+   "parentid": 3939751,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-07-31T07:53:40Z",
+   "comment": "[[V25.15]] Kayle changed to melee again"
+  },
+  {
+   "revid": 3939751,
+   "parentid": 3938927,
+   "user": "Tyranitar12",
+   "timestamp": "2025-07-31T04:56:54Z",
+   "comment": "adding 25.15 changes"
+  },
+  {
+   "revid": 3938927,
+   "parentid": 3938923,
+   "user": "Tylobic",
+   "timestamp": "2025-07-29T22:21:38Z",
+   "comment": "[[V25.15]] ARURF"
+  },
+  {
+   "revid": 3938923,
+   "parentid": 3938922,
+   "user": "Tylobic",
+   "timestamp": "2025-07-29T22:20:02Z",
+   "comment": "[[V25.15]] ARAM"
+  },
+  {
+   "revid": 3938922,
+   "parentid": 3936609,
+   "user": "Tylobic",
+   "timestamp": "2025-07-29T22:19:12Z",
+   "comment": "[[V25.15]]"
+  },
+  {
+   "revid": 3936609,
+   "parentid": 3931938,
+   "user": "BadActor69",
+   "timestamp": "2025-07-25T16:41:42Z",
+   "comment": ""
+  },
+  {
+   "revid": 3931938,
+   "parentid": 3931092,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-07-18T00:27:57Z",
+   "comment": ""
+  },
+  {
+   "revid": 3931092,
+   "parentid": 3930674,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-07-17T07:00:00Z",
+   "comment": ""
+  },
+  {
+   "revid": 3930674,
+   "parentid": 3930609,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-07-16T19:20:39Z",
+   "comment": "[[V25.14]] Arena (just Bel'Veth)"
+  },
+  {
+   "revid": 3930609,
+   "parentid": 3929736,
+   "user": "Krante1",
+   "timestamp": "2025-07-16T18:28:11Z",
+   "comment": "yunara price correction"
+  },
+  {
+   "revid": 3929736,
+   "parentid": 3929364,
+   "user": "TylobicBot",
+   "timestamp": "2025-07-16T08:41:28Z",
+   "comment": "[[V25.14]]"
+  },
+  {
+   "revid": 3929364,
+   "parentid": 3929130,
+   "user": "Dannenheim",
+   "timestamp": "2025-07-16T00:57:51Z",
+   "comment": ""
+  },
+  {
+   "revid": 3929130,
+   "parentid": 3929128,
+   "user": "Tylobic",
+   "timestamp": "2025-07-15T22:04:39Z",
+   "comment": "[[V25.14]]"
+  },
+  {
+   "revid": 3929128,
+   "parentid": 3926915,
+   "user": "Tylobic",
+   "timestamp": "2025-07-15T22:00:04Z",
+   "comment": "[[V25.14]]"
+  },
+  {
+   "revid": 3926915,
+   "parentid": 3926913,
+   "user": "Spideraxe30",
+   "timestamp": "2025-07-13T10:51:34Z",
+   "comment": "It isn't"
+  },
+  {
+   "revid": 3926913,
+   "parentid": 3926024,
+   "user": "2601:582:C500:1280:AD40:98E8:49F1:C0FA",
+   "anon": true,
+   "timestamp": "2025-07-13T07:50:51Z",
+   "comment": "Gnar has 550 base hp, the same as other low hp champs at level 1, such as anivia and taliyah."
+  },
+  {
+   "revid": 3926024,
+   "parentid": 3925431,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-07-10T15:11:20Z",
+   "comment": "Some role tag swaps from 25.14 PBE: Jayce, Master Yi, Morgana. Yes, it is officially over for Morgana enjoyers."
+  },
+  {
+   "revid": 3925431,
+   "parentid": 3925425,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-07-08T20:22:59Z",
+   "comment": "Is still used, no reason to change this but not e.g. yone // [[Project:Revert policy|Undid]] revision 3925425 by [[Special:Contributions/Tyranitar12|Tyranitar12]] ([[User talk:Tyranitar12|talk]])"
+  },
+  {
+   "revid": 3925425,
+   "parentid": 3925064,
+   "user": "Tyranitar12",
+   "timestamp": "2025-07-08T19:59:11Z",
+   "comment": "Blood Well was part of Aatrox's old R description, doesn't seem like he uses that anymore"
+  },
+  {
+   "revid": 3925064,
+   "parentid": 3924969,
+   "user": "BadActor69",
+   "timestamp": "2025-07-08T09:59:37Z",
+   "comment": "kled 2"
+  },
+  {
+   "revid": 3924969,
+   "parentid": 3923330,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-07-07T20:23:57Z",
+   "comment": "7 July 2025 PBE changes to Yunara"
+  },
+  {
+   "revid": 3923330,
+   "parentid": 3923163,
+   "user": "Terrinice",
+   "timestamp": "2025-07-05T08:44:15Z",
+   "comment": "Other undocumented difficulty changes from [[V25.13]]"
+  },
+  {
+   "revid": 3923163,
+   "parentid": 3923162,
+   "user": "Krante1",
+   "timestamp": "2025-07-04T22:20:46Z",
+   "comment": "mini gnar gains bonus range per level [[Project:Revert policy|Undid]] revision 3923162 by [[Special:Contributions/2601:47:100:BF76:CD5B:26C0:DBFB:8058|2601:47:100:BF76:CD5B:26C0:DBFB:8058]] ([[User talk:2601:47:100:BF76:CD5B:26C0:DBFB:8058|talk]])"
+  },
+  {
+   "revid": 3923162,
+   "parentid": 3923024,
+   "user": "2601:47:100:BF76:CD5B:26C0:DBFB:8058",
+   "anon": true,
+   "timestamp": "2025-07-04T22:19:41Z",
+   "comment": "The original range was equal to mega gnar's range, mini gnar's range is 400"
+  },
+  {
+   "revid": 3923024,
+   "parentid": 3923019,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-07-03T18:14:37Z",
+   "comment": ""
+  },
+  {
+   "revid": 3923019,
+   "parentid": 3923012,
+   "user": "Tyranitar12",
+   "timestamp": "2025-07-03T18:10:57Z",
+   "comment": "added some 2nd icons (not as abilities)"
+  },
+  {
+   "revid": 3923012,
+   "parentid": 3922843,
+   "user": "Terrinice",
+   "timestamp": "2025-07-03T17:17:44Z",
+   "comment": "[[V25.13]]: Aurelion Sol's difficulty decreased from 3 to 2. Undocumented?"
+  },
+  {
+   "revid": 3922843,
+   "parentid": 3922095,
+   "user": "Tyranitar12",
+   "timestamp": "2025-07-02T21:12:24Z",
+   "comment": "Poppy's Steadfast Presence is not an ability"
+  }
+ ],
+ "ARAM: Mayhem": [
+  {
+   "revid": 4099390,
+   "parentid": 4096362,
+   "user": "FrostFist",
+   "timestamp": "2026-12-05T01:52:00Z",
+   "comment": ""
+  },
+  {
+   "revid": 4096362,
+   "parentid": 4096361,
+   "user": "FrostFist",
+   "timestamp": "2026-11-22T07:13:19Z",
+   "comment": ""
+  },
+  {
+   "revid": 4096361,
+   "parentid": 4096322,
+   "user": "FrostFist",
+   "timestamp": "2026-11-22T07:12:01Z",
+   "comment": ""
+  },
+  {
+   "revid": 4096322,
+   "parentid": 4095896,
+   "user": "FrostFist",
+   "timestamp": "2026-11-21T17:04:39Z",
+   "comment": ""
+  },
+  {
+   "revid": 4095896,
+   "parentid": 4095814,
+   "user": "Martin ormazabal",
+   "timestamp": "2026-11-19T14:27:26Z",
+   "comment": "/* Trivia */"
+  },
+  {
+   "revid": 4095814,
+   "parentid": 4095811,
+   "user": "FrostFist",
+   "timestamp": "2026-11-19T09:48:00Z",
+   "comment": ""
+  },
+  {
+   "revid": 4095811,
+   "parentid": 4095804,
+   "user": "FrostFist",
+   "timestamp": "2026-11-19T09:07:40Z",
+   "comment": "Got to play a game with Bit Rush, elaborating on how it works"
+  },
+  {
+   "revid": 4095804,
+   "parentid": 4095801,
+   "user": "FrostFist",
+   "timestamp": "2026-11-19T07:20:00Z",
+   "comment": ""
+  },
+  {
+   "revid": 4095801,
+   "parentid": 4095798,
+   "user": "FrostFist",
+   "timestamp": "2026-11-19T05:43:25Z",
+   "comment": ""
+  },
+  {
+   "revid": 4095798,
+   "parentid": 4095795,
+   "user": "FrostFist",
+   "timestamp": "2026-11-19T05:26:27Z",
+   "comment": ""
+  },
+  {
+   "revid": 4095795,
+   "parentid": 4095791,
+   "user": "FrostFist",
+   "timestamp": "2026-11-19T05:08:24Z",
+   "comment": ""
+  },
+  {
+   "revid": 4095791,
+   "parentid": 4095457,
+   "user": "FrostFist",
+   "timestamp": "2026-11-19T03:53:43Z",
+   "comment": ""
+  },
+  {
+   "revid": 4095457,
+   "parentid": 4095309,
+   "user": "~2026-WarpHandConqueror6457",
+   "temp": true,
+   "timestamp": "2026-11-18T07:08:08Z",
+   "comment": "/* Trivia */"
+  },
+  {
+   "revid": 4095309,
+   "parentid": 4095294,
+   "user": "FrostFist",
+   "timestamp": "2026-11-18T01:31:02Z",
+   "comment": "New headliners added"
+  },
+  {
+   "revid": 4095294,
+   "parentid": 4095288,
+   "user": "FrostFist",
+   "timestamp": "2026-11-18T00:47:49Z",
+   "comment": ""
+  },
+  {
+   "revid": 4095288,
+   "parentid": 4095284,
+   "user": "FrostFist",
+   "timestamp": "2026-11-18T00:37:57Z",
+   "comment": "[[V26.23]] turret changes"
+  },
+  {
+   "revid": 4095284,
+   "parentid": 4094560,
+   "user": "FrostFist",
+   "timestamp": "2026-11-17T23:37:54Z",
+   "comment": "[[V26.23]]"
+  },
+  {
+   "revid": 4094560,
+   "parentid": 4094422,
+   "user": "Terrinice",
+   "timestamp": "2026-11-16T17:00:33Z",
+   "comment": ""
+  },
+  {
+   "revid": 4094422,
+   "parentid": 4093915,
+   "user": "FrostFist",
+   "timestamp": "2026-11-16T06:44:58Z",
+   "comment": "/* Headliners */"
+  },
+  {
+   "revid": 4093915,
+   "parentid": 4093913,
+   "user": "Martin ormazabal",
+   "timestamp": "2026-11-14T01:30:04Z",
+   "comment": "/* Trivia */"
+  },
+  {
+   "revid": 4093913,
+   "parentid": 4093892,
+   "user": "Martin ormazabal",
+   "timestamp": "2026-11-14T00:54:29Z",
+   "comment": "/* Headliners */"
+  },
+  {
+   "revid": 4093892,
+   "parentid": 4093878,
+   "user": "Martin ormazabal",
+   "timestamp": "2026-11-13T23:38:23Z",
+   "comment": "/* Headliners */"
+  },
+  {
+   "revid": 4093878,
+   "parentid": 4093862,
+   "user": "Martin ormazabal",
+   "timestamp": "2026-11-13T22:41:39Z",
+   "comment": "/* Headliners */"
+  },
+  {
+   "revid": 4093862,
+   "parentid": 4093849,
+   "user": "Martin ormazabal",
+   "timestamp": "2026-11-13T21:58:39Z",
+   "comment": "/* Headliners */"
+  },
+  {
+   "revid": 4093849,
+   "parentid": 4093848,
+   "user": "Martin ormazabal",
+   "timestamp": "2026-11-13T21:51:24Z",
+   "comment": "/* Headliners */"
+  },
+  {
+   "revid": 4093848,
+   "parentid": 4093833,
+   "user": "Martin ormazabal",
+   "timestamp": "2026-11-13T21:44:36Z",
+   "comment": "/* Headliners */"
+  },
+  {
+   "revid": 4093833,
+   "parentid": 4093832,
+   "user": "Martin ormazabal",
+   "timestamp": "2026-11-13T21:37:12Z",
+   "comment": "/* Headliners */"
+  },
+  {
+   "revid": 4093832,
+   "parentid": 4093828,
+   "user": "Martin ormazabal",
+   "timestamp": "2026-11-13T21:36:52Z",
+   "comment": "/* Headliners */"
+  },
+  {
+   "revid": 4093828,
+   "parentid": 4093799,
+   "user": "Martin ormazabal",
+   "timestamp": "2026-11-13T20:54:12Z",
+   "comment": "/* Headliners */"
+  },
+  {
+   "revid": 4093799,
+   "parentid": 4093798,
+   "user": "Martin ormazabal",
+   "timestamp": "2026-11-13T15:19:18Z",
+   "comment": "/* Headliners */"
+  },
+  {
+   "revid": 4093798,
+   "parentid": 4093690,
+   "user": "Martin ormazabal",
+   "timestamp": "2026-11-13T15:17:48Z",
+   "comment": "/* Headliners */"
+  },
+  {
+   "revid": 4093690,
+   "parentid": 4093646,
+   "user": "Martin ormazabal",
+   "timestamp": "2026-11-13T12:59:25Z",
+   "comment": "/* Headliners */"
+  },
+  {
+   "revid": 4093646,
+   "parentid": 4093644,
+   "user": "Martin ormazabal",
+   "timestamp": "2026-11-13T12:08:22Z",
+   "comment": "/* Headliners */"
+  },
+  {
+   "revid": 4093644,
+   "parentid": 4093642,
+   "user": "Martin ormazabal",
+   "timestamp": "2026-11-13T11:57:32Z",
+   "comment": "/* Headliners */"
+  },
+  {
+   "revid": 4093642,
+   "parentid": 4093423,
+   "user": "Martin ormazabal",
+   "timestamp": "2026-11-13T11:44:40Z",
+   "comment": "/* Headliners */"
+  },
+  {
+   "revid": 4093423,
+   "parentid": 4093343,
+   "user": "Martin ormazabal",
+   "timestamp": "2026-11-12T22:38:31Z",
+   "comment": "/* Headliners */"
+  },
+  {
+   "revid": 4093343,
+   "parentid": 4093280,
+   "user": "FrostFist",
+   "timestamp": "2026-11-11T08:48:53Z",
+   "comment": ""
+  },
+  {
+   "revid": 4093280,
+   "parentid": 4093275,
+   "user": "Martin ormazabal",
+   "timestamp": "2026-11-09T23:56:58Z",
+   "comment": "/* Trivia */"
+  },
+  {
+   "revid": 4093275,
+   "parentid": 4093218,
+   "user": "Ninjini123",
+   "timestamp": "2026-11-09T22:27:33Z",
+   "comment": ""
+  },
+  {
+   "revid": 4093218,
+   "parentid": 4093210,
+   "user": "Martin ormazabal",
+   "timestamp": "2026-11-09T14:25:29Z",
+   "comment": "/* Headliners */"
+  },
+  {
+   "revid": 4093210,
+   "parentid": 4093040,
+   "user": "Martin ormazabal",
+   "timestamp": "2026-11-09T01:50:47Z",
+   "comment": "/* Trivia */"
+  },
+  {
+   "revid": 4093040,
+   "parentid": 4093039,
+   "user": "FrostFist",
+   "timestamp": "2026-11-07T06:22:43Z",
+   "comment": ""
+  },
+  {
+   "revid": 4093039,
+   "parentid": 4093037,
+   "user": "FrostFist",
+   "timestamp": "2026-11-07T06:10:03Z",
+   "comment": ""
+  },
+  {
+   "revid": 4093037,
+   "parentid": 4093035,
+   "user": "FrostFist",
+   "timestamp": "2026-11-07T06:07:27Z",
+   "comment": ""
+  },
+  {
+   "revid": 4093035,
+   "parentid": 4093019,
+   "user": "FrostFist",
+   "timestamp": "2026-11-07T06:05:13Z",
+   "comment": ""
+  },
+  {
+   "revid": 4093019,
+   "parentid": 4093017,
+   "user": "Albol288",
+   "timestamp": "2026-11-07T02:45:16Z",
+   "comment": ""
+  },
+  {
+   "revid": 4093017,
+   "parentid": 4093014,
+   "user": "FrostFist",
+   "timestamp": "2026-11-07T02:38:53Z",
+   "comment": "New missions for Worlds band added in [[V26.22]]"
+  },
+  {
+   "revid": 4093014,
+   "parentid": 4092974,
+   "user": "FrostFist",
+   "timestamp": "2026-11-07T02:28:08Z",
+   "comment": "New Headliner added in [[V26.22]]"
+  },
+  {
+   "revid": 4092974,
+   "parentid": 4092972,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2026-11-06T19:59:57Z",
+   "comment": ""
+  },
+  {
+   "revid": 4092972,
+   "parentid": 4092919,
+   "user": "Martin ormazabal",
+   "timestamp": "2026-11-06T19:51:20Z",
+   "comment": ""
+  },
+  {
+   "revid": 4092919,
+   "parentid": 4092918,
+   "user": "FrostFist",
+   "timestamp": "2026-11-06T10:04:02Z",
+   "comment": ""
+  },
+  {
+   "revid": 4092918,
+   "parentid": 4092610,
+   "user": "FrostFist",
+   "timestamp": "2026-11-06T09:58:27Z",
+   "comment": "[[V26.22]] KDA headliner updated with new Firestarter assets"
+  },
+  {
+   "revid": 4092610,
+   "parentid": 4092558,
+   "user": "FrostFist",
+   "timestamp": "2026-11-04T05:49:09Z",
+   "comment": ""
+  },
+  {
+   "revid": 4092558,
+   "parentid": 4091807,
+   "user": "FrostFist",
+   "timestamp": "2026-11-04T03:16:35Z",
+   "comment": "[[V26.22]]"
+  },
+  {
+   "revid": 4091807,
+   "parentid": 4091767,
+   "user": "FrostFist",
+   "timestamp": "2026-11-01T17:12:18Z",
+   "comment": "Added set 3 progression stuff"
+  },
+  {
+   "revid": 4091767,
+   "parentid": 4091735,
+   "user": "FrostFist",
+   "timestamp": "2026-11-01T13:29:21Z",
+   "comment": ""
+  },
+  {
+   "revid": 4091735,
+   "parentid": 4091734,
+   "user": "FrostFist",
+   "timestamp": "2026-11-01T09:33:07Z",
+   "comment": ""
+  },
+  {
+   "revid": 4091734,
+   "parentid": 4091731,
+   "user": "FrostFist",
+   "timestamp": "2026-11-01T09:32:30Z",
+   "comment": ""
+  },
+  {
+   "revid": 4091731,
+   "parentid": 4091705,
+   "user": "FrostFist",
+   "timestamp": "2026-11-01T08:49:36Z",
+   "comment": ""
+  },
+  {
+   "revid": 4091705,
+   "parentid": 4091689,
+   "user": "Martin ormazabal",
+   "timestamp": "2026-11-01T00:33:47Z",
+   "comment": "/* Media */"
+  },
+  {
+   "revid": 4091689,
+   "parentid": 4091688,
+   "user": "Tyranitar12",
+   "timestamp": "2026-10-31T14:50:21Z",
+   "comment": "/* Headliners */"
+  },
+  {
+   "revid": 4091688,
+   "parentid": 4091674,
+   "user": "Tyranitar12",
+   "timestamp": "2026-10-31T14:35:16Z",
+   "comment": "/* Headliners */"
+  },
+  {
+   "revid": 4091674,
+   "parentid": 4091673,
+   "user": "FrostFist",
+   "timestamp": "2026-10-31T09:26:26Z",
+   "comment": ""
+  },
+  {
+   "revid": 4091673,
+   "parentid": 4091312,
+   "user": "FrostFist",
+   "timestamp": "2026-10-31T09:23:11Z",
+   "comment": ""
+  },
+  {
+   "revid": 4091312,
+   "parentid": 4091310,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2026-10-29T15:09:23Z",
+   "comment": ""
+  },
+  {
+   "revid": 4091310,
+   "parentid": 4090974,
+   "user": "Tyranitar12",
+   "timestamp": "2026-10-29T14:28:10Z",
+   "comment": "/* Headliners */"
+  },
+  {
+   "revid": 4090974,
+   "parentid": 4090972,
+   "user": "Tyranitar12",
+   "timestamp": "2026-10-28T00:14:44Z",
+   "comment": "[[Project:Revert policy|Undid]] revision 4090972 by [[Special:Contributions/~2026-TeemoGraspAftershock6249|~2026-TeemoGraspAftershock6249]] ([[User talk:~2026-TeemoGraspAftershock6249|talk]])"
+  },
+  {
+   "revid": 4090972,
+   "parentid": 4090971,
+   "user": "~2026-TeemoGraspAftershock6249",
+   "temp": true,
+   "timestamp": "2026-10-28T00:08:05Z",
+   "comment": "Replaced content with \"[[Category:League of Legends game modes]]\""
+  },
+  {
+   "revid": 4090971,
+   "parentid": 4090970,
+   "user": "Tyranitar12",
+   "timestamp": "2026-10-28T00:03:01Z",
+   "comment": "[[Project:Revert policy|Undid]] revision 4090970 by [[Special:Contributions/~2026-JayceMarkTranscendence6247|~2026-JayceMarkTranscendence6247]] ([[User talk:~2026-JayceMarkTranscendence6247|talk]])"
+  },
+  {
+   "revid": 4090970,
+   "parentid": 4090014,
+   "user": "~2026-JayceMarkTranscendence6247",
+   "temp": true,
+   "timestamp": "2026-10-28T00:01:53Z",
+   "comment": "/* Headliners */ 31"
+  },
+  {
+   "revid": 4090014,
+   "parentid": 4089816,
+   "user": "Martin ormazabal",
+   "timestamp": "2026-10-24T20:20:19Z",
+   "comment": "/* Media */"
+  },
+  {
+   "revid": 4089816,
+   "parentid": 4089815,
+   "user": "FrostFist",
+   "timestamp": "2026-10-24T11:08:26Z",
+   "comment": ""
+  },
+  {
+   "revid": 4089815,
+   "parentid": 4089814,
+   "user": "FrostFist",
+   "timestamp": "2026-10-24T11:02:24Z",
+   "comment": ""
+  },
+  {
+   "revid": 4089814,
+   "parentid": 4089799,
+   "user": "FrostFist",
+   "timestamp": "2026-10-24T11:01:32Z",
+   "comment": ""
+  },
+  {
+   "revid": 4089799,
+   "parentid": 4089796,
+   "user": "FrostFist",
+   "timestamp": "2026-10-24T06:59:33Z",
+   "comment": ""
+  },
+  {
+   "revid": 4089796,
+   "parentid": 4089793,
+   "user": "FrostFist",
+   "timestamp": "2026-10-24T06:34:09Z",
+   "comment": ""
+  },
+  {
+   "revid": 4089793,
+   "parentid": 4089792,
+   "user": "FrostFist",
+   "timestamp": "2026-10-24T05:33:58Z",
+   "comment": ""
+  },
+  {
+   "revid": 4089792,
+   "parentid": 4089790,
+   "user": "FrostFist",
+   "timestamp": "2026-10-24T05:28:20Z",
+   "comment": "Golden Rerolls removed, replaced by Hacked Rerolls from Command Line headliner"
+  },
+  {
+   "revid": 4089790,
+   "parentid": 4089788,
+   "user": "FrostFist",
+   "timestamp": "2026-10-24T05:12:33Z",
+   "comment": ""
+  },
+  {
+   "revid": 4089788,
+   "parentid": 4089786,
+   "user": "FrostFist",
+   "timestamp": "2026-10-24T05:06:43Z",
+   "comment": ""
+  },
+  {
+   "revid": 4089786,
+   "parentid": 4089676,
+   "user": "FrostFist",
+   "timestamp": "2026-10-24T04:56:21Z",
+   "comment": "Added Headliner (guest of honor) stuff"
+  },
+  {
+   "revid": 4089676,
+   "parentid": 4089263,
+   "user": "FrostFist",
+   "timestamp": "2026-10-23T23:06:26Z",
+   "comment": "Set 2 track moved to [[ARAM: Mayhem/Old content]]. Will add set 3 progression stuff soon"
+  },
+  {
+   "revid": 4089263,
+   "parentid": 4088958,
+   "user": "FrostFist",
+   "timestamp": "2026-10-23T02:33:49Z",
+   "comment": ""
+  },
+  {
+   "revid": 4088958,
+   "parentid": 4086225,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2026-10-22T09:05:03Z",
+   "comment": "New For the Win challenge for ARAM Mayhem"
+  },
+  {
+   "revid": 4086225,
+   "parentid": 4078384,
+   "user": "FrostFist",
+   "timestamp": "2026-10-18T08:34:24Z",
+   "comment": "Added missing Protoplasm Harness CD change"
+  },
+  {
+   "revid": 4078384,
+   "parentid": 4078383,
+   "user": "FrostFist",
+   "timestamp": "2026-10-07T01:20:16Z",
+   "comment": ""
+  },
+  {
+   "revid": 4078383,
+   "parentid": 4068653,
+   "user": "FrostFist",
+   "timestamp": "2026-10-07T01:16:33Z",
+   "comment": "[[V26.20]] champ adjustments"
+  },
+  {
+   "revid": 4068653,
+   "parentid": 4064208,
+   "user": "FrostFist",
+   "timestamp": "2026-09-28T11:24:38Z",
+   "comment": ""
+  },
+  {
+   "revid": 4064208,
+   "parentid": 4064207,
+   "user": "Tylobic",
+   "timestamp": "2026-09-19T16:14:29Z",
+   "comment": ""
+  },
+  {
+   "revid": 4064207,
+   "parentid": 4059280,
+   "user": "~2026-DravenKennenAlistar5966",
+   "temp": true,
+   "timestamp": "2026-09-19T16:13:59Z",
+   "comment": "Charity"
+  },
+  {
+   "revid": 4059280,
+   "parentid": 4057394,
+   "user": "FrostFist",
+   "timestamp": "2026-09-07T11:44:31Z",
+   "comment": "/* List of mode overrides */"
+  },
+  {
+   "revid": 4057394,
+   "parentid": 4052128,
+   "user": "FrostFist",
+   "timestamp": "2026-08-27T01:00:51Z",
+   "comment": ""
+  },
+  {
+   "revid": 4052128,
+   "parentid": 4051662,
+   "user": "Martin ormazabal",
+   "timestamp": "2026-08-15T14:47:48Z",
+   "comment": "/* Media */"
+  },
+  {
+   "revid": 4051662,
+   "parentid": 4051661,
+   "user": "FrostFist",
+   "timestamp": "2026-08-13T10:00:23Z",
+   "comment": ""
+  },
+  {
+   "revid": 4051661,
+   "parentid": 4051331,
+   "user": "FrostFist",
+   "timestamp": "2026-08-13T10:00:01Z",
+   "comment": "Clarity re enabled in [[V26.16]]"
+  },
+  {
+   "revid": 4051331,
+   "parentid": 4047655,
+   "user": "FrostFist",
+   "timestamp": "2026-08-12T11:18:12Z",
+   "comment": "[[V26.16]]"
+  },
+  {
+   "revid": 4047655,
+   "parentid": 4046866,
+   "user": "FrostFist",
+   "timestamp": "2026-07-30T08:46:13Z",
+   "comment": ""
+  },
+  {
+   "revid": 4046866,
+   "parentid": 4046849,
+   "user": "FrostFist",
+   "timestamp": "2026-07-28T22:47:43Z",
+   "comment": ""
+  },
+  {
+   "revid": 4046849,
+   "parentid": 4040645,
+   "user": "FrostFist",
+   "timestamp": "2026-07-28T22:19:42Z",
+   "comment": "[[V26.15]]"
+  },
+  {
+   "revid": 4040645,
+   "parentid": 4039475,
+   "user": "~2026-StealthPiltoverAbsolute5317",
+   "temp": true,
+   "timestamp": "2026-07-06T19:17:00Z",
+   "comment": "/* Mayhem Progression Track */"
+  },
+  {
+   "revid": 4039475,
+   "parentid": 4037210,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2026-07-04T11:18:50Z",
+   "comment": ""
+  },
+  {
+   "revid": 4037210,
+   "parentid": 4037208,
+   "user": "FrostFist",
+   "timestamp": "2026-06-28T11:45:02Z",
+   "comment": ""
+  },
+  {
+   "revid": 4037208,
+   "parentid": 4034374,
+   "user": "FrostFist",
+   "timestamp": "2026-06-28T11:43:24Z",
+   "comment": ""
+  },
+  {
+   "revid": 4034374,
+   "parentid": 4034372,
+   "user": "FrostFist",
+   "timestamp": "2026-06-22T15:27:42Z",
+   "comment": ""
+  },
+  {
+   "revid": 4034372,
+   "parentid": 4034371,
+   "user": "FrostFist",
+   "timestamp": "2026-06-22T15:26:06Z",
+   "comment": ""
+  },
+  {
+   "revid": 4034371,
+   "parentid": 4034370,
+   "user": "FrostFist",
+   "timestamp": "2026-06-22T15:23:06Z",
+   "comment": ""
+  },
+  {
+   "revid": 4034370,
+   "parentid": 4034369,
+   "user": "FrostFist",
+   "timestamp": "2026-06-22T15:22:21Z",
+   "comment": ""
+  },
+  {
+   "revid": 4034369,
+   "parentid": 4034296,
+   "user": "FrostFist",
+   "timestamp": "2026-06-22T15:22:13Z",
+   "comment": "Added set 2 progression track"
+  },
+  {
+   "revid": 4034296,
+   "parentid": 4030612,
+   "user": "FrostFist",
+   "timestamp": "2026-06-22T13:55:15Z",
+   "comment": "[[V26.12]], will add set 2 progression track in a bit"
+  },
+  {
+   "revid": 4030612,
+   "parentid": 4030611,
+   "user": "BadActor69",
+   "timestamp": "2026-06-16T23:42:20Z",
+   "comment": "/* List of mode overrides */"
+  },
+  {
+   "revid": 4030611,
+   "parentid": 4027132,
+   "user": "BadActor69",
+   "timestamp": "2026-06-16T23:41:15Z",
+   "comment": "/* List of mode overrides */ 25.24 hotfix, need 2 confirm brand change"
+  },
+  {
+   "revid": 4027132,
+   "parentid": 4026673,
+   "user": "FrostFist",
+   "timestamp": "2026-06-11T03:22:57Z",
+   "comment": ""
+  },
+  {
+   "revid": 4026673,
+   "parentid": 4026672,
+   "user": "FrostFist",
+   "timestamp": "2026-06-10T07:41:27Z",
+   "comment": ""
+  },
+  {
+   "revid": 4026672,
+   "parentid": 4026625,
+   "user": "FrostFist",
+   "timestamp": "2026-06-10T07:41:09Z",
+   "comment": ""
+  },
+  {
+   "revid": 4026625,
+   "parentid": 4023195,
+   "user": "FrostFist",
+   "timestamp": "2026-06-10T05:15:19Z",
+   "comment": "Moving to subpage, lots of content removed in [[V26.12]] mayhem update"
+  },
+  {
+   "revid": 4023195,
+   "parentid": 4023194,
+   "user": "FrostFist",
+   "timestamp": "2026-05-28T03:57:36Z",
+   "comment": ""
+  },
+  {
+   "revid": 4023194,
+   "parentid": 4023193,
+   "user": "FrostFist",
+   "timestamp": "2026-05-28T03:55:21Z",
+   "comment": ""
+  },
+  {
+   "revid": 4023193,
+   "parentid": 4014330,
+   "user": "FrostFist",
+   "timestamp": "2026-05-28T03:52:56Z",
+   "comment": "[[V26.11]]"
+  },
+  {
+   "revid": 4014330,
+   "parentid": 4014329,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2026-05-01T02:14:23Z",
+   "comment": ""
+  },
+  {
+   "revid": 4014329,
+   "parentid": 4013330,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2026-05-01T02:13:49Z",
+   "comment": "Updated file names to mayhem only, changed \"receive (account content)\" to \"unlock\" as that is the proper term, and changed \"summoner icon\" to \"profile icon\" (summoner is retired for many years now)"
+  },
+  {
+   "revid": 4013330,
+   "parentid": 4013329,
+   "user": "FrostFist",
+   "timestamp": "2026-04-29T03:53:10Z",
+   "comment": ""
+  },
+  {
+   "revid": 4013329,
+   "parentid": 4013328,
+   "user": "FrostFist",
+   "timestamp": "2026-04-29T03:52:49Z",
+   "comment": ""
+  },
+  {
+   "revid": 4013328,
+   "parentid": 4008690,
+   "user": "FrostFist",
+   "timestamp": "2026-04-29T03:50:50Z",
+   "comment": "[[V26.09]]"
+  },
+  {
+   "revid": 4008690,
+   "parentid": 4008688,
+   "user": "FrostFist",
+   "timestamp": "2026-04-15T02:37:13Z",
+   "comment": "These overrides are already in ARAM"
+  },
+  {
+   "revid": 4008688,
+   "parentid": 4008687,
+   "user": "FrostFist",
+   "timestamp": "2026-04-15T02:31:18Z",
+   "comment": ""
+  },
+  {
+   "revid": 4008687,
+   "parentid": 4008266,
+   "user": "FrostFist",
+   "timestamp": "2026-04-15T02:27:19Z",
+   "comment": "[[V26.08]]"
+  },
+  {
+   "revid": 4008266,
+   "parentid": 4008168,
+   "user": "FrostFist",
+   "timestamp": "2026-04-14T18:14:41Z",
+   "comment": ""
+  },
+  {
+   "revid": 4008168,
+   "parentid": 4005212,
+   "user": "FrostFist",
+   "timestamp": "2026-04-13T21:38:17Z",
+   "comment": ""
+  },
+  {
+   "revid": 4005212,
+   "parentid": 4004947,
+   "user": "FrostFist",
+   "timestamp": "2026-04-04T02:49:01Z",
+   "comment": "Lethal Tempo in Arena and Mayhem uses the pre-[[V14.19]] version that gave bonus attack range and an increased attack speed cap"
+  },
+  {
+   "revid": 4004947,
+   "parentid": 4003507,
+   "user": "FrostFist",
+   "timestamp": "2026-04-02T22:10:09Z",
+   "comment": ""
+  },
+  {
+   "revid": 4003507,
+   "parentid": 4003506,
+   "user": "FrostFist",
+   "timestamp": "2026-03-30T01:12:05Z",
+   "comment": ""
+  },
+  {
+   "revid": 4003506,
+   "parentid": 4003172,
+   "user": "FrostFist",
+   "timestamp": "2026-03-30T01:11:54Z",
+   "comment": ""
+  },
+  {
+   "revid": 4003172,
+   "parentid": 4002971,
+   "user": "FrostFist",
+   "timestamp": "2026-03-28T20:02:49Z",
+   "comment": "Aftershock/Glacial CDs are both 15 seconds in Mayhem. I looked at this myself in a replay, stop changing it dude"
+  },
+  {
+   "revid": 4002971,
+   "parentid": 4002038,
+   "user": "ElitistBody841",
+   "timestamp": "2026-03-28T10:26:27Z",
+   "comment": ""
+  },
+  {
+   "revid": 4002038,
+   "parentid": 4000995,
+   "user": "ElitistBody841",
+   "timestamp": "2026-03-23T07:32:33Z",
+   "comment": "Tested myself, annoyed Demon's Dance does not have any extra ARAM values, but whatever."
+  },
+  {
+   "revid": 4000995,
+   "parentid": 4000972,
+   "user": "ElitistBody841",
+   "timestamp": "2026-03-19T03:57:16Z",
+   "comment": "If you check 26.05, Impassable's After Shock and Glacial Augment cd are 20s"
+  },
+  {
+   "revid": 4000972,
+   "parentid": 4000402,
+   "user": "FrostFist",
+   "timestamp": "2026-03-19T02:56:38Z",
+   "comment": "[[V26.06]]"
+  },
+  {
+   "revid": 4000402,
+   "parentid": 4000379,
+   "user": "FrostFist",
+   "timestamp": "2026-03-18T03:16:27Z",
+   "comment": ""
+  },
+  {
+   "revid": 4000379,
+   "parentid": 4000375,
+   "user": "FrostFist",
+   "timestamp": "2026-03-18T01:30:10Z",
+   "comment": ""
+  },
+  {
+   "revid": 4000375,
+   "parentid": 3999063,
+   "user": "FrostFist",
+   "timestamp": "2026-03-18T01:25:13Z",
+   "comment": ""
+  },
+  {
+   "revid": 3999063,
+   "parentid": 3998957,
+   "user": "ElitistBody841",
+   "timestamp": "2026-03-13T05:11:02Z",
+   "comment": "Not sure where to put this since you don't need Feel the Burn to see the effect, you can take ignite itself! However, it won't increase the effect of Chili Oil or anything..."
+  },
+  {
+   "revid": 3998957,
+   "parentid": 3998829,
+   "user": "FrostFist",
+   "timestamp": "2026-03-12T11:14:15Z",
+   "comment": ""
+  },
+  {
+   "revid": 3998829,
+   "parentid": 3997702,
+   "user": "ElitistBody841",
+   "timestamp": "2026-03-11T21:09:11Z",
+   "comment": "26.05 impassable changes"
+  },
+  {
+   "revid": 3997702,
+   "parentid": 3997695,
+   "user": "FrostFist",
+   "timestamp": "2026-03-09T11:05:11Z",
+   "comment": ""
+  },
+  {
+   "revid": 3997695,
+   "parentid": 3996684,
+   "user": "FrostFist",
+   "timestamp": "2026-03-09T10:36:17Z",
+   "comment": ""
+  },
+  {
+   "revid": 3996684,
+   "parentid": 3996682,
+   "user": "FrostFist",
+   "timestamp": "2026-03-05T10:58:19Z",
+   "comment": ""
+  },
+  {
+   "revid": 3996682,
+   "parentid": 3996681,
+   "user": "FrostFist",
+   "timestamp": "2026-03-05T10:35:59Z",
+   "comment": ""
+  },
+  {
+   "revid": 3996681,
+   "parentid": 3996680,
+   "user": "FrostFist",
+   "timestamp": "2026-03-05T10:33:50Z",
+   "comment": ""
+  },
+  {
+   "revid": 3996680,
+   "parentid": 3996098,
+   "user": "FrostFist",
+   "timestamp": "2026-03-05T10:33:28Z",
+   "comment": ""
+  },
+  {
+   "revid": 3996098,
+   "parentid": 3993824,
+   "user": "ElitistBody841",
+   "timestamp": "2026-03-04T01:27:11Z",
+   "comment": "According to 26.05, but will adjust when 26.05 drops tomorrow."
+  },
+  {
+   "revid": 3993824,
+   "parentid": 3993261,
+   "user": "FrostFist",
+   "timestamp": "2026-02-24T02:38:14Z",
+   "comment": "Zaahen hotfix changes in [[V25.03]] were ARAM-only and are reverted in mayhem"
+  },
+  {
+   "revid": 3993261,
+   "parentid": 3992017,
+   "user": "FrostFist",
+   "timestamp": "2026-02-21T11:03:18Z",
+   "comment": ""
+  },
+  {
+   "revid": 3992017,
+   "parentid": 3992016,
+   "user": "FrostFist",
+   "timestamp": "2026-02-17T13:43:38Z",
+   "comment": ""
+  },
+  {
+   "revid": 3992016,
+   "parentid": 3991999,
+   "user": "FrostFist",
+   "timestamp": "2026-02-17T13:43:01Z",
+   "comment": ""
+  },
+  {
+   "revid": 3991999,
+   "parentid": 3991979,
+   "user": "FrostFist",
+   "timestamp": "2026-02-17T11:16:38Z",
+   "comment": ""
+  },
+  {
+   "revid": 3991979,
+   "parentid": 3991911,
+   "user": "FrostFist",
+   "timestamp": "2026-02-17T09:50:45Z",
+   "comment": ""
+  },
+  {
+   "revid": 3991911,
+   "parentid": 3991593,
+   "user": "Spideraxe30",
+   "timestamp": "2026-02-16T21:56:53Z",
+   "comment": "/* Media */"
+  },
+  {
+   "revid": 3991593,
+   "parentid": 3991192,
+   "user": "FrostFist",
+   "timestamp": "2026-02-15T09:19:23Z",
+   "comment": "Pass on augments section"
+  },
+  {
+   "revid": 3991192,
+   "parentid": 3991148,
+   "user": "FrostFist",
+   "timestamp": "2026-02-12T05:12:45Z",
+   "comment": ""
+  },
+  {
+   "revid": 3991148,
+   "parentid": 3991146,
+   "user": "FrostFist",
+   "timestamp": "2026-02-11T23:51:21Z",
+   "comment": "Patch history moved to a subpage"
+  },
+  {
+   "revid": 3991146,
+   "parentid": 3991144,
+   "user": "FrostFist",
+   "timestamp": "2026-02-11T23:45:47Z",
+   "comment": ""
+  },
+  {
+   "revid": 3991144,
+   "parentid": 3991086,
+   "user": "FrostFist",
+   "timestamp": "2026-02-11T23:42:59Z",
+   "comment": "Revising/adding patch history for [[V26.02]] and [[V26.03]] + hotfixes"
+  },
+  {
+   "revid": 3991086,
+   "parentid": 3990997,
+   "user": "FrostFist",
+   "timestamp": "2026-02-11T20:49:01Z",
+   "comment": "This was removed"
+  },
+  {
+   "revid": 3990997,
+   "parentid": 3990996,
+   "user": "FrostFist",
+   "timestamp": "2026-02-10T22:10:40Z",
+   "comment": ""
+  },
+  {
+   "revid": 3990996,
+   "parentid": 3990995,
+   "user": "FrostFist",
+   "timestamp": "2026-02-10T22:06:16Z",
+   "comment": ""
+  },
+  {
+   "revid": 3990995,
+   "parentid": 3990994,
+   "user": "FrostFist",
+   "timestamp": "2026-02-10T22:06:04Z",
+   "comment": ""
+  },
+  {
+   "revid": 3990994,
+   "parentid": 3990976,
+   "user": "FrostFist",
+   "timestamp": "2026-02-10T22:05:04Z",
+   "comment": "Added a section for the progression track"
+  },
+  {
+   "revid": 3990976,
+   "parentid": 3990975,
+   "user": "FrostFist",
+   "timestamp": "2026-02-10T20:51:29Z",
+   "comment": ""
+  },
+  {
+   "revid": 3990975,
+   "parentid": 3990923,
+   "user": "FrostFist",
+   "timestamp": "2026-02-10T20:51:07Z",
+   "comment": ""
+  },
+  {
+   "revid": 3990923,
+   "parentid": 3990918,
+   "user": "ZickTron",
+   "timestamp": "2026-02-10T17:30:56Z",
+   "comment": "[[Project:Revert policy|Undid]] revision 3990918 by [[Special:Contributions/27.49.10.139|27.49.10.139]] ([[User talk:27.49.10.139|talk]])"
+  },
+  {
+   "revid": 3990918,
+   "parentid": 3990863,
+   "user": "27.49.10.139",
+   "anon": true,
+   "timestamp": "2026-02-10T17:03:13Z",
+   "comment": "/* Combo Breaker */"
+  },
+  {
+   "revid": 3990863,
+   "parentid": 3990862,
+   "user": "FrostFist",
+   "timestamp": "2026-02-10T11:52:03Z",
+   "comment": ""
+  },
+  {
+   "revid": 3990862,
+   "parentid": 3990814,
+   "user": "FrostFist",
+   "timestamp": "2026-02-10T11:51:51Z",
+   "comment": "(automatic)"
+  },
+  {
+   "revid": 3990814,
+   "parentid": 3990809,
+   "user": "BadActor69",
+   "timestamp": "2026-02-10T11:11:14Z",
+   "comment": "/* Global stat changes */"
+  },
+  {
+   "revid": 3990809,
+   "parentid": 3990806,
+   "user": "FrostFist",
+   "timestamp": "2026-02-10T10:42:03Z",
+   "comment": "Added history section for removed content, as some augments were removed in [[V26.03]]"
+  },
+  {
+   "revid": 3990806,
+   "parentid": 3990696,
+   "user": "FrostFist",
+   "timestamp": "2026-02-10T10:28:58Z",
+   "comment": "[[V26.03]] rune changes"
+  },
+  {
+   "revid": 3990696,
+   "parentid": 3990350,
+   "user": "BadActor69",
+   "timestamp": "2026-02-09T08:07:00Z",
+   "comment": "/* Mode-Specific Changes */"
+  },
+  {
+   "revid": 3990350,
+   "parentid": 3990343,
+   "user": "Spideraxe30",
+   "timestamp": "2026-02-07T17:46:36Z",
+   "comment": "/* Patch History */"
+  },
+  {
+   "revid": 3990343,
+   "parentid": 3990248,
+   "user": "Spideraxe30",
+   "timestamp": "2026-02-07T17:42:21Z",
+   "comment": "/* Patch History */"
+  },
+  {
+   "revid": 3990248,
+   "parentid": 3990247,
+   "user": "Avocadotter",
+   "timestamp": "2026-02-06T18:15:45Z",
+   "comment": "26.02 and 26.03 bugfixes still need formatting"
+  },
+  {
+   "revid": 3990247,
+   "parentid": 3990246,
+   "user": "Avocadotter",
+   "timestamp": "2026-02-06T18:00:56Z",
+   "comment": "/* Patch History */"
+  },
+  {
+   "revid": 3990246,
+   "parentid": 3990245,
+   "user": "Avocadotter",
+   "timestamp": "2026-02-06T18:00:00Z",
+   "comment": "fixed formatting and was missing 26.02, additional formatting may be needed"
+  },
+  {
+   "revid": 3990245,
+   "parentid": 3990244,
+   "user": "Avocadotter",
+   "timestamp": "2026-02-06T17:44:37Z",
+   "comment": "/* Patch History */"
+  },
+  {
+   "revid": 3990244,
+   "parentid": 3990190,
+   "user": "Avocadotter",
+   "timestamp": "2026-02-06T17:40:31Z",
+   "comment": "/* Patch History */"
+  },
+  {
+   "revid": 3990190,
+   "parentid": 3990188,
+   "user": "Avocadotter",
+   "timestamp": "2026-02-06T13:49:24Z",
+   "comment": "/* Augments */"
+  },
+  {
+   "revid": 3990188,
+   "parentid": 3990187,
+   "user": "Avocadotter",
+   "timestamp": "2026-02-06T13:10:17Z",
+   "comment": "/* Patch History */"
+  },
+  {
+   "revid": 3990187,
+   "parentid": 3990185,
+   "user": "Avocadotter",
+   "timestamp": "2026-02-06T13:08:22Z",
+   "comment": "/* Patch History */"
+  },
+  {
+   "revid": 3990185,
+   "parentid": 3990184,
+   "user": "Avocadotter",
+   "timestamp": "2026-02-06T13:05:34Z",
+   "comment": "/* Patch History */"
+  },
+  {
+   "revid": 3990184,
+   "parentid": 3990037,
+   "user": "Avocadotter",
+   "timestamp": "2026-02-06T13:04:04Z",
+   "comment": "/* Patch History */"
+  },
+  {
+   "revid": 3990037,
+   "parentid": 3990036,
+   "user": "FrostFist",
+   "timestamp": "2026-02-04T23:25:43Z",
+   "comment": ""
+  },
+  {
+   "revid": 3990036,
+   "parentid": 3989677,
+   "user": "FrostFist",
+   "timestamp": "2026-02-04T23:25:12Z",
+   "comment": ""
+  },
+  {
+   "revid": 3989677,
+   "parentid": 3987123,
+   "user": "42.115.69.116",
+   "anon": true,
+   "timestamp": "2026-02-03T13:26:24Z",
+   "comment": "/* Items */"
+  },
+  {
+   "revid": 3987123,
+   "parentid": 3986646,
+   "user": "Spideraxe30",
+   "timestamp": "2026-01-24T17:40:03Z",
+   "comment": "/* Trivia */"
+  },
+  {
+   "revid": 3986646,
+   "parentid": 3984825,
+   "user": "BadActor69",
+   "timestamp": "2026-01-22T19:42:40Z",
+   "comment": ""
+  },
+  {
+   "revid": 3984825,
+   "parentid": 3983193,
+   "user": "FrostFist",
+   "timestamp": "2026-01-16T23:27:54Z",
+   "comment": ""
+  },
+  {
+   "revid": 3983193,
+   "parentid": 3983188,
+   "user": "FrostFist",
+   "timestamp": "2026-01-10T23:15:13Z",
+   "comment": "[[V26.01]] - January 9th Hotfix"
+  },
+  {
+   "revid": 3983188,
+   "parentid": 3983023,
+   "user": "FrostFist",
+   "timestamp": "2026-01-10T22:58:03Z",
+   "comment": "[[V26.01]]"
+  },
+  {
+   "revid": 3983023,
+   "parentid": 3976478,
+   "user": "Spideraxe30",
+   "timestamp": "2026-01-10T12:57:29Z",
+   "comment": ""
+  },
+  {
+   "revid": 3976478,
+   "parentid": 3973465,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-12-16T03:02:50Z",
+   "comment": ""
+  },
+  {
+   "revid": 3973465,
+   "parentid": 3973464,
+   "user": "ZickTron",
+   "timestamp": "2025-12-10T07:25:17Z",
+   "comment": "[[Project:Revert policy|Undid]] revision 3973464 by [[Special:Contributions/98.97.85.238|98.97.85.238]] ([[User talk:98.97.85.238|talk]])"
+  },
+  {
+   "revid": 3973464,
+   "parentid": 3972237,
+   "user": "98.97.85.238",
+   "anon": true,
+   "timestamp": "2025-12-10T07:24:50Z",
+   "comment": "/* Combo Breaker */"
+  },
+  {
+   "revid": 3972237,
+   "parentid": 3972235,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-12-05T16:46:38Z",
+   "comment": ""
+  },
+  {
+   "revid": 3972235,
+   "parentid": 3972233,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-12-05T16:44:57Z",
+   "comment": ""
+  },
+  {
+   "revid": 3972233,
+   "parentid": 3972232,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-12-05T16:40:29Z",
+   "comment": ""
+  },
+  {
+   "revid": 3972232,
+   "parentid": 3972106,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-12-05T16:39:06Z",
+   "comment": "For revision 3972231 ([[V25.23]])"
+  },
+  {
+   "revid": 3972106,
+   "parentid": 3972105,
+   "user": "DaveyJ",
+   "timestamp": "2025-12-04T19:16:20Z",
+   "comment": "/* Items */ Changed wording at the start of the item list as Mayhem items are also available in Arena, they aren't exclusive to ARAM:Mayhem"
+  },
+  {
+   "revid": 3972105,
+   "parentid": 3972101,
+   "user": "DaveyJ",
+   "timestamp": "2025-12-04T19:14:01Z",
+   "comment": "/* Items */ Added Wooglet's Witchcap to item list"
+  },
+  {
+   "revid": 3972101,
+   "parentid": 3971553,
+   "user": "DaveyJ",
+   "timestamp": "2025-12-04T18:55:14Z",
+   "comment": "/* Items */ Modified the item list to separate purchasable Mayhem items and quest rewards"
+  },
+  {
+   "revid": 3971553,
+   "parentid": 3971489,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-12-03T14:49:51Z",
+   "comment": "Changed format for champion table entries"
+  },
+  {
+   "revid": 3971489,
+   "parentid": 3971487,
+   "user": "FrostFist",
+   "timestamp": "2025-12-03T05:23:22Z",
+   "comment": ""
+  },
+  {
+   "revid": 3971487,
+   "parentid": 3971484,
+   "user": "FrostFist",
+   "timestamp": "2025-12-03T05:21:43Z",
+   "comment": "[[V25.24]]"
+  },
+  {
+   "revid": 3971484,
+   "parentid": 3971480,
+   "user": "FrostFist",
+   "timestamp": "2025-12-03T05:10:47Z",
+   "comment": ""
+  },
+  {
+   "revid": 3971480,
+   "parentid": 3971478,
+   "user": "FrostFist",
+   "timestamp": "2025-12-03T04:54:10Z",
+   "comment": ""
+  },
+  {
+   "revid": 3971478,
+   "parentid": 3971477,
+   "user": "FrostFist",
+   "timestamp": "2025-12-03T04:38:22Z",
+   "comment": ""
+  },
+  {
+   "revid": 3971477,
+   "parentid": 3971473,
+   "user": "FrostFist",
+   "timestamp": "2025-12-03T04:37:42Z",
+   "comment": ""
+  },
+  {
+   "revid": 3971473,
+   "parentid": 3970448,
+   "user": "FrostFist",
+   "timestamp": "2025-12-03T03:36:42Z",
+   "comment": "Added missing [[V25.23]] changes to scrollbox"
+  },
+  {
+   "revid": 3970448,
+   "parentid": 3969631,
+   "user": "BadActor69",
+   "timestamp": "2025-11-28T12:30:34Z",
+   "comment": ""
+  },
+  {
+   "revid": 3969631,
+   "parentid": 3969627,
+   "user": "FrostFist",
+   "timestamp": "2025-11-25T22:29:06Z",
+   "comment": ""
+  },
+  {
+   "revid": 3969627,
+   "parentid": 3968393,
+   "user": "FrostFist",
+   "timestamp": "2025-11-25T22:27:54Z",
+   "comment": ""
+  },
+  {
+   "revid": 3968393,
+   "parentid": 3968392,
+   "user": "FrostFist",
+   "timestamp": "2025-11-19T22:47:15Z",
+   "comment": ""
+  },
+  {
+   "revid": 3968392,
+   "parentid": 3968391,
+   "user": "FrostFist",
+   "timestamp": "2025-11-19T22:45:19Z",
+   "comment": ""
+  },
+  {
+   "revid": 3968391,
+   "parentid": 3968388,
+   "user": "FrostFist",
+   "timestamp": "2025-11-19T22:45:06Z",
+   "comment": ""
+  },
+  {
+   "revid": 3968388,
+   "parentid": 3966892,
+   "user": "FrostFist",
+   "timestamp": "2025-11-19T22:40:56Z",
+   "comment": "[[V25.23]] champ overrides"
+  },
+  {
+   "revid": 3966892,
+   "parentid": 3966214,
+   "user": "FrostFist",
+   "timestamp": "2025-11-17T19:27:16Z",
+   "comment": ""
+  },
+  {
+   "revid": 3966214,
+   "parentid": 3965612,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-11-16T17:19:42Z",
+   "comment": "Now they do"
+  },
+  {
+   "revid": 3965612,
+   "parentid": 3965611,
+   "user": "FrostFist",
+   "timestamp": "2025-11-13T16:19:48Z",
+   "comment": ""
+  },
+  {
+   "revid": 3965611,
+   "parentid": 3965377,
+   "user": "FrostFist",
+   "timestamp": "2025-11-13T16:19:37Z",
+   "comment": ""
+  },
+  {
+   "revid": 3965377,
+   "parentid": 3965362,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-11-12T14:07:43Z",
+   "comment": "[[V25.22]] - Added patch history section"
+  },
+  {
+   "revid": 3965362,
+   "parentid": 3965361,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-11-12T12:44:38Z",
+   "comment": ""
+  },
+  {
+   "revid": 3965361,
+   "parentid": 3965359,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-11-12T12:43:28Z",
+   "comment": ""
+  },
+  {
+   "revid": 3965359,
+   "parentid": 3964144,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-11-12T12:39:08Z",
+   "comment": ""
+  },
+  {
+   "revid": 3964144,
+   "parentid": 3964088,
+   "user": "FrostFist",
+   "timestamp": "2025-11-09T02:23:11Z",
+   "comment": ""
+  },
+  {
+   "revid": 3964088,
+   "parentid": 3964087,
+   "user": "Spideraxe30",
+   "timestamp": "2025-11-08T16:46:27Z",
+   "comment": "/* Trivia */"
+  },
+  {
+   "revid": 3964087,
+   "parentid": 3964086,
+   "user": "Spideraxe30",
+   "timestamp": "2025-11-08T16:46:05Z",
+   "comment": ""
+  },
+  {
+   "revid": 3964086,
+   "parentid": 3962557,
+   "user": "Spideraxe30",
+   "timestamp": "2025-11-08T16:45:51Z",
+   "comment": ""
+  },
+  {
+   "revid": 3962557,
+   "parentid": 3962284,
+   "user": "NeonSpotlight",
+   "timestamp": "2025-11-02T03:25:22Z",
+   "comment": "ranged champions do not receive bonus health"
+  },
+  {
+   "revid": 3962284,
+   "parentid": 3962175,
+   "user": "WordlessMeteor",
+   "timestamp": "2025-11-01T04:16:39Z",
+   "comment": "Update Tencent region's duration with Tournament Draft method working."
+  },
+  {
+   "revid": 3962175,
+   "parentid": 3962001,
+   "user": "FrostFist",
+   "timestamp": "2025-10-31T08:59:51Z",
+   "comment": "4 augments always with an additional 1 slot for special augments"
+  },
+  {
+   "revid": 3962001,
+   "parentid": 3961864,
+   "user": "TehAnonymous",
+   "timestamp": "2025-10-30T19:36:37Z",
+   "comment": "/* Augments */"
+  },
+  {
+   "revid": 3961864,
+   "parentid": 3961863,
+   "user": "WordlessMeteor",
+   "timestamp": "2025-10-30T05:02:17Z",
+   "comment": "Corrected a text mistake."
+  },
+  {
+   "revid": 3961863,
+   "parentid": 3961647,
+   "user": "WordlessMeteor",
+   "timestamp": "2025-10-30T05:00:51Z",
+   "comment": "Updated custom ARAM: Mayhem lobby creation availability period."
+  },
+  {
+   "revid": 3961647,
+   "parentid": 3961640,
+   "user": "Spideraxe30",
+   "timestamp": "2025-10-27T23:32:53Z",
+   "comment": ""
+  },
+  {
+   "revid": 3961640,
+   "parentid": 3961432,
+   "user": "Spideraxe30",
+   "timestamp": "2025-10-27T23:16:24Z",
+   "comment": ""
+  },
+  {
+   "revid": 3961432,
+   "parentid": 3961327,
+   "user": "77.168.208.163",
+   "anon": true,
+   "timestamp": "2025-10-27T19:34:35Z",
+   "comment": "/* Items */"
+  },
+  {
+   "revid": 3961327,
+   "parentid": 3961048,
+   "user": "WordlessMeteor",
+   "timestamp": "2025-10-27T07:20:05Z",
+   "comment": "Added a piece of trivia information about custom ARAM: Mayhem lobby."
+  },
+  {
+   "revid": 3961048,
+   "parentid": 3961045,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-10-26T01:26:28Z",
+   "comment": "/* Augments */"
+  },
+  {
+   "revid": 3961045,
+   "parentid": 3961044,
+   "user": "ZickTron",
+   "timestamp": "2025-10-25T22:20:06Z",
+   "comment": ""
+  },
+  {
+   "revid": 3961044,
+   "parentid": 3961042,
+   "user": "ZickTron",
+   "timestamp": "2025-10-25T22:19:11Z",
+   "comment": ""
+  },
+  {
+   "revid": 3961042,
+   "parentid": 3961033,
+   "user": "180.191.166.43",
+   "anon": true,
+   "timestamp": "2025-10-25T22:04:51Z",
+   "comment": ""
+  },
+  {
+   "revid": 3961033,
+   "parentid": 3960977,
+   "user": "46.103.98.157",
+   "anon": true,
+   "timestamp": "2025-10-25T17:16:40Z",
+   "comment": "\"Changed to\" is typed two times"
+  },
+  {
+   "revid": 3960977,
+   "parentid": 3960976,
+   "user": "Tyranitar12",
+   "timestamp": "2025-10-24T19:44:40Z",
+   "comment": "[[Project:Revert policy|Undid]] revision 3960976 by [[Special:Contributions/2606:25C0:8014:FD64:1BE1:9231:136C:FF7D|2606:25C0:8014:FD64:1BE1:9231:136C:FF7D]] ([[User talk:2606:25C0:8014:FD64:1BE1:9231:136C:FF7D|talk]])"
+  },
+  {
+   "revid": 3960976,
+   "parentid": 3960925,
+   "user": "2606:25C0:8014:FD64:1BE1:9231:136C:FF7D",
+   "anon": true,
+   "timestamp": "2025-10-24T19:35:28Z",
+   "comment": "/* Items */"
+  },
+  {
+   "revid": 3960925,
+   "parentid": 3960924,
+   "user": "FrostFist",
+   "timestamp": "2025-10-24T03:13:34Z",
+   "comment": ""
+  },
+  {
+   "revid": 3960924,
+   "parentid": 3960921,
+   "user": "FrostFist",
+   "timestamp": "2025-10-24T03:12:20Z",
+   "comment": ""
+  },
+  {
+   "revid": 3960921,
+   "parentid": 3960918,
+   "user": "FrostFist",
+   "timestamp": "2025-10-24T02:43:45Z",
+   "comment": ""
+  },
+  {
+   "revid": 3960918,
+   "parentid": 3960914,
+   "user": "FrostFist",
+   "timestamp": "2025-10-24T02:35:25Z",
+   "comment": ""
+  },
+  {
+   "revid": 3960914,
+   "parentid": 3960911,
+   "user": "FrostFist",
+   "timestamp": "2025-10-24T02:10:58Z",
+   "comment": "Page is pretty much done, nothing really else to add here"
+  },
+  {
+   "revid": 3960911,
+   "parentid": 3960910,
+   "user": "FrostFist",
+   "timestamp": "2025-10-24T01:36:44Z",
+   "comment": ""
+  },
+  {
+   "revid": 3960910,
+   "parentid": 3960863,
+   "user": "FrostFist",
+   "timestamp": "2025-10-24T01:34:34Z",
+   "comment": "Added all Mayhem-specific item overrides"
+  },
+  {
+   "revid": 3960863,
+   "parentid": 3960862,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-10-23T15:53:18Z",
+   "comment": ""
+  },
+  {
+   "revid": 3960862,
+   "parentid": 3960861,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-10-23T15:53:10Z",
+   "comment": ""
+  },
+  {
+   "revid": 3960861,
+   "parentid": 0,
+   "user": "1Dawn2Dusk3",
+   "timestamp": "2025-10-23T15:42:46Z",
+   "comment": "WIP, that's all the time I have for now"
+  }
+ ]
+}
