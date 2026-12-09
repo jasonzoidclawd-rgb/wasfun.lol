@@ -48,6 +48,7 @@ from patch_event_projection import (
     locale_text_key,
 )
 from safe_http import read_url_with_retries
+from augment_name_id_renames import canonical_augment_name_id
 
 OUTPUT_PATH = INTERNAL_DATA_DIR / "patch-text-locales.json"
 DDRAGON = "https://ddragon.leagueoflegends.com"
@@ -502,7 +503,7 @@ def roster_names(payload: Any) -> dict[str, str]:
             continue
         name = str(row.get("nameTRA") or "").strip()
         if name and not is_untranslated_name(name):
-            names[str(row["augmentNameId"])] = name
+            names[canonical_augment_name_id(str(row["augmentNameId"]))] = name
     return names
 
 
