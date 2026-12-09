@@ -493,7 +493,9 @@
     "wodFixed": "不会成长：",
     "wodShowAll": "显示全部 {count} 件装备",
     "wodNote": "每项属性的换算是 Riot {patch} 版本游戏文件的数值；平分方式依据 LoL Wiki。",
-    "wodNoteNoPatch": "每项属性的换算是 Riot 游戏文件的数值；平分方式依据 LoL Wiki。"
+    "wodNoteNoPatch": "每项属性的换算是 Riot 游戏文件的数值；平分方式依据 LoL Wiki。",
+    "wodChecked": "对过游戏画面",
+    "wodBasis": "标 ✓ 的 {checked} 件（共 {total} 件）与游戏内装备面板对得上；其余按此平分规则计算，未在游戏内验证。"
   },
   "items": {
     "title": "海克斯大乱斗装备",

@@ -13,16 +13,25 @@ export type WodTableRow = {
   gains: TooltipPart[];
   /** Riot's lines for the stats that do not grow. */
   fixed: TooltipPart[];
+  /** An in-game item panel showed these gains (lib PANEL_CHECKED); the rest are computed only. */
+  checked: boolean;
 };
 
 /** Rows shown before "show all": enough for the items players bind most. */
 const FIRST = 12;
 
-function Row({ row, fixedLabel }: { row: WodTableRow; fixedLabel: string }) {
+function Row({ row, fixedLabel, checkedLabel }: { row: WodTableRow; fixedLabel: string; checkedLabel: string }) {
   const head = (
     <>
       <EntityFrame src={row.icon} name={row.name} grade={null} size={32} decorative />
-      <span className="min-w-0 text-[14.5px] font-semibold text-[var(--color-text-primary)]">{row.name}</span>
+      <span className="min-w-0 text-[14.5px] font-semibold text-[var(--color-text-primary)]">
+        {row.name}
+        {row.checked && (
+          <span className="ml-2 inline-block border border-[#5ed67a] px-1.5 py-px align-[0.1em] text-[11px] font-semibold uppercase tracking-wide text-[#5ed67a]">
+            ✓ {checkedLabel}
+          </span>
+        )}
+      </span>
     </>
   );
   return (
@@ -56,15 +65,20 @@ export async function WeaponOfDestinyTable({ rows, gold, patch }: { rows: WodTab
   if (!rows.length) return null;
   const t = await getTranslations("augments");
   const fixedLabel = t("wodFixed");
+  const checkedLabel = t("wodChecked");
+  const checked = rows.filter((r) => r.checked).length;
   return (
     <section aria-labelledby="augment-wod-items" className="min-w-0" data-track-section="wod-items">
       <h2 id="augment-wod-items" className="bc-h2">
         {t("wodTitle")}
       </h2>
       <p className="mt-3 max-w-[68ch] text-[15px] leading-[1.6] text-[var(--color-text-secondary)]">{t("wodLead", { gold })}</p>
+      <p className="mt-2 max-w-[68ch] text-[12.5px] leading-snug text-[var(--color-text-muted)]">
+        {patch ? t("wodNote", { patch }) : t("wodNoteNoPatch")} {t("wodBasis", { checked, total: rows.length })}
+      </p>
       <ul className="mt-4 flex flex-col gap-1.5">
         {rows.slice(0, FIRST).map((row) => (
-          <Row key={row.id} row={row} fixedLabel={fixedLabel} />
+          <Row key={row.id} row={row} fixedLabel={fixedLabel} checkedLabel={checkedLabel} />
         ))}
       </ul>
       {rows.length > FIRST && (
@@ -74,14 +88,11 @@ export async function WeaponOfDestinyTable({ rows, gold, patch }: { rows: WodTab
           </summary>
           <ul className="flex flex-col gap-1.5">
             {rows.slice(FIRST).map((row) => (
-              <Row key={row.id} row={row} fixedLabel={fixedLabel} />
+              <Row key={row.id} row={row} fixedLabel={fixedLabel} checkedLabel={checkedLabel} />
             ))}
           </ul>
         </details>
       )}
-      <p className="mt-2 max-w-[68ch] text-[12.5px] leading-snug text-[var(--color-text-muted)]">
-        {patch ? t("wodNote", { patch }) : t("wodNoteNoPatch")}
-      </p>
     </section>
   );
 }

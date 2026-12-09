@@ -5,6 +5,8 @@ import { itemClass, mayhemCatalog, type ItemsFile } from "@/lib/items/catalog";
 import {
   gainsByStat,
   itemStatParts,
+  panelChecked,
+  PANEL_CHECKED,
   NOT_UPGRADED,
   readWodConstants,
   statLines,
@@ -117,5 +119,17 @@ describe("Weapon of Destiny upgrade per item", () => {
     expect(items.find((it) => it.name === "Atma's Reckoning")?.id).toBe(3039);
     // the four stats outside the list really are item stats, not typos
     for (const n of NOT_UPGRADED) expect(UPGRADE_OF_STAT[n]).toBeUndefined();
+  });
+
+  it("marks a row panel-checked only while today's gains equal what the panel showed", () => {
+    expect(panelChecked("3153", upgradeRow(BOTRK, WOD))).toBe(true);
+    expect(panelChecked("2517", upgradeRow(HUNGER, WOD))).toBe(true);
+    expect(panelChecked("6621", upgradeRow(DAWNCORE, WOD))).toBe(true);
+    // a patch that moves one Upgrade value drops the mark
+    expect(panelChecked("2517", upgradeRow(HUNGER, { ...WOD, upgrades: { ...WOD.upgrades, UpgradeAD: 35 } }))).toBe(false);
+    expect(panelChecked("3089", upgradeRow(HUNGER, WOD))).toBe(false);
+    // and the live data still matches all three
+    const wod = readWodConstants()!;
+    for (const id of Object.keys(PANEL_CHECKED)) expect(panelChecked(id, upgradeRow(itemStatParts(itemTooltip(Number(id), "en")), wod))).toBe(true);
   });
 });

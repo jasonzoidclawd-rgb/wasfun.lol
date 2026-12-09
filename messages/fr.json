@@ -575,7 +575,9 @@
     "wodFixed": "N'augmente pas :",
     "wodShowAll": "Afficher les {count} objets",
     "wodNote": "Les montants par statistique sont les valeurs du jeu de Riot au patch {patch} ; le partage égal suit le LoL Wiki.",
-    "wodNoteNoPatch": "Les montants par statistique sont les valeurs du jeu de Riot ; le partage égal suit le LoL Wiki."
+    "wodNoteNoPatch": "Les montants par statistique sont les valeurs du jeu de Riot ; le partage égal suit le LoL Wiki.",
+    "wodChecked": "vérifié en jeu",
+    "wodBasis": "✓ {checked} objets sur {total} correspondent à une fiche d'objet en jeu ; les autres lignes sont calculées avec ce partage et n'ont pas été vérifiées en jeu."
   },
   "items": {
     "title": "Objets ARAM : Chaos",

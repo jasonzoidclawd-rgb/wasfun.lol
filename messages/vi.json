@@ -575,7 +575,9 @@
     "wodFixed": "Không tăng:",
     "wodShowAll": "Hiện cả {count} trang bị",
     "wodNote": "Lượng mỗi chỉ số là giá trị trong dữ liệu game của Riot bản {patch}; cách chia đều theo LoL Wiki.",
-    "wodNoteNoPatch": "Lượng mỗi chỉ số là giá trị trong dữ liệu game của Riot; cách chia đều theo LoL Wiki."
+    "wodNoteNoPatch": "Lượng mỗi chỉ số là giá trị trong dữ liệu game của Riot; cách chia đều theo LoL Wiki.",
+    "wodChecked": "đã đối chiếu trong game",
+    "wodBasis": "✓ {checked}/{total} trang bị khớp với bảng trang bị trong game; các dòng còn lại tính theo cách chia này và chưa kiểm tra trong game."
   },
   "items": {
     "title": "Trang bị ARAM Mayhem",

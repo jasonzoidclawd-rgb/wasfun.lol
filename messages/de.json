@@ -575,7 +575,9 @@
     "wodFixed": "Wächst nicht:",
     "wodShowAll": "Alle {count} Gegenstände zeigen",
     "wodNote": "Die Beträge pro Wert sind Riots Spielwerte aus Patch {patch}; die gleichmäßige Verteilung folgt dem LoL Wiki.",
-    "wodNoteNoPatch": "Die Beträge pro Wert sind Riots Spielwerte; die gleichmäßige Verteilung folgt dem LoL Wiki."
+    "wodNoteNoPatch": "Die Beträge pro Wert sind Riots Spielwerte; die gleichmäßige Verteilung folgt dem LoL Wiki.",
+    "wodChecked": "im Spiel geprüft",
+    "wodBasis": "✓ {checked} von {total} Gegenständen stimmen mit einem Gegenstandsfenster im Spiel überein; die übrigen Zeilen sind nach dieser Verteilung berechnet und im Spiel nicht geprüft."
   },
   "items": {
     "title": "Gegenstände in ARAM: Chaos",

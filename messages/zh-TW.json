@@ -493,7 +493,9 @@
     "wodFixed": "不會成長：",
     "wodShowAll": "顯示全部 {count} 件道具",
     "wodNote": "每項能力值的換算是 Riot {patch} 版本遊戲檔的數值；平分方式依 LoL Wiki。",
-    "wodNoteNoPatch": "每項能力值的換算是 Riot 遊戲檔的數值；平分方式依 LoL Wiki。"
+    "wodNoteNoPatch": "每項能力值的換算是 Riot 遊戲檔的數值；平分方式依 LoL Wiki。",
+    "wodChecked": "對過遊戲畫面",
+    "wodBasis": "標 ✓ 的 {checked} 件（共 {total} 件）與遊戲內道具面板對得上；其餘依此平分規則計算，未在遊戲內驗證。"
   },
   "items": {
     "title": "隨機單中：大混戰裝備",

@@ -76,7 +76,7 @@ import { abilityTerms, mentioningAbilities, wikiAbilityList, wikiNamedAbilities,
 import { GameTooltip } from "@/components/game/GameTooltip";
 import { EntityOpen } from "@/components/analytics/EntityOpen";
 import { WeaponOfDestinyTable, type WodTableRow } from "@/components/augments/WeaponOfDestinyTable";
-import { itemStatParts, readWodConstants, statSetKey, upgradeRow, wodItems } from "@/lib/augments/weapon-of-destiny";
+import { itemStatParts, panelChecked, readWodConstants, statSetKey, upgradeRow, wodItems } from "@/lib/augments/weapon-of-destiny";
 import { itemClass, mayhemCatalog } from "@/lib/items/catalog";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -447,7 +447,7 @@ export default async function AugmentDetailPage({
       if (id == null || it.ambiguous || !info[id]) continue;
       const up = upgradeRow(stats(it.id!), wod);
       if ("gap" in up) continue;
-      built.push({ row: { id, ...info[id], gains: up.gains, fixed: up.fixed }, shares: up.shares, first: first.get(id) ?? Infinity });
+      built.push({ row: { id, ...info[id], gains: up.gains, fixed: up.fixed, checked: panelChecked(id, up) }, shares: up.shares, first: first.get(id) ?? Infinity });
     }
     built.sort((a, b) => a.first - b.first || a.shares - b.shares || collator.compare(a.row.name, b.row.name));
     wodRows = built.map((b) => b.row);

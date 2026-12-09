@@ -208,3 +208,27 @@ export function statSetKey(stats: TooltipPart[] | undefined): string | null {
     .sort()
     .join("+");
 }
+
+/**
+ * Rows an in-game Weapon of Destiny item panel has confirmed (creator videos, a third
+ * party's game, read frame by frame 2026-12-09; weapon-of-destiny.test.ts), with the
+ * per-upgrade gains the panel fitted. A row shows as checked only while today's numbers
+ * still equal these, so a patch that moves a value drops the mark instead of keeping it.
+ */
+export const PANEL_CHECKED: Record<string, Record<string, number>> = {
+  // fytzjy 5Qd3jJl9jIc 0:48: 42 AD / 27.67% AS / 11.67% life steal at one upgrade
+  "3153": { FlatPhysicalDamageMod: 2, PercentAttackSpeedMod: 8 / 3, PercentLifeStealMod: 5 / 3 },
+  // fytzjy jI7uj-6Isec 0:31: 173 AD / 95% omnivamp (tenacity still 20%) = 36 upgrades
+  "2517": { FlatPhysicalDamageMod: 3, PercentOmnivampMod: 2.5 },
+  // fytzjy jI7uj-6Isec 1:14 and 5Qd3jJl9jIc 1:12: 150 AP / 58% and 290 AP / 114% = 21 and 49 upgrades
+  "6621": { FlatMagicDamageMod: 5, PercentHealingAmountMod: 2 },
+};
+
+/** Does this row still give the gains an in-game panel confirmed? */
+export function panelChecked(id: string, row: WodRow): boolean {
+  const seen = PANEL_CHECKED[id];
+  if (!seen || "gap" in row) return false;
+  const now = gainsByStat(row);
+  const keys = Object.keys(seen);
+  return keys.length === Object.keys(now).length && keys.every((k) => now[k] != null && Math.abs(now[k] - seen[k]) < 1e-6);
+}
