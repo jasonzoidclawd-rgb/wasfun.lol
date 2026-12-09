@@ -16,6 +16,12 @@ where the two disagree. For how the top KR, CN and EN Mayhem creators cut (shot 
 wording, hooks, endings), read `creators.md` (watched frame by frame 2026-12-09); it is also market data, and
 `taste.md` and the hard rules below win where it disagrees.
 
+A cut in one language reads that language's profile after `taste.md`: zh-TW → `profile-zh-TW.md` (YouTube),
+Korean → `profile-kr.md`, English → `profile-en.md` (YouTube Shorts and TikTok), Simplified Chinese for Bilibili →
+`profile-zh-CN.md`. Each profile is market data with every line labelled 看到／推論／未驗證 and tied to video ids;
+`markets.md` and `creators.md` stay as their evidence. `taste.md` and the hard rules below still win, and each
+profile lists where it conflicts with them.
+
 ## Hard rules
 
 - Every number and mechanism line cites a `data/shorts/ledger.json` entry (`[[c:ID]]`) and is labelled one
