@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { sitemapEntries as sitemap } from "@/lib/sitemap/entries";
 import { routing } from "@/i18n/routing";
+import { KEPT_BY_SEARCH, augmentIndexable } from "@/lib/seo/indexing";
 import {
   buildPatchDetailStaticParams,
   patchDetailRoute,
@@ -150,7 +151,8 @@ describe("sitemap freshness", () => {
     const entries = await sitemap();
     const urls = entries.map((entry) => entry.url);
     const champion = championsData.champions[0];
-    const augment = augmentsData.augments[0];
+    // augment pages with only wiki text and template are noindex (template-pages-noindex.test.ts)
+    const augment = augmentsData.augments.find(augmentIndexable)!;
     const item =
       itemsData.mayhemExclusive[0] ??
       itemsData.items.find((candidate) => candidate.id != null);
@@ -168,7 +170,9 @@ describe("sitemap freshness", () => {
   test("item sitemap advertises Mayhem-exclusive items only, leaving out standard SR items to protect crawl budget", async () => {
     const entries = await sitemap();
     const itemUrls = entries.map((entry) => entry.url).filter((url) => new URL(url).pathname.includes("/items/"));
-    const exclusiveIds = new Set(itemsData.mayhemExclusive.map((item) => item.slug));
+    // plus the SR item pages Google sends visitors to (seo/search-kept.json), which stay indexed
+    const kept = [...KEPT_BY_SEARCH].filter((p) => p.startsWith("/items/")).map((p) => p.slice("/items/".length));
+    const exclusiveIds = new Set([...itemsData.mayhemExclusive.map((item) => item.slug), ...kept]);
     expect(exclusiveIds.size).toBeGreaterThan(0);
     expect(itemUrls).toHaveLength(exclusiveIds.size * routing.locales.length);
     for (const url of itemUrls) {

@@ -10,6 +10,7 @@ import type { PatchNotesData } from "@/lib/types";
 import { itemIdentifier, mayhemCatalog, type ItemsFile } from "@/lib/items/catalog";
 import { overlayDownloadEnabled } from "@/lib/plans/flags";
 import { getGuide, guideParams } from "@/lib/guides/catalog";
+import { augmentIndexable, championPlanIndexable, itemIndexable } from "@/lib/seo/indexing";
 
 /**
  * Public, indexable routes (account/admin are excluded — see robots.ts).
@@ -55,9 +56,10 @@ async function augmentSlugs(): Promise<string[]> {
   try {
     const file = path.join(process.cwd(), "public", "data", "augments.json");
     const data = JSON.parse(await readFile(file, "utf-8")) as {
-      augments?: { slug: string }[];
+      augments?: Parameters<typeof augmentIndexable>[0][];
     };
-    return (data.augments ?? []).map((augment) => augment.slug);
+    // the rest are noindex: wiki text plus template (seo/indexing.ts)
+    return (data.augments ?? []).filter(augmentIndexable).map((augment) => augment.slug);
   } catch {
     return [];
   }
@@ -70,8 +72,10 @@ async function itemIdentifiers(): Promise<string[]> {
     // Summoner's Rift item pages stay reachable via internal build links, but
     // leaving ~2,900 low-intent SR item URLs out of items.xml concentrates
     // Googlebot crawl budget on augments, champions, guides and patch notes.
-    const { exclusive } = mayhemCatalog(JSON.parse(await readFile(file, "utf-8")) as ItemsFile);
-    return exclusive.flatMap((item) => itemIdentifier(item) ?? []);
+    // owner decision 2026-12-09: those are noindex too, except the ones search sends visitors to.
+    const { exclusive, items } = mayhemCatalog(JSON.parse(await readFile(file, "utf-8")) as ItemsFile);
+    const own = new Set(exclusive.flatMap((item) => itemIdentifier(item) ?? []));
+    return [...exclusive, ...items].flatMap((item) => itemIdentifier(item) ?? []).filter((id) => itemIndexable(id, own));
   } catch {
     return [];
   }
@@ -207,7 +211,8 @@ async function taggedEntries(): Promise<{ routePath: string; entry: MetadataRout
     ...(overlayDownloadEnabled() ? ["/overlay"] : []),
     ...slugs.map((slug) => `/champions/${slug}`),
     // no /pick/<champion>: those pages are noindex (pick/[slug]/page.tsx)
-    ...slugs.map((slug) => `/champions/${slug}/plan`),
+    // Plan tabs only where search sends visitors: the rest are noindex (seo/indexing.ts)
+    ...slugs.filter(championPlanIndexable).map((slug) => `/champions/${slug}/plan`),
     ...augmentIds.map((slug) => `/augments/${slug}`),
     ...itemIds.map((identifier) => `/items/${identifier}`),
     ...patchRoutes.keys(),

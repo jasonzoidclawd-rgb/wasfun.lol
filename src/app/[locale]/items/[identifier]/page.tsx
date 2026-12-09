@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { NOINDEX, itemIndexable } from "@/lib/seo/indexing";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link, permanentRedirect } from "@/i18n/navigation";
@@ -207,7 +208,10 @@ export async function generateMetadata({
   const tc = await getTranslations({ locale, namespace: "common" });
   const title = t("metaDetailTitle", { name });
   const description = withAliases(t("metaDetailDescription", { name }), aliasesForPage("items", item.slug ?? String(item.id), locale).description, tc);
-  return pageMetadata({ locale, path: route, title, description });
+  const meta = pageMetadata({ locale, path: route, title, description });
+  // Summoner's Rift items: reachable from build links, out of the index (seo/indexing.ts)
+  const exclusive = new Set(data.mayhemExclusive.flatMap((i) => itemIdentifier(i) ?? []));
+  return itemIndexable(identifier, exclusive) ? meta : { ...meta, robots: NOINDEX };
 }
 
 // ─── Styles ───────────────────────────────────────────────────────────────────
