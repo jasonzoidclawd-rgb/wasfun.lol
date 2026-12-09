@@ -1,5 +1,6 @@
 import { ClientMessages } from "@/components/i18n/ClientMessages";
 import type { Metadata } from "next";
+import { NOINDEX, augmentIndexable } from "@/lib/seo/indexing";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { MemberAugmentDepth } from "@/components/member/MemberAugmentDepth";
 import { augmentPageCarriesAds } from "@/lib/ads/adsense";
@@ -19,6 +20,7 @@ import { withShownWiki } from "@/lib/augments/wiki-contradictions";
 import { linkedHrefs, markWikiEntities, wikiMatcher } from "@/lib/augments/wiki-entities";
 import { entityLinks } from "@/lib/augments/wiki-entity-links";
 import { WikiText } from "@/components/augments/WikiText";
+import { WikiLicense } from "@/components/augments/WikiLicense";
 import { localizedUrl } from "@/lib/site";
 import { buildAugmentDetailJsonLd } from "@/lib/seo/augment-detail";
 import { buildPatchSummary } from "@/lib/seo/patch-summary";
@@ -187,7 +189,9 @@ export async function generateMetadata({
     aliases.description,
     tc,
   );
-  return pageMetadata({ locale, path: route, title, description });
+  const meta = pageMetadata({ locale, path: route, title, description });
+  // wiki text plus template only: reachable, out of the index (seo/indexing.ts)
+  return augmentIndexable(found) ? meta : { ...meta, robots: NOINDEX };
 }
 
 /**
@@ -815,6 +819,7 @@ export default async function AugmentDetailPage({
                     <p data-game-text className="px-3.5 pb-3.5 text-[14.5px] leading-[1.55] text-[var(--color-text-secondary)]">
                       {wikiParts ? <WikiText parts={wikiParts} selfHref={`/augments/${augment.slug}`} /> : <GameText text={description} values={augment.description_values} />}
                     </p>
+                    <WikiLicense text={t("detailWikiLicense")} href={wikiUrl} className="-mt-1.5 px-3.5 pb-3.5" />
                   </details>
                 )
               ) : wikiTranslation && wikiParts ? (
@@ -823,11 +828,15 @@ export default async function AugmentDetailPage({
                       <WikiText parts={wikiParts} selfHref={`/augments/${augment.slug}`} />
                     </p>
                     <p className="mt-2 text-[12.5px] font-medium text-[var(--color-text-muted)]">{t("detailWikiTranslated")}</p>
+                    <WikiLicense text={t("detailWikiLicense")} href={wikiUrl} className="mt-1" />
                   </>
                 ) : locale === "en" && wikiParts && description === augment.wikiDescription ? (
-                  <p data-game-text className="mt-4 max-w-[68ch] text-[17px] leading-[1.75] text-[#dcd8e4]">
-                    <WikiText parts={wikiParts} selfHref={`/augments/${augment.slug}`} />
-                  </p>
+                  <>
+                    <p data-game-text className="mt-4 max-w-[68ch] text-[17px] leading-[1.75] text-[#dcd8e4]">
+                      <WikiText parts={wikiParts} selfHref={`/augments/${augment.slug}`} />
+                    </p>
+                    <WikiLicense text={t("detailWikiLicense")} href={wikiUrl} />
+                  </>
                 ) : description ? (
                   <p data-game-text className="mt-4 max-w-[68ch] text-[17px] leading-[1.6] text-[#dcd8e4]">
                     <GameText text={description} values={augment.description_values} />
@@ -850,6 +859,7 @@ export default async function AugmentDetailPage({
                   <p data-game-text lang="en" className="px-3.5 pb-3.5 text-[14.5px] leading-[1.55] text-[var(--color-text-secondary)]">
                     {enWiki ? <WikiText parts={enWiki} selfHref={`/augments/${augment.slug}`} /> : augment.wikiDescription}
                   </p>
+                  <WikiLicense text={t("detailWikiLicense")} href={wikiUrl} className="-mt-1.5 px-3.5 pb-3.5" />
                 </details>
               )}
             </section>

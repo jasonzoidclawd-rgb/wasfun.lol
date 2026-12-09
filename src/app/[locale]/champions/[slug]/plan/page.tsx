@@ -1,5 +1,6 @@
 import { ClientMessages } from "@/components/i18n/ClientMessages";
 import type { Metadata } from "next";
+import { NOINDEX, championPlanIndexable } from "@/lib/seo/indexing";
 import { getStatsProvider } from "@/lib/data/stats-provider";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -47,7 +48,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: "planMeter" });
   const name = localizedName(champ, locale);
   const route = `/champions/${slug}/plan`;
-  return pageMetadata({ locale, path: route, title: t("metaTitle", { champion: name }), description: t("metaDescription", { champion: name }) });
+  const meta = pageMetadata({ locale, path: route, title: t("metaTitle", { champion: name }), description: t("metaDescription", { champion: name }) });
+  // a table template in 13 languages: reachable, out of the index unless search sends visitors (seo/indexing.ts)
+  return championPlanIndexable(slug) ? meta : { ...meta, robots: NOINDEX };
 }
 
 /**
