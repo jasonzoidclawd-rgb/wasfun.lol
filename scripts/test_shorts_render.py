@@ -470,6 +470,23 @@ class ShortsRenderTests(unittest.TestCase):
         self.assertIn(("text", "適性之力", (0x83, 0x47, 0xFF)), pieces)
         self.assertEqual(pieces[-1], ("text", "x", render.RIOT_INK))  # a tag with no style keeps the plain colour
 
+    def test_riot_card_colours_and_spacing_match_a_recorded_pick_screen(self):
+        # game/ux/fonts.cdtb.bin.json stores colours as B,G,R; these strips are a real 1920x1080 pick screen
+        from PIL import Image
+        strips = ROOT / "overlay/corpus/card-layout"
+        plain = Image.open(strips / "three-cards-e.png").convert("RGB")
+        count, ink = max(c for c in plain.crop((298, 0, 540, 12)).getcolors(1 << 16) if sum(c[1]) > 600)  # text, not bg
+        self.assertTrue(all(abs(a - b) <= 6 for a, b in zip(ink, render.RIOT_INK)), (ink, render.RIOT_INK))
+        rows = [sum(plain.getpixel((x, y))[0] > 150 for x in range(270, 530)) for y in range(30)]
+        bottoms = [y for y in range(29) if rows[y] > 2 and rows[y + 1] <= 2]
+        self.assertEqual(bottoms[1] - bottoms[0], round(render.RIOT_LINE * 0.9))  # line pitch at 1080p (slot x 0.9)
+        keyed = Image.open(strips / "three-cards-c.png").convert("RGB")
+        for tag, box in (("keywordmajor", (1180, 0, 1240, 12)), ("shield", (352, 45, 390, 58))):
+            seen = max(keyed.crop(box).getdata(), key=lambda p: max(p) - min(p))  # the most saturated pixel
+            want = render.RIOT_STYLES[tag][:3]
+            order = lambda c: sorted(range(3), key=lambda i: c[i])  # noqa: E731
+            self.assertEqual(order(seen)[0], order(want)[0], (tag, seen, want))  # same darkest channel
+
     def test_riot_card_font_is_the_games_font_for_that_language(self):
         # the game draws ko_KR in Uttum Dotum and zh_CN in FZDaHei (game/ux/fonts.cdtb.bin.json); FZXHYSZK has no Hangul
         self.assertEqual(render.riot_font_kind("마나 없음, 상관없음"), "ko")

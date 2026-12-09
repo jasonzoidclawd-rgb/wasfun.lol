@@ -62,6 +62,21 @@
   - 方法：每一格跟同一列最左邊的背景色比，差超過 40 就算有畫東西。
   - PIL 的矩形會畫到終點那一格。框寫成 `(80, …, 1000, …)` 會壓到 x=1000 那條線，所以右邊界要用 999 和 879。
 
+## 增幅卡要和遊戲一樣（v3，2026-12-10）
+
+- 卡上的字是選卡畫面那段：kiwi.bin AugmentData 的 `DescriptionTra`，不是 `AugmentTooltipTra`（拿到後滑鼠移上去的說明）。四張錄到的卡都對過 [看到，`overlay/corpus/card-layout/three-cards-{a,c}.png`]。v1、v2 用錯成 tooltip。
+- `game/ux/fonts.cdtb.bin.json` 的顏色是 B,G,R，要倒過來。說明文字 Gold1 倒過來是 (240,230,210)，和畫面一模一樣；keywordMajor、shield、rules 倒過來也對上 [看到]。`scripts/shorts_render.py` 原本沒倒，已修，測試 `test_riot_card_colours_and_spacing_match_a_recorded_pick_screen` 釘住。
+- 字級用量的，不照 bin：1080p 選卡畫面（版面 ×0.9）中文字 13 px、行距 16 px；bin 會算成 14／22.5 px。名稱、標籤沒量到，照 bin 比例推 [未驗證]。
+- 「原尺寸」＝ 1080p 遊戲畫面裁成 9:16、高度撐滿 1920 時的大小：版面 ×0.9×1920/1080＝×1.6，卡 582×938、說明字約 23 px。字太小就讓卡停久一點（v3 停 8 秒），不要放大字。
+- 卡的光暈要留在 x 80–880、y 280 以下；重抽按鈕不畫。
+- 試作程式：資料夾裡的 `riot_card_v3.py`（從 shorts_render 的卡片部分移植，在 three-cards-e 上換行一致、第二行寬差 1 px）。
+
+## 每次升級的數值（命定武器）
+
+- 數字直接用網站 `/augments/weapon-of-destiny` 的表格，格式和網站相同；算法是 200 ÷ 會成長的能力值數 × Upgrade ÷ 1000（`public/data/weapon-of-destiny.json`）。「平分」是 wiki 規則。
+- 只有在對局畫面看過的道具才標看到（v3：無盡飢渴、殞落王者之劍、破曉之核，都是第三方影片）。其他道具下面加一行小字「依 Riot 數值換算」，標在每件道具下，不是整段。
+- 能力值單位的「%」可以出現（Riot 自己這樣寫）；禁的是勝率和選用率。
+
 ## 配音和回聽
 
 - zh-TW 用 edge-tts `zh-TW-HsiaoChenNeural`，語速 +18%。這是為了把片長壓在 45 秒內，是我們自己選的。

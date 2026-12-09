@@ -360,8 +360,10 @@ def icon_grid(count: int) -> tuple[int, list[tuple[int, int]]]:
 # to in game cards"). Sources, CommunityDragon 16.23: the layout is game/clientstates/gameplay/ux/lol/kiwi/
 # kiwiaugmentselection/uibase.cdtb.bin.json (a 1600x1200 screen; one card slot is 364x586 and its parts sit at
 # RIOT_BOXES); the card's layers and sheen strength are Augment_{Silver,Gold,Prismatic}_IdleVFX in
-# game/gameplay.kiwiaugmentselection.bin.json; the text colours are the styles of game/ux/fonts.cdtb.bin.json;
-# the fonts are the game's own Beaufort (Latin) and FZXHYSZK (zh_TW). Nothing is committed: each file is
+# game/gameplay.kiwiaugmentselection.bin.json; the text colours are the styles of game/ux/fonts.cdtb.bin.json,
+# which stores them as B,G,R (reversed here; checked against overlay/corpus/card-layout, a recorded pick screen);
+# the fonts are the game's own Beaufort (Latin) and FZXHYSZK (zh_TW). The card shows an augment's DescriptionTra
+# (kiwi.bin AugmentData), not its AugmentTooltipTra. Nothing is committed: each file is
 # fetched at render time like the other art.
 CDRAGON = "https://raw.communitydragon.org/latest/"
 RIOT_CARD_FILES = CDRAGON + "game/assets/ux/cherry/augments/augmentselection/augmentcard_{}.png"
@@ -379,17 +381,21 @@ RIOT_SLOT = (364, 586)
 RIOT_BOXES = {"icon": (92, 42, 180, 180), "name": (38, 261, 288, 33), "tag": (152, 302, 60, 16),
               "text": (44, 348, 276, 194), "reroll": (147, 611, 78, 48)}
 RIOT_POINT = 1200 / 768  # the layout's font sizes are points of a 768-high screen
-RIOT_SIZES = {"name": 16, "tag": 9, "text": 10, "line": 16}  # BeaufortBold 16 / 9 / 10 with 16 line height
-RIOT_INK = (210, 230, 240)
+RIOT_SIZES = {"name": 16, "tag": 9}  # BeaufortBold 16 / 9
+# The description's size is measured, not the bin's 10 / 16 points: on a 1080p pick screen (slot x 0.9) a CJK
+# character is 13 px and the line pitch 16 px (three-cards-e.png; the bin would give 14 / 22.5).
+RIOT_TEXT_EM, RIOT_LINE = 13 / 0.9, 16 / 0.9  # slot units
+RIOT_INK = (240, 230, 210)  # Gold1
 RIOT_STYLES = {  # lower-cased tag → colour (RGBA where Riot's style has alpha)
-    "scalead": (52, 141, 235), "scaleap": (255, 108, 120), "scalemana": (231, 156, 24), "scalehealth": (92, 153, 31),
-    "keywordmajor": (119, 221, 221), "scalelethality": (85, 95, 249), "shield": (235, 208, 77, 215),
-    "speed": (201, 253, 255, 150), "truedamage": (250, 250, 205), "healing": (143, 224, 96),
-    "keyword": (190, 130, 209), "scaleabilityhaste": (220, 255, 178)}
+    "scalead": (235, 141, 52), "scaleap": (120, 108, 255), "scalemana": (24, 156, 231), "scalehealth": (31, 153, 92),
+    "keywordmajor": (221, 221, 119), "scalelethality": (249, 95, 85), "shield": (77, 208, 235, 215),
+    "speed": (255, 253, 201, 150), "truedamage": (205, 250, 250), "healing": (96, 224, 143),
+    "keyword": (209, 130, 190), "scaleabilityhaste": (178, 255, 220), "prismatic": (210, 88, 249),
+    "rules": (90, 89, 85)}
 RIOT_SHEEN = {"silver": None, "gold": 0.5, "prismatic": 0.75}  # SheenGlow alpha; silver has none
 RIOT_GLOW_MARGIN = 60  # the sheen spills this far (slot units) past the card
 TAG_FILL = (190, 184, 176)  # the tag frame is white; this is how it reads on a recorded pick screen
-TAG_INK = (19, 10, 1)  # HextechBlack
+TAG_INK = (1, 10, 19)  # HextechBlack
 RIOT_CARD_W = 330  # three cards across the 1080 frame
 RIOT_TOKEN = re.compile(r"<br\s*/?>|<(/?)([A-Za-z][A-Za-z0-9_]*)([^<>]*)>|%i:([A-Za-z0-9_]+)%")
 RIOT_COLOUR = re.compile(r"color\s*=\s*['\"]?#([0-9a-fA-F]{6})")
@@ -907,8 +913,8 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                 x += tag_w + gap
         if text:
             tx, ty, tw, _ = box("text")
-            text_face = riot_face(kind, RIOT_SIZES["text"] * RIOT_POINT * s)
-            line_h = RIOT_SIZES["line"] * RIOT_POINT * s
+            text_face = riot_face(kind, RIOT_TEXT_EM * s)
+            line_h = RIOT_LINE * s
             icon_size = round(line_h * 0.8)
             lines = riot_wrap(riot_markup(text), lambda value: draw.textlength(value, font=text_face), icon_size, tw)
             y = oy + ty
