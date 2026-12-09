@@ -9,6 +9,7 @@ import re
 from typing import Any
 
 from locale_registry import LOCALES, LOCALIZED
+from mayhem_item_shop import MayhemItemShop, is_mayhem_item_id, mayhem_item_events
 from release_manifest import patch_key
 from generate_pool_rules import (
     _source_version_key,
@@ -460,17 +461,6 @@ def _item_id(event: dict[str, Any]) -> int | None:
         return None
 
 
-def _is_aram_item_variant(item_id: int | None) -> bool:
-    return item_id is not None and 220_000 <= item_id < 230_000
-
-
-def _is_mayhem_item_id(item_id: int | None) -> bool:
-    """Mirror of `isMayhemItemId` in src/lib/items/catalog.ts: base items and
-    their ARAM variants. Every other range is another mode (32xxxx, 44xxxx Arena,
-    55xxxx test items, 77xxxx, ...)."""
-    return item_id is not None and (item_id < 100_000 or _is_aram_item_variant(item_id))
-
-
 def _publishable_events(
     events: list[dict[str, Any]],
     live_augments: frozenset[str] = frozenset(),
@@ -479,9 +469,9 @@ def _publishable_events(
     """The events a reader may be shown: truthful numbers, this mode's items.
 
     The archive keeps every event; this narrows only the public list. A changed
-    row keeps its readable fields and goes when none is left. When an item's base
-    id and its ARAM variant both changed the same way, only the variant is shown,
-    as the item catalog does. A removed augment the catalog lists as live is a
+    row keeps its readable fields and goes when none is left. Which item rows
+    Mayhem sells is `mayhem_item_events`' job (a 22xxxx copy of a base item is
+    another mode's row, with its numbers). A removed augment the catalog lists as live is a
     gap in the game files, not a removal (`live_augments` holds those slugs).
     Likewise an augment a release already added in an earlier patch is not new
     in this one when its name key first resolves here (`introduced_earlier`
@@ -512,7 +502,7 @@ def _publishable_events(
             continue
         if event.get("entity_type") == "item" and event.get("canonical_id") is not None:
             item_id = _item_id(event)
-            if item_id is not None and not _is_mayhem_item_id(item_id):
+            if item_id is not None and not is_mayhem_item_id(item_id):
                 continue
         if event.get("change_kind") in {"added", "removed"}:
             kept.append(event)
@@ -527,22 +517,7 @@ def _publishable_events(
         if fields:
             kept.append({**event, "fields_changed": fields})
 
-    variants = {
-        (event.get("slug"), event.get("change_kind"), tuple(event.get("fields_changed", [])))
-        for event in kept
-        if event.get("entity_type") == "item" and _is_aram_item_variant(_item_id(event))
-    }
-    return [
-        event
-        for event in kept
-        if not (
-            event.get("entity_type") == "item"
-            and (item_id := _item_id(event)) is not None
-            and item_id < 100_000
-            and (event.get("slug"), event.get("change_kind"), tuple(event.get("fields_changed", [])))
-            in variants
-        )
-    ]
+    return kept
 
 
 def _empty_summary() -> dict[str, Any]:
@@ -700,6 +675,7 @@ def _apply_structural_evidence(
     locale_text: dict[LocaleTextKey, dict[str, dict[str, str]]] | None = None,
     augment_introductions: dict[str, str] | None = None,
     riot_notes: dict[tuple[str, str, str], str] | None = None,
+    item_shop: MayhemItemShop | None = None,
 ) -> dict[str, Any]:
     """Attach sections and a summary to a card, but only with the evidence.
 
@@ -714,13 +690,16 @@ def _apply_structural_evidence(
         card.pop("summary", None)
         return card
 
-    events = _without_riot_listed_augments(
-        _publishable_events(
-            _dated_events(patch_events, cycle, landed_preview_keys),
-            live_augments,
-            _introduced_before(augment_introductions, cycle),
+    events, other_mode_items = mayhem_item_events(
+        _without_riot_listed_augments(
+            _publishable_events(
+                _dated_events(patch_events, cycle, landed_preview_keys),
+                live_augments,
+                _introduced_before(augment_introductions, cycle),
+            ),
+            card.get("modeNotes"),
         ),
-        card.get("modeNotes"),
+        item_shop,
     )
     groups: dict[str, list[dict[str, Any]]] = {}
     for event in events:
@@ -732,6 +711,12 @@ def _apply_structural_evidence(
         for section, changes in sorted(groups.items())
     ]
     card["summary"] = _summary(events)
+    # Item rows the Mayhem shop does not sell (Summoner's Rift quests and wards,
+    # Arena and other modes' copies): counted so the page can say they were left out.
+    if other_mode_items:
+        card["otherModeItems"] = other_mode_items
+    else:
+        card.pop("otherModeItems", None)
     return card
 
 
@@ -799,6 +784,7 @@ def build_patch_notes_projection(
     locale_text: dict[str, Any] | None = None,
     augment_introductions: dict[str, str] | None = None,
     riot_notes: dict[tuple[str, str, str], str] | None = None,
+    item_shop: MayhemItemShop | None = None,
 ) -> dict[str, Any]:
     """Build legacy-compatible cards solely from current CDragon live events.
 
@@ -811,7 +797,8 @@ def build_patch_notes_projection(
     id: patch}, the release manifest's additions) keeps an augment off a later
     patch's "added" list. `riot_notes` ({(patch, augment slug, change kind):
     "not-listed" | "bugfix"}, `intel_undocumented.riot_status_index`) labels the
-    augment changes Riot's Mayhem section did not describe.
+    augment changes Riot's Mayhem section did not describe. `item_shop`
+    (`mayhem_item_shop`) keeps only the item rows Mayhem sells.
     """
     text_index = locale_text_index(locale_text)
     patch_events = patch_events or {}
@@ -843,6 +830,7 @@ def build_patch_notes_projection(
     _apply_structural_evidence(
         current, patch_events, current_cycle, landed_preview_keys, known,
         frozenset(live_augments or ()), catalog, text_index, augment_introductions, riot_notes,
+        item_shop,
     )
     # A patch does not become unmeasured by scrolling off the top. The archive
     # keeps every comparison and event under its own patch label, so a patch
@@ -859,6 +847,7 @@ def build_patch_notes_projection(
             locale_text=text_index,
             augment_introductions=augment_introductions,
             riot_notes=riot_notes,
+            item_shop=item_shop,
         )
         for entry in metadata.get("patches", [])
         if entry.get("version") != current_cycle
@@ -891,6 +880,7 @@ def build_preview_projection(
     known: dict[str, set[str]],
     catalog: dict[str, dict[str, dict[str, str]]] | None = None,
     shipped_augment_ids: set[str] | frozenset[str] = frozenset(),
+    item_shop: MayhemItemShop | None = None,
 ) -> dict[str, Any]:
     """Expose only active PBE entries, with links restricted to live entities.
 
@@ -902,15 +892,21 @@ def build_preview_projection(
     name for them, so the 26.22 PBE listed all 35 as "added". An augment the
     game has already shipped (`shipped_augment_ids`, CommunityDragon ids of the
     catalog's live, disabled and removed rows) is not an upcoming addition.
+
+    Item rows are only the ones the Mayhem shop sells (`item_shop`); the 27.1 PBE
+    listed 44 items, among them jungle quests, wards and three Redemptions.
     """
     if not archive:
         return {"schema_version": 1, "branch": "pbe", "lane": "preview", "status": "unavailable", "events": []}
+    active = [
+        event for event in archive.get("events", [])
+        if isinstance(event, dict)
+        and not event.get("landed") and event.get("lifecycle") not in {"landed", "aged_out"}
+        and event.get("source_patch_label") == archive.get("source_patch_label")
+    ]
+    active, other_mode_items = mayhem_item_events(active, item_shop)
     events = []
-    for event in archive.get("events", []):
-        if not isinstance(event, dict) or event.get("landed") or event.get("lifecycle") in {"landed", "aged_out"}:
-            continue
-        if event.get("source_patch_label") != archive.get("source_patch_label"):
-            continue
+    for event in active:
         if (
             event.get("entity_type") == "augment"
             and event.get("change_kind") == "added"
@@ -929,7 +925,7 @@ def build_preview_projection(
     events.sort(key=lambda event: (
         str(event.get("entity_type", "")), str(event.get("slug", "")), tuple(event.get("fields_changed", [])),
     ))
-    return {
+    preview = {
         "schema_version": 1,
         "branch": "pbe",
         "lane": "preview",
@@ -938,3 +934,6 @@ def build_preview_projection(
         "observed_at": archive.get("observed_at", ""),
         "events": events,
     }
+    if other_mode_items:
+        preview["otherModeItems"] = other_mode_items
+    return preview

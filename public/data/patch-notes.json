@@ -1053,7 +1053,7 @@
                 "pl-pl": "Lodowa Rękawica"
               },
               "text": {
-                "en": "description: 300 Health 45 Armor 15 Ability Haste Spellblade After using an Ability, your next Attack deals bonus physical damage On-Hit and creates a frost field for 2s that Slows . → 300 Health 45 Armor 20 Ability Haste Spellblade After using an Ability, your next Attack deals bonus physical damage On-Hit and creates a frost field for 2s that Slows ."
+                "en": "description: 300 Health 50 Armor 15 Ability Haste Spellblade After using an Ability, your next Attack deals bonus physical damage On-Hit and creates a frost field for 2s that Slows . → 300 Health 50 Armor 20 Ability Haste Spellblade After using an Ability, your next Attack deals bonus physical damage On-Hit and creates a frost field for 2s that Slows ."
               },
               "kind": "changed",
               "detectedAt": "2026-12-09T13:31:21.939113Z",
@@ -1079,63 +1079,63 @@
                     "tr-tr": "Buzdoğan Eldiven",
                     "pl-pl": "Lodowa Rękawica"
                   },
-                  "href": "/items/226662"
+                  "href": "/items/6662"
                 }
               ],
               "relatedEntities": [],
               "metrics": [
                 {
                   "label": "description",
-                  "before": "300 Health 45 Armor 15 Ability Haste Spellblade After using an Ability, your next Attack deals bonus physical damage On-Hit and creates a frost field for 2s that Slows .",
-                  "after": "300 Health 45 Armor 20 Ability Haste Spellblade After using an Ability, your next Attack deals bonus physical damage On-Hit and creates a frost field for 2s that Slows .",
+                  "before": "300 Health 50 Armor 15 Ability Haste Spellblade After using an Ability, your next Attack deals bonus physical damage On-Hit and creates a frost field for 2s that Slows .",
+                  "after": "300 Health 50 Armor 20 Ability Haste Spellblade After using an Ability, your next Attack deals bonus physical damage On-Hit and creates a frost field for 2s that Slows .",
                   "byLocale": {
                     "de-de": {
-                      "before": "300 Leben 45 Rüstung 15 Fähigkeitstempo Zauberklinge Nach dem Einsatz einer Fähigkeit verursacht dein nächster Angriff zusätzlichen normalen Schaden bei Treffern und erzeugt 2 Sekunden lang ein Frostfeld, das verlangsamt .",
-                      "after": "300 Leben 45 Rüstung 20 Fähigkeitstempo Zauberklinge Nach dem Einsatz einer Fähigkeit verursacht dein nächster Angriff zusätzlichen normalen Schaden bei Treffern und erzeugt 2 Sekunden lang ein Frostfeld, das verlangsamt ."
+                      "before": "300 Leben 50 Rüstung 15 Fähigkeitstempo Zauberklinge Nach dem Einsatz einer Fähigkeit verursacht dein nächster Angriff zusätzlichen normalen Schaden bei Treffern und erzeugt 2 Sekunden lang ein Frostfeld, das verlangsamt .",
+                      "after": "300 Leben 50 Rüstung 20 Fähigkeitstempo Zauberklinge Nach dem Einsatz einer Fähigkeit verursacht dein nächster Angriff zusätzlichen normalen Schaden bei Treffern und erzeugt 2 Sekunden lang ein Frostfeld, das verlangsamt ."
                     },
                     "es-mx": {
-                      "before": "300 de Vida 45 de Armadura 15 de Aceleración de Habilidad Espada Encantada Después de usar una habilidad, tu siguiente ataque inflige daño físico adicional al impacto y crea un campo congelado que ralentiza durante 2 seg.",
-                      "after": "300 de Vida 45 de Armadura 20 de Aceleración de Habilidad Espada Encantada Después de usar una habilidad, tu siguiente ataque inflige daño físico adicional al impacto y crea un campo congelado que ralentiza durante 2 seg."
+                      "before": "300 de Vida 50 de Armadura 15 de Aceleración de Habilidad Espada Encantada Después de usar una habilidad, tu siguiente ataque inflige daño físico adicional al impacto y crea un campo congelado que ralentiza durante 2 seg.",
+                      "after": "300 de Vida 50 de Armadura 20 de Aceleración de Habilidad Espada Encantada Después de usar una habilidad, tu siguiente ataque inflige daño físico adicional al impacto y crea un campo congelado que ralentiza durante 2 seg."
                     },
                     "fr-fr": {
-                      "before": "+300 PV +45 armure +15 accélération de compétence Lame enchantée Après avoir utilisé une de vos compétences, votre prochaine attaque inflige des dégâts physiques bonus à l'impact et crée un champ de givre pendant 2 sec qui ralentit les ennemis.",
-                      "after": "+300 PV +45 armure +20 accélération de compétence Lame enchantée Après avoir utilisé une de vos compétences, votre prochaine attaque inflige des dégâts physiques bonus à l'impact et crée un champ de givre pendant 2 sec qui ralentit les ennemis."
+                      "before": "+300 PV +50 armure +15 accélération de compétence Lame enchantée Après avoir utilisé une de vos compétences, votre prochaine attaque inflige des dégâts physiques bonus à l'impact et crée un champ de givre pendant 2 sec qui ralentit les ennemis.",
+                      "after": "+300 PV +50 armure +20 accélération de compétence Lame enchantée Après avoir utilisé une de vos compétences, votre prochaine attaque inflige des dégâts physiques bonus à l'impact et crée un champ de givre pendant 2 sec qui ralentit les ennemis."
                     },
                     "ja-jp": {
-                      "before": "体力 300 物理防御 45 スキルヘイスト 15 追撃 スキル使用後、次の通常攻撃が 追加物理ダメージ 通常攻撃時効果 を与え、2秒間、 スロウ効果 を与える凍てつくゾーンを発生させる。",
-                      "after": "体力 300 物理防御 45 スキルヘイスト 20 追撃 スキル使用後、次の通常攻撃が 追加物理ダメージ 通常攻撃時効果 を与え、2秒間、 スロウ効果 を与える凍てつくゾーンを発生させる。"
+                      "before": "体力 300 物理防御 50 スキルヘイスト 15 追撃 スキル使用後、次の通常攻撃が 追加物理ダメージ 通常攻撃時効果 を与え、2秒間、 スロウ効果 を与える凍てつくゾーンを発生させる。",
+                      "after": "体力 300 物理防御 50 スキルヘイスト 20 追撃 スキル使用後、次の通常攻撃が 追加物理ダメージ 通常攻撃時効果 を与え、2秒間、 スロウ効果 を与える凍てつくゾーンを発生させる。"
                     },
                     "ko-kr": {
-                      "before": "체력 300 방어력 45 스킬 가속 15 주문 검 스킬을 사용하고 나면 다음 기본 공격 시 추가 물리 피해 ( 적중 시 )를 입힙니다. 또한 둔화 시키는 서리 영역을 2초 동안 생성합니다.",
-                      "after": "체력 300 방어력 45 스킬 가속 20 주문 검 스킬을 사용하고 나면 다음 기본 공격 시 추가 물리 피해 ( 적중 시 )를 입힙니다. 또한 둔화 시키는 서리 영역을 2초 동안 생성합니다."
+                      "before": "체력 300 방어력 50 스킬 가속 15 주문 검 스킬을 사용하고 나면 다음 기본 공격 시 추가 물리 피해 ( 적중 시 )를 입힙니다. 또한 둔화 시키는 서리 영역을 2초 동안 생성합니다.",
+                      "after": "체력 300 방어력 50 스킬 가속 20 주문 검 스킬을 사용하고 나면 다음 기본 공격 시 추가 물리 피해 ( 적중 시 )를 입힙니다. 또한 둔화 시키는 서리 영역을 2초 동안 생성합니다."
                     },
                     "pl-pl": {
-                      "before": "300 pkt. zdrowia 45 pkt. pancerza 15 jedn. przyspieszenia umiejętności Czaroostrze Po użyciu umiejętności następny atak zadaje dodatkowe obrażenia fizyczne przy trafieniu oraz na 2 sek. tworzy pole lodowe, które spowalnia .",
-                      "after": "300 pkt. zdrowia 45 pkt. pancerza 20 jedn. przyspieszenia umiejętności Czaroostrze Po użyciu umiejętności następny atak zadaje dodatkowe obrażenia fizyczne przy trafieniu oraz na 2 sek. tworzy pole lodowe, które spowalnia ."
+                      "before": "300 pkt. zdrowia 50 pkt. pancerza 15 jedn. przyspieszenia umiejętności Czaroostrze Po użyciu umiejętności następny atak zadaje dodatkowe obrażenia fizyczne przy trafieniu oraz na 2 sek. tworzy pole lodowe, które spowalnia .",
+                      "after": "300 pkt. zdrowia 50 pkt. pancerza 20 jedn. przyspieszenia umiejętności Czaroostrze Po użyciu umiejętności następny atak zadaje dodatkowe obrażenia fizyczne przy trafieniu oraz na 2 sek. tworzy pole lodowe, które spowalnia ."
                     },
                     "pt-br": {
-                      "before": "300 de Vida 45 de Armadura 15 de Aceleração de Habilidade Lâmina Arcana Depois de usar uma Habilidade, seu próximo Ataque causará Dano Físico adicional ao contato e criará um campo congelado por 2s, causando Lentidão .",
-                      "after": "300 de Vida 45 de Armadura 20 de Aceleração de Habilidade Lâmina Arcana Depois de usar uma Habilidade, seu próximo Ataque causará Dano Físico adicional ao contato e criará um campo congelado por 2s, causando Lentidão ."
+                      "before": "300 de Vida 50 de Armadura 15 de Aceleração de Habilidade Lâmina Arcana Depois de usar uma Habilidade, seu próximo Ataque causará Dano Físico adicional ao contato e criará um campo congelado por 2s, causando Lentidão .",
+                      "after": "300 de Vida 50 de Armadura 20 de Aceleração de Habilidade Lâmina Arcana Depois de usar uma Habilidade, seu próximo Ataque causará Dano Físico adicional ao contato e criará um campo congelado por 2s, causando Lentidão ."
                     },
                     "ru-ru": {
-                      "before": "300 здоровья 45 брони 15 ускорения умений Чародейский клинок Ваша следующая автоатака после применения умения наносит дополнительный физический урон при попадании , а также на 2 сек. создает ледяное поле, которое замедляет врагов.",
-                      "after": "300 здоровья 45 брони 20 ускорения умений Чародейский клинок Ваша следующая автоатака после применения умения наносит дополнительный физический урон при попадании , а также на 2 сек. создает ледяное поле, которое замедляет врагов."
+                      "before": "300 здоровья 50 брони 15 ускорения умений Чародейский клинок Ваша следующая автоатака после применения умения наносит дополнительный физический урон при попадании , а также на 2 сек. создает ледяное поле, которое замедляет врагов.",
+                      "after": "300 здоровья 50 брони 20 ускорения умений Чародейский клинок Ваша следующая автоатака после применения умения наносит дополнительный физический урон при попадании , а также на 2 сек. создает ледяное поле, которое замедляет врагов."
                     },
                     "tr-tr": {
-                      "before": "300 Can 45 Zırh 15 Yetenek Hızı Büyülükılıç Bir yetenek kullandıktan sonraki saldırın isabet halinde ilave fiziksel hasar verir ve 2 saniyeliğine yavaşlatan bir buz alanı oluşturur.",
-                      "after": "300 Can 45 Zırh 20 Yetenek Hızı Büyülükılıç Bir yetenek kullandıktan sonraki saldırın isabet halinde ilave fiziksel hasar verir ve 2 saniyeliğine yavaşlatan bir buz alanı oluşturur."
+                      "before": "300 Can 50 Zırh 15 Yetenek Hızı Büyülükılıç Bir yetenek kullandıktan sonraki saldırın isabet halinde ilave fiziksel hasar verir ve 2 saniyeliğine yavaşlatan bir buz alanı oluşturur.",
+                      "after": "300 Can 50 Zırh 20 Yetenek Hızı Büyülükılıç Bir yetenek kullandıktan sonraki saldırın isabet halinde ilave fiziksel hasar verir ve 2 saniyeliğine yavaşlatan bir buz alanı oluşturur."
                     },
                     "vi-vn": {
-                      "before": "300 Máu 45 Giáp 15 Điểm Hồi Kỹ Năng Kiếm Phép Sau khi sử dụng Kỹ Năng, Đòn Đánh kế tiếp sẽ gây sát thương vật lý cộng thêm Khi Đánh Trúng và tạo ra một vùng đóng băng trong 2 giây, gây Làm Chậm .",
-                      "after": "300 Máu 45 Giáp 20 Điểm Hồi Kỹ Năng Kiếm Phép Sau khi sử dụng Kỹ Năng, Đòn Đánh kế tiếp sẽ gây sát thương vật lý cộng thêm Khi Đánh Trúng và tạo ra một vùng đóng băng trong 2 giây, gây Làm Chậm ."
+                      "before": "300 Máu 50 Giáp 15 Điểm Hồi Kỹ Năng Kiếm Phép Sau khi sử dụng Kỹ Năng, Đòn Đánh kế tiếp sẽ gây sát thương vật lý cộng thêm Khi Đánh Trúng và tạo ra một vùng đóng băng trong 2 giây, gây Làm Chậm .",
+                      "after": "300 Máu 50 Giáp 20 Điểm Hồi Kỹ Năng Kiếm Phép Sau khi sử dụng Kỹ Năng, Đòn Đánh kế tiếp sẽ gây sát thương vật lý cộng thêm Khi Đánh Trúng và tạo ra một vùng đóng băng trong 2 giây, gây Làm Chậm ."
                     },
                     "zh-cn": {
-                      "before": "300 生命值 45 护甲 15 技能急速 咒刃 在施放一个技能后，你的下一次攻击造成 额外物理伤害 攻击特效 并生成一个持续2秒的冰冷地带，这个地带可造成 减速 。",
-                      "after": "300 生命值 45 护甲 20 技能急速 咒刃 在施放一个技能后，你的下一次攻击造成 额外物理伤害 攻击特效 并生成一个持续2秒的冰冷地带，这个地带可造成 减速 。"
+                      "before": "300 生命值 50 护甲 15 技能急速 咒刃 在施放一个技能后，你的下一次攻击造成 额外物理伤害 攻击特效 并生成一个持续2秒的冰冷地带，这个地带可造成 减速 。",
+                      "after": "300 生命值 50 护甲 20 技能急速 咒刃 在施放一个技能后，你的下一次攻击造成 额外物理伤害 攻击特效 并生成一个持续2秒的冰冷地带，这个地带可造成 减速 。"
                     },
                     "zh-tw": {
-                      "before": "300 生命 45 物理防禦 15 技能加速 魔法彎刀 使用技能後，下一次普攻造成 額外物理傷害 命中效果 ，並生成一個會 緩速 的寒霜領域，持續2秒。",
-                      "after": "300 生命 45 物理防禦 20 技能加速 魔法彎刀 使用技能後，下一次普攻造成 額外物理傷害 命中效果 ，並生成一個會 緩速 的寒霜領域，持續2秒。"
+                      "before": "300 生命 50 物理防禦 15 技能加速 魔法彎刀 使用技能後，下一次普攻造成 額外物理傷害 命中效果 ，並生成一個會 緩速 的寒霜領域，持續2秒。",
+                      "after": "300 生命 50 物理防禦 20 技能加速 魔法彎刀 使用技能後，下一次普攻造成 額外物理傷害 命中效果 ，並生成一個會 緩速 的寒霜領域，持續2秒。"
                     }
                   }
                 }
@@ -1165,7 +1165,8 @@
         },
         "byLabel": {},
         "damageRelevant": 0
-      }
+      },
+      "otherModeItems": 1
     },
     {
       "version": "26.23",
@@ -1792,125 +1793,6 @@
               }
             }
           ]
-        },
-        {
-          "id": "new_items",
-          "title": "New Items",
-          "changes": [
-            {
-              "subject": {
-                "en": "Perplexity",
-                "zh-tw": "困惑",
-                "zh-cn": "困惑",
-                "ja-jp": "混乱",
-                "ko-kr": "당혹",
-                "es-mx": "Perplejidad",
-                "pt-br": "Perplexidade",
-                "de-de": "Verwirrung",
-                "fr-fr": "Perplexité",
-                "ru-ru": "Замешательство",
-                "vi-vn": "Cầu Xuyên Phá",
-                "tr-tr": "Çetrefil",
-                "pl-pl": "Konsternacja"
-              },
-              "text": {
-                "en": "description: 60 Ability Power 5% Move Speed 22% Armor Penetration 30% Magic Penetration Giant Slayer Deal up to 15% bonus damage against champions with greater max Health than you. Max damage increase reached when Health difference is greater than 3000. → 60 Ability Power 5% Move Speed 22% Armor Penetration 30% Magic Penetration 500% Base Mana Regen Giant Slayer Deal up to 15% bonus damage against champions with greater max Health than you. Max damage increase reached when Health difference is greater than 3000."
-              },
-              "kind": "changed",
-              "detectedAt": "2026-11-18T10:31:54.605089Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "perplexity",
-                  "name": "Perplexity",
-                  "known": true,
-                  "names": {
-                    "zh-tw": "困惑",
-                    "zh-cn": "困惑",
-                    "ja-jp": "混乱",
-                    "ko-kr": "당혹",
-                    "es-mx": "Perplejidad",
-                    "pt-br": "Perplexidade",
-                    "de-de": "Verwirrung",
-                    "fr-fr": "Perplexité",
-                    "ru-ru": "Замешательство",
-                    "vi-vn": "Cầu Xuyên Phá",
-                    "tr-tr": "Çetrefil",
-                    "pl-pl": "Konsternacja"
-                  },
-                  "href": "/items/4015"
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "description",
-                  "before": "60 Ability Power 5% Move Speed 22% Armor Penetration 30% Magic Penetration Giant Slayer Deal up to 15% bonus damage against champions with greater max Health than you. Max damage increase reached when Health difference is greater than 3000.",
-                  "after": "60 Ability Power 5% Move Speed 22% Armor Penetration 30% Magic Penetration 500% Base Mana Regen Giant Slayer Deal up to 15% bonus damage against champions with greater max Health than you. Max damage increase reached when Health difference is greater than 3000.",
-                  "byLocale": {
-                    "de-de": {
-                      "before": "60 Fähigkeitsstärke 5 % Lauftempo 22 % Rüstungsdurchdringung 30 % Magiedurchdringung Riesenschlächter Du fügst Champions mit höherem maximalen Leben als du bis zu 15 % zusätzlichen Schaden zu. Die maximale Schadenserhöhung ist erreicht, wenn der Lebensunterschied mehr als 3000 beträgt.",
-                      "after": "60 Fähigkeitsstärke 5 % Lauftempo 22 % Rüstungsdurchdringung 30 % Magiedurchdringung 500 % Grundwert für Manaregeneration Riesenschlächter Du fügst Champions mit höherem maximalen Leben als du bis zu 15 % zusätzlichen Schaden zu. Die maximale Schadenserhöhung ist erreicht, wenn der Lebensunterschied mehr als 3000 beträgt."
-                    },
-                    "es-mx": {
-                      "before": "60 de Poder de Habilidad 5% de Velocidad de Movimiento 22% de Penetración de Armadura 30% Penetración de Magia Verdugo de Gigantes Inflige hasta un 15% de daño adicional contra campeones que tengan más vida máxima que tú. El aumento máximo de daño se alcanza cuando la diferencia de vida es mayor a 3000.",
-                      "after": "60 de Poder de Habilidad 5% de Velocidad de Movimiento 22% de Penetración de Armadura 30% Penetración de Magia 500% de Regen. de Maná Básica Verdugo de Gigantes Inflige hasta un 15% de daño adicional contra campeones que tengan más vida máxima que tú. El aumento máximo de daño se alcanza cuando la diferencia de vida es mayor a 3000."
-                    },
-                    "fr-fr": {
-                      "before": "+60 puissance +5% de vitesse de déplacement +22% de pénétration d'armure +30% de pénétration magique Tueur de géants Vous infligez jusqu'à 15% de dégâts bonus aux champions qui ont plus de PV max que vous. Les dégâts bonus max sont atteints quand la différence de PV est supérieure à 3000.",
-                      "after": "+60 puissance +5% de vitesse de déplacement +22% de pénétration d'armure +30% de pénétration magique +500% de régénération de base du mana Tueur de géants Vous infligez jusqu'à 15% de dégâts bonus aux champions qui ont plus de PV max que vous. Les dégâts bonus max sont atteints quand la différence de PV est supérieure à 3000."
-                    },
-                    "ja-jp": {
-                      "before": "魔力 60 移動速度 5% 物理防御貫通 22% 魔法防御貫通 30% ジャイアント スレイヤー 自身より最大体力の多いチャンピオンに対し、その差に応じて最大15%の追加ダメージを与える。 「ジャイアント スレイヤー」は相手と自分の体力の差が3000より大きい場合に最大のダメージを与える。",
-                      "after": "魔力 60 移動速度 5% 物理防御貫通 22% 魔法防御貫通 30% 基本マナ自動回復 500% ジャイアント スレイヤー 自身より最大体力の多いチャンピオンに対し、その差に応じて最大15%の追加ダメージを与える。 「ジャイアント スレイヤー」は相手と自分の体力の差が3000より大きい場合に最大のダメージを与える。"
-                    },
-                    "ko-kr": {
-                      "before": "주문력 60 이동 속도 5% 방어구 관통력 22% 마법 관통력 30% 거인 학살자 자신보다 최대 체력이 높은 적 챔피언에게 최대 15%의 추가 피해를 입힙니다. 체력 차이가 3000 이상일 때 추가 피해량이 최대가 됩니다.",
-                      "after": "주문력 60 이동 속도 5% 방어구 관통력 22% 마법 관통력 30% 기본 마나 재생 500% 거인 학살자 자신보다 최대 체력이 높은 적 챔피언에게 최대 15%의 추가 피해를 입힙니다. 체력 차이가 3000 이상일 때 추가 피해량이 최대가 됩니다."
-                    },
-                    "pl-pl": {
-                      "before": "60 pkt. mocy umiejętności 5% prędkości ruchu 22% przebicia pancerza 30% przebicia odporności na magię Pogromca Olbrzymów Zadajesz do 15% dodatkowych obrażeń bohaterom, którzy mają więcej maksymalnego zdrowia od ciebie. Zwiększenie obrażeń osiąga najwyższą wartość, gdy różnica w maksymalnym zdrowiu jest większa niż 3000 pkt.",
-                      "after": "60 pkt. mocy umiejętności 5% prędkości ruchu 22% przebicia pancerza 30% przebicia odporności na magię 500% podstawowej regeneracji many Pogromca Olbrzymów Zadajesz do 15% dodatkowych obrażeń bohaterom, którzy mają więcej maksymalnego zdrowia od ciebie. Zwiększenie obrażeń osiąga najwyższą wartość, gdy różnica w maksymalnym zdrowiu jest większa niż 3000 pkt."
-                    },
-                    "pt-br": {
-                      "before": "60 de Poder de Habilidade 5% de Velocidade de Movimento 22% de Penetração de Armadura 30% de Penetração Mágica Mata-Gigantes Causa até 15% de dano adicional a Campeões com Vida máxima maior que a sua. Aumento máximo de dano com diferença de Vida maior que 3000.",
-                      "after": "60 de Poder de Habilidade 5% de Velocidade de Movimento 22% de Penetração de Armadura 30% de Penetração Mágica 500% de Regeneração de Mana base Mata-Gigantes Causa até 15% de dano adicional a Campeões com Vida máxima maior que a sua. Aumento máximo de dano com diferença de Vida maior que 3000."
-                    },
-                    "ru-ru": {
-                      "before": "60 силы умений 5% скорости передвижения 22% пробивания брони 30% магического пробивания Убийца великанов Вы наносите до 15% дополнительного урона чемпионам, максимальный запас здоровья которых превышает ваш. Максимальный урон наносится, когда разница в здоровье превышает 3000.",
-                      "after": "60 силы умений 5% скорости передвижения 22% пробивания брони 30% магического пробивания 500% базового восстановления маны Убийца великанов Вы наносите до 15% дополнительного урона чемпионам, максимальный запас здоровья которых превышает ваш. Максимальный урон наносится, когда разница в здоровье превышает 3000."
-                    },
-                    "tr-tr": {
-                      "before": "60 Yetenek Gücü %5 Hareket Hızı %22 Zırh Delme %30 Büyü Nüfuzu Dev Katili Azami canı seninkinden fazla olan rakip şampiyonlara en fazla %15 İlave Hasar verir. Aradaki can farkı 3000 değerinden fazlaysa azami hasar artışına ulaşılır.",
-                      "after": "60 Yetenek Gücü %5 Hareket Hızı %22 Zırh Delme %30 Büyü Nüfuzu %500 Taban Mana Yenilenmesi Dev Katili Azami canı seninkinden fazla olan rakip şampiyonlara en fazla %15 İlave Hasar verir. Aradaki can farkı 3000 değerinden fazlaysa azami hasar artışına ulaşılır."
-                    },
-                    "vi-vn": {
-                      "before": "60 Sức Mạnh Phép Thuật 5% Tốc Độ Di Chuyển 22% Xuyên Giáp 30% Xuyên Kháng Phép Diệt Khổng Lồ Gây thêm tối đa 15% sát thương lên tướng có Máu tối đa lớn hơn bản thân. Sát thương gây thêm đạt tối đa khi lượng Máu chênh lệch lớn hơn 3000.",
-                      "after": "60 Sức Mạnh Phép Thuật 5% Tốc Độ Di Chuyển 22% Xuyên Giáp 30% Xuyên Kháng Phép 500% Hồi Năng Lượng Cơ Bản Diệt Khổng Lồ Gây thêm tối đa 15% sát thương lên tướng có Máu tối đa lớn hơn bản thân. Sát thương gây thêm đạt tối đa khi lượng Máu chênh lệch lớn hơn 3000."
-                    },
-                    "zh-cn": {
-                      "before": "60 法术强度 5% 移动速度 22% 护甲穿透 30% 法术穿透 巨人杀手 对最大生命值高于你的敌方英雄至多造成15%额外伤害。 当最大生命值差异大于3000时，即可达到最大伤害值提升。",
-                      "after": "60 法术强度 5% 移动速度 22% 护甲穿透 30% 法术穿透 500% 基础法力回复 巨人杀手 对最大生命值高于你的敌方英雄至多造成15%额外伤害。 当最大生命值差异大于3000时，即可达到最大伤害值提升。"
-                    },
-                    "zh-tw": {
-                      "before": "60 魔法攻擊 5% 跑速 22% 物理穿透 30% 魔法穿透 巨人殺手 敵方英雄最大生命超過你時，最多額外造成15%傷害。 當生命差距達到3000時，傷害加成會達到最大值。",
-                      "after": "60 魔法攻擊 5% 跑速 22% 物理穿透 30% 魔法穿透 500% 基礎魔力回復 巨人殺手 敵方英雄最大生命超過你時，最多額外造成15%傷害。 當生命差距達到3000時，傷害加成會達到最大值。"
-                    }
-                  }
-                }
-              ],
-              "labels": [
-                "description"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            }
-          ]
         }
       ],
       "modeNotes": {
@@ -1964,18 +1846,18 @@
         }
       },
       "summary": {
-        "totalChanges": 10,
+        "totalChanges": 9,
         "byKind": {
-          "changed": 10
+          "changed": 9
         },
         "byEntityType": {
           "augment": 5,
-          "champion": 4,
-          "item": 1
+          "champion": 4
         },
         "byLabel": {},
         "damageRelevant": 0
-      }
+      },
+      "otherModeItems": 1
     },
     {
       "version": "26.22",
@@ -3506,7 +3388,7 @@
                 "pl-pl": "Rdzeń Świtu"
               },
               "text": {
-                "en": "description: 45 Ability Power 12% Heal and Shield Power 200% Base Mana Regen First Light Gain 3% Heal and Shield Power and 10 Ability Power per 100% Base Mana Regen . → 45 Ability Power 12% Heal and Shield Power 200% Base Mana Regen First Light Gain 3% Heal and Shield Power and 15 Ability Power per 100% Base Mana Regen ."
+                "en": "description: 45 Ability Power 16% Heal and Shield Power 100% Base Mana Regen First Light Gain 2% Heal and Shield Power and 10 Ability Power per 100% Base Mana Regen. → 45 Ability Power 16% Heal and Shield Power 100% Base Mana Regen First Light Gain 2% Heal and Shield Power and 15 Ability Power per 100% Base Mana Regen."
               },
               "kind": "changed",
               "detectedAt": "2026-10-21T15:48:18.828108Z",
@@ -3532,63 +3414,63 @@
                     "tr-tr": "Şafağın Özü",
                     "pl-pl": "Rdzeń Świtu"
                   },
-                  "href": "/items/226621"
+                  "href": "/items/6621"
                 }
               ],
               "relatedEntities": [],
               "metrics": [
                 {
                   "label": "description",
-                  "before": "45 Ability Power 12% Heal and Shield Power 200% Base Mana Regen First Light Gain 3% Heal and Shield Power and 10 Ability Power per 100% Base Mana Regen .",
-                  "after": "45 Ability Power 12% Heal and Shield Power 200% Base Mana Regen First Light Gain 3% Heal and Shield Power and 15 Ability Power per 100% Base Mana Regen .",
+                  "before": "45 Ability Power 16% Heal and Shield Power 100% Base Mana Regen First Light Gain 2% Heal and Shield Power and 10 Ability Power per 100% Base Mana Regen.",
+                  "after": "45 Ability Power 16% Heal and Shield Power 100% Base Mana Regen First Light Gain 2% Heal and Shield Power and 15 Ability Power per 100% Base Mana Regen.",
                   "byLocale": {
                     "de-de": {
-                      "before": "45 Fähigkeitsstärke 12 % Heil- und Schildkraft 200 % Grundwert für Manaregeneration Tagesanbruch Du erhältst 3 % Heil- und Schildkraft und 10 Fähigkeitsstärke pro 100 % des Grundwerts für Manaregeneration .",
-                      "after": "45 Fähigkeitsstärke 12 % Heil- und Schildkraft 200 % Grundwert für Manaregeneration Tagesanbruch Du erhältst 3 % Heil- und Schildkraft und 15 Fähigkeitsstärke pro 100 % des Grundwerts für Manaregeneration ."
+                      "before": "45 Fähigkeitsstärke 16 % Heil- und Schildkraft 100 % Grundwert für Manaregeneration Tagesanbruch Du erhältst 2 % Heil- und Schildkraft und 10 Fähigkeitsstärke pro 100 % des Grundwerts für Manaregeneration.",
+                      "after": "45 Fähigkeitsstärke 16 % Heil- und Schildkraft 100 % Grundwert für Manaregeneration Tagesanbruch Du erhältst 2 % Heil- und Schildkraft und 15 Fähigkeitsstärke pro 100 % des Grundwerts für Manaregeneration."
                     },
                     "es-mx": {
-                      "before": "45 de Poder de Habilidad 12% de poder de curaciones y escudos 200% de Regen. de Maná Básica Primera Luz Obtienes un 3% de poder de curaciones y escudos y 10 de Poder de Habilidad por cada un 100% de Regen. de Maná básica .",
-                      "after": "45 de Poder de Habilidad 12% de poder de curaciones y escudos 200% de Regen. de Maná Básica Primera Luz Obtienes un 3% de poder de curaciones y escudos y 15 de Poder de Habilidad por cada un 100% de Regen. de Maná básica ."
+                      "before": "45 de Poder de Habilidad 16% de poder de curaciones y escudos 100% de Regen. de Maná Básica Primera Luz Obtienes un 2% de Curación y Poder de Escudo y 10 de Poder de Habilidad por cada 100% de Regeneración de Maná Básica.",
+                      "after": "45 de Poder de Habilidad 16% de poder de curaciones y escudos 100% de Regen. de Maná Básica Primera Luz Obtienes un 2% de Curación y Poder de Escudo y 15 de Poder de Habilidad por cada 100% de Regeneración de Maná Básica."
                     },
                     "fr-fr": {
-                      "before": "+45 puissance +12% d'efficacité des soins et boucliers +200% de régénération de base du mana Première lumière Vous gagnez 3% d'efficacité des soins et boucliers et 10 puissance tous les 100% de régénération de base du mana .",
-                      "after": "+45 puissance +12% d'efficacité des soins et boucliers +200% de régénération de base du mana Première lumière Vous gagnez 3% d'efficacité des soins et boucliers et 15 puissance tous les 100% de régénération de base du mana ."
+                      "before": "+45 puissance +16% d'efficacité des soins et boucliers +100% de régénération de base du mana Première lumière Vous gagnez +2% d'efficacité des soins et boucliers et +10 puissance tous les 100% de régénération de base du mana.",
+                      "after": "+45 puissance +16% d'efficacité des soins et boucliers +100% de régénération de base du mana Première lumière Vous gagnez +2% d'efficacité des soins et boucliers et +15 puissance tous les 100% de régénération de base du mana."
                     },
                     "ja-jp": {
-                      "before": "魔力 45 体力回復量とシールド量 12% 基本マナ自動回復 200% ファーストライト 基本マナ自動回復100% ごとに、 体力回復量およびシールド量が3% 、 魔力が10 増加する。",
-                      "after": "魔力 45 体力回復量とシールド量 12% 基本マナ自動回復 200% ファーストライト 基本マナ自動回復100% ごとに、 体力回復量およびシールド量が3% 、 魔力が15 増加する。"
+                      "before": "魔力 45 体力回復量とシールド量 16% 基本マナ自動回復 100% ファーストライト 基本マナ自動回復100%ごとに、 体力回復量とシールド量が2% 、 魔力が10 増加する。",
+                      "after": "魔力 45 体力回復量とシールド量 16% 基本マナ自動回復 100% ファーストライト 基本マナ自動回復100%ごとに、 体力回復量とシールド量が2% 、 魔力が15 増加する。"
                     },
                     "ko-kr": {
-                      "before": "주문력 45 체력 회복 및 보호막 12% 기본 마나 재생 200% 태초의 빛 기본 마나 재생 100% 당 체력 회복 및 보호막 효과가 3% , 주문력이 10 증가합니다.",
-                      "after": "주문력 45 체력 회복 및 보호막 12% 기본 마나 재생 200% 태초의 빛 기본 마나 재생 100% 당 체력 회복 및 보호막 효과가 3% , 주문력이 15 증가합니다."
+                      "before": "주문력 45 체력 회복 및 보호막 16% 기본 마나 재생 100% 태초의 빛 기본 마나 재생 100%당 체력 회복 및 보호막 효과가 2% , 주문력이 10 증가합니다.",
+                      "after": "주문력 45 체력 회복 및 보호막 16% 기본 마나 재생 100% 태초의 빛 기본 마나 재생 100%당 체력 회복 및 보호막 효과가 2% , 주문력이 15 증가합니다."
                     },
                     "pl-pl": {
-                      "before": "45 pkt. mocy umiejętności 12% siły leczenia i tarcz 200% podstawowej regeneracji many Pierwsze Światło Zyskujesz 3% siły leczenia i tarcz oraz 10 pkt. mocy umiejętności za każde 100% podstawowej regeneracji many .",
-                      "after": "45 pkt. mocy umiejętności 12% siły leczenia i tarcz 200% podstawowej regeneracji many Pierwsze Światło Zyskujesz 3% siły leczenia i tarcz oraz 15 pkt. mocy umiejętności za każde 100% podstawowej regeneracji many ."
+                      "before": "45 pkt. mocy umiejętności 16% siły leczenia i tarcz 100% podstawowej regeneracji many Pierwsze Światło Zyskujesz 2% siły leczenia i tarcz oraz 10 pkt. mocy umiejętności za każde 100% podstawowej regeneracji many.",
+                      "after": "45 pkt. mocy umiejętności 16% siły leczenia i tarcz 100% podstawowej regeneracji many Pierwsze Światło Zyskujesz 2% siły leczenia i tarcz oraz 15 pkt. mocy umiejętności za każde 100% podstawowej regeneracji many."
                     },
                     "pt-br": {
-                      "before": "45 de Poder de Habilidade 12% de Cura e Resistência do Escudo 200% de Regeneração de Mana base Primeira Luz Recebe 3% de cura e Resistência do Escudo e 10 de Poder de Habilidade a cada 100% de Regeneração de Mana base.",
-                      "after": "45 de Poder de Habilidade 12% de Cura e Resistência do Escudo 200% de Regeneração de Mana base Primeira Luz Recebe 3% de cura e Resistência do Escudo e 15 de Poder de Habilidade a cada 100% de Regeneração de Mana base."
+                      "before": "45 de Poder de Habilidade 16% de Cura e Resistência do Escudo 100% de Regeneração de Mana base Primeira Luz Recebe 2% de cura e Resistência do Escudo e 10 de Poder de Habilidade a cada 100% de Regeneração de Mana base.",
+                      "after": "45 de Poder de Habilidade 16% de Cura e Resistência do Escudo 100% de Regeneração de Mana base Primeira Luz Recebe 2% de cura e Resistência do Escudo e 15 de Poder de Habilidade a cada 100% de Regeneração de Mana base."
                     },
                     "ru-ru": {
-                      "before": "45 силы умений 12% эффективности лечения и щитов 200% базового восстановления маны Первый луч Дает 3% эффективности лечения и щитов и 10 силы умений за каждые 100% баз. восст. маны .",
-                      "after": "45 силы умений 12% эффективности лечения и щитов 200% базового восстановления маны Первый луч Дает 3% эффективности лечения и щитов и 15 силы умений за каждые 100% баз. восст. маны ."
+                      "before": "45 силы умений 16% эффективности лечения и щитов 100% базового восстановления маны Первый луч Увеличивает эффективность лечения и щитов на 2% и силу умений на 10 за каждые 100% базового восстановления маны.",
+                      "after": "45 силы умений 16% эффективности лечения и щитов 100% базового восстановления маны Первый луч Увеличивает эффективность лечения и щитов на 2% и силу умений на 15 за каждые 100% базового восстановления маны."
                     },
                     "tr-tr": {
-                      "before": "45 Yetenek Gücü %12 İyileştirme ve Kalkan Gücü %200 Taban Mana Yenilenmesi İlk Işık Her %100 Taban Mana Yenilenmesi başına %3 İyileştirme ve Kalkan Gücü ile 10 Yetenek Gücü kazandırır.",
-                      "after": "45 Yetenek Gücü %12 İyileştirme ve Kalkan Gücü %200 Taban Mana Yenilenmesi İlk Işık Her %100 Taban Mana Yenilenmesi başına %3 İyileştirme ve Kalkan Gücü ile 15 Yetenek Gücü kazandırır."
+                      "before": "45 Yetenek Gücü %16 İyileştirme ve Kalkan Gücü %100 Taban Mana Yenilenmesi İlk Işık Her %100 Taban Mana Yenilenmesi başına %2 İyileştirme ve Kalkan Gücü ile 10 Yetenek Gücü kazandırır.",
+                      "after": "45 Yetenek Gücü %16 İyileştirme ve Kalkan Gücü %100 Taban Mana Yenilenmesi İlk Işık Her %100 Taban Mana Yenilenmesi başına %2 İyileştirme ve Kalkan Gücü ile 15 Yetenek Gücü kazandırır."
                     },
                     "vi-vn": {
-                      "before": "45 Sức Mạnh Phép Thuật 12% Sức Mạnh Lá Chắn và Hồi Máu 200% Hồi Năng Lượng Cơ Bản Nhất Quang Tăng 3% Sức Mạnh Hồi Máu & Tạo Lá Chắn và 10 Sức Mạnh Phép Thuật với mỗi 100% Hồi Năng Lượng Cơ Bản .",
-                      "after": "45 Sức Mạnh Phép Thuật 12% Sức Mạnh Lá Chắn và Hồi Máu 200% Hồi Năng Lượng Cơ Bản Nhất Quang Tăng 3% Sức Mạnh Hồi Máu & Tạo Lá Chắn và 15 Sức Mạnh Phép Thuật với mỗi 100% Hồi Năng Lượng Cơ Bản ."
+                      "before": "45 Sức Mạnh Phép Thuật 16% Sức Mạnh Lá Chắn và Hồi Máu 100% Hồi Năng Lượng Cơ Bản Nhất Quang Tăng 2% Sức Mạnh Hồi Máu & Tạo Lá Chắn và 10 Sức Mạnh Phép Thuật với mỗi 100% Hồi Năng Lượng Cơ Bản.",
+                      "after": "45 Sức Mạnh Phép Thuật 16% Sức Mạnh Lá Chắn và Hồi Máu 100% Hồi Năng Lượng Cơ Bản Nhất Quang Tăng 2% Sức Mạnh Hồi Máu & Tạo Lá Chắn và 15 Sức Mạnh Phép Thuật với mỗi 100% Hồi Năng Lượng Cơ Bản."
                     },
                     "zh-cn": {
-                      "before": "45 法术强度 12% 治疗和护盾强度 200% 基础法力回复 最初之光 每 100%基础法力回复 获得 3%治疗和护盾强度 和 10法术强度 。",
-                      "after": "45 法术强度 12% 治疗和护盾强度 200% 基础法力回复 最初之光 每 100%基础法力回复 获得 3%治疗和护盾强度 和 15法术强度 。"
+                      "before": "45 法术强度 16% 治疗和护盾强度 100% 基础法力回复 最初之光 每100%基础法力回复获得 2%治疗和护盾强度 和 10法术强度 。",
+                      "after": "45 法术强度 16% 治疗和护盾强度 100% 基础法力回复 最初之光 每100%基础法力回复获得 2%治疗和护盾强度 和 15法术强度 。"
                     },
                     "zh-tw": {
-                      "before": "45 魔法攻擊 12% 治療及護盾強度 200% 基礎魔力回復 曙光 每有 100%基礎魔力回復 ，便增加 3%治療、護盾量 與 10魔攻 。",
-                      "after": "45 魔法攻擊 12% 治療及護盾強度 200% 基礎魔力回復 曙光 每有 100%基礎魔力回復 ，便增加 3%治療、護盾量 與 15魔攻 。"
+                      "before": "45 魔法攻擊 16% 治療及護盾強度 100% 基礎魔力回復 曙光 每有100%基礎魔力回復，便會增加 2%治療、護盾量 與 10魔法攻擊 。",
+                      "after": "45 魔法攻擊 16% 治療及護盾強度 100% 基礎魔力回復 曙光 每有100%基礎魔力回復，便會增加 2%治療、護盾量 與 15魔法攻擊 。"
                     }
                   }
                 }
@@ -3721,118 +3603,6 @@
               ],
               "labels": [
                 "cost"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Poro-Snax",
-                "zh-tw": "Poro-Snax",
-                "zh-cn": "Poro-Snax",
-                "ja-jp": "Poro-Snax",
-                "ko-kr": "Poro-Snax",
-                "es-mx": "Poro-Snax",
-                "pt-br": "Poro-Snax",
-                "de-de": "Poro-Snax",
-                "fr-fr": "Poro-Snax",
-                "ru-ru": "Poro-Snax",
-                "vi-vn": "Poro-Snax",
-                "tr-tr": "Poro-Snax",
-                "pl-pl": "Poro-Snax"
-              },
-              "text": {
-                "en": "description: Active - Consume: Serves a scrumptious scoop to a nearby Poro, causing it to grow in size. This savory blend of Avarosan hen and Freljordian herbs—now finished with a touch of refined Demacian sugarcraft—contains the essential nutrients necessary to keep your Poro positively radiant. All proceeds will be donated towards the Cloudfield Youth Choir. Help a Demacian child afford an etwahl, today! → Active - Consume: Serves a scrumptious scoop to a nearby Poro, causing it to grow in size. This dazzling confection, coated in sugar crystals, contains all the essential ingredients to keep a Poro sparkling from every angle. Best served under a spotlight. Side effects may include spontaneous dancing, irresistible stage presence, and a fever for the dance floor!"
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-21T15:48:18.828108Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "poro-snax",
-                  "name": "Poro-Snax",
-                  "known": false,
-                  "names": {
-                    "zh-tw": "Poro-Snax",
-                    "zh-cn": "Poro-Snax",
-                    "ja-jp": "Poro-Snax",
-                    "ko-kr": "Poro-Snax",
-                    "es-mx": "Poro-Snax",
-                    "pt-br": "Poro-Snax",
-                    "de-de": "Poro-Snax",
-                    "fr-fr": "Poro-Snax",
-                    "ru-ru": "Poro-Snax",
-                    "vi-vn": "Poro-Snax",
-                    "tr-tr": "Poro-Snax",
-                    "pl-pl": "Poro-Snax"
-                  }
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "description",
-                  "before": "Active - Consume: Serves a scrumptious scoop to a nearby Poro, causing it to grow in size. This savory blend of Avarosan hen and Freljordian herbs—now finished with a touch of refined Demacian sugarcraft—contains the essential nutrients necessary to keep your Poro positively radiant. All proceeds will be donated towards the Cloudfield Youth Choir. Help a Demacian child afford an etwahl, today!",
-                  "after": "Active - Consume: Serves a scrumptious scoop to a nearby Poro, causing it to grow in size. This dazzling confection, coated in sugar crystals, contains all the essential ingredients to keep a Poro sparkling from every angle. Best served under a spotlight. Side effects may include spontaneous dancing, irresistible stage presence, and a fever for the dance floor!",
-                  "byLocale": {
-                    "de-de": {
-                      "before": "Aktiv – Konsumieren: Dient einem Poro in der Nähe als Leckerchen, das ihn größer werden lässt. Diese schmackhafte Mischung aus Avarosa-Hühnchen und Kräutern aus Freljord – geschmacklich abgerundet von demacianischen Zuckerbäckern – enthält alle wichtigen Nährstoffe, die dein Poro braucht, um kerngesund bleiben. Der gesamte Erlös wird an den Wolkenfelder Jugendchor gespendet. Hilf noch heute einem Kind aus Demacia, sich ein Etwahl leisten zu können!",
-                      "after": "Aktiv – Konsumieren: Dient einem Poro in der Nähe als Leckerchen, das ihn größer werden lässt. Diese umwerfende, mit Zuckerkristallen überzogene Süßigkeit enthält alle wichtigen Zutaten, um einen Poro aus jedem Blickwinkel funkeln zu lassen. Wird am besten unter einem Scheinwerfer serviert. Nebenwirkungen können spontanes Tanzen, eine unwiderstehliche Bühnenpräsenz und Tanzflächenfieber sein!"
-                    },
-                    "es-mx": {
-                      "before": "Activa, Consumir: Le obsequia una deliciosa galletita a un poro cercano y lo hace crecer. Una sabrosa mezcla de carne de gallina avarosana y hierbas frescas de El Fréljord, ahora con un toque de fina repostería demaciana. Contiene los nutrientes esenciales para que tu poro esté siempre radiante. Todas las ganancias se donarán al Coro Juvenil de Cloudfield. ¡Ayuda a un niño demaciano a comprarse un etwahl hoy mismo!",
-                      "after": "Activa, Consumir: Le obsequia una deliciosa galletita a un poro cercano y lo hace crecer. Este deslumbrante dulce, espolvoreado con cristales de azúcar, contiene todos los ingredientes esenciales para hacer que un poro brille desde todos los ángulos. Se disfruta mejor bajo un reflector. Los efectos secundarios pueden incluir baile espontáneo, una presencia escénica irresistible, ¡y unas ganas irrefrenables de salir a bailar!"
-                    },
-                    "fr-fr": {
-                      "before": "Propriété active - Consommation : sert une bonne ration à un Poro proche, ce qui le fait grandir. Ce mélange savoureux de poule avarosane et d'herbes du Freljord, désormais sublimé par une touche raffinée de confiserie demacienne, contient les nutriments essentiels pour aider votre Poro à garder tout son éclat. L'intégralité des bénéfices sera reversée au Chœur des jeunes de Nimbechamp. Aidez un enfant demacien à s'offrir un etwahl, aujourd'hui !",
-                      "after": "Propriété active - Consommation : Une bonne ration est servie à un Poro proche, ce qui le fait grandir. Cette confiserie étincelante, enrobée de cristaux de sucre, contient tous les ingrédients indispensables pour qu'un Poro brille de mille feux. À savourer sous les projecteurs. Les effets secondaires peuvent inclure une envie irrésistible de danser, une présence scénique exceptionnelle et une véritable fièvre du dancefloor !"
-                    },
-                    "ja-jp": {
-                      "before": "発動効果 - 消費: 近くにいるポロに美味しいおやつを食べさせてサイズを大きくする。 アヴァローサ産の鶏肉とフレヨルド産ハーブをブレンドして、仕上げに洗練されたデマーシアのシュガークラフトが追加された風味豊かな一品は、ポロをポジティブに輝かせるために必要な栄養をしっかり含んでいます。 収益はすべて、クラウドフィールド少年合唱団に寄付されます。デマーシアの子供たちにエトワールを届ける活動を、今すぐ支援しましょう！",
-                      "after": "発動効果 - 消費: 近くにいるポロに美味しいおやつを食べさせてサイズを大きくする。 砂糖のクリスタルでコーティングされたこの眩しいお菓子には、ポロがどこから見てもキラキラ輝けるようにするための材料が含まれている。スポットライトの下で食べるのがおススメ。副作用: 衝動的なダンス、ステージにおける圧倒的な存在感、そしてダンスフロアに対する情熱！"
-                    },
-                    "ko-kr": {
-                      "before": "사용 시 - 소모: 근처에 있는 포로에게 맛있는 간식을 주세요. 간식을 받은 포로가 커집니다. 아바로사 암탉과 프렐요드산 허브로 맛있게 조리되어 데마시아 설탕 공예가가 마무리한 영양 만점 요리. 포로에게 먹이면 포로의 털에 윤기가 흐릅니다. 수익금은 전액 클라우드필드 청소년 합창단에 기부됩니다. 데마시아 어린이가 에트왈을 장만할 수 있도록 도와주세요!",
-                      "after": "사용 시 - 소모: 주변에 있는 포로에게 맛있는 간식을 주세요. 간식을 받은 포로가 커집니다. 설탕 결정으로 둘러싸인 이 눈부신 과자에는 포로를 어느 각도에서나 반짝이게 해 주는 핵심 성분이 모두 담겨 있습니다. 스포트라이트 아래에서 맛봐야 제맛입니다. 단, 저절로 나오는 춤, 거부할 수 없는 무대 존재감 그리고 무대를 향한 뜨거운 열정이라는 부작용이 나타날 수 있습니다!"
-                    },
-                    "pl-pl": {
-                      "before": "Użycie — Zużyj: Serwuje przepyszną porcję pobliskiemu Poro, zwiększając jego rozmiary. Ta smakowita mieszanka avarosańskich kur i freljordzkich ziół — teraz z dodatkiem wyrafinowanego demaciańskiego cukiernictwa — zawiera niezbędne składniki odżywcze, dzięki którym twój Poro będzie promienieć z radości. Cały dochód zostanie przekazany na rzecz Młodzieżowego Chóru z Chmurłanu. Pomóż demaciańskiemu dziecku kupić etwahl!",
-                      "after": "Użycie — Zużyj: Serwuje przepyszną porcję pobliskiemu Poro, zwiększając jego rozmiary. Ten olśniewający, posypany cukrem smakołyk zawiera wszystkie niezbędne składniki, dzięki którym Poro będzie lśnić. Najlepiej smakuje w blasku reflektorów. Efekty uboczne mogą obejmować spontaniczny taniec, charyzmę na scenie i gorączkę parkietu!"
-                    },
-                    "pt-br": {
-                      "before": "Ativo – Consumir: Serve uma porção generosa a um Poro próximo, fazendo com que ele aumente de tamanho. Finalizada com um toque de Docemancia demaciana, esta saborosa mistura de galinha avarosiana com ervas freljordanas contém os nutrientes essenciais para manter seu Poro positivamente radiante. Toda a renda será doada para o Coro Juvenil de Campinuvem. Ajude uma criança demaciana a comprar um etwahl hoje mesmo!",
-                      "after": "Ativo – Consumir: Serve uma porção generosa a um Poro próximo, fazendo com que ele aumente de tamanho. Esta guloseima deslumbrante, coberta de cristais de açúcar, contém todos os ingredientes essenciais para manter um Poro brilhando de todos os ângulos. Ideal para os holofotes. Os efeitos colaterais podem incluir dança espontânea, presença de palco irresistível e uma febre pela pista de dança!"
-                    },
-                    "ru-ru": {
-                      "before": "Активно – поглощение: Вы подбрасываете горсть восхитительного лакомства ближайшему поро – и он растет в размерах. Это пикантное сочетание мяса аваросских курочек и фрельйордских трав, приправленное изысканными демасийскими сладостями, содержит все основные питательные элементы, что помогут вашим поро лучиться радостью. Все вырученные средства будут переданы Молодежному хору Клаудфилда. Помогите демасийскому ребенку накопить на этваль!",
-                      "after": "Активно – поглощение: Вы подбрасываете горсть восхитительного лакомства ближайшему поро, и он растет в размерах. Это потрясающее лакомство, покрытое кристалликами сахара, содержит все необходимые вещества для того, чтобы поро сиял с любого ракурса. Рекомендуется подавать при свете софитов. Может появиться внезапное желание пуститься в пляс, неотразимость на сцене и тяга отжигать на танцполе!"
-                    },
-                    "tr-tr": {
-                      "before": "Aktif - Tüket: Yakındaki bir poroya bu leziz yemden bir kaşık vererek onun büyümesine sebep olur. Avarosa tavuğu ile Freljord otlarından oluşan ve rafine Demacia şekerleriyle süslenmiş bu lezzetli karışım, poronun ışıldamasını sağlamak için gerekli temel besin değerlerine sahip. Tüm gelir Bulutçayır Gençlik Korosu'na bağışlanacak. Bugün bir Demacia'lı çocuğun etwahl almasına yardım et!",
-                      "after": "Aktif - Tüket: Yakındaki bir poroya bu leziz yemden bir kaşık vererek onun büyümesine sebep olur. Şeker kristalleriyle kaplı bu göz kamaştırıcı şekerleme, bir poronun tepeden tırnağa ışıldaması için gereken her malzemeyi içerir. Spot ışıkları altında servis edilmesi önerilir. Yan etkileri arasında aniden dans etmeye başlamak, karşı konulamaz bir sahne karizması ve dans pistine doyamamak bulunabilir."
-                    },
-                    "vi-vn": {
-                      "before": "Kích Hoạt - Tiêu Thụ: Thiết đãi chú Poro bên cạnh một bữa ăn tuyệt hảo, khiến nó lớn hơn. Sự hòa quyện đậm vị giữa gà Avarosa và thảo mộc Freljord này - nay được hoàn thiện với điểm nhấn từ nghệ thuật đường tinh luyện Demacia - chứa đầy dưỡng chất thiết yếu giúp Poro của bạn luôn rạng rỡ ngời ngời. Toàn bộ số tiền thu được sẽ được quyên góp cho Dàn Hợp Xướng Thiếu Niên Cloudfield. Hãy chung tay giúp một đứa trẻ Demacia mua được một cây etwahl ngay hôm nay!",
-                      "after": "Kích Hoạt - Tiêu Thụ: Thiết đãi chú Poro bên cạnh một bữa ăn tuyệt hảo, khiến nó lớn hơn. Món bánh lấp lánh phủ đầy tinh thể đường này chứa đủ mọi nguyên liệu cần thiết để giúp Poro tỏa sáng từ mọi góc nhìn. Ngon nhất khi được thưởng thức dưới ánh đèn sân khấu. Tác dụng phụ có thể bao gồm: bất chợt nhảy múa, thần thái sân khấu không thể cưỡng lại và cơn cuồng nhiệt muốn quẩy tung sàn nhảy!"
-                    },
-                    "zh-cn": {
-                      "before": "主动 - 消耗： 用一勺美味来招待附近的一只魄罗，来让它体型长大。 这道由阿瓦罗萨鸡与弗雷尔卓德香草——再添上一抹精致的德玛西亚糖花工艺——所搭配的美味，包含了多种必备精华营养素，绝对能让你的魄罗保持容光焕发。 所有收入都将被捐献给云丛青年合唱团。今天就帮一个德玛西亚孩童买下一架叆华！",
-                      "after": "主动 - 消耗： 用一勺美味来招待附近的一只魄罗，来让它体型长大。 这道裹满糖晶、令人惊叹的甜点，包含了所有必备精华营养素，绝对能让你的魄罗无死角地保持容光焕发。最好在聚光灯下享用。副作用可能包括自发跳舞，无法抗拒的舞台表演，以及对舞池的狂热！"
-                    },
-                    "zh-tw": {
-                      "before": "主動─消耗： 將一勺美味的飼料餵給附近的普羅，讓他越長越大。 這種可口飼料的主要成分是艾伐洛森母雞以及弗雷爾卓德藥草，並透過蒂瑪西亞糖藝精心製作，其富含的必要營養素保證能讓普羅容光煥發。 所有收益將全數捐贈給雲之地青年合唱團。幫助蒂瑪西亞孩子購買星之琴，今天就開始行動吧！",
-                      "after": "主動─消耗： 將一匙美味食物餵給附近的普羅，讓牠越長越大。 這款裹滿糖粒的甜點絢麗奪目，蘊含讓普羅從各個角度看都閃閃發亮的所有必備成分。在聚光燈下享用效果最佳。副作用可能包括不自覺地跳舞、無法抗拒的舞台魅力，以及對舞池的狂熱！"
-                    }
-                  }
-                }
-              ],
-              "labels": [
-                "description"
               ],
               "impact": {
                 "damageRelevant": false,
@@ -4085,20 +3855,21 @@
         ]
       },
       "summary": {
-        "totalChanges": 16,
+        "totalChanges": 15,
         "byKind": {
-          "changed": 13,
+          "changed": 12,
           "removed": 1,
           "added": 2
         },
         "byEntityType": {
           "augment": 4,
           "champion": 7,
-          "item": 5
+          "item": 4
         },
         "byLabel": {},
         "damageRelevant": 0
-      }
+      },
+      "otherModeItems": 2
     },
     {
       "version": "26.20",
@@ -4747,12 +4518,12 @@
                 "pl-pl": "Hextechowy Pas Rakietowy"
               },
               "text": {
-                "en": "description: 95 Ability Power 400 Health 20 Ability Haste Active - Supersonic: Dash in target direction, unleashing an arc of magic missiles that deal damage. → 95 Ability Power 400 Health 10 Ability Haste Active - Supersonic: Dash in target direction, unleashing an arc of magic missiles that deal damage."
+                "en": "description: 60 Ability Power 350 Health 20 Ability Haste Supersonic Dash in target direction, unleashing missiles that deal magic damage . → 60 Ability Power 350 Health 10 Ability Haste Supersonic Dash in target direction, unleashing missiles that deal magic damage ."
               },
               "kind": "changed",
               "detectedAt": "2026-10-08T22:29:46.567497Z",
               "isHotfix": false,
-              "landedFromPbe": false,
+              "landedFromPbe": true,
               "targets": [
                 {
                   "type": "item",
@@ -4773,235 +4544,65 @@
                     "tr-tr": "Hextech Füzekemer",
                     "pl-pl": "Hextechowy Pas Rakietowy"
                   },
-                  "href": "/items/223152"
+                  "href": "/items/3152"
                 }
               ],
               "relatedEntities": [],
               "metrics": [
                 {
                   "label": "description",
-                  "before": "95 Ability Power 400 Health 20 Ability Haste Active - Supersonic: Dash in target direction, unleashing an arc of magic missiles that deal damage.",
-                  "after": "95 Ability Power 400 Health 10 Ability Haste Active - Supersonic: Dash in target direction, unleashing an arc of magic missiles that deal damage.",
+                  "before": "60 Ability Power 350 Health 20 Ability Haste Supersonic Dash in target direction, unleashing missiles that deal magic damage .",
+                  "after": "60 Ability Power 350 Health 10 Ability Haste Supersonic Dash in target direction, unleashing missiles that deal magic damage .",
                   "byLocale": {
                     "de-de": {
-                      "before": "95 Fähigkeitsstärke 400 Leben 20 Fähigkeitstempo Aktiv – Überschall: Springe in Zielrichtung und feuere in einem bogenförmigen Bereich Magiegeschosse ab, die Schaden verursachen.",
-                      "after": "95 Fähigkeitsstärke 400 Leben 10 Fähigkeitstempo Aktiv – Überschall: Springe in Zielrichtung und feuere in einem bogenförmigen Bereich Magiegeschosse ab, die Schaden verursachen."
+                      "before": "60 Fähigkeitsstärke 350 Leben 20 Fähigkeitstempo Überschall Du springst in Zielrichtung und feuerst Geschosse ab, die magischen Schaden verursachen.",
+                      "after": "60 Fähigkeitsstärke 350 Leben 10 Fähigkeitstempo Überschall Du springst in Zielrichtung und feuerst Geschosse ab, die magischen Schaden verursachen."
                     },
                     "es-mx": {
-                      "before": "95 de Poder de Habilidad 400 de Vida 20 de Aceleración de Habilidad Activa: Supersónico: Desplázate en la dirección objetivo y libera un arco de misiles mágicos que infligen daño.",
-                      "after": "95 de Poder de Habilidad 400 de Vida 10 de Aceleración de Habilidad Activa: Supersónico: Desplázate en la dirección objetivo y libera un arco de misiles mágicos que infligen daño."
+                      "before": "60 de Poder de Habilidad 350 de Vida 20 de Aceleración de Habilidad Supersónico Te desplazas en la dirección objetivo y liberas misiles que infligen daño mágico .",
+                      "after": "60 de Poder de Habilidad 350 de Vida 10 de Aceleración de Habilidad Supersónico Te desplazas en la dirección objetivo y liberas misiles que infligen daño mágico ."
                     },
                     "fr-fr": {
-                      "before": "+95 puissance +400 PV +20 accélération de compétence Propriété active - Supersonique : vous vous ruez dans la direction ciblée en lançant une vague de projectiles magiques qui infligent des dégâts.",
-                      "after": "+95 puissance +400 PV +10 accélération de compétence Propriété active - Supersonique : vous vous ruez dans la direction ciblée en lançant une vague de projectiles magiques qui infligent des dégâts."
+                      "before": "+60 puissance +350 PV +20 accélération de compétence Supersonique Vous vous ruez dans la direction ciblée en lançant des projectiles qui infligent des dégâts magiques .",
+                      "after": "+60 puissance +350 PV +10 accélération de compétence Supersonique Vous vous ruez dans la direction ciblée en lançant des projectiles qui infligent des dégâts magiques ."
                     },
                     "ja-jp": {
-                      "before": "魔力 95 体力 400 スキルヘイスト 20 発動効果 - 超音速: 指定方向にダッシュし、ダメージを与える魔弾を扇状に放つ。",
-                      "after": "魔力 95 体力 400 スキルヘイスト 10 発動効果 - 超音速: 指定方向にダッシュし、ダメージを与える魔弾を扇状に放つ。"
+                      "before": "魔力 60 体力 350 スキルヘイスト 20 超音速 指定方向にダッシュして複数の魔弾を放ち、 魔法ダメージ を与える。",
+                      "after": "魔力 60 体力 350 スキルヘイスト 10 超音速 指定方向にダッシュして複数の魔弾を放ち、 魔法ダメージ を与える。"
                     },
                     "ko-kr": {
-                      "before": "주문력 95 체력 400 스킬 가속 20 사용 시 - 초음속: 지정 방향으로 돌진하며 부채꼴 모양으로 피해를 입히는 마법 탄환을 발사합니다.",
-                      "after": "주문력 95 체력 400 스킬 가속 10 사용 시 - 초음속: 지정 방향으로 돌진하며 부채꼴 모양으로 피해를 입히는 마법 탄환을 발사합니다."
+                      "before": "주문력 60 체력 350 스킬 가속 20 초음속 지정 방향으로 돌진하며 마법 피해 를 입히는 탄환을 발사합니다.",
+                      "after": "주문력 60 체력 350 스킬 가속 10 초음속 지정 방향으로 돌진하며 마법 피해 를 입히는 탄환을 발사합니다."
                     },
                     "pl-pl": {
-                      "before": "95 pkt. mocy umiejętności 400 pkt. zdrowia 20 jedn. przyspieszenia umiejętności Użycie — Ponaddźwiękowość: Doskakujesz w wybranym kierunku, wystrzeliwując łuk magicznych pocisków, które zadają obrażenia.",
-                      "after": "95 pkt. mocy umiejętności 400 pkt. zdrowia 10 jedn. przyspieszenia umiejętności Użycie — Ponaddźwiękowość: Doskakujesz w wybranym kierunku, wystrzeliwując łuk magicznych pocisków, które zadają obrażenia."
+                      "before": "60 pkt. mocy umiejętności 350 pkt. zdrowia 20 jedn. przyspieszenia umiejętności Ponaddźwiękowość Doskakujesz w wybranym kierunku, wystrzeliwując pociski, które zadają obrażenia magiczne .",
+                      "after": "60 pkt. mocy umiejętności 350 pkt. zdrowia 10 jedn. przyspieszenia umiejętności Ponaddźwiękowość Doskakujesz w wybranym kierunku, wystrzeliwując pociski, które zadają obrażenia magiczne ."
                     },
                     "pt-br": {
-                      "before": "95 de Poder de Habilidade 400 de Vida 20 de Aceleração de Habilidade Ativo – Supersônico: avança na direção-alvo, disparando um arco de projéteis mágicos que causa dano.",
-                      "after": "95 de Poder de Habilidade 400 de Vida 10 de Aceleração de Habilidade Ativo – Supersônico: avança na direção-alvo, disparando um arco de projéteis mágicos que causa dano."
+                      "before": "60 de Poder de Habilidade 350 de Vida 20 de Aceleração de Habilidade Supersônico Avança na direção-alvo, disparando projéteis que causam Dano Mágico .",
+                      "after": "60 de Poder de Habilidade 350 de Vida 10 de Aceleração de Habilidade Supersônico Avança na direção-alvo, disparando projéteis que causam Dano Mágico ."
                     },
                     "ru-ru": {
-                      "before": "95 силы умений 400 здоровья 20 ускорения умений Активно – Сверхзвуковая атака: вы совершаете рывок в выбранном направлении, выпуская перед собой веер ракет, которые наносят урон.",
-                      "after": "95 силы умений 400 здоровья 10 ускорения умений Активно – Сверхзвуковая атака: вы совершаете рывок в выбранном направлении, выпуская перед собой веер ракет, которые наносят урон."
+                      "before": "60 силы умений 350 здоровья 20 ускорения умений Сверхзвуковая атака Вы совершаете рывок в выбранном направлении, выпуская ракеты, которые наносят магический урон .",
+                      "after": "60 силы умений 350 здоровья 10 ускорения умений Сверхзвуковая атака Вы совершаете рывок в выбранном направлении, выпуская ракеты, которые наносят магический урон ."
                     },
                     "tr-tr": {
-                      "before": "95 Yetenek Gücü 400 Can 20 Yetenek Hızı Aktif - Ses Patlaması: Hedef yöne atılarak hasar veren büyü atışları fırlatırsın.",
-                      "after": "95 Yetenek Gücü 400 Can 10 Yetenek Hızı Aktif - Ses Patlaması: Hedef yöne atılarak hasar veren büyü atışları fırlatırsın."
+                      "before": "60 Yetenek Gücü 350 Can 20 Yetenek Hızı Ses Patlaması Hedef yöne atılarak büyü hasarı veren atışlar fırlatırsın.",
+                      "after": "60 Yetenek Gücü 350 Can 10 Yetenek Hızı Ses Patlaması Hedef yöne atılarak büyü hasarı veren atışlar fırlatırsın."
                     },
                     "vi-vn": {
-                      "before": "95 Sức Mạnh Phép Thuật 400 Máu 20 Điểm Hồi Kỹ Năng Kích hoạt - Lướt Siêu Thanh: Lướt theo hướng chỉ định, bắn ra một loạt tia lửa ma thuật gây sát thương.",
-                      "after": "95 Sức Mạnh Phép Thuật 400 Máu 10 Điểm Hồi Kỹ Năng Kích hoạt - Lướt Siêu Thanh: Lướt theo hướng chỉ định, bắn ra một loạt tia lửa ma thuật gây sát thương."
+                      "before": "60 Sức Mạnh Phép Thuật 350 Máu 20 Điểm Hồi Kỹ Năng Lướt Siêu Thanh Lướt về hướng chỉ định, bắn ra loạt tia lửa gây sát thương phép .",
+                      "after": "60 Sức Mạnh Phép Thuật 350 Máu 10 Điểm Hồi Kỹ Năng Lướt Siêu Thanh Lướt về hướng chỉ định, bắn ra loạt tia lửa gây sát thương phép ."
                     },
                     "zh-cn": {
-                      "before": "95 法术强度 400 生命值 20 技能急速 主动 - 超音速： 朝着目标方向冲刺，释放一道魔法弹圆弧，造成魔法伤害。",
-                      "after": "95 法术强度 400 生命值 10 技能急速 主动 - 超音速： 朝着目标方向冲刺，释放一道魔法弹圆弧，造成魔法伤害。"
+                      "before": "60 法术强度 350 生命值 20 技能急速 超音速 朝着目标方向冲刺，释放多颗魔法弹，魔法弹造成 魔法伤害 。",
+                      "after": "60 法术强度 350 生命值 10 技能急速 超音速 朝着目标方向冲刺，释放多颗魔法弹，魔法弹造成 魔法伤害 。"
                     },
                     "zh-tw": {
-                      "before": "95 魔法攻擊 400 生命 20 技能加速 主動─ 超音速： 朝目標方向衝刺，釋放一波魔法飛彈造成傷害。",
-                      "after": "95 魔法攻擊 400 生命 10 技能加速 主動─ 超音速： 朝目標方向衝刺，釋放一波魔法飛彈造成傷害。"
+                      "before": "60 魔法攻擊 350 生命 20 技能加速 超音速 朝目標方向衝刺，釋放飛彈並造成 魔法傷害 。",
+                      "after": "60 魔法攻擊 350 生命 10 技能加速 超音速 朝目標方向衝刺，釋放飛彈並造成 魔法傷害 。"
                     }
                   }
-                }
-              ],
-              "labels": [
-                "description"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Top Lane Quest",
-                "zh-tw": "Top Lane Quest",
-                "zh-cn": "Top Lane Quest",
-                "ja-jp": "Top Lane Quest",
-                "ko-kr": "Top Lane Quest",
-                "es-mx": "Top Lane Quest",
-                "pt-br": "Top Lane Quest",
-                "de-de": "Top Lane Quest",
-                "fr-fr": "Top Lane Quest",
-                "ru-ru": "Top Lane Quest",
-                "vi-vn": "Top Lane Quest",
-                "tr-tr": "Top Lane Quest",
-                "pl-pl": "Top Lane Quest"
-              },
-              "text": {
-                "en": "description: Takedown champions, minions, towers, plates, and epic monsters to complete your quest. Earn points much faster in top lane! Rewards • Enhance your Teleport with a large max-health shield on use • Flat bonus experience, more experience from all sources, and increased level cap → Takedown champions, minions, towers, plates, and epic monsters to complete your quest. Earn points much faster in top lane! Rewards • Enhance your Teleport with a large max-health shield on use and reduced cooldown • Flat bonus experience, more experience from all sources, and increased level cap"
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-08T22:29:46.567497Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "top-lane-quest",
-                  "name": "Top Lane Quest",
-                  "known": false,
-                  "names": {
-                    "zh-tw": "Top Lane Quest",
-                    "zh-cn": "Top Lane Quest",
-                    "ja-jp": "Top Lane Quest",
-                    "ko-kr": "Top Lane Quest",
-                    "es-mx": "Top Lane Quest",
-                    "pt-br": "Top Lane Quest",
-                    "de-de": "Top Lane Quest",
-                    "fr-fr": "Top Lane Quest",
-                    "ru-ru": "Top Lane Quest",
-                    "vi-vn": "Top Lane Quest",
-                    "tr-tr": "Top Lane Quest",
-                    "pl-pl": "Top Lane Quest"
-                  }
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "description",
-                  "before": "Takedown champions, minions, towers, plates, and epic monsters to complete your quest. Earn points much faster in top lane! Rewards • Enhance your Teleport with a large max-health shield on use • Flat bonus experience, more experience from all sources, and increased level cap",
-                  "after": "Takedown champions, minions, towers, plates, and epic monsters to complete your quest. Earn points much faster in top lane! Rewards • Enhance your Teleport with a large max-health shield on use and reduced cooldown • Flat bonus experience, more experience from all sources, and increased level cap",
-                  "byLocale": {
-                    "de-de": {
-                      "before": "Schalte Champions, Vasallen, Türme, Panzerung und epische Monster aus, um deine Quest abzuschließen. Auf der oberen Lane erhältst du viel schneller Punkte! Belohnungen • Verbesserte Teleportation, die bei Benutzung einen starken Schild basierend auf dem max. Leben gewährt • Bonuserfahrung, mehr Erfahrung aus allen Quellen und Erhöhung der Stufenobergrenze",
-                      "after": "Schalte Champions, Vasallen, Türme, Panzerung und epische Monster aus, um deine Quest abzuschließen. Auf der oberen Lane erhältst du viel schneller Punkte! Belohnungen • Verbesserte Teleportation, die bei Benutzung einen starken Schild basierend auf dem max. Leben und verringerte Abklingzeit gewährt • Bonuserfahrung, mehr Erfahrung aus allen Quellen und Erhöhung der Stufenobergrenze"
-                    },
-                    "es-mx": {
-                      "before": "Derriba campeones y súbditos, destruye torretas y placas, y asesina monstruos épicos para completar tu misión. ¡Obtienes puntos mucho más rápido si lo haces en el carril superior! Recompensas • Teleportación se mejora y otorga un escudo que equivale a una gran cantidad de vida máxima • Experiencia adicional fija, más experiencia de todas las fuentes y un aumento del límite de nivel",
-                      "after": "Derriba campeones y súbditos, destruye torretas y placas, y asesina monstruos épicos para completar la misión. ¡Obtienes puntos mucho más rápido si lo haces en el carril superior! Recompensas • Teleportación se mejora y otorga un escudo que equivale a una gran cantidad de vida máxima y tiene menor enfriamiento • Experiencia adicional fija, más experiencia de todas las fuentes y un aumento del límite de nivel"
-                    },
-                    "fr-fr": {
-                      "before": "Éliminez des champions, des sbires, détruisez des tourelles, des plaques et anéantissez des monstres épiques pour terminer votre quête. La voie du haut vous permet de gagner des points plus rapidement. Récompenses • Amélioration de Téléportation : bouclier en fonction des PV max lorsque vous utilisez ce sort d'invocateur. • Bonus fixe d'XP, plus d'XP de toutes les sources et limite de niveau augmentée.",
-                      "after": "Éliminez des champions, des sbires, détruisez des tourelles, des plaques et anéantissez des monstres épiques pour terminer votre quête. La voie du haut vous permet de gagner des points plus rapidement. Récompenses • Amélioration de Téléportation avec un bouclier important en fonction des PV à l'utilisation, et délai de récupération réduit. • Gain d'un bonus fixe d'XP, gain d'XP bonus (toutes sources confondues) et votre limite de niveau est augmentée."
-                    },
-                    "ja-jp": {
-                      "before": "クエストを完了するには、チャンピオン、ミニオン、タワー、プレート、エピックモンスターのキルまたはアシストを獲得しよう。トップレーンで効率的にポイントを獲得しよう！ 報酬 • テレポート使用時、最大体力に応じた強力なシールドを獲得 • 追加の経験値(固定値)、すべてのソースからの獲得経験値増加、レベル上限の引き上げ",
-                      "after": "クエストを完了するには、チャンピオン、ミニオン、タワー、プレート、エピックモンスターのキルまたはアシストを獲得しよう。トップレーンで効率的にポイントを獲得しよう！ 報酬 • テレポート使用時、最大体力に応じた強力なシールドを獲得しクールダウンが短縮 • 追加の経験値(固定値)、すべてのソースからの獲得経験値増加、レベル上限の引き上げ"
-                    },
-                    "ko-kr": {
-                      "before": "챔피언, 미니언, 포탑, 포탑 방패, 에픽 몬스터 처치에 관여하면 퀘스트가 완료됩니다. 상단 공격로에서는 포인트를 훨씬 더 빠르게 획득합니다! 보상 • 순간이동이 강화되어 사용 시 대량의 최대 체력 비례 보호막 부여 • 고정 추가 경험치, 모든 요소로부터 얻는 경험치 증가, 레벨 제한 상승",
-                      "after": "챔피언, 미니언, 포탑, 포탑 방패, 에픽 몬스터 처치에 관여하면 퀘스트가 완료됩니다. 상단 공격로에서는 포인트를 훨씬 더 빠르게 획득합니다! 보상 • 순간이동이 강화되어 사용 시 대량의 최대 체력 비례 보호막 부여 및 재사용 대기시간 감소 • 고정 추가 경험치, 모든 요소로부터 얻는 경험치 증가, 레벨 제한 상승"
-                    },
-                    "pl-pl": {
-                      "before": "Bierz udział w zabójstwach bohaterów, zabijaj stwory, potężne potwory oraz niszcz wieże i płyty opancerzenia, aby ukończyć zadanie. Zdobywaj punkty w górnej alei znacznie szybciej! Nagrody • Teleportacja zapewnia tarczę skalującą się z maksymalnym zdrowiem po użyciu • Stałe dodatkowe doświadczenie, więcej doświadczenia ze wszystkich źródeł i podniesienie limitu poziomu",
-                      "after": "Aby ukończyć zadanie, bierz udział w zabójstwach bohaterów, zabijaj stwory, potężne potwory oraz niszcz wieże i płyty opancerzenia. Zdobywasz punkty znacznie szybciej w górnej alei! Nagrody • Teleportacja zapewnia po użyciu tarczę skalującą się z maksymalnym zdrowiem, a jej czas odnowienia zostaje skrócony • Stałe dodatkowe doświadczenie, więcej doświadczenia ze wszystkich źródeł i podniesienie limitu poziomu"
-                    },
-                    "pt-br": {
-                      "before": "Elimine Campeões, tropas, torres, barricadas e monstros épicos para cumprir sua missão. Ganhe pontos muito mais rápido na rota superior! Recompensas • Teleporte aprimorado com um grande Escudo de Vida máxima ao ser usado • EXP adicional fixa, mais EXP de todas as origens e limite de nível maior",
-                      "after": "Elimine Campeões, tropas, torres, barricadas e monstros épicos para cumprir sua missão. Ganhe pontos muito mais rápido na rota superior! Recompensas • Teleporte aprimorado com um grande Escudo que se baseia na Vida máxima ao ser usado e Tempo de Recarga reduzido • EXP adicional fixa, mais EXP de todas as origens e limite de nível aumentado"
-                    },
-                    "ru-ru": {
-                      "before": "Чтобы выполнить задание, участвуйте в убийстве чемпионов, добивайте миньонов, уничтожайте башни и пластины и участвуйте в убийстве эпических монстров. На верхней линии вы будете зарабатывать очки гораздо быстрее! Награды • Улучшение Телепорта – после его применения вы будете получать стойкий щит (прочность зависит от макс. здоровья) • Фиксированный доп. опыт, больше опыта из всех источников и увеличение макс. уровня",
-                      "after": "Чтобы выполнить задание, участвуйте в убийстве чемпионов, добивайте миньонов, уничтожайте башни и пластины и участвуйте в убийстве эпич. монстров. На верхней линии вы будете зарабатывать очки гораздо быстрее! Награды • Улучшение Телепорта – после его применения вы будете получать стойкий щит (прочность зависит от макс. здоровья), его перезарядка ниже • Фикс. доп. опыт, больше опыта из всех источников и увеличение макс. уровня"
-                    },
-                    "tr-tr": {
-                      "before": "Hedefini tamamlamak için şampiyon alt et, minyon biç, kulelerle barikatları yık ve destansı canavarları kes. Üst koridorda çok daha hızlı puan kazanırsın! Ödüller • Işınlan büyün kullandığında azami canına bağlı olarak büyük bir kalkan verecek şekilde gelişir • Sabit ilave XP, tüm kaynaklardan daha fazla XP ve seviye sınırı artışı",
-                      "after": "Hedefini tamamlamak için şampiyon alt et, minyon biç, kulelerle barikatları yık ve destansı canavarları kes. Üst koridorda çok daha hızlı puan kazanırsın! Ödüller • Işınlan büyün kullandığında azami canına bağlı olarak büyük bir kalkan verecek şekilde gelişir ve bekleme süresi azalır. • Sabit ilave XP, tüm kaynaklardan daha fazla XP ve seviye sınırı artışı"
-                    },
-                    "zh-cn": {
-                      "before": "参与击杀/摧毁英雄、小兵、防御塔、镀层和史诗级野怪，来完成你的任务。在上路时会更快赚取点数！ 奖励 • 强化你的传送技能，在使用时会获得一个最大生命值护盾。 • 固定额外经验，从所有来源获得更多的经验，以及等级上限提升。",
-                      "after": "参与击杀/摧毁英雄、小兵、防御塔、镀层和史诗级野怪，来完成你的任务。在上路时会更快赚取点数！ 奖励 • 强化你的传送技能，在使用时会获得一个最大生命值护盾，并缩短冷却时间。 • 固定额外经验，从所有来源获得更多的经验，以及等级上限提升。"
-                    },
-                    "zh-tw": {
-                      "before": "參與擊殺/摧毀英雄、士兵、防禦塔、塔皮和史詩級野怪來完成你的任務。加快在上路賺取積分的速度！ 獎勵 • 強化傳送，使用時獲得最大生命護盾 • 固定額外經驗值，從所有來源獲得更多經驗值，以及等級上限提升",
-                      "after": "參與擊殺/摧毀英雄、士兵、防禦塔、塔皮和史詩級野怪來完成你的任務。加快在上路賺取積分的速度！ 獎勵 • 強化傳送，使用時獲得冷卻時間縮短的最大生命護盾 • 固定額外經驗值，從所有來源獲得更多經驗值，以及等級上限提升"
-                    }
-                  }
-                }
-              ],
-              "labels": [
-                "description"
-              ],
-              "impact": {
-                "damageRelevant": false,
-                "modelSignals": [],
-                "engineRefs": []
-              }
-            },
-            {
-              "subject": {
-                "en": "Top Lane Quest Reward",
-                "zh-tw": "Top Lane Quest Reward",
-                "zh-cn": "Top Lane Quest Reward",
-                "ja-jp": "Top Lane Quest Reward",
-                "ko-kr": "Top Lane Quest Reward",
-                "es-mx": "Top Lane Quest Reward",
-                "pt-br": "Top Lane Quest Reward",
-                "de-de": "Top Lane Quest Reward",
-                "fr-fr": "Top Lane Quest Reward",
-                "ru-ru": "Top Lane Quest Reward",
-                "vi-vn": "Top Lane Quest Reward",
-                "tr-tr": "Top Lane Quest Reward",
-                "pl-pl": "Top Lane Quest Reward"
-              },
-              "text": {
-                "en": "description: Rewards • Enhance your Teleport with a large max-health shield on use • Flat bonus experience, more experience from all sources, and an increased level cap → Rewards • Enhance your Teleport with a shield for 10s on use and 30s reduced cooldown • Flat bonus experience, more experience from all sources, and an increased level cap"
-              },
-              "kind": "changed",
-              "detectedAt": "2026-10-08T22:29:46.567497Z",
-              "isHotfix": false,
-              "landedFromPbe": false,
-              "targets": [
-                {
-                  "type": "item",
-                  "slug": "top-lane-quest-reward",
-                  "name": "Top Lane Quest Reward",
-                  "known": false,
-                  "names": {
-                    "zh-tw": "Top Lane Quest Reward",
-                    "zh-cn": "Top Lane Quest Reward",
-                    "ja-jp": "Top Lane Quest Reward",
-                    "ko-kr": "Top Lane Quest Reward",
-                    "es-mx": "Top Lane Quest Reward",
-                    "pt-br": "Top Lane Quest Reward",
-                    "de-de": "Top Lane Quest Reward",
-                    "fr-fr": "Top Lane Quest Reward",
-                    "ru-ru": "Top Lane Quest Reward",
-                    "vi-vn": "Top Lane Quest Reward",
-                    "tr-tr": "Top Lane Quest Reward",
-                    "pl-pl": "Top Lane Quest Reward"
-                  }
-                }
-              ],
-              "relatedEntities": [],
-              "metrics": [
-                {
-                  "label": "description",
-                  "before": "Rewards • Enhance your Teleport with a large max-health shield on use • Flat bonus experience, more experience from all sources, and an increased level cap",
-                  "after": "Rewards • Enhance your Teleport with a shield for 10s on use and 30s reduced cooldown • Flat bonus experience, more experience from all sources, and an increased level cap"
                 }
               ],
               "labels": [
@@ -5017,18 +4618,19 @@
         }
       ],
       "summary": {
-        "totalChanges": 12,
+        "totalChanges": 10,
         "byKind": {
-          "changed": 12
+          "changed": 10
         },
         "byEntityType": {
           "augment": 2,
           "champion": 7,
-          "item": 3
+          "item": 1
         },
         "byLabel": {},
         "damageRelevant": 0
-      }
+      },
+      "otherModeItems": 3
     }
   ]
 }

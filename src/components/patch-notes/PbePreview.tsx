@@ -13,6 +13,7 @@ import { ChangeBadge } from "./ChangeBadge";
 import { ChangeBody } from "./ChangeBody";
 import { EnglishOnly } from "./EnglishOnly";
 import { MetricValueDiff } from "./MetricDiff";
+import { OtherModeItems } from "./PatchCard";
 import { PatchEntityIcon } from "./PatchEntityIcon";
 
 type PreviewEvent = {
@@ -36,6 +37,8 @@ export type PbePreviewData = {
   source_patch_label?: string;
   observed_at?: string;
   events?: PreviewEvent[];
+  /** Item rows left out because the Mayhem shop does not sell them. */
+  otherModeItems?: number;
 };
 
 const TYPE_ORDER: Record<string, number> = { augment: 0, champion: 1, item: 2 };
@@ -135,6 +138,11 @@ export async function PbePreview({
               ))}
             </ul>
           )}
+          {data?.otherModeItems ? (
+            <div className="px-5 pb-5 md:px-7">
+              <OtherModeItems count={data.otherModeItems} />
+            </div>
+          ) : null}
         </>
       )}
     </section>

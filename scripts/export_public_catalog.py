@@ -17,6 +17,7 @@ from augment_first_seen import first_seen_patches
 from augment_wiki_translations import build_public_wiki_text
 from item_text_locales import build_public_item_text
 from intel_undocumented import riot_status_index
+from mayhem_item_shop import mayhem_item_shop
 from patch_event_projection import (
     build_patch_notes_projection,
     build_preview_projection,
@@ -541,6 +542,9 @@ def export_public_catalog(
     augment_slugs = build_augment_slug_by_id(internal_dir)
     patch_events = with_catalog_slugs(read_json(internal_dir / "patch-events.json"), augment_slugs)
     patch_metadata = read_json(internal_dir / "patch-metadata.json")
+    # The item rows a Mayhem player can buy (the twin of mayhemCatalog in
+    # src/lib/items/catalog.ts): other modes' items and copies stay off both lists.
+    item_shop = mayhem_item_shop(read_json(internal_dir / "items.json"))
     write_json(
         public_dir / "patch-notes.json",
         build_patch_notes_projection(
@@ -553,13 +557,14 @@ def export_public_catalog(
             locale_text=locale_text,
             augment_introductions=build_augment_introductions(internal_dir),
             riot_notes=riot_status_index(read_optional_json(internal_dir / "undocumented-changes.json")),
+            item_shop=item_shop,
         ),
     )
     pbe_archive = with_catalog_slugs(read_json(internal_dir / "pbe-preview.json"), augment_slugs)
     write_json(
         public_dir / "pbe-preview.json",
         build_preview_projection(
-            pbe_archive, known_entities, catalog, build_shipped_augment_ids(internal_dir),
+            pbe_archive, known_entities, catalog, build_shipped_augment_ids(internal_dir), item_shop,
         ),
     )
 

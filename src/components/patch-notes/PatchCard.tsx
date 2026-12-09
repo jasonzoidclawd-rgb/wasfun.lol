@@ -113,7 +113,18 @@ export async function PatchCard({
           entities={entities}
         />
       ))}
+      {patch.otherModeItems ? <OtherModeItems count={patch.otherModeItems} /> : null}
     </article>
+  );
+}
+
+/** One muted line for the item rows the Mayhem shop does not sell, so their absence is stated, not silent. */
+export async function OtherModeItems({ count }: { count: number }) {
+  const t = await getTranslations("patchNotes");
+  return (
+    <p className="mt-4 text-[12.5px] leading-normal text-[var(--color-text-dim)]">
+      {t("otherModeItems", { count })}
+    </p>
   );
 }
 
