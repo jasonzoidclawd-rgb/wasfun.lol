@@ -731,8 +731,16 @@
           ]
         },
         {
+          "riot": {
+            "formulas:{cdab7380}.0.Number": 0.1,
+            "values:FlatAD": 40.0
+          },
           "tooltip": [
-            "@Calc_Bonus_AD@ bonus Attack Damage"
+            "@Calc_Bonus_AD@ bonus Attack Damage",
+            "@FlatAD@ bonus Attack Damage"
+          ],
+          "wiki": [
+            "you gain 10% bonus attack damage, 40 bonus attack damage"
           ]
         },
         {
@@ -747,67 +755,67 @@
       "points": {
         "en": [
           "Converts 75% of your total attack speed into critical strike damage.",
-          "You also gain bonus attack damage.",
+          "You also gain 10% bonus attack damage plus 40 bonus attack damage.",
           "It also gives 35% critical strike damage."
         ],
         "zh-TW": [
           "把你總攻速的 75% 轉換為暴擊傷害。",
-          "另外獲得額外物攻。",
+          "另外獲得 10% 額外物攻，再加 40 點額外物攻。",
           "同時獲得 35% 暴擊傷害。"
         ],
         "zh-CN": [
           "将你总攻击速度的 75% 转化为暴击伤害。",
-          "另外获得额外攻击力。",
+          "另外获得 10% 额外攻击力，再加 40 点额外攻击力。",
           "同时获得 35% 暴击伤害。"
         ],
         "ja": [
           "合計攻撃速度の75%をクリティカルダメージに変換する。",
-          "さらに増加攻撃力を獲得する。",
+          "さらに増加攻撃力を10%と、増加攻撃力40を獲得する。",
           "クリティカルダメージも35%獲得する。"
         ],
         "ko": [
           "총 공격 속도의 75%를 치명타 피해량으로 전환합니다.",
-          "추가 공격력도 얻습니다.",
+          "추가 공격력 10%와 추가 공격력 40도 얻습니다.",
           "치명타 피해량도 35% 얻습니다."
         ],
         "de": [
           "Wandelt 75 % deines gesamten Angriffstempos in kritischen Trefferschaden um.",
-          "Du erhältst außerdem zusätzlichen Angriffsschaden.",
+          "Du erhältst außerdem 10 % zusätzlichen Angriffsschaden plus 40 zusätzlichen Angriffsschaden.",
           "Zusätzlich erhältst du 35 % kritischen Trefferschaden."
         ],
         "es": [
           "Convierte el 75% de tu velocidad de ataque total en daño de golpe crítico.",
-          "Además obtienes daño de ataque adicional.",
+          "Además obtienes un 10% de daño de ataque adicional más 40 de daño de ataque adicional.",
           "También obtienes un 35% de daño de golpe crítico."
         ],
         "fr": [
           "Convertit 75% de votre vitesse d'attaque totale en dégâts de coup critique.",
-          "Vous gagnez aussi des dégâts d'attaque bonus.",
+          "Vous gagnez aussi 10% de dégâts d'attaque bonus plus 40 dégâts d'attaque bonus.",
           "Vous gagnez aussi 35% de dégâts de coup critique."
         ],
         "pl": [
           "Zamienia 75% twojej całkowitej prędkości ataku na obrażenia od trafienia krytycznego.",
-          "Dodatkowo zyskujesz dodatkowe obrażenia od ataku.",
+          "Dodatkowo zyskujesz 10% dodatkowych obrażeń od ataku oraz 40 dodatkowych obrażeń od ataku.",
           "Zyskujesz też 35% obrażeń od trafienia krytycznego."
         ],
         "pt-BR": [
           "Converte 75% da sua Velocidade de Ataque total em Dano de Acerto Crítico.",
-          "Você também recebe Dano de Ataque adicional.",
+          "Você também recebe 10% de Dano de Ataque adicional mais 40 de Dano de Ataque adicional.",
           "Você também recebe 35% de Dano de Acerto Crítico."
         ],
         "ru": [
           "Преобразует 75% вашей общей скорости атаки в крит. урон.",
-          "Вы также получаете доп. силу атаки.",
+          "Вы также получаете 10% доп. силы атаки и ещё 40 доп. силы атаки.",
           "Вы также получаете 35% крит. урона."
         ],
         "tr": [
           "Toplam saldırı hızının %75'ini kritik vuruş hasarına dönüştürür.",
-          "Ayrıca ilave saldırı gücü kazanırsın.",
+          "Ayrıca %10 ilave saldırı gücü ve 40 ilave saldırı gücü kazanırsın.",
           "Ayrıca %35 kritik vuruş hasarı kazanırsın."
         ],
         "vi": [
           "Chuyển 75% Tốc Độ Đánh tổng của bạn thành Sát Thương Chí Mạng.",
-          "Bạn cũng nhận Sức Mạnh Công Kích cộng thêm.",
+          "Bạn cũng nhận 10% Sức Mạnh Công Kích cộng thêm và thêm 40 Sức Mạnh Công Kích cộng thêm.",
           "Bạn cũng nhận 35% Sát Thương Chí Mạng."
         ]
       }
@@ -4166,11 +4174,13 @@
             "values:Stacks_Max": 5.0,
             "formulas:{0c0f49f5}.RangedMultiplier.Number": 0.5,
             "formulas:{c1fb65e1}.0.Number": 0.67,
-            "formulas:{c1fb65e1}.RangedMultiplier.Number": 0.5
+            "formulas:{c1fb65e1}.RangedMultiplier.Number": 0.5,
+            "formulas:{0c0f49f5}.0.StartValue": 75.0,
+            "formulas:{0c0f49f5}.0.EndValue": 275.0,
+            "formulas:{0c0f49f5}.1.Coefficient": 0.1
           },
           "wiki": [
-            "The fifth stack against a target consumes them all to deal",
-            "of the target's missing health",
+            "The fifth stack against a target consumes them all to deal 75 – 275 (based on level) additional magic damage (+ 10% of the target's missing health)",
             "heal you for ( 67% / 33.5%) of the post-mitigation damage dealt"
           ]
         }
@@ -4179,67 +4189,67 @@
         "en": [
           "Attacks and abilities apply refreshing 5-second stacks and deal 5 to 30 plus 35% bonus attack damage and 15% ability power as magic damage for melee, halved for ranged.",
           "Each existing stack adds 1 to 6 plus 7% bonus attack damage and 3% ability power in extra magic damage for melee, halved for ranged.",
-          "At 5 stacks, the next hit consumes them for extra magic damage based on the target's missing health and heals you for 67% of the damage dealt for melee champions; both are halved for ranged."
+          "At 5 stacks, the next hit consumes them for 75–275 extra magic damage (by level) plus 10% of the target's missing health, and heals you for 67% of the damage dealt for melee champions; both are halved for ranged."
         ],
         "zh-TW": [
           "普攻和技能會附加持續 5 秒且可重整的層數，近戰英雄會造成 5 至 30 加上 35% 額外物攻與 15% 魔攻的魔法傷害，遠程英雄減半。",
           "目標身上每層既有層數都會讓近戰英雄額外造成 1 至 6 加上 7% 額外物攻與 3% 魔攻的魔法傷害，遠程英雄減半。",
-          "達 5 層時會消耗所有層數，近戰英雄會額外造成依目標已損失生命計算的魔法傷害，並依造成傷害的 67% 回復生命；遠程英雄的兩項效果皆減半。"
+          "達 5 層時會消耗所有層數，近戰英雄額外造成 75–275（依等級）加目標已損失生命 10% 的魔法傷害，並依造成傷害的 67% 回復生命；遠程英雄的兩項效果皆減半。"
         ],
         "zh-CN": [
           "普攻和技能会施加持续 5 秒且可刷新的层数，近战英雄会造成 5 至 30 加上 35% 额外攻击力和 15% 法术强度的魔法伤害，远程英雄减半。",
           "目标身上每层已有层数都会让近战英雄额外造成 1 至 6 加上 7% 额外攻击力和 3% 法术强度的魔法伤害，远程英雄减半。",
-          "达到 5 层时会消耗所有层数，近战英雄会额外造成按目标已损失生命值计算的魔法伤害，并按造成伤害的 67% 回复生命值；远程英雄的两项效果均减半。"
+          "达到 5 层时会消耗所有层数，近战英雄额外造成 75–275（随等级）加目标已损失生命值 10% 的魔法伤害，并按造成伤害的 67% 回复生命值；远程英雄的两项效果均减半。"
         ],
         "ja": [
           "通常攻撃とスキルが5秒間持続し更新されるスタックを付与し、近接チャンピオンは5から30に増加攻撃力の35%と魔力の15%を加えた魔法ダメージを与え、遠隔は半減する。",
           "対象に付与済みのスタックごとに、近接チャンピオンは1から6に増加攻撃力の7%と魔力の3%を加えた追加魔法ダメージを与え、遠隔は半減する。",
-          "5スタックに達するとすべて消費し、近接チャンピオンは対象の減少体力に応じた追加魔法ダメージを与え与ダメージの67%分体力を回復し、遠隔チャンピオンは両方とも半減する。"
+          "5スタックに達するとすべて消費し、近接チャンピオンは75～275（レベルに応じる）＋対象の減少体力の10%の追加魔法ダメージを与え与ダメージの67%分体力を回復し、遠隔チャンピオンは両方とも半減する。"
         ],
         "ko": [
           "기본 공격과 스킬이 5초간 유지되며 갱신되는 중첩을 쌓고, 근접 챔피언 기준 5에서 30에 추가 공격력의 35%와 주문력의 15%를 더한 마법 피해를 입히며 원거리는 절반입니다.",
           "대상에 쌓인 중첩마다 근접 챔피언 기준 1에서 6에 추가 공격력의 7%와 주문력의 3%를 더한 추가 마법 피해를 입히며 원거리는 절반입니다.",
-          "5중첩에 도달해 모두 소모하면 근접 챔피언은 대상 잃은 체력에 비례한 추가 마법 피해를 입히고 입힌 피해량의 67%만큼 체력을 회복하며, 원거리 챔피언은 둘 다 절반입니다."
+          "5중첩에 도달해 모두 소모하면 근접 챔피언은 75~275(레벨에 따라) + 대상 잃은 체력의 10% 추가 마법 피해를 입히고 입힌 피해량의 67%만큼 체력을 회복하며, 원거리 챔피언은 둘 다 절반입니다."
         ],
         "es": [
           "Los ataques y habilidades aplican acumulaciones renovables de 5 segundos e infligen de 5 a 30 más un 35% de Daño de Ataque adicional y un 15% de Poder de Habilidad como daño mágico si eres campeón cuerpo a cuerpo, la mitad si eres campeón a distancia.",
           "Cada acumulación previa añade de 1 a 6 más un 7% de Daño de Ataque adicional y un 3% de Poder de Habilidad en daño mágico si eres campeón cuerpo a cuerpo, la mitad si eres campeón a distancia.",
-          "Con 5 acumulaciones, si eres campeón cuerpo a cuerpo, consumirlas inflige daño mágico adicional según la vida faltante del objetivo y te cura un 67% del daño infligido; ambos valores se reducen a la mitad si eres campeón a distancia."
+          "Con 5 acumulaciones, si eres campeón cuerpo a cuerpo, consumirlas inflige 75-275 de daño mágico adicional (según el nivel) más un 10% de la vida faltante del objetivo y te cura un 67% del daño infligido; ambos valores se reducen a la mitad si eres campeón a distancia."
         ],
         "pt-BR": [
           "Ataques e habilidades aplicam acúmulos renováveis de 5 segundos e causam de 5 a 30 mais 35% de Dano de Ataque adicional e 15% de Poder de Habilidade como Dano Mágico para Campeões corpo a corpo, reduzido pela metade para Campeões à distância.",
           "Cada acúmulo existente soma de 1 a 6 mais 7% de Dano de Ataque adicional e 3% de Poder de Habilidade em Dano Mágico extra para Campeões corpo a corpo, reduzido pela metade para Campeões à distância.",
-          "Com 5 acúmulos, para Campeões corpo a corpo, consumi-los causa Dano Mágico adicional com base na Vida perdida do alvo e cura você em 67% do dano causado; ambos os valores são reduzidos pela metade para Campeões à distância."
+          "Com 5 acúmulos, para Campeões corpo a corpo, consumi-los causa 75-275 de Dano Mágico adicional (conforme o nível) mais 10% da Vida perdida do alvo e cura você em 67% do dano causado; ambos os valores são reduzidos pela metade para Campeões à distância."
         ],
         "de": [
           "Angriffe und Fähigkeiten fügen erneuerbare Steigerungen für 5 Sekunden hinzu und verursachen für Nahkämpfer 5 bis 30 plus 35 % zusätzlichen Angriffsschaden und 15 % Fähigkeitsstärke als magischen Schaden, halbiert für Fernkämpfer.",
           "Jede vorhandene Steigerung fügt für Nahkämpfer 1 bis 6 plus 7 % zusätzlichen Angriffsschaden und 3 % Fähigkeitsstärke als zusätzlichen magischen Schaden hinzu, halbiert für Fernkämpfer.",
-          "Bei 5 Steigerungen werden sie verbraucht, um für Nahkämpfer zusätzlichen magischen Schaden abhängig vom fehlenden Leben des Ziels zu verursachen und dich um 67 % des verursachten Schadens zu heilen; für Fernkämpfer werden beide Werte halbiert."
+          "Bei 5 Steigerungen werden sie verbraucht, um für Nahkämpfer 75–275 (je nach Stufe) zusätzlichen magischen Schaden plus 10 % des fehlenden Lebens des Ziels zu verursachen und dich um 67 % des verursachten Schadens zu heilen; für Fernkämpfer werden beide Werte halbiert."
         ],
         "fr": [
           "Les attaques et compétences appliquent des effets cumulables de 5 secondes rafraîchis à chaque coup et infligent de 5 à 30 plus 35% de dégâts d'attaque bonus et 15% de puissance en dégâts magiques pour les champions de mêlée, moitié moins pour les champions à distance.",
           "Chaque effet déjà présent ajoute de 1 à 6 plus 7% de dégâts d'attaque bonus et 3% de puissance en dégâts magiques supplémentaires pour les champions de mêlée, moitié moins pour les champions à distance.",
-          "À 5 effets cumulés, les consommer inflige des dégâts magiques supplémentaires basés sur les PV manquants de la cible et vous soigne à hauteur de 67% des dégâts infligés pour les champions de mêlée ; les deux valeurs sont réduites de moitié pour les champions à distance."
+          "À 5 effets cumulés, les consommer inflige 75-275 dégâts magiques supplémentaires (selon le niveau) plus 10% des PV manquants de la cible et vous soigne à hauteur de 67% des dégâts infligés pour les champions de mêlée ; les deux valeurs sont réduites de moitié pour les champions à distance."
         ],
         "ru": [
           "Автоатаки и умения накладывают обновляемые заряды на 5 секунд и у чемпионов ближнего боя наносят от 5 до 30 плюс 35% дополнительной силы атаки и 15% силы умений в виде магического урона, а у чемпионов дальнего боя — вдвое меньше.",
           "У чемпионов ближнего боя каждый уже имеющийся заряд добавляет от 1 до 6 плюс 7% дополнительной силы атаки и 3% силы умений дополнительного магического урона, а у чемпионов дальнего боя — вдвое меньше.",
-          "При 5 зарядах их поглощение у чемпионов ближнего боя наносит дополнительный магический урон, зависящий от недостающего здоровья цели, и лечит вас на 67% нанесенного урона; у чемпионов дальнего боя оба значения уменьшаются вдвое."
+          "При 5 зарядах их поглощение у чемпионов ближнего боя наносит 75–275 дополнительного магического урона (в зависимости от уровня) плюс 10% недостающего здоровья цели и лечит вас на 67% нанесенного урона; у чемпионов дальнего боя оба значения уменьшаются вдвое."
         ],
         "vi": [
           "Đòn Đánh và Kỹ Năng gắn cộng dồn kéo dài 5 giây có thể làm mới; tướng cận chiến gây 5 đến 30 cộng 35% Sức Mạnh Công Kích cộng thêm và 15% Sức Mạnh Phép Thuật thành sát thương phép, còn tướng đánh xa gây một nửa.",
           "Mỗi cộng dồn sẵn có giúp tướng cận chiến gây thêm 1 đến 6 cùng 7% Sức Mạnh Công Kích cộng thêm và 3% Sức Mạnh Phép Thuật sát thương phép, còn tướng đánh xa gây một nửa.",
-          "Khi đủ 5 cộng dồn, nếu là tướng cận chiến, tiêu hao chúng gây thêm sát thương phép dựa trên Máu đã mất của mục tiêu và hồi cho bạn 67% lượng sát thương gây ra; nếu là tướng đánh xa, cả hai giá trị đều giảm một nửa."
+          "Khi đủ 5 cộng dồn, nếu là tướng cận chiến, tiêu hao chúng gây thêm 75–275 sát thương phép (theo cấp) cộng 10% Máu đã mất của mục tiêu và hồi cho bạn 67% lượng sát thương gây ra; nếu là tướng đánh xa, cả hai giá trị đều giảm một nửa."
         ],
         "tr": [
           "Saldırılar ve yetenekler 5 saniye süren ve yenilenen yükler uygular; yakın dövüşçüler için 5 ila 30 artı %35 ilave saldırı gücü ve %15 yetenek gücü kadar büyü hasarı verir, menzilliler için yarıya iner.",
           "Hedefteki her mevcut yük yakın dövüşçüler için 1 ila 6 artı %7 ilave saldırı gücü ve %3 yetenek gücü kadar ilave büyü hasarı ekler, menzilliler için yarıya iner.",
-          "5 yüke ulaşıldığında bunları tüketmek yakın dövüşçüler için hedefin eksik canına bağlı ilave büyü hasarı verir ve verdiğin hasarın %67 kadarı can yeniler; menzilliler için her iki değer de yarıya iner."
+          "5 yüke ulaşıldığında bunları tüketmek yakın dövüşçüler için 75-275 (seviyeye göre) artı hedefin eksik canının %10'u kadar ilave büyü hasarı verir ve verdiğin hasarın %67 kadarı can yeniler; menzilliler için her iki değer de yarıya iner."
         ],
         "pl": [
           "Ataki i umiejętności nakładają odnawiane ładunki na 5 sekund, a bohaterowie walczący w zwarciu zadają od 5 do 30 plus 35% dodatkowych obrażeń od ataku i 15% mocy umiejętności jako obrażenia magiczne, natomiast bohaterowie walczący z dystansu zadają o połowę mniej.",
           "Każdy istniejący ładunek sprawia, że bohaterowie walczący w zwarciu zadają od 1 do 6 plus 7% dodatkowych obrażeń od ataku i 3% mocy umiejętności dodatkowych obrażeń magicznych, a bohaterowie walczący z dystansu zadają o połowę mniej.",
-          "Przy 5 ładunkach ich zużycie przez bohaterów walczących w zwarciu zadaje dodatkowe obrażenia magiczne zależne od brakującego zdrowia celu i leczy cię za 67% zadanych obrażeń; u bohaterów walczących z dystansu obie wartości są zmniejszone o połowę."
+          "Przy 5 ładunkach ich zużycie przez bohaterów walczących w zwarciu zadaje 75–275 dodatkowych obrażeń magicznych (zależnie od poziomu) plus 10% brakującego zdrowia celu i leczy cię za 67% zadanych obrażeń; u bohaterów walczących z dystansu obie wartości są zmniejszone o połowę."
         ]
       }
     }
