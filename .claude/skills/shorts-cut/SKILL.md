@@ -22,6 +22,12 @@ Korean → `profile-kr.md`, English → `profile-en.md` (YouTube Shorts and TikT
 `markets.md` and `creators.md` stay as their evidence. `taste.md` and the hard rules below still win, and each
 profile lists where it conflicts with them.
 
+A data card (a Short with no gameplay that answers one question with a table, like the KR reference
+s1GFBYX5-Ec) follows `data-card.md` instead of the replay steps below. The ledger, label, rate, Riot-text,
+read-back and no-AI-art rules still hold; the replay, kill-announcement, multikill and nexus rules do not. One
+zh-TW pilot was made on 2026-12-09 from a project-coordinator brief; Jason has not rated it, so the format is not
+adopted yet.
+
 ## Hard rules
 
 - Every number and mechanism line cites a `data/shorts/ledger.json` entry (`[[c:ID]]`) and is labelled one
