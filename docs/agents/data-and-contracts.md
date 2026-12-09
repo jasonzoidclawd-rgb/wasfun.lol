@@ -58,6 +58,9 @@ a checked-in snapshot only drifts.
 - Overlay match telemetry: `/api/telemetry/upload` stores each batch in R2 with
   a Supabase receipt, then drains it into Supabase `telemetry_matches` /
   `telemetry_participants` / `telemetry_round_choices` (`src/lib/telemetry/drain.ts`).
+  The drain is paused unless `WASFUN_TELEMETRY_DRAIN=1` in `/etc/wasfun/web.env`
+  (2026-12-09, Supabase disk IO budget); paused receipts stay
+  "stored" and are drained once it is switched back on.
 - Website visitors online: the serving process copies Google Analytics realtime
   counts (30 minutes, 5 minutes, per country; aggregates only) into the single
   Supabase row `site_live` once a minute (`src/lib/vitals/site-live.ts`, started

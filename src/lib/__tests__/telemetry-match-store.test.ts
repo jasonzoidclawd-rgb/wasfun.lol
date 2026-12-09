@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test, vi } from "vitest";
 import type { SafeMatchExport } from "../contracts/telemetry";
-import { DRAIN_RETRY_AFTER_MS, drainStoredBatches, type DrainDeps } from "../telemetry/drain";
+import { DRAIN_RETRY_AFTER_MS, drainStoredBatches, telemetryDrainEnabled, type DrainDeps } from "../telemetry/drain";
 import { toStoreRows, type StoreRows } from "../telemetry/store-rows";
 
 const GAME_HASH = "ab12cd34".repeat(8);
@@ -235,6 +235,16 @@ function deps(overrides: Partial<DrainDeps> = {}): DrainDeps & { stored: StoreRo
     ...overrides,
   };
 }
+
+describe("telemetryDrainEnabled", () => {
+  test("is off unless WASFUN_TELEMETRY_DRAIN is exactly 1", () => {
+    expect(telemetryDrainEnabled({})).toBe(false);
+    expect(telemetryDrainEnabled({ WASFUN_TELEMETRY_DRAIN: "" })).toBe(false);
+    expect(telemetryDrainEnabled({ WASFUN_TELEMETRY_DRAIN: "0" })).toBe(false);
+    expect(telemetryDrainEnabled({ WASFUN_TELEMETRY_DRAIN: "true" })).toBe(false);
+    expect(telemetryDrainEnabled({ WASFUN_TELEMETRY_DRAIN: "1" })).toBe(true);
+  });
+});
 
 describe("drainStoredBatches", () => {
   test("a stored batch becomes rows and is marked processed", async () => {
