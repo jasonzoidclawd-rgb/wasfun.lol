@@ -32,6 +32,13 @@ a checked-in snapshot only drifts.
   lane's rights reading (`rights.basis` in its contract script) is an
   owner-accepted risk, not a licence. Details: lane contract, "Statistics
   providers".
+- Tencent's 101 data site (101.qq.com) is an internal cross-check only (owner
+  decision 2026-12-09; Tencent's terms forbid reuse): Update Data's
+  `scripts/tencent_101_crosscheck.py` compares its champion win rates with
+  ARAMKit and its Mayhem balance change log with `champion-mode-balance.json`
+  and keeps one `tencent-101-crosscheck` issue. No 101 number goes into
+  `public/data`, a page or the overlay. Its augment win rate uses another,
+  match-level definition and is not compared.
 - A provider's per-champion augment win rate is the champion's own only when
   the feed's `semantics["augments[].winRate"].status` is `"champion-specific"`;
   otherwise it is the global rate and must never be shown as the champion's.
