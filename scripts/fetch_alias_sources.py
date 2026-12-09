@@ -39,6 +39,7 @@ from urllib.request import Request
 from safe_http import read_url_with_retries
 
 from data_paths import INTERNAL_DATA_DIR
+from augment_name_id_renames import canonical_augment_name_id
 
 HEADERS = {"User-Agent": "wasfunlol/1.0 (data pipeline)"}
 TENCENT_ITEMS_URL = "https://game.gtimg.cn/images/lol/act/img/js/items/items.js"
@@ -119,7 +120,7 @@ def regional_names(fetch: FetchJson, fetched_at: str) -> dict:
             "riotLocale": ddragon_locale,
             "champions": {str(c["key"]): clean_name(c.get("name")) for c in champions.values() if c.get("key")},
             "items": {str(k): clean_name(v.get("name")) for k, v in items.items() if clean_name(v.get("name"))},
-            "augments": {str(a["augmentNameId"]): clean_name(a.get("nameTRA"))
+            "augments": {canonical_augment_name_id(str(a["augmentNameId"])): clean_name(a.get("nameTRA"))
                          for a in augments if a.get("augmentNameId") and clean_name(a.get("nameTRA"))},
         }
         if len(entry["items"]) < MIN_REGIONAL_ITEMS or len(entry["augments"]) < MIN_REGIONAL_AUGMENTS:

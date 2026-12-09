@@ -6,6 +6,8 @@ import copy
 import re
 from typing import Any
 
+from augment_name_id_renames import canonical_augment_name_id
+
 
 class AdapterError(ValueError):
     """CDragon changed shape in a way that cannot be normalized truthfully."""
@@ -187,7 +189,7 @@ def augment_numbers(kiwi_bin: Any) -> dict[str, dict[str, dict[str, Any]]]:
     for row_key, row in kiwi_bin.items():
         if not isinstance(row, dict) or row.get("__type") != "AugmentData":
             continue
-        name_id = row.get("AugmentNameId")
+        name_id = canonical_augment_name_id(row.get("AugmentNameId"))
         if not isinstance(name_id, str) or not name_id or name_id in out:
             continue
         root = kiwi_bin.get(row.get("RootSpell")) if isinstance(row.get("RootSpell"), str) else None
@@ -224,7 +226,7 @@ def augment_calculation_trees(kiwi_bin: Any) -> dict[str, dict[str, Any]]:
     for row in kiwi_bin.values():
         if not isinstance(row, dict) or row.get("__type") != "AugmentData":
             continue
-        name_id = row.get("AugmentNameId")
+        name_id = canonical_augment_name_id(row.get("AugmentNameId"))
         if not isinstance(name_id, str) or not name_id or name_id in out:
             continue
         root = kiwi_bin.get(row.get("RootSpell")) if isinstance(row.get("RootSpell"), str) else None

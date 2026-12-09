@@ -44,6 +44,7 @@ from typing import Any, Callable
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cdragon_entity_adapters import _calculation_tree, augment_calculation_trees, champion_spell_numbers  # noqa: E402
 from riot_stringtable_hash import stringtable_key_hash  # noqa: E402
+from augment_name_id_renames import canonical_augment_name_id  # noqa: E402
 from cdragon_formulas import fnv1a  # noqa: E402
 from spell_formula import ARAM_MAYHEM_MODE_KEY, _named, _same_name, mode_view, run  # noqa: E402
 
@@ -788,7 +789,7 @@ def augment_owners(kiwi_bin: dict[str, Any]) -> dict[str, tuple[str, Spell]]:
     for row in kiwi_bin.values():
         if not isinstance(row, dict) or row.get("__type") != "AugmentData":
             continue
-        name_id, key = row.get("AugmentNameId"), row.get("AugmentTooltipTra")
+        name_id, key = canonical_augment_name_id(row.get("AugmentNameId")), row.get("AugmentTooltipTra")
         if not isinstance(name_id, str) or not isinstance(key, str) or name_id in out:
             continue
         root = kiwi_bin.get(row.get("RootSpell")) if isinstance(row.get("RootSpell"), str) else None
