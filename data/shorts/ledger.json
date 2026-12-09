@@ -3745,7 +3745,7 @@
   },
   {
     "id": "so-takedown-timeline",
-    "text": "索娜參與擊殺（擊殺＋助攻）的累計次數：2:35 第 7 次、2:39 第 8、4:36 第 15、5:45 第 21、6:32 第 23、9:35 第 34、9:45 第 35、11:42 第 42、11:46 第 43、13:05 第 46、13:14 第 47、14:05 第 52、15:47 第 58、16:49 第 63、19:22 第 74（遊戲時鐘，秒數無條件捨去）。",
+    "text": "索娜參與擊殺（擊殺＋助攻）的累計次數：2:35 第 7 次、2:39 第 8、4:36 第 15、5:45 第 21、6:32 第 23、9:35 第 34、9:45 第 35、11:42 第 42、11:46 第 43、13:05 第 46、13:14 第 47、14:05 第 52、15:47 第 58、16:49 第 63、19:06 第 71、19:22 第 74（遊戲時鐘，秒數無條件捨去）。",
     "source_kind": "riot_game_data",
     "source_ref": "the same replay played from 0 to the end at speed 8 with /liveclientdata/eventdata, read 2026-12-10 (~/Movies/wasfun待審/2026-12-10_索娜/data/replay_events_full.json); this is the same file, so it is Riot's raw data read two ways, not two independent implementations: every ChampionKill whose KillerName is 索娜 or whose Assisters list holds 索娜, counted in EventTime order (74 in all, matching CHAMPIONS_KILLED 13 + ASSISTS 61 in the rofl statsJson).",
     "checked_at": "2026-12-10",
