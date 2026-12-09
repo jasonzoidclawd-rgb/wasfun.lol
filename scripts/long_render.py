@@ -5,7 +5,9 @@ companion to shorts_render.py, which only makes vertical Shorts.
 A board is JSON: {"voice", "rate", "scenes": [...]}. Scene kinds:
   clip   {"clip", "from", "seconds"?, "say"?, "sub"?, "zoom"? {"at","scale","focus"},
           "panel"? {"title", "at", "items": [{"image","name","text"}]}, "sticker"? {"image","at"},
-          "sfx"? [{"at", "sound", "volume"}]}  captioned with "sub", else with its "say" line
+          "sfx"? [{"at", "sound", "volume"}], "overlay"? {"image", "x", "y", "at", "tag"}}
+          captioned with "sub", else with its "say" line; "overlay" lays a picture at its own pixel
+          size with its top-left at (x, y) (a Riot card drawn at the game's 1080p size, i.e. true size)
   title  {"clip", "from", "seconds", "title", "sub"?}  darkened footage with a chapter title
 "music" {"file", "volume", "under_voice", "fade_out"} loops a bed under the whole video, as in Shorts.
 A scene with "say" lasts its voice line unless "seconds" is longer; the game sound sits
@@ -42,7 +44,7 @@ def check_lines(board: dict) -> list[str]:
     for scene in board["scenes"]:
         lines += [scene.get("say", ""), scene.get("sub", ""), scene.get("title", "")]
         panel = scene.get("panel") or {}
-        lines += [panel.get("title", "")]
+        lines += [panel.get("title", ""), (scene.get("overlay") or {}).get("tag", "")]
         lines += [part for item in panel.get("items", []) for part in (item.get("name", ""), item.get("text", ""))]
     return [line for line in lines if line]
 
@@ -184,6 +186,30 @@ def panel_image(panel: dict, font: Path, base: Path, cache: Path, path: Path) ->
     return path
 
 
+def overlay_image(overlay: dict, base: Path, cache: Path, path: Path, font: Path | None = None) -> Path:
+    """The overlay picture, unscaled, on a transparent frame at (x, y); "tag" is written under it.
+    A picture that would leave the frame or run into the caption line is refused."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    picture = Image.open(sr.fetch(overlay["image"], cache, base)).convert("RGBA")
+    x, y = int(overlay.get("x", 60)), int(overlay.get("y", 40))
+    left, top, right, bottom = picture.getchannel("A").getbbox() or (0, 0, 1, 1)
+    if x + left < 0 or y + top < 0 or x + right > W or y + bottom > H - 170:
+        raise ValueError(f"overlay {overlay['image']} at ({x}, {y}) leaves the frame or covers the caption")
+    image = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    image.alpha_composite(picture, (x, y))
+    if overlay.get("tag") and font:
+        face = ImageFont.truetype(str(font), 26)
+        draw = ImageDraw.Draw(image)
+        tag = sr.spoken(overlay["tag"])
+        width = draw.textlength(tag, font=face)
+        tx, ty = x + (left + right - width) / 2, y + bottom + 8
+        draw.rounded_rectangle((tx - 14, ty - 6, tx + width + 14, ty + 38), 14, fill=(0, 0, 0, 170))
+        draw.text((tx, ty), tag, font=face, fill=WHITE + (255,))
+    image.save(path)
+    return path
+
+
 def title_image(scene: dict, font: Path, path: Path) -> Path:
     from PIL import Image, ImageDraw, ImageFont
 
@@ -221,6 +247,9 @@ def render_scene(index: int, scene: dict, board: dict, font: Path, base: Path, w
     if scene.get("panel"):
         at = float(scene["panel"].get("at", 0))
         overlays.append((panel_image(scene["panel"], font, base, work, work / f"p{index}.png"), at, seconds))
+    if scene.get("overlay"):
+        overlays.append((overlay_image(scene["overlay"], base, work, work / f"o{index}.png", font),
+                         float(scene["overlay"].get("at", 0)), seconds))
     if scene.get("sticker"):
         from PIL import Image
         sticker = Image.open(sr.fetch(scene["sticker"]["image"], work, base)).convert("RGBA").resize((220, 220))

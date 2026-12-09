@@ -19,7 +19,7 @@ So the camera is flown instead:
    froze the game on 16.22).
 
     python3 scripts/replay_follow.py calibrate <gameId>
-    python3 scripts/replay_follow.py record <gameId> <champion> 296-330 1164-1186 [--score] [--at X,Z] [--locale en_US]
+    python3 scripts/replay_follow.py record <gameId> <champion> 296-330 1164-1186 [--score] [--at X,Z] [--keep-offset] [--locale en_US]
 """
 from __future__ import annotations
 
@@ -305,7 +305,7 @@ def cmd_record(args) -> int:
                 checks.append({"median_dx": round(mx), "median_dy": round(my), "p50": round(dist[len(dist) // 2]),
                                "p90": round(dist[int(len(dist) * 0.9)]),
                                "abs_dx_p90": round(sorted(abs(v[0]) for v in d)[int(len(d) * 0.9)])})
-                if abs(mx) < 40 and abs(my) < 40:
+                if abs(mx) < 40 and abs(my) < 40 or args.keep_offset:
                     break
                 offset[0] -= mx / 0.65
                 offset[1] -= my / 0.45  # +z moves the champion down the screen (measured)
@@ -353,6 +353,9 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--at", help="hold the camera on ground point X,Z (timeline x,y) instead of following")
     r.add_argument("--near", help="start the scan's high camera over ground point X,Z (timeline x,y), "
                    "for a champion the default high camera does not see (measured 2026-12-07: victims at a base)")
+    r.add_argument("--keep-offset", action="store_true", help="measure the centring once but fly the default offset: "
+                   "for a window where the correction runs away (measured 2026-12-10: 779-804 of 469869239 went "
+                   "224 -> 410 -> 775 px off centre)")
     r.add_argument("--calib", default="465747846", help="game whose calibration to use (same map)")
     for p in (c, r):
         p.add_argument("--locale", default="zh_TW", help="game language, e.g. en_US (its files must be in the copy)")
