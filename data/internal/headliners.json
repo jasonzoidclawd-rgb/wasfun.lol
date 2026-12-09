@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "latest",
-  "fetchedAt": "2026-12-08T07:37:21Z",
+  "fetchedAt": "2026-12-09T13:31:59Z",
   "source": "cdragon:latest:lol.stringtable",
   "intro": {
     "en": "Sing alongside a unique Headliner every match, unleashing game-wide bonuses and effects.",
@@ -641,19 +641,19 @@
         "pl": "Dodatkowe ulepszenie na 21. poziomie!"
       },
       "details": {
-        "en": "All players have their level cap increased to 21 and gain additiona experience. Gain an extra Augment at level 21!",
+        "en": "All players have their level cap increased to 21 and gain additional experience. Gain an extra Augment at level 21!",
         "zh-TW": "所有玩家的等級上限提升至21，並可獲得額外經驗值。等級21時可獲得額外增幅裝置！",
         "zh-CN": "所有玩家的等级上限提升至21并获得额外经验值。在21级时获得一个额外的强化符文！",
         "ja": "全プレイヤーのレベル上限が21まで増加し、追加の経験値を獲得する。レベル21に到達すると追加のオーグメントを獲得できる！",
-        "ko": "모든 플레이어의 레벨 제한이 21로 증가하며, 추가 경험치를 획득합니다. 21레벨에 추가 증강을 획득합니다!",
-        "es": "El nivel máximo de todos los jugadores aumenta a 21 y obtienen experiencia adicional. ¡Obtienes un Aumento adicional al subir al nivel 21!",
+        "ko": "모든 플레이어의 레벨 한도가 21로 증가하며 추가 경험치를 획득합니다. 21레벨에 추가 증강을 획득합니다!",
+        "es": "El nivel máximo de todo el mundo aumenta a 21. Además, todos obtienen más experiencia. ¡Obtienes un Aumento adicional al alcanzar el nivel 21!",
         "pt-BR": "O limite de nível de todo mundo aumenta para 21 e todos recebem experiência adicional. Recebe um Aprimoramento adicional no nível 21!",
         "de": "Alle Spieler erhalten eine Erhöhung ihrer Stufenobergrenze auf 21 und zusätzliche Erfahrung. Du erhältst auf Stufe 21 eine zusätzliche Augmentierung!",
         "fr": "Tous les joueurs voient leur niveau maximum augmenté à 21 et gagnent de l'expérience supplémentaire. Vous gagnez une optimisation supplémentaire au niveau 21 !",
-        "ru": "Макс. уровень всех чемпионов – 21, и они получают больше опыта. Достигнув 21-го уровня, вы получите доп. аугментацию!",
+        "ru": "Макс. уровень всех чемпионов – 21, они получают больше опыта. Достигнув 21-го уровня, вы получите доп. аугментацию!",
         "vi": "Giới hạn cấp của tất cả người chơi tăng lên 21 và nhận thêm kinh nghiệm. Nhận thêm 1 Nâng Cấp ở cấp 21!",
         "tr": "Tüm oyuncuların seviye sınırı 21'e yükselir ve oyuncular ilave deneyim kazanır. 21. seviyede fazladan bir eklenti kazanırsın!",
-        "pl": "Wszyscy gracze mają zwiększony próg poziomu do 21 i zyskują dodatkowe doświadczenie. Zyskaj dodatkowe ulepszenie na 21. poziomie!"
+        "pl": "Próg poziomu wszystkich graczy wrasta do 21 i zyskują oni dodatkowe doświadczenie. Zyskujesz dodatkowe ulepszenie na 21. poziomie!"
       },
       "trackRewards": []
     },
@@ -676,19 +676,19 @@
         "pl": "Bit Rush"
       },
       "rule": {
-        "en": "Gain access to Revive upon dying!",
-        "zh-TW": "死亡時獲得復甦！",
-        "zh-CN": "在你阵亡时获得【重生】的使用权！",
-        "ja": "倒されると「リバイブ」が使用可能になる！",
-        "ko": "사망 시 부활을 사용할 수 있습니다!",
-        "es": "¡Obtienes acceso a Revivir al morir!",
-        "pt-BR": "Ganha acesso a Ressuscitar ao morrer!",
-        "de": "Erhalte Zugriff auf „Wiederbeleben“, wenn du stirbst!",
-        "fr": "Vous gagnez l'accès à Réanimation en cas de mort !",
-        "ru": "После гибели вы получаете возрождение!",
-        "vi": "Nhận quyền sử dụng Hồi Sinh khi tử vong!",
-        "tr": "Katledildiğinde dirilme hakkı kazanırsın.",
-        "pl": "Uzyskaj dostęp do wskrzeszenia po śmierci!"
+        "en": "Takedowns can grant Revive Tokens!",
+        "zh-TW": "參與擊殺可獲得復活幣！",
+        "zh-CN": "参与击杀可获得复活币！",
+        "ja": "キルまたはアシストで「復活トークン」を獲得できます！",
+        "ko": "처치 관여 시 부활 토큰을 얻습니다!",
+        "es": "¡Los derribos tienen una probabilidad de otorgar Fichas de Reanimación!",
+        "pt-BR": "Eliminações podem conceder Emblemas de Ressuscitação!",
+        "de": "Kills/Unterstützungen können Wiederbelebungsmarken gewähren!",
+        "fr": "Les éliminations peuvent octroyer des jetons de réanimation !",
+        "ru": "За участие в убийстве можно получить жетоны возрождения!",
+        "vi": "Tham gia hạ gục để nhận Kỉ Vật Hồi Sinh!",
+        "tr": "Alt etmeler Dirilme Jetonu kazandırabilir!",
+        "pl": "Udziały w zabójstwach mogą zapewniać Żetony Wskrzeszenia!"
       },
       "details": {
         "en": "Collect Tokens by getting Takedowns. Cash in 4 Tokens to revive while dead.",
@@ -737,7 +737,7 @@
         "fr": "Les optimisations octroient des PO supplémentaires.",
         "ru": "Аугментации дают доп. золото!",
         "vi": "Nâng Cấp cho thêm Vàng!",
-        "tr": "Eklentiler ilave altın sağlar.",
+        "tr": "Eklentiler ilave altın verir.",
         "pl": "Ulepszenia zapewniają dodatkowe złoto!"
       },
       "details": {
@@ -752,7 +752,7 @@
         "fr": "Les optimisations octroient des PO et des chapeaux supplémentaires ! La classe !",
         "ru": "Аугментации дают доп. золото и шляпы! Как стильно!",
         "vi": "Nâng Cấp cho thêm Vàng và Mũ! Sang chảnh ghê!",
-        "tr": "Eklentiler ilave altın ve şapka sağlar. Ne hoş!",
+        "tr": "Eklentiler ilave altın ve şapka verir. Ne hoş!",
         "pl": "Ulepszenia zapewniają dodatkowe złoto i czapki! Elegancko!"
       },
       "trackRewards": []

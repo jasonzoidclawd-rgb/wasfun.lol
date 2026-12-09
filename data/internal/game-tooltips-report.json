@@ -2,169 +2,9 @@
  "coverage": {
   "en": {
    "augments": {
-    "entries": 243,
-    "complete": 232,
-    "slots": 577,
-    "gaps": 20
-   },
-   "spells": {
-    "entries": 863,
-    "complete": 832,
-    "slots": 5640,
-    "gaps": 28
-   },
-   "items": {
-    "entries": 595,
-    "complete": 583,
-    "slots": 2498,
-    "gaps": 16
-   }
-  },
-  "zh-TW": {
-   "augments": {
-    "entries": 243,
-    "complete": 232,
-    "slots": 577,
-    "gaps": 20
-   },
-   "spells": {
-    "entries": 863,
-    "complete": 832,
-    "slots": 5641,
-    "gaps": 28
-   },
-   "items": {
-    "entries": 595,
-    "complete": 583,
-    "slots": 2498,
-    "gaps": 16
-   }
-  },
-  "zh-CN": {
-   "augments": {
-    "entries": 243,
-    "complete": 232,
-    "slots": 577,
-    "gaps": 20
-   },
-   "spells": {
-    "entries": 863,
-    "complete": 832,
-    "slots": 5640,
-    "gaps": 28
-   },
-   "items": {
-    "entries": 595,
-    "complete": 583,
-    "slots": 2496,
-    "gaps": 16
-   }
-  },
-  "ja": {
-   "augments": {
-    "entries": 243,
-    "complete": 232,
-    "slots": 577,
-    "gaps": 20
-   },
-   "spells": {
-    "entries": 863,
-    "complete": 832,
-    "slots": 5640,
-    "gaps": 28
-   },
-   "items": {
-    "entries": 595,
-    "complete": 583,
-    "slots": 2498,
-    "gaps": 16
-   }
-  },
-  "ko": {
-   "augments": {
-    "entries": 243,
-    "complete": 232,
-    "slots": 577,
-    "gaps": 20
-   },
-   "spells": {
-    "entries": 863,
-    "complete": 832,
-    "slots": 5641,
-    "gaps": 29
-   },
-   "items": {
-    "entries": 595,
-    "complete": 583,
-    "slots": 2498,
-    "gaps": 16
-   }
-  },
-  "es": {
-   "augments": {
-    "entries": 243,
-    "complete": 232,
-    "slots": 577,
-    "gaps": 20
-   },
-   "spells": {
-    "entries": 863,
-    "complete": 832,
-    "slots": 5640,
-    "gaps": 28
-   },
-   "items": {
-    "entries": 595,
-    "complete": 583,
-    "slots": 2498,
-    "gaps": 16
-   }
-  },
-  "pt-BR": {
-   "augments": {
-    "entries": 243,
-    "complete": 232,
-    "slots": 577,
-    "gaps": 20
-   },
-   "spells": {
-    "entries": 863,
-    "complete": 832,
-    "slots": 5640,
-    "gaps": 28
-   },
-   "items": {
-    "entries": 595,
-    "complete": 583,
-    "slots": 2498,
-    "gaps": 16
-   }
-  },
-  "de": {
-   "augments": {
-    "entries": 243,
-    "complete": 232,
-    "slots": 577,
-    "gaps": 20
-   },
-   "spells": {
-    "entries": 863,
-    "complete": 832,
-    "slots": 5640,
-    "gaps": 28
-   },
-   "items": {
-    "entries": 595,
-    "complete": 583,
-    "slots": 2498,
-    "gaps": 16
-   }
-  },
-  "fr": {
-   "augments": {
-    "entries": 243,
-    "complete": 232,
-    "slots": 577,
+    "entries": 244,
+    "complete": 233,
+    "slots": 582,
     "gaps": 20
    },
    "spells": {
@@ -180,17 +20,177 @@
     "gaps": 16
    }
   },
+  "zh-TW": {
+   "augments": {
+    "entries": 244,
+    "complete": 233,
+    "slots": 582,
+    "gaps": 20
+   },
+   "spells": {
+    "entries": 863,
+    "complete": 832,
+    "slots": 5643,
+    "gaps": 28
+   },
+   "items": {
+    "entries": 595,
+    "complete": 583,
+    "slots": 2498,
+    "gaps": 16
+   }
+  },
+  "zh-CN": {
+   "augments": {
+    "entries": 244,
+    "complete": 233,
+    "slots": 582,
+    "gaps": 20
+   },
+   "spells": {
+    "entries": 863,
+    "complete": 832,
+    "slots": 5642,
+    "gaps": 28
+   },
+   "items": {
+    "entries": 595,
+    "complete": 583,
+    "slots": 2496,
+    "gaps": 16
+   }
+  },
+  "ja": {
+   "augments": {
+    "entries": 244,
+    "complete": 233,
+    "slots": 582,
+    "gaps": 20
+   },
+   "spells": {
+    "entries": 863,
+    "complete": 832,
+    "slots": 5642,
+    "gaps": 28
+   },
+   "items": {
+    "entries": 595,
+    "complete": 583,
+    "slots": 2498,
+    "gaps": 16
+   }
+  },
+  "ko": {
+   "augments": {
+    "entries": 244,
+    "complete": 233,
+    "slots": 582,
+    "gaps": 20
+   },
+   "spells": {
+    "entries": 863,
+    "complete": 832,
+    "slots": 5643,
+    "gaps": 29
+   },
+   "items": {
+    "entries": 595,
+    "complete": 583,
+    "slots": 2498,
+    "gaps": 16
+   }
+  },
+  "es": {
+   "augments": {
+    "entries": 244,
+    "complete": 233,
+    "slots": 582,
+    "gaps": 20
+   },
+   "spells": {
+    "entries": 863,
+    "complete": 832,
+    "slots": 5642,
+    "gaps": 28
+   },
+   "items": {
+    "entries": 595,
+    "complete": 583,
+    "slots": 2498,
+    "gaps": 16
+   }
+  },
+  "pt-BR": {
+   "augments": {
+    "entries": 244,
+    "complete": 233,
+    "slots": 582,
+    "gaps": 20
+   },
+   "spells": {
+    "entries": 863,
+    "complete": 832,
+    "slots": 5642,
+    "gaps": 28
+   },
+   "items": {
+    "entries": 595,
+    "complete": 583,
+    "slots": 2498,
+    "gaps": 16
+   }
+  },
+  "de": {
+   "augments": {
+    "entries": 244,
+    "complete": 233,
+    "slots": 582,
+    "gaps": 20
+   },
+   "spells": {
+    "entries": 863,
+    "complete": 832,
+    "slots": 5642,
+    "gaps": 28
+   },
+   "items": {
+    "entries": 595,
+    "complete": 583,
+    "slots": 2498,
+    "gaps": 16
+   }
+  },
+  "fr": {
+   "augments": {
+    "entries": 244,
+    "complete": 233,
+    "slots": 582,
+    "gaps": 20
+   },
+   "spells": {
+    "entries": 863,
+    "complete": 832,
+    "slots": 5644,
+    "gaps": 28
+   },
+   "items": {
+    "entries": 595,
+    "complete": 583,
+    "slots": 2498,
+    "gaps": 16
+   }
+  },
   "ru": {
    "augments": {
-    "entries": 243,
-    "complete": 233,
-    "slots": 576,
+    "entries": 244,
+    "complete": 234,
+    "slots": 581,
     "gaps": 19
    },
    "spells": {
     "entries": 863,
     "complete": 832,
-    "slots": 5641,
+    "slots": 5643,
     "gaps": 28
    },
    "items": {
@@ -202,15 +202,15 @@
   },
   "vi": {
    "augments": {
-    "entries": 243,
-    "complete": 232,
-    "slots": 577,
+    "entries": 244,
+    "complete": 233,
+    "slots": 582,
     "gaps": 20
    },
    "spells": {
     "entries": 863,
     "complete": 832,
-    "slots": 5640,
+    "slots": 5642,
     "gaps": 28
    },
    "items": {
@@ -222,15 +222,15 @@
   },
   "tr": {
    "augments": {
-    "entries": 243,
-    "complete": 232,
-    "slots": 577,
+    "entries": 244,
+    "complete": 233,
+    "slots": 582,
     "gaps": 20
    },
    "spells": {
     "entries": 863,
     "complete": 832,
-    "slots": 5640,
+    "slots": 5642,
     "gaps": 28
    },
    "items": {
@@ -242,15 +242,15 @@
   },
   "pl": {
    "augments": {
-    "entries": 243,
-    "complete": 233,
-    "slots": 576,
+    "entries": 244,
+    "complete": 234,
+    "slots": 581,
     "gaps": 19
    },
    "spells": {
     "entries": 863,
     "complete": 832,
-    "slots": 5640,
+    "slots": 5642,
     "gaps": 28
    },
    "items": {

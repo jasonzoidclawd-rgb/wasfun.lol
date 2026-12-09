@@ -1,6 +1,6 @@
 {
  "current": {
-  "patch": "26.23",
+  "patch": "26.24",
   "gains": {
    "2065": {
     "FlatMagicDamageMod": 3.333333333,
@@ -556,5 +556,561 @@
    }
   }
  },
- "previous": null
+ "previous": {
+  "patch": "26.23",
+  "gains": {
+   "2065": {
+    "FlatMagicDamageMod": 3.333333333,
+    "AbilityHasteMod": 1.333333333,
+    "PercentMovementSpeedMod": 1
+   },
+   "2501": {
+    "FlatPhysicalDamageMod": 3,
+    "FlatHPPoolMod": 37.5
+   },
+   "2502": {
+    "FlatHPPoolMod": 25,
+    "FlatArmorMod": 3.333333333,
+    "AbilityHasteMod": 1.333333333
+   },
+   "2503": {
+    "FlatMagicDamageMod": 3.333333333,
+    "FlatMPPoolMod": 66.666666667,
+    "AbilityHasteMod": 1.333333333
+   },
+   "2504": {
+    "FlatHPPoolMod": 37.5,
+    "FlatSpellBlockMod": 5
+   },
+   "2510": {
+    "FlatHPPoolMod": 18.75,
+    "FlatMagicDamageMod": 2.5,
+    "AbilityHasteMod": 1,
+    "PercentAttackSpeedMod": 2
+   },
+   "2512": {
+    "PercentAttackSpeedMod": 2.666666667,
+    "FlatCritChanceMod": 1.666666667,
+    "PercentMovementSpeedMod": 1
+   },
+   "2517": {
+    "FlatPhysicalDamageMod": 3,
+    "PercentOmnivampMod": 2.5
+   },
+   "2520": {
+    "FlatPhysicalDamageMod": 2,
+    "PhysicalLethality": 1.333333333,
+    "AbilityHasteMod": 1.333333333
+   },
+   "2522": {
+    "FlatMagicDamageMod": 3.333333333,
+    "FlatMPPoolMod": 66.666666667,
+    "AbilityHasteMod": 1.333333333
+   },
+   "2523": {
+    "FlatPhysicalDamageMod": 3,
+    "FlatCritChanceMod": 2.5
+   },
+   "2524": {
+    "FlatHPPoolMod": 18.75,
+    "AbilityHasteMod": 1,
+    "FlatArmorMod": 2.5,
+    "FlatSpellBlockMod": 2.5
+   },
+   "2525": {
+    "FlatHPPoolMod": 37.5,
+    "AbilityHasteMod": 2
+   },
+   "2526": {
+    "FlatHPPoolMod": 25,
+    "PercentHealingAmountMod": 1.333333333,
+    "FlatMPPoolMod": 66.666666667
+   },
+   "3003": {
+    "FlatMagicDamageMod": 3.333333333,
+    "FlatMPPoolMod": 66.666666667,
+    "AbilityHasteMod": 1.333333333
+   },
+   "3004": {
+    "FlatPhysicalDamageMod": 2,
+    "FlatMPPoolMod": 66.666666667,
+    "AbilityHasteMod": 1.333333333
+   },
+   "3026": {
+    "FlatPhysicalDamageMod": 3,
+    "FlatArmorMod": 5
+   },
+   "3031": {
+    "FlatPhysicalDamageMod": 2,
+    "FlatCritChanceMod": 1.666666667,
+    "FlatCritDamageMod": 0.4
+   },
+   "3032": {
+    "FlatPhysicalDamageMod": 2,
+    "PercentAttackSpeedMod": 2.666666667,
+    "FlatCritChanceMod": 1.666666667
+   },
+   "3033": {
+    "FlatPhysicalDamageMod": 2,
+    "PercentArmorPenetrationMod": 1,
+    "FlatCritChanceMod": 1.666666667
+   },
+   "3036": {
+    "FlatPhysicalDamageMod": 2,
+    "PercentArmorPenetrationMod": 1,
+    "FlatCritChanceMod": 1.666666667
+   },
+   "3039": {
+    "FlatHPPoolMod": 25,
+    "FlatCritChanceMod": 1.666666667,
+    "AbilityHasteMod": 1.333333333
+   },
+   "3041": {
+    "FlatMagicDamageMod": 5,
+    "FlatHPPoolMod": 37.5
+   },
+   "3046": {
+    "PercentAttackSpeedMod": 2.666666667,
+    "FlatCritChanceMod": 1.666666667,
+    "PercentMovementSpeedMod": 1
+   },
+   "3050": {
+    "FlatHPPoolMod": 18.75,
+    "FlatArmorMod": 2.5,
+    "FlatSpellBlockMod": 2.5,
+    "AbilityHasteMod": 1
+   },
+   "3053": {
+    "FlatHPPoolMod": 75
+   },
+   "3065": {
+    "FlatHPPoolMod": 25,
+    "FlatSpellBlockMod": 3.333333333,
+    "AbilityHasteMod": 1.333333333
+   },
+   "3068": {
+    "FlatHPPoolMod": 25,
+    "FlatArmorMod": 3.333333333,
+    "AbilityHasteMod": 1.333333333
+   },
+   "3071": {
+    "FlatPhysicalDamageMod": 2,
+    "FlatHPPoolMod": 25,
+    "AbilityHasteMod": 1.333333333
+   },
+   "3072": {
+    "FlatPhysicalDamageMod": 3,
+    "PercentLifeStealMod": 2.5
+   },
+   "3073": {
+    "FlatPhysicalDamageMod": 2,
+    "PercentAttackSpeedMod": 2.666666667,
+    "FlatHPPoolMod": 25
+   },
+   "3074": {
+    "FlatPhysicalDamageMod": 2,
+    "AbilityHasteMod": 1.333333333,
+    "PercentLifeStealMod": 1.666666667
+   },
+   "3075": {
+    "FlatHPPoolMod": 37.5,
+    "FlatArmorMod": 5
+   },
+   "3078": {
+    "FlatPhysicalDamageMod": 1.5,
+    "PercentAttackSpeedMod": 2,
+    "FlatHPPoolMod": 18.75,
+    "AbilityHasteMod": 1
+   },
+   "3083": {
+    "FlatHPPoolMod": 75
+   },
+   "3084": {
+    "FlatHPPoolMod": 75
+   },
+   "3085": {
+    "PercentAttackSpeedMod": 2.666666667,
+    "FlatCritChanceMod": 1.666666667,
+    "PercentMovementSpeedMod": 1
+   },
+   "3087": {
+    "FlatPhysicalDamageMod": 1.5,
+    "FlatMagicDamageMod": 2.5,
+    "PercentAttackSpeedMod": 2,
+    "PercentMovementSpeedMod": 0.75
+   },
+   "3089": {
+    "FlatMagicDamageMod": 10
+   },
+   "3091": {
+    "PercentAttackSpeedMod": 4,
+    "FlatSpellBlockMod": 5
+   },
+   "3094": {
+    "PercentAttackSpeedMod": 2.666666667,
+    "FlatCritChanceMod": 1.666666667,
+    "PercentMovementSpeedMod": 1
+   },
+   "3095": {
+    "FlatPhysicalDamageMod": 2,
+    "PercentAttackSpeedMod": 2.666666667,
+    "FlatCritChanceMod": 1.666666667
+   },
+   "3100": {
+    "FlatMagicDamageMod": 3.333333333,
+    "PercentMovementSpeedMod": 1,
+    "AbilityHasteMod": 1.333333333
+   },
+   "3102": {
+    "FlatMagicDamageMod": 5,
+    "FlatSpellBlockMod": 5
+   },
+   "3107": {
+    "FlatMagicDamageMod": 3.333333333,
+    "AbilityHasteMod": 1.333333333,
+    "PercentHealingAmountMod": 1.333333333
+   },
+   "3109": {
+    "FlatHPPoolMod": 25,
+    "FlatArmorMod": 3.333333333,
+    "AbilityHasteMod": 1.333333333
+   },
+   "3110": {
+    "FlatArmorMod": 3.333333333,
+    "FlatMPPoolMod": 66.666666667,
+    "AbilityHasteMod": 1.333333333
+   },
+   "3115": {
+    "FlatMagicDamageMod": 3.333333333,
+    "PercentAttackSpeedMod": 2.666666667,
+    "AbilityHasteMod": 1.333333333
+   },
+   "3116": {
+    "FlatMagicDamageMod": 5,
+    "FlatHPPoolMod": 37.5
+   },
+   "3118": {
+    "FlatMagicDamageMod": 3.333333333,
+    "FlatMPPoolMod": 66.666666667,
+    "AbilityHasteMod": 1.333333333
+   },
+   "3119": {
+    "FlatHPPoolMod": 25,
+    "FlatMPPoolMod": 66.666666667,
+    "AbilityHasteMod": 1.333333333
+   },
+   "3124": {
+    "FlatPhysicalDamageMod": 2,
+    "FlatMagicDamageMod": 3.333333333,
+    "PercentAttackSpeedMod": 2.666666667
+   },
+   "3131": {
+    "FlatPhysicalDamageMod": 2,
+    "PercentAttackSpeedMod": 2.666666667,
+    "PhysicalLethality": 1.333333333
+   },
+   "3135": {
+    "FlatMagicDamageMod": 5,
+    "PercentMagicPenetrationMod": 0.9
+   },
+   "3137": {
+    "FlatMagicDamageMod": 3.333333333,
+    "PercentMagicPenetrationMod": 0.6,
+    "AbilityHasteMod": 1.333333333
+   },
+   "3139": {
+    "FlatPhysicalDamageMod": 2,
+    "FlatSpellBlockMod": 3.333333333,
+    "PercentLifeStealMod": 1.666666667
+   },
+   "3142": {
+    "FlatPhysicalDamageMod": 2,
+    "PhysicalLethality": 1.333333333,
+    "PercentMovementSpeedMod": 1
+   },
+   "3143": {
+    "FlatHPPoolMod": 37.5,
+    "FlatArmorMod": 5
+   },
+   "3146": {
+    "FlatMagicDamageMod": 3.333333333,
+    "FlatPhysicalDamageMod": 2,
+    "PercentOmnivampMod": 1.666666667
+   },
+   "3152": {
+    "FlatMagicDamageMod": 3.333333333,
+    "FlatHPPoolMod": 25,
+    "AbilityHasteMod": 1.333333333
+   },
+   "3153": {
+    "FlatPhysicalDamageMod": 2,
+    "PercentAttackSpeedMod": 2.666666667,
+    "PercentLifeStealMod": 1.666666667
+   },
+   "3156": {
+    "FlatPhysicalDamageMod": 2,
+    "AbilityHasteMod": 1.333333333,
+    "FlatSpellBlockMod": 3.333333333
+   },
+   "3157": {
+    "FlatMagicDamageMod": 5,
+    "FlatArmorMod": 5
+   },
+   "3161": {
+    "FlatPhysicalDamageMod": 3,
+    "FlatHPPoolMod": 37.5
+   },
+   "3165": {
+    "FlatMagicDamageMod": 3.333333333,
+    "FlatHPPoolMod": 25,
+    "AbilityHasteMod": 1.333333333
+   },
+   "3179": {
+    "FlatPhysicalDamageMod": 2,
+    "PhysicalLethality": 1.333333333,
+    "AbilityHasteMod": 1.333333333
+   },
+   "3181": {
+    "FlatPhysicalDamageMod": 2,
+    "FlatHPPoolMod": 25,
+    "PercentMovementSpeedMod": 1
+   },
+   "3190": {
+    "FlatHPPoolMod": 18.75,
+    "FlatArmorMod": 2.5,
+    "FlatSpellBlockMod": 2.5,
+    "AbilityHasteMod": 1
+   },
+   "3222": {
+    "FlatHPPoolMod": 25,
+    "PercentHealingAmountMod": 1.333333333,
+    "AbilityHasteMod": 1.333333333
+   },
+   "3302": {
+    "FlatPhysicalDamageMod": 3,
+    "PercentAttackSpeedMod": 4
+   },
+   "3430": {
+    "FlatMagicDamageMod": 3.333333333,
+    "AbilityHasteMod": 1.333333333,
+    "FlatCritChanceMod": 1.666666667
+   },
+   "3504": {
+    "FlatMagicDamageMod": 3.333333333,
+    "PercentHealingAmountMod": 1.333333333,
+    "PercentMovementSpeedMod": 1
+   },
+   "3508": {
+    "FlatPhysicalDamageMod": 2,
+    "AbilityHasteMod": 1.333333333,
+    "FlatCritChanceMod": 1.666666667
+   },
+   "3742": {
+    "FlatHPPoolMod": 25,
+    "FlatArmorMod": 3.333333333,
+    "PercentMovementSpeedMod": 1
+   },
+   "3748": {
+    "FlatPhysicalDamageMod": 3,
+    "FlatHPPoolMod": 37.5
+   },
+   "3814": {
+    "FlatPhysicalDamageMod": 2,
+    "PhysicalLethality": 1.333333333,
+    "FlatHPPoolMod": 25
+   },
+   "4004": {
+    "FlatPhysicalDamageMod": 2,
+    "PhysicalLethality": 1.333333333,
+    "PercentMovementSpeedMod": 1
+   },
+   "4005": {
+    "FlatMagicDamageMod": 5,
+    "AbilityHasteMod": 2
+   },
+   "4011": {
+    "FlatMagicDamageMod": 2.5,
+    "FlatHPPoolMod": 18.75,
+    "PercentHealingAmountMod": 1,
+    "AbilityHasteMod": 1
+   },
+   "4401": {
+    "FlatHPPoolMod": 25,
+    "FlatSpellBlockMod": 3.333333333,
+    "PercentMovementSpeedMod": 1
+   },
+   "4628": {
+    "FlatMagicDamageMod": 5,
+    "AbilityHasteMod": 2
+   },
+   "4629": {
+    "FlatMagicDamageMod": 2.5,
+    "FlatHPPoolMod": 18.75,
+    "AbilityHasteMod": 1,
+    "PercentMovementSpeedMod": 0.75
+   },
+   "4633": {
+    "FlatMagicDamageMod": 3.333333333,
+    "FlatHPPoolMod": 25,
+    "AbilityHasteMod": 1.333333333
+   },
+   "4645": {
+    "FlatMagicDamageMod": 5,
+    "FlatMagicPenetrationMod": 1.5
+   },
+   "4646": {
+    "FlatMagicDamageMod": 3.333333333,
+    "FlatMagicPenetrationMod": 1,
+    "PercentMovementSpeedMod": 1
+   },
+   "6333": {
+    "FlatPhysicalDamageMod": 2,
+    "FlatArmorMod": 3.333333333,
+    "AbilityHasteMod": 1.333333333
+   },
+   "6609": {
+    "FlatPhysicalDamageMod": 2,
+    "FlatHPPoolMod": 25,
+    "AbilityHasteMod": 1.333333333
+   },
+   "6610": {
+    "FlatPhysicalDamageMod": 2,
+    "FlatHPPoolMod": 25,
+    "AbilityHasteMod": 1.333333333
+   },
+   "6616": {
+    "FlatMagicDamageMod": 3.333333333,
+    "PercentHealingAmountMod": 1.333333333,
+    "AbilityHasteMod": 1.333333333
+   },
+   "6617": {
+    "FlatMagicDamageMod": 3.333333333,
+    "FlatHPPoolMod": 25,
+    "AbilityHasteMod": 1.333333333
+   },
+   "6620": {
+    "FlatMagicDamageMod": 3.333333333,
+    "FlatHPPoolMod": 25,
+    "AbilityHasteMod": 1.333333333
+   },
+   "6621": {
+    "FlatMagicDamageMod": 5,
+    "PercentHealingAmountMod": 2
+   },
+   "6631": {
+    "FlatPhysicalDamageMod": 2,
+    "PercentAttackSpeedMod": 2.666666667,
+    "FlatHPPoolMod": 25
+   },
+   "6653": {
+    "FlatMagicDamageMod": 5,
+    "FlatHPPoolMod": 37.5
+   },
+   "6655": {
+    "FlatMagicDamageMod": 3.333333333,
+    "FlatMPPoolMod": 66.666666667,
+    "AbilityHasteMod": 1.333333333
+   },
+   "6657": {
+    "FlatMagicDamageMod": 3.333333333,
+    "FlatHPPoolMod": 25,
+    "FlatMPPoolMod": 66.666666667
+   },
+   "6662": {
+    "FlatHPPoolMod": 25,
+    "FlatArmorMod": 3.333333333,
+    "AbilityHasteMod": 1.333333333
+   },
+   "6664": {
+    "FlatHPPoolMod": 25,
+    "FlatSpellBlockMod": 3.333333333,
+    "AbilityHasteMod": 1.333333333
+   },
+   "6665": {
+    "FlatHPPoolMod": 25,
+    "FlatArmorMod": 3.333333333,
+    "FlatSpellBlockMod": 3.333333333
+   },
+   "6672": {
+    "FlatPhysicalDamageMod": 2,
+    "PercentAttackSpeedMod": 2.666666667,
+    "PercentMovementSpeedMod": 1
+   },
+   "6673": {
+    "FlatPhysicalDamageMod": 3,
+    "FlatCritChanceMod": 2.5
+   },
+   "6675": {
+    "PercentAttackSpeedMod": 2.666666667,
+    "FlatCritChanceMod": 1.666666667,
+    "PercentMovementSpeedMod": 1
+   },
+   "6676": {
+    "FlatPhysicalDamageMod": 2,
+    "PhysicalLethality": 1.333333333,
+    "FlatCritChanceMod": 1.666666667
+   },
+   "6692": {
+    "FlatPhysicalDamageMod": 3,
+    "AbilityHasteMod": 2
+   },
+   "6694": {
+    "FlatPhysicalDamageMod": 2,
+    "PercentArmorPenetrationMod": 1,
+    "AbilityHasteMod": 1.333333333
+   },
+   "6695": {
+    "FlatPhysicalDamageMod": 3,
+    "PhysicalLethality": 2
+   },
+   "6696": {
+    "FlatPhysicalDamageMod": 2,
+    "PhysicalLethality": 1.333333333,
+    "AbilityHasteMod": 1.333333333
+   },
+   "6697": {
+    "FlatPhysicalDamageMod": 2,
+    "PhysicalLethality": 1.333333333,
+    "AbilityHasteMod": 1.333333333
+   },
+   "6698": {
+    "FlatPhysicalDamageMod": 2,
+    "PhysicalLethality": 1.333333333,
+    "AbilityHasteMod": 1.333333333
+   },
+   "6699": {
+    "FlatPhysicalDamageMod": 2,
+    "PhysicalLethality": 1.333333333,
+    "AbilityHasteMod": 1.333333333
+   },
+   "8010": {
+    "FlatMagicDamageMod": 3.333333333,
+    "FlatHPPoolMod": 25,
+    "AbilityHasteMod": 1.333333333
+   },
+   "8020": {
+    "FlatHPPoolMod": 25,
+    "FlatSpellBlockMod": 3.333333333,
+    "AbilityHasteMod": 1.333333333
+   },
+   "223069": {
+    "FlatHPPoolMod": 18.75,
+    "FlatArmorMod": 2.5,
+    "FlatSpellBlockMod": 2.5,
+    "AbilityHasteMod": 1
+   },
+   "226668": {
+    "FlatPhysicalDamageMod": 1.2,
+    "AbilityHasteMod": 0.8,
+    "PhysicalLethality": 0.8,
+    "FlatHPPoolMod": 15,
+    "PercentOmnivampMod": 1
+   },
+   "228002": {
+    "FlatMagicDamageMod": 3.333333333,
+    "FlatArmorMod": 3.333333333,
+    "AbilityHasteMod": 1.333333333
+   }
+  }
+ }
 }

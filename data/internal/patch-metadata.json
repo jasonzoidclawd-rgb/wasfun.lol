@@ -1,9 +1,21 @@
 {
   "schema_version": 1,
   "source": "Riot Games prose metadata only",
-  "patch": "26.23",
-  "scraped_at": "2026-11-17T19:00:00.000Z",
+  "patch": "26.24",
+  "scraped_at": "2026-12-08T19:00:00.000Z",
   "patches": [
+    {
+      "version": "26.24",
+      "articleTitle": "League of Legends Patch 26.24 Notes",
+      "publishedAt": "2026-12-08T19:00:00.000Z",
+      "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-24-notes",
+      "authors": [
+        "Riot wroadie",
+        "Riot Cashmiir",
+        "sternest"
+      ],
+      "intro": "Happy holidays, gamers! Welcome to the final patch of 2026! Only a few weeks left to hit your Ranked goals for 2026, so time to venture on back to the Rift from Leonida or Azeroth to make that happen before you're stuck fighting with family for the holidays. This patch we've got a number of balance changes on SR including everyone's favorite, Vayne buffs! Some Mayhem Augment balance changes, and Classic balance and bugfixes as well. We also have some around-game changes including some updated min spec requirements coming next year, and some changes to Ranked Regalia on the loading screen. Thank you all so much for an amazing 2026, and we'll see you in 2027! Looking for more information on all things League of Legends? Check out our community-run wiki here !"
+    },
     {
       "version": "26.23",
       "articleTitle": "League of Legends Patch 26.23 Notes",
@@ -64,7 +76,87 @@
             "pl-pl": "ARAM: Chaos powraca z nową zawartością i zmianami wyważenia! Na scenę wkraczają cztery nowe gwiazdy wieczoru, a wraz z nimi nowe sposoby rozgrywki."
           }
         }
-      }
+      },
+      "mayhemChampionChanges": [
+        {
+          "name": "Brand",
+          "label": "Damage Taken",
+          "old": "110%",
+          "new": "105%"
+        },
+        {
+          "name": "Ekko",
+          "label": "Tenacity",
+          "old": "20%",
+          "new": "10%"
+        },
+        {
+          "name": "Gwen",
+          "label": "Damage Taken",
+          "old": "100%",
+          "new": "105%"
+        },
+        {
+          "name": "Jax",
+          "label": "Damage Taken",
+          "old": "97%",
+          "new": "100%"
+        },
+        {
+          "name": "Jax",
+          "label": "Damage Dealt",
+          "old": "105%",
+          "new": "100%"
+        },
+        {
+          "name": "Lux",
+          "label": "Shield Modifier",
+          "old": "80%",
+          "new": "100%"
+        },
+        {
+          "name": "Sivir",
+          "label": "Damage Dealt",
+          "old": "93%",
+          "new": "95%"
+        },
+        {
+          "name": "Sivir",
+          "label": "Damage Taken",
+          "old": "105%",
+          "new": "100%"
+        },
+        {
+          "name": "Yasuo",
+          "label": "Total Attack Speed Increase",
+          "old": "2.5%",
+          "new": "0%"
+        },
+        {
+          "name": "Yone",
+          "label": "Damage Taken",
+          "old": "97%",
+          "new": "100%"
+        },
+        {
+          "name": "Yone",
+          "label": "Damage Dealt",
+          "old": "105%",
+          "new": "100%"
+        },
+        {
+          "name": "Zaahen",
+          "label": "Damage Taken",
+          "old": "100%",
+          "new": "105%"
+        },
+        {
+          "name": "Ziggs",
+          "label": "Damage Taken",
+          "old": "120%",
+          "new": "110%"
+        }
+      ]
     },
     {
       "version": "26.22",
@@ -113,7 +205,15 @@
             "pl-pl": "Witajcie, supergwiazdy! W tym patchu osłabiamy moc kilku nowych ulepszeń, wzmacniamy niektóre ulepszenia zwiększające przeżywalność i naprawiamy masę błędów."
           }
         }
-      }
+      },
+      "mayhemChampionChanges": [
+        {
+          "name": "Hecarim",
+          "label": "Ability Haste",
+          "old": "10",
+          "new": "0"
+        }
+      ]
     },
     {
       "version": "26.21",
@@ -374,7 +474,123 @@
       "publishedAt": "2026-10-06T18:00:00.000Z",
       "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-20-notes",
       "authors": [],
-      "intro": "Bee wee woop - it's time for WORLDS! For Summoner's Rift, this is the patch we'll be seeing our year-defining competitive play on. Lock in, because we've got some adjustments to some pro staples like Ambessa & K'Sante, and buffs to weaker champions who might be on the edge of viability like Kennen & Kindred. Rocketbelt is getting another tap to make it a bit worse at just being a purchasable Flash for immobile characters, with some immediate compensation for some core users because this is the patch and it's the only shot we've got. There's quite a bit more, including fun stuff for Mayhem & Classic, so read on for details! Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !"
+      "intro": "Bee wee woop - it's time for WORLDS! For Summoner's Rift, this is the patch we'll be seeing our year-defining competitive play on. Lock in, because we've got some adjustments to some pro staples like Ambessa & K'Sante, and buffs to weaker champions who might be on the edge of viability like Kennen & Kindred. Rocketbelt is getting another tap to make it a bit worse at just being a purchasable Flash for immobile characters, with some immediate compensation for some core users because this is the patch and it's the only shot we've got. There's quite a bit more, including fun stuff for Mayhem & Classic, so read on for details! Looking for more information on all things League of Legends? Check out our community-run wiki here ! Wrong patch notes? You can find the TFT patch notes here !",
+      "mayhemChampionChanges": [
+        {
+          "name": "Bard",
+          "label": "Meep Ability Power Ratio",
+          "old": "50%",
+          "new": "67%"
+        },
+        {
+          "name": "Bard",
+          "label": "Meep Recharge",
+          "old": "8s",
+          "new": "5s"
+        },
+        {
+          "name": "Bard",
+          "label": "Meep Auto Damage per Chime Breakpoint",
+          "old": "6 per 3 chimes",
+          "new": "10 per 3 chimes"
+        },
+        {
+          "name": "Garen",
+          "label": "Passive Regen",
+          "old": "1.5%–1.01%",
+          "new": "2%–12%"
+        },
+        {
+          "name": "Garen",
+          "label": "W Cooldown",
+          "old": "22–12",
+          "new": "18–12"
+        },
+        {
+          "name": "Garen",
+          "label": "W Shield Strength",
+          "old": "18% Bonus Health",
+          "new": "20% Bonus Health"
+        },
+        {
+          "name": "Garen",
+          "label": "W Passive Stacks",
+          "old": "0.4 per minion kill",
+          "new": "0.75 per minion kill"
+        },
+        {
+          "name": "K'Sante",
+          "label": "W Cooldown",
+          "old": "14–10",
+          "new": "10"
+        },
+        {
+          "name": "K'Sante",
+          "label": "W Damage Reduction",
+          "old": "30%",
+          "new": "45%"
+        },
+        {
+          "name": "K'Sante",
+          "label": "E Shield Strength",
+          "old": "13.5% bonus health",
+          "new": "15% bonus health"
+        },
+        {
+          "name": "Lee Sin",
+          "label": "Passive Attack Speed",
+          "old": "40% bonus Attack Speed",
+          "new": "50% bonus Attack Speed"
+        },
+        {
+          "name": "Lee Sin",
+          "label": "Passive Energy Restore",
+          "old": "20 / 30 / 40",
+          "new": "30 / 40 / 50"
+        },
+        {
+          "name": "Lee Sin",
+          "label": "W Shield",
+          "old": "60–240",
+          "new": "80–320"
+        },
+        {
+          "name": "Lee Sin",
+          "label": "Q2 Damage",
+          "old": "60–180",
+          "new": "80–240"
+        },
+        {
+          "name": "Swain",
+          "label": "Damage Taken",
+          "old": "105%",
+          "new": "100%"
+        },
+        {
+          "name": "Swain",
+          "label": "Healing",
+          "old": "95%",
+          "new": "100%"
+        },
+        {
+          "name": "Swain",
+          "label": "Soul Fragments Restore",
+          "old": "6% flat",
+          "new": "3%–6% scaling with level"
+        },
+        {
+          "name": "Thresh",
+          "label": "Passive Soul Drop",
+          "old": "2",
+          "new": "3"
+        },
+        {
+          "name": "Thresh",
+          "label": "W Cooldown",
+          "old": "21 / 20 / 19 / 18 / 17s",
+          "new": "19 / 18 / 17 / 16 / 15s"
+        }
+      ]
     }
   ]
 }

@@ -1,12 +1,1225 @@
 {
   "schema_version": 3,
-  "patch": "26.23",
+  "patch": "26.24",
   "source": "CommunityDragon snapshot diffs",
   "sourceKind": "cdragon-structured-diff-v1",
   "status": "fresh",
-  "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-23-notes",
-  "scraped_at": "2026-12-08T07:36:37.765974Z",
+  "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-24-notes",
+  "scraped_at": "2026-12-09T13:31:21.939113Z",
   "patches": [
+    {
+      "version": "26.24",
+      "title": "League of Legends Patch 26.24 Notes",
+      "released": "2026-12-08",
+      "sourceUrl": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-24-notes",
+      "publishedAt": "2026-12-08T19:00:00.000Z",
+      "authors": [
+        "Riot wroadie",
+        "Riot Cashmiir",
+        "sternest"
+      ],
+      "intro": "Happy holidays, gamers! Welcome to the final patch of 2026! Only a few weeks left to hit your Ranked goals for 2026, so time to venture on back to the Rift from Leonida or Azeroth to make that happen before you're stuck fighting with family for the holidays. This patch we've got a number of balance changes on SR including everyone's favorite, Vayne buffs! Some Mayhem Augment balance changes, and Classic balance and bugfixes as well. We also have some around-game changes including some updated min spec requirements coming next year, and some changes to Ranked Regalia on the loading screen. Thank you all so much for an amazing 2026, and we'll see you in 2027! Looking for more information on all things League of Legends? Check out our community-run wiki here !",
+      "structuredDiff": "available",
+      "sections": [
+        {
+          "id": "augments",
+          "title": "Augments",
+          "changes": [
+            {
+              "subject": {
+                "en": "Echo Cast",
+                "zh-tw": "共鳴施放",
+                "zh-cn": "回响施放",
+                "ja-jp": "エコー キャスト",
+                "ko-kr": "메아리 시전",
+                "es-mx": "Lanzamiento en Eco",
+                "pt-br": "Conjuração Ecoante",
+                "de-de": "Echo-Aktivierung",
+                "fr-fr": "Écho",
+                "ru-ru": "Отзвук умения",
+                "vi-vn": "Thi Triển Dội Âm",
+                "tr-tr": "Yankılı Yetenek",
+                "pl-pl": "Użycie Echa"
+              },
+              "text": {
+                "en": "Removed in the CommunityDragon snapshot."
+              },
+              "kind": "removed",
+              "detectedAt": "2026-12-09T13:31:21.939113Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "augment",
+                  "slug": "ability_-self-a-o-e_-double-cast",
+                  "name": "Echo Cast",
+                  "known": false,
+                  "names": {
+                    "zh-tw": "共鳴施放",
+                    "zh-cn": "回响施放",
+                    "ja-jp": "エコー キャスト",
+                    "ko-kr": "메아리 시전",
+                    "es-mx": "Lanzamiento en Eco",
+                    "pt-br": "Conjuração Ecoante",
+                    "de-de": "Echo-Aktivierung",
+                    "fr-fr": "Écho",
+                    "ru-ru": "Отзвук умения",
+                    "vi-vn": "Thi Triển Dội Âm",
+                    "tr-tr": "Yankılı Yetenek",
+                    "pl-pl": "Użycie Echa"
+                  }
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [],
+              "labels": [],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Big Shot",
+                "zh-tw": "狂暴一擊",
+                "zh-cn": "大腕",
+                "ja-jp": "ビッグショット",
+                "ko-kr": "묵직한 한 방",
+                "es-mx": "Pez Gordo",
+                "pt-br": "Estouro",
+                "de-de": "Big Shot",
+                "fr-fr": "Super critique",
+                "ru-ru": "Могучий удар",
+                "vi-vn": "Tai To Mặt Lớn",
+                "tr-tr": "İtibarlı",
+                "pl-pl": "Gruba Ryba"
+              },
+              "text": {
+                "en": "formulas.{cdab7380}.0.Number: 0.25 → 0.1; tooltip: Gain Critical Strike Damage and bonus Attack Damage . of your Attack Speed is converted into Critical Strike Damage . ( Attack Speed to Critical Strike Damage ) Current bonus Critical Strike Damage: → Gain Critical Strike Damage , bonus Attack Damage , and bonus Attack Damage . of your Attack Speed is converted into Critical Strike Damage . ( Attack Speed to Critical Strike Damage ) Current bonus Critical Strike Damage:; values.FlatAD: None → 40.0"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-12-09T13:31:21.939113Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "augment",
+                  "slug": "big-shot",
+                  "name": "Big Shot",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "狂暴一擊",
+                    "zh-cn": "大腕",
+                    "ja-jp": "ビッグショット",
+                    "ko-kr": "묵직한 한 방",
+                    "es-mx": "Pez Gordo",
+                    "pt-br": "Estouro",
+                    "de-de": "Big Shot",
+                    "fr-fr": "Super critique",
+                    "ru-ru": "Могучий удар",
+                    "vi-vn": "Tai To Mặt Lớn",
+                    "tr-tr": "İtibarlı",
+                    "pl-pl": "Gruba Ryba"
+                  },
+                  "href": "/augments/big-shot"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "formulas.{cdab7380}.0.Number",
+                  "before": "0.25",
+                  "after": "0.1"
+                },
+                {
+                  "label": "tooltip",
+                  "before": "Gain Critical Strike Damage and bonus Attack Damage . of your Attack Speed is converted into Critical Strike Damage . ( Attack Speed to Critical Strike Damage ) Current bonus Critical Strike Damage:",
+                  "after": "Gain Critical Strike Damage , bonus Attack Damage , and bonus Attack Damage . of your Attack Speed is converted into Critical Strike Damage . ( Attack Speed to Critical Strike Damage ) Current bonus Critical Strike Damage:",
+                  "byLocale": {
+                    "de-de": {
+                      "before": "Du erhältst kritischen Trefferschaden und zusätzlichen Angriffsschaden . deines Angriffstempos wird in kritischen Trefferschaden umgewandelt. ( Angriffstempo zu kritischem Trefferschaden ) Aktueller zusätzlicher kritischer Trefferschaden: %",
+                      "after": "Du erhältst kritischen Trefferschaden , zusätzlichen Angriffsschaden und zusätzlichen Angriffsschaden . deines Angriffstempos wird in kritischen Trefferschaden umgewandelt. ( Angriffstempo zu kritischem Trefferschaden ) Aktueller zusätzlicher kritischer Trefferschaden: %"
+                    },
+                    "es-mx": {
+                      "before": "Obtienes de daño de Golpe Crítico y de Daño de Ataque adicional . Un de tu Velocidad de Ataque se convierte en daño de Golpe Crítico . ( de Velocidad de Ataque a de daño de Golpe Crítico ). Daño de Golpe Crítico adicional actual:",
+                      "after": "Obtienes de daño de Golpe Crítico , de Daño de Ataque adicional y de Daño de Ataque adicional . Un de tu Velocidad de Ataque se convierte en daño de Golpe Crítico . ( de Velocidad de Ataque a de daño de Golpe Crítico ). Daño de Golpe Crítico adicional actual:"
+                    },
+                    "fr-fr": {
+                      "before": "Vous gagnez de dégâts de coup critique et dégâts d'attaque bonus . de votre vitesse d'attaque est convertie en dégâts de coup critique . ( vitesse d'attaque en pts de dégâts de coup critique ) Bonus de dégâts de coup critique actuel : .",
+                      "after": "Vous gagnez dégâts de coup critique , de dégâts d'attaque bonus , et dégâts d'attaque bonus . de votre vitesse d'attaque est convertie en dégâts de coup critique . ( vitesse d'attaque en pts de dégâts de coup critique ) Bonus de dégâts de coup critique actuel : ."
+                    },
+                    "ja-jp": {
+                      "before": "のクリティカルダメージ と の増加攻撃力 を獲得する。 攻撃速度の が クリティカルダメージ に変換される。 ( 攻撃速度 を クリティカルダメージ に変換) 現在の追加クリティカルダメージ:",
+                      "after": "のクリティカルダメージ と + の増加攻撃力 を獲得する。 攻撃速度の が クリティカルダメージ に変換される。 ( 攻撃速度 を クリティカルダメージ に変換) 現在の追加クリティカルダメージ:"
+                    },
+                    "ko-kr": {
+                      "before": "치명타 피해량을 , 추가 공격력을 얻습니다. 공격 속도의 에 해당하는 수치가 치명타 피해량 으로 전환됩니다. ( 의 공격 속도 가 의 치명타 피해량 으로 전환) 현재 추가 치명타 피해량:",
+                      "after": "치명타 피해량을 , 추가 공격력을 얻으며, 의 추가 공격력 을 얻습니다. 공격 속도의 에 해당하는 수치가 치명타 피해량 으로 전환됩니다. ( 의 공격 속도 가 의 치명타 피해량 으로 전환) 현재 추가 치명타 피해량:"
+                    },
+                    "pl-pl": {
+                      "before": "Zyskaj obrażeń od trafienia krytycznego i dodatkowych obrażeń od ataku . twojej prędkości ataku jest zamieniane na obrażenia od trafienia krytycznego . ( prędkości ataku na obrażeń trafienia krytycznego . Aktualne dodatkowe obrażenia trafienia krytycznego:",
+                      "after": "Zyskaj pkt. obrażeń trafienia krytycznego , pkt. dodatkowych obrażeń od ataku i pkt. dodatkowych obrażeń od ataku . twojej prędkości ataku jest zamieniane na obrażenia trafienia krytycznego . ( prędkości ataku na obrażeń trafienia krytycznego ). Aktualne dodatkowe obrażenia trafienia krytycznego:"
+                    },
+                    "pt-br": {
+                      "before": "Recebe de Dano de Acerto Crítico e de Dano de Ataque adicional . da sua Velocidade de Ataque é convertida em Dano de Acerto Crítico . ( da Velocidade de Ataque é convertida em de Dano de Acerto Crítico ) Dano de Acerto Crítico adicional atual:",
+                      "after": "Recebe de Dano de Acerto Crítico , de Dano de Ataque adicional e de Dano de Ataque adicional . da sua Velocidade de Ataque é convertida em Dano de Acerto Crítico . ( da Velocidade de Ataque é convertida em de Dano de Acerto Crítico ) Dano de Acerto Crítico adicional atual:"
+                    },
+                    "ru-ru": {
+                      "before": "Вы получаете крит. урона и доп. силы атаки . вашей скорости атаки преобразуется в крит. урон . ( скорости атаки в крит. урона ) Тек. доп. крит. урон:",
+                      "after": "Вы получаете крит. урона , доп. силы атаки и доп. силы атаки . вашей скорости атаки преобразуется в крит. урон . ( скорости атаки в крит. урона ) Тек. доп. крит. урон:"
+                    },
+                    "tr-tr": {
+                      "before": "Kritik Vuruş Hasarı ve İlave Saldırı Gücü kazanırsın. Saldırı hızının kadarı kritik vuruş hasarına dönüştürülür. ( Saldırı Hızı Kritik Vuruş Hasarına ) Mevcut İlave Kritik Vuruş Hasarı: %",
+                      "after": "Kritik Vuruş Hasarı , İlave Saldırı Gücü ve İlave Saldırı Gücü kazanırsın. Saldırı hızının kadarı kritik vuruş hasarına dönüştürülür. ( Saldırı Hızı Kritik Vuruş Hasarına ) Mevcut İlave Kritik Vuruş Hasarı: %"
+                    },
+                    "vi-vn": {
+                      "before": "Nhận Sát Thương Chí Mạng và Sức Mạnh Công Kích cộng thêm . Tốc Độ Đánh của bạn được chuyển đổi thành Sát Thương Chí Mạng . ( Tốc Độ Đánh thành Sát Thương Chí Mạng ) Sát Thương Chí Mạng cộng thêm hiện tại:",
+                      "after": "Tăng Sát Thương Chí Mạng , Sức Mạnh Công Kích cộng thêm và Sức Mạnh Công Kích cộng thêm . Tốc Độ Đánh của bạn được chuyển đổi thành Sát Thương Chí Mạng . ( Tốc Độ Đánh thành Sát Thương Chí Mạng ) Sát Thương Chí Mạng cộng thêm hiện tại:"
+                    },
+                    "zh-cn": {
+                      "before": "获得 暴击伤害 和 额外攻击力 。 你的 攻击速度 转化为 暴击伤害 。 (每 攻击速度 转为 暴击伤害 ) 当前暴击伤害：",
+                      "after": "获得 暴击伤害 、 额外攻击力 和 额外攻击力 。 你的 攻击速度 转化为 暴击伤害 。 (每 攻击速度 转为 暴击伤害 ) 当前额外暴击伤害："
+                    },
+                    "zh-tw": {
+                      "before": "獲得 暴擊傷害 和 額外物攻 。 攻速 轉換為 暴擊傷害 。 ( 攻速 轉換為 暴擊傷害 ) 目前額外暴擊傷害：",
+                      "after": "獲得 暴擊傷害 、 額外物攻 和 額外物攻 。 攻速 轉換為 暴擊傷害 。 ( 攻速 轉換為 暴擊傷害 ) 目前額外暴擊傷害："
+                    }
+                  }
+                },
+                {
+                  "label": "values.FlatAD",
+                  "before": "None",
+                  "after": "40.0"
+                }
+              ],
+              "labels": [
+                "formulas.{cdab7380}.0.Number",
+                "tooltip",
+                "values.FlatAD"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              },
+              "riotNotes": "not-listed"
+            },
+            {
+              "subject": {
+                "en": "Brass Blast",
+                "zh-tw": "銅管爆破",
+                "zh-cn": "黄铜爆音",
+                "ja-jp": "ブラス ブラスト",
+                "ko-kr": "트럼펫 폭발",
+                "es-mx": "Estallido de Latón",
+                "pt-br": "Explosão Musical",
+                "de-de": "Messing-Explosion",
+                "fr-fr": "Atomisation cuivrée",
+                "ru-ru": "Взрыв трубы",
+                "vi-vn": "Cú Thổi Chấn Động",
+                "tr-tr": "Zattıri Zort",
+                "pl-pl": "Mosiężny Wybuch"
+              },
+              "text": {
+                "en": "formulas.Augment_BrassBlast_ChargeUp.{24319826}.0.EndValue: 140.0 → 160.0; formulas.Augment_BrassBlast_ChargeUp.{24319826}.0.StartValue: 120.0 → 90.0; formulas.Augment_BrassBlast_ChargeUp.{24319826}.1.Coefficient: 0.5 → 0.6; formulas.Augment_BrassBlast_ChargeUp.{24319826}.2.Coefficient: 0.7 → 0.8; formulas.Augment_BrassBlast_ChargeUp.{3646cf34}.0.EndValue: 600.0 → 700.0; formulas.Augment_BrassBlast_ChargeUp.{3646cf34}.1.Coefficient: 0.8 → 0.9; formulas.Augment_BrassBlast_ChargeUp.{3646cf34}.2.Coefficient: 1.15 → 1.25; formulas.{24319826}.0.EndValue: 140.0 → 160.0; formulas.{24319826}.0.StartValue: 120.0 → 90.0; formulas.{24319826}.1.Coefficient: 0.5 → 0.6; formulas.{24319826}.2.Coefficient: 0.7 → 0.8; formulas.{3646cf34}.0.EndValue: 600.0 → 700.0; formulas.{3646cf34}.1.Coefficient: 0.8 → 0.9; formulas.{3646cf34}.2.Coefficient: 1.15 → 1.25"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-12-09T13:31:21.939113Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "augment",
+                  "slug": "brass-blast",
+                  "name": "Brass Blast",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "銅管爆破",
+                    "zh-cn": "黄铜爆音",
+                    "ja-jp": "ブラス ブラスト",
+                    "ko-kr": "트럼펫 폭발",
+                    "es-mx": "Estallido de Latón",
+                    "pt-br": "Explosão Musical",
+                    "de-de": "Messing-Explosion",
+                    "fr-fr": "Atomisation cuivrée",
+                    "ru-ru": "Взрыв трубы",
+                    "vi-vn": "Cú Thổi Chấn Động",
+                    "tr-tr": "Zattıri Zort",
+                    "pl-pl": "Mosiężny Wybuch"
+                  },
+                  "href": "/augments/brass-blast"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "formulas.Augment_BrassBlast_ChargeUp.{24319826}.0.EndValue",
+                  "before": "140.0",
+                  "after": "160.0"
+                },
+                {
+                  "label": "formulas.Augment_BrassBlast_ChargeUp.{24319826}.0.StartValue",
+                  "before": "120.0",
+                  "after": "90.0"
+                },
+                {
+                  "label": "formulas.Augment_BrassBlast_ChargeUp.{24319826}.1.Coefficient",
+                  "before": "0.5",
+                  "after": "0.6"
+                },
+                {
+                  "label": "formulas.Augment_BrassBlast_ChargeUp.{24319826}.2.Coefficient",
+                  "before": "0.7",
+                  "after": "0.8"
+                },
+                {
+                  "label": "formulas.Augment_BrassBlast_ChargeUp.{3646cf34}.0.EndValue",
+                  "before": "600.0",
+                  "after": "700.0"
+                },
+                {
+                  "label": "formulas.Augment_BrassBlast_ChargeUp.{3646cf34}.1.Coefficient",
+                  "before": "0.8",
+                  "after": "0.9"
+                },
+                {
+                  "label": "formulas.Augment_BrassBlast_ChargeUp.{3646cf34}.2.Coefficient",
+                  "before": "1.15",
+                  "after": "1.25"
+                },
+                {
+                  "label": "formulas.{24319826}.0.EndValue",
+                  "before": "140.0",
+                  "after": "160.0"
+                },
+                {
+                  "label": "formulas.{24319826}.0.StartValue",
+                  "before": "120.0",
+                  "after": "90.0"
+                },
+                {
+                  "label": "formulas.{24319826}.1.Coefficient",
+                  "before": "0.5",
+                  "after": "0.6"
+                },
+                {
+                  "label": "formulas.{24319826}.2.Coefficient",
+                  "before": "0.7",
+                  "after": "0.8"
+                },
+                {
+                  "label": "formulas.{3646cf34}.0.EndValue",
+                  "before": "600.0",
+                  "after": "700.0"
+                },
+                {
+                  "label": "formulas.{3646cf34}.1.Coefficient",
+                  "before": "0.8",
+                  "after": "0.9"
+                },
+                {
+                  "label": "formulas.{3646cf34}.2.Coefficient",
+                  "before": "1.15",
+                  "after": "1.25"
+                }
+              ],
+              "labels": [
+                "formulas.Augment_BrassBlast_ChargeUp.{24319826}.0.EndValue",
+                "formulas.Augment_BrassBlast_ChargeUp.{24319826}.0.StartValue",
+                "formulas.Augment_BrassBlast_ChargeUp.{24319826}.1.Coefficient",
+                "formulas.Augment_BrassBlast_ChargeUp.{24319826}.2.Coefficient",
+                "formulas.Augment_BrassBlast_ChargeUp.{3646cf34}.0.EndValue",
+                "formulas.Augment_BrassBlast_ChargeUp.{3646cf34}.1.Coefficient",
+                "formulas.Augment_BrassBlast_ChargeUp.{3646cf34}.2.Coefficient",
+                "formulas.{24319826}.0.EndValue",
+                "formulas.{24319826}.0.StartValue",
+                "formulas.{24319826}.1.Coefficient",
+                "formulas.{24319826}.2.Coefficient",
+                "formulas.{3646cf34}.0.EndValue",
+                "formulas.{3646cf34}.1.Coefficient",
+                "formulas.{3646cf34}.2.Coefficient"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              },
+              "riotNotes": "not-listed"
+            },
+            {
+              "subject": {
+                "en": "Hands off the Talent",
+                "zh-tw": "讓專業的來",
+                "zh-cn": "远射天资",
+                "ja-jp": "タレントに触れないで",
+                "ko-kr": "아티스트 보호",
+                "es-mx": "No Toques al Artista",
+                "pt-br": "Não Encosta no Talento",
+                "de-de": "Finger weg vom Talent",
+                "fr-fr": "Pas touche",
+                "ru-ru": "Руки прочь от исполнителя",
+                "vi-vn": "Đừng Đụng Vào Tài Năng",
+                "tr-tr": "Sanatçılara Dokunma!",
+                "pl-pl": "Łapy Precz od Talentów"
+              },
+              "text": {
+                "en": "values.IncreasedDamage: 0.15 → 0.22"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-12-09T13:31:21.939113Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "augment",
+                  "slug": "hands-off-the-talent",
+                  "name": "Hands off the Talent",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "讓專業的來",
+                    "zh-cn": "远射天资",
+                    "ja-jp": "タレントに触れないで",
+                    "ko-kr": "아티스트 보호",
+                    "es-mx": "No Toques al Artista",
+                    "pt-br": "Não Encosta no Talento",
+                    "de-de": "Finger weg vom Talent",
+                    "fr-fr": "Pas touche",
+                    "ru-ru": "Руки прочь от исполнителя",
+                    "vi-vn": "Đừng Đụng Vào Tài Năng",
+                    "tr-tr": "Sanatçılara Dokunma!",
+                    "pl-pl": "Łapy Precz od Talentów"
+                  },
+                  "href": "/augments/hands-off-the-talent"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "values.IncreasedDamage",
+                  "before": "0.15",
+                  "after": "0.22"
+                }
+              ],
+              "labels": [
+                "values.IncreasedDamage"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              },
+              "riotNotes": "not-listed"
+            },
+            {
+              "subject": {
+                "en": "Titan's Resolve",
+                "zh-tw": "泰坦的決意",
+                "zh-cn": "泰坦的坚决",
+                "ja-jp": "巨人の誓い",
+                "ko-kr": "거인의 결의",
+                "es-mx": "Valor del Titán",
+                "pt-br": "Determinação Titânica",
+                "de-de": "Entschlossenheit des Titanen",
+                "fr-fr": "Détermination du titan",
+                "ru-ru": "Решимость титана",
+                "vi-vn": "Quyền Năng Khổng Lồ",
+                "tr-tr": "Titanın Azmi",
+                "pl-pl": "Determinacja Kolosa"
+              },
+              "text": {
+                "en": "values.Stacks_Max: 7.0 → 8.0"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-12-09T13:31:21.939113Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "augment",
+                  "slug": "im-the-juggernaut",
+                  "name": "Titan's Resolve",
+                  "known": false,
+                  "names": {
+                    "zh-tw": "泰坦的決意",
+                    "zh-cn": "泰坦的坚决",
+                    "ja-jp": "巨人の誓い",
+                    "ko-kr": "거인의 결의",
+                    "es-mx": "Valor del Titán",
+                    "pt-br": "Determinação Titânica",
+                    "de-de": "Entschlossenheit des Titanen",
+                    "fr-fr": "Détermination du titan",
+                    "ru-ru": "Решимость титана",
+                    "vi-vn": "Quyền Năng Khổng Lồ",
+                    "tr-tr": "Titanın Azmi",
+                    "pl-pl": "Determinacja Kolosa"
+                  }
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "values.Stacks_Max",
+                  "before": "7.0",
+                  "after": "8.0"
+                }
+              ],
+              "labels": [
+                "values.Stacks_Max"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Slime Time",
+                "zh-tw": "史萊姆時間",
+                "zh-cn": "史莱姆时间",
+                "ja-jp": "スライムタイム",
+                "ko-kr": "점액 천지",
+                "es-mx": "Hora del Slime",
+                "pt-br": "Hora da Geleca",
+                "de-de": "Auf den Schleim gegangen",
+                "fr-fr": "Bavure",
+                "ru-ru": "Берегись, слизь!",
+                "vi-vn": "Nổ Nhớt",
+                "tr-tr": "Balçık Vakti",
+                "pl-pl": "Godzina Śluzu"
+              },
+              "text": {
+                "en": "Added in the CommunityDragon snapshot."
+              },
+              "kind": "added",
+              "detectedAt": "2026-12-09T13:31:21.939113Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "augment",
+                  "slug": "slime-time",
+                  "name": "Slime Time",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "史萊姆時間",
+                    "zh-cn": "史莱姆时间",
+                    "ja-jp": "スライムタイム",
+                    "ko-kr": "점액 천지",
+                    "es-mx": "Hora del Slime",
+                    "pt-br": "Hora da Geleca",
+                    "de-de": "Auf den Schleim gegangen",
+                    "fr-fr": "Bavure",
+                    "ru-ru": "Берегись, слизь!",
+                    "vi-vn": "Nổ Nhớt",
+                    "tr-tr": "Balçık Vakti",
+                    "pl-pl": "Godzina Śluzu"
+                  },
+                  "href": "/augments/slime-time"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [],
+              "labels": [],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              },
+              "riotNotes": "not-listed"
+            },
+            {
+              "subject": {
+                "en": "Take'em Down Down Down",
+                "zh-tw": "全面擊潰",
+                "zh-cn": "将他们放倒倒倒",
+                "ja-jp": "敵まっしぐら",
+                "ko-kr": "전부 다 무너뜨려",
+                "es-mx": "Take'em Down Down Down",
+                "pt-br": "Derruba, Derruba, Derruba",
+                "de-de": "Mach sie alle fertig",
+                "fr-fr": "Guerre d'usure",
+                "ru-ru": "Одолеть всех",
+                "vi-vn": "Take'em Down Down Down",
+                "tr-tr": "İndir İndir İndir Onları",
+                "pl-pl": "Miażdż, Miażdż, Miażdż Ich"
+              },
+              "text": {
+                "en": "formulas.{0c0f49f5}.0.EndValue: None → 275.0; formulas.{0c0f49f5}.0.Number: 0.17 → None; formulas.{0c0f49f5}.0.StartValue: None → 75.0; formulas.{0c0f49f5}.1.Coefficient: None → 0.1; formulas.{0c0f49f5}.1.Stat: None → 15.0"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-12-09T13:31:21.939113Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "augment",
+                  "slug": "takeem-down-down-down",
+                  "name": "Take'em Down Down Down",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "全面擊潰",
+                    "zh-cn": "将他们放倒倒倒",
+                    "ja-jp": "敵まっしぐら",
+                    "ko-kr": "전부 다 무너뜨려",
+                    "es-mx": "Take'em Down Down Down",
+                    "pt-br": "Derruba, Derruba, Derruba",
+                    "de-de": "Mach sie alle fertig",
+                    "fr-fr": "Guerre d'usure",
+                    "ru-ru": "Одолеть всех",
+                    "vi-vn": "Take'em Down Down Down",
+                    "tr-tr": "İndir İndir İndir Onları",
+                    "pl-pl": "Miażdż, Miażdż, Miażdż Ich"
+                  },
+                  "href": "/augments/takeem-down-down-down"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "formulas.{0c0f49f5}.0.EndValue",
+                  "before": "None",
+                  "after": "275.0"
+                },
+                {
+                  "label": "formulas.{0c0f49f5}.0.Number",
+                  "before": "0.17",
+                  "after": "None"
+                },
+                {
+                  "label": "formulas.{0c0f49f5}.0.StartValue",
+                  "before": "None",
+                  "after": "75.0"
+                },
+                {
+                  "label": "formulas.{0c0f49f5}.1.Coefficient",
+                  "before": "None",
+                  "after": "0.1"
+                },
+                {
+                  "label": "formulas.{0c0f49f5}.1.Stat",
+                  "before": "None",
+                  "after": "15.0"
+                }
+              ],
+              "labels": [
+                "formulas.{0c0f49f5}.0.EndValue",
+                "formulas.{0c0f49f5}.0.Number",
+                "formulas.{0c0f49f5}.0.StartValue",
+                "formulas.{0c0f49f5}.1.Coefficient",
+                "formulas.{0c0f49f5}.1.Stat"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              },
+              "riotNotes": "not-listed"
+            }
+          ]
+        },
+        {
+          "id": "champions",
+          "title": "Champions",
+          "changes": [
+            {
+              "subject": {
+                "en": "Ekko",
+                "zh-tw": "艾克",
+                "zh-cn": "时间刺客",
+                "ja-jp": "エコー",
+                "ko-kr": "에코",
+                "es-mx": "Ekko",
+                "pt-br": "Ekko",
+                "de-de": "Ekko",
+                "fr-fr": "Ekko",
+                "ru-ru": "Экко",
+                "vi-vn": "Ekko",
+                "tr-tr": "Ekko",
+                "pl-pl": "Ekko"
+              },
+              "text": {
+                "en": "base_stats.healthRegen: 1.7999999523162842 → 1.600000023841858"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-12-09T13:31:21.939113Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "ekko",
+                  "name": "Ekko",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "艾克",
+                    "zh-cn": "时间刺客",
+                    "ja-jp": "エコー",
+                    "ko-kr": "에코",
+                    "es-mx": "Ekko",
+                    "pt-br": "Ekko",
+                    "de-de": "Ekko",
+                    "fr-fr": "Ekko",
+                    "ru-ru": "Экко",
+                    "vi-vn": "Ekko",
+                    "tr-tr": "Ekko",
+                    "pl-pl": "Ekko"
+                  },
+                  "href": "/champions/ekko"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "base_stats.healthRegen",
+                  "before": "1.7999999523162842",
+                  "after": "1.600000023841858"
+                }
+              ],
+              "labels": [
+                "base_stats.healthRegen"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Kai'Sa",
+                "zh-tw": "凱莎",
+                "zh-cn": "虚空之女",
+                "ja-jp": "カイ＝サ",
+                "ko-kr": "카이사",
+                "es-mx": "Kai'Sa",
+                "pt-br": "Kai'Sa",
+                "de-de": "Kai'Sa",
+                "fr-fr": "Kai'Sa",
+                "ru-ru": "Кай'Са",
+                "vi-vn": "Kai'Sa",
+                "tr-tr": "Kai'Sa",
+                "pl-pl": "Kai'Sa"
+              },
+              "text": {
+                "en": "abilities.Q.coefficients.coefficient2: 0.2 → 0.16; abilities.Q.effect_amounts.Effect1Amount: [40.0, 40.0, 55.0, 70.0, 85.0, 100.0, 115.0] → [35.0, 35.0, 40.0, 65.0, 80.0, 95.0, 110.0]"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-12-09T13:31:21.939113Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "kaisa",
+                  "name": "Kai'Sa",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "凱莎",
+                    "zh-cn": "虚空之女",
+                    "ja-jp": "カイ＝サ",
+                    "ko-kr": "카이사",
+                    "es-mx": "Kai'Sa",
+                    "pt-br": "Kai'Sa",
+                    "de-de": "Kai'Sa",
+                    "fr-fr": "Kai'Sa",
+                    "ru-ru": "Кай'Са",
+                    "vi-vn": "Kai'Sa",
+                    "tr-tr": "Kai'Sa",
+                    "pl-pl": "Kai'Sa"
+                  },
+                  "href": "/champions/kaisa"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "abilities.Q.coefficients.coefficient2",
+                  "before": "0.2",
+                  "after": "0.16"
+                },
+                {
+                  "label": "abilities.Q.effect_amounts.Effect1Amount",
+                  "before": "[40.0, 40.0, 55.0, 70.0, 85.0, 100.0, 115.0]",
+                  "after": "[35.0, 35.0, 40.0, 65.0, 80.0, 95.0, 110.0]"
+                }
+              ],
+              "labels": [
+                "abilities.Q.coefficients.coefficient2",
+                "abilities.Q.effect_amounts.Effect1Amount"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Leona",
+                "zh-tw": "雷歐娜",
+                "zh-cn": "曙光女神",
+                "ja-jp": "レオナ",
+                "ko-kr": "레오나",
+                "es-mx": "Leona",
+                "pt-br": "Leona",
+                "de-de": "Leona",
+                "fr-fr": "Leona",
+                "ru-ru": "Леона",
+                "vi-vn": "Leona",
+                "tr-tr": "Leona",
+                "pl-pl": "Leona"
+              },
+              "text": {
+                "en": "base_stats.armor: 43.0 → 38.0"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-12-09T13:31:21.939113Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "leona",
+                  "name": "Leona",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "雷歐娜",
+                    "zh-cn": "曙光女神",
+                    "ja-jp": "レオナ",
+                    "ko-kr": "레오나",
+                    "es-mx": "Leona",
+                    "pt-br": "Leona",
+                    "de-de": "Leona",
+                    "fr-fr": "Leona",
+                    "ru-ru": "Леона",
+                    "vi-vn": "Leona",
+                    "tr-tr": "Leona",
+                    "pl-pl": "Leona"
+                  },
+                  "href": "/champions/leona"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "base_stats.armor",
+                  "before": "43.0",
+                  "after": "38.0"
+                }
+              ],
+              "labels": [
+                "base_stats.armor"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Wukong",
+                "zh-tw": "悟空",
+                "zh-cn": "齐天大圣",
+                "ja-jp": "ウーコン",
+                "ko-kr": "오공",
+                "es-mx": "Wukong",
+                "pt-br": "Wukong",
+                "de-de": "Wukong",
+                "fr-fr": "Wukong",
+                "ru-ru": "Вуконг",
+                "vi-vn": "Ngộ Không",
+                "tr-tr": "Wukong",
+                "pl-pl": "Wukong"
+              },
+              "text": {
+                "en": "abilities.R.cooldown_coefficients: [130.0, 110.0, 90.0, 90.0, 90.0, 10.0] → [130.0, 120.0, 110.0, 100.0, 90.0, 80.0]; abilities.R.cost_coefficients: [100.0, 100.0, 100.0, 100.0, 100.0, 0.0] → [100.0, 100.0, 100.0, 100.0, 100.0, 100.0]"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-12-09T13:31:21.939113Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "monkeyking",
+                  "name": "Wukong",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "悟空",
+                    "zh-cn": "齐天大圣",
+                    "ja-jp": "ウーコン",
+                    "ko-kr": "오공",
+                    "es-mx": "Wukong",
+                    "pt-br": "Wukong",
+                    "de-de": "Wukong",
+                    "fr-fr": "Wukong",
+                    "ru-ru": "Вуконг",
+                    "vi-vn": "Ngộ Không",
+                    "tr-tr": "Wukong",
+                    "pl-pl": "Wukong"
+                  },
+                  "href": "/champions/monkeyking"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "abilities.R.cooldown_coefficients",
+                  "before": "[130.0, 110.0, 90.0, 90.0, 90.0, 10.0]",
+                  "after": "[130.0, 120.0, 110.0, 100.0, 90.0, 80.0]"
+                },
+                {
+                  "label": "abilities.R.cost_coefficients",
+                  "before": "[100.0, 100.0, 100.0, 100.0, 100.0, 0.0]",
+                  "after": "[100.0, 100.0, 100.0, 100.0, 100.0, 100.0]"
+                }
+              ],
+              "labels": [
+                "abilities.R.cooldown_coefficients",
+                "abilities.R.cost_coefficients"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Neeko",
+                "zh-tw": "妮可",
+                "zh-cn": "万花通灵",
+                "ja-jp": "ニーコ",
+                "ko-kr": "니코",
+                "es-mx": "Neeko",
+                "pt-br": "Neeko",
+                "de-de": "Neeko",
+                "fr-fr": "Neeko",
+                "ru-ru": "Нико",
+                "vi-vn": "Neeko",
+                "tr-tr": "Neeko",
+                "pl-pl": "Neeko"
+              },
+              "text": {
+                "en": "base_stats.attackSpeedRatio: 0.6700000166893005 → 0.699999988079071"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-12-09T13:31:21.939113Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "neeko",
+                  "name": "Neeko",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "妮可",
+                    "zh-cn": "万花通灵",
+                    "ja-jp": "ニーコ",
+                    "ko-kr": "니코",
+                    "es-mx": "Neeko",
+                    "pt-br": "Neeko",
+                    "de-de": "Neeko",
+                    "fr-fr": "Neeko",
+                    "ru-ru": "Нико",
+                    "vi-vn": "Neeko",
+                    "tr-tr": "Neeko",
+                    "pl-pl": "Neeko"
+                  },
+                  "href": "/champions/neeko"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "base_stats.attackSpeedRatio",
+                  "before": "0.6700000166893005",
+                  "after": "0.699999988079071"
+                }
+              ],
+              "labels": [
+                "base_stats.attackSpeedRatio"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Nocturne",
+                "zh-tw": "夜曲",
+                "zh-cn": "永恒梦魇",
+                "ja-jp": "ノクターン",
+                "ko-kr": "녹턴",
+                "es-mx": "Nocturne",
+                "pt-br": "Nocturne",
+                "de-de": "Nocturne",
+                "fr-fr": "Nocturne",
+                "ru-ru": "Ноктюрн",
+                "vi-vn": "Nocturne",
+                "tr-tr": "Nocturne",
+                "pl-pl": "Nocturne"
+              },
+              "text": {
+                "en": "base_stats.armorPerLevel: 4.199999809265137 → 4.599999904632568; base_stats.attackDamagePerLevel: 2.5999999046325684 → 3.0"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-12-09T13:31:21.939113Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "nocturne",
+                  "name": "Nocturne",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "夜曲",
+                    "zh-cn": "永恒梦魇",
+                    "ja-jp": "ノクターン",
+                    "ko-kr": "녹턴",
+                    "es-mx": "Nocturne",
+                    "pt-br": "Nocturne",
+                    "de-de": "Nocturne",
+                    "fr-fr": "Nocturne",
+                    "ru-ru": "Ноктюрн",
+                    "vi-vn": "Nocturne",
+                    "tr-tr": "Nocturne",
+                    "pl-pl": "Nocturne"
+                  },
+                  "href": "/champions/nocturne"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "base_stats.armorPerLevel",
+                  "before": "4.199999809265137",
+                  "after": "4.599999904632568"
+                },
+                {
+                  "label": "base_stats.attackDamagePerLevel",
+                  "before": "2.5999999046325684",
+                  "after": "3.0"
+                }
+              ],
+              "labels": [
+                "base_stats.armorPerLevel",
+                "base_stats.attackDamagePerLevel"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            },
+            {
+              "subject": {
+                "en": "Xayah",
+                "zh-tw": "剎雅",
+                "zh-cn": "逆羽",
+                "ja-jp": "ザヤ",
+                "ko-kr": "자야",
+                "es-mx": "Xayah",
+                "pt-br": "Xayah",
+                "de-de": "Xayah",
+                "fr-fr": "Xayah",
+                "ru-ru": "Шая",
+                "vi-vn": "Xayah",
+                "tr-tr": "Xayah",
+                "pl-pl": "Xayah"
+              },
+              "text": {
+                "en": "base_stats.attackDamagePerLevel: 3.5 → 3.0"
+              },
+              "kind": "changed",
+              "detectedAt": "2026-12-09T13:31:21.939113Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "champion",
+                  "slug": "xayah",
+                  "name": "Xayah",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "剎雅",
+                    "zh-cn": "逆羽",
+                    "ja-jp": "ザヤ",
+                    "ko-kr": "자야",
+                    "es-mx": "Xayah",
+                    "pt-br": "Xayah",
+                    "de-de": "Xayah",
+                    "fr-fr": "Xayah",
+                    "ru-ru": "Шая",
+                    "vi-vn": "Xayah",
+                    "tr-tr": "Xayah",
+                    "pl-pl": "Xayah"
+                  },
+                  "href": "/champions/xayah"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "base_stats.attackDamagePerLevel",
+                  "before": "3.5",
+                  "after": "3.0"
+                }
+              ],
+              "labels": [
+                "base_stats.attackDamagePerLevel"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "new_items",
+          "title": "New Items",
+          "changes": [
+            {
+              "subject": {
+                "en": "Iceborn Gauntlet",
+                "zh-tw": "寒冰霸拳",
+                "zh-cn": "冰脉护手",
+                "ja-jp": "アイスボーン ガントレット",
+                "ko-kr": "얼어붙은 건틀릿",
+                "es-mx": "Guantelete del Hijo del Hielo",
+                "pt-br": "Manopla dos Glacinatas",
+                "de-de": "Eisgeborenen-Handschuh",
+                "fr-fr": "Gantelet givrant",
+                "ru-ru": "Хладорожденная рукавица",
+                "vi-vn": "Găng Tay Băng Giá",
+                "tr-tr": "Buzdoğan Eldiven",
+                "pl-pl": "Lodowa Rękawica"
+              },
+              "text": {
+                "en": "description: 300 Health 45 Armor 15 Ability Haste Spellblade After using an Ability, your next Attack deals bonus physical damage On-Hit and creates a frost field for 2s that Slows . → 300 Health 45 Armor 20 Ability Haste Spellblade After using an Ability, your next Attack deals bonus physical damage On-Hit and creates a frost field for 2s that Slows ."
+              },
+              "kind": "changed",
+              "detectedAt": "2026-12-09T13:31:21.939113Z",
+              "isHotfix": false,
+              "landedFromPbe": false,
+              "targets": [
+                {
+                  "type": "item",
+                  "slug": "iceborn-gauntlet",
+                  "name": "Iceborn Gauntlet",
+                  "known": true,
+                  "names": {
+                    "zh-tw": "寒冰霸拳",
+                    "zh-cn": "冰脉护手",
+                    "ja-jp": "アイスボーン ガントレット",
+                    "ko-kr": "얼어붙은 건틀릿",
+                    "es-mx": "Guantelete del Hijo del Hielo",
+                    "pt-br": "Manopla dos Glacinatas",
+                    "de-de": "Eisgeborenen-Handschuh",
+                    "fr-fr": "Gantelet givrant",
+                    "ru-ru": "Хладорожденная рукавица",
+                    "vi-vn": "Găng Tay Băng Giá",
+                    "tr-tr": "Buzdoğan Eldiven",
+                    "pl-pl": "Lodowa Rękawica"
+                  },
+                  "href": "/items/226662"
+                }
+              ],
+              "relatedEntities": [],
+              "metrics": [
+                {
+                  "label": "description",
+                  "before": "300 Health 45 Armor 15 Ability Haste Spellblade After using an Ability, your next Attack deals bonus physical damage On-Hit and creates a frost field for 2s that Slows .",
+                  "after": "300 Health 45 Armor 20 Ability Haste Spellblade After using an Ability, your next Attack deals bonus physical damage On-Hit and creates a frost field for 2s that Slows .",
+                  "byLocale": {
+                    "de-de": {
+                      "before": "300 Leben 45 Rüstung 15 Fähigkeitstempo Zauberklinge Nach dem Einsatz einer Fähigkeit verursacht dein nächster Angriff zusätzlichen normalen Schaden bei Treffern und erzeugt 2 Sekunden lang ein Frostfeld, das verlangsamt .",
+                      "after": "300 Leben 45 Rüstung 20 Fähigkeitstempo Zauberklinge Nach dem Einsatz einer Fähigkeit verursacht dein nächster Angriff zusätzlichen normalen Schaden bei Treffern und erzeugt 2 Sekunden lang ein Frostfeld, das verlangsamt ."
+                    },
+                    "es-mx": {
+                      "before": "300 de Vida 45 de Armadura 15 de Aceleración de Habilidad Espada Encantada Después de usar una habilidad, tu siguiente ataque inflige daño físico adicional al impacto y crea un campo congelado que ralentiza durante 2 seg.",
+                      "after": "300 de Vida 45 de Armadura 20 de Aceleración de Habilidad Espada Encantada Después de usar una habilidad, tu siguiente ataque inflige daño físico adicional al impacto y crea un campo congelado que ralentiza durante 2 seg."
+                    },
+                    "fr-fr": {
+                      "before": "+300 PV +45 armure +15 accélération de compétence Lame enchantée Après avoir utilisé une de vos compétences, votre prochaine attaque inflige des dégâts physiques bonus à l'impact et crée un champ de givre pendant 2 sec qui ralentit les ennemis.",
+                      "after": "+300 PV +45 armure +20 accélération de compétence Lame enchantée Après avoir utilisé une de vos compétences, votre prochaine attaque inflige des dégâts physiques bonus à l'impact et crée un champ de givre pendant 2 sec qui ralentit les ennemis."
+                    },
+                    "ja-jp": {
+                      "before": "体力 300 物理防御 45 スキルヘイスト 15 追撃 スキル使用後、次の通常攻撃が 追加物理ダメージ 通常攻撃時効果 を与え、2秒間、 スロウ効果 を与える凍てつくゾーンを発生させる。",
+                      "after": "体力 300 物理防御 45 スキルヘイスト 20 追撃 スキル使用後、次の通常攻撃が 追加物理ダメージ 通常攻撃時効果 を与え、2秒間、 スロウ効果 を与える凍てつくゾーンを発生させる。"
+                    },
+                    "ko-kr": {
+                      "before": "체력 300 방어력 45 스킬 가속 15 주문 검 스킬을 사용하고 나면 다음 기본 공격 시 추가 물리 피해 ( 적중 시 )를 입힙니다. 또한 둔화 시키는 서리 영역을 2초 동안 생성합니다.",
+                      "after": "체력 300 방어력 45 스킬 가속 20 주문 검 스킬을 사용하고 나면 다음 기본 공격 시 추가 물리 피해 ( 적중 시 )를 입힙니다. 또한 둔화 시키는 서리 영역을 2초 동안 생성합니다."
+                    },
+                    "pl-pl": {
+                      "before": "300 pkt. zdrowia 45 pkt. pancerza 15 jedn. przyspieszenia umiejętności Czaroostrze Po użyciu umiejętności następny atak zadaje dodatkowe obrażenia fizyczne przy trafieniu oraz na 2 sek. tworzy pole lodowe, które spowalnia .",
+                      "after": "300 pkt. zdrowia 45 pkt. pancerza 20 jedn. przyspieszenia umiejętności Czaroostrze Po użyciu umiejętności następny atak zadaje dodatkowe obrażenia fizyczne przy trafieniu oraz na 2 sek. tworzy pole lodowe, które spowalnia ."
+                    },
+                    "pt-br": {
+                      "before": "300 de Vida 45 de Armadura 15 de Aceleração de Habilidade Lâmina Arcana Depois de usar uma Habilidade, seu próximo Ataque causará Dano Físico adicional ao contato e criará um campo congelado por 2s, causando Lentidão .",
+                      "after": "300 de Vida 45 de Armadura 20 de Aceleração de Habilidade Lâmina Arcana Depois de usar uma Habilidade, seu próximo Ataque causará Dano Físico adicional ao contato e criará um campo congelado por 2s, causando Lentidão ."
+                    },
+                    "ru-ru": {
+                      "before": "300 здоровья 45 брони 15 ускорения умений Чародейский клинок Ваша следующая автоатака после применения умения наносит дополнительный физический урон при попадании , а также на 2 сек. создает ледяное поле, которое замедляет врагов.",
+                      "after": "300 здоровья 45 брони 20 ускорения умений Чародейский клинок Ваша следующая автоатака после применения умения наносит дополнительный физический урон при попадании , а также на 2 сек. создает ледяное поле, которое замедляет врагов."
+                    },
+                    "tr-tr": {
+                      "before": "300 Can 45 Zırh 15 Yetenek Hızı Büyülükılıç Bir yetenek kullandıktan sonraki saldırın isabet halinde ilave fiziksel hasar verir ve 2 saniyeliğine yavaşlatan bir buz alanı oluşturur.",
+                      "after": "300 Can 45 Zırh 20 Yetenek Hızı Büyülükılıç Bir yetenek kullandıktan sonraki saldırın isabet halinde ilave fiziksel hasar verir ve 2 saniyeliğine yavaşlatan bir buz alanı oluşturur."
+                    },
+                    "vi-vn": {
+                      "before": "300 Máu 45 Giáp 15 Điểm Hồi Kỹ Năng Kiếm Phép Sau khi sử dụng Kỹ Năng, Đòn Đánh kế tiếp sẽ gây sát thương vật lý cộng thêm Khi Đánh Trúng và tạo ra một vùng đóng băng trong 2 giây, gây Làm Chậm .",
+                      "after": "300 Máu 45 Giáp 20 Điểm Hồi Kỹ Năng Kiếm Phép Sau khi sử dụng Kỹ Năng, Đòn Đánh kế tiếp sẽ gây sát thương vật lý cộng thêm Khi Đánh Trúng và tạo ra một vùng đóng băng trong 2 giây, gây Làm Chậm ."
+                    },
+                    "zh-cn": {
+                      "before": "300 生命值 45 护甲 15 技能急速 咒刃 在施放一个技能后，你的下一次攻击造成 额外物理伤害 攻击特效 并生成一个持续2秒的冰冷地带，这个地带可造成 减速 。",
+                      "after": "300 生命值 45 护甲 20 技能急速 咒刃 在施放一个技能后，你的下一次攻击造成 额外物理伤害 攻击特效 并生成一个持续2秒的冰冷地带，这个地带可造成 减速 。"
+                    },
+                    "zh-tw": {
+                      "before": "300 生命 45 物理防禦 15 技能加速 魔法彎刀 使用技能後，下一次普攻造成 額外物理傷害 命中效果 ，並生成一個會 緩速 的寒霜領域，持續2秒。",
+                      "after": "300 生命 45 物理防禦 20 技能加速 魔法彎刀 使用技能後，下一次普攻造成 額外物理傷害 命中效果 ，並生成一個會 緩速 的寒霜領域，持續2秒。"
+                    }
+                  }
+                }
+              ],
+              "labels": [
+                "description"
+              ],
+              "impact": {
+                "damageRelevant": false,
+                "modelSignals": [],
+                "engineRefs": []
+              }
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "totalChanges": 15,
+        "byKind": {
+          "removed": 1,
+          "changed": 13,
+          "added": 1
+        },
+        "byEntityType": {
+          "augment": 7,
+          "champion": 7,
+          "item": 1
+        },
+        "byLabel": {},
+        "damageRelevant": 0
+      }
+    },
     {
       "version": "26.23",
       "title": "League of Legends Patch 26.23 Notes",

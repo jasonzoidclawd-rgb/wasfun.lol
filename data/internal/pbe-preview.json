@@ -2,8 +2,8 @@
   "schema_version": 1,
   "branch": "pbe",
   "lane": "preview",
-  "source_patch_label": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
-  "observed_at": "2026-12-08T07:36:46.500914Z",
+  "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+  "observed_at": "2026-12-09T13:31:25.154268Z",
   "status": "fresh",
   "events": [
     {
@@ -44,10 +44,10 @@
       },
       "slug": "ability_-self-a-o-e_-double-cast",
       "source_patch_label": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.24.8416789+branch.main.content.beta",
-      "observed_cycles": 7,
-      "last_seen_cycle": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
+      "observed_cycles": 8,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "last_seen_at": "2026-12-08T07:36:46.500914Z"
     },
     {
@@ -277,10 +277,10 @@
       },
       "slug": "big-shot",
       "source_patch_label": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.24.8435017+branch.main.content.beta",
-      "observed_cycles": 4,
-      "last_seen_cycle": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
+      "observed_cycles": 5,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "last_seen_at": "2026-12-08T07:36:46.500914Z"
     },
     {
@@ -646,10 +646,10 @@
       },
       "slug": "brass-blast",
       "source_patch_label": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.24.8441371+branch.releases-16-24.content.release",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "last_seen_at": "2026-12-08T07:36:46.500914Z"
     },
     {
@@ -926,10 +926,10 @@
       },
       "slug": "echo-cast",
       "source_patch_label": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.24.8416789+branch.main.content.beta",
-      "observed_cycles": 7,
-      "last_seen_cycle": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
+      "observed_cycles": 8,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "last_seen_at": "2026-12-08T07:36:46.500914Z"
     },
     {
@@ -1566,10 +1566,10 @@
       },
       "slug": "hands-off-the-talent",
       "source_patch_label": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.24.8435017+branch.main.content.beta",
-      "observed_cycles": 4,
-      "last_seen_cycle": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
+      "observed_cycles": 5,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "last_seen_at": "2026-12-08T07:36:46.500914Z"
     },
     {
@@ -1728,10 +1728,10 @@
       },
       "slug": "im-the-juggernaut",
       "source_patch_label": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.24.8435017+branch.main.content.beta",
-      "observed_cycles": 4,
-      "last_seen_cycle": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
+      "observed_cycles": 5,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "last_seen_at": "2026-12-08T07:36:46.500914Z"
     },
     {
@@ -2694,6 +2694,44 @@
     },
     {
       "after": {
+        "values.Augment_AloneTime_ScatterBomb.CDRefundPerc": 0.25,
+        "values.Augment_AloneTime_ScatterBomb.MarkDuration": 3.0
+      },
+      "before": {
+        "values.Augment_AloneTime_ScatterBomb.CDRefundPerc": null,
+        "values.Augment_AloneTime_ScatterBomb.MarkDuration": null
+      },
+      "branch": "pbe",
+      "canonical_id": "Snowbomb",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "augment",
+      "fields_changed": [
+        "values.Augment_AloneTime_ScatterBomb.CDRefundPerc",
+        "values.Augment_AloneTime_ScatterBomb.MarkDuration"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Snowblast"
+      },
+      "slug": "snowbomb",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
         "name": "Sound Barrier",
         "rarity": "silver",
         "tooltip": "<shield>Shielding</shield> an ally grants @SpeedPercent@ <speed>Move Speed</speed> and <status>Ghost</status> decaying over @BurstDecayDuration@ seconds.<br><br><rules>Cooldown per target: @PerTargetCooldown@ seconds.</rules>"
@@ -2953,10 +2991,10 @@
       },
       "slug": "surge-field",
       "source_patch_label": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.23.8377539+branch.main.content.beta",
-      "observed_cycles": 13,
-      "last_seen_cycle": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
+      "observed_cycles": 14,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "last_seen_at": "2026-12-08T07:36:46.500914Z"
     },
     {
@@ -3057,10 +3095,10 @@
       },
       "slug": "takeem-down-down-down",
       "source_patch_label": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.24.8440205+branch.main.content.beta",
-      "observed_cycles": 3,
-      "last_seen_cycle": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
+      "observed_cycles": 4,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "last_seen_at": "2026-12-08T07:36:46.500914Z"
     },
     {
@@ -3306,6 +3344,41 @@
     },
     {
       "after": {
+        "tooltip": "Damaging enemy champions with {{SpellName}} permanently grants you @ARMR_Inc@ <scaleArmor>Armor</scaleArmor> or <scaleMR>Magic Resistance</scaleMR> based on their %i:miniAdaptiveForce% Damage Type. <br><br>Bonus <scaleArmor>Armor</scaleArmor>: @f1@<br>Bonus <scaleMR>Magic Resistance</scaleMR>: @f2@<br><br><br><rules>If this is not your first augment, gain @AdditionalARMR@ <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resistance</scaleMR>.</rules>"
+      },
+      "before": {
+        "tooltip": "Damaging enemy champions with {{SpellName}} grants you @ARMR_Inc@ <scaleArmor>Armor</scaleArmor> or <scaleMR>Magic Resistance</scaleMR> based on their %i:miniAdaptiveForce% Damage Type. <br><br>Bonus <scaleArmor>Armor</scaleArmor>: @f1@<br>Bonus <scaleMR>Magic Resistance</scaleMR>: @f2@<br><br><br><rules>If this is not your first augment, gain @AdditionalARMR@ <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resistance</scaleMR>.</rules>"
+      },
+      "branch": "pbe",
+      "canonical_id": "TitansPulse",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "augment",
+      "fields_changed": [
+        "tooltip"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Stay Resolute"
+      },
+      "slug": "titans-pulse",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
         "name": "Totentanz",
         "rarity": "prismatic",
         "tooltip": "Replace a Summoner Spell with <spellName>{{Kiwi_Augment_Totentanz_Summoner_Name}}</spellName>.<br><br><spellName>{{Kiwi_Augment_Totentanz_Summoner_Name}}</spellName>: {{Kiwi_Augment_Totentanz_Summoner_Tooltip}}<br><br><rules>Deaths Defied: @f1@<br>Lives Forfeited: @f3@<br><br><flavorText>\"You all die, why not choose how?\" — Karthus, the Deathsinger</flavorText></rules>"
@@ -3488,6 +3561,53 @@
     },
     {
       "after": {
+        "tooltip": "<passive>Stormsurge's Squall</passive> detonates in an area, dealing <magicDamage>@PercentHealthDamage@ maximum Health magic damage</magicDamage> to all nearby enemies.<br><br>Enemy champions hit are marked by <passive>Squall</passive>.<br><br>Gain<gold> %i:goldCoins% @Gold@ Gold</gold>.<br>"
+      },
+      "before": {
+        "tooltip": "<passive>Stormsurge's Squall</passive> now always detonates in an area, dealing <magicDamage>@PercentHealthDamage@ maximum Health magic damage</magicDamage> to all nearby enemies.<br><br>Enemy champions caught in the initial blast are marked by <passive>Squall</passive>.<br><br>Gain<gold> %i:goldCoins% @Gold@ Gold</gold>.<br>"
+      },
+      "branch": "pbe",
+      "canonical_id": "Upgrade_Stormsurge",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "augment",
+      "fields_changed": [
+        "tooltip"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "de": "Sturmblitz aufwerten",
+        "en": "Upgrade Stormsurge",
+        "es": "Descarga Tormentosa Mejorada",
+        "fr": "Onde orageuse améliorée",
+        "ja": "ストームサージ アップグレード",
+        "ko": "폭풍 쇄도 업그레이드",
+        "pl": "Ulepsz Przepływ Burzy",
+        "pt-BR": "Aprimorar Ápice da Tempestade",
+        "ru": "Улучшенный Штормовой прилив",
+        "tr": "Geliştirme: Yıldırım Asası",
+        "vi": "Nâng Cấp Quyền Trượng Bão Tố",
+        "zh-CN": "升级：风暴狂涌",
+        "zh-TW": "升級雷霆風暴"
+      },
+      "slug": "upgrade_-stormsurge",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
         "name": "Weapon of Destiny",
         "rarity": "gold",
         "tooltip": "Your first Legendary Item becomes the <prismatic>Weapon of Destiny</prismatic>. When a champion you damaged within the last 3 seconds dies, increase the <prismatic>Weapon of Destiny's</prismatic> stats.<br><br><rules>The <prismatic>Weapon of Destiny</prismatic> cannot be sold.<br>Upgrades: @f1@</rules>"
@@ -3579,6 +3699,44 @@
       "observed_cycles": 6,
       "last_seen_cycle": "pbe-cycle-16.20.8224341+branch.main.content.beta",
       "last_seen_at": "2026-09-24T10:53:05.149020Z"
+    },
+    {
+      "after": {
+        "base_stats.attackDamagePerLevel": 5.099999904632568,
+        "base_stats.healthPerLevel": 119.0
+      },
+      "before": {
+        "base_stats.attackDamagePerLevel": 5.0,
+        "base_stats.healthPerLevel": 114.0
+      },
+      "branch": "pbe",
+      "canonical_id": "266",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "base_stats.attackDamagePerLevel",
+        "base_stats.healthPerLevel"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Aatrox"
+      },
+      "slug": "aatrox",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
     },
     {
       "after": {
@@ -3753,6 +3911,44 @@
     },
     {
       "after": {
+        "base_stats.attackDamagePerLevel": 4.300000190734863,
+        "base_stats.healthPerLevel": 99.0
+      },
+      "before": {
+        "base_stats.attackDamagePerLevel": 4.199999809265137,
+        "base_stats.healthPerLevel": 94.0
+      },
+      "branch": "pbe",
+      "canonical_id": "31",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "base_stats.attackDamagePerLevel",
+        "base_stats.healthPerLevel"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Cho'Gath"
+      },
+      "slug": "chogath",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
         "base_stats.attackDamagePerLevel": 2.5
       },
       "before": {
@@ -3873,6 +4069,44 @@
     },
     {
       "after": {
+        "base_stats.attackDamagePerLevel": 2.5999999046325684,
+        "base_stats.healthPerLevel": 108.0
+      },
+      "before": {
+        "base_stats.attackDamagePerLevel": 2.5,
+        "base_stats.healthPerLevel": 103.0
+      },
+      "branch": "pbe",
+      "canonical_id": "36",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "base_stats.attackDamagePerLevel",
+        "base_stats.healthPerLevel"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Dr. Mundo"
+      },
+      "slug": "drmundo",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
         "base_stats.healthRegen": 1.600000023841858
       },
       "before": {
@@ -3900,10 +4134,10 @@
       },
       "slug": "ekko",
       "source_patch_label": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.24.8435017+branch.main.content.beta",
-      "observed_cycles": 4,
-      "last_seen_cycle": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
+      "observed_cycles": 5,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "last_seen_at": "2026-12-08T07:36:46.500914Z"
     },
     {
@@ -3997,6 +4231,181 @@
     },
     {
       "after": {
+        "base_stats.armorPerLevel": 5.0
+      },
+      "before": {
+        "base_stats.armorPerLevel": 4.699999809265137
+      },
+      "branch": "pbe",
+      "canonical_id": "114",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "base_stats.armorPerLevel"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Fiora"
+      },
+      "slug": "fiora",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "base_stats.armorPerLevel": 5.0
+      },
+      "before": {
+        "base_stats.armorPerLevel": 4.699999809265137
+      },
+      "branch": "pbe",
+      "canonical_id": "41",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "base_stats.armorPerLevel"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Gangplank"
+      },
+      "slug": "gangplank",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "base_stats.armorPerLevel": 5.199999809265137
+      },
+      "before": {
+        "base_stats.armorPerLevel": 4.900000095367432
+      },
+      "branch": "pbe",
+      "canonical_id": "887",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "base_stats.armorPerLevel"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Gwen"
+      },
+      "slug": "gwen",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "base_stats.armorPerLevel": 5.0
+      },
+      "before": {
+        "base_stats.armorPerLevel": 4.699999809265137
+      },
+      "branch": "pbe",
+      "canonical_id": "39",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "base_stats.armorPerLevel"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Irelia"
+      },
+      "slug": "irelia",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "base_stats.armorPerLevel": 4.5
+      },
+      "before": {
+        "base_stats.armorPerLevel": 4.199999809265137
+      },
+      "branch": "pbe",
+      "canonical_id": "24",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "base_stats.armorPerLevel"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Jax"
+      },
+      "slug": "jax",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
         "base_stats.attackDamagePerLevel": 3.0,
         "base_stats.health": 610.0
       },
@@ -4081,10 +4490,10 @@
       },
       "slug": "kaisa",
       "source_patch_label": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.24.8435017+branch.main.content.beta",
-      "observed_cycles": 4,
-      "last_seen_cycle": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
+      "observed_cycles": 5,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "last_seen_at": "2026-12-08T07:36:46.500914Z"
     },
     {
@@ -4293,10 +4702,10 @@
       },
       "slug": "kennen",
       "source_patch_label": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.24.8435017+branch.main.content.beta",
-      "observed_cycles": 4,
-      "last_seen_cycle": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
+      "observed_cycles": 5,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "last_seen_at": "2026-12-08T07:36:46.500914Z"
     },
     {
@@ -4496,10 +4905,10 @@
       },
       "slug": "leona",
       "source_patch_label": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.24.8435017+branch.main.content.beta",
-      "observed_cycles": 4,
-      "last_seen_cycle": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
+      "observed_cycles": 5,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "last_seen_at": "2026-12-08T07:36:46.500914Z"
     },
     {
@@ -4850,10 +5259,10 @@
       },
       "slug": "monkeyking",
       "source_patch_label": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.24.8435017+branch.main.content.beta",
-      "observed_cycles": 4,
-      "last_seen_cycle": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
+      "observed_cycles": 5,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "last_seen_at": "2026-12-08T07:36:46.500914Z"
     },
     {
@@ -4942,6 +5351,44 @@
     },
     {
       "after": {
+        "base_stats.attackDamagePerLevel": 4.099999904632568,
+        "base_stats.healthPerLevel": 109.0
+      },
+      "before": {
+        "base_stats.attackDamagePerLevel": 4.0,
+        "base_stats.healthPerLevel": 104.0
+      },
+      "branch": "pbe",
+      "canonical_id": "75",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "base_stats.attackDamagePerLevel",
+        "base_stats.healthPerLevel"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Nasus"
+      },
+      "slug": "nasus",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
         "base_stats.attackSpeedRatio": 0.699999988079071
       },
       "before": {
@@ -4969,10 +5416,10 @@
       },
       "slug": "neeko",
       "source_patch_label": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.24.8435017+branch.main.content.beta",
-      "observed_cycles": 4,
-      "last_seen_cycle": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
+      "observed_cycles": 5,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "last_seen_at": "2026-12-08T07:36:46.500914Z"
     },
     {
@@ -5126,10 +5573,10 @@
       },
       "slug": "nocturne",
       "source_patch_label": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.24.8435017+branch.main.content.beta",
-      "observed_cycles": 4,
-      "last_seen_cycle": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
+      "observed_cycles": 5,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "last_seen_at": "2026-12-08T07:36:46.500914Z"
     },
     {
@@ -5224,6 +5671,41 @@
       "last_seen_cycle": "pbe-cycle-16.22.8301522+branch.main.content.beta",
       "last_seen_at": "2026-10-21T11:15:10.725628Z",
       "landed_at": "2026-10-21T15:48:39.652690Z"
+    },
+    {
+      "after": {
+        "base_stats.armorPerLevel": 4.699999809265137
+      },
+      "before": {
+        "base_stats.armorPerLevel": 4.400000095367432
+      },
+      "branch": "pbe",
+      "canonical_id": "92",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "base_stats.armorPerLevel"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Riven"
+      },
+      "slug": "riven",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
     },
     {
       "after": {
@@ -5586,10 +6068,10 @@
       },
       "slug": "ryze",
       "source_patch_label": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.24.8435017+branch.main.content.beta",
-      "observed_cycles": 4,
-      "last_seen_cycle": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
+      "observed_cycles": 5,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "last_seen_at": "2026-12-08T07:36:46.500914Z"
     },
     {
@@ -5643,6 +6125,44 @@
       "observed_cycles": 6,
       "last_seen_cycle": "pbe-cycle-16.20.8224341+branch.main.content.beta",
       "last_seen_at": "2026-09-24T10:53:05.149020Z"
+    },
+    {
+      "after": {
+        "base_stats.attackDamagePerLevel": 4.099999904632568,
+        "base_stats.healthPerLevel": 119.0
+      },
+      "before": {
+        "base_stats.attackDamagePerLevel": 4.0,
+        "base_stats.healthPerLevel": 114.0
+      },
+      "branch": "pbe",
+      "canonical_id": "875",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "base_stats.attackDamagePerLevel",
+        "base_stats.healthPerLevel"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Sett"
+      },
+      "slug": "sett",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
     },
     {
       "after": {
@@ -5768,10 +6288,10 @@
       },
       "slug": "shaco",
       "source_patch_label": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.24.8435017+branch.main.content.beta",
-      "observed_cycles": 4,
-      "last_seen_cycle": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
+      "observed_cycles": 5,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "last_seen_at": "2026-12-08T07:36:46.500914Z"
     },
     {
@@ -6042,6 +6562,79 @@
       "observed_cycles": 4,
       "last_seen_cycle": "pbe-cycle-16.23.8350685+branch.main.content.beta",
       "last_seen_at": "2026-11-04T13:35:56.371135Z"
+    },
+    {
+      "after": {
+        "base_stats.attackDamagePerLevel": 4.599999904632568,
+        "base_stats.healthPerLevel": 115.0
+      },
+      "before": {
+        "base_stats.attackDamagePerLevel": 4.5,
+        "base_stats.healthPerLevel": 110.0
+      },
+      "branch": "pbe",
+      "canonical_id": "48",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "base_stats.attackDamagePerLevel",
+        "base_stats.healthPerLevel"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Trundle"
+      },
+      "slug": "trundle",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "base_stats.armorPerLevel": 5.099999904632568
+      },
+      "before": {
+        "base_stats.armorPerLevel": 4.800000190734863
+      },
+      "branch": "pbe",
+      "canonical_id": "23",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "base_stats.armorPerLevel"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Tryndamere"
+      },
+      "slug": "tryndamere",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
     },
     {
       "after": {
@@ -6563,10 +7156,10 @@
       },
       "slug": "xayah",
       "source_patch_label": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.24.8435017+branch.main.content.beta",
-      "observed_cycles": 4,
-      "last_seen_cycle": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
+      "observed_cycles": 5,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "last_seen_at": "2026-12-08T07:36:46.500914Z"
     },
     {
@@ -6619,6 +7212,114 @@
       "observed_cycles": 5,
       "last_seen_cycle": "pbe-cycle-16.22.8301522+branch.main.content.beta",
       "last_seen_at": "2026-10-21T11:15:10.725628Z"
+    },
+    {
+      "after": {
+        "base_stats.armorPerLevel": 4.900000095367432
+      },
+      "before": {
+        "base_stats.armorPerLevel": 4.599999904632568
+      },
+      "branch": "pbe",
+      "canonical_id": "157",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "base_stats.armorPerLevel"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Yasuo"
+      },
+      "slug": "yasuo",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "base_stats.armorPerLevel": 4.900000095367432
+      },
+      "before": {
+        "base_stats.armorPerLevel": 4.599999904632568
+      },
+      "branch": "pbe",
+      "canonical_id": "777",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "base_stats.armorPerLevel"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Yone"
+      },
+      "slug": "yone",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "base_stats.attackDamagePerLevel": 5.099999904632568,
+        "base_stats.healthPerLevel": 119.0
+      },
+      "before": {
+        "base_stats.attackDamagePerLevel": 5.0,
+        "base_stats.healthPerLevel": 114.0
+      },
+      "branch": "pbe",
+      "canonical_id": "83",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "base_stats.attackDamagePerLevel",
+        "base_stats.healthPerLevel"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Yorick"
+      },
+      "slug": "yorick",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
     },
     {
       "after": {
@@ -6756,6 +7457,44 @@
     },
     {
       "after": {
+        "base_stats.attackDamagePerLevel": 4.099999904632568,
+        "base_stats.healthPerLevel": 119.0
+      },
+      "before": {
+        "base_stats.attackDamagePerLevel": 4.0,
+        "base_stats.healthPerLevel": 114.0
+      },
+      "branch": "pbe",
+      "canonical_id": "904",
+      "change_kind": "numeric",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "champion",
+      "fields_changed": [
+        "base_stats.attackDamagePerLevel",
+        "base_stats.healthPerLevel"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Zaahen"
+      },
+      "slug": "zaahen",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
         "abilities.W.coefficients.coefficient1": 0.0,
         "abilities.W.effect_amounts.Effect1Amount": [
           0.0,
@@ -6802,10 +7541,10 @@
       },
       "slug": "ziggs",
       "source_patch_label": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.24.8435017+branch.main.content.beta",
-      "observed_cycles": 4,
-      "last_seen_cycle": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
+      "observed_cycles": 5,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "last_seen_at": "2026-12-08T07:36:46.500914Z"
     },
     {
@@ -6842,6 +7581,43 @@
       "observed_cycles": 5,
       "last_seen_cycle": "pbe-cycle-16.22.8301522+branch.main.content.beta",
       "last_seen_at": "2026-10-21T11:15:10.725628Z"
+    },
+    {
+      "after": {
+        "active_effects": false,
+        "categories": [
+          "Damage",
+          "GoldPer"
+        ],
+        "cost": 700,
+        "description": "<mainText><stats><attention> 15</attention> Attack Damage<br><attention> 4</attention> Gold Per 10 Seconds</stats><br><br></mainText>"
+      },
+      "before": {},
+      "branch": "pbe",
+      "canonical_id": "3099",
+      "change_kind": "added",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Avarice Blade"
+      },
+      "slug": "avarice-blade",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
     },
     {
       "after": {
@@ -6920,6 +7696,128 @@
       "observed_cycles": 5,
       "last_seen_cycle": "pbe-cycle-16.22.8301522+branch.main.content.beta",
       "last_seen_at": "2026-10-21T11:15:10.725628Z"
+    },
+    {
+      "after": {
+        "categories": [
+          "Damage",
+          "AttackSpeed",
+          "LifeSteal",
+          "OnHit"
+        ],
+        "cost": 3100,
+        "description": "<mainText><stats><attention> 40</attention> Attack Damage<br><attention> 25%</attention> Attack Speed<br><attention> 12%</attention> Life Steal</stats><br><br><passive>Mist's Edge</passive><br>Attacks deal <physicalDamage>a percentage</physicalDamage> of enemy's current Health as <physicalDamage>bonus physical damage</physicalDamage>  <OnHit>On-Hit</OnHit>.</mainText>"
+      },
+      "before": {
+        "categories": [
+          "Damage",
+          "AttackSpeed",
+          "LifeSteal",
+          "Slow",
+          "OnHit"
+        ],
+        "cost": 3200,
+        "description": "<mainText><stats><attention> 40</attention> Attack Damage<br><attention> 25%</attention> Attack Speed<br><attention> 10%</attention> Life Steal</stats><br><br><passive>Mist's Edge</passive><br>Attacks deal <physicalDamage>a percentage</physicalDamage> of enemy's current Health as <physicalDamage>bonus physical damage</physicalDamage>  <OnHit>On-Hit</OnHit>.<br><br><passive>Clawing Shadows</passive><br>Attacking a champion 3 times <status>Slows</status> them by 30% for 1 second.</mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "3153",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "categories",
+        "cost",
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Blade of The Ruined King"
+      },
+      "slug": "blade-of-the-ruined-king",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "description": "<mainText><stats></stats><br><br><font color = '#00FF00'>Rewards</font><br>• +300 immediately and Boots move to a 7th slot, freeing up your inventory for 6 items<br>• +1 from Minion kills, increased to +3 for Siege Minions<br>• +40 from Champion takedowns</mainText>"
+      },
+      "before": {
+        "description": "<mainText><stats></stats><br><br><font color = '#00FF00'>Rewards</font><br>• +300 immediately and Boots move to a 7th slot, freeing up your inventory for 6 items<br>• +2 from Minion kills<br>• +40 from Champion takedowns</mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "1207",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Bot Lane Quest Reward"
+      },
+      "slug": "bot-lane-quest-reward",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "description": "<mainText><stats><attention> 200</attention> Health<br><attention> 75%</attention> Base Health Regen<br><attention> 75%</attention> Base Mana Regen<br><attention> 9</attention> Gold Per 10 Seconds</stats><br><br><passive>Upgrade</passive> <br>This item can be upgraded into <rarityLegendary>Bloodsong</rarityLegendary>, <rarityLegendary>Celestial Opposition</rarityLegendary>, <rarityLegendary>Dream Maker</rarityLegendary>, <rarityLegendary>Zaz'Zak's Realmspike</rarityLegendary>, or <rarityLegendary>Solstice Sleigh</rarityLegendary> for free. <active>Active</active> (4 charges)<br>Places an <keyword>Invisible</keyword> Stealth Ward that grants vision.</mainText>"
+      },
+      "before": {
+        "description": "<mainText><stats><attention> 5</attention> Gold Per 10 Seconds<br><attention> 75%</attention> Base Health Regen<br><attention> 75%</attention> Base Mana Regen<br><attention> 200</attention> Health</stats><br><br><passive>Upgrade</passive> <br>This item can be upgraded into <rarityLegendary>Bloodsong</rarityLegendary>, <rarityLegendary>Celestial Opposition</rarityLegendary>, <rarityLegendary>Dream Maker</rarityLegendary>, <rarityLegendary>Zaz'Zak's Realmspike</rarityLegendary>, or <rarityLegendary>Solstice Sleigh</rarityLegendary> for free. <active>Active</active> (4 charges)<br>Places an <keyword>Invisible</keyword> Stealth Ward that grants vision.</mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "3867",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Bounty of Worlds"
+      },
+      "slug": "bounty-of-worlds",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
     },
     {
       "after": {
@@ -7100,6 +7998,150 @@
     },
     {
       "after": {
+        "description": "<mainText><stats><attention> 90</attention> Health</stats><br><br><passive>Enduring Focus</passive><br>Restore <healing>4 Health</healing> every 5 seconds. <br>After taking damage from a champion, restore <healing>Health</healing> over 6 seconds.<br><br><passive>Helping Hand</passive><br>Attacks deal <physicalDamage>5 bonus physical damage</physicalDamage> to minions.</mainText>"
+      },
+      "before": {
+        "description": "<mainText><stats><attention> 110</attention> Health</stats><br><br><passive>Enduring Focus</passive><br>Restore <healing>4 Health</healing> every 5 seconds. <br>After taking damage from a champion, restore <healing>Health</healing> over 8 seconds.<br><br><passive>Helping Hand</passive><br>Attacks deal <physicalDamage>5 bonus physical damage</physicalDamage> to minions.</mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "1054",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Doran's Shield"
+      },
+      "slug": "doran-s-shield",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "description": "<mainText><stats></stats><br><br> <active>Consume</active><br>Grants <scaleAP>50 Ability Power</scaleAP> and <scaleMana>15 Mana Regen per 5s</scaleMana> for 3 minutes. While active, damaging a champion or turret deals <trueDamage>25 bonus true damage</trueDamage> ( 5s against champions).</mainText>"
+      },
+      "before": {
+        "description": "<mainText><stats></stats><br><br> <active>Consume</active><br>Grants <scaleAP>50 Ability Power</scaleAP> and <scaleMana>15% Mana Regen</scaleMana> for 3 minutes. While active, damaging a champion or turret deals <trueDamage>25 bonus true damage</trueDamage> ( 5s against champions).</mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "2139",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Elixir of Sorcery"
+      },
+      "slug": "elixir-of-sorcery",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "description": "<mainText><stats></stats><br><br> <active>Active</active>  (<scaleLevel>198 - 99</scaleLevel>s)<br>Reveals a distant area for 2 seconds and leaves a Ward. Upon spotting an enemy champion, the Ward repeats the reveal effect and then expires.</mainText>"
+      },
+      "before": {
+        "description": "<mainText><stats></stats><br><br> <active>Active</active>  (<scaleLevel>198 - 99</scaleLevel>s)<br>Reveals a distant area for 2 seconds and leaves a Ward that expires upon spotting an enemy champion.</mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "3363",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Farsight Alteration"
+      },
+      "slug": "farsight-alteration",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "active_effects": false,
+        "categories": [
+          "Armor",
+          "AttackSpeed",
+          "Slow",
+          "OnHit"
+        ],
+        "cost": 3200,
+        "description": "<mainText><stats><attention> 40%</attention> Attack Speed<br><attention> 50</attention> Armor</stats><br><br><passive>Spectral Severance</passive><br>Every three <OnHit>On-Hits</OnHit> against the same target strikes at the target's soul, <keyword>slowing</keyword> them, dealing <magicDamage>magic damage</magicDamage>, and <healing>healing you</healing>.</mainText>"
+      },
+      "before": {},
+      "branch": "pbe",
+      "canonical_id": "9503",
+      "change_kind": "added",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Fatetaker"
+      },
+      "slug": "fatetaker",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
         "description": "<mainText><stats><attention> 76</attention> Magic Resist<br><attention> 8%</attention> Move Speed<br><attention> 40</attention> Health Regen per 5 seconds</stats><br><br><jadeUnique>Steadfast</jadeUnique>: Regenerate an additional <scaleHealth> health</scaleHealth> per 5 seconds.</mainText>"
       },
       "before": {
@@ -7167,6 +8209,115 @@
       "observed_cycles": 5,
       "last_seen_cycle": "pbe-cycle-16.22.8301522+branch.main.content.beta",
       "last_seen_at": "2026-10-21T11:15:10.725628Z"
+    },
+    {
+      "after": {
+        "description": "<mainText><stats><attention> 45</attention> Move Speed<br><attention> 4%</attention> Omnivamp</stats><br><br><passive>Slay</passive><br>Gain  Omnivamp on Champion takedown, up to +6%.</mainText>"
+      },
+      "before": {
+        "description": "<mainText><stats><attention> 45</attention> Move Speed<br><attention> 4%</attention> Omnivamp</stats><br><br><passive>Slay</passive><br>Gain 0.6% Omnivamp on Champion takedown, stacking up to 10 times.</mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "223008",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Gluttonous Greaves"
+      },
+      "slug": "gluttonous-greaves",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "description": "<mainText><stats><attention> 45</attention> Move Speed<br><attention> 4%</attention> Omnivamp</stats><br><br><passive>Slay</passive><br>Gain  Omnivamp on Champion takedown, up to +6%.</mainText>"
+      },
+      "before": {
+        "description": "<mainText><stats><attention> 45</attention> Move Speed<br><attention> 4%</attention> Omnivamp</stats><br><br><passive>Slay</passive><br>Gain 0.6% Omnivamp on Champion takedown, stacking up to 10 times.</mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "3008",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Gluttonous Greaves"
+      },
+      "slug": "gluttonous-greaves",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "active_effects": true,
+        "categories": [
+          "Damage",
+          "Active",
+          "NonbootsMovement",
+          "ArmorPenetration"
+        ],
+        "cost": 2500,
+        "description": "<mainText><stats><attention> 50</attention> Attack Damage<br><attention> 15</attention> Lethality<br><attention> 5%</attention> Move Speed</stats><br><br><passive>Accursed Demise</passive> <br>On takedown, permanently enhance your <keyword>Mistwraiths</keyword>, increasing their Move Speed. Takedown every enemy champion at least once to spawn an additional <keyword>Mistwraiths</keyword>.<br><br> <active>Wraithcaller</active><br>Summon <keyword>Mistwraiths</keyword> that chase down nearby enemy champions, <status>Slowing</status> and revealing them.</mainText>"
+      },
+      "before": {},
+      "branch": "pbe",
+      "canonical_id": "3151",
+      "change_kind": "added",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Gravescourge"
+      },
+      "slug": "gravescourge",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
     },
     {
       "after": {},
@@ -7572,6 +8723,81 @@
     },
     {
       "after": {
+        "active_effects": false,
+        "categories": [
+          "Health",
+          "GoldPer"
+        ],
+        "cost": 700,
+        "description": "<mainText><stats><attention> 200</attention> Health<br><attention> 4</attention> Gold Per 10 Seconds</stats><br><br></mainText>"
+      },
+      "before": {},
+      "branch": "pbe",
+      "canonical_id": "3097",
+      "change_kind": "added",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Heart Of Gold"
+      },
+      "slug": "heart-of-gold",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "active_effects": false,
+        "categories": [
+          "LifeSteal",
+          "SpellDamage",
+          "SpellVamp"
+        ],
+        "cost": 1200,
+        "description": "<mainText><stats><attention> 40</attention> Ability Power<br><attention> 5%</attention> Omnivamp</stats><br><br></mainText>"
+      },
+      "before": {},
+      "branch": "pbe",
+      "canonical_id": "3141",
+      "change_kind": "added",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Hextech Revolver"
+      },
+      "slug": "hextech-revolver",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
         "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 350</attention> Health<br><attention> 10</attention> Ability Haste</stats><br><br> <active>Supersonic</active><br>Dash in target direction, unleashing missiles that deal <magicDamage>magic damage</magicDamage>.</mainText>"
       },
       "before": {
@@ -7640,6 +8866,41 @@
       "observed_cycles": 4,
       "last_seen_cycle": "pbe-cycle-16.21.8264391+branch.main.content.beta",
       "last_seen_at": "2026-10-07T12:25:54.759520Z"
+    },
+    {
+      "after": {
+        "description": "<mainText><stats><attention> 95</attention> Ability Power<br><attention> 25</attention> Ability Haste</stats><br><br><passive>Hypershot</passive><br>Dealing Ability damage to champions at 600 range or greater <keywordStealth>Reveals</keywordStealth> them for 6 seconds. Deal increased damaged to <keywordStealth>Revealed</keywordStealth> enemies.<br><br><passive>Focus</passive><br>When <passive>Hypershot</passive> is triggered, <keywordStealth>Reveal</keywordStealth> all other enemy champions within 1000 range of them for 2 seconds.</mainText>"
+      },
+      "before": {
+        "description": "<mainText><stats><attention> 75</attention> Ability Power<br><attention> 25</attention> Ability Haste</stats><br><br><passive>Hypershot</passive><br>Dealing Ability damage to champions at 600 range or greater <keywordStealth>Reveals</keywordStealth> them for 6 seconds. <br><br><passive>Focus</passive><br>When <passive>Hypershot</passive> is triggered, <keywordStealth>Reveal</keywordStealth> all other enemy champions within 1400 range of them for 3 seconds.</mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "4628",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Horizon Focus"
+      },
+      "slug": "horizon-focus",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
     },
     {
       "after": {
@@ -7740,10 +9001,10 @@
       },
       "slug": "iceborn-gauntlet",
       "source_patch_label": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.24.8435017+branch.main.content.beta",
-      "observed_cycles": 4,
-      "last_seen_cycle": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
+      "observed_cycles": 5,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "last_seen_at": "2026-12-08T07:36:46.500914Z"
     },
     {
@@ -7775,10 +9036,10 @@
       },
       "slug": "iceborn-gauntlet",
       "source_patch_label": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-16.24.8435017+branch.main.content.beta",
-      "observed_cycles": 4,
-      "last_seen_cycle": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
+      "observed_cycles": 5,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "last_seen_at": "2026-12-08T07:36:46.500914Z"
     },
     {
@@ -7818,39 +9079,146 @@
     },
     {
       "after": {
-        "description": "<mainText><stats><attention> 45</attention> Move Speed<br><attention> 4%</attention> Omnivamp</stats><br><br><passive>Slay</passive><br>Gain 0.6% Omnivamp on Champion takedown, stacking up to 10 times.<br><br><passive>Now and Forever</passive><br>While above half Health, deal 4% increased damage. <br><br>While below half Health, gain 12% increased healing, shielding, and regeneration.</mainText>"
+        "description": "<mainText><stats><attention> 45</attention> Move Speed<br><attention> 4%</attention> Omnivamp</stats><br><br><passive>Slay</passive><br>Gain  Omnivamp on Champion takedown, up to +6%.<br><br><passive>Now and Forever</passive><br>While above half Health, deal 4% increased damage. <br><br>While below half Health, gain 12% increased healing, shielding, and regeneration.</mainText>"
       },
       "before": {
-        "description": "<mainText><stats><attention> 45</attention> Move Speed<br><attention> 4%</attention> Omnivamp</stats><br><br><passive>Slay</passive><br>Gain 0.6% Omnivamp on Champion takedown, stacking up to 10 times.<br><br><passive>Now and Forever</passive><br>While above half Health, deal 5% increased damage. <br><br>While below half Health, gain 15% increased healing, shielding, and regeneration.</mainText>"
+        "description": "<mainText><stats><attention> 45</attention> Move Speed<br><attention> 4%</attention> Omnivamp</stats><br><br><passive>Slay</passive><br>Gain 0.6% Omnivamp on Champion takedown, stacking up to 10 times.<br><br><passive>Now and Forever</passive><br>While above half Health, deal 4% increased damage. <br><br>While below half Health, gain 12% increased healing, shielding, and regeneration.</mainText>"
       },
       "branch": "pbe",
       "canonical_id": "3168",
       "change_kind": "text",
       "comparison": {
         "base_branch": "latest",
-        "base_version": "16.13.7915903+branch.releases-16-13.content.release",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "16.14.7942794+branch.releases-16-14.content.release"
+        "target_version": "17.1.8460050+branch.main.content.beta"
       },
-      "detected_at": "2026-07-11T11:22:04.994004Z",
+      "detected_at": "2026-12-09T13:31:25.154268Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
       ],
       "is_hotfix": false,
-      "landed": true,
+      "landed": false,
       "lane": "preview",
       "names": {
         "en": "Immortal Path"
       },
       "slug": "immortal-path",
-      "source_patch_label": "pbe-cycle-16.14.7942794+branch.releases-16-14.content.release",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "lifecycle": "landed",
       "first_seen_cycle": "pbe-cycle-16.14.7942794+branch.releases-16-14.content.release",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-16.19.8163976+branch.main.content.beta",
-      "last_seen_at": "2026-07-11T11:22:04.994004Z",
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z",
       "landed_at": "2026-09-10T08:39:45.762098Z"
+    },
+    {
+      "after": {
+        "description": "<mainText><stats></stats><br><br>Upgrade your <font color = '#DBA12C'>Jungle Pet</font> to complete your quest. Earn points by killing jungle monsters.<br><br><font color = '#00FF00'>Rewards</font><br>• Upgraded jungle pet and Smite<br>• Increased gold and XP from large monsters</mainText>"
+      },
+      "before": {
+        "description": "<mainText><stats></stats><br><br>Upgrade your <font color = '#DBA12C'>Jungle Pet</font> to complete your quest. Earn points by killing jungle monsters.<br><br><font color = '#00FF00'>Rewards</font><br>• Upgraded jungle pet and Smite<br>• Increased gold and XP from large monsters<br>• Bonus movement speed in the jungle</mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "1204",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Jungle Quest"
+      },
+      "slug": "jungle-quest",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "description": "<mainText><stats></stats><br><br><font color = '#00FF00'>Rewards</font><br>• Upgraded Smite and evolve jungle pet to <font color = '#0B6623'>Mosstomper</font><br>• Increased gold and XP from large monsters</mainText>"
+      },
+      "before": {
+        "description": "<mainText><stats></stats><br><br><font color = '#00FF00'>Rewards</font><br>• Upgraded Smite and evolve jungle pet to <font color = '#0B6623'>Mosstomper</font><br>• Increased gold and XP from large monsters<br>• Bonus movement speed in the jungle</mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "1209",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Jungle Quest Reward"
+      },
+      "slug": "jungle-quest-reward",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "active_effects": false,
+        "categories": [
+          "SpellDamage",
+          "GoldPer"
+        ],
+        "cost": 700,
+        "description": "<mainText><stats><attention> 30</attention> Ability Power<br><attention> 4</attention> Gold Per 10 Seconds</stats><br><br></mainText>"
+      },
+      "before": {},
+      "branch": "pbe",
+      "canonical_id": "3098",
+      "change_kind": "added",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Kage's Lucky Pick"
+      },
+      "slug": "kage-s-lucky-pick",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
     },
     {
       "after": {
@@ -7887,6 +9255,262 @@
       "last_seen_cycle": "pbe-cycle-16.19.8163976+branch.main.content.beta",
       "last_seen_at": "2026-07-11T11:22:04.994004Z",
       "landed_at": "2026-09-10T08:39:45.762098Z"
+    },
+    {
+      "after": {
+        "active_effects": false,
+        "categories": [
+          "LifeSteal",
+          "SpellDamage",
+          "SpellVamp",
+          "AbilityHaste"
+        ],
+        "cost": 3000,
+        "description": "<mainText><stats><attention> 80</attention> Ability Power<br><attention> 20</attention> Ability Haste<br><attention> 10%</attention> Omnivamp</stats><br><br><passive>Boundless Vitality</passive><br>While above 70% Health, gain an additional <scaleAP>10 to 40 Ability Power</scaleAP>.<br><br><passive>The Spring Court</passive><br>Overhealing from drain effects spawn <passive>Spring Faeries</passive> that shield you.<br><br>You may have up to 1 to 4 faeries, each providing up to 100 shielding.</mainText>"
+      },
+      "before": {},
+      "branch": "pbe",
+      "canonical_id": "3150",
+      "change_kind": "added",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Lifebloom Crown"
+      },
+      "slug": "lifebloom-crown",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "active_effects": true,
+        "categories": [
+          "Consumable",
+          "Vision",
+          "Lane"
+        ],
+        "cost": 50,
+        "description": "<mainText><stats></stats><br><br> <active>Consume</active><br>Grants <keywordStealth>True Sight</keywordStealth> for 15 to 40 seconds. </mainText>"
+      },
+      "before": {},
+      "branch": "pbe",
+      "canonical_id": "2047",
+      "change_kind": "added",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Looted Oracle's Extract"
+      },
+      "slug": "looted-oracle-s-extract",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "active_effects": true,
+        "categories": [
+          "ManaRegen",
+          "Consumable"
+        ],
+        "cost": 25,
+        "description": "<mainText><stats></stats><br><br> <active>Active</active><br>Restores <scaleMana>80 Mana</scaleMana> over 15 seconds. </mainText>"
+      },
+      "before": {},
+      "branch": "pbe",
+      "canonical_id": "2004",
+      "change_kind": "added",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Mana Potion"
+      },
+      "slug": "mana-potion",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "categories": [
+          "Health",
+          "HealthRegen",
+          "ManaRegen",
+          "Active",
+          "Tenacity",
+          "AbilityHaste"
+        ],
+        "cost": 2500,
+        "description": "<mainText><stats><attention> 250</attention> Health<br><attention> 15</attention> Ability Haste<br><attention> 150%</attention> Base Mana Regen<br><attention> 12%</attention> Heal and Shield Power</stats><br><br> <active>Purify</active><br>Remove all crowd control debuffs (excluding <keyword>Airborne</keyword> and <keyword>Suppression</keyword>) from an ally champion and restore <healing>100 - 250 Health</healing>.</mainText>"
+      },
+      "before": {
+        "categories": [
+          "Health",
+          "ManaRegen",
+          "Active",
+          "CooldownReduction",
+          "Tenacity",
+          "AbilityHaste"
+        ],
+        "cost": 2300,
+        "description": "<mainText><stats><attention> 250</attention> Health<br><attention> 100%</attention> Base Mana Regen<br><attention> 12%</attention> Heal and Shield Power<br><attention> 15</attention> Ability Haste</stats><br><br> <active>Purify</active><br>Remove all crowd control debuffs (excluding <keyword>Airborne</keyword> and <keyword>Suppression</keyword>) from an ally champion and restore <healing>100 - 250 Health</healing>.</mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "3222",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "categories",
+        "cost",
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Mikael's Blessing"
+      },
+      "slug": "mikael-s-blessing",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "categories": [
+          "Health",
+          "HealthRegen",
+          "ManaRegen",
+          "Active",
+          "Tenacity",
+          "AbilityHaste"
+        ],
+        "description": "<mainText><stats><attention> 400</attention> Health<br><attention> 15</attention> Ability Haste<br><attention> 150%</attention> Base Mana Regen<br><attention> 15%</attention> Heal and Shield Power</stats><br><br> <active>Purify</active><br>Remove all crowd control debuffs (excluding <keyword>Airborne</keyword> and <keyword>Suppression</keyword>) from an ally champion and restore <healing>100 - 250 Health</healing>.</mainText>"
+      },
+      "before": {
+        "categories": [
+          "Health",
+          "ManaRegen",
+          "Active",
+          "CooldownReduction",
+          "Tenacity",
+          "AbilityHaste"
+        ],
+        "description": "<mainText><stats><attention> 400</attention> Health<br><attention> 100%</attention> Base Mana Regen<br><attention> 15%</attention> Heal and Shield Power<br><attention> 15</attention> Ability Haste</stats><br><br> <active>Purify</active><br>Remove all crowd control debuffs (excluding <keyword>Airborne</keyword> and <keyword>Suppression</keyword>) from an ally champion and restore <healing>100 - 250 Health</healing>.</mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "323222",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "categories",
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Mikael's Blessing"
+      },
+      "slug": "mikael-s-blessing",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "description": "<mainText><stats><attention> 400</attention> Health<br><attention> 15</attention> Ability Haste<br><attention> 100%</attention> Base Mana Regen<br><attention> 12%</attention> Heal and Shield Power</stats><br><br> <active>ACTIVE</active>  (0s)<br><active>Purify</active><br>Restore Health and Remove all crowd control debuffs (except <status>Knockups</status> and <status>Suppression</status>) from an ally champion.</mainText>"
+      },
+      "before": {
+        "description": "<mainText><stats><attention> 400</attention> Health<br><attention> 100%</attention> Base Mana Regen<br><attention> 12%</attention> Heal and Shield Power</stats><br><br> <active>ACTIVE</active>  (0s)<br><active>Purify</active><br>Restore Health and Remove all crowd control debuffs (except <status>Knockups</status> and <status>Suppression</status>) from an ally champion.</mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "223222",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Mikael's Blessing"
+      },
+      "slug": "mikael-s-blessing",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
     },
     {
       "after": {
@@ -8172,6 +9796,44 @@
     },
     {
       "after": {
+        "active_effects": true,
+        "categories": [
+          "Consumable",
+          "Vision",
+          "Lane"
+        ],
+        "cost": 50,
+        "description": "<mainText><stats></stats><br><br> <active>Consume</active><br>Places a Farsight Ward on the ground that lasts indefinitely, granting your team vision of the surrounding area. </mainText>"
+      },
+      "before": {},
+      "branch": "pbe",
+      "canonical_id": "2057",
+      "change_kind": "added",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Peering Farsight Ward"
+      },
+      "slug": "peering-farsight-ward",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
         "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 5%</attention> Move Speed<br><attention> 22%</attention> Armor Penetration<br><attention> 30%</attention> Magic Penetration<br><attention> 500%</attention> Base Mana Regen</stats><br><br><passive>Giant Slayer</passive><br>Deal up to 15% bonus damage against champions with greater max Health than you.<br><br><rules>Max damage increase reached when Health difference is greater than 3000.</rules></mainText>"
       },
       "before": {
@@ -8240,6 +9902,157 @@
       "last_seen_cycle": "pbe-cycle-16.19.8163976+branch.main.content.beta",
       "last_seen_at": "2026-07-11T11:22:04.994004Z",
       "landed_at": "2026-09-10T08:39:45.762098Z"
+    },
+    {
+      "after": {
+        "active_effects": false,
+        "categories": [
+          "HealthRegen",
+          "ManaRegen",
+          "GoldPer"
+        ],
+        "cost": 700,
+        "description": "<mainText><stats><attention> 100%</attention> Base Health Regen<br><attention> 50%</attention> Base Mana Regen<br><attention> 4</attention> Gold Per 10 Seconds</stats><br><br></mainText>"
+      },
+      "before": {},
+      "branch": "pbe",
+      "canonical_id": "3096",
+      "change_kind": "added",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Philosopher's Stone"
+      },
+      "slug": "philosopher-s-stone",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "active_effects": true,
+        "categories": [
+          "Damage",
+          "SpellDamage",
+          "Consumable"
+        ],
+        "cost": 80,
+        "description": "<mainText><stats></stats><br><br> <active>Consume</active><br>Grants 8 to 25 Adaptive Force for 45 seconds. </mainText>"
+      },
+      "before": {},
+      "branch": "pbe",
+      "canonical_id": "2037",
+      "change_kind": "added",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Pilfered Elixir of Force"
+      },
+      "slug": "pilfered-elixir-of-force",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "active_effects": true,
+        "categories": [
+          "HealthRegen",
+          "Consumable"
+        ],
+        "cost": 35,
+        "description": "<mainText><stats></stats><br><br> <active>Active</active><br>Restores <healing>40 Health</healing> over 4 seconds. </mainText>"
+      },
+      "before": {},
+      "branch": "pbe",
+      "canonical_id": "2061",
+      "change_kind": "added",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Pilfered Health Potion"
+      },
+      "slug": "pilfered-health-potion",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "cost": 50,
+        "description": "<mainText><stats></stats><br><br> <active>Consume</active><br>Places a Stealth Ward on the ground that lasts 60 to 120 seconds, is <keywordStealth>Invisible</keywordStealth> to enemies but grants your team vision of the surrounding area. </mainText>"
+      },
+      "before": {
+        "cost": 40,
+        "description": "<mainText><stats></stats><br><br> <active>Active - Consume:</active> Places a Stealth Ward on the ground that lasts 60 seconds, is <keywordStealth>Invisible</keywordStealth> to enemies but grants your team vision of the surrounding area. </mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "2056",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "cost",
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Pilfered Stealth Ward"
+      },
+      "slug": "pilfered-stealth-ward",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
     },
     {
       "after": {
@@ -8350,6 +10163,261 @@
     },
     {
       "after": {
+        "categories": [
+          "Health",
+          "HealthRegen",
+          "ManaRegen"
+        ]
+      },
+      "before": {
+        "categories": [
+          "Health",
+          "ManaRegen",
+          "CooldownReduction",
+          "AbilityHaste"
+        ]
+      },
+      "branch": "pbe",
+      "canonical_id": "223107",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "categories"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Redemption"
+      },
+      "slug": "redemption",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "categories": [
+          "Health",
+          "HealthRegen",
+          "ManaRegen"
+        ]
+      },
+      "before": {
+        "categories": [
+          "SpellDamage",
+          "ManaRegen",
+          "CooldownReduction",
+          "AbilityHaste"
+        ]
+      },
+      "branch": "pbe",
+      "canonical_id": "3107",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "categories"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Redemption"
+      },
+      "slug": "redemption",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "categories": [
+          "Health",
+          "HealthRegen",
+          "ManaRegen"
+        ],
+        "description": "<mainText><stats><attention> 30</attention> Ability Power<br><attention> 400</attention> Health<br><attention> 15</attention> Ability Haste<br><attention> 100%</attention> Base Mana Regen<br><attention> 10%</attention> Heal and Shield Power</stats><br><br> <active>Intervention</active><br>Restore <healing>150 - 350 Health</healing> to allied units and deal <trueDamage>10% max Health true damage</trueDamage> to enemy champions after 2.5 seconds.</mainText>"
+      },
+      "before": {
+        "categories": [
+          "SpellDamage",
+          "ManaRegen",
+          "CooldownReduction",
+          "AbilityHaste"
+        ],
+        "description": "<mainText><stats><attention> 30</attention> Ability Power<br><attention> 15</attention> Ability Haste<br><attention> 100%</attention> Base Mana Regen<br><attention> 10%</attention> Heal and Shield Power</stats><br><br> <active>Intervention</active><br>Restore <healing>150 - 350 Health</healing> to allied units and deal <trueDamage>10% max Health true damage</trueDamage> to enemy champions after 2.5 seconds.</mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "323107",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "categories",
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Redemption"
+      },
+      "slug": "redemption",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "categories": [
+          "Health",
+          "SpellDamage",
+          "SpellVamp"
+        ],
+        "cost": 3200,
+        "description": "<mainText><stats><attention> 70</attention> Ability Power<br><attention> 300</attention> Health<br><attention> 10%</attention> Omnivamp</stats><br><br><passive>Infinity</passive><br>Damaging an enemy champion grants you <passive>Infinity</passive> for 5 seconds (3s for Damage over Time effects). Each second you have <passive>Infinity</passive>, deal an additional +0.7% damage as <trueDamage>true damage</trueDamage>.<br><br><passive>Void Infusion</passive><br>Gain 2.5% of your <scaleHealth>bonus Health</scaleHealth> as <scaleAP>Ability Power</scaleAP>.</mainText>"
+      },
+      "before": {
+        "categories": [
+          "Health",
+          "SpellDamage",
+          "CooldownReduction",
+          "SpellVamp"
+        ],
+        "cost": 3100,
+        "description": "<mainText><stats><attention> 70</attention> Ability Power<br><attention> 350</attention> Health<br><attention> 15</attention> Ability Haste</stats><br><br><passive>Void Corruption</passive><br>For each second in combat with enemy champions, deal 2% bonus damage, up to 8%. At maximum strength, gain <omnivamp>Omnivamp</omnivamp>.<br><br><passive>Void Infusion</passive><br>Gain 2% of your <scaleHealth>bonus Health</scaleHealth> as <scaleAP>Ability Power</scaleAP>.</mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "4633",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "categories",
+        "cost",
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Riftmaker"
+      },
+      "slug": "riftmaker",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "description": "<mainText><stats><attention> 45</attention> Ability Power<br><attention> 350</attention> Health<br><attention> 500</attention> Mana</stats><br><br><passive>Timeless</passive><br>This item gains <scaleHealth>10 Health</scaleHealth>, <scaleMana>30 Mana</scaleMana> and <scaleAP>4 Ability Power</scaleAP> every 60 seconds up to 10 times. Upon reaching max stacks, gain a level.<br><br><passive>Eternity</passive><br>Taking damage from champions restores <scaleMana>10%</scaleMana> of the damage as <scaleMana>Mana</scaleMana>. <br>Casting an ability <healing>heals for 25%</healing> of Mana spent.</mainText>"
+      },
+      "before": {
+        "description": "<mainText><stats><attention> 45</attention> Ability Power<br><attention> 350</attention> Health<br><attention> 500</attention> Mana</stats><br><br><passive>Timeless</passive><br>This item gains <scaleHealth>10 Health</scaleHealth>, <scaleMana>30 Mana</scaleMana> and <scaleAP>3 Ability Power</scaleAP> every 60 seconds up to 10 times. Upon reaching max stacks, gain a level.<br><br><passive>Eternity</passive><br>Taking damage from champions restores <scaleMana>10%</scaleMana> of the damage as <scaleMana>Mana</scaleMana>. <br>Casting an ability <healing>heals for 25%</healing> of Mana spent.</mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "326657",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Rod of Ages"
+      },
+      "slug": "rod-of-ages",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "description": "<mainText><stats><attention> 45</attention> Ability Power<br><attention> 350</attention> Health<br><attention> 500</attention> Mana</stats><br><br><passive>Timeless</passive><br>This item gains <scaleHealth>10 Health</scaleHealth>, <scaleMana>30 Mana</scaleMana> and <scaleAP>4 Ability Power</scaleAP> every 60 seconds up to 10 times. Upon reaching max stacks, gain a level.<br><br><passive>Eternity</passive><br>Taking damage from champions restores <scaleMana>10%</scaleMana> of the damage as <scaleMana>Mana</scaleMana>. <br>Casting an ability <healing>heals for 25%</healing> of Mana spent.</mainText>"
+      },
+      "before": {
+        "description": "<mainText><stats><attention> 45</attention> Ability Power<br><attention> 350</attention> Health<br><attention> 500</attention> Mana</stats><br><br><passive>Timeless</passive><br>This item gains <scaleHealth>10 Health</scaleHealth>, <scaleMana>30 Mana</scaleMana> and <scaleAP>3 Ability Power</scaleAP> every 60 seconds up to 10 times. Upon reaching max stacks, gain a level.<br><br><passive>Eternity</passive><br>Taking damage from champions restores <scaleMana>10%</scaleMana> of the damage as <scaleMana>Mana</scaleMana>. <br>Casting an ability <healing>heals for 25%</healing> of Mana spent.</mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "6657",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Rod of Ages"
+      },
+      "slug": "rod-of-ages",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
         "description": "<mainText><stats><attention> 60</attention> Health<br><attention> 75%</attention> Base Health Regen<br><attention> 50%</attention> Base Mana Regen<br><attention> 5</attention> Gold Per 10 Seconds</stats><br><br><passive>Support Quest</passive><br>Earn <keywordMajor>0</keywordMajor> gold from this item to transform it into <rarityGeneric>Bounty of Worlds</rarityGeneric>. <br><br><passive>Shared Riches</passive>  (0s, max 0 charges)<br>While near an ally champion, damage enemy champions or kill minions to gain gold. <active>Active</active> (3 charges)<br>Places an <keyword>Invisible</keyword> Stealth Ward that grants vision.</mainText>"
       },
       "before": {
@@ -8385,6 +10453,77 @@
     },
     {
       "after": {
+        "description": "<mainText><stats><attention> 60</attention> Attack Damage<br><attention> 15</attention> Lethality</stats><br><br><passive>Crack the Shell</passive><br>Deal  increased damage to shields. You heal for the extra damage dealt.</mainText>"
+      },
+      "before": {
+        "description": "<mainText><stats><attention> 55</attention> Attack Damage<br><attention> 15</attention> Lethality</stats><br><br><passive>Shield Reaver</passive><br>Damaging an enemy champion reduces Shields they gain by % for 3 seconds. <br>If they were not already affected by <passive>Shield Reaver</passive>, reduce Shields on them by %.</mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "6695",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Serpent's Fang"
+      },
+      "slug": "serpent-s-fang",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "active_effects": true,
+        "categories": [
+          "Consumable"
+        ],
+        "cost": 55,
+        "description": "<mainText><stats></stats><br><br> <active>Consume</active><br>Grants between 30 to 100 gold.</mainText>"
+      },
+      "before": {},
+      "branch": "pbe",
+      "canonical_id": "2319",
+      "change_kind": "added",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Sly Sack of Gold"
+      },
+      "slug": "sly-sack-of-gold",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
         "description": "<mainText><stats><attention> 400</attention> Health<br><attention> 55</attention> Magic Resist<br><attention> 20</attention> Health Regen per 5 seconds<br><attention> 20%</attention> Cooldown Reduction</stats><br><br><jadeUnique>Lifeforce:</jadeUnique> Increases <healing>self-healing</healing>, <healing>Health Regen</healing>, <lifeSteal>Lifesteal</lifeSteal>, and <lifeSteal>Spell Vamp</lifeSteal> effects by 20%.</mainText>"
       },
       "before": {
@@ -8417,6 +10556,114 @@
       "observed_cycles": 8,
       "last_seen_cycle": "pbe-cycle-16.21.8264391+branch.main.content.beta",
       "last_seen_at": "2026-10-07T12:25:54.759520Z"
+    },
+    {
+      "after": {
+        "description": "<mainText><stats></stats><br><br> <active>Active</active>  (<scaleLevel>180 - 90</scaleLevel>s, max 2 charges)<br>Places an <keyword>Invisible</keyword> Stealth Ward that grants vision for <scaleLevel>90-120</scaleLevel> seconds.</mainText>"
+      },
+      "before": {
+        "description": "<mainText><stats></stats><br><br> <active>Active</active>  (<scaleLevel>210 - 90</scaleLevel>s, max 2 charges)<br>Places an <keyword>Invisible</keyword> Stealth Ward that grants vision for <scaleLevel>90-120</scaleLevel> seconds.</mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "3340",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Stealth Ward"
+      },
+      "slug": "stealth-ward",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "cost": 3200,
+        "description": "<mainText><stats><attention> 35</attention> Attack Damage<br><attention> 35%</attention> Attack Speed</stats><br><br><passive>Juxtaposition</passive><br>Alternate between <keywordMajor>Light</keywordMajor> and <keywordMajor>Dark</keywordMajor> Attacks: <li><keywordMajor>Light</keywordMajor> Attacks deal <physicalDamage> Physical Damage</physicalDamage>   <OnHit>On-Hit</OnHit> and grant <scaleArmor>Armor Penetration</scaleArmor> per hit.<li><keywordMajor>Dark</keywordMajor> Attacks deal <magicDamage> Magic Damage</magicDamage>  <OnHit>On-Hit</OnHit> and grant <scaleMR>Magic Penetration</scaleMR> per hit.</mainText>"
+      },
+      "before": {
+        "cost": 3000,
+        "description": "<mainText><stats><attention> 30</attention> Attack Damage<br><attention> 35%</attention> Attack Speed</stats><br><br><passive>Shadow</passive><br>Attacks deal <magicDamage> bonus magic damage</magicDamage>  <OnHit>On-Hit</OnHit>.<br><br><passive>Juxtaposition</passive><br>Alternate between <keywordMajor>Light</keywordMajor> and <keywordMajor>Dark</keywordMajor> Attacks against champions: <li><keywordMajor>Light</keywordMajor> Attacks grant <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR> for 5s. <li><keywordMajor>Dark</keywordMajor> Attacks grant 10% <scaleArmor>Armor Penetration</scaleArmor> and <scaleMR>Magic Penetration</scaleMR> for 5s. </mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "3302",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "cost",
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Terminus"
+      },
+      "slug": "terminus",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "description": "<mainText><stats><attention> 30</attention> Attack Damage<br><attention> 40%</attention> Attack Speed</stats><br><br><passive>Juxtaposition</passive><br>Alternate between <keywordMajor>Light</keywordMajor> and <keywordMajor>Dark</keywordMajor> Attacks: <li><keywordMajor>Light</keywordMajor> Attacks deal <physicalDamage> Physical Damage</physicalDamage>   <OnHit>On-Hit</OnHit> and grant <scaleArmor>Armor Penetration</scaleArmor> per hit.<li><keywordMajor>Dark</keywordMajor> Attacks deal <magicDamage> Magic Damage</magicDamage>  <OnHit>On-Hit</OnHit> and grant <scaleMR>Magic Penetration</scaleMR> per hit.</mainText>"
+      },
+      "before": {
+        "description": "<mainText><stats><attention> 30</attention> Attack Damage<br><attention> 40%</attention> Attack Speed</stats><br><br><passive>Shadow</passive><br>Attacks deal <magicDamage> bonus magic damage</magicDamage>  <OnHit>On-Hit</OnHit>.<br><br><passive>Juxtaposition</passive><br>Alternate between <keywordMajor>Light</keywordMajor> and <keywordMajor>Dark</keywordMajor> Attacks against champions: <li><keywordMajor>Light</keywordMajor> Attacks grant <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR> for 5s. <li><keywordMajor>Dark</keywordMajor> Attacks grant 8% <scaleArmor>Armor Penetration</scaleArmor> and <scaleMR>Magic Penetration</scaleMR> for 5s. </mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "223302",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Terminus"
+      },
+      "slug": "terminus",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
     },
     {
       "after": {
@@ -8525,6 +10772,122 @@
     },
     {
       "after": {
+        "active_effects": true,
+        "categories": [
+          "Health",
+          "Consumable",
+          "NonbootsMovement",
+          "Tenacity"
+        ],
+        "cost": 80,
+        "description": "<mainText><stats></stats><br><br> <active>Consume</active><br>Grants <scaleHealth>150 Health</scaleHealth>, 25% Tenacity and increased size for 45 to 90s. While active, you leave a path behind that boosts allied champions' <speed>Move Speed by 15%</speed>.</mainText>"
+      },
+      "before": {},
+      "branch": "pbe",
+      "canonical_id": "2058",
+      "change_kind": "added",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Travel Size Elixir of Iron"
+      },
+      "slug": "travel-size-elixir-of-iron",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "active_effects": true,
+        "categories": [
+          "SpellDamage",
+          "ManaRegen",
+          "Consumable"
+        ],
+        "cost": 80,
+        "description": "<mainText><stats></stats><br><br> <active>Consume</active><br>Grants <scaleAP>25 Ability Power</scaleAP> and <scaleMana>7.5 Mana Regen per 5s</scaleMana> for 45 to 90s. While active, damaging a champion or turret deals <trueDamage>15 bonus true damage</trueDamage> ( 5s against champions).</mainText>"
+      },
+      "before": {},
+      "branch": "pbe",
+      "canonical_id": "2059",
+      "change_kind": "added",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Travel Size Elixir of Sorcery"
+      },
+      "slug": "travel-size-elixir-of-sorcery",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "active_effects": true,
+        "categories": [
+          "Damage",
+          "LifeSteal",
+          "Consumable",
+          "SpellVamp"
+        ],
+        "cost": 80,
+        "description": "<mainText><stats></stats><br><br> <active>Consume</active><br>Grants <scaleAD>15 Attack Damage</scaleAD> and <lifeSteal>10% Physical Vamp</lifeSteal> against champions for 45 to 90s.</mainText>"
+      },
+      "before": {},
+      "branch": "pbe",
+      "canonical_id": "2060",
+      "change_kind": "added",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Travel Size Elixir of Wrath"
+      },
+      "slug": "travel-size-elixir-of-wrath",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
         "description": "<mainText><stats><attention> 600</attention> Health<br><attention> 80</attention> Adaptive Force</stats><br><br>Ignore the next time you are <status>Immobilized</status>, instead dropping a chemical cannister nearby (s Cooldown). Picking up the cannister reduces the Cooldown by 15 seconds and restores <scaleHealth>16% max Health</scaleHealth>. Enemies stepping on the cannister destroy it.</mainText>"
       },
       "before": {
@@ -8592,6 +10955,92 @@
       "observed_cycles": 8,
       "last_seen_cycle": "pbe-cycle-16.21.8264391+branch.main.content.beta",
       "last_seen_at": "2026-10-07T12:25:54.759520Z"
+    },
+    {
+      "after": {
+        "categories": [
+          "Health",
+          "SpellBlock",
+          "AttackSpeed",
+          "OnHit"
+        ],
+        "cost": 3000,
+        "description": "<mainText><stats><attention> 35%</attention> Attack Speed<br><attention> 50</attention> Magic Resist<br><attention> 200</attention> Health</stats><br><br><passive>Pact of Mania</passive><br> <OnHit>On-Hit</OnHit> deal <magicDamage>magic damage</magicDamage> and grant <speed>bonus Move Speed</speed> based on<scaleHealth> your missing Health</scaleHealth>.</mainText>"
+      },
+      "before": {
+        "categories": [
+          "SpellBlock",
+          "AttackSpeed",
+          "OnHit",
+          "Tenacity"
+        ],
+        "cost": 2800,
+        "description": "<mainText><stats><attention> 50%</attention> Attack Speed<br><attention> 45</attention> Magic Resist<br><attention> 20%</attention> Tenacity</stats><br><br><passive>Fray</passive><br>Attacks deal <magicDamage>bonus magic damage</magicDamage>  <OnHit>On-Hit</OnHit>.</mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "3091",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "categories",
+        "cost",
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Wit's End"
+      },
+      "slug": "wit-s-end",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
+    },
+    {
+      "after": {
+        "description": "<mainText><stats><attention> 35%</attention> Attack Speed<br><attention> 50</attention> Magic Resist<br><attention> 0%</attention> Tenacity</stats><br><br><passive>Pact of Mania</passive><br> <OnHit>On-Hit</OnHit> deal <magicDamage>magic damage</magicDamage> and grant <speed>bonus Move Speed</speed> based on<scaleHealth> your missing Health</scaleHealth>.</mainText>"
+      },
+      "before": {
+        "description": "<mainText><stats><attention> 50%</attention> Attack Speed<br><attention> 45</attention> Magic Resist<br><attention> 20%</attention> Tenacity</stats><br><br><br><li><passive>Fray:</passive> Attacks apply magic damage On-Hit and grant Move Speed.</mainText>"
+      },
+      "branch": "pbe",
+      "canonical_id": "223091",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8460050+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-09T13:31:25.154268Z",
+      "entity_type": "item",
+      "fields_changed": [
+        "description"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Wit's End"
+      },
+      "slug": "wit-s-end",
+      "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+      "last_seen_at": "2026-12-09T13:31:25.154268Z"
     },
     {
       "after": {

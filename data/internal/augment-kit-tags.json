@@ -19,9 +19,16 @@
   "ARAM_ADAPt": {
    "profile": "ap",
    "derived": "neutral",
-   "reviewed": true,
+   "reviewed": false,
+   "textHash": "e18e3e143722",
    "override": "converts bonus AD into AP and amplifies AP",
-   "textHash": "945606270a11"
+   "staleReview": {
+    "profile": "ap",
+    "derived": "neutral",
+    "reviewed": true,
+    "override": "converts bonus AD into AP and amplifies AP",
+    "textHash": "945606270a11"
+   }
   },
   "ARAM_AllForYou": {
    "profile": "neutral",
@@ -690,7 +697,13 @@
    "profile": "ap",
    "derived": "ap",
    "reviewed": false,
-   "textHash": "2c5d472cd190"
+   "textHash": "5a128c46a42c",
+   "staleReview": {
+    "profile": "ap",
+    "derived": "ap",
+    "reviewed": false,
+    "textHash": "2c5d472cd190"
+   }
   },
   "ARAM_SlowCooker": {
    "profile": "tank",
@@ -988,12 +1001,18 @@
    "profile": "ad",
    "derived": "ad",
    "reviewed": false,
-   "textHash": "8576965b87b6",
+   "textHash": "2420db7100e1",
    "staleReview": {
-    "profile": "neutral",
-    "derived": "neutral",
+    "profile": "ad",
+    "derived": "ad",
     "reviewed": false,
-    "textHash": "adc83b19e793"
+    "textHash": "8576965b87b6",
+    "staleReview": {
+     "profile": "neutral",
+     "derived": "neutral",
+     "reviewed": false,
+     "textHash": "adc83b19e793"
+    }
    }
   },
   "BiggestSnowballEver": {

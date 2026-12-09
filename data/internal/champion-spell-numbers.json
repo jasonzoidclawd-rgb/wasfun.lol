@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "source_version": "16.23.8396405+branch.releases-16-23.content.release",
-  "source_patch_label": "26.23",
-  "observed_at": "2026-11-18T10:31:54.605089Z",
+  "source_version": "16.24.8451217+branch.releases-16-24.content.release",
+  "source_patch_label": "26.24",
+  "observed_at": "2026-12-09T13:31:21.939113Z",
   "note": "CommunityDragon champion bins: every SpellObject's DataValues and mSpellCalculations; slots name the passive (P) and Q/W/E/R. Read with scripts/cdragon_formulas.py, which also names {hash} keys.",
   "champions": {
     "1": {
@@ -6674,13 +6674,13 @@
         "ZiggsW": {
           "values": {
             "BaseDamage": [
-              35.0,
+              25.0,
               70.0,
-              105.0,
-              140.0,
-              175.0,
-              210.0,
-              245.0
+              115.0,
+              160.0,
+              205.0,
+              250.0,
+              295.0
             ],
             "BombDuration": 4.0,
             "TurretDestroyPercent": [
@@ -6716,26 +6716,6 @@
               ]
             }
           },
-          "effects": [
-            [
-              0.0,
-              70.0,
-              105.0,
-              140.0,
-              175.0,
-              210.0,
-              245.0
-            ],
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
           "modes": {
             "ARAM": {
               "values": {
@@ -8612,7 +8592,7 @@
                 },
                 {
                   "__type": "StatByCoefficientCalculationPart",
-                  "mCoefficient": 0.3,
+                  "mCoefficient": 0.25,
                   "mStat": 2,
                   "mStatFormula": 2
                 }
@@ -9441,6 +9421,7 @@
               180.0,
               210.0
             ],
+            "APRatio": 0.6,
             "DebuffDuration": 4.0,
             "BounceRadius": 350.0,
             "DamageAmp": [
@@ -9465,8 +9446,8 @@
                   "mDataValue": "BaseDamage"
                 },
                 {
-                  "__type": "StatByCoefficientCalculationPart",
-                  "mCoefficient": 0.5
+                  "__type": "StatByNamedDataValueCalculationPart",
+                  "mDataValue": "APRatio"
                 },
                 {
                   "__type": "AbilityResourceByCoefficientCalculationPart",
@@ -9475,35 +9456,7 @@
                 }
               ]
             }
-          },
-          "effects": [
-            [
-              80.0,
-              80.0,
-              90.0,
-              100.0,
-              110.0,
-              120.0,
-              130.0
-            ],
-            [
-              30.0,
-              40.0,
-              50.0,
-              60.0,
-              70.0,
-              80.0,
-              90.0
-            ],
-            100.0,
-            0.1,
-            1.5,
-            1.5,
-            4.0,
-            1.0,
-            null,
-            null
-          ]
+          }
         },
         "RyzePassive": {
           "values": {
@@ -9581,6 +9534,7 @@
               155.0,
               175.0
             ],
+            "APRatio": 0.6,
             "DamageAmp": [
               30.0,
               40.0,
@@ -9612,8 +9566,8 @@
                   "mDataValue": "BaseDamage"
                 },
                 {
-                  "__type": "StatByCoefficientCalculationPart",
-                  "mCoefficient": 0.55
+                  "__type": "StatByNamedDataValueCalculationPart",
+                  "mDataValue": "APRatio"
                 },
                 {
                   "__type": "AbilityResourceByCoefficientCalculationPart",
@@ -9623,50 +9577,6 @@
               ]
             }
           },
-          "effects": [
-            [
-              70.0,
-              70.0,
-              110.0,
-              150.0,
-              190.0,
-              230.0,
-              270.0
-            ],
-            [
-              25.0,
-              25.0,
-              40.0,
-              55.0,
-              70.0,
-              85.0,
-              100.0
-            ],
-            [
-              50.0,
-              50.0,
-              75.0,
-              100.0,
-              125.0,
-              150.0,
-              175.0
-            ],
-            [
-              25.0,
-              25.0,
-              28.0,
-              31.0,
-              24.0,
-              37.0,
-              40.0
-            ],
-            2.0,
-            2.0,
-            3.0,
-            0.015,
-            2.0,
-            null
-          ],
           "modes": {
             "cherry": {
               "values": {
@@ -13473,51 +13383,51 @@
         "KaisaQ": {
           "values": {
             "MaxDamage": [
-              56.25,
-              90.0,
-              123.75,
-              157.5,
-              191.25,
-              225.0,
-              258.75
+              45.0,
+              78.75,
+              112.5,
+              146.25,
+              180.0,
+              213.75,
+              247.5
             ],
             "MaxDamageNL": [
-              90.0,
-              123.75,
-              157.5,
-              191.25,
-              225.0,
-              258.75,
-              292.5
+              78.75,
+              112.5,
+              146.25,
+              180.0,
+              213.75,
+              247.5,
+              281.25
             ],
             "MaxDamageEvolved": [
-              93.75,
-              150.0,
-              206.25,
-              262.5,
-              318.75,
-              375.0,
-              431.25
+              75.0,
+              131.25,
+              187.5,
+              243.75,
+              300.0,
+              356.25,
+              412.5
             ],
             "MaxDamageEvolvedNL": [
-              150.0,
-              206.25,
-              262.5,
-              318.75,
-              375.0,
-              431.25,
-              487.5
+              131.25,
+              187.5,
+              243.75,
+              300.0,
+              356.25,
+              412.5,
+              468.75
             ],
             "BonusADRatio": 0.55,
-            "APRatio": 0.2,
+            "APRatio": 0.15,
             "BaseDamage": [
-              25.0,
-              40.0,
-              55.0,
-              70.0,
-              85.0,
-              100.0,
-              115.0
+              20.0,
+              35.0,
+              50.0,
+              65.0,
+              80.0,
+              95.0,
+              110.0
             ],
             "ExtraHitReduction": 0.25,
             "MinionDamageMultiplier": 2.0,
@@ -13689,13 +13599,13 @@
           },
           "effects": [
             [
+              35.0,
+              35.0,
               40.0,
-              40.0,
-              55.0,
-              70.0,
-              85.0,
-              100.0,
-              115.0
+              65.0,
+              80.0,
+              95.0,
+              110.0
             ],
             6.0,
             0.25,
@@ -16930,18 +16840,18 @@
         "AkshanE": {
           "values": {
             "BaseDamage": [
-              0.0,
-              8.0,
-              16.0,
-              24.0,
-              32.0,
-              40.0,
-              48.0
+              3.0,
+              12.0,
+              21.0,
+              30.0,
+              39.0,
+              48.0,
+              57.0
             ],
             "ADRatio": 0.25,
             "AttackSpeedCoefficient": 0.3,
             "CritDamageMod": 0.5,
-            "OnHitDamageReduction": 0.25,
+            "OnHitRatio": 0.3,
             "AttackFrequency": 0.2,
             "TimeToCastE2": 2.0,
             "AnchorLifetime": 3.0,
@@ -17298,7 +17208,8 @@
               8.0,
               9.0,
               10.0
-            ]
+            ],
+            "OnHitRatio": 0.3
           },
           "calculations": {
             "DamagePerBulletWithCrit": {
@@ -23455,13 +23366,13 @@
               255.0
             ],
             "WallHitBaseDamage": [
-              65.0,
-              140.0,
-              215.0,
-              290.0,
-              365.0,
-              440.0,
-              515.0
+              55.0,
+              120.0,
+              185.0,
+              250.0,
+              315.0,
+              380.0,
+              445.0
             ],
             "MinMissileRange": 400.0,
             "MaxMissileRange": 600.0,
@@ -23525,7 +23436,7 @@
                 },
                 {
                   "__type": "StatByCoefficientCalculationPart",
-                  "mCoefficient": 2.4,
+                  "mCoefficient": 2.0,
                   "mStat": 2,
                   "mStatFormula": 2
                 },
@@ -23721,7 +23632,7 @@
                 },
                 {
                   "__type": "StatByCoefficientCalculationPart",
-                  "mCoefficient": 0.8,
+                  "mCoefficient": 0.6,
                   "mStat": 2,
                   "mStatFormula": 2
                 }
@@ -32644,6 +32555,7 @@
               30.0,
               35.0
             ],
+            "WAoEAPRatio": 0.1,
             "STBaseDamage": [
               10.0,
               25.0,
@@ -32653,7 +32565,7 @@
               85.0,
               100.0
             ],
-            "MinionFearDuration": 2.0,
+            "WSingleTargetAPRatio": 0.15,
             "MonsterBonusDamage": [
               5.0,
               20.0,
@@ -32663,7 +32575,6 @@
               80.0,
               95.0
             ],
-            "MaxTraps": 25000.0,
             "FearDuration": [
               0.25,
               0.5,
@@ -32673,10 +32584,10 @@
               1.5,
               1.75
             ],
-            "WAoEAPRatio": 0.12,
-            "WSingleTargetAPRatio": 0.18,
+            "MinionFearDuration": 2.0,
             "BoxDuration": 40.0,
-            "ArmTime": 2.0
+            "ArmTime": 2.0,
+            "MaxTraps": 25000.0
           },
           "calculations": {
             "AoEDamage": {
@@ -32719,42 +32630,6 @@
               ]
             }
           },
-          "effects": [
-            [
-              20.0,
-              35.0,
-              50.0,
-              65.0,
-              80.0,
-              95.0,
-              110.0
-            ],
-            [
-              100.0,
-              200.0,
-              300.0,
-              400.0,
-              500.0,
-              600.0,
-              700.0
-            ],
-            [
-              0.25,
-              0.5,
-              0.75,
-              1.0,
-              1.25,
-              1.5,
-              1.75
-            ],
-            40.0,
-            2.0,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
           "modes": {
             "URF": {
               "values": {
@@ -32848,8 +32723,14 @@
               "mFormulaParts": [
                 {
                   "__type": "ByCharLevelInterpolationCalculationPart",
-                  "mEndValue": 50.0,
+                  "mEndValue": 30.0,
                   "mStartValue": 15.0
+                },
+                {
+                  "__type": "StatByCoefficientCalculationPart",
+                  "mCoefficient": 0.1,
+                  "mStat": 2,
+                  "mStatFormula": 2
                 },
                 {
                   "__type": "StatByCoefficientCalculationPart",
@@ -38715,15 +38596,15 @@
         "IvernE": {
           "values": {
             "BaseShield": [
-              35.0,
+              40.0,
               75.0,
-              115.0,
-              155.0,
-              195.0,
-              235.0,
-              275.0
+              110.0,
+              145.0,
+              180.0,
+              215.0,
+              250.0
             ],
-            "ShieldAPRatio": 0.5,
+            "ShieldAPRatio": 0.6,
             "BaseDamage": [
               50.0,
               70.0,
@@ -38939,7 +38820,7 @@
               2.0,
               2.1
             ],
-            "APRatio": 0.7
+            "APRatio": 0.8
           },
           "calculations": {
             "TotalDamage": {
@@ -39069,13 +38950,13 @@
             "BuffDuration": 3.0,
             "AllyBuffDuration": 1.5,
             "BaseDamage": [
-              12.5,
+              10.0,
               20.0,
-              27.5,
-              35.0,
-              42.5,
+              30.0,
+              40.0,
               50.0,
-              57.5
+              60.0,
+              70.0
             ],
             "AllyBaseDamage": [
               5.0,
@@ -39114,7 +38995,7 @@
                 },
                 {
                   "__type": "StatByCoefficientCalculationPart",
-                  "mCoefficient": 0.2
+                  "mCoefficient": 0.3
                 }
               ]
             }
@@ -43324,13 +43205,13 @@
               0.5
             ],
             "MinRootDuration": [
-              0.5,
               0.7,
               0.9,
               1.1,
               1.3,
               1.5,
-              1.7
+              1.7,
+              1.9
             ],
             "TargetsRequiredForMaxValue": [
               0.0,
@@ -43676,6 +43557,12 @@
                 {
                   "__type": "StatByNamedDataValueCalculationPart",
                   "mDataValue": "APRatio"
+                },
+                {
+                  "__type": "StatByCoefficientCalculationPart",
+                  "mCoefficient": 0.3,
+                  "mStat": 2,
+                  "mStatFormula": 2
                 }
               ]
             }
@@ -49830,13 +49717,13 @@
         "MonkeyKingDecoy": {
           "values": {
             "CloneDamageMod": [
+              0.3,
               0.35,
               0.4,
               0.45,
               0.5,
               0.55,
-              0.6,
-              0.65
+              0.6
             ],
             "StealthDuration": 1.0,
             "CloneDuration": 4.0,
@@ -51074,13 +50961,13 @@
         "VayneTumble": {
           "values": {
             "TotalADRatio": [
-              0.65,
               0.75,
               0.85,
               0.95,
               1.05,
               1.15,
-              1.25
+              1.25,
+              1.35
             ],
             "Duration": 3.0,
             "CanBonusDamageCrit": 0.0,
@@ -51157,7 +51044,7 @@
                 },
                 {
                   "__type": "StatByCoefficientCalculationPart",
-                  "mCoefficient": 0.4
+                  "mCoefficient": 0.48
                 }
               ]
             },
@@ -61317,15 +61204,15 @@
             "MovementSpeed": 1.0,
             "DurationAsBall": 2.0,
             "TotalAS": [
-              0.4,
+              0.35,
               0.5,
-              0.6,
-              0.7,
+              0.65,
               0.8,
-              0.9,
-              1.0
+              0.95,
+              1.1,
+              1.25
             ],
-            "DurationAfterBall": 4.0,
+            "DurationAfterBall": 5.0,
             "DamageToMinions": 0.65,
             "DamageRadius": 200.0,
             "linger": 0.15,
@@ -61345,35 +61232,7 @@
                 }
               ]
             }
-          },
-          "effects": [
-            [
-              85.0,
-              85.0,
-              125.0,
-              165.0,
-              205.0,
-              245.0,
-              285.0
-            ],
-            40.0,
-            [
-              10.0,
-              10.0,
-              20.0,
-              30.0,
-              40.0,
-              50.0,
-              60.0
-            ],
-            1.0,
-            2.0,
-            null,
-            4.0,
-            null,
-            null,
-            null
-          ]
+          }
         },
         "KennenPassive": {
           "values": {
@@ -61415,13 +61274,13 @@
         "KennenShurikenStorm": {
           "values": {
             "BaseDamage": [
-              0.0,
-              40.0,
-              80.0,
+              15.0,
+              50.0,
+              85.0,
               120.0,
-              160.0,
-              200.0,
-              240.0
+              155.0,
+              190.0,
+              225.0
             ],
             "APRatio": 0.25,
             "DamageAmp": 0.1,
