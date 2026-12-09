@@ -764,8 +764,15 @@
       "rarity": "稀有度",
       "stats": "屬性",
       "passive": "被動",
-      "active": "主動"
-    }
+      "active": "主動",
+      "pool": "在增幅裝置池中"
+    },
+    "hiddenTitle": "Riot 內部數值（{count}）",
+    "hiddenUnnamed": "遊戲內說明沒有這個欄位名稱",
+    "hiddenCleared": "舊格式欄位已清空",
+    "hiddenUnusedRanks": "只改到技能升不到的等級",
+    "poolYes": "是",
+    "poolNo": "否"
   },
   "common": {
     "search": "搜尋英雄...",

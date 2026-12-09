@@ -846,8 +846,15 @@
       "rarity": "Độ hiếm",
       "stats": "Chỉ số",
       "passive": "Nội tại",
-      "active": "Kích hoạt"
-    }
+      "active": "Kích hoạt",
+      "pool": "Trong nhóm Lõi Nâng Cấp"
+    },
+    "hiddenTitle": "Giá trị nội bộ của Riot ({count})",
+    "hiddenUnnamed": "Không có tên trong mô tả trong game",
+    "hiddenCleared": "Trường định dạng cũ nay để trống",
+    "hiddenUnusedRanks": "Chỉ đổi ở cấp kỹ năng không bao giờ đạt tới",
+    "poolYes": "Có",
+    "poolNo": "Không"
   },
   "common": {
     "search": "Tìm tướng...",

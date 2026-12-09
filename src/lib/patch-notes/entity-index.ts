@@ -17,6 +17,8 @@ export interface PatchEntityInfo extends LocalizedNameRecord {
   rarity?: string;
   /** Champion tier (S+..C); item catalog rows use the field for their class. */
   tier?: string | null;
+  /** An augment's Riot id (`TheBoomAndTheBass`), the key of its in-game tooltip. */
+  augmentId?: string;
 }
 
 export interface PatchEntityIndex {
@@ -31,6 +33,7 @@ type CatalogRow = LocalizedNameRecord & {
   icon?: string;
   rarity?: string;
   tier?: string | null;
+  augmentId?: string;
 };
 
 function pick(row: CatalogRow): PatchEntityInfo {
@@ -43,6 +46,7 @@ function pick(row: CatalogRow): PatchEntityInfo {
     icon: row.icon,
     rarity: row.rarity,
     tier: row.tier,
+    ...(row.augmentId ? { augmentId: row.augmentId } : {}),
   };
 }
 

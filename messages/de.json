@@ -846,8 +846,15 @@
       "rarity": "Seltenheit",
       "stats": "Werte",
       "passive": "Passiv",
-      "active": "Aktiv"
-    }
+      "active": "Aktiv",
+      "pool": "Im Augmentierungs-Pool"
+    },
+    "hiddenTitle": "Interne Riot-Werte ({count})",
+    "hiddenUnnamed": "Im Tooltip im Spiel ohne Namen",
+    "hiddenCleared": "Feld im alten Format jetzt leer",
+    "hiddenUnusedRanks": "Nur Ränge geändert, die die Fähigkeit nie erreicht",
+    "poolYes": "Ja",
+    "poolNo": "Nein"
   },
   "common": {
     "search": "Champions suchen …",

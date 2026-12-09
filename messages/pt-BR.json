@@ -846,8 +846,15 @@
       "rarity": "Raridade",
       "stats": "Atributos",
       "passive": "Passiva",
-      "active": "Ativo"
-    }
+      "active": "Ativo",
+      "pool": "No conjunto de aprimoramentos"
+    },
+    "hiddenTitle": "Valores internos da Riot ({count})",
+    "hiddenUnnamed": "Sem nome na descrição do jogo",
+    "hiddenCleared": "Campo do formato antigo agora vazio",
+    "hiddenUnusedRanks": "Só mudam níveis que a habilidade nunca alcança",
+    "poolYes": "Sim",
+    "poolNo": "Não"
   },
   "common": {
     "search": "Buscar campeões...",

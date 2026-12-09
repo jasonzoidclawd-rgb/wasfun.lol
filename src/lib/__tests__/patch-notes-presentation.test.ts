@@ -53,7 +53,7 @@ describe("patch metric values", () => {
     expect(parseMetricValue("[24.0, 22.0, 14.0]")).toEqual({ type: "numbers", values: [24, 22, 14] });
     expect(parseMetricValue("['SpellBlock', 'HealthRegen']")).toEqual({ type: "tags", values: ["SpellBlock", "HealthRegen"] });
     expect(parseMetricValue("3.0")).toEqual({ type: "number", value: 3 });
-    expect(parseMetricValue("<b>Deal</b> @Damage@ magic damage")).toEqual({ type: "text", value: "Deal magic damage" });
+    expect(parseMetricValue("<b>Deal</b> @Damage@ magic damage")).toEqual({ type: "text", value: "Deal # magic damage" });
     expect(parseMetricValue("")).toEqual({ type: "empty" });
   });
 
@@ -73,6 +73,17 @@ describe("patch metric values", () => {
     });
     expect(diffRanks([8, 8, 8], [7, 7, 7], "en")).toEqual({ before: ["8"], after: ["7"], changed: [true] });
     expect(diffRanks([1, 2], [1, 2, 3], "en")).toBeNull();
+    // Each side collapses on its own (26.23 K'Sante W cost, Syndra E cooldown).
+    expect(diffRanks([45, 50, 55, 60, 65], [45, 45, 45, 45, 45], "en")).toEqual({
+      before: ["45", "50", "55", "60", "65"],
+      after: ["45"],
+      changed: [true],
+    });
+    expect(diffRanks([15, 15, 15, 15, 15], [17, 16.5, 16, 15.5, 15], "en")).toEqual({
+      before: ["15"],
+      after: ["17", "16.5", "16", "15.5", "15"],
+      changed: [true, true, true, true, false],
+    });
     expect(diffRanks([0.3, 0.4], [0.3, 0.45], "fr")).toEqual({ before: ["0,3", "0,4"], after: ["0,3", "0,45"], changed: [false, true] });
   });
 

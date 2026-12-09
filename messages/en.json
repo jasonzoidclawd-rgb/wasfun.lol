@@ -846,8 +846,15 @@
       "rarity": "Rarity",
       "stats": "Stats",
       "passive": "Passive",
-      "active": "Active"
-    }
+      "active": "Active",
+      "pool": "In the augment pool"
+    },
+    "hiddenTitle": "Riot's internal values ({count})",
+    "hiddenUnnamed": "No name in the in-game tooltip",
+    "hiddenCleared": "Old-format field now empty",
+    "hiddenUnusedRanks": "Changed only at ranks the ability never reaches",
+    "poolYes": "Yes",
+    "poolNo": "No"
   },
   "common": {
     "search": "Search champions...",
