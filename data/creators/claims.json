@@ -6369,5 +6369,485 @@
   ],
   "patch": "26.23",
   "checked_at": "2026-12-08"
+ },
+ {
+  "id": "erdeng-binggan-6b17b7d6000000000f032eb5-renekton-mystic-punch-multi",
+  "creator": "erdeng-binggan",
+  "video_id": "6b17b7d6000000000f032eb5",
+  "url": "https://www.xiaohongshu.com/explore/6b17b7d6000000000f032eb5",
+  "t": "0:12",
+  "claim": "雷尼克頓拿幻影武器＋祕術拳擊：Q 是範圍傷害，一次掃到幾個敵人就觸發幾次祕術拳擊，所以 Q 能接近無限放。",
+  "champion": "renekton",
+  "augment": "mystic-punch",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_MysticPunch CooldownRefund 1.25; public/data/augments.json ethereal-weapon wikiDescription (abilities apply on-hit, 1 s per target)",
+    "note": "每次觸發減 1.25 秒是檔案寫的。缺口：技能帶出的攻擊特效算不算祕術拳擊的「普攻命中」（V47 同一題，單目標），以及一發 Q 打到多個英雄時是每個目標各算一次還是整發只算一次，檔案都沒寫。影片畫面沒有冷卻數字可讀，無法從影片算比例。V98"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "技能的攻擊特效不算普攻，不觸發",
+    "formula": "0",
+    "expected": 0
+   },
+   {
+    "hypothesis": "整發 Q 只觸發一次",
+    "formula": "1",
+    "expected": 1
+   },
+   {
+    "hypothesis": "Q 打到的每個英雄各觸發一次（打到 3 個時）",
+    "formula": "命中英雄數 k = 3",
+    "expected": 3
+   }
+  ],
+  "measure": "實戰或回放觀測：V98：遇到同時有幻影武器與祕術拳擊的雷尼克頓，W 在冷卻中、Q 打到 k 個英雄時，讀 W 剩餘冷卻跳掉的秒數 S：S ÷ 1.25 = 0 不算、= 1 整發一次、= k 每個目標一次",
+  "patch": "26.23",
+  "checked_at": "2026-12-09"
+ },
+ {
+  "id": "erdeng-binggan-6b17b7d6000000000f032eb5-renekton-r-q-range",
+  "creator": "erdeng-binggan",
+  "video_id": "6b17b7d6000000000f032eb5",
+  "url": "https://www.xiaohongshu.com/explore/6b17b7d6000000000f032eb5",
+  "t": "0:42",
+  "claim": "雷尼克頓先開大再打架，大招期間 Q 的範圍會變大，比較容易同時掃到多個人。",
+  "champion": "renekton",
+  "kind": "mechanic",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "python3 scripts/cdragon_formulas.py champion renekton --slot Q (RenektonCleave Range 400, UltimateRangeMod 1.2)",
+    "note": "檔案：大招期間 Q 範圍 ×1.2，400 → 480。我們的檔案和影片一致，未在遊戲內量過"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-09"
+ },
+ {
+  "id": "erdeng-binggan-6b17b7d6000000000f032eb5-renekton-build",
+  "creator": "erdeng-binggan",
+  "video_id": "6b17b7d6000000000f032eb5",
+  "url": "https://www.xiaohongshu.com/explore/6b17b7d6000000000f032eb5",
+  "t": "0:39",
+  "claim": "無限 Q 雷尼克頓的出裝：狂妄、死亡之舞、無盡飢渴、振奮盔甲、黑色切割者、史特拉克的挑戰護手。",
+  "champion": "renekton",
+  "augment": "mystic-punch",
+  "kind": "build",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-latest.json 6697 / 6333 / 2517 / 3065 / 3071 / 3053 icons (CommunityDragon icons2d)",
+    "note": "影片裝備欄沒寫名字，用 CommunityDragon 圖示在頁面上並排比對辨認（價格不清楚，只靠圖示）。出裝本身沒有對錯可驗，只記錄"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-09"
+ },
+ {
+  "id": "fytzjy-jI7uj-6Isec-wod-endless-hunger-per-upgrade",
+  "creator": "fytzjy",
+  "video_id": "jI7uj-6Isec",
+  "url": "https://www.youtube.com/watch?v=jI7uj-6Isec",
+  "t": "0:31",
+  "claim": "命定武器綁在無盡飢渴上，每次升級 +3 物攻、+2.5% 全能吸血（韌性不升級），影片那局升到 173 物攻、95% 全能吸血。",
+  "champion": null,
+  "augment": "weapon-of-destiny",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json weapon-of-destiny wikiDescription (200 gold shared equally; 33.3 per AD, 40 per 1% omnivamp; tenacity not listed); data/internal/cdragon-item-latest.json 2517 / 222517 Endless Hunger",
+    "note": "我們算的：200 金平分給物攻與全能吸血各 100 金 → 100/33.3 = 3.0 物攻、100/40 = 2.5%，和影片的標註一致。影片面板讀數（創作者影片，未驗證）：2517 底 65 物攻、5% → (173−65)/3 = 36 次、(95−5)/2.5 = 36 次，兩個屬性次數一致；若是 222517 的 60 物攻底則物攻要 37.67 次（不是整數），所以那局的無盡飢渴用的是 65 物攻版本。1:14 的黎明核心面板 150 魔攻、58% 治盾也一樣只對得上 6621（45 魔攻、16%）＝ 21 次。平分讀法沒有在遊戲內量過"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-09"
+ },
+ {
+  "id": "fytzjy-jI7uj-6Isec-wod-heartsteel-3000",
+  "creator": "fytzjy",
+  "video_id": "jI7uj-6Isec",
+  "url": "https://www.youtube.com/watch?v=jI7uj-6Isec",
+  "t": "1:04",
+  "claim": "命定武器綁在雄心之鋼上全部加生命，後期能多出約 3000 生命。",
+  "champion": null,
+  "augment": "weapon-of-destiny",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json weapon-of-destiny wikiDescription (2.6 gold per 1 health; base health regen not in the upgradeable list); data/internal/cdragon-item-latest.json 3084 Heartsteel (900 Health, 100% Base Health Regen)",
+    "note": "我們算的：基礎回血不在可升級清單，200 金全給生命 → 200/2.6 = 76.9 生命一次；3000 生命要 3000/76.9 ≈ 39 次參與擊殺。方向和影片一致，「後期」要 39 次是我們的換算；未在遊戲內量過"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-09"
+ },
+ {
+  "id": "fytzjy-jI7uj-6Isec-wod-hunger-winrate",
+  "creator": "fytzjy",
+  "video_id": "jI7uj-6Isec",
+  "url": "https://www.youtube.com/watch?v=jI7uj-6Isec",
+  "t": "0:33",
+  "claim": "命定武器第一件出無盡飢渴，勝率比以前出赤炎（穿甲）高 9 個百分點。",
+  "champion": null,
+  "augment": "weapon-of-destiny",
+  "kind": "winrate",
+  "status": "dropped",
+  "evidence": [],
+  "patch": "26.23",
+  "checked_at": "2026-12-09"
+ },
+ {
+  "id": "fytzjy-7Un5wbjjuPs-jhin-big-shot",
+  "creator": "fytzjy",
+  "video_id": "7Un5wbjjuPs",
+  "url": "https://www.youtube.com/watch?v=7Un5wbjjuPs",
+  "t": "0:05",
+  "claim": "燼拿狂暴一擊吃不到攻速轉暴傷：燼的被動已經把額外攻速轉成物攻，狂暴一擊沒有攻速可轉。",
+  "champion": "jhin",
+  "augment": "big-shot",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json BigShot ConversionCritNum 0.0067 (tooltip: a share of your Attack Speed); public/data/augments.json big-shot wikiDescription (75% of total attack speed); python3 scripts/cdragon_formulas.py champion jhin --slot P (BaseAttackSpeed 0.625)",
+    "note": "缺口：wiki 寫轉「總攻速」的 75%，Riot 說明只寫「你的攻速」；燼的面板攻速固定 0.625，算不算可轉的攻速檔案沒寫。V99"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "只轉額外攻速，燼沒有可轉的",
+    "formula": "0",
+    "expected": 0
+   },
+   {
+    "hypothesis": "轉面板總攻速 0.625 的 75%",
+    "formula": "62.5 × 0.75 × 0.67",
+    "expected": 31.4
+   }
+  ],
+  "measure": "實戰或回放觀測：V99：遇到拿狂暴一擊的燼，讀增幅說明「攻速轉暴擊傷害」那行目前轉出的暴傷：0 = 燼的攻速不算、約 31 = 用 0.625 總攻速算",
+  "patch": "26.23",
+  "checked_at": "2026-12-09"
+ },
+ {
+  "id": "fytzjy-7Un5wbjjuPs-katarina-tickle-monster",
+  "creator": "fytzjy",
+  "video_id": "7Un5wbjjuPs",
+  "url": "https://www.youtube.com/watch?v=7Un5wbjjuPs",
+  "t": "0:15",
+  "claim": "卡特蓮娜拿搔癢怪獸會把額外物攻全轉成攻速，大絕吃額外物攻的物理傷害就沒了，等於大絕 0 傷害。",
+  "champion": "katarina",
+  "augment": "tickle-monster",
+  "kind": "number",
+  "status": "partly",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "python3 scripts/cdragon_formulas.py champion katarina --slot R (DamageCalc = DamagePerTick 25/37.5/50 + 0.19 AP magic; ADDamageCalc = 0.16 × bonus AD × (1 + 3.125 × bonus AS) physical; 6 ticks/s × 2.5 s); public/data/augments.json tickle-monster wikiDescription",
+    "note": "物理那一半靠額外物攻，額外物攻全轉走後是 0，這部分對。但大絕還有一半是魔法傷害：每刀 25/37.5/50 + 19% 魔攻，15 刀合計 375/562.5/750 + 285% 魔攻，不吃物攻，所以不是 0 傷害。另外大絕每刀帶 20-30% 攻擊特效（OnHitRatio），搔癢怪獸的普攻魔傷會不會跟著打也沒寫"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-09"
+ },
+ {
+  "id": "fytzjy-7Un5wbjjuPs-fiddlesticks-cant-touch-this",
+  "creator": "fytzjy",
+  "video_id": "7Un5wbjjuPs",
+  "url": "https://www.youtube.com/watch?v=7Un5wbjjuPs",
+  "t": "1:06",
+  "claim": "費德提克拿無法掌握幾乎沒用：無敵從大絕引導開始算，引導結束時無敵時間剛好用完。",
+  "champion": "fiddlesticks",
+  "augment": "cant-touch-this",
+  "kind": "number",
+  "status": "partly",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_CantTouchThis InvulnDuration 2.0; python3 scripts/cdragon_formulas.py champion fiddlesticks --slot R (ChannelTime 1.5)",
+    "note": "若無敵從施放算起：2 − 1.5 = 落地後還剩 0.5 秒無敵，不是「剛好用完」。方向對（大半耗在引導中），數字差 0.5 秒；無敵是不是在引導開始時就給，檔案沒寫"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-09"
+ },
+ {
+  "id": "fytzjy-7Un5wbjjuPs-garen-deft-spins",
+  "creator": "fytzjy",
+  "video_id": "7Un5wbjjuPs",
+  "url": "https://www.youtube.com/watch?v=7Un5wbjjuPs",
+  "t": "1:14",
+  "claim": "蓋倫 E 的轉圈數會隨額外攻速增加，但手腳麻利（+60% 攻速）和鍛體給的攻速不會加圈數，只有裝備的攻速才算。",
+  "champion": "garen",
+  "augment": "deft",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "python3 scripts/cdragon_formulas.py champion garen --slot E (NumTicks 7, ASPerTick 0.25); data/internal/cdragon-augment-latest.json ARAM_Deft AttackSpeed 0.6",
+    "note": "檔案：每 25% 額外攻速多 1 圈。缺口：增幅給的攻速算不算，檔案沒寫。V100"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "增幅攻速也算",
+    "formula": "7 + floor(0.60 / 0.25)",
+    "expected": 9
+   },
+   {
+    "hypothesis": "增幅攻速不算",
+    "formula": "7",
+    "expected": 7
+   }
+  ],
+  "measure": "實戰或回放觀測：V100：遇到拿手腳麻利、沒有攻速裝備的蓋倫，數一次 E 的傷害跳字次數（或轉圈數）：9 = 增幅攻速算、7 = 不算",
+  "patch": "26.23",
+  "checked_at": "2026-12-09"
+ },
+ {
+  "id": "fytzjy-7Un5wbjjuPs-mf-jeweled-gauntlet",
+  "creator": "fytzjy",
+  "video_id": "7Un5wbjjuPs",
+  "url": "https://www.youtube.com/watch?v=7Un5wbjjuPs",
+  "t": "1:26",
+  "claim": "好運姐拿寶石手套，大絕不會多出暴擊傷害，因為她的大絕本來就能暴擊；剎雅、燼的大絕同理。",
+  "champion": "missfortune",
+  "augment": "jeweled-gauntlet",
+  "kind": "interaction",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json jeweled-gauntlet wikiDescription (has no effect on abilities that can already critically strike)",
+    "note": "wiki 寫寶石手套對本來就能暴擊的技能沒有作用，和影片一致；未在遊戲內量過"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-09"
+ },
+ {
+  "id": "fytzjy-7Un5wbjjuPs-purist-one-hit-wonder-order",
+  "creator": "fytzjy",
+  "video_id": "7Un5wbjjuPs",
+  "url": "https://www.youtube.com/watch?v=7Un5wbjjuPs",
+  "t": "1:59",
+  "claim": "先拿一片歌手、再拿純粹 - 法師時，純粹轉出來的技能急速不會變成一片歌手的增傷；反過來先拿純粹再拿一片歌手就正常。",
+  "champion": null,
+  "augment": "one-hit-wonder",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_Purist_Caster Haste_Per_AS 0.65; public/data/augments.json one-hit-wonder wikiDescription (7.5% per 10 ability haste)",
+    "note": "缺口：拿增幅的先後順序會不會改變一片歌手讀到的急速，檔案沒寫（影片說是 bug）。V101"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "順序不影響，一片歌手讀全部急速",
+    "formula": "增傷 ÷ (0.75% × 面板急速)",
+    "expected": 1.0
+   },
+   {
+    "hypothesis": "後拿的純粹急速不算（例：面板 100 急速、其中 50 來自純粹）",
+    "formula": "(100 − 50) ÷ 100",
+    "expected": 0.5
+   }
+  ],
+  "measure": "實戰或回放觀測：V101：遇到先拿一片歌手、後拿純粹 - 法師的玩家，讀一片歌手說明的目前增傷 ÷（0.75% × 面板技能急速）：1.0 = 正常、小於 1 = 純粹的急速沒算，差的比例 = 純粹給的急速 ÷ 面板急速",
+  "patch": "26.23",
+  "checked_at": "2026-12-09"
+ },
+ {
+  "id": "fytzjy-7Un5wbjjuPs-fiora-triggered-inferno",
+  "creator": "fytzjy",
+  "video_id": "7Un5wbjjuPs",
+  "url": "https://www.youtube.com/watch?v=7Un5wbjjuPs",
+  "t": "2:09",
+  "claim": "菲歐拉拿扳機煉獄幾乎疊不起來，因為她的 Q、E 都算普攻，而扳機煉獄要「和上一下不同」的攻擊或技能才給層數。",
+  "champion": "fiora",
+  "augment": "triggered-inferno",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_InfernoTriggered tooltip (Attacks or Abilities different from the previous one grant Style); public/data/augments.json triggered-inferno wikiDescription (a champion unique from the previous damaging hit)",
+    "note": "兩個來源寫法不同：Riot 說明寫「和上一下不同的攻擊或技能」，wiki 寫「和上一下不同的英雄」（缺口）。菲歐拉 Q 是技能但帶攻擊特效，算不算「不同」也沒寫。V102"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "Q 算技能，普攻/Q 交替每下都給 1 層",
+    "formula": "普攻、Q 交替 7 下",
+    "expected": 7
+   },
+   {
+    "hypothesis": "Q 和普攻算同一種，交替也不給層",
+    "formula": "只有第一下",
+    "expected": 1
+   }
+  ],
+  "measure": "實戰或回放觀測：V102：遇到拿扳機煉獄的菲歐拉，只打同一個英雄、普攻和 Q 交替 7 下時，讀風格等級（F→S 共 7 階）：7 = Q 算不同、1 = 不算；同時看打不同英雄會不會給層，可分出 Riot 說明和 wiki 哪個對",
+  "patch": "26.23",
+  "checked_at": "2026-12-09"
+ },
+ {
+  "id": "fytzjy-7Un5wbjjuPs-azir-minionmancer",
+  "creator": "fytzjy",
+  "video_id": "7Un5wbjjuPs",
+  "url": "https://www.youtube.com/watch?v=7Un5wbjjuPs",
+  "t": "2:24",
+  "claim": "阿祈爾拿士兵術師只會讓沙兵變大，沙兵傷害不會增加；拿射程強化改造也只加阿祈爾自己的射程，不加沙兵的。",
+  "champion": "azir",
+  "augment": "minionmancer",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_Minionmancer MinionDamageIncrease 0.4, MinionSizeIncrease 0.4, MinionHealthIncrease 0.4",
+    "note": "Riot 說明寫召喚物傷害、生命、體型各 +40%；沙兵的攻擊是阿祈爾 W 的傷害，算不算「召喚物傷害」檔案沒寫（缺口）。射程那一半沒有另開測試。V103"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "沙兵傷害也 +40%",
+    "formula": "實際沙兵傷害 ÷ W 公式傷害",
+    "expected": 1.4
+   },
+   {
+    "hypothesis": "只變大，傷害不變",
+    "formula": "實際沙兵傷害 ÷ W 公式傷害",
+    "expected": 1.0
+   }
+  ],
+  "measure": "實戰或回放觀測：V103：遇到拿士兵術師的阿祈爾，讀沙兵打英雄的跳字 ÷ 用當下 W 等級與魔攻算出的沙兵傷害（扣魔抗後）：1.4 = 傷害有加、1.0 = 只加體型",
+  "patch": "26.23",
+  "checked_at": "2026-12-09"
+ },
+ {
+  "id": "fytzjy-7Un5wbjjuPs-fey-magic-udyr-ekko",
+  "creator": "fytzjy",
+  "video_id": "7Un5wbjjuPs",
+  "url": "https://www.youtube.com/watch?v=7Un5wbjjuPs",
+  "t": "0:35",
+  "claim": "烏迪爾、艾克拿妖精魔法，大絕打到人都不會變羊；影片說這個 bug 從 26.22 起一直沒修。",
+  "champion": "udyr",
+  "augment": "fey-magic",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_FeyMagic PolyDuration 2.0, PolyCooldown 15",
+    "note": "Riot 說明只寫大絕造成傷害時變羊 2 秒；烏迪爾的大絕是姿態、艾克大絕是回溯，算不算「大絕傷害」檔案沒寫，bug 也查不到 Riot 公告（缺口）。V104"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "會變羊",
+    "formula": "大絕命中後被變羊的英雄數（打到 1 個時）",
+    "expected": 1
+   },
+   {
+    "hypothesis": "不會變羊（bug）",
+    "formula": "0",
+    "expected": 0
+   }
+  ],
+  "measure": "實戰或回放觀測：V104：遇到拿妖精魔法的烏迪爾或艾克，大絕打到一個 15 秒內沒被變過的敵方英雄時，數變羊的人數：1 = 正常、0 = bug 還在",
+  "patch": "26.23",
+  "checked_at": "2026-12-09"
+ },
+ {
+  "id": "fytzjy-7Un5wbjjuPs-darius-blade-waltz",
+  "creator": "fytzjy",
+  "video_id": "7Un5wbjjuPs",
+  "url": "https://www.youtube.com/watch?v=7Un5wbjjuPs",
+  "t": "1:37",
+  "claim": "達瑞斯拿劍舞之心，劍舞打 8 下但不會疊出血層數。",
+  "champion": "darius",
+  "augment": "blade-waltz",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json blade-waltz wikiDescription (each blink deals physical damage and applies on-hit at 50%)",
+    "note": "wiki 寫劍舞每下帶 50% 攻擊特效；達瑞斯被動是普攻和技能命中疊血，劍舞算不算檔案沒寫（缺口）。V105"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "每下劍舞都疊血（上限 5 層）",
+    "formula": "min(5, 打到主目標的次數)",
+    "expected": 5
+   },
+   {
+    "hypothesis": "劍舞不疊血",
+    "formula": "0",
+    "expected": 0
+   }
+  ],
+  "measure": "實戰或回放觀測：V105：遇到拿劍舞之心的達瑞斯，劍舞前目標身上 0 層、只打一個敵人時，讀劍舞結束時目標身上的出血層數：5 = 會疊、0 = 不疊",
+  "patch": "26.23",
+  "checked_at": "2026-12-09"
+ },
+ {
+  "id": "xianyanbao-tE5KH_XxZug-titans-resolve-numbers",
+  "creator": "xianyanbao",
+  "video_id": "tE5KH_XxZug",
+  "url": "https://www.youtube.com/watch?v=tE5KH_XxZug",
+  "t": "0:21",
+  "claim": "泰坦的決意：造成或承受英雄傷害各給 1 層、持續 6 秒；每 7 層給 25-75 適性之力、5-10 雙抗、10% 體型、8% 韌性。",
+  "champion": "yasuo",
+  "augment": "titans-resolve",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_ImTheJuggernaut Calc_AF 25→75, Calc_Defenses 5→10, Calc_Size 0.1, Calc_Tenacity 0.08, Stacks_Max 7, Stack_Duration 6",
+    "note": "26.23 檔案和影片數字一致。檔案另有 MaxLevel 2 和說明沒寫的 Calc_MS 0.08（8% 移速？），意思不明（缺口）；26.24 PBE 每段 7→8 層見舊列 ningjing-kitty-GcJRclmfNO0-titans-resolve-8-stacks。未在遊戲內量過"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-09"
+ },
+ {
+  "id": "pobe-Ako1Y7KuliY-ezreal-multishot-r",
+  "creator": "pobe",
+  "video_id": "Ako1Y7KuliY",
+  "url": "https://www.youtube.com/watch?v=Ako1Y7KuliY",
+  "t": "0:00",
+  "claim": "伊澤瑞爾多重射擊綁大絕、再配寶石手套：任務每完成一階大絕多一發、改成扇形射出，每發都能暴擊（標題與卡面字幕）。",
+  "champion": "ezreal",
+  "augment": "multishot",
+  "kind": "interaction",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json multishot / jeweled-gauntlet wikiDescription; data/internal/cdragon-augment-latest.json ARAM_Multishot DamageDeductionRatio 0.3, ARAM_JeweledGauntlet CritChance 0.25 + 0.00045 per AP",
+    "note": "wiki：每階多一發、扇形，同一目標第二發起只有 30%；寶石手套讓技能能暴擊。影片卡面的寶石手套寫 50% 暴擊率，檔案是 25% + 每 100 魔攻 4.5%（要約 555 魔攻才到 50%），卡面數字從哪來不明（缺口）。韓文由我們讀，無母語校對；置頂留言沒讀（缺口）"
+   }
+  ],
+  "patch": "26.23",
+  "checked_at": "2026-12-09"
  }
 ]
