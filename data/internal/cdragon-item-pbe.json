@@ -3,9 +3,9 @@
   "entity_type": "item",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "16.24.8447084+branch.releases-16-24.content.release",
-  "source_patch_label": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
-  "observed_at": "2026-12-08T07:36:46.500914Z",
+  "source_version": "17.1.8460050+branch.main.content.beta",
+  "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+  "observed_at": "2026-12-09T13:31:25.154268Z",
   "source_url": "",
   "entities": [
     {
@@ -341,7 +341,7 @@
           "Lane"
         ],
         "cost": 450,
-        "description": "<mainText><stats><attention> 110</attention> Health</stats><br><br><passive>Enduring Focus</passive><br>Restore <healing>4 Health</healing> every 5 seconds. <br>After taking damage from a champion, restore <healing>Health</healing> over 8 seconds.<br><br><passive>Helping Hand</passive><br>Attacks deal <physicalDamage>5 bonus physical damage</physicalDamage> to minions.</mainText>"
+        "description": "<mainText><stats><attention> 90</attention> Health</stats><br><br><passive>Enduring Focus</passive><br>Restore <healing>4 Health</healing> every 5 seconds. <br>After taking damage from a champion, restore <healing>Health</healing> over 6 seconds.<br><br><passive>Helping Hand</passive><br>Attacks deal <physicalDamage>5 bonus physical damage</physicalDamage> to minions.</mainText>"
       },
       "id": "1054",
       "names": {
@@ -755,7 +755,7 @@
           "Lane"
         ],
         "cost": 0,
-        "description": "<mainText><stats></stats><br><br>Upgrade your <font color = '#DBA12C'>Jungle Pet</font> to complete your quest. Earn points by killing jungle monsters.<br><br><font color = '#00FF00'>Rewards</font><br>• Upgraded jungle pet and Smite<br>• Increased gold and XP from large monsters<br>• Bonus movement speed in the jungle</mainText>"
+        "description": "<mainText><stats></stats><br><br>Upgrade your <font color = '#DBA12C'>Jungle Pet</font> to complete your quest. Earn points by killing jungle monsters.<br><br><font color = '#00FF00'>Rewards</font><br>• Upgraded jungle pet and Smite<br>• Increased gold and XP from large monsters</mainText>"
       },
       "id": "1204",
       "names": {
@@ -800,7 +800,7 @@
           "Lane"
         ],
         "cost": 0,
-        "description": "<mainText><stats></stats><br><br><font color = '#00FF00'>Rewards</font><br>• +300 immediately and Boots move to a 7th slot, freeing up your inventory for 6 items<br>• +2 from Minion kills<br>• +40 from Champion takedowns</mainText>"
+        "description": "<mainText><stats></stats><br><br><font color = '#00FF00'>Rewards</font><br>• +300 immediately and Boots move to a 7th slot, freeing up your inventory for 6 items<br>• +1 from Minion kills, increased to +3 for Siege Minions<br>• +40 from Champion takedowns</mainText>"
       },
       "id": "1207",
       "names": {
@@ -830,7 +830,7 @@
           "Lane"
         ],
         "cost": 0,
-        "description": "<mainText><stats></stats><br><br><font color = '#00FF00'>Rewards</font><br>• Upgraded Smite and evolve jungle pet to <font color = '#0B6623'>Mosstomper</font><br>• Increased gold and XP from large monsters<br>• Bonus movement speed in the jungle</mainText>"
+        "description": "<mainText><stats></stats><br><br><font color = '#00FF00'>Rewards</font><br>• Upgraded Smite and evolve jungle pet to <font color = '#0B6623'>Mosstomper</font><br>• Increased gold and XP from large monsters</mainText>"
       },
       "id": "1209",
       "names": {
@@ -1397,6 +1397,22 @@
     {
       "fields": {
         "active_effects": true,
+        "categories": [
+          "ManaRegen",
+          "Consumable"
+        ],
+        "cost": 25,
+        "description": "<mainText><stats></stats><br><br> <active>Active</active><br>Restores <scaleMana>80 Mana</scaleMana> over 15 seconds. </mainText>"
+      },
+      "id": "2004",
+      "names": {
+        "en": "Mana Potion"
+      },
+      "slug": "mana-potion"
+    },
+    {
+      "fields": {
+        "active_effects": true,
         "categories": [],
         "cost": 60,
         "description": "GeneratedTip_Item_2007_ExternalDescription"
@@ -1540,6 +1556,40 @@
     },
     {
       "fields": {
+        "active_effects": true,
+        "categories": [
+          "Damage",
+          "SpellDamage",
+          "Consumable"
+        ],
+        "cost": 80,
+        "description": "<mainText><stats></stats><br><br> <active>Consume</active><br>Grants 8 to 25 Adaptive Force for 45 seconds. </mainText>"
+      },
+      "id": "2037",
+      "names": {
+        "en": "Pilfered Elixir of Force"
+      },
+      "slug": "pilfered-elixir-of-force"
+    },
+    {
+      "fields": {
+        "active_effects": true,
+        "categories": [
+          "Consumable",
+          "Vision",
+          "Lane"
+        ],
+        "cost": 50,
+        "description": "<mainText><stats></stats><br><br> <active>Consume</active><br>Grants <keywordStealth>True Sight</keywordStealth> for 15 to 40 seconds. </mainText>"
+      },
+      "id": "2047",
+      "names": {
+        "en": "Looted Oracle's Extract"
+      },
+      "slug": "looted-oracle-s-extract"
+    },
+    {
+      "fields": {
         "active_effects": false,
         "categories": [
           "SpellDamage",
@@ -1633,14 +1683,100 @@
           "Stealth",
           "Vision"
         ],
-        "cost": 40,
-        "description": "<mainText><stats></stats><br><br> <active>Active - Consume:</active> Places a Stealth Ward on the ground that lasts 60 seconds, is <keywordStealth>Invisible</keywordStealth> to enemies but grants your team vision of the surrounding area. </mainText>"
+        "cost": 50,
+        "description": "<mainText><stats></stats><br><br> <active>Consume</active><br>Places a Stealth Ward on the ground that lasts 60 to 120 seconds, is <keywordStealth>Invisible</keywordStealth> to enemies but grants your team vision of the surrounding area. </mainText>"
       },
       "id": "2056",
       "names": {
-        "en": "Stealth Ward"
+        "en": "Pilfered Stealth Ward"
       },
-      "slug": "stealth-ward"
+      "slug": "pilfered-stealth-ward"
+    },
+    {
+      "fields": {
+        "active_effects": true,
+        "categories": [
+          "Consumable",
+          "Vision",
+          "Lane"
+        ],
+        "cost": 50,
+        "description": "<mainText><stats></stats><br><br> <active>Consume</active><br>Places a Farsight Ward on the ground that lasts indefinitely, granting your team vision of the surrounding area. </mainText>"
+      },
+      "id": "2057",
+      "names": {
+        "en": "Peering Farsight Ward"
+      },
+      "slug": "peering-farsight-ward"
+    },
+    {
+      "fields": {
+        "active_effects": true,
+        "categories": [
+          "Health",
+          "Consumable",
+          "NonbootsMovement",
+          "Tenacity"
+        ],
+        "cost": 80,
+        "description": "<mainText><stats></stats><br><br> <active>Consume</active><br>Grants <scaleHealth>150 Health</scaleHealth>, 25% Tenacity and increased size for 45 to 90s. While active, you leave a path behind that boosts allied champions' <speed>Move Speed by 15%</speed>.</mainText>"
+      },
+      "id": "2058",
+      "names": {
+        "en": "Travel Size Elixir of Iron"
+      },
+      "slug": "travel-size-elixir-of-iron"
+    },
+    {
+      "fields": {
+        "active_effects": true,
+        "categories": [
+          "SpellDamage",
+          "ManaRegen",
+          "Consumable"
+        ],
+        "cost": 80,
+        "description": "<mainText><stats></stats><br><br> <active>Consume</active><br>Grants <scaleAP>25 Ability Power</scaleAP> and <scaleMana>7.5 Mana Regen per 5s</scaleMana> for 45 to 90s. While active, damaging a champion or turret deals <trueDamage>15 bonus true damage</trueDamage> ( 5s against champions).</mainText>"
+      },
+      "id": "2059",
+      "names": {
+        "en": "Travel Size Elixir of Sorcery"
+      },
+      "slug": "travel-size-elixir-of-sorcery"
+    },
+    {
+      "fields": {
+        "active_effects": true,
+        "categories": [
+          "Damage",
+          "LifeSteal",
+          "Consumable",
+          "SpellVamp"
+        ],
+        "cost": 80,
+        "description": "<mainText><stats></stats><br><br> <active>Consume</active><br>Grants <scaleAD>15 Attack Damage</scaleAD> and <lifeSteal>10% Physical Vamp</lifeSteal> against champions for 45 to 90s.</mainText>"
+      },
+      "id": "2060",
+      "names": {
+        "en": "Travel Size Elixir of Wrath"
+      },
+      "slug": "travel-size-elixir-of-wrath"
+    },
+    {
+      "fields": {
+        "active_effects": true,
+        "categories": [
+          "HealthRegen",
+          "Consumable"
+        ],
+        "cost": 35,
+        "description": "<mainText><stats></stats><br><br> <active>Active</active><br>Restores <healing>40 Health</healing> over 4 seconds. </mainText>"
+      },
+      "id": "2061",
+      "names": {
+        "en": "Pilfered Health Potion"
+      },
+      "slug": "pilfered-health-potion"
     },
     {
       "fields": {
@@ -1689,7 +1825,7 @@
           "SpellDamage"
         ],
         "cost": 500,
-        "description": "<mainText><stats></stats><br><br> <active>Consume</active><br>Grants <scaleAP>50 Ability Power</scaleAP> and <scaleMana>15% Mana Regen</scaleMana> for 3 minutes. While active, damaging a champion or turret deals <trueDamage>25 bonus true damage</trueDamage> ( 5s against champions).</mainText>"
+        "description": "<mainText><stats></stats><br><br> <active>Consume</active><br>Grants <scaleAP>50 Ability Power</scaleAP> and <scaleMana>15 Mana Regen per 5s</scaleMana> for 3 minutes. While active, damaging a champion or turret deals <trueDamage>25 bonus true damage</trueDamage> ( 5s against champions).</mainText>"
       },
       "id": "2139",
       "names": {
@@ -2634,7 +2770,7 @@
           "Boots"
         ],
         "cost": 500,
-        "description": "<mainText><stats><attention> 45</attention> Move Speed<br><attention> 4%</attention> Omnivamp</stats><br><br><passive>Slay</passive><br>Gain 0.6% Omnivamp on Champion takedown, stacking up to 10 times.</mainText>"
+        "description": "<mainText><stats><attention> 45</attention> Move Speed<br><attention> 4%</attention> Omnivamp</stats><br><br><passive>Slay</passive><br>Gain  Omnivamp on Champion takedown, up to +6%.</mainText>"
       },
       "id": "223008",
       "names": {
@@ -3174,7 +3310,7 @@
           "Tenacity"
         ],
         "cost": 2500,
-        "description": "<mainText><stats><attention> 50%</attention> Attack Speed<br><attention> 45</attention> Magic Resist<br><attention> 20%</attention> Tenacity</stats><br><br><br><li><passive>Fray:</passive> Attacks apply magic damage On-Hit and grant Move Speed.</mainText>"
+        "description": "<mainText><stats><attention> 35%</attention> Attack Speed<br><attention> 50</attention> Magic Resist<br><attention> 0%</attention> Tenacity</stats><br><br><passive>Pact of Mania</passive><br> <OnHit>On-Hit</OnHit> deal <magicDamage>magic damage</magicDamage> and grant <speed>bonus Move Speed</speed> based on<scaleHealth> your missing Health</scaleHealth>.</mainText>"
       },
       "id": "223091",
       "names": {
@@ -3272,9 +3408,8 @@
         "active_effects": true,
         "categories": [
           "Health",
-          "ManaRegen",
-          "CooldownReduction",
-          "AbilityHaste"
+          "HealthRegen",
+          "ManaRegen"
         ],
         "cost": 2500,
         "description": "<mainText><stats><attention> 30</attention> Ability Power<br><attention> 15</attention> Ability Haste<br><attention> 100%</attention> Base Mana Regen<br><attention> 10%</attention> Heal and Shield Power</stats><br><br><br><br> <active>ACTIVE</active>  (0s)<br><active>Intervention</active><br>Target an area within. After 2.5 seconds, call down a beam of light to restore Health to allies and damage enemy champions.</mainText>"
@@ -3838,7 +3973,7 @@
           "AbilityHaste"
         ],
         "cost": 2500,
-        "description": "<mainText><stats><attention> 400</attention> Health<br><attention> 100%</attention> Base Mana Regen<br><attention> 12%</attention> Heal and Shield Power</stats><br><br> <active>ACTIVE</active>  (0s)<br><active>Purify</active><br>Restore Health and Remove all crowd control debuffs (except <status>Knockups</status> and <status>Suppression</status>) from an ally champion.</mainText>"
+        "description": "<mainText><stats><attention> 400</attention> Health<br><attention> 15</attention> Ability Haste<br><attention> 100%</attention> Base Mana Regen<br><attention> 12%</attention> Heal and Shield Power</stats><br><br> <active>ACTIVE</active>  (0s)<br><active>Purify</active><br>Restore Health and Remove all crowd control debuffs (except <status>Knockups</status> and <status>Suppression</status>) from an ally champion.</mainText>"
       },
       "id": "223222",
       "names": {
@@ -3857,7 +3992,7 @@
           "ArmorPenetration"
         ],
         "cost": 2500,
-        "description": "<mainText><stats><attention> 30</attention> Attack Damage<br><attention> 40%</attention> Attack Speed</stats><br><br><passive>Shadow</passive><br>Attacks deal <magicDamage> bonus magic damage</magicDamage>  <OnHit>On-Hit</OnHit>.<br><br><passive>Juxtaposition</passive><br>Alternate between <keywordMajor>Light</keywordMajor> and <keywordMajor>Dark</keywordMajor> Attacks against champions: <li><keywordMajor>Light</keywordMajor> Attacks grant <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR> for 5s. <li><keywordMajor>Dark</keywordMajor> Attacks grant 8% <scaleArmor>Armor Penetration</scaleArmor> and <scaleMR>Magic Penetration</scaleMR> for 5s. </mainText>"
+        "description": "<mainText><stats><attention> 30</attention> Attack Damage<br><attention> 40%</attention> Attack Speed</stats><br><br><passive>Juxtaposition</passive><br>Alternate between <keywordMajor>Light</keywordMajor> and <keywordMajor>Dark</keywordMajor> Attacks: <li><keywordMajor>Light</keywordMajor> Attacks deal <physicalDamage> Physical Damage</physicalDamage>   <OnHit>On-Hit</OnHit> and grant <scaleArmor>Armor Penetration</scaleArmor> per hit.<li><keywordMajor>Dark</keywordMajor> Attacks deal <magicDamage> Magic Damage</magicDamage>  <OnHit>On-Hit</OnHit> and grant <scaleMR>Magic Penetration</scaleMR> per hit.</mainText>"
       },
       "id": "223302",
       "names": {
@@ -4995,6 +5130,21 @@
     {
       "fields": {
         "active_effects": true,
+        "categories": [
+          "Consumable"
+        ],
+        "cost": 55,
+        "description": "<mainText><stats></stats><br><br> <active>Consume</active><br>Grants between 30 to 100 gold.</mainText>"
+      },
+      "id": "2319",
+      "names": {
+        "en": "Sly Sack of Gold"
+      },
+      "slug": "sly-sack-of-gold"
+    },
+    {
+      "fields": {
+        "active_effects": true,
         "categories": [],
         "cost": 0,
         "description": "<mainText><stats></stats><br><br> <active>Active - Consume:</active> Kill target lane minion.  (0s)</mainText>"
@@ -5424,7 +5574,7 @@
           "Boots"
         ],
         "cost": 1100,
-        "description": "<mainText><stats><attention> 45</attention> Move Speed<br><attention> 4%</attention> Omnivamp</stats><br><br><passive>Slay</passive><br>Gain 0.6% Omnivamp on Champion takedown, stacking up to 10 times.</mainText>"
+        "description": "<mainText><stats><attention> 45</attention> Move Speed<br><attention> 4%</attention> Omnivamp</stats><br><br><passive>Slay</passive><br>Gain  Omnivamp on Champion takedown, up to +6%.</mainText>"
       },
       "id": "3008",
       "names": {
@@ -6196,13 +6346,13 @@
       "fields": {
         "active_effects": false,
         "categories": [
+          "Health",
           "SpellBlock",
           "AttackSpeed",
-          "OnHit",
-          "Tenacity"
+          "OnHit"
         ],
-        "cost": 2800,
-        "description": "<mainText><stats><attention> 50%</attention> Attack Speed<br><attention> 45</attention> Magic Resist<br><attention> 20%</attention> Tenacity</stats><br><br><passive>Fray</passive><br>Attacks deal <magicDamage>bonus magic damage</magicDamage>  <OnHit>On-Hit</OnHit>.</mainText>"
+        "cost": 3000,
+        "description": "<mainText><stats><attention> 35%</attention> Attack Speed<br><attention> 50</attention> Magic Resist<br><attention> 200</attention> Health</stats><br><br><passive>Pact of Mania</passive><br> <OnHit>On-Hit</OnHit> deal <magicDamage>magic damage</magicDamage> and grant <speed>bonus Move Speed</speed> based on<scaleHealth> your missing Health</scaleHealth>.</mainText>"
       },
       "id": "3091",
       "names": {
@@ -6244,6 +6394,71 @@
         "en": "Stormrazor"
       },
       "slug": "stormrazor"
+    },
+    {
+      "fields": {
+        "active_effects": false,
+        "categories": [
+          "HealthRegen",
+          "ManaRegen",
+          "GoldPer"
+        ],
+        "cost": 700,
+        "description": "<mainText><stats><attention> 100%</attention> Base Health Regen<br><attention> 50%</attention> Base Mana Regen<br><attention> 4</attention> Gold Per 10 Seconds</stats><br><br></mainText>"
+      },
+      "id": "3096",
+      "names": {
+        "en": "Philosopher's Stone"
+      },
+      "slug": "philosopher-s-stone"
+    },
+    {
+      "fields": {
+        "active_effects": false,
+        "categories": [
+          "Health",
+          "GoldPer"
+        ],
+        "cost": 700,
+        "description": "<mainText><stats><attention> 200</attention> Health<br><attention> 4</attention> Gold Per 10 Seconds</stats><br><br></mainText>"
+      },
+      "id": "3097",
+      "names": {
+        "en": "Heart Of Gold"
+      },
+      "slug": "heart-of-gold"
+    },
+    {
+      "fields": {
+        "active_effects": false,
+        "categories": [
+          "SpellDamage",
+          "GoldPer"
+        ],
+        "cost": 700,
+        "description": "<mainText><stats><attention> 30</attention> Ability Power<br><attention> 4</attention> Gold Per 10 Seconds</stats><br><br></mainText>"
+      },
+      "id": "3098",
+      "names": {
+        "en": "Kage's Lucky Pick"
+      },
+      "slug": "kage-s-lucky-pick"
+    },
+    {
+      "fields": {
+        "active_effects": false,
+        "categories": [
+          "Damage",
+          "GoldPer"
+        ],
+        "cost": 700,
+        "description": "<mainText><stats><attention> 15</attention> Attack Damage<br><attention> 4</attention> Gold Per 10 Seconds</stats><br><br></mainText>"
+      },
+      "id": "3099",
+      "names": {
+        "en": "Avarice Blade"
+      },
+      "slug": "avarice-blade"
     },
     {
       "fields": {
@@ -6301,10 +6516,9 @@
       "fields": {
         "active_effects": true,
         "categories": [
-          "SpellDamage",
-          "ManaRegen",
-          "CooldownReduction",
-          "AbilityHaste"
+          "Health",
+          "HealthRegen",
+          "ManaRegen"
         ],
         "cost": 2300,
         "description": "<mainText><stats><attention> 30</attention> Ability Power<br><attention> 15</attention> Ability Haste<br><attention> 100%</attention> Base Mana Regen<br><attention> 10%</attention> Heal and Shield Power</stats><br><br> <active>Intervention</active><br>Restore <healing>150 - 350 Health</healing> to allied units and deal <trueDamage>10% max Health true damage</trueDamage> to enemy champions after 2.5 seconds.</mainText>"
@@ -6709,6 +6923,23 @@
     },
     {
       "fields": {
+        "active_effects": false,
+        "categories": [
+          "LifeSteal",
+          "SpellDamage",
+          "SpellVamp"
+        ],
+        "cost": 1200,
+        "description": "<mainText><stats><attention> 40</attention> Ability Power<br><attention> 5%</attention> Omnivamp</stats><br><br></mainText>"
+      },
+      "id": "3141",
+      "names": {
+        "en": "Hextech Revolver"
+      },
+      "slug": "hextech-revolver"
+    },
+    {
+      "fields": {
         "active_effects": true,
         "categories": [
           "Damage",
@@ -6810,6 +7041,42 @@
     },
     {
       "fields": {
+        "active_effects": false,
+        "categories": [
+          "LifeSteal",
+          "SpellDamage",
+          "SpellVamp",
+          "AbilityHaste"
+        ],
+        "cost": 3000,
+        "description": "<mainText><stats><attention> 80</attention> Ability Power<br><attention> 20</attention> Ability Haste<br><attention> 10%</attention> Omnivamp</stats><br><br><passive>Boundless Vitality</passive><br>While above 70% Health, gain an additional <scaleAP>10 to 40 Ability Power</scaleAP>.<br><br><passive>The Spring Court</passive><br>Overhealing from drain effects spawn <passive>Spring Faeries</passive> that shield you.<br><br>You may have up to 1 to 4 faeries, each providing up to 100 shielding.</mainText>"
+      },
+      "id": "3150",
+      "names": {
+        "en": "Lifebloom Crown"
+      },
+      "slug": "lifebloom-crown"
+    },
+    {
+      "fields": {
+        "active_effects": true,
+        "categories": [
+          "Damage",
+          "Active",
+          "NonbootsMovement",
+          "ArmorPenetration"
+        ],
+        "cost": 2500,
+        "description": "<mainText><stats><attention> 50</attention> Attack Damage<br><attention> 15</attention> Lethality<br><attention> 5%</attention> Move Speed</stats><br><br><passive>Accursed Demise</passive> <br>On takedown, permanently enhance your <keyword>Mistwraiths</keyword>, increasing their Move Speed. Takedown every enemy champion at least once to spawn an additional <keyword>Mistwraiths</keyword>.<br><br> <active>Wraithcaller</active><br>Summon <keyword>Mistwraiths</keyword> that chase down nearby enemy champions, <status>Slowing</status> and revealing them.</mainText>"
+      },
+      "id": "3151",
+      "names": {
+        "en": "Gravescourge"
+      },
+      "slug": "gravescourge"
+    },
+    {
+      "fields": {
         "active_effects": true,
         "categories": [
           "Health",
@@ -6835,11 +7102,10 @@
           "Damage",
           "AttackSpeed",
           "LifeSteal",
-          "Slow",
           "OnHit"
         ],
-        "cost": 3200,
-        "description": "<mainText><stats><attention> 40</attention> Attack Damage<br><attention> 25%</attention> Attack Speed<br><attention> 10%</attention> Life Steal</stats><br><br><passive>Mist's Edge</passive><br>Attacks deal <physicalDamage>a percentage</physicalDamage> of enemy's current Health as <physicalDamage>bonus physical damage</physicalDamage>  <OnHit>On-Hit</OnHit>.<br><br><passive>Clawing Shadows</passive><br>Attacking a champion 3 times <status>Slows</status> them by 30% for 1 second.</mainText>"
+        "cost": 3100,
+        "description": "<mainText><stats><attention> 40</attention> Attack Damage<br><attention> 25%</attention> Attack Speed<br><attention> 12%</attention> Life Steal</stats><br><br><passive>Mist's Edge</passive><br>Attacks deal <physicalDamage>a percentage</physicalDamage> of enemy's current Health as <physicalDamage>bonus physical damage</physicalDamage>  <OnHit>On-Hit</OnHit>.</mainText>"
       },
       "id": "3153",
       "names": {
@@ -6959,7 +7225,7 @@
           "Boots"
         ],
         "cost": 1100,
-        "description": "<mainText><stats><attention> 45</attention> Move Speed<br><attention> 4%</attention> Omnivamp</stats><br><br><passive>Slay</passive><br>Gain 0.6% Omnivamp on Champion takedown, stacking up to 10 times.<br><br><passive>Now and Forever</passive><br>While above half Health, deal 4% increased damage. <br><br>While below half Health, gain 12% increased healing, shielding, and regeneration.</mainText>"
+        "description": "<mainText><stats><attention> 45</attention> Move Speed<br><attention> 4%</attention> Omnivamp</stats><br><br><passive>Slay</passive><br>Gain  Omnivamp on Champion takedown, up to +6%.<br><br><passive>Now and Forever</passive><br>While above half Health, deal 4% increased damage. <br><br>While below half Health, gain 12% increased healing, shielding, and regeneration.</mainText>"
       },
       "id": "3168",
       "names": {
@@ -7234,14 +7500,14 @@
         "active_effects": true,
         "categories": [
           "Health",
+          "HealthRegen",
           "ManaRegen",
           "Active",
-          "CooldownReduction",
           "Tenacity",
           "AbilityHaste"
         ],
-        "cost": 2300,
-        "description": "<mainText><stats><attention> 250</attention> Health<br><attention> 100%</attention> Base Mana Regen<br><attention> 12%</attention> Heal and Shield Power<br><attention> 15</attention> Ability Haste</stats><br><br> <active>Purify</active><br>Remove all crowd control debuffs (excluding <keyword>Airborne</keyword> and <keyword>Suppression</keyword>) from an ally champion and restore <healing>100 - 250 Health</healing>.</mainText>"
+        "cost": 2500,
+        "description": "<mainText><stats><attention> 250</attention> Health<br><attention> 15</attention> Ability Haste<br><attention> 150%</attention> Base Mana Regen<br><attention> 12%</attention> Heal and Shield Power</stats><br><br> <active>Purify</active><br>Remove all crowd control debuffs (excluding <keyword>Airborne</keyword> and <keyword>Suppression</keyword>) from an ally champion and restore <healing>100 - 250 Health</healing>.</mainText>"
       },
       "id": "3222",
       "names": {
@@ -7427,13 +7693,12 @@
       "fields": {
         "active_effects": true,
         "categories": [
-          "SpellDamage",
-          "ManaRegen",
-          "CooldownReduction",
-          "AbilityHaste"
+          "Health",
+          "HealthRegen",
+          "ManaRegen"
         ],
         "cost": 2800,
-        "description": "<mainText><stats><attention> 30</attention> Ability Power<br><attention> 15</attention> Ability Haste<br><attention> 100%</attention> Base Mana Regen<br><attention> 10%</attention> Heal and Shield Power</stats><br><br> <active>Intervention</active><br>Restore <healing>150 - 350 Health</healing> to allied units and deal <trueDamage>10% max Health true damage</trueDamage> to enemy champions after 2.5 seconds.</mainText>"
+        "description": "<mainText><stats><attention> 30</attention> Ability Power<br><attention> 400</attention> Health<br><attention> 15</attention> Ability Haste<br><attention> 100%</attention> Base Mana Regen<br><attention> 10%</attention> Heal and Shield Power</stats><br><br> <active>Intervention</active><br>Restore <healing>150 - 350 Health</healing> to allied units and deal <trueDamage>10% max Health true damage</trueDamage> to enemy champions after 2.5 seconds.</mainText>"
       },
       "id": "323107",
       "names": {
@@ -7541,14 +7806,14 @@
         "active_effects": true,
         "categories": [
           "Health",
+          "HealthRegen",
           "ManaRegen",
           "Active",
-          "CooldownReduction",
           "Tenacity",
           "AbilityHaste"
         ],
         "cost": 2800,
-        "description": "<mainText><stats><attention> 400</attention> Health<br><attention> 100%</attention> Base Mana Regen<br><attention> 15%</attention> Heal and Shield Power<br><attention> 15</attention> Ability Haste</stats><br><br> <active>Purify</active><br>Remove all crowd control debuffs (excluding <keyword>Airborne</keyword> and <keyword>Suppression</keyword>) from an ally champion and restore <healing>100 - 250 Health</healing>.</mainText>"
+        "description": "<mainText><stats><attention> 400</attention> Health<br><attention> 15</attention> Ability Haste<br><attention> 150%</attention> Base Mana Regen<br><attention> 15%</attention> Heal and Shield Power</stats><br><br> <active>Purify</active><br>Remove all crowd control debuffs (excluding <keyword>Airborne</keyword> and <keyword>Suppression</keyword>) from an ally champion and restore <healing>100 - 250 Health</healing>.</mainText>"
       },
       "id": "323222",
       "names": {
@@ -7675,7 +7940,7 @@
           "ManaRegen"
         ],
         "cost": 2600,
-        "description": "<mainText><stats><attention> 45</attention> Ability Power<br><attention> 350</attention> Health<br><attention> 500</attention> Mana</stats><br><br><passive>Timeless</passive><br>This item gains <scaleHealth>10 Health</scaleHealth>, <scaleMana>30 Mana</scaleMana> and <scaleAP>3 Ability Power</scaleAP> every 60 seconds up to 10 times. Upon reaching max stacks, gain a level.<br><br><passive>Eternity</passive><br>Taking damage from champions restores <scaleMana>10%</scaleMana> of the damage as <scaleMana>Mana</scaleMana>. <br>Casting an ability <healing>heals for 25%</healing> of Mana spent.</mainText>"
+        "description": "<mainText><stats><attention> 45</attention> Ability Power<br><attention> 350</attention> Health<br><attention> 500</attention> Mana</stats><br><br><passive>Timeless</passive><br>This item gains <scaleHealth>10 Health</scaleHealth>, <scaleMana>30 Mana</scaleMana> and <scaleAP>4 Ability Power</scaleAP> every 60 seconds up to 10 times. Upon reaching max stacks, gain a level.<br><br><passive>Eternity</passive><br>Taking damage from champions restores <scaleMana>10%</scaleMana> of the damage as <scaleMana>Mana</scaleMana>. <br>Casting an ability <healing>heals for 25%</healing> of Mana spent.</mainText>"
       },
       "id": "326657",
       "names": {
@@ -7712,8 +7977,8 @@
           "MagicPenetration",
           "ArmorPenetration"
         ],
-        "cost": 3000,
-        "description": "<mainText><stats><attention> 30</attention> Attack Damage<br><attention> 35%</attention> Attack Speed</stats><br><br><passive>Shadow</passive><br>Attacks deal <magicDamage> bonus magic damage</magicDamage>  <OnHit>On-Hit</OnHit>.<br><br><passive>Juxtaposition</passive><br>Alternate between <keywordMajor>Light</keywordMajor> and <keywordMajor>Dark</keywordMajor> Attacks against champions: <li><keywordMajor>Light</keywordMajor> Attacks grant <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR> for 5s. <li><keywordMajor>Dark</keywordMajor> Attacks grant 10% <scaleArmor>Armor Penetration</scaleArmor> and <scaleMR>Magic Penetration</scaleMR> for 5s. </mainText>"
+        "cost": 3200,
+        "description": "<mainText><stats><attention> 35</attention> Attack Damage<br><attention> 35%</attention> Attack Speed</stats><br><br><passive>Juxtaposition</passive><br>Alternate between <keywordMajor>Light</keywordMajor> and <keywordMajor>Dark</keywordMajor> Attacks: <li><keywordMajor>Light</keywordMajor> Attacks deal <physicalDamage> Physical Damage</physicalDamage>   <OnHit>On-Hit</OnHit> and grant <scaleArmor>Armor Penetration</scaleArmor> per hit.<li><keywordMajor>Dark</keywordMajor> Attacks deal <magicDamage> Magic Damage</magicDamage>  <OnHit>On-Hit</OnHit> and grant <scaleMR>Magic Penetration</scaleMR> per hit.</mainText>"
       },
       "id": "3302",
       "names": {
@@ -7751,7 +8016,7 @@
           "Vision"
         ],
         "cost": 0,
-        "description": "<mainText><stats></stats><br><br> <active>Active</active>  (<scaleLevel>210 - 90</scaleLevel>s, max 2 charges)<br>Places an <keyword>Invisible</keyword> Stealth Ward that grants vision for <scaleLevel>90-120</scaleLevel> seconds.</mainText>"
+        "description": "<mainText><stats></stats><br><br> <active>Active</active>  (<scaleLevel>180 - 90</scaleLevel>s, max 2 charges)<br>Places an <keyword>Invisible</keyword> Stealth Ward that grants vision for <scaleLevel>90-120</scaleLevel> seconds.</mainText>"
       },
       "id": "3340",
       "names": {
@@ -7806,7 +8071,7 @@
           "Vision"
         ],
         "cost": 0,
-        "description": "<mainText><stats></stats><br><br> <active>Active</active>  (<scaleLevel>198 - 99</scaleLevel>s)<br>Reveals a distant area for 2 seconds and leaves a Ward that expires upon spotting an enemy champion.</mainText>"
+        "description": "<mainText><stats></stats><br><br> <active>Active</active>  (<scaleLevel>198 - 99</scaleLevel>s)<br>Reveals a distant area for 2 seconds and leaves a Ward. Upon spotting an enemy champion, the Ward repeats the reveal effect and then expires.</mainText>"
       },
       "id": "3363",
       "names": {
@@ -8359,7 +8624,7 @@
           "Lane"
         ],
         "cost": 400,
-        "description": "<mainText><stats><attention> 5</attention> Gold Per 10 Seconds<br><attention> 75%</attention> Base Health Regen<br><attention> 75%</attention> Base Mana Regen<br><attention> 200</attention> Health</stats><br><br><passive>Upgrade</passive> <br>This item can be upgraded into <rarityLegendary>Bloodsong</rarityLegendary>, <rarityLegendary>Celestial Opposition</rarityLegendary>, <rarityLegendary>Dream Maker</rarityLegendary>, <rarityLegendary>Zaz'Zak's Realmspike</rarityLegendary>, or <rarityLegendary>Solstice Sleigh</rarityLegendary> for free. <active>Active</active> (4 charges)<br>Places an <keyword>Invisible</keyword> Stealth Ward that grants vision.</mainText>"
+        "description": "<mainText><stats><attention> 200</attention> Health<br><attention> 75%</attention> Base Health Regen<br><attention> 75%</attention> Base Mana Regen<br><attention> 9</attention> Gold Per 10 Seconds</stats><br><br><passive>Upgrade</passive> <br>This item can be upgraded into <rarityLegendary>Bloodsong</rarityLegendary>, <rarityLegendary>Celestial Opposition</rarityLegendary>, <rarityLegendary>Dream Maker</rarityLegendary>, <rarityLegendary>Zaz'Zak's Realmspike</rarityLegendary>, or <rarityLegendary>Solstice Sleigh</rarityLegendary> for free. <active>Active</active> (4 charges)<br>Places an <keyword>Invisible</keyword> Stealth Ward that grants vision.</mainText>"
       },
       "id": "3867",
       "names": {
@@ -9680,7 +9945,7 @@
           "AbilityHaste"
         ],
         "cost": 2700,
-        "description": "<mainText><stats><attention> 75</attention> Ability Power<br><attention> 25</attention> Ability Haste</stats><br><br><passive>Hypershot</passive><br>Dealing Ability damage to champions at 600 range or greater <keywordStealth>Reveals</keywordStealth> them for 6 seconds. <br><br><passive>Focus</passive><br>When <passive>Hypershot</passive> is triggered, <keywordStealth>Reveal</keywordStealth> all other enemy champions within 1400 range of them for 3 seconds.</mainText>"
+        "description": "<mainText><stats><attention> 95</attention> Ability Power<br><attention> 25</attention> Ability Haste</stats><br><br><passive>Hypershot</passive><br>Dealing Ability damage to champions at 600 range or greater <keywordStealth>Reveals</keywordStealth> them for 6 seconds. Deal increased damaged to <keywordStealth>Revealed</keywordStealth> enemies.<br><br><passive>Focus</passive><br>When <passive>Hypershot</passive> is triggered, <keywordStealth>Reveal</keywordStealth> all other enemy champions within 1000 range of them for 2 seconds.</mainText>"
       },
       "id": "4628",
       "names": {
@@ -9744,11 +10009,10 @@
         "categories": [
           "Health",
           "SpellDamage",
-          "CooldownReduction",
           "SpellVamp"
         ],
-        "cost": 3100,
-        "description": "<mainText><stats><attention> 70</attention> Ability Power<br><attention> 350</attention> Health<br><attention> 15</attention> Ability Haste</stats><br><br><passive>Void Corruption</passive><br>For each second in combat with enemy champions, deal 2% bonus damage, up to 8%. At maximum strength, gain <omnivamp>Omnivamp</omnivamp>.<br><br><passive>Void Infusion</passive><br>Gain 2% of your <scaleHealth>bonus Health</scaleHealth> as <scaleAP>Ability Power</scaleAP>.</mainText>"
+        "cost": 3200,
+        "description": "<mainText><stats><attention> 70</attention> Ability Power<br><attention> 300</attention> Health<br><attention> 10%</attention> Omnivamp</stats><br><br><passive>Infinity</passive><br>Damaging an enemy champion grants you <passive>Infinity</passive> for 5 seconds (3s for Damage over Time effects). Each second you have <passive>Infinity</passive>, deal an additional +0.7% damage as <trueDamage>true damage</trueDamage>.<br><br><passive>Void Infusion</passive><br>Gain 2.5% of your <scaleHealth>bonus Health</scaleHealth> as <scaleAP>Ability Power</scaleAP>.</mainText>"
       },
       "id": "4633",
       "names": {
@@ -10481,7 +10745,7 @@
           "ManaRegen"
         ],
         "cost": 2600,
-        "description": "<mainText><stats><attention> 45</attention> Ability Power<br><attention> 350</attention> Health<br><attention> 500</attention> Mana</stats><br><br><passive>Timeless</passive><br>This item gains <scaleHealth>10 Health</scaleHealth>, <scaleMana>30 Mana</scaleMana> and <scaleAP>3 Ability Power</scaleAP> every 60 seconds up to 10 times. Upon reaching max stacks, gain a level.<br><br><passive>Eternity</passive><br>Taking damage from champions restores <scaleMana>10%</scaleMana> of the damage as <scaleMana>Mana</scaleMana>. <br>Casting an ability <healing>heals for 25%</healing> of Mana spent.</mainText>"
+        "description": "<mainText><stats><attention> 45</attention> Ability Power<br><attention> 350</attention> Health<br><attention> 500</attention> Mana</stats><br><br><passive>Timeless</passive><br>This item gains <scaleHealth>10 Health</scaleHealth>, <scaleMana>30 Mana</scaleMana> and <scaleAP>4 Ability Power</scaleAP> every 60 seconds up to 10 times. Upon reaching max stacks, gain a level.<br><br><passive>Eternity</passive><br>Taking damage from champions restores <scaleMana>10%</scaleMana> of the damage as <scaleMana>Mana</scaleMana>. <br>Casting an ability <healing>heals for 25%</healing> of Mana spent.</mainText>"
       },
       "id": "6657",
       "names": {
@@ -10871,7 +11135,7 @@
           "ArmorPenetration"
         ],
         "cost": 2500,
-        "description": "<mainText><stats><attention> 55</attention> Attack Damage<br><attention> 15</attention> Lethality</stats><br><br><passive>Shield Reaver</passive><br>Damaging an enemy champion reduces Shields they gain by % for 3 seconds. <br>If they were not already affected by <passive>Shield Reaver</passive>, reduce Shields on them by %.</mainText>"
+        "description": "<mainText><stats><attention> 60</attention> Attack Damage<br><attention> 15</attention> Lethality</stats><br><br><passive>Crack the Shell</passive><br>Deal  increased damage to shields. You heal for the extra damage dealt.</mainText>"
       },
       "id": "6695",
       "names": {
@@ -14602,6 +14866,24 @@
         "en": "Carrot Crash"
       },
       "slug": "carrot-crash"
+    },
+    {
+      "fields": {
+        "active_effects": false,
+        "categories": [
+          "Armor",
+          "AttackSpeed",
+          "Slow",
+          "OnHit"
+        ],
+        "cost": 3200,
+        "description": "<mainText><stats><attention> 40%</attention> Attack Speed<br><attention> 50</attention> Armor</stats><br><br><passive>Spectral Severance</passive><br>Every three <OnHit>On-Hits</OnHit> against the same target strikes at the target's soul, <keyword>slowing</keyword> them, dealing <magicDamage>magic damage</magicDamage>, and <healing>healing you</healing>.</mainText>"
+      },
+      "id": "9503",
+      "names": {
+        "en": "Fatetaker"
+      },
+      "slug": "fatetaker"
     },
     {
       "fields": {

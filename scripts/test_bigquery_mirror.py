@@ -121,6 +121,16 @@ class SummaryTests(unittest.TestCase):
         self.assertEqual(out["activity"], {"games24h": 1, "games7d": 9, "uploaders": 2, "uploaders24h": 1,
                                            "gradedGames": 2, "gradedDevices": 1, "repeatDevices": 1})
 
+    def test_versions_and_patches_sort_when_counts_tie_with_text(self):
+        out = m.build_summary({}, [{"patch": "26.23", "games": "1"}, {"patch": None, "games": "1"},
+                                   {"patch": "26.5", "games": "1"}],
+                              [{"version": "not reported", "devices": "3"}, {"version": "0.3.19", "devices": "3"},
+                               {"version": "0.3.9", "devices": "3"}, {"version": "0.3.18", "devices": "5"}],
+                              self.NOW, "2026-12-09T13:00:00Z")
+        self.assertEqual([v["version"] for v in out["overlay"]["versions"]],
+                         ["0.3.18", "0.3.19", "0.3.9", "not reported"])
+        self.assertEqual([p["patch"] for p in out["overlay"]["byPatch"]], ["26.23", "26.5", None])
+
     def test_summary_sql_names_every_column_build_summary_reads(self):
         sql = m.summary_sql("p", self.NOW)
         for name in ("games", "owned_history", "screen_games", "participants", "rounds_graded", "batches_stored",

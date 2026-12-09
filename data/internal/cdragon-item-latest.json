@@ -3,9 +3,9 @@
   "entity_type": "item",
   "branch": "latest",
   "lane": "live",
-  "source_version": "16.23.8418428+branch.releases-16-23.content.release",
-  "source_patch_label": "26.23",
-  "observed_at": "2026-12-08T07:36:37.765974Z",
+  "source_version": "16.24.8451217+branch.releases-16-24.content.release",
+  "source_patch_label": "26.24",
+  "observed_at": "2026-12-09T13:31:21.939113Z",
   "source_url": "",
   "entities": [
     {
@@ -4478,7 +4478,7 @@
           "AbilityHaste"
         ],
         "cost": 2500,
-        "description": "<mainText><stats><attention> 300</attention> Health<br><attention> 45</attention> Armor<br><attention> 15</attention> Ability Haste</stats><br><br><passive>Spellblade</passive><br>After using an Ability, your next Attack deals <physicalDamage>bonus physical damage</physicalDamage>  <OnHit>On-Hit</OnHit> and creates a frost field for 2s that <status>Slows</status>.</mainText>"
+        "description": "<mainText><stats><attention> 300</attention> Health<br><attention> 45</attention> Armor<br><attention> 20</attention> Ability Haste</stats><br><br><passive>Spellblade</passive><br>After using an Ability, your next Attack deals <physicalDamage>bonus physical damage</physicalDamage>  <OnHit>On-Hit</OnHit> and creates a frost field for 2s that <status>Slows</status>.</mainText>"
       },
       "id": "226662",
       "names": {
@@ -10517,7 +10517,7 @@
           "AbilityHaste"
         ],
         "cost": 2900,
-        "description": "<mainText><stats><attention> 300</attention> Health<br><attention> 50</attention> Armor<br><attention> 15</attention> Ability Haste</stats><br><br><passive>Spellblade</passive><br>After using an Ability, your next Attack deals <physicalDamage>bonus physical damage</physicalDamage>  <OnHit>On-Hit</OnHit> and creates a frost field for 2s that <status>Slows</status>.</mainText>"
+        "description": "<mainText><stats><attention> 300</attention> Health<br><attention> 50</attention> Armor<br><attention> 20</attention> Ability Haste</stats><br><br><passive>Spellblade</passive><br>After using an Ability, your next Attack deals <physicalDamage>bonus physical damage</physicalDamage>  <OnHit>On-Hit</OnHit> and creates a frost field for 2s that <status>Slows</status>.</mainText>"
       },
       "id": "6662",
       "names": {

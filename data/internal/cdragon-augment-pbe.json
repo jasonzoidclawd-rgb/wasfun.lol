@@ -3,9 +3,9 @@
   "entity_type": "augment",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "16.24.8447084+branch.releases-16-24.content.release",
-  "source_patch_label": "pbe-cycle-16.24.8447084+branch.releases-16-24.content.release",
-  "observed_at": "2026-12-08T07:36:46.500914Z",
+  "source_version": "17.1.8460050+branch.main.content.beta",
+  "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
+  "observed_at": "2026-12-09T13:31:25.154268Z",
   "source_url": "",
   "entities": [
     {
@@ -19,7 +19,7 @@
           "listed": true
         },
         "rarity": "silver",
-        "tooltip": "Convert <scaleAD>Bonus Attack Damage</scaleAD> to <scaleAP>Ability Power</scaleAP>, and gain <scaleAP>@APAmpCalcTooltip@ Ability Power</scaleAP>.<br><br>Current Conversion: @f1@<br><br><rules>Converts at a rate of <scaleAP>@ConversionRate@ Ability Power</scaleAP> per point of <scaleAD>Attack Damage</scaleAD>.</rules>",
+        "tooltip": "Convert <scaleAD>Bonus Attack Damage</scaleAD> to <scaleAP>Ability Power</scaleAP>, and gain <scaleAP>@f2@ Ability Power</scaleAP>.<br><br>Current Conversion: @f1@<br><br><rules>Converts at a rate of <scaleAP>@ConversionRate@ Ability Power</scaleAP> per point of <scaleAD>Attack Damage</scaleAD>.</rules>",
         "values": {
           "APAmp": 0.15,
           "ConversionRate": 1.66666,
@@ -3964,6 +3964,59 @@
     },
     {
       "fields": {
+        "formulas": {
+          "BaseDamage.0.EndValue": 80.0,
+          "BaseDamage.0.StartValue": 40.0,
+          "BlobHeal.0.EndValue": 0.15,
+          "BlobHeal.0.StartValue": 0.06,
+          "PercentDamage.0.EndValue": 0.08,
+          "PercentDamage.0.StartValue": 0.03,
+          "PercentDamage.1.Coefficient": 0.00015,
+          "PercentDamage.2.Coefficient": 0.00015,
+          "PercentDamage.2.Stat": 2.0,
+          "PercentDamage.2.StatFormula": 2.0
+        },
+        "name": "Slime Time",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
+        "rarity": "silver",
+        "tooltip": "Every @Cooldown@ seconds, <keywordMajor>Autocast</keywordMajor> a burst of slime from your body, dealing <magicDamage>@BaseDamage@ plus @PercentDamage@ max Health magic damage</magicDamage> to nearby enemies. If you hit a champion, secrete a blob nearby. Walking over the blob restores <healing>@BlobHeal@ Health</healing> to you, while enemies destroy the blob.",
+        "values": {
+          "Cooldown": 6.0,
+          "Radius": 450.0,
+          "SlimeSpawns": [
+            1.0,
+            1.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ]
+        }
+      },
+      "id": "ARAM_SlimeTime",
+      "names": {
+        "de": "Auf den Schleim gegangen",
+        "en": "Slime Time",
+        "es": "Hora del Slime",
+        "fr": "Bavure",
+        "ja": "スライムタイム",
+        "ko": "점액 천지",
+        "pl": "Godzina Śluzu",
+        "pt-BR": "Hora da Geleca",
+        "ru": "Берегись, слизь!",
+        "tr": "Balçık Vakti",
+        "vi": "Nổ Nhớt",
+        "zh-CN": "史莱姆时间",
+        "zh-TW": "史萊姆時間"
+      },
+      "slug": "slime-time"
+    },
+    {
+      "fields": {
         "name": "Slow And Steady",
         "pool": {
           "listed": false
@@ -6424,30 +6477,6 @@
     },
     {
       "fields": {
-        "name": "Echo Cast",
-        "pool": {
-          "enabled": true,
-          "listed": true
-        },
-        "rarity": "prismatic",
-        "tooltip": "",
-        "values": {
-          "CloneDamageRatio": 1.0,
-          "CloneDuration": 4.0,
-          "CloneMissileSpeed": 1000.0,
-          "CloneMoveToDistance": 500.0,
-          "DelayTime": 0.25
-        }
-      },
-      "icon": "/lol-game-data/assets/ASSETS/UX/Kiwi/Augments/Icons/GenericAbilityAugmentIcon_Prismatic.png",
-      "id": "EchoCast",
-      "names": {
-        "en": "Echo Cast"
-      },
-      "slug": "echo-cast"
-    },
-    {
-      "fields": {
         "formulas": {
           "Augment_LaserHeal_LaserBeam.TotalDamage.0.EndValue": 300.0,
           "Augment_LaserHeal_LaserBeam.TotalDamage.0.StartValue": 50.0,
@@ -8613,7 +8642,9 @@
         "rarity": "gold",
         "tooltip": "",
         "values": {
-          "AbilityHaste": 100.0
+          "AbilityHaste": 100.0,
+          "Augment_AloneTime_ScatterBomb.CDRefundPerc": 0.25,
+          "Augment_AloneTime_ScatterBomb.MarkDuration": 3.0
         }
       },
       "id": "Snowbomb",
@@ -9150,7 +9181,7 @@
           "listed": true
         },
         "rarity": "silver",
-        "tooltip": "Damaging enemy champions with {{SpellName}} grants you @ARMR_Inc@ <scaleArmor>Armor</scaleArmor> or <scaleMR>Magic Resistance</scaleMR> based on their %i:miniAdaptiveForce% Damage Type. <br><br>Bonus <scaleArmor>Armor</scaleArmor>: @f1@<br>Bonus <scaleMR>Magic Resistance</scaleMR>: @f2@<br><br><br><rules>If this is not your first augment, gain @AdditionalARMR@ <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resistance</scaleMR>.</rules>",
+        "tooltip": "Damaging enemy champions with {{SpellName}} permanently grants you @ARMR_Inc@ <scaleArmor>Armor</scaleArmor> or <scaleMR>Magic Resistance</scaleMR> based on their %i:miniAdaptiveForce% Damage Type. <br><br>Bonus <scaleArmor>Armor</scaleArmor>: @f1@<br>Bonus <scaleMR>Magic Resistance</scaleMR>: @f2@<br><br><br><rules>If this is not your first augment, gain @AdditionalARMR@ <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resistance</scaleMR>.</rules>",
         "values": {
           "AdditionalARMR": 20.0,
           "Augment_TitansPulse_Counter.Cooldown": 3.0,
@@ -9430,7 +9461,7 @@
           "listed": true
         },
         "rarity": "gold",
-        "tooltip": "<passive>Stormsurge's Squall</passive> now always detonates in an area, dealing <magicDamage>@PercentHealthDamage@ maximum Health magic damage</magicDamage> to all nearby enemies.<br><br>Enemy champions caught in the initial blast are marked by <passive>Squall</passive>.<br><br>Gain<gold> %i:goldCoins% @Gold@ Gold</gold>.<br>",
+        "tooltip": "<passive>Stormsurge's Squall</passive> detonates in an area, dealing <magicDamage>@PercentHealthDamage@ maximum Health magic damage</magicDamage> to all nearby enemies.<br><br>Enemy champions hit are marked by <passive>Squall</passive>.<br><br>Gain<gold> %i:goldCoins% @Gold@ Gold</gold>.<br>",
         "values": {
           "BlastRadius": 350.0,
           "PercentHealthBase": 0.1,

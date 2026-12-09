@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "identity_key": "CDragon augmentNameId",
-  "generated_at": "2026-12-08T07:23:34.954544+00:00",
+  "generated_at": "2026-12-09T13:20:47.314058+00:00",
   "source": "https://raw.communitydragon.org/latest",
   "sources": {
     "roster": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json",
@@ -76,8 +76,8 @@
     "withTooltip": 285,
     "withAllLocaleEffectText": 314,
     "withAllLocaleNames": 317,
-    "kiwiDefinitionTokens": 308,
-    "kiwiUnmatchedTokens": 18,
+    "kiwiDefinitionTokens": 309,
+    "kiwiUnmatchedTokens": 19,
     "kiwiAmbiguousTokens": 0,
     "kiwiAliasedTokens": 9,
     "wikiCorroboratedRows": 0,
@@ -86,7 +86,7 @@
   },
   "reports": {
     "kiwiDefinitions": {
-      "definitionTokens": 308,
+      "definitionTokens": 309,
       "matchedRegistryRows": 290,
       "unmatchedTokens": [
         {
@@ -108,6 +108,14 @@
           "keys": [
             "kiwi_augment_dimensionshift_playerbuff_name",
             "kiwi_augment_dimensionshift_playerbuff_tooltip"
+          ]
+        },
+        {
+          "token": "echocast",
+          "keys": [
+            "kiwi_echocast_name",
+            "kiwi_echocast_summary",
+            "kiwi_echocast_tooltip"
           ]
         },
         {
@@ -1067,6 +1075,15 @@
           "reason": "preferred existing ARAM_ registry row over duplicate bare codename row"
         },
         {
+          "token": "slimetime",
+          "selectedAugmentNameId": "ARAM_SlimeTime",
+          "candidateAugmentNameIds": [
+            "ARAM_SlimeTime",
+            "SlimeTime"
+          ],
+          "reason": "preferred existing ARAM_ registry row over duplicate bare codename row"
+        },
+        {
           "token": "slowandsteady",
           "selectedAugmentNameId": "ARAM_SlowAndSteady",
           "candidateAugmentNameIds": [
@@ -1402,12 +1419,12 @@
     },
     "kiwiPool": {
       "available": true,
-      "size": 241,
+      "size": 242,
       "admitted": [
         "ARAM_BangBang",
-        "ARAM_SlimeTime",
         "ARAM_SpecializedRecursion",
         "ARAM_SustainingStrike",
+        "Ability_SelfAOE_DoubleCast",
         "BouncingBees",
         "DontChangeTheChannel",
         "ForgedByTheMaster",
@@ -1503,7 +1520,6 @@
         "SnowballRoulette",
         "SnowballUpgrade",
         "StabbyStabby",
-        "SurgeField",
         "TrainOfTheDead",
         "Upgrade_DeathFireGrasp",
         "Upgrade_InnervatingLocket",
@@ -1637,10 +1653,12 @@
             "adapt"
           ],
           "keys": [
-            "kiwi_aram_adapt_name"
+            "kiwi_aram_adapt_name",
+            "kiwi_aram_adapt_tooltip"
           ],
           "kinds": [
-            "name"
+            "name",
+            "tooltip"
           ],
           "pool": true
         }
@@ -1669,60 +1687,60 @@
       },
       "effectText": {
         "desc": "Convert <scaleAD>Bonus Attack Damage</scaleAD> to <scaleAP>Ability Power</scaleAP>. Gain <scaleAP>@APAmp*100@% Ability Power</scaleAP>.",
-        "tooltip": "Convert <scaleAD>Bonus Attack Damage</scaleAD> to <scaleAP>Ability Power</scaleAP>, and gain <scaleAP>@APAmpCalcTooltip@ Ability Power</scaleAP>.<br><br>Current Conversion: @f1@<br><br><rules>Converts at a rate of <scaleAP>@ConversionRate@ Ability Power</scaleAP> per point of <scaleAD>Attack Damage</scaleAD>.</rules>"
+        "tooltip": "Convert <scaleAD>Bonus Attack Damage</scaleAD> to <scaleAP>Ability Power</scaleAP>, and gain <scaleAP>@f2@ Ability Power</scaleAP>.<br><br>Current Conversion: @f1@<br><br><rules>Converts at a rate of <scaleAP>@ConversionRate@ Ability Power</scaleAP> per point of <scaleAD>Attack Damage</scaleAD>.</rules>"
       },
       "effectTextByLocale": {
         "en": {
           "desc": "Convert <scaleAD>Bonus Attack Damage</scaleAD> to <scaleAP>Ability Power</scaleAP>. Gain <scaleAP>@APAmp*100@% Ability Power</scaleAP>.",
-          "tooltip": "Convert <scaleAD>Bonus Attack Damage</scaleAD> to <scaleAP>Ability Power</scaleAP>, and gain <scaleAP>@APAmpCalcTooltip@ Ability Power</scaleAP>.<br><br>Current Conversion: @f1@<br><br><rules>Converts at a rate of <scaleAP>@ConversionRate@ Ability Power</scaleAP> per point of <scaleAD>Attack Damage</scaleAD>.</rules>"
+          "tooltip": "Convert <scaleAD>Bonus Attack Damage</scaleAD> to <scaleAP>Ability Power</scaleAP>, and gain <scaleAP>@f2@ Ability Power</scaleAP>.<br><br>Current Conversion: @f1@<br><br><rules>Converts at a rate of <scaleAP>@ConversionRate@ Ability Power</scaleAP> per point of <scaleAD>Attack Damage</scaleAD>.</rules>"
         },
         "zh_tw": {
           "desc": "將<scaleAD>額外物攻</scaleAD>轉換為<scaleAP>魔攻</scaleAP>。增加<scaleAP>@APAmp*100@%魔攻</scaleAP>。",
-          "tooltip": "將<scaleAD>額外物攻</scaleAD>轉換為<scaleAP>魔攻</scaleAP>，並增加<scaleAP>@APAmpCalcTooltip@魔攻</scaleAP>。<br><br>目前轉換量：@f1@<br><br><rules>每1點<scaleAD>物攻</scaleAD>轉換為<scaleAP>@ConversionRate@魔攻</scaleAP>。</rules>"
+          "tooltip": "將<scaleAD>額外物攻</scaleAD>轉換為<scaleAP>魔攻</scaleAP>，並增加<scaleAP>@f2@魔攻</scaleAP>。<br><br>目前轉換量：@f1@<br><br><rules>每1點<scaleAD>物攻</scaleAD>可換得<scaleAP>@ConversionRate@魔攻</scaleAP>。</rules>"
         },
         "zh_cn": {
           "desc": "将<scaleAD>额外攻击力</scaleAD>转化为<scaleAP>法术强度</scaleAP>。获得<scaleAP>@APAmp*100@%法术强度</scaleAP>。",
-          "tooltip": "将<scaleAD>额外攻击力</scaleAD>转化为<scaleAP>法术强度</scaleAP>，并获得<scaleAP>@APAmpCalcTooltip@法术强度</scaleAP>。<br><br>当前转化：@f1@<br><br><rules>每点<scaleAD>攻击力</scaleAD>转化为<scaleAP>@ConversionRate@法术强度</scaleAP>。</rules>"
+          "tooltip": "将<scaleAD>额外攻击力</scaleAD>转化为<scaleAP>法术强度</scaleAP>，同时获得<scaleAP>@f2@法术强度</scaleAP>。<br><br>当前转化：@f1@<br><br><rules>每点<scaleAD>攻击力</scaleAD>转化为<scaleAP>@ConversionRate@法术强度</scaleAP>。</rules>"
         },
         "ja": {
           "desc": "<scaleAD>増加攻撃力</scaleAD>を<scaleAP>魔力</scaleAP>に変換する。<scaleAP>魔力が@APAmp*100@%</scaleAP>増加する。",
-          "tooltip": "<scaleAD>増加攻撃力</scaleAD>が<scaleAP>魔力</scaleAP>に変換され、<scaleAP>魔力が@APAmpCalcTooltip@</scaleAP>増加する。<br><br>現在の変換率: @f1@<br><br><rules><scaleAD>攻撃力</scaleAD>1ポイントごとに<scaleAP>魔力@ConversionRate@</scaleAP>の割合で変換される。</rules>"
+          "tooltip": "<scaleAD>増加攻撃力</scaleAD>が<scaleAP>魔力</scaleAP>に変換され、<scaleAP>魔力が@f2@</scaleAP>増加する。<br><br>現在の変換量: @f1@<br><br><rules><scaleAD>攻撃力</scaleAD>1ポイントごとに<scaleAP>魔力@ConversionRate@</scaleAP>の割合で変換される。</rules>"
         },
         "ko": {
           "desc": "<scaleAD>추가 공격력</scaleAD>을 <scaleAP>주문력</scaleAP>으로 전환합니다. <scaleAP>주문력이 @APAmp*100@%</scaleAP> 증가합니다.",
-          "tooltip": "<scaleAD>추가 공격력</scaleAD>을 <scaleAP>주문력</scaleAP>으로 전환합니다. 또한 <scaleAP>주문력이 @APAmpCalcTooltip@</scaleAP> 증가합니다.<br><br>현재 전환 수치: @f1@<br><br><rules>전환 비율은 <scaleAD>공격력</scaleAD> 1당 <scaleAP>주문력 @ConversionRate@</scaleAP>입니다.</rules>"
+          "tooltip": "<scaleAD>추가 공격력</scaleAD>을 <scaleAP>주문력</scaleAP>으로 전환합니다. 또한 <scaleAP>주문력이 @f2@</scaleAP> 증가합니다.<br><br>현재 전환 수치: @f1@<br><br><rules>전환 비율은 <scaleAD>공격력</scaleAD> 1당 <scaleAP>주문력 @ConversionRate@</scaleAP>입니다.</rules>"
         },
         "es": {
           "desc": "Convierte el <scaleAD>daño de ataque adicional</scaleAD> en <scaleAP>poder de habilidad</scaleAP>. Obtienes un <scaleAP>@APAmp*100@% de Poder de Habilidad</scaleAP>.",
-          "tooltip": "Convierte el <scaleAD>daño de ataque adicional</scaleAD> en <scaleAP>poder de habilidad</scaleAP> y obtienes <scaleAP>@APAmpCalcTooltip@ de Poder de Habilidad</scaleAP>.<br><br>Conversión actual: @f1@<br><br><rules>Se convierte a una tasa de <scaleAP>@ConversionRate@ de Poder de Habilidad</scaleAP> por cada punto de <scaleAD>Daño de Ataque</scaleAD>.</rules>"
+          "tooltip": "Convierte el <scaleAD>daño de ataque adicional</scaleAD> en <scaleAP>poder de habilidad</scaleAP> y obtienes <scaleAP>@f2@ de Poder de Habilidad</scaleAP>.<br><br>Conversión actual: @f1@<br><br><rules>Se convierte a una tasa de <scaleAP>@ConversionRate@ de Poder de Habilidad</scaleAP> por cada punto de <scaleAD>Daño de Ataque</scaleAD>.</rules>"
         },
         "pt_br": {
           "desc": "Converte <scaleAD>Dano de Ataque adicional</scaleAD> em <scaleAP>Poder de Habilidade</scaleAP>. Recebe <scaleAP>@APAmp*100@% de Poder de Habilidade</scaleAP>.",
-          "tooltip": "Converte <scaleAD>Dano de Ataque adicional</scaleAD> em <scaleAP>Poder de Habilidade</scaleAP> e recebe <scaleAP>@APAmpCalcTooltip@ de Poder de Habilidade</scaleAP>.<br><br>Conversão atual: @f1@<br><br><rules>Converte a uma proporção de <scaleAP>@ConversionRate@ de Poder de Habilidade</scaleAP> por ponto de <scaleAD>Dano de Ataque</scaleAD>.</rules>"
+          "tooltip": "Converte <scaleAD>Dano de Ataque adicional</scaleAD> em <scaleAP>Poder de Habilidade</scaleAP> e recebe <scaleAP>@f2@ de Poder de Habilidade</scaleAP>.<br><br>Conversão atual: @f1@<br><br><rules>Converte a uma proporção de <scaleAP>@ConversionRate@ de Poder de Habilidade</scaleAP> por ponto de <scaleAD>Dano de Ataque</scaleAD>.</rules>"
         },
         "de": {
           "desc": "Wandelt <scaleAD>zusätzlichen Angriffsschaden</scaleAD> in <scaleAP>Fähigkeitsstärke</scaleAP> um. Du erhältst <scaleAP>@APAmp*100@&nbsp;% Fähigkeitsstärke</scaleAP>.",
-          "tooltip": "Wandelt <scaleAD>zusätzlichen Angriffsschaden</scaleAD> in <scaleAP>Fähigkeitsstärke</scaleAP> um. Außerdem erhältst du <scaleAP>@APAmpCalcTooltip@&nbsp;Fähigkeitsstärke</scaleAP>.<br><br>Aktuelle Umwandlung: @f1@<br><br><rules>Wird mit einem Wert von <scaleAP>@ConversionRate@&nbsp;Fähigkeitsstärke</scaleAP> pro Punkt <scaleAD>Angriffsschaden</scaleAD> umgewandelt.</rules>"
+          "tooltip": "Wandelt <scaleAD>zusätzlichen Angriffsschaden</scaleAD> in <scaleAP>Fähigkeitsstärke</scaleAP> um. Außerdem erhältst du <scaleAP>@f2@ Fähigkeitsstärke</scaleAP>.<br><br>Aktuelle Umwandlung: @f1@<br><br><rules>Wird mit einem Wert von <scaleAP>@ConversionRate@ Fähigkeitsstärke</scaleAP> pro Punkt <scaleAD>Angriffsschaden</scaleAD> umgewandelt.</rules>"
         },
         "fr": {
           "desc": "Convertit les <scaleAD>dégâts d'attaque bonus</scaleAD> en <scaleAP>puissance bonus</scaleAP>. Vous gagnez <scaleAP>+@APAmp*100@% de puissance</scaleAP>.",
-          "tooltip": "Convertit les <scaleAD>dégâts d'attaque bonus</scaleAD> en <scaleAP>puissance</scaleAP>, et vous gagnez <scaleAP>+@APAmpCalcTooltip@ puissance</scaleAP>.<br><br>Conversion actuelle : @f1@.<br><br><rules>Convertit à raison de <scaleAP>@ConversionRate@ puissance</scaleAP> par point de <scaleAD>dégâts d'attaque</scaleAD>.</rules>"
+          "tooltip": "Convertit les <scaleAD>dégâts d'attaque bonus</scaleAD> en <scaleAP>puissance</scaleAP>, et vous gagnez <scaleAP>@f2@ puissance</scaleAP>.<br><br>Conversion actuelle : @f1@.<br><br><rules>Convertit à raison de <scaleAP>@ConversionRate@ puissance</scaleAP> par point de <scaleAD>dégâts d'attaque</scaleAD>.</rules>"
         },
         "ru": {
           "desc": "Преобразует <scaleAD>дополнительную силу атаки</scaleAD> в <scaleAP>силу умений</scaleAP>. Вы получаете <scaleAP>@APAmp*100@% силы умений</scaleAP>.",
-          "tooltip": "Преобразует <scaleAD>дополнительную силу атаки</scaleAD> в <scaleAP>силу умений</scaleAP>. Вы получаете <scaleAP>@APAmpCalcTooltip@ силы умений</scaleAP>.<br><br>Текущее преобразование: @f1@<br><br><rules><scaleAP>@ConversionRate@ силы умений</scaleAP> за каждую единицу <scaleAD>силы атаки</scaleAD>.</rules>"
+          "tooltip": "Преобразует <scaleAD>доп. силу атаки</scaleAD> в <scaleAP>силу умений</scaleAP>. Вы получаете <scaleAP>@f2@ силы умений</scaleAP>.<br><br>Текущее преобразование: @f1@<br><br><rules><scaleAP>@ConversionRate@ силы умений</scaleAP> за каждую 1 <scaleAD>силы атаки</scaleAD>.</rules>"
         },
         "vi": {
           "desc": "Chuyển hóa <scaleAD>Sức Mạnh Công Kích Cộng Thêm</scaleAD> thành <scaleAP>Sức Mạnh Phép Thuật</scaleAP>. Nhận <scaleAP>@APAmp*100@% Sức Mạnh Phép Thuật</scaleAP>.",
-          "tooltip": "Chuyển hóa <scaleAD>Sức Mạnh Công Kích Cộng Thêm</scaleAD> thành <scaleAP>Sức Mạnh Phép Thuật</scaleAP>, và nhận <scaleAP>@APAmpCalcTooltip@ Sức Mạnh Phép Thuật</scaleAP>.<br><br>Lượng Chuyển Hóa Hiện Tại: @f1@<br><br><rules>Chuyển hóa theo tỷ lệ <scaleAP>@ConversionRate@ Sức Mạnh Phép Thuật</scaleAP> với mỗi điểm <scaleAD>Sức Mạnh Công Kích</scaleAD>.</rules>"
+          "tooltip": "Chuyển hóa <scaleAD>Sức Mạnh Công Kích Cộng Thêm</scaleAD> thành <scaleAP>Sức Mạnh Phép Thuật</scaleAP>, và nhận <scaleAP>@f2@ Sức Mạnh Phép Thuật</scaleAP>.<br><br>Lượng Chuyển Hóa Hiện Tại: @f1@<br><br><rules>Chuyển hóa theo tỉ lệ <scaleAP>@ConversionRate@ Sức Mạnh Phép Thuật</scaleAP> với mỗi điểm <scaleAD>Sức Mạnh Công Kích</scaleAD>.</rules>"
         },
         "tr": {
           "desc": "<scaleAD>İlave saldırı gücün</scaleAD> <scaleAP>yetenek gücüne</scaleAP> dönüşür. <scaleAP>%@APAmp*100@ Yetenek Gücü</scaleAP> kazanırsın.",
-          "tooltip": "<scaleAD>İlave saldırı gücün</scaleAD> <scaleAP>yetenek gücüne</scaleAP> dönüşür ve <scaleAP>@APAmpCalcTooltip@ Yetenek Gücü</scaleAP> kazanırsın.<br><br>Mevcut Dönüşüm: @f1@<br><br><rules>Her bir <scaleAD>saldırı gücü</scaleAD> başına <scaleAP>@ConversionRate@ Yetenek Gücüne</scaleAP> dönüşür.</rules>"
+          "tooltip": "<scaleAD>İlave saldırı gücün</scaleAD> <scaleAP>yetenek gücüne</scaleAP> dönüşür ve <scaleAP>@f2@ Yetenek Gücü</scaleAP> kazanırsın.<br><br>Mevcut Dönüşüm: @f1@<br><br><rules>Her bir <scaleAD>saldırı gücü</scaleAD> başına <scaleAP>@ConversionRate@ Yetenek Gücüne</scaleAP> dönüşür.</rules>"
         },
         "pl": {
           "desc": "Zamienia <scaleAD>dodatkowe obrażenia od ataku</scaleAD> na <scaleAP>moc umiejętności</scaleAP>. Zyskujesz <scaleAP>@APAmp*100@% mocy umiejętności</scaleAP>.",
-          "tooltip": "Zamieniasz <scaleAD>dodatkowe obrażenia od ataku</scaleAD> na <scaleAP>moc umiejętności</scaleAP> i zyskujesz <scaleAP>@APAmpCalcTooltip@ pkt. mocy umiejętności</scaleAP>.<br><br>Aktualna konwersja: @f1@ pkt.<br><br><rules>Zamieniasz <scaleAP>@ConversionRate@ pkt. mocy umiejętności</scaleAP> na jeden punkt <scaleAD>obrażeń od ataku</scaleAD>.</rules>"
+          "tooltip": "Zamieniasz <scaleAD>dodatkowe obrażenia od ataku</scaleAD> na <scaleAP>moc umiejętności</scaleAP> i zyskujesz <scaleAP>@f2@ pkt. mocy umiejętności</scaleAP>.<br><br>Aktualna konwersja: @f1@ pkt.<br><br><rules>Zamieniasz <scaleAP>@ConversionRate@ pkt. mocy umiejętności</scaleAP> na jeden punkt <scaleAD>obrażeń od ataku</scaleAD>.</rules>"
         }
       },
       "dataValues": {
@@ -1802,60 +1820,60 @@
         },
         "effectText": {
           "desc": "cdragon:arena:en_us.desc",
-          "tooltip": "cdragon:stringtable:cherry_adapt_tooltip"
+          "tooltip": "cdragon:stringtable:kiwi_aram_adapt_tooltip"
         },
         "effectTextByLocale": {
           "en": {
             "desc": "cdragon:stringtable:cherry_adapt_summary",
-            "tooltip": "cdragon:stringtable:cherry_adapt_tooltip"
+            "tooltip": "cdragon:stringtable:kiwi_aram_adapt_tooltip"
           },
           "zh_tw": {
             "desc": "cdragon:stringtable:cherry_adapt_summary",
-            "tooltip": "cdragon:stringtable:cherry_adapt_tooltip"
+            "tooltip": "cdragon:stringtable:kiwi_aram_adapt_tooltip"
           },
           "zh_cn": {
             "desc": "cdragon:stringtable:cherry_adapt_summary",
-            "tooltip": "cdragon:stringtable:cherry_adapt_tooltip"
+            "tooltip": "cdragon:stringtable:kiwi_aram_adapt_tooltip"
           },
           "ja": {
             "desc": "cdragon:stringtable:cherry_adapt_summary",
-            "tooltip": "cdragon:stringtable:cherry_adapt_tooltip"
+            "tooltip": "cdragon:stringtable:kiwi_aram_adapt_tooltip"
           },
           "ko": {
             "desc": "cdragon:stringtable:cherry_adapt_summary",
-            "tooltip": "cdragon:stringtable:cherry_adapt_tooltip"
+            "tooltip": "cdragon:stringtable:kiwi_aram_adapt_tooltip"
           },
           "es": {
             "desc": "cdragon:stringtable:cherry_adapt_summary",
-            "tooltip": "cdragon:stringtable:cherry_adapt_tooltip"
+            "tooltip": "cdragon:stringtable:kiwi_aram_adapt_tooltip"
           },
           "pt_br": {
             "desc": "cdragon:stringtable:cherry_adapt_summary",
-            "tooltip": "cdragon:stringtable:cherry_adapt_tooltip"
+            "tooltip": "cdragon:stringtable:kiwi_aram_adapt_tooltip"
           },
           "de": {
             "desc": "cdragon:stringtable:cherry_adapt_summary",
-            "tooltip": "cdragon:stringtable:cherry_adapt_tooltip"
+            "tooltip": "cdragon:stringtable:kiwi_aram_adapt_tooltip"
           },
           "fr": {
             "desc": "cdragon:stringtable:cherry_adapt_summary",
-            "tooltip": "cdragon:stringtable:cherry_adapt_tooltip"
+            "tooltip": "cdragon:stringtable:kiwi_aram_adapt_tooltip"
           },
           "ru": {
             "desc": "cdragon:stringtable:cherry_adapt_summary",
-            "tooltip": "cdragon:stringtable:cherry_adapt_tooltip"
+            "tooltip": "cdragon:stringtable:kiwi_aram_adapt_tooltip"
           },
           "vi": {
             "desc": "cdragon:stringtable:cherry_adapt_summary",
-            "tooltip": "cdragon:stringtable:cherry_adapt_tooltip"
+            "tooltip": "cdragon:stringtable:kiwi_aram_adapt_tooltip"
           },
           "tr": {
             "desc": "cdragon:stringtable:cherry_adapt_summary",
-            "tooltip": "cdragon:stringtable:cherry_adapt_tooltip"
+            "tooltip": "cdragon:stringtable:kiwi_aram_adapt_tooltip"
           },
           "pl": {
             "desc": "cdragon:stringtable:cherry_adapt_summary",
-            "tooltip": "cdragon:stringtable:cherry_adapt_tooltip"
+            "tooltip": "cdragon:stringtable:kiwi_aram_adapt_tooltip"
           }
         },
         "dataValues": "cdragon:arena:en_us.dataValues",
@@ -22661,10 +22679,12 @@
           ],
           "keys": [
             "kiwi_aram_okboomerang_name",
+            "kiwi_okboomerang_summary",
             "kiwi_okboomerang_tooltip"
           ],
           "kinds": [
             "name",
+            "summary",
             "tooltip"
           ],
           "pool": true
@@ -22698,55 +22718,55 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "<keywordMajor>Autocast</keywordMajor> throw a boomerang at a nearby enemy every @Cooldown@s.",
+          "desc": "<keywordMajor>Autocast</keywordMajor> throw a boomerang at a nearby enemy every @BaseCooldown@ seconds.",
           "tooltip": "<keywordMajor>Autocast</keywordMajor> a boomerang at a nearby enemy every @BaseCooldown@ seconds, dealing @Damage@ adaptive damage to enemies hit.<br><br>Damage Dealt: @f2@"
         },
         "zh_tw": {
-          "desc": "每@Cooldown@秒<keywordMajor>自動施放</keywordMajor>對鄰近敵軍發射回力鏢。",
+          "desc": "每@BaseCooldown@秒<keywordMajor>自動施放</keywordMajor>對鄰近敵軍發射回力鏢。",
           "tooltip": "每@BaseCooldown@秒<keywordMajor>自動施放</keywordMajor>，對鄰近敵軍發射回力鏢，對命中的敵軍造成@Damage@適性傷害。<br><br>傷害量：@f2@"
         },
         "zh_cn": {
-          "desc": "每@Cooldown@秒朝着一个附近的敌人<keywordMajor>自动施放</keywordMajor>投掷一个回力镖。",
+          "desc": "每@BaseCooldown@秒朝着一个附近的敌人<keywordMajor>自动施放</keywordMajor>投掷一个回力镖。",
           "tooltip": "每@BaseCooldown@秒朝着一个附近的敌人<keywordMajor>自动施放</keywordMajor>投掷一个回力镖，对命中的敌人们造成@Damage@自适应伤害。<br><br>已造成的伤害：@f2@"
         },
         "ja": {
-          "desc": "@Cooldown@秒ごとに、近くの敵1体に対してブーメランが<keywordMajor>自動発動</keywordMajor>で発射される。",
+          "desc": "@BaseCooldown@秒ごとに、近くの敵1体に対してブーメランが<keywordMajor>自動発動</keywordMajor>で発射される。",
           "tooltip": "@BaseCooldown@秒ごとに、近くの敵1体に対してブーメランが<keywordMajor>自動発射</keywordMajor>され、命中した敵に@Damage@のアダプティブダメージを与える。<br><br>与えたダメージ量: @f2@"
         },
         "ko": {
-          "desc": "<keywordMajor>자동 사용</keywordMajor> @Cooldown@초마다 근처 적에게 부메랑을 던집니다.",
+          "desc": "@BaseCooldown@초마다 <keywordMajor>자동 사용</keywordMajor>으로 주변 적에게 부메랑을 던집니다.",
           "tooltip": "@BaseCooldown@초마다 근처 적에게 부메랑을 <keywordMajor>자동 사용</keywordMajor>하여 적중한 적에게 @Damage@의 적응형 피해를 입힙니다.<br><br>입힌 피해량: @f2@"
         },
         "es": {
-          "desc": "<keywordMajor>Autolanzamiento</keywordMajor> lanza un búmeran a un enemigo cercano cada @Cooldown@ seg.",
+          "desc": "<keywordMajor>Autolanzamiento</keywordMajor> lanza un búmeran a un enemigo cercano cada @BaseCooldown@ seg.",
           "tooltip": "Cada @BaseCooldown@ seg, lanzas un búmeran a un enemigo cercano de forma <keywordMajor>automática</keywordMajor>, lo que inflige @Damage@ de daño adaptable a los enemigos impactados.<br><br>Daño infligido: @f2@"
         },
         "pt_br": {
-          "desc": "<keywordMajor>Conjura automaticamente</keywordMajor> um bumerangue arremessado em um inimigo próximo a cada @Cooldown@s.",
+          "desc": "<keywordMajor>Conjura Automaticamente</keywordMajor> um bumerangue arremessado em um inimigo próximo a cada @BaseCooldown@s.",
           "tooltip": "<keywordMajor>Conjura automaticamente</keywordMajor> um bumerangue arremessado em um inimigo próximo a cada @BaseCooldown@s, causando @Damage@ de Dano Adaptativo a inimigos atingidos.<br><br>Dano causado: @f2@"
         },
         "de": {
-          "desc": "Du feuerst alle @Cooldown@&nbsp;Sekunden <keywordMajor>automatisch</keywordMajor> einen Bumerang auf einen Gegner in der Nähe.",
+          "desc": "Du feuerst alle @BaseCooldown@ Sekunden <keywordMajor>automatisch</keywordMajor> einen Bumerang auf einen Gegner in der Nähe.",
           "tooltip": "Du verschießt alle @BaseCooldown@&nbsp;Sekunden <keywordMajor>automatisch</keywordMajor> einen Bumerang auf einen Gegner in der Nähe. Dadurch erleiden getroffene Gegner @Damage@ adaptiven Schaden.<br><br>Verursachter Schaden: @f2@"
         },
         "fr": {
-          "desc": "Toutes les @Cooldown@ sec, vous lancez <keywordMajor>automatiquement</keywordMajor> un boomerang sur un ennemi proche.",
+          "desc": "Toutes les @BaseCooldown@ sec, vous lancez <keywordMajor>automatiquement</keywordMajor> un boomerang sur un ennemi proche.",
           "tooltip": "Toutes les @BaseCooldown@ sec, vous lancez <keywordMajor>automatiquement</keywordMajor> un boomerang sur un ennemi proche, infligeant @Damage@ pts de dégâts adaptatifs aux ennemis touchés.<br><br>Dégâts infligés : @f2@."
         },
         "ru": {
-          "desc": "<keywordMajor>Автоматически:</keywordMajor> раз в @Cooldown@ сек. вы запускаете во врага рядом бумеранг.",
+          "desc": "<keywordMajor>Автоматически:</keywordMajor> раз в @BaseCooldown@ сек. вы запускаете во врага рядом бумеранг.",
           "tooltip": "<keywordMajor>Автоматически:</keywordMajor> каждые @BaseCooldown@ сек. вы запускаете в ближайшего врага бумеранг, нанося @Damage@ ед. адаптивного урона всем пораженным врагам.<br><br>Нанесенный урон: @f2@"
         },
         "vi": {
-          "desc": "<keywordMajor>Tự Động</keywordMajor> phóng ra 1 boomerang vào 1 tướng địch gần bên sau mỗi @Cooldown@ giây.",
+          "desc": "<keywordMajor>Thi Triển Tự Động</keywordMajor> phóng ra 1 boomerang vào 1 kẻ địch ở gần sau mỗi @BaseCooldown@ giây.",
           "tooltip": "<keywordMajor>Tự Động</keywordMajor> phóng ra 1 boomerang vào 1 tướng địch gần bên sau mỗi @BaseCooldown@ giây, gây @Damage@ sát thương thích ứng lên những kẻ địch trúng đòn.<br><br>Sát Thương Đã Gây Ra: @f2@"
         },
         "tr": {
-          "desc": "Her @Cooldown@ saniyede bir yakınındaki bir rakibe <keywordMajor>otomatik olarak</keywordMajor> bumerang gönderirsin.",
+          "desc": "Her @BaseCooldown@ saniyede bir yakınındaki bir rakibe <keywordMajor>otomatik olarak</keywordMajor> bumerang gönderirsin.",
           "tooltip": "Her @BaseCooldown@ saniyede bir yakınındaki bir rakibe <keywordMajor>otomatik olarak</keywordMajor> bumerang göndererek isabet alan tüm rakiplere @Damage@ Değişken Hasar verirsin.<br><br>Verilen Hasar: @f2@"
         },
         "pl": {
-          "desc": "<keywordMajor>Automatycznie</keywordMajor> ciskasz bumerangiem w pobliskiego wroga co @Cooldown@ sek.",
+          "desc": "<keywordMajor>Automatycznie</keywordMajor> ciskasz bumerangiem w pobliskiego wroga co @BaseCooldown@ sek.",
           "tooltip": "<keywordMajor>Automatycznie</keywordMajor> ciskasz co @BaseCooldown@ sek. bumerangiem w pobliskiego wroga, zadając @Damage@ pkt. obrażeń adaptacyjnych trafionym wrogom.<br><br>Zadane obrażenia: @f2@ pkt."
         }
       },
@@ -22878,55 +22898,55 @@
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "cdragon:stringtable:cherry_okboomerang_summary",
+            "desc": "cdragon:stringtable:kiwi_okboomerang_summary",
             "tooltip": "cdragon:stringtable:kiwi_okboomerang_tooltip"
           },
           "zh_tw": {
-            "desc": "cdragon:stringtable:cherry_okboomerang_summary",
+            "desc": "cdragon:stringtable:kiwi_okboomerang_summary",
             "tooltip": "cdragon:stringtable:kiwi_okboomerang_tooltip"
           },
           "zh_cn": {
-            "desc": "cdragon:stringtable:cherry_okboomerang_summary",
+            "desc": "cdragon:stringtable:kiwi_okboomerang_summary",
             "tooltip": "cdragon:stringtable:kiwi_okboomerang_tooltip"
           },
           "ja": {
-            "desc": "cdragon:stringtable:cherry_okboomerang_summary",
+            "desc": "cdragon:stringtable:kiwi_okboomerang_summary",
             "tooltip": "cdragon:stringtable:kiwi_okboomerang_tooltip"
           },
           "ko": {
-            "desc": "cdragon:stringtable:cherry_okboomerang_summary",
+            "desc": "cdragon:stringtable:kiwi_okboomerang_summary",
             "tooltip": "cdragon:stringtable:kiwi_okboomerang_tooltip"
           },
           "es": {
-            "desc": "cdragon:stringtable:cherry_okboomerang_summary",
+            "desc": "cdragon:stringtable:kiwi_okboomerang_summary",
             "tooltip": "cdragon:stringtable:kiwi_okboomerang_tooltip"
           },
           "pt_br": {
-            "desc": "cdragon:stringtable:cherry_okboomerang_summary",
+            "desc": "cdragon:stringtable:kiwi_okboomerang_summary",
             "tooltip": "cdragon:stringtable:kiwi_okboomerang_tooltip"
           },
           "de": {
-            "desc": "cdragon:stringtable:cherry_okboomerang_summary",
+            "desc": "cdragon:stringtable:kiwi_okboomerang_summary",
             "tooltip": "cdragon:stringtable:kiwi_okboomerang_tooltip"
           },
           "fr": {
-            "desc": "cdragon:stringtable:cherry_okboomerang_summary",
+            "desc": "cdragon:stringtable:kiwi_okboomerang_summary",
             "tooltip": "cdragon:stringtable:kiwi_okboomerang_tooltip"
           },
           "ru": {
-            "desc": "cdragon:stringtable:cherry_okboomerang_summary",
+            "desc": "cdragon:stringtable:kiwi_okboomerang_summary",
             "tooltip": "cdragon:stringtable:kiwi_okboomerang_tooltip"
           },
           "vi": {
-            "desc": "cdragon:stringtable:cherry_okboomerang_summary",
+            "desc": "cdragon:stringtable:kiwi_okboomerang_summary",
             "tooltip": "cdragon:stringtable:kiwi_okboomerang_tooltip"
           },
           "tr": {
-            "desc": "cdragon:stringtable:cherry_okboomerang_summary",
+            "desc": "cdragon:stringtable:kiwi_okboomerang_summary",
             "tooltip": "cdragon:stringtable:kiwi_okboomerang_tooltip"
           },
           "pl": {
-            "desc": "cdragon:stringtable:cherry_okboomerang_summary",
+            "desc": "cdragon:stringtable:kiwi_okboomerang_summary",
             "tooltip": "cdragon:stringtable:kiwi_okboomerang_tooltip"
           }
         },
@@ -30144,13 +30164,20 @@
         ],
         "kiwi": {
           "present": true,
-          "tokens": [],
-          "keys": [],
-          "kinds": [],
+          "tokens": [
+            "slimetime"
+          ],
+          "keys": [
+            "kiwi_aram_slimetime_name",
+            "kiwi_aram_slimetime_summary",
+            "kiwi_aram_slimetime_tooltip"
+          ],
+          "kinds": [
+            "name",
+            "summary",
+            "tooltip"
+          ],
           "pool": true
-        },
-        "membership": {
-          "source": "kiwi_pool"
         }
       },
       "name": "Slime Time",
@@ -30165,7 +30192,7 @@
         "de": "Auf den Schleim gegangen",
         "fr": "Bavure",
         "ru": "Берегись, слизь!",
-        "vi": "Nổ Nhớt",
+        "vi": "Nổ Slime",
         "tr": "Balçık Vakti",
         "pl": "Godzina Śluzu"
       },
@@ -30177,56 +30204,56 @@
       },
       "effectText": {
         "desc": "Every few seconds <keywordMajor>Autocast</keywordMajor> a burst slime from your body, dealing <magicDamage>magic damage</magicDamage> to nearby enemies. <br><br>If you hit a champion, secrete a blob that <healing>heals</healing> you when walked over.",
-        "tooltip": "Every @Cooldown@ seconds <keywordMajor>Autocast</keywordMajor> a burst slime from your body, dealing <magicDamage>@BaseDamage@ plus @PercentDamage@ max Health magic damage</magicDamage> to nearby enemies. If you hit a champion, secrete a blob nearby. Walking over the blob restores <healing>@BlobHeal@ Health</healing>, while enemies destroy the blob."
+        "tooltip": "Every @Cooldown@ seconds, <keywordMajor>Autocast</keywordMajor> a burst of slime from your body, dealing <magicDamage>@BaseDamage@ plus @PercentDamage@ max Health magic damage</magicDamage> to nearby enemies. If you hit a champion, secrete a blob nearby. Walking over the blob restores <healing>@BlobHeal@ Health</healing> to you, while enemies destroy the blob."
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "Every few seconds <keywordMajor>Autocast</keywordMajor> a burst slime from your body, dealing <magicDamage>magic damage</magicDamage> to nearby enemies. <br><br>If you hit a champion, secrete a blob that <healing>heals</healing> you when walked over.",
-          "tooltip": "Every @Cooldown@ seconds <keywordMajor>Autocast</keywordMajor> a burst slime from your body, dealing <magicDamage>@BaseDamage@ plus @PercentDamage@ max Health magic damage</magicDamage> to nearby enemies. If you hit a champion, secrete a blob nearby. Walking over the blob restores <healing>@BlobHeal@ Health</healing>, while enemies destroy the blob."
+          "desc": "Every few seconds, <keywordMajor>Autocast</keywordMajor> a burst of slime from your body, dealing <magicDamage>magic damage</magicDamage> to nearby enemies. <br><br>If you hit a champion, secrete a blob that <healing>heals</healing> you when walked over.",
+          "tooltip": "Every @Cooldown@ seconds, <keywordMajor>Autocast</keywordMajor> a burst of slime from your body, dealing <magicDamage>@BaseDamage@ plus @PercentDamage@ max Health magic damage</magicDamage> to nearby enemies. If you hit a champion, secrete a blob nearby. Walking over the blob restores <healing>@BlobHeal@ Health</healing> to you, while enemies destroy the blob."
         },
         "zh_tw": {
-          "desc": "每隔數秒，<keywordMajor>自動施放</keywordMajor>爆炸史萊姆，對鄰近敵軍造成<magicDamage>魔法傷害</magicDamage>。<br><br>若命中英雄，則在附近生成1坨黏液，踏過黏液可<healing>回復生命</healing>。",
-          "tooltip": "每@Cooldown@秒<keywordMajor>自動施放</keywordMajor>爆炸史萊姆，對鄰近敵軍造成<magicDamage>@BaseDamage@加上@PercentDamage@最大生命的魔法傷害</magicDamage>。若命中英雄，則在附近生成1坨黏液。走過黏液會回復<healing>@BlobHeal@生命</healing>，敵軍走過則會破壞黏液。"
+          "desc": "每隔數秒，<keywordMajor>自動施放</keywordMajor>大量史萊姆，對鄰近敵軍造成<magicDamage>魔法傷害</magicDamage>。<br><br>若命中英雄，則在附近生成1坨黏液，踏過黏液可<healing>回復生命</healing>。",
+          "tooltip": "每@Cooldown@秒<keywordMajor>自動施放</keywordMajor>大量史萊姆，對鄰近敵軍造成<magicDamage>@BaseDamage@加上@PercentDamage@最大生命的魔法傷害</magicDamage>。若命中英雄，則在附近生成1坨黏液。你走過黏液會回復<healing>@BlobHeal@生命</healing>，敵軍走過則會破壞黏液。"
         },
         "zh_cn": {
-          "desc": "每几秒，<keywordMajor>自动施放</keywordMajor>来自你身体的一团粘液，对附近的敌人们造成<magicDamage>魔法伤害</magicDamage>。 <br><br>如果你命中了一个英雄，则会分泌出一个液团，走到液团上会<healing>治疗</healing>你。",
-          "tooltip": "每@Cooldown@秒，<keywordMajor>自动施放</keywordMajor>来自你身体的一团粘液，对附近的敌人们造成<magicDamage>@BaseDamage@外加@PercentDamage@最大生命值的魔法伤害</magicDamage>。如果你命中了一个英雄，则会分泌出一个液团。走到液团上会回复<healing>@BlobHeal@生命值</healing>，而敌人可以摧毁该液团。"
+          "desc": "每几秒，<keywordMajor>自动施放</keywordMajor>来自你身体的一团粘液，对附近敌人造成<magicDamage>魔法伤害</magicDamage>。<br><br>如果你命中了一个英雄，则会分泌出一个液团，走到液团上会<healing>治疗</healing>你。",
+          "tooltip": "每@Cooldown@秒，<keywordMajor>自动施放</keywordMajor>来自你身体的一团粘液，对附近敌人造成<magicDamage>@BaseDamage@外加@PercentDamage@最大生命值的魔法伤害</magicDamage>。如果你命中了一个英雄，则会分泌出一个液团。走到液团上可为你回复<healing>@BlobHeal@生命值</healing>，敌人接触液团时会将其摧毁。"
         },
         "ja": {
-          "desc": "数秒ごとに自身の体から爆発スライムを<keywordMajor>自動発動</keywordMajor>し、近くの敵に<magicDamage>魔法ダメージ</magicDamage>を与える。<br><br>チャンピオンに当たるとスライムが1体放たれ、その上を歩くと体力が<healing>回復</healing>する。",
-          "tooltip": "@Cooldown@秒ごとに自身の体から爆発スライムを<keywordMajor>自動発動</keywordMajor>し、近くの敵に<magicDamage>@BaseDamage@+最大体力の@PercentDamage@の魔法ダメージ</magicDamage>を与える。チャンピオンに当たると近くにスライムが1体放たれる。スライムの上を歩いた場合、味方は体力が<healing>@BlobHeal@回復</healing>し、敵はスライムを破壊できる。"
+          "desc": "数秒ごとに自身の体からスライムの爆発を<keywordMajor>自動発動</keywordMajor>し、近くの敵に<magicDamage>魔法ダメージ</magicDamage>を与える。<br><br>チャンピオンに当たるとスライムが1体放たれ、その上を歩くと体力が<healing>回復</healing>する。",
+          "tooltip": "@Cooldown@秒ごとに自身の体からスライムの爆発を<keywordMajor>自動発動</keywordMajor>し、近くの敵に<magicDamage>@BaseDamage@+最大体力の@PercentDamage@の魔法ダメージ</magicDamage>を与える。チャンピオンに当たると近くにスライムが1体放たれる。自身がスライムの上を歩くと<healing>体力が@BlobHeal@</healing>回復し、敵が歩くとスライムは破壊される。"
         },
         "ko": {
           "desc": "몇 초마다 <keywordMajor>자동 사용</keywordMajor>으로 몸에서 점액을 터뜨려 주변 적에게 <magicDamage>마법 피해</magicDamage>를 입힙니다. <br><br>챔피언에게 적중 시, 밟으면 <healing>체력이 회복</healing>되는 방울을 분비합니다.",
           "tooltip": "@Cooldown@초마다 <keywordMajor>자동 사용</keywordMajor>으로 몸에서 점액을 터뜨려 주변 적에게 <magicDamage>@BaseDamage@+최대 체력의 @PercentDamage@에 해당하는 마법 피해</magicDamage>를 입힙니다. 챔피언에게 적중 시 주변에 방울을 분비합니다. 방울을 밟으면 <healing>체력을 @BlobHeal@</healing> 회복하고 적은 방울을 파괴합니다."
         },
         "es": {
-          "desc": "Cada pocos seg, <keywordMajor>autolanzas</keywordMajor> una baba explosiva de tu cuerpo que inflige <magicDamage>daño mágico</magicDamage> a los enemigos cercanos. <br><br>Si impactas a un campeón, sueltas una masa que te <healing>cura</healing> al caminar sobre ella.",
-          "tooltip": "Cada @Cooldown@ seg <keywordMajor>lanzas automáticamente</keywordMajor> slime explosivo de tu cuerpo, el cual inflige <magicDamage>@BaseDamage@ más @PercentDamage@ de tu Vida Máxima como daño mágico</magicDamage> a los enemigos cercanos. Si impactas a un campeón, sueltas una bola de slime cerca. Desplazarte sobre la bola de slime restaura <healing>@BlobHeal@ de Vida</healing>. Si los enemigos la pisan, la destruyen."
+          "desc": "Cada pocos seg, <keywordMajor>autolanzas</keywordMajor> una ráfaga de baba de tu cuerpo, la cual inflige <magicDamage>daño mágico</magicDamage> a los enemigos cercanos. <br><br>Si impactas a un campeón, sueltas una masa que te <healing>cura</healing> si caminas sobre ella.",
+          "tooltip": "Cada @Cooldown@ seg <keywordMajor>lanzas automáticamente</keywordMajor> una ráfaga de baba de tu cuerpo, la cual inflige <magicDamage>@BaseDamage@ más un @PercentDamage@ de su Vida Máxima como daño mágico</magicDamage> a los enemigos cercanos. Si impactas a un campeón, sueltas una masa cerca. Caminar sobre la masa te restaura <healing>@BlobHeal@ de Vida</healing>. Si los enemigos la pisan, la destruyen."
         },
         "pt_br": {
-          "desc": "De poucos em poucos segundos, <keywordMajor>conjura automaticamente</keywordMajor> uma explosão de gosma do seu corpo, causando <magicDamage>Dano Mágico</magicDamage> a inimigos próximos. <br><br>Se atingir um Campeão, expelirá uma gosma que <healing>cura</healing> ao passar por cima dela.",
-          "tooltip": "A cada @Cooldown@s, <keywordMajor>conjura automaticamente</keywordMajor> uma explosão de gosma do seu corpo, causando <magicDamage>@BaseDamage@ mais @PercentDamage@ da Vida máxima como Dano Mágico</magicDamage> a inimigos próximos. Se atingir um Campeão, expelirá uma gosma nos arredores. Passar sobre a gosma restaurará <healing>@BlobHeal@ de Vida</healing>, e inimigos que pisarem nela a destruirão."
+          "desc": "De poucos em poucos segundos, <keywordMajor>Conjura Automaticamente</keywordMajor> uma explosão de gosma do seu corpo, causando <magicDamage>Dano Mágico</magicDamage> a inimigos próximos. <br><br>Se atingir um Campeão, expelirá uma gosma que <healing>Cura</healing> ao passar por cima dela.",
+          "tooltip": "A cada @Cooldown@s, <keywordMajor>Conjura Automaticamente</keywordMajor> uma explosão de gosma do seu corpo, causando <magicDamage>@BaseDamage@ mais @PercentDamage@ da Vida máxima como Dano Mágico</magicDamage> a inimigos próximos. Se atingir um Campeão, expelirá uma gosma nos arredores. Passar sobre a gosma restaurará <healing>@BlobHeal@ de Vida</healing>, e inimigos que pisarem nela a destruirão."
         },
         "de": {
-          "desc": "Alle paar Sekunden feuerst du <keywordMajor>automatisch</keywordMajor> einen Schleimschuss ab, der Gegnern in der Nähe <magicDamage>magischen Schaden</magicDamage> zufügt. <br><br>Triffst du einen Champion, erzeugst du einen Glibber in der Nähe, der dich <healing>heilt</healing>, wenn du ihn aufsammelst.",
-          "tooltip": "Alle @Cooldown@&nbsp;Sekunden feuerst du <keywordMajor>automatisch</keywordMajor> einen Schleimschuss ab. Er verursacht <magicDamage>@BaseDamage@ plus @PercentDamage@ des maximalen Lebens als magischen Schaden</magicDamage> an Gegnern in der Nähe. Triffst du einen Champion, erzeugst du einen Glibber in der Nähe. Wenn du dich über den Glibber bewegst, stellst du <healing>@BlobHeal@&nbsp;Leben</healing> wieder her. Gegner können ihn auf diese Weise zerstören."
+          "desc": "Alle paar Sekunden sonderst du <keywordMajor>automatisch</keywordMajor> Schleim ab, der Gegnern in der Nähe <magicDamage>magischen Schaden</magicDamage> zufügt. <br><br>Triffst du einen Champion, erzeugst du einen Klumpen in der Nähe, der dich <healing>heilt</healing>, wenn du ihn aufsammelst.",
+          "tooltip": "Alle @Cooldown@ Sekunden sonderst du <keywordMajor>automatisch</keywordMajor> Schleim ab. Dieser verursacht <magicDamage>@BaseDamage@ plus @PercentDamage@ des maximalen Lebens als magischen Schaden</magicDamage> an Gegnern in der Nähe. Triffst du einen Champion, erzeugst du einen Klumpen in der Nähe. Wenn du dich über den Klumpen bewegst, stellst du <healing>@BlobHeal@ Leben</healing> wieder her. Gegner können ihn auf diese Weise zerstören."
         },
         "fr": {
           "desc": "Périodiquement, vous projetez <keywordMajor>automatiquement</keywordMajor> de la bave, infligeant des <magicDamage>dégâts magiques</magicDamage> aux ennemis proches. <br><br>Si vous touchez un champion, vous invoquez un blob qui vous <healing>rend des PV</healing> quand vous marchez dessus.",
-          "tooltip": "Toutes les @Cooldown@ sec, vous projetez <keywordMajor>automatiquement</keywordMajor> de la bave, infligeant des <magicDamage>dégâts magiques équivalents à @BaseDamage@ + @PercentDamage@% des PV max</magicDamage> aux ennemis proches. Si vous touchez un champion, vous invoquez un blob à proximité. Marcher sur le blob rend <healing>@BlobHeal@ PV</healing>, mais les ennemis qui marchent dessus le détruisent."
+          "tooltip": "Toutes les @Cooldown@ sec, vous projetez <keywordMajor>automatiquement</keywordMajor> de la bave, infligeant des <magicDamage>dégâts magiques équivalents à @BaseDamage@ + @PercentDamage@% des PV max</magicDamage> aux ennemis proches. Si vous touchez un champion, vous invoquez un blob à proximité. Marcher sur le blob vous rend <healing>@BlobHeal@ PV</healing>, mais les ennemis qui marchent dessus le détruisent."
         },
         "ru": {
           "desc": "<keywordMajor>Автоматически:</keywordMajor> раз в несколько секунд вы выпускаете волну слизи, наносящую <magicDamage>маг. урон</magicDamage> ближайшим врагам.<br><br>Если слизь поражает чемпиона, появляется капля, <healing>лечащая</healing> вас при подборе.",
-          "tooltip": "<keywordMajor>Автоматически:</keywordMajor> раз в @Cooldown@ сек. вы выпускаете волну слизи, которая наносит ближайшим врагам <magicDamage>магический урон в размере @BaseDamage@ плюс @PercentDamage@ от максимального запаса здоровья</magicDamage>. Если вы задеваете чемпиона, рядом с вами появляется капля. Подобрав каплю, вы или союзник восстанавливаете <healing>@BlobHeal@ здоровья</healing>, а от прикосновения врага она уничтожается."
+          "tooltip": "<keywordMajor>Автоматически:</keywordMajor> раз в @Cooldown@ сек. вы выпускаете волну слизи, наносящую ближайшим врагам <magicDamage>маг. урон в размере @BaseDamage@ ед. плюс @PercentDamage@ от макс. здоровья</magicDamage>. Если вы задеваете чемпиона, рядом с вами появляется капля. Подобрав каплю, вы или союзник восстанавливаете вам <healing>@BlobHeal@ здоровья</healing>, а от прикосновения врага она уничтожается."
         },
         "vi": {
-          "desc": "Sau mỗi vài giây, <keywordMajor>Tự Động Thi Triển</keywordMajor> một vụ nổ nhớt ra xung quanh, gây <magicDamage>sát thương phép</magicDamage> lên những kẻ địch ở gần. <br><br>Nếu bạn đánh trúng một tướng, tạo ra một vũng nhớt có khả năng <healing>hồi máu</healing> cho bạn khi bước qua.",
-          "tooltip": "Sau mỗi @Cooldown@ giây, <keywordMajor>Tự Động Thi Triển</keywordMajor> một vụ nổ nhớt ra xung quanh, gây <magicDamage>sát thương phép bằng @BaseDamage@ + @PercentDamage@ Máu tối đa</magicDamage> lên những kẻ địch ở gần. Nếu bạn đánh trúng một tướng, tạo ra một vũng nhớt ở gần đó. Đi vào vũng nhớt sẽ hồi lại <healing>@BlobHeal@ Máu</healing>, còn kẻ địch đi vào sẽ phá hủy nó."
+          "desc": "Sau mỗi vài giây, <keywordMajor>Thi Triển Tự Động</keywordMajor> một vụ nổ slime ra xung quanh, gây <magicDamage>sát thương phép</magicDamage> lên những kẻ địch ở gần. <br><br>Nếu bạn đánh trúng một tướng, tạo ra một vũng nhầy có khả năng <healing>hồi máu</healing> cho bạn khi bước qua.",
+          "tooltip": "Sau mỗi @Cooldown@ giây, <keywordMajor>Thi Triển Tự Động</keywordMajor> một vụ nổ slime ra xung quanh, gây <magicDamage>sát thương phép bằng @BaseDamage@ + @PercentDamage@ Máu tối đa</magicDamage> lên những kẻ địch ở gần. Nếu bạn đánh trúng một tướng, tạo ra một vũng nhầy ở gần đó. Bước qua vũng nhầy sẽ hồi lại <healing>@BlobHeal@ Máu</healing> cho bạn, còn kẻ địch đi vào sẽ phá hủy vũng nhầy."
         },
         "tr": {
           "desc": "Her birkaç saniyede bir bedeninden <keywordMajor>otomatik olarak</keywordMajor> balçık fışkırır ve yakındaki rakiplere <magicDamage>büyü hasarı</magicDamage> verir. <br><br>Bir şampiyona isabet ettirirsen üstüne basıldığında <healing>iyileştiren</healing> bir pelte oluşturur.",
-          "tooltip": "Her @Cooldown@ saniyede bir bedeninden <keywordMajor>otomatik olarak</keywordMajor> balçık fışkırır ve yakındaki rakiplere <magicDamage>@BaseDamage@ artı azami canın @PercentDamage@ kadarına eşdeğer miktarda büyü hasarı</magicDamage> verir. Bir şampiyona isabet ettirirsen yakınlarda bir pelte oluşturursun. Peltenin üstünden geçmek <healing>@BlobHeal@ Can</healing> yeniler. Bir rakip peltenin üstünden geçerse onu yok eder."
+          "tooltip": "Her @Cooldown@ saniyede bir bedeninden <keywordMajor>otomatik olarak</keywordMajor> balçık fışkırır ve yakındaki rakiplere <magicDamage>@BaseDamage@ artı azami canın @PercentDamage@ kadarına eşdeğer miktarda büyü hasarı</magicDamage> verir. Bir şampiyona isabet ettirirsen yakınlarda bir pelte oluşturursun. Peltenin üstünden geçmek seni <healing>@BlobHeal@ Can</healing> iyileştirir. Bir rakip peltenin üstünden geçerse onu yok eder."
         },
         "pl": {
           "desc": "Co kilka sekund z twojego ciała <keywordMajor>automatycznie</keywordMajor> wybucha śluz, zadając pobliskim wrogom <magicDamage>obrażenia magiczne</magicDamage>.<br><br>Jeśli trafisz bohatera, wydzielasz w pobliżu kapkę, która <healing>leczy</healing> cię, gdy po niej przejdziesz.",
@@ -30320,21 +30347,21 @@
       "provenance": {
         "definition": "cdragon",
         "augmentId": "cdragon:cherry-augments.augmentNameId",
-        "name": "cdragon:stringtable:cherry_slimetime_name",
+        "name": "cdragon:stringtable:kiwi_aram_slimetime_name",
         "names": {
-          "en": "cdragon:stringtable:cherry_slimetime_name",
-          "zh_tw": "cdragon:stringtable:cherry_slimetime_name",
-          "zh_cn": "cdragon:stringtable:cherry_slimetime_name",
-          "ja": "cdragon:stringtable:cherry_slimetime_name",
-          "ko": "cdragon:stringtable:cherry_slimetime_name",
-          "es": "cdragon:stringtable:cherry_slimetime_name",
-          "pt_br": "cdragon:stringtable:cherry_slimetime_name",
-          "de": "cdragon:stringtable:cherry_slimetime_name",
-          "fr": "cdragon:stringtable:cherry_slimetime_name",
-          "ru": "cdragon:stringtable:cherry_slimetime_name",
-          "vi": "cdragon:stringtable:cherry_slimetime_name",
-          "tr": "cdragon:stringtable:cherry_slimetime_name",
-          "pl": "cdragon:stringtable:cherry_slimetime_name"
+          "en": "cdragon:stringtable:kiwi_aram_slimetime_name",
+          "zh_tw": "cdragon:stringtable:kiwi_aram_slimetime_name",
+          "zh_cn": "cdragon:stringtable:kiwi_aram_slimetime_name",
+          "ja": "cdragon:stringtable:kiwi_aram_slimetime_name",
+          "ko": "cdragon:stringtable:kiwi_aram_slimetime_name",
+          "es": "cdragon:stringtable:kiwi_aram_slimetime_name",
+          "pt_br": "cdragon:stringtable:kiwi_aram_slimetime_name",
+          "de": "cdragon:stringtable:kiwi_aram_slimetime_name",
+          "fr": "cdragon:stringtable:kiwi_aram_slimetime_name",
+          "ru": "cdragon:stringtable:kiwi_aram_slimetime_name",
+          "vi": "cdragon:stringtable:kiwi_aram_slimetime_name",
+          "tr": "cdragon:stringtable:kiwi_aram_slimetime_name",
+          "pl": "cdragon:stringtable:kiwi_aram_slimetime_name"
         },
         "rarity": "cdragon:cherry-augments.rarity",
         "icon": {
@@ -30344,65 +30371,64 @@
         },
         "effectText": {
           "desc": "cdragon:arena:en_us.desc",
-          "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+          "tooltip": "cdragon:stringtable:kiwi_aram_slimetime_tooltip"
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "cdragon:stringtable:cherry_slimetime_summary",
-            "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+            "desc": "cdragon:stringtable:kiwi_aram_slimetime_summary",
+            "tooltip": "cdragon:stringtable:kiwi_aram_slimetime_tooltip"
           },
           "zh_tw": {
-            "desc": "cdragon:stringtable:cherry_slimetime_summary",
-            "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+            "desc": "cdragon:stringtable:kiwi_aram_slimetime_summary",
+            "tooltip": "cdragon:stringtable:kiwi_aram_slimetime_tooltip"
           },
           "zh_cn": {
-            "desc": "cdragon:stringtable:cherry_slimetime_summary",
-            "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+            "desc": "cdragon:stringtable:kiwi_aram_slimetime_summary",
+            "tooltip": "cdragon:stringtable:kiwi_aram_slimetime_tooltip"
           },
           "ja": {
-            "desc": "cdragon:stringtable:cherry_slimetime_summary",
-            "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+            "desc": "cdragon:stringtable:kiwi_aram_slimetime_summary",
+            "tooltip": "cdragon:stringtable:kiwi_aram_slimetime_tooltip"
           },
           "ko": {
-            "desc": "cdragon:stringtable:cherry_slimetime_summary",
-            "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+            "desc": "cdragon:stringtable:kiwi_aram_slimetime_summary",
+            "tooltip": "cdragon:stringtable:kiwi_aram_slimetime_tooltip"
           },
           "es": {
-            "desc": "cdragon:stringtable:cherry_slimetime_summary",
-            "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+            "desc": "cdragon:stringtable:kiwi_aram_slimetime_summary",
+            "tooltip": "cdragon:stringtable:kiwi_aram_slimetime_tooltip"
           },
           "pt_br": {
-            "desc": "cdragon:stringtable:cherry_slimetime_summary",
-            "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+            "desc": "cdragon:stringtable:kiwi_aram_slimetime_summary",
+            "tooltip": "cdragon:stringtable:kiwi_aram_slimetime_tooltip"
           },
           "de": {
-            "desc": "cdragon:stringtable:cherry_slimetime_summary",
-            "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+            "desc": "cdragon:stringtable:kiwi_aram_slimetime_summary",
+            "tooltip": "cdragon:stringtable:kiwi_aram_slimetime_tooltip"
           },
           "fr": {
-            "desc": "cdragon:stringtable:cherry_slimetime_summary",
-            "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+            "desc": "cdragon:stringtable:kiwi_aram_slimetime_summary",
+            "tooltip": "cdragon:stringtable:kiwi_aram_slimetime_tooltip"
           },
           "ru": {
-            "desc": "cdragon:stringtable:cherry_slimetime_summary",
-            "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+            "desc": "cdragon:stringtable:kiwi_aram_slimetime_summary",
+            "tooltip": "cdragon:stringtable:kiwi_aram_slimetime_tooltip"
           },
           "vi": {
-            "desc": "cdragon:stringtable:cherry_slimetime_summary",
-            "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+            "desc": "cdragon:stringtable:kiwi_aram_slimetime_summary",
+            "tooltip": "cdragon:stringtable:kiwi_aram_slimetime_tooltip"
           },
           "tr": {
-            "desc": "cdragon:stringtable:cherry_slimetime_summary",
-            "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+            "desc": "cdragon:stringtable:kiwi_aram_slimetime_summary",
+            "tooltip": "cdragon:stringtable:kiwi_aram_slimetime_tooltip"
           },
           "pl": {
-            "desc": "cdragon:stringtable:cherry_slimetime_summary",
-            "tooltip": "cdragon:stringtable:cherry_slimetime_tooltip"
+            "desc": "cdragon:stringtable:kiwi_aram_slimetime_summary",
+            "tooltip": "cdragon:stringtable:kiwi_aram_slimetime_tooltip"
           }
         },
         "dataValues": "cdragon:arena:en_us.dataValues",
-        "calculations": "cdragon:arena:en_us.calculations",
-        "membership": "cdragon:kiwi.bin.AugmentList"
+        "calculations": "cdragon:arena:en_us.calculations"
       }
     },
     {
@@ -33522,7 +33548,7 @@
         },
         "tr": {
           "desc": "<keywordMajor>Ultini</keywordMajor> kullanmak yakınındaki rakipleri <status>kışkırtır</status> ve sana hasar azaltma sağlar.<br><br>@UltimateHaste@ Ulti Hızı kazanırsın.",
-          "tooltip": "<keywordMajor>Ultini</keywordMajor> kullandıktan sonra @TauntChannelTime@ saniyeliğine @DamageMitigation@ Hasar Azaltma kazanırsın. Son erdiğinde rakipleri @TauntDuration@ saniyeliğine <status>kışkırtırsın</status>.<br><br>@UltimateHaste@ Ulti Hızı kazanırsın."
+          "tooltip": "<keywordMajor>Ultini</keywordMajor> kullandıktan sonra @TauntChannelTime@ saniyeliğine @DamageMitigation@ Hasar Azaltma kazanırsın. Sona erdiğinde rakipleri @TauntDuration@ saniyeliğine <status>kışkırtırsın</status>.<br><br>@UltimateHaste@ Ulti Hızı kazanırsın."
         },
         "pl": {
           "desc": "Użycie <keywordMajor>superumiejętności</keywordMajor> <status>prowokuje</status> pobliskich wrogów i zapewnia ci zmniejszenie obrażeń.<br><br>Zyskujesz @UltimateHaste@ jedn. przyspieszenia superumiejętności.",
@@ -41319,20 +41345,13 @@
         ],
         "kiwi": {
           "present": true,
-          "tokens": [
-            "abilityselfaoedoublecast"
-          ],
-          "keys": [
-            "kiwi_ability_selfaoe_doublecast_name",
-            "kiwi_ability_selfaoe_doublecast_summary",
-            "kiwi_ability_selfaoe_doublecast_tooltip"
-          ],
-          "kinds": [
-            "name",
-            "summary",
-            "tooltip"
-          ],
+          "tokens": [],
+          "keys": [],
+          "kinds": [],
           "pool": true
+        },
+        "membership": {
+          "source": "kiwi_pool"
         }
       },
       "name": "Echo Cast",
@@ -41421,21 +41440,21 @@
       "provenance": {
         "definition": "cdragon",
         "augmentId": "cdragon:cherry-augments.augmentNameId",
-        "name": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_name",
+        "name": "cdragon:stringtable:kiwi_echocast_name",
         "names": {
-          "en": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_name",
-          "zh_tw": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_name",
-          "zh_cn": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_name",
-          "ja": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_name",
-          "ko": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_name",
-          "es": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_name",
-          "pt_br": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_name",
-          "de": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_name",
-          "fr": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_name",
-          "ru": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_name",
-          "vi": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_name",
-          "tr": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_name",
-          "pl": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_name"
+          "en": "cdragon:stringtable:kiwi_echocast_name",
+          "zh_tw": "cdragon:stringtable:kiwi_echocast_name",
+          "zh_cn": "cdragon:stringtable:kiwi_echocast_name",
+          "ja": "cdragon:stringtable:kiwi_echocast_name",
+          "ko": "cdragon:stringtable:kiwi_echocast_name",
+          "es": "cdragon:stringtable:kiwi_echocast_name",
+          "pt_br": "cdragon:stringtable:kiwi_echocast_name",
+          "de": "cdragon:stringtable:kiwi_echocast_name",
+          "fr": "cdragon:stringtable:kiwi_echocast_name",
+          "ru": "cdragon:stringtable:kiwi_echocast_name",
+          "vi": "cdragon:stringtable:kiwi_echocast_name",
+          "tr": "cdragon:stringtable:kiwi_echocast_name",
+          "pl": "cdragon:stringtable:kiwi_echocast_name"
         },
         "rarity": "cdragon:cherry-augments.rarity",
         "icon": {
@@ -41444,65 +41463,66 @@
           "rosterSmall": "cdragon:cherry-augments.augmentSmallIconPath"
         },
         "effectText": {
-          "desc": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_summary",
-          "tooltip": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_tooltip"
+          "desc": "cdragon:stringtable:kiwi_echocast_summary",
+          "tooltip": "cdragon:stringtable:kiwi_echocast_tooltip"
         },
         "effectTextByLocale": {
           "en": {
-            "desc": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_summary",
-            "tooltip": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_tooltip"
+            "desc": "cdragon:stringtable:kiwi_echocast_summary",
+            "tooltip": "cdragon:stringtable:kiwi_echocast_tooltip"
           },
           "zh_tw": {
-            "desc": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_summary",
-            "tooltip": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_tooltip"
+            "desc": "cdragon:stringtable:kiwi_echocast_summary",
+            "tooltip": "cdragon:stringtable:kiwi_echocast_tooltip"
           },
           "zh_cn": {
-            "desc": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_summary",
-            "tooltip": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_tooltip"
+            "desc": "cdragon:stringtable:kiwi_echocast_summary",
+            "tooltip": "cdragon:stringtable:kiwi_echocast_tooltip"
           },
           "ja": {
-            "desc": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_summary",
-            "tooltip": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_tooltip"
+            "desc": "cdragon:stringtable:kiwi_echocast_summary",
+            "tooltip": "cdragon:stringtable:kiwi_echocast_tooltip"
           },
           "ko": {
-            "desc": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_summary",
-            "tooltip": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_tooltip"
+            "desc": "cdragon:stringtable:kiwi_echocast_summary",
+            "tooltip": "cdragon:stringtable:kiwi_echocast_tooltip"
           },
           "es": {
-            "desc": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_summary",
-            "tooltip": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_tooltip"
+            "desc": "cdragon:stringtable:kiwi_echocast_summary",
+            "tooltip": "cdragon:stringtable:kiwi_echocast_tooltip"
           },
           "pt_br": {
-            "desc": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_summary",
-            "tooltip": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_tooltip"
+            "desc": "cdragon:stringtable:kiwi_echocast_summary",
+            "tooltip": "cdragon:stringtable:kiwi_echocast_tooltip"
           },
           "de": {
-            "desc": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_summary",
-            "tooltip": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_tooltip"
+            "desc": "cdragon:stringtable:kiwi_echocast_summary",
+            "tooltip": "cdragon:stringtable:kiwi_echocast_tooltip"
           },
           "fr": {
-            "desc": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_summary",
-            "tooltip": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_tooltip"
+            "desc": "cdragon:stringtable:kiwi_echocast_summary",
+            "tooltip": "cdragon:stringtable:kiwi_echocast_tooltip"
           },
           "ru": {
-            "desc": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_summary",
-            "tooltip": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_tooltip"
+            "desc": "cdragon:stringtable:kiwi_echocast_summary",
+            "tooltip": "cdragon:stringtable:kiwi_echocast_tooltip"
           },
           "vi": {
-            "desc": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_summary",
-            "tooltip": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_tooltip"
+            "desc": "cdragon:stringtable:kiwi_echocast_summary",
+            "tooltip": "cdragon:stringtable:kiwi_echocast_tooltip"
           },
           "tr": {
-            "desc": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_summary",
-            "tooltip": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_tooltip"
+            "desc": "cdragon:stringtable:kiwi_echocast_summary",
+            "tooltip": "cdragon:stringtable:kiwi_echocast_tooltip"
           },
           "pl": {
-            "desc": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_summary",
-            "tooltip": "cdragon:stringtable:kiwi_ability_selfaoe_doublecast_tooltip"
+            "desc": "cdragon:stringtable:kiwi_echocast_summary",
+            "tooltip": "cdragon:stringtable:kiwi_echocast_tooltip"
           }
         },
         "dataValues": "",
-        "calculations": ""
+        "calculations": "",
+        "membership": "cdragon:kiwi.bin.AugmentList"
       }
     },
     {
@@ -42540,60 +42560,60 @@
       },
       "effectText": {
         "desc": "",
-        "tooltip": "Gain <crit>@Calc_Bonus_Crit_Damage@ Critical Strike Damage</crit> and <scaleAD>@Calc_Bonus_AD@ bonus Attack Damage</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ of your Attack Speed</attackSpeed> is converted into <crit>Critical Strike Damage</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Attack Speed</attackSpeed> to <crit>@Calc_Crit_Damage_Per_AS@ Critical Strike Damage</crit>)<br><br><rules>Current bonus Critical Strike Damage: @f1.1@%</rules>"
+        "tooltip": "Gain <crit>@Calc_Bonus_Crit_Damage@ Critical Strike Damage</crit>, <scaleAD>@Calc_Bonus_AD@ bonus Attack Damage</scaleAD>, and <scaleAD>@FlatAD@ bonus Attack Damage</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ of your Attack Speed</attackSpeed> is converted into <crit>Critical Strike Damage</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Attack Speed</attackSpeed> to <crit>@Calc_Crit_Damage_Per_AS@ Critical Strike Damage</crit>)<br><br><rules>Current bonus Critical Strike Damage: @f1.1@%</rules>"
       },
       "effectTextByLocale": {
         "en": {
           "desc": "",
-          "tooltip": "Gain <crit>@Calc_Bonus_Crit_Damage@ Critical Strike Damage</crit> and <scaleAD>@Calc_Bonus_AD@ bonus Attack Damage</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ of your Attack Speed</attackSpeed> is converted into <crit>Critical Strike Damage</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Attack Speed</attackSpeed> to <crit>@Calc_Crit_Damage_Per_AS@ Critical Strike Damage</crit>)<br><br><rules>Current bonus Critical Strike Damage: @f1.1@%</rules>"
+          "tooltip": "Gain <crit>@Calc_Bonus_Crit_Damage@ Critical Strike Damage</crit>, <scaleAD>@Calc_Bonus_AD@ bonus Attack Damage</scaleAD>, and <scaleAD>@FlatAD@ bonus Attack Damage</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ of your Attack Speed</attackSpeed> is converted into <crit>Critical Strike Damage</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Attack Speed</attackSpeed> to <crit>@Calc_Crit_Damage_Per_AS@ Critical Strike Damage</crit>)<br><br><rules>Current bonus Critical Strike Damage: @f1.1@%</rules>"
         },
         "zh_tw": {
-          "desc": "獲得<crit>@Calc_Bonus_Crit_Damage@暴擊傷害</crit>和<scaleAD>@Calc_Bonus_AD@額外物攻</scaleAD>。<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@攻速</attackSpeed>轉換為<crit>暴擊傷害</crit>。",
-          "tooltip": "獲得<crit>@Calc_Bonus_Crit_Damage@暴擊傷害</crit>和<scaleAD>@Calc_Bonus_AD@額外物攻</scaleAD>。<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@攻速</attackSpeed>轉換為<crit>暴擊傷害</crit>。<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@攻速</attackSpeed>轉換為<crit>@Calc_Crit_Damage_Per_AS@暴擊傷害</crit>)<br><br><rules>目前額外暴擊傷害：@f1.1@%</rules>"
+          "desc": "獲得<crit>@Calc_Bonus_Crit_Damage@暴擊傷害</crit>、<scaleAD>@Calc_Bonus_AD@額外物攻</scaleAD>和<scaleAD>@FlatAD@額外物攻</scaleAD>。<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@攻速</attackSpeed>轉換為<crit>暴擊傷害</crit>。",
+          "tooltip": "獲得<crit>@Calc_Bonus_Crit_Damage@暴擊傷害</crit>、<scaleAD>@Calc_Bonus_AD@額外物攻</scaleAD>和<scaleAD>@FlatAD@額外物攻</scaleAD>。<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@攻速</attackSpeed>轉換為<crit>暴擊傷害</crit>。<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@攻速</attackSpeed>轉換為<crit>@Calc_Crit_Damage_Per_AS@暴擊傷害</crit>)<br><br><rules>目前額外暴擊傷害：@f1.1@%</rules>"
         },
         "zh_cn": {
-          "desc": "获得<crit>@Calc_Bonus_Crit_Damage@暴击伤害</crit>和<scaleAD>@Calc_Bonus_AD@额外攻击力</scaleAD>。<br><br><attackSpeed>你的@Calc_Percent_AS_To_Convert@攻击速度</attackSpeed>转化为<crit>暴击伤害</crit>。",
-          "tooltip": "获得<crit>@Calc_Bonus_Crit_Damage@暴击伤害</crit>和<scaleAD>@Calc_Bonus_AD@额外攻击力</scaleAD>。<br><br><attackSpeed>你的@Calc_Percent_AS_To_Convert@攻击速度</attackSpeed>转化为<crit>暴击伤害</crit>。<br>(每<attackSpeed>@Calc_AS_To_Crit_Damage@攻击速度</attackSpeed>转为<crit>@Calc_Crit_Damage_Per_AS@暴击伤害</crit>)<br><br><rules>当前暴击伤害：@f1.1@%</rules>"
+          "desc": "获得<crit>@Calc_Bonus_Crit_Damage@暴击伤害</crit>、<scaleAD>@Calc_Bonus_AD@额外攻击力</scaleAD>和<scaleAD>@FlatAD@额外攻击力</scaleAD>。<br><br><attackSpeed>你的@Calc_Percent_AS_To_Convert@攻击速度</attackSpeed>转化为<crit>暴击伤害</crit>。",
+          "tooltip": "获得<crit>@Calc_Bonus_Crit_Damage@暴击伤害</crit>、<scaleAD>@Calc_Bonus_AD@额外攻击力</scaleAD>和<scaleAD>@FlatAD@额外攻击力</scaleAD>。<br><br><attackSpeed>你的@Calc_Percent_AS_To_Convert@攻击速度</attackSpeed>转化为<crit>暴击伤害</crit>。<br>(每<attackSpeed>@Calc_AS_To_Crit_Damage@攻击速度</attackSpeed>转为<crit>@Calc_Crit_Damage_Per_AS@暴击伤害</crit>)<br><br><rules>当前额外暴击伤害：@f1.1@%</rules>"
         },
         "ja": {
-          "desc": "<crit>@Calc_Bonus_Crit_Damage@のクリティカルダメージ</crit>と<scaleAD>@Calc_Bonus_AD@の増加攻撃力</scaleAD>を獲得する。<br><br><attackSpeed>攻撃速度の@Calc_Percent_AS_To_Convert@</attackSpeed>が<crit>クリティカルダメージ</crit>に変換される。",
-          "tooltip": "<crit>@Calc_Bonus_Crit_Damage@のクリティカルダメージ</crit>と<scaleAD>@Calc_Bonus_AD@の増加攻撃力</scaleAD>を獲得する。<br><br><attackSpeed>攻撃速度の@Calc_Percent_AS_To_Convert@</attackSpeed>が<crit>クリティカルダメージ</crit>に変換される。<br>(<attackSpeed>攻撃速度@Calc_AS_To_Crit_Damage@</attackSpeed>を<crit>クリティカルダメージ@Calc_Crit_Damage_Per_AS@</crit>に変換)<br><br><rules>現在の追加クリティカルダメージ: @f1.1@%</rules>"
+          "desc": "<crit>@Calc_Bonus_Crit_Damage@のクリティカルダメージ</crit>と<scaleAD>@Calc_Bonus_AD@</scaleAD> + <scaleAD>@FlatAD@の増加攻撃力</scaleAD>を獲得する。<br><br><attackSpeed>攻撃速度の@Calc_Percent_AS_To_Convert@</attackSpeed>が<crit>クリティカルダメージ</crit>に変換される。",
+          "tooltip": "<crit>@Calc_Bonus_Crit_Damage@のクリティカルダメージ</crit>と<scaleAD>@Calc_Bonus_AD@</scaleAD> + <scaleAD>@FlatAD@の増加攻撃力</scaleAD>を獲得する。<br><br><attackSpeed>攻撃速度の@Calc_Percent_AS_To_Convert@</attackSpeed>が<crit>クリティカルダメージ</crit>に変換される。<br>(<attackSpeed>攻撃速度@Calc_AS_To_Crit_Damage@</attackSpeed>を<crit>クリティカルダメージ@Calc_Crit_Damage_Per_AS@</crit>に変換)<br><br><rules>現在の追加クリティカルダメージ: @f1.1@%</rules>"
         },
         "ko": {
-          "desc": "<crit>치명타 피해량을 @Calc_Bonus_Crit_Damage@</crit>, <scaleAD>추가 공격력을 @Calc_Bonus_AD@</scaleAD> 얻습니다.<br><br><attackSpeed>공격 속도의 @Calc_Percent_AS_To_Convert@</attackSpeed>에 해당하는 수치가 <crit>치명타 피해량</crit>으로 전환됩니다.",
-          "tooltip": "<crit>치명타 피해량을 @Calc_Bonus_Crit_Damage@</crit>, <scaleAD>추가 공격력을 @Calc_Bonus_AD@</scaleAD> 얻습니다.<br><br><attackSpeed>공격 속도의 @Calc_Percent_AS_To_Convert@</attackSpeed>에 해당하는 수치가 <crit>치명타 피해량</crit>으로 전환됩니다.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@의 공격 속도</attackSpeed>가 <crit>@Calc_Crit_Damage_Per_AS@의 치명타 피해량</crit>으로 전환)<br><br><rules>현재 추가 치명타 피해량: @f1.1@%</rules>"
+          "desc": "<crit>치명타 피해량을 @Calc_Bonus_Crit_Damage@</crit>, <scaleAD>추가 공격력을 @Calc_Bonus_AD@</scaleAD> 얻으며, <scaleAD>@FlatAD@의 추가 공격력</scaleAD>을 얻습니다.<br><br><attackSpeed>공격 속도의 @Calc_Percent_AS_To_Convert@</attackSpeed>에 해당하는 수치가 <crit>치명타 피해량</crit>으로 전환됩니다.",
+          "tooltip": "<crit>치명타 피해량을 @Calc_Bonus_Crit_Damage@</crit>, <scaleAD>추가 공격력을 @Calc_Bonus_AD@</scaleAD> 얻으며, <scaleAD>@FlatAD@의 추가 공격력</scaleAD>을 얻습니다.<br><br><attackSpeed>공격 속도의 @Calc_Percent_AS_To_Convert@</attackSpeed>에 해당하는 수치가 <crit>치명타 피해량</crit>으로 전환됩니다.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@의 공격 속도</attackSpeed>가 <crit>@Calc_Crit_Damage_Per_AS@의 치명타 피해량</crit>으로 전환)<br><br><rules>현재 추가 치명타 피해량: @f1.1@%</rules>"
         },
         "es": {
-          "desc": "Obtienes <crit>@Calc_Bonus_Crit_Damage@ de daño de Golpe Crítico</crit> y <scaleAD>@Calc_Bonus_AD@ de Daño de Ataque adicional</scaleAD>.<br><br><attackSpeed>Un @Calc_Percent_AS_To_Convert@ de la Velocidad de Ataque</attackSpeed> se convierte en <crit>daño de Golpe Crítico</crit>.",
-          "tooltip": "Obtienes <crit>@Calc_Bonus_Crit_Damage@ de daño de Golpe Crítico</crit> y <scaleAD>@Calc_Bonus_AD@ de Daño de Ataque adicional</scaleAD>.<br><br><attackSpeed>Un @Calc_Percent_AS_To_Convert@ de tu Velocidad de Ataque</attackSpeed> se convierte en <crit>daño de Golpe Crítico</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ de Velocidad de Ataque</attackSpeed> a <crit>@Calc_Crit_Damage_Per_AS@ de daño de Golpe Crítico</crit>).<br><br><rules>Daño de Golpe Crítico adicional actual: @f1.1@%</rules>"
+          "desc": "Obtienes <crit>@Calc_Bonus_Crit_Damage@ de daño de Golpe Crítico</crit>, <scaleAD>@Calc_Bonus_AD@ de Daño de Ataque adicional</scaleAD> y <scaleAD>@FlatAD@ de Daño de Ataque adicional</scaleAD>.<br><br><attackSpeed>Un @Calc_Percent_AS_To_Convert@ de la Velocidad de Ataque</attackSpeed> se convierte en <crit>daño de Golpe Crítico</crit>.",
+          "tooltip": "Obtienes <crit>@Calc_Bonus_Crit_Damage@ de daño de Golpe Crítico</crit>, <scaleAD>@Calc_Bonus_AD@ de Daño de Ataque adicional</scaleAD> y <scaleAD>@FlatAD@ de Daño de Ataque adicional</scaleAD>.<br><br><attackSpeed>Un @Calc_Percent_AS_To_Convert@ de tu Velocidad de Ataque</attackSpeed> se convierte en <crit>daño de Golpe Crítico</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ de Velocidad de Ataque</attackSpeed> a <crit>@Calc_Crit_Damage_Per_AS@ de daño de Golpe Crítico</crit>).<br><br><rules>Daño de Golpe Crítico adicional actual: @f1.1@%</rules>"
         },
         "pt_br": {
-          "desc": "Recebe <crit>@Calc_Bonus_Crit_Damage@ de Dano de Acerto Crítico</crit> e <scaleAD>@Calc_Bonus_AD@ de Dano de Ataque adicional</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ da sua Velocidade de Ataque</attackSpeed> se converte em <crit>Dano de Acerto Crítico</crit>.",
-          "tooltip": "Recebe <crit>@Calc_Bonus_Crit_Damage@ de Dano de Acerto Crítico</crit> e <scaleAD>@Calc_Bonus_AD@ de Dano de Ataque adicional</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ da sua Velocidade de Ataque</attackSpeed> é convertida em <crit>Dano de Acerto Crítico</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ da Velocidade de Ataque</attackSpeed> é convertida em <crit>@Calc_Crit_Damage_Per_AS@ de Dano de Acerto Crítico</crit>)<br><br><rules>Dano de Acerto Crítico adicional atual: @f1.1@%</rules>"
+          "desc": "Recebe <crit>@Calc_Bonus_Crit_Damage@ de Dano de Acerto Crítico</crit>, <scaleAD>@Calc_Bonus_AD@ de Dano de Ataque adicional</scaleAD> e <scaleAD>@FlatAD@ de Dano de Ataque adicional</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ da sua Velocidade de Ataque</attackSpeed> se converte em <crit>Dano de Acerto Crítico</crit>.",
+          "tooltip": "Recebe <crit>@Calc_Bonus_Crit_Damage@ de Dano de Acerto Crítico</crit>, <scaleAD>@Calc_Bonus_AD@ de Dano de Ataque adicional</scaleAD> e <scaleAD>@FlatAD@ de Dano de Ataque adicional</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ da sua Velocidade de Ataque</attackSpeed> é convertida em <crit>Dano de Acerto Crítico</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ da Velocidade de Ataque</attackSpeed> é convertida em <crit>@Calc_Crit_Damage_Per_AS@ de Dano de Acerto Crítico</crit>)<br><br><rules>Dano de Acerto Crítico adicional atual: @f1.1@%</rules>"
         },
         "de": {
-          "desc": "Du erhältst <crit>@Calc_Bonus_Crit_Damage@ kritischen Trefferschaden</crit> und <scaleAD>@Calc_Bonus_AD@ zusätzlichen Angriffsschaden</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ deines Angriffstempos</attackSpeed> wird in <crit>kritischen Trefferschaden</crit> umgewandelt.",
-          "tooltip": "Du erhältst <crit>@Calc_Bonus_Crit_Damage@ kritischen Trefferschaden</crit> und <scaleAD>@Calc_Bonus_AD@ zusätzlichen Angriffsschaden</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ deines Angriffstempos</attackSpeed> wird in <crit>kritischen Trefferschaden</crit> umgewandelt.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Angriffstempo</attackSpeed> zu <crit>@Calc_Crit_Damage_Per_AS@ kritischem Trefferschaden</crit>)<br><br><rules>Aktueller zusätzlicher kritischer Trefferschaden: @f1.1@ %</rules>"
+          "desc": "Du erhältst <crit>@Calc_Bonus_Crit_Damage@ kritischen Trefferschaden</crit>, <scaleAD>@Calc_Bonus_AD@ zusätzlichen Angriffsschaden</scaleAD> und <scaleAD>@FlatAD@zusätzlichen Angriffsschaden</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ deines Angriffstempos</attackSpeed> wird in <crit>kritischen Trefferschaden</crit> umgewandelt.",
+          "tooltip": "Du erhältst <crit>@Calc_Bonus_Crit_Damage@ kritischen Trefferschaden</crit>, <scaleAD>@Calc_Bonus_AD@ zusätzlichen Angriffsschaden</scaleAD> und <scaleAD>@FlatAD@zusätzlichen Angriffsschaden</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ deines Angriffstempos</attackSpeed> wird in <crit>kritischen Trefferschaden</crit> umgewandelt.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Angriffstempo</attackSpeed> zu <crit>@Calc_Crit_Damage_Per_AS@ kritischem Trefferschaden</crit>)<br><br><rules>Aktueller zusätzlicher kritischer Trefferschaden: @f1.1@ %</rules>"
         },
         "fr": {
-          "desc": "Vous gagnez <crit>@Calc_Bonus_Crit_Damage@ de dégâts de coup critique</crit> et <scaleAD>@Calc_Bonus_AD@ dégâts d'attaque bonus</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ de votre vitesse d'attaque</attackSpeed> est convertie en <crit>dégâts de coup critique</crit>.",
-          "tooltip": "Vous gagnez <crit>@Calc_Bonus_Crit_Damage@ de dégâts de coup critique</crit> et <scaleAD>@Calc_Bonus_AD@ dégâts d'attaque bonus</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ de votre vitesse d'attaque</attackSpeed> est convertie en <crit>dégâts de coup critique</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ vitesse d'attaque</attackSpeed> en <crit>@Calc_Crit_Damage_Per_AS@ pts de dégâts de coup critique</crit>)<br><br><rules>Bonus de dégâts de coup critique actuel : @f1.1@%.</rules>"
+          "desc": "Vous gagnez <crit>@Calc_Bonus_Crit_Damage@ dégâts de coup critique</crit>, <scaleAD>@Calc_Bonus_AD@ de dégâts d'attaque bonus</scaleAD>, et <scaleAD>@FlatAD@ dégâts d'attaque bonus</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ de votre vitesse d'attaque</attackSpeed> est convertie en <crit>dégâts de coup critique</crit>.",
+          "tooltip": "Vous gagnez <crit>@Calc_Bonus_Crit_Damage@ dégâts de coup critique</crit>, <scaleAD>@Calc_Bonus_AD@ de dégâts d'attaque bonus</scaleAD>, et <scaleAD>@FlatAD@ dégâts d'attaque bonus</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ de votre vitesse d'attaque</attackSpeed> est convertie en <crit>dégâts de coup critique</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ vitesse d'attaque</attackSpeed> en <crit>@Calc_Crit_Damage_Per_AS@ pts de dégâts de coup critique</crit>)<br><br><rules>Bonus de dégâts de coup critique actuel : @f1.1@%.</rules>"
         },
         "ru": {
-          "desc": "Вы получаете <crit>@Calc_Bonus_Crit_Damage@ крит. урона</crit> и <scaleAD>@Calc_Bonus_AD@ доп. силы атаки</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ вашей скорости атаки</attackSpeed> преобразуется в <crit>крит. урон</crit>.",
-          "tooltip": "Вы получаете <crit>@Calc_Bonus_Crit_Damage@ крит. урона</crit> и <scaleAD>@Calc_Bonus_AD@ доп. силы атаки</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ вашей скорости атаки</attackSpeed> преобразуется в <crit>крит. урон</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ скорости атаки</attackSpeed> в <crit>@Calc_Crit_Damage_Per_AS@ крит. урона</crit>)<br><br><rules>Тек. доп. крит. урон: @f1.1@%</rules>"
+          "desc": "Вы получаете <crit>@Calc_Bonus_Crit_Damage@ крит. урона</crit>, <scaleAD>@Calc_Bonus_AD@ доп. силы атаки</scaleAD> и <scaleAD>@FlatAD@ доп. силы атаки</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ вашей скорости атаки</attackSpeed> преобразуется в <crit>крит. урон</crit>.",
+          "tooltip": "Вы получаете <crit>@Calc_Bonus_Crit_Damage@ крит. урона</crit>, <scaleAD>@Calc_Bonus_AD@ доп. силы атаки</scaleAD> и <scaleAD>@FlatAD@ доп. силы атаки</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ вашей скорости атаки</attackSpeed> преобразуется в <crit>крит. урон</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ скорости атаки</attackSpeed> в <crit>@Calc_Crit_Damage_Per_AS@ крит. урона</crit>)<br><br><rules>Тек. доп. крит. урон: @f1.1@%</rules>"
         },
         "vi": {
-          "desc": "Nhận <crit>@Calc_Bonus_Crit_Damage@ Sát Thương Chí Mạng</crit> và <scaleAD>@Calc_Bonus_AD@ Sức Mạnh Công Kích cộng thêm</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ Tốc Độ Đánh</attackSpeed> của bạn được chuyển đổi thành <crit>Sát Thương Chí Mạng</crit>.",
-          "tooltip": "Nhận <crit>@Calc_Bonus_Crit_Damage@ Sát Thương Chí Mạng</crit> và <scaleAD>@Calc_Bonus_AD@ Sức Mạnh Công Kích cộng thêm</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ Tốc Độ Đánh</attackSpeed> của bạn được chuyển đổi thành <crit>Sát Thương Chí Mạng</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Tốc Độ Đánh</attackSpeed> thành <crit>@Calc_Crit_Damage_Per_AS@ Sát Thương Chí Mạng</crit>)<br><br><rules>Sát Thương Chí Mạng cộng thêm hiện tại: @f1.1@%</rules>"
+          "desc": "Tăng <crit>@Calc_Bonus_Crit_Damage@ Sát Thương Chí Mạng</crit>, <scaleAD>@Calc_Bonus_AD@ Sức Mạnh Công Kích cộng thêm</scaleAD> và <scaleAD>@FlatAD@ Sức Mạnh Công Kích cộng thêm</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ Tốc Độ Đánh</attackSpeed> của bạn được chuyển đổi thành <crit>Sát Thương Chí Mạng</crit>.",
+          "tooltip": "Tăng <crit>@Calc_Bonus_Crit_Damage@ Sát Thương Chí Mạng</crit>, <scaleAD>@Calc_Bonus_AD@ Sức Mạnh Công Kích cộng thêm</scaleAD> và <scaleAD>@FlatAD@ Sức Mạnh Công Kích cộng thêm</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ Tốc Độ Đánh</attackSpeed> của bạn được chuyển đổi thành <crit>Sát Thương Chí Mạng</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Tốc Độ Đánh</attackSpeed> thành <crit>@Calc_Crit_Damage_Per_AS@ Sát Thương Chí Mạng</crit>)<br><br><rules>Sát Thương Chí Mạng cộng thêm hiện tại: @f1.1@%</rules>"
         },
         "tr": {
-          "desc": "<crit>@Calc_Bonus_Crit_Damage@ Kritik Vuruş Hasarı</crit> ve <scaleAD>@Calc_Bonus_AD@ İlave Saldırı Gücü</scaleAD> kazanırsın.<br><br><attackSpeed>Saldırı hızının @Calc_Percent_AS_To_Convert@ kadarı</attackSpeed> <crit>kritik vuruş hasarına</crit> dönüştürülür.",
-          "tooltip": "<crit>@Calc_Bonus_Crit_Damage@ Kritik Vuruş Hasarı</crit> ve <scaleAD>@Calc_Bonus_AD@ İlave Saldırı Gücü</scaleAD> kazanırsın.<br><br><attackSpeed>Saldırı hızının @Calc_Percent_AS_To_Convert@ kadarı</attackSpeed> <crit>kritik vuruş hasarına</crit> dönüştürülür.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Saldırı Hızı</attackSpeed> <crit>@Calc_Crit_Damage_Per_AS@ Kritik Vuruş Hasarına</crit>)<br><br><rules>Mevcut İlave Kritik Vuruş Hasarı: %@f1.1@</rules>"
+          "desc": "<crit>@Calc_Bonus_Crit_Damage@ Kritik Vuruş Hasarı</crit>, <scaleAD>@Calc_Bonus_AD@ İlave Saldırı Gücü</scaleAD> ve <scaleAD>@FlatAD@ İlave Saldırı Gücü</scaleAD> kazanırsın.<br><br><attackSpeed>Saldırı hızının @Calc_Percent_AS_To_Convert@ kadarı</attackSpeed> <crit>kritik vuruş hasarına</crit> dönüştürülür.",
+          "tooltip": "<crit>@Calc_Bonus_Crit_Damage@ Kritik Vuruş Hasarı</crit>, <scaleAD>@Calc_Bonus_AD@ İlave Saldırı Gücü</scaleAD> ve <scaleAD>@FlatAD@ İlave Saldırı Gücü</scaleAD> kazanırsın.<br><br><attackSpeed>Saldırı hızının @Calc_Percent_AS_To_Convert@ kadarı</attackSpeed> <crit>kritik vuruş hasarına</crit> dönüştürülür.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Saldırı Hızı</attackSpeed> <crit>@Calc_Crit_Damage_Per_AS@ Kritik Vuruş Hasarına</crit>)<br><br><rules>Mevcut İlave Kritik Vuruş Hasarı: %@f1.1@</rules>"
         },
         "pl": {
-          "desc": "Zyskaj <crit>@Calc_Bonus_Crit_Damage@ obrażeń od trafienia krytycznego</crit> i <scaleAD>@Calc_Bonus_AD@ dodatkowych obrażeń od ataku</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ twojej prędkości ataku</attackSpeed> jest zamieniane na <crit>obrażenia od trafienia krytycznego</crit>.",
-          "tooltip": "Zyskaj <crit>@Calc_Bonus_Crit_Damage@ obrażeń od trafienia krytycznego</crit> i <scaleAD>@Calc_Bonus_AD@ dodatkowych obrażeń od ataku</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ twojej prędkości ataku</attackSpeed> jest zamieniane na <crit>obrażenia od trafienia krytycznego</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ prędkości ataku</attackSpeed> na <crit>@Calc_Crit_Damage_Per_AS@ obrażeń trafienia krytycznego</crit>.<br><br><rules>Aktualne dodatkowe obrażenia trafienia krytycznego: @f1.1@%</rules>"
+          "desc": "Zyskaj <crit>@Calc_Bonus_Crit_Damage@ pkt. obrażeń trafienia krytycznego</crit>, <scaleAD>@Calc_Bonus_AD@ pkt. dodatkowych obrażeń od ataku</scaleAD> i <scaleAD>@FlatAD@ pkt. dodatkowych obrażeń od ataku</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ twojej prędkości ataku</attackSpeed> jest zamieniane na <crit>obrażenia trafienia krytycznego</crit>.",
+          "tooltip": "Zyskaj <crit>@Calc_Bonus_Crit_Damage@ pkt. obrażeń trafienia krytycznego</crit>, <scaleAD>@Calc_Bonus_AD@ pkt. dodatkowych obrażeń od ataku</scaleAD> i <scaleAD>@FlatAD@ pkt. dodatkowych obrażeń od ataku</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ twojej prędkości ataku</attackSpeed> jest zamieniane na <crit>obrażenia trafienia krytycznego</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ prędkości ataku</attackSpeed> na <crit>@Calc_Crit_Damage_Per_AS@ obrażeń trafienia krytycznego</crit>).<br><br><rules>Aktualne dodatkowe obrażenia trafienia krytycznego: @f1.1@%</rules>"
         }
       },
       "dataValues": {},
@@ -42778,7 +42798,7 @@
           "tooltip": "Vous gagnez @Haste@ d'accélération de sort d'invocateur pour votre <spellName>Boule de neige</spellName>. <br><br>Votre Boule de neige est <attention>ÉNORME</attention> et traverse les sbires. Elle <status>ralentit</status> les ennemis de @MoveSpeedModTooltip*100@% pendant @SlowDuration@ sec, elle <status>projette dans les airs</status> les ennemis pendant @KnockUpDuration@ sec et elle inflige <magicDamage>@SnowballDamage@ pts de dégâts</magicDamage> bonus.<br><br><rules>Si vous n'en avez pas, vous gagnez une <spellName>Boule de neige</spellName>.</rules>"
         },
         "ru": {
-          "desc": "Ускорение умений для <spellName>Снежного кома</spellName> увеличено на @Haste@. <br><br>Ваш снежный ком <attention>УВЕЛИЧЕН</attention> в размере и может проходить сквозь миньонов. Он <status>замедляет</status> и <status>подбрасывает</status> чемпионов, а также наносит им дополнительный <magicDamage>урон</magicDamage>.<br><br><rules>Если у вас нет <spellName>Снежного кома</spellName>, вы получаете его.</rules>",
+          "desc": "Ускорение умений для <spellName>Снежного кома</spellName> увеличено на @Haste@. <br><br>Ваш снежный ком <attention>УВЕЛИЧЕН</attention> в размере и может проходить сквозь миньонов. Он <status>замедляет</status> и <status>подбрасывает</status> чемпионов, а также наносит им дополнительный <magicDamage>урон</magicDamage>.<br><rules>Если у вас нет <spellName>Снежного кома</spellName>, вы получаете его.</rules>",
           "tooltip": "Ускорение умений для <spellName>Снежного кома</spellName> увеличено на @Haste@. <br><br>Ваш снежный ком <attention>УВЕЛИЧЕН</attention> в размере и может проходить сквозь миньонов. Он <status>замедляет</status> врагов на @MoveSpeedModTooltip*100@% на @SlowDuration@ сек., <status>подбрасывает</status> их на @KnockUpDuration@ сек., а также дополнительно наносит им <magicDamage>@SnowballDamage@ ед. урона</magicDamage>.<br><br><rules>Если у вас нет <spellName>Снежного кома</spellName>, вы получаете его.</rules>"
         },
         "vi": {
@@ -43567,7 +43587,7 @@
           "tooltip": "Sau khi thi triển một kỹ năng, đòn đánh kế tiếp của bạn sẽ nảy sang kẻ địch gần nhất.<br><br><font color='#F0C200'>NHIỆM VỤ:</font> Nảy đòn đánh trúng Tướng địch<br><br><font color='#F0C200'>PHẦN THƯỞNG:</font> Nhận <physicalDamage>+@ADPerMilestone@SMCK</physicalDamage> và thêm một lần nảy với mỗi Cấp Nhiệm Vụ<br><br>Tổng SMCK Nhận Được: @f1@"
         },
         "tr": {
-          "desc": "Bir yetenek kullandıktan sonraki ilk saldırın en yakındaki rakibe seker.<br><br><font color='#F0C200'>HEDEF:</font> Saldırıları rakip şampiyonlara sektir.<br><br><font color='#F0C200'>ÖDÜL:</font> Hedef seviyesi başına <physicalDamage>Saldırı Gücü @ADPerMilestone@ %i:scaleAD%</physicalDamage> ve fazladan sekme kazanırsın.",
+          "desc": "Bir yetenek kullandıktan sonraki ilk saldırın en yakındaki rakibe seker.<br><br><font color='#F0C200'>HEDEF:</font> Saldırıları rakip şampiyonlara sektir.<br><br><font color='#F0C200'>ÖDÜL:</font> Hedef seviyesi başına <physicalDamage>@ADPerMilestone@ Saldırı Gücü %i:scaleAD%</physicalDamage> ve fazladan sekme kazanırsın.",
           "tooltip": "Bir yetenek kullandıktan sonraki ilk saldırın en yakındaki rakibe seker.<br><br><font color='#F0C200'>HEDEF:</font> Saldırıları rakip şampiyonlara sektir.<br><br><font color='#F0C200'>ÖDÜL:</font> Hedef seviyesi başına <physicalDamage>@ADPerMilestone@ SG</physicalDamage> ve fazladan sekme kazanırsın.<br><br>Kazanılan Toplam SG: @f1@"
         },
         "pl": {
@@ -47900,7 +47920,7 @@
           "tooltip": "<healing>Hồi Máu</healing> hoặc <shield>Tạo Lá Chắn</shield> cho tướng đồng minh sẽ thu hút <keyword>Bướm</keyword> tới quanh bạn. <br><br>Sau khi thu hút @MaxButterfly@ con <keyword>Bướm</keyword>, gây sát thương lên tướng địch sẽ phóng toàn bộ lượng Bướm vào mục tiêu, mỗi con gây <magicDamage>@SingleFireDamage@ Sát Thương Phép</magicDamage>, các lần trúng tiếp theo gây @RepeatDamageMod@ sát thương.<br><br><rules>Sát Thương Gây Ra: @f1@</rules>"
         },
         "tr": {
-          "desc": "Takım arkadaşlarını <healing>iyileştirmek</healing> veya onlara <shield>kalkan</shield> sağlamak <keyword>kelebek</keyword> biriktirir.<br><br>@MaxButterfly@ <keyword>kelebeğe</keyword> ulaşıldığında bir rakip şampiyona hasar vermek tüm kelebekleri ona göndererek <magicDamage>büyü hasarı</magicDamage> verir.",
+          "desc": "Takım arkadaşlarını <healing>iyileştirmek</healing> veya onlara <shield>kalkan</shield> sağlamak <keyword>kelebek</keyword> biriktirir.<br><br>@MaxButterfly@ <keyword>kelebeğe</keyword> ulaşıldığında bir rakip şampiyona hasar vermek, tüm kelebekleri ona göndererek <magicDamage>büyü hasarı</magicDamage> verir.",
           "tooltip": "Takım arkadaşlarını <healing>iyileştirmek</healing> veya onlara <shield>kalkan</shield> sağlamak etrafında <keyword>kelebek</keyword> biriktirir.<br><br>@MaxButterfly@ <keyword>kelebeğe</keyword> ulaşıldığında bir rakip şampiyona hasar vermek tüm kelebekleri ona gönderir. Kelebeklerin her biri <magicDamage>@SingleFireDamage@ Büyü Hasarı</magicDamage> ve sonraki isabetler ise @RepeatDamageMod@ Hasar verir.<br><br><rules>Verilen Hasar: @f1@</rules>"
         },
         "pl": {
@@ -52426,7 +52446,7 @@
         },
         "tr": {
           "desc": "Azami saldırı menziline yakın mesafeden yapılan saldırılar isabet halinde ilave <physicalDamage>fiziksel hasar</physicalDamage> verir.",
-          "tooltip": "Azami saldırı menzilinin en az @MaxDistanceProximityTooltip@ Birim uzağından yapılan saldırılar {{ Item_Keyword_OnHit }} <physicalDamage>@AdditionalDamage@ İlave Fiziksel Hasar</physicalDamage> verir.<br><br><rules>Yapılan Uzun Menzilli Saldırılar: @f1@</rules><br>"
+          "tooltip": "Azami saldırı menzilinin @MaxDistanceProximityTooltip@ kadarından daha uzak bir mesafeden yapılan saldırılar {{ Item_Keyword_OnHit }} <physicalDamage>@AdditionalDamage@ İlave Fiziksel Hasar</physicalDamage> verir.<br><br><rules>Yapılan Uzun Menzilli Saldırılar: @f1@</rules><br>"
         },
         "pl": {
           "desc": "Ataki wyprowadzone blisko twojego maks. zasięgu ataku zadają dodatkowe <physicalDamage>obrażenia fizyczne</physicalDamage> przy trafieniu.",
@@ -56129,8 +56149,8 @@
           "tooltip": "<scaleMR>@Calc_FlatMR@의 마법 저항력</scaleMR>%i:scaleMR%을 얻고, 추가 <scaleMR>마법 저항력</scaleMR>이 @Calc_BonusMRPercent@ 증가합니다. <br><br><rules>획득한 추가 <scaleMR>마법 저항력</scaleMR>: @f1@</rules>"
         },
         "es": {
-          "desc": "Obtienes %i:scaleMR% <scaleMR>@Calc_FlatMR@ de Resistencia Mágica</scaleMR>. Luego, tu Resistencia <scaleMR>Mágica</scaleMR> adicional aumenta en @Calc_BonusMRPercent@.",
-          "tooltip": "Obtienes %i:scaleMR% <scaleMR>@Calc_FlatMR@ de Resistencia Mágica</scaleMR>. Luego, tu Resistencia <scaleMR>Mágica</scaleMR> adicional aumenta en @Calc_BonusMRPercent@. <br><br><rules><scaleMR>Resistencia Mágica</scaleMR> adicional obtenida: @f1@</rules>"
+          "desc": "Obtienes %i:scaleMR% <scaleMR>@Calc_FlatMR@ de Resistencia Mágica</scaleMR>. Luego, tu <scaleMR>Resistencia Mágica</scaleMR> adicional aumenta en @Calc_BonusMRPercent@.",
+          "tooltip": "Obtienes %i:scaleMR% <scaleMR>@Calc_FlatMR@ de Resistencia Mágica</scaleMR>. Luego, tu <scaleMR>Resistencia Mágica</scaleMR> adicional aumenta en @Calc_BonusMRPercent@. <br><br><rules><scaleMR>Resistencia Mágica</scaleMR> adicional obtenida: @f1@</rules>"
         },
         "pt_br": {
           "desc": "Recebe %i:scaleMR%<scaleMR>@Calc_FlatMR@ de Resistência Mágica</scaleMR>, depois recebe @Calc_BonusMRPercent@ de <scaleMR>Resistência Mágica adicional</scaleMR>.",
@@ -63722,7 +63742,7 @@
           "kinds": [
             "name"
           ],
-          "pool": false
+          "pool": true
         }
       },
       "name": "Surge Field",
@@ -63753,56 +63773,56 @@
       },
       "effectTextByLocale": {
         "en": {
-          "desc": "On Ultimate cast, spawn a <keywordMajor>Zone</keywordMajor> that grants <scaleAbilityHaste>Ability Haste</scaleAbilityHaste> and <speed>Movement Speed</speed>. While inside, it fires missiles that deal <magicDamage>@MissileDamagePercent*100@% of your damage</magicDamage>.",
-          "tooltip": "On ultimate cast, spawn a <keywordMajor>Zone</keywordMajor> around you. While in it, gain <scaleAbilityHaste>@ZoneAbilityHaste@ Ability Haste</scaleAbilityHaste>, <speed>@ZoneMovementSpeed*100@% Movement Speed</speed>, and fire missiles that deal <magicDamage>@MissileDamagePercent*100@% of damage dealt</magicDamage> to enemies.<br><br>The <keywordMajor>Zone</keywordMajor> follows you the first time you leave it and expires after a short duration the second time you do so.<br><br>Missile Damage: @f1@"
+          "desc": "Gain <spellName>Surge Field</spellName> Summoner Spell.<br><br>On cast, spawn a <keywordMajor>Zone</keywordMajor> that grants you <speed>Movement Speed</speed> and <scaleAbilityHaste>Ability Haste</scaleAbilityHaste>. While you're inside, it fires missiles that deal <magicDamage>@MissileDamagePercent@ of your damage</magicDamage>.",
+          "tooltip": "Gain <spellName>Surge Field</spellName> Summoner Spell.<br><br>On cast, spawn a <keywordMajor>Zone</keywordMajor> for @Buff_Duration@ seconds. While inside, gain <speed>@ZoneMovementSpeed@ Movement Speed</speed> and <scaleAbilityHaste>@ZoneAbilityHaste@ Basic Ability Haste</scaleAbilityHaste>, and fire missiles that deal <magicDamage>@MissileDamagePercent@ of damage dealt</magicDamage> to enemies.<br><br><rules>Cooldown starts when the Zone expires.</rules><br><br>Missile Damage: @f1@"
         },
         "zh_tw": {
-          "desc": "施放大絕時，生成一個<keywordMajor>區域</keywordMajor>，為你提供<scaleAbilityHaste>技能加速</scaleAbilityHaste>和<speed>跑速</speed>。在裡面時，會發射飛彈，造成<magicDamage>等同於你@MissileDamagePercent*100@%的傷害</magicDamage>。",
-          "tooltip": "施放大絕時，在你周圍生成一個<keywordMajor>區域</keywordMajor>。身在其中時，獲得<scaleAbilityHaste>@ZoneAbilityHaste@技能加速</scaleAbilityHaste>和<speed>@ZoneMovementSpeed*100@%跑速</speed>，且會發射飛彈，傷害量等同你對敵軍造成傷害的<magicDamage>@MissileDamagePercent*100@%</magicDamage>。<br><br>首次離開時，<keywordMajor>區域</keywordMajor>會隨著你移動；第二次離開時，區域會在不久後消失。<br><br>飛彈傷害：@f1@"
+          "desc": "獲得<spellName>高能量場域</spellName>召喚師技能。<br><br>施放時，生成一個<keywordMajor>區域</keywordMajor>，賦予你<speed>跑速</speed>和<scaleAbilityHaste>技能加速</scaleAbilityHaste>。你在區域內時，會發射飛彈，造成等同於<magicDamage>你@MissileDamagePercent@的傷害</magicDamage>。",
+          "tooltip": "獲得<spellName>高能量場域</spellName>召喚師技能。<br><br>施放時，生成一個<keywordMajor>區域</keywordMajor>，持續@Buff_Duration@秒。在區域內時，獲得<speed>@ZoneMovementSpeed@跑速</speed>和<scaleAbilityHaste>@ZoneAbilityHaste@基礎技能加速</scaleAbilityHaste>，且會發射飛彈，傷害量等同於你對敵軍<magicDamage>造成傷害的@MissileDamagePercent@</magicDamage>。<br><br><rules>冷卻時間會從區域消失時開始計算。</rules><br><br>飛彈傷害：@f1@"
         },
         "zh_cn": {
-          "desc": "在施放终极技能时，在你周围生成一个<keywordMajor>地带</keywordMajor>来提供<scaleAbilityHaste>技能急速</scaleAbilityHaste>和<speed>移动速度</speed>。在其中时，它会发射飞弹，飞弹造成相当于你造成的<magicDamage>@MissileDamagePercent*100@%伤害</magicDamage>。",
-          "tooltip": "在施放终极技能时，在你周围生成一个<keywordMajor>地带</keywordMajor>。在它其中时，获得<scaleAbilityHaste>@ZoneAbilityHaste@技能急速</scaleAbilityHaste>和<speed>@ZoneMovementSpeed*100@%移动速度</speed>，并发射若干飞弹来对敌人们造成<magicDamage>@MissileDamagePercent*100@%已造成伤害</magicDamage>。<br><br>这个<keywordMajor>地带</keywordMajor>会在你第一次离开它时跟随你，并且在你第二次离开它时，它会在短暂持续之后消散。<br><br>飞弹伤害：@f1@"
+          "desc": "获得召唤师技能<spellName>电涌力场</spellName>。<br><br>施放时生成一片<keywordMajor>区域</keywordMajor>，该区域可为你提供<speed>移动速度</speed>和<scaleAbilityHaste>技能急速</scaleAbilityHaste>。当你处于该区域内时，它会发射飞弹，飞弹造成相当于你造成的<magicDamage>@MissileDamagePercent@伤害</magicDamage>。",
+          "tooltip": "获得召唤师技能<spellName>电涌力场</spellName>。<br><br>施放时生成一片持续@Buff_Duration@秒的<keywordMajor>区域</keywordMajor>。在其中时，获得<speed>@ZoneMovementSpeed@移动速度</speed>和<scaleAbilityHaste>@ZoneAbilityHaste@基础技能急速</scaleAbilityHaste>，还会发射飞弹，对敌人造成相当于<magicDamage>@MissileDamagePercent@所造成伤害的伤害</magicDamage>。<br><br><rules>区域持续时间结束时进入冷却时间。</rules><br><br>飞弹伤害：@f1@"
         },
         "ja": {
-          "desc": "アルティメットスキル使用時、<scaleAbilityHaste>スキルヘイスト</scaleAbilityHaste>と<speed>移動速度</speed>が増加する<keywordMajor>ゾーン</keywordMajor>を発生させる。その範囲内にいる間は、ミサイルが発射されて<magicDamage>自身のダメージの@MissileDamagePercent*100@%</magicDamage>のダメージを与える。",
-          "tooltip": "アルティメットスキル使用時、自身の周囲に<keywordMajor>ゾーン</keywordMajor>を発生させる。その中にいる間、<scaleAbilityHaste>スキルヘイストが@ZoneAbilityHaste@</scaleAbilityHaste>、<speed>移動速度が@ZoneMovementSpeed*100@%</speed>増加し、<magicDamage>敵に与えたダメージの@MissileDamagePercent*100@%</magicDamage>にあたるダメージを与えるミサイルを発射する。<br><br><keywordMajor>ゾーン</keywordMajor>は最初に離れた際は追従し、2度目に離れた際は短時間で消滅する。<br><br>ミサイルのダメージ: @f1@"
+          "desc": "サモナースペル<spellName>「サージフィールド」</spellName>を獲得する。<br><br>使用すると、<speed>移動速度</speed>と<scaleAbilityHaste>スキルヘイスト</scaleAbilityHaste>を増加させる<keywordMajor>ゾーン</keywordMajor>を発生させる。その中にいる間は、ミサイルが発射されて<magicDamage>@MissileDamagePercent@自身のダメージの</magicDamage>のダメージを与える。",
+          "tooltip": "サモナースペル<spellName>「サージフィールド」</spellName>を獲得する。<br><br>使用すると、@Buff_Duration@秒間、<keywordMajor>ゾーン</keywordMajor>を発生させる。その中にいる間は、<speed>移動速度が@ZoneMovementSpeed@</speed>、<scaleAbilityHaste>通常スキルヘイストが@ZoneAbilityHaste@</scaleAbilityHaste>増加し、敵に<magicDamage>与えたダメージの@MissileDamagePercent@</magicDamage>にあたるダメージを与えるミサイルを発射する。<br><br><rules>クールダウンはゾーンが消滅した時に開始する。</rules><br><br>ミサイルのダメージ: @f1@"
         },
         "ko": {
-          "desc": "궁극기 사용 시 <scaleAbilityHaste>스킬 가속</scaleAbilityHaste>과 <speed>이동 속도</speed>를 부여하는 <keywordMajor>영역</keywordMajor>을 생성합니다. 영역 내부에 있는 동안 투사체를 발사해 <magicDamage>피해량의 @MissileDamagePercent*100@%</magicDamage>만큼 피해를 입힙니다.",
-          "tooltip": "궁극기 사용 시, 주변에 <keywordMajor>영역</keywordMajor>을 생성합니다. 안에 있는 동안 <scaleAbilityHaste>스킬 가속이 @ZoneAbilityHaste@</scaleAbilityHaste>, <speed>이동 속도가 @ZoneMovementSpeed*100@%</speed> 증가하고 투사체를 발사해 적에게 <magicDamage>입힌 피해량의 @MissileDamagePercent*100@%</magicDamage>만큼 피해를 입힙니다.<br><br><keywordMajor>영역</keywordMajor>은 처음 밖으로 나가면 따라오지만, 두 번째로 나가면 잠시 후 사라집니다.<br><br>투사체 피해량: @f1@"
+          "desc": "<spellName>방출 역장</spellName> 소환사 주문을 얻습니다.<br><br>사용 시 <speed>이동 속도</speed>와 <scaleAbilityHaste>스킬 가속</scaleAbilityHaste>을 부여하는 <keywordMajor>영역</keywordMajor>을 생성합니다. 영역 내부에 있는 동안 투사체를 발사해 <magicDamage>피해량의 @MissileDamagePercent@</magicDamage>만큼 피해를 입힙니다.",
+          "tooltip": "<spellName>방출 역장</spellName> 소환사 주문을 얻습니다.<br><br>사용 시, @Buff_Duration@초간 지속되는 <keywordMajor>영역</keywordMajor>을 생성합니다. 영역 내부에 있는 동안 <speed>이동 속도가 @ZoneMovementSpeed@</speed>, <scaleAbilityHaste>스킬 가속이 @ZoneAbilityHaste@</scaleAbilityHaste> 증가합니다. 또한 투사체를 발사해 적에게 <magicDamage>입힌 피해량의 @MissileDamagePercent@</magicDamage>만큼 피해를 입힙니다.<br><br><rules>영역이 사라지면 재사용 대기시간이 시작됩니다.</rules><br><br>투사체 피해량: @f1@"
         },
         "es": {
-          "desc": "Al lanzar la definitiva, aparece una <keywordMajor>Zona</keywordMajor> que otorga <scaleAbilityHaste>Aceleración de Habilidad</scaleAbilityHaste> y <speed>Velocidad de Movimiento</speed>. Mientras estás dentro, dispara misiles que infligen un <magicDamage>@MissileDamagePercent*100@% de tu daño</magicDamage>.",
-          "tooltip": "Al lanzar la definitiva, creas una <keywordMajor>zona</keywordMajor> en tu ubicación. Mientras estés en la zona, obtienes <scaleAbilityHaste>@ZoneAbilityHaste@ de Aceleración de Habilidad</scaleAbilityHaste>, <speed>@ZoneMovementSpeed*100@% de Velocidad de Movimiento</speed> y disparas proyectiles que infligen un <magicDamage>@MissileDamagePercent*100@% del daño que les infligiste</magicDamage> a los enemigos.<br><br>La <keywordMajor>zona</keywordMajor> te sigue la primera vez que sales de ella, pero desaparece tras una breve demora la segunda vez que lo haces.<br><br>Daño de los proyectiles: @f1@"
+          "desc": "Obtienes el hechizo de invocador <spellName>Campo de Sobrecarga</spellName>.<br><br>Al lanzarlo, creas un <keywordMajor>área</keywordMajor> que te otorga <speed>velocidad de movimiento</speed> y <scaleAbilityHaste>aceleración de habilidad</scaleAbilityHaste>. Mientras estás dentro, disparas proyectiles que infligen un <magicDamage>@MissileDamagePercent@ de tu daño</magicDamage>.",
+          "tooltip": "Obtienes el hechizo de invocador <spellName>Campo de Sobrecarga</spellName>.<br><br>Al lanzarlo, creas un <keywordMajor>área</keywordMajor> durante @Buff_Duration@ seg. Mientras estás dentro, obtienes <speed>@ZoneMovementSpeed@ de Velocidad de Movimiento</speed> y <scaleAbilityHaste>@ZoneAbilityHaste@ de Aceleración de Habilidad</scaleAbilityHaste> para las habilidades básicas. Además, disparas proyectiles que infligen un <magicDamage>@MissileDamagePercent@ del daño infligido</magicDamage> a los enemigos.<br><br><rules>El enfriamiento comienza cuando el área expira.</rules><br><br>Daño de los proyectiles: @f1@"
         },
         "pt_br": {
-          "desc": "Ao usar a ultimate, cria uma <keywordMajor>Zona</keywordMajor> que concede <scaleAbilityHaste>Aceleração de Habilidade</scaleAbilityHaste> e <speed>Velocidade de Movimento</speed>. Enquanto você estiver dentro dela, ela dispara projéteis que causam <magicDamage>@MissileDamagePercent*100@% do seu dano</magicDamage>.",
-          "tooltip": "Ao conjurar a ultimate, cria uma <keywordMajor>Zona</keywordMajor> ao seu redor. Dentro dela, você recebe <scaleAbilityHaste>@ZoneAbilityHaste@ de Aceleração de Habilidade</scaleAbilityHaste>, <speed>@ZoneMovementSpeed*100@% de Velocidade de Movimento</speed> e dispara projéteis que causam <magicDamage>@MissileDamagePercent*100@% do dano causado</magicDamage> a inimigos.<br><br>A <keywordMajor>Zona</keywordMajor> segue você na primeira vez que sair dela e expira após um curto período na segunda vez que sair dela.<br><br>Dano do projétil: @f1@"
+          "desc": "Recebe o Feitiço de Invocador <spellName>Campo de Impulso</spellName>.<br><br>Ao conjurar, cria uma <keywordMajor>Zona</keywordMajor> que concede <speed>Velocidade de Movimento</speed> e <scaleAbilityHaste>Aceleração de Habilidade</scaleAbilityHaste>. Enquanto você estiver dentro dela, ela disparará projéteis que causam <magicDamage>@MissileDamagePercent@ do seu dano</magicDamage>.",
+          "tooltip": "Recebe o Feitiço de Invocador <spellName>Campo de Impulso</spellName>.<br><br>Ao conjurar, cria uma <keywordMajor>Zona</keywordMajor> por @Buff_Duration@s. Dentro dela, você recebe <speed>@ZoneMovementSpeed@ de Velocidade de Movimento</speed> e <scaleAbilityHaste>@ZoneAbilityHaste@ de Aceleração de Habilidade Básica</scaleAbilityHaste> e dispara projéteis que causam <magicDamage>@MissileDamagePercent@ do dano causado</magicDamage> a inimigos.<br><br><rules>O Tempo de Recarga começa quando a Zona termina.</rules><br><br>Dano do projétil: @f1@"
         },
         "de": {
-          "desc": "Wenn du deine ultimative Fähigkeit einsetzt, erschaffst du eine <keywordMajor>Zone</keywordMajor>, die <scaleAbilityHaste>Fähigkeitstempo</scaleAbilityHaste> und <speed>Lauftempo</speed> gewährt. Während du dich darin befindest, werden Geschosse abgefeuert, die <magicDamage>@MissileDamagePercent*100@ % deines Schadens</magicDamage> verursachen.",
-          "tooltip": "Bei Aktivierung der ultimativen Fähigkeit erschaffst du eine <keywordMajor>Zone</keywordMajor> um dich herum. Solange du dich darin befindest, erhältst du <scaleAbilityHaste>@ZoneAbilityHaste@ Fähigkeitstempo</scaleAbilityHaste>, <speed>@ZoneMovementSpeed*100@ % Lauftempo</speed> und feuerst Geschosse ab, die Gegnern <magicDamage>@MissileDamagePercent*100@ % des verursachten Schadens</magicDamage> zufügen.<br><br>Die <keywordMajor>Zone</keywordMajor> folgt dir, wenn du sie das erste Mal verlässt, und verfällt nach kurzer Zeit, wenn du es das zweite Mal tust.<br><br>Raketenschaden: @f1@"
+          "desc": "Du erhältst den Beschwörerzauber <spellName>Wogenfeld</spellName>.<br><br>Bei Aktivierung erscheint eine <keywordMajor>Zone</keywordMajor>, die dir <speed>Lauftempo</speed> und <scaleAbilityHaste>Fähigkeitstempo</scaleAbilityHaste> gewährt. Während du dich darin befindest, werden Geschosse abgefeuert, die <magicDamage>@MissileDamagePercent@ deines Schadens</magicDamage> verursachen.",
+          "tooltip": "Du erhältst den Beschwörerzauber <spellName>Wogenfeld</spellName>.<br><br>Bei Aktivierung erscheint @Buff_Duration@ Sekunden lang eine <keywordMajor>Zone</keywordMajor>. Während du dich darin befindest, erhältst du <speed>@ZoneMovementSpeed@ Lauftempo</speed> und <scaleAbilityHaste>@ZoneAbilityHaste@Grundfähigkeitstempo</scaleAbilityHaste>. Außerdem feuerst du Geschosse ab, die Gegnern <magicDamage>@MissileDamagePercent@ des verursachten Schadens</magicDamage> zufügen.<br><br><rules>Die Abklingzeit beginnt, wenn die Zone verschwindet.</rules><br><br>Geschossschaden: @f1@"
         },
         "fr": {
-          "desc": "Lors du lancement votre ultime, vous créez une <keywordMajor>zone</keywordMajor> qui confère de l'<scaleAbilityHaste>accélération de compétence</scaleAbilityHaste> et de la <speed>vitesse de déplacement</speed>. À l'intérieur, des missiles sont tirés et infligent <magicDamage>@MissileDamagePercent*100@% de vos dégâts</magicDamage>.",
-          "tooltip": "Lors de l'activation de votre compétence ultime, vous générez une <keywordMajor>zone</keywordMajor> autour de vous. Lorsque vous vous trouvez à l'intérieur, vous gagnez <scaleAbilityHaste>@ZoneAbilityHaste@ accélération de compétence</scaleAbilityHaste>, <speed>@ZoneMovementSpeed*100@% de vitesse de déplacement</speed>, et vous tirez des missiles qui infligent <magicDamage>@MissileDamagePercent*100@% des dégâts infligés</magicDamage> aux ennemis.<br><br>La <keywordMajor>zone</keywordMajor> vous suit la première fois que vous la quittez et expire après une courte durée la seconde fois.<br><br>Dégâts des projectiles : @f1@."
+          "desc": "Vous gagnez le sort d'invocateur <spellName>Champ de surcharge</spellName>.<br><br>Au lancement, vous créez une <keywordMajor>zone</keywordMajor> qui vous octroie de la <speed>vitesse de déplacement</speed> et de l'<scaleAbilityHaste>accélération de compétence</scaleAbilityHaste>. Tant que vous êtes à l'intérieur, des projectiles sont tirés et infligent <magicDamage>@MissileDamagePercent@ de vos dégâts</magicDamage>.",
+          "tooltip": "Vous gagnez le sort d'invocateur <spellName>Champ de surcharge</spellName>.<br><br>Au lancement, créez une <keywordMajor>zone</keywordMajor> pendant @Buff_Duration@ sec. Tant que vous êtes à l'intérieur, vous gagnez <speed>@ZoneMovementSpeed@ vitesse de déplacement</speed> et <scaleAbilityHaste>@ZoneAbilityHaste@ accélération de compétence</scaleAbilityHaste> et vous tirez des projectiles qui infligent <magicDamage>@MissileDamagePercent@ des dégâts infligés</magicDamage> aux ennemis.<br><br><rules>Le délai de récupération commence lorsque la zone disparaît.</rules><br><br>Dégâts des projectiles : @f1@."
         },
         "ru": {
-          "desc": "При применении абс. умения вы создаете <keywordMajor>область</keywordMajor>, дающую <scaleAbilityHaste>ускорение умений</scaleAbilityHaste> и <speed>скорость передвижения</speed>. Когда вы в ней, она выпускает снаряды, наносящие <magicDamage>@MissileDamagePercent*100@% от вашего урона</magicDamage>.",
-          "tooltip": "При использовании абс. умения вы создаете вокруг себя <keywordMajor>область</keywordMajor>. В этой области вы получаете <scaleAbilityHaste>@ZoneAbilityHaste@ ускорения умений</scaleAbilityHaste> и <speed>@ZoneMovementSpeed*100@% скорости передвижения</speed>, а также выпускаете снаряды, наносящие <magicDamage>@MissileDamagePercent*100@% от урона</magicDamage>, нанесенного в ней.<br><br>Когда вы впервые покидаете <keywordMajor>область</keywordMajor>, она следует за вами, но во второй раз пропадает после недолгой задержки.<br><br>Урон снарядов: @f1@"
+          "desc": "Вы получаете заклинание призывателя <spellName>Разрядное поле</spellName>.<br><br>Применяя его, вы создаете <keywordMajor>область</keywordMajor>, дающую вам <speed>скорость передвижения</speed> и <scaleAbilityHaste>ускорение умений</scaleAbilityHaste>. Когда вы в ней, она выпускает снаряды, наносящие <magicDamage>@MissileDamagePercent@ от вашего урона</magicDamage>.",
+          "tooltip": "Вы получаете заклинание призывателя <spellName>Разрядное поле</spellName>.<br><br>Применяя его, вы создаете <keywordMajor>область</keywordMajor> на @Buff_Duration@ сек. В ней вы получаете <speed>@ZoneMovementSpeed@ скорости передвижения</speed> и <scaleAbilityHaste>@ZoneAbilityHaste@ ускорения баз. умений</scaleAbilityHaste>, а она выпускает снаряды, наносящие врагам <magicDamage>@MissileDamagePercent@ от вашего урона</magicDamage>.<br><br><rules>Перезарядка начинается, когда исчезает область.</rules><br><br>Урон снарядов: @f1@"
         },
         "vi": {
-          "desc": "Khi dùng Chiêu Cuối, tạo ra một <keywordMajor>Vùng</keywordMajor> giúp tăng <scaleAbilityHaste>Điểm Hồi Kỹ Năng</scaleAbilityHaste> và <speed>Tốc Độ Di Chuyển</speed>. Khi đứng bên trong, nó sẽ bắn ra các đường đạn gây <magicDamage>@MissileDamagePercent*100@% sát thương của bạn</magicDamage>.",
-          "tooltip": "Khi sử dụng chiêu cuối, tạo ra một <keywordMajor>Vùng</keywordMajor> xung quanh bạn. Khi ở trong đó, nhận được <scaleAbilityHaste>@ZoneAbilityHaste@ Điểm Hồi Kỹ Năng</scaleAbilityHaste>, <speed>@ZoneMovementSpeed*100@% Tốc Độ Di Chuyển</speed>, và bắn ra tên lửa gây <magicDamage>@MissileDamagePercent*100@% sát thương gây ra</magicDamage> lên kẻ địch.<br><br>Lần đầu bạn rời khỏi <keywordMajor>Vùng</keywordMajor>, nó sẽ đi theo bạn; đến lần thứ hai, nó sẽ tồn tại thêm trong một khoảng ngắn rồi biến mất.<br><br>Sát Thương Đường Đạn: @f1@"
+          "desc": "Nhận Phép Bổ Trợ <spellName>Trường Năng Lượng</spellName>.<br><br>Khi thi triển, tạo một <keywordMajor>Vùng</keywordMajor> cho bạn <speed>Tốc Độ Di Chuyển</speed> và <scaleAbilityHaste>Điểm Hồi Kỹ Năng</scaleAbilityHaste>. Khi bạn ở bên trong, vùng này sẽ bắn ra các đường đạn gây <magicDamage>@MissileDamagePercent@ sát thương của bạn</magicDamage> và",
+          "tooltip": "Nhận Phép Bổ Trợ <spellName>Trường Năng Lượng</spellName>.<br><br>Khi thi triển, tạo một <keywordMajor>Vùng</keywordMajor> trong @Buff_Duration@ giây. Khi ở bên trong, nhận <speed>@ZoneMovementSpeed@ Tốc Độ Di Chuyển</speed>, <scaleAbilityHaste>@ZoneAbilityHaste@ Điểm Hồi Kỹ Năng Cơ Bản</scaleAbilityHaste> và bắn ra các đường đạn gây <magicDamage>@MissileDamagePercent@ sát thương gây ra</magicDamage> lên kẻ địch.<br><br><rules>Hồi chiêu bắt đầu khi Vùng hết hiệu lực.</rules><br><br>Sát Thương Đường Đạn: @f1@"
         },
         "tr": {
-          "desc": "Ulti kullandığında etrafında <scaleAbilityHaste>yetenek hızı</scaleAbilityHaste> ve <speed>hareket hızı</speed> sağlayan bir <keywordMajor>alan</keywordMajor> oluşur. Alanın içindeyken <magicDamage>hasarının %@MissileDamagePercent*100@</magicDamage> kadarına eşdeğer miktarda hasar veren atışlar gönderirsin.",
-          "tooltip": "Ulti kullandığında etrafında bir <keywordMajor>alan</keywordMajor> oluşur. Alanın içindeyken <scaleAbilityHaste>@ZoneAbilityHaste@ Yetenek Hızı</scaleAbilityHaste> ile <speed>%@ZoneMovementSpeed*100@ Hareket Hızı</speed> kazanırsın ve rakiplere <magicDamage>verdiğin hasarın %@MissileDamagePercent*100@ kadarına eşdeğer miktarda hasar</magicDamage> veren atışlar gönderirsin.<br><br>Alandan ilk kez çıktığında <keywordMajor>alan</keywordMajor> seni takip eder, ikinci kez çıktığında ise kısa bir süre sonra kaybolur.<br><br>Atış Hasarı: @f1@"
+          "desc": "<spellName>Akım Bölgesi</spellName> sihirdar büyüsünü kazanırsın.<br><br>Kullanıldığında sana <speed>hareket hızı</speed> ve <scaleAbilityHaste>yetenek hızı</scaleAbilityHaste> kazandıran bir <keywordMajor>alan</keywordMajor> oluşur. Alanın içindeyken <magicDamage>hasarının @MissileDamagePercent@</magicDamage> kadarını veren atışlar gönderirsin.",
+          "tooltip": "<spellName>Akım Bölgesi</spellName> sihirdar büyüsünü kazanırsın.<br><br>Kullanıldığında @Buff_Duration@ saniyeliğine bir <keywordMajor>alan</keywordMajor> oluşur. Alanın içindeyken <speed>@ZoneMovementSpeed@ Hareket Hızı</speed> ile <scaleAbilityHaste>@ZoneAbilityHaste@ Temel Yetenek Hızı</scaleAbilityHaste> kazanırsın ve rakiplere <magicDamage>verdiğin hasarın @MissileDamagePercent@</magicDamage> kadarını veren atışlar gönderirsin.<br><br><rules>Alan sona erdiğinde bekleme süresi başlar.</rules><br><br>Atış Hasarı: @f1@"
         },
         "pl": {
-          "desc": "Po użyciu superumiejętności stwórz <keywordMajor>strefę</keywordMajor>, która zapewnia <scaleAbilityHaste>przyspieszenie umiejętności</scaleAbilityHaste> i <speed>prędkość ruchu</speed>. Gdy jesteś w środku, wystrzeliwuje pociski, które zadają <magicDamage>@MissileDamagePercent*100@% twoich obrażeń</magicDamage>.",
-          "tooltip": "Po użyciu superumiejętności tworzysz wokół siebie <keywordMajor>strefę</keywordMajor>. W jej obrębie zyskujesz <scaleAbilityHaste>@ZoneAbilityHaste@ jedn. przyspieszenia umiejętności</scaleAbilityHaste>, <speed>@ZoneMovementSpeed*100@% prędkości ruchu</speed> i wystrzeliwujesz pociski, które zadają wrogom obrażenia równe <magicDamage>@MissileDamagePercent*100@% zadanych obrażeń</magicDamage>.<br><br><keywordMajor>Strefa</keywordMajor> podąża za tobą, gdy opuścisz ją po raz pierwszy, i znika po krótkim czasie, gdy zrobisz to po raz drugi.<br><br>Obrażenia pocisków: @f1@ pkt."
+          "desc": "Zyskujesz czar przywoływacza <spellName>Pole Przypływu</spellName>.<br><br>Przy użyciu tworzysz <keywordMajor>strefę</keywordMajor>, która zapewnia ci <speed>prędkość ruchu</speed> oraz <scaleAbilityHaste>przyspieszenie umiejętności</scaleAbilityHaste>. Gdy jesteś w jej obrębie, strefa wystrzeliwuje pociski, które zadają <magicDamage>@MissileDamagePercent@ twoich obrażeń</magicDamage>.",
+          "tooltip": "Zyskujesz czar przywoływacza <spellName>Pole Przypływu</spellName>.<br><br>Przy użyciu tworzysz <keywordMajor>strefę</keywordMajor> na @Buff_Duration@ sek. W jej obrębie zyskujesz <speed>@ZoneMovementSpeed@ jedn. prędkości ruchu</speed> i <scaleAbilityHaste>@ZoneAbilityHaste@ jedn. przyspieszenia podstawowych umiejętności</scaleAbilityHaste> oraz wystrzeliwujesz pociski, które zadają wrogom obrażenia równe <magicDamage>@MissileDamagePercent@ zadanych obrażeń</magicDamage>.<br><br><rules>Czas odnowienia rozpoczyna się, gdy strefa wygaśnie.</rules><br><br>Obrażenia pocisków: @f1@ pkt."
         }
       },
       "dataValues": {},

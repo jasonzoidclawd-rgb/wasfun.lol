@@ -1,6 +1,6 @@
 {
   "patch": "26.23",
-  "scraped_at": "2026-12-08T07:23:34.954544+00:00",
+  "scraped_at": "2026-12-09T13:20:47.314058+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -10,9 +10,9 @@
   "counts": {
     "augments": 322,
     "availability": {
-      "confirmed_live": 235,
+      "confirmed_live": 260,
       "candidate_registry_present": 0,
-      "disabled": 27,
+      "disabled": 2,
       "removed": 57,
       "unverified_legacy": 3,
       "conflict": 0
@@ -7180,11 +7180,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "哎呀，我的金幣！",
       "name_zh_CN": "哎哟，我的硬币！",
@@ -7875,19 +7875,19 @@
       "name_pl": "Ok, Bumerangu",
       "wikiDescription": "Automatically cast an improved version of Sivir's Boomerang Blade at the closest nearby enemy champion within 1250 units, dealing 40 – 200 (based on level) (+ 30% bonus AD) (+ 20% AP) adaptive damage to enemies hit (10 second cooldown).",
       "wikiRarity": "gold",
-      "description_zh_TW": "每@Cooldown@秒自動施放對鄰近敵軍發射回力鏢。",
-      "description_zh_CN": "每@Cooldown@秒朝着一个附近的敌人自动施放投掷一个回力镖。",
-      "description_ja": "@Cooldown@秒ごとに、近くの敵1体に対してブーメランが自動発動で発射される。",
-      "description_ko": "자동 사용 @Cooldown@초마다 근처 적에게 부메랑을 던집니다.",
-      "description_es": "Autolanzamiento lanza un búmeran a un enemigo cercano cada @Cooldown@ seg.",
-      "description_pt_BR": "Conjura automaticamente um bumerangue arremessado em um inimigo próximo a cada @Cooldown@s.",
-      "description_de": "Du feuerst alle @Cooldown@ Sekunden automatisch einen Bumerang auf einen Gegner in der Nähe.",
-      "description_fr": "Toutes les @Cooldown@ sec, vous lancez automatiquement un boomerang sur un ennemi proche.",
-      "description_ru": "Автоматически: раз в @Cooldown@ сек. вы запускаете во врага рядом бумеранг.",
-      "description_vi": "Tự Động phóng ra 1 boomerang vào 1 tướng địch gần bên sau mỗi @Cooldown@ giây.",
-      "description_tr": "Her @Cooldown@ saniyede bir yakınındaki bir rakibe otomatik olarak bumerang gönderirsin.",
-      "description_pl": "Automatycznie ciskasz bumerangiem w pobliskiego wroga co @Cooldown@ sek.",
-      "description": "Autocast throw a boomerang at a nearby enemy every @Cooldown@s."
+      "description_zh_TW": "每7秒自動施放對鄰近敵軍發射回力鏢。",
+      "description_zh_CN": "每7秒朝着一个附近的敌人自动施放投掷一个回力镖。",
+      "description_ja": "7秒ごとに、近くの敵1体に対してブーメランが自動発動で発射される。",
+      "description_ko": "7초마다 자동 사용으로 주변 적에게 부메랑을 던집니다.",
+      "description_es": "Autolanzamiento lanza un búmeran a un enemigo cercano cada 7 seg.",
+      "description_pt_BR": "Conjura Automaticamente um bumerangue arremessado em um inimigo próximo a cada 7s.",
+      "description_de": "Du feuerst alle 7 Sekunden automatisch einen Bumerang auf einen Gegner in der Nähe.",
+      "description_fr": "Toutes les 7 sec, vous lancez automatiquement un boomerang sur un ennemi proche.",
+      "description_ru": "Автоматически: раз в 7 сек. вы запускаете во врага рядом бумеранг.",
+      "description_vi": "Thi Triển Tự Động phóng ra 1 boomerang vào 1 kẻ địch ở gần sau mỗi 7 giây.",
+      "description_tr": "Her 7 saniyede bir yakınındaki bir rakibe otomatik olarak bumerang gönderirsin.",
+      "description_pl": "Automatycznie ciskasz bumerangiem w pobliskiego wroga co 7 sek.",
+      "description": "Autocast throw a boomerang at a nearby enemy every 7 seconds."
     },
     {
       "augmentId": "MercysStrike",
@@ -9584,7 +9584,7 @@
       "name_vi": "Nhím",
       "name_tr": "Kirpi",
       "name_pl": "Jeżozwierz",
-      "wikiDescription": "You build up a burst of needles from within you when taking damage from enemy champions, storing up to 400 – 3900 (based on level) pre-mitigation damage taken. After reaching the maximum damage stored, you consume the stored damage to burst the needles outward in a 400 radius, dealing 75 – 200 (based on level) (+ 125% bonus armor) (+ 125% bonus magic resistance) physical damage to enemies hit and slowing them by 30% for 2 seconds.",
+      "wikiDescription": "You build up a burst of needles from within you when taking damage from enemy champions, storing up to an amount of damage taken. After reaching the maximum stored damage, it is consumed to unleash the needles outward in a 400 radius, dealing 75 – 200 (based on level) (+ 125% bonus armor) (+ 125% bonus magic resistance) physical damage to enemies hit and slowing them by 30% for 2 seconds.",
       "wikiRarity": "gold",
       "description_zh_TW": "受到英雄傷害時，會匯聚細針然後向四周爆裂，對鄰近敵軍造成傷害和緩速效果。",
       "description_zh_CN": "承受来自英雄的伤害会积攒一次尖针迸发，这些尖针会从你身上飞出，对附近的敌人们造成伤害和减速。",
@@ -9810,11 +9810,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "鯊魚風暴",
       "name_zh_CN": "鲨鱼暴风",
@@ -10746,20 +10746,20 @@
       "name_vi": "Quyền Năng Khổng Lồ",
       "name_tr": "Titanın Azmi",
       "name_pl": "Determinacja Kolosa",
-      "wikiDescription": "You generate a stack of Juggernauting for each instance of damage you deal or take (excluding damage over time), lasting for 6 seconds and refreshing on subsequent damage dealt or taken. For every 7 stacks of Juggernauting, you gain 15 – 45 (based on level) bonus Attack Damage or 25 – 75 (based on level) Ability Power (Adaptive), 5 – 10 (based on level) bonus armor and bonus magic resistance, 10% increased size, and 8% tenacity. Stacks expire one by one when the duration ends, with the decay rate being faster the more stacks you have.",
+      "wikiDescription": "You generate a stack of Juggernauting for each instance of damage you deal or take (excluding damage over time), lasting for 6 seconds, refreshing on subsequent damage dealt or taken, and stacking infinitely. For every 8 stacks of Juggernauting, you gain 15 – 45 (based on level) bonus Attack Damage or 25 – 75 (based on level) Ability Power (Adaptive), 5 – 10 (based on level) bonus armor and bonus magic resistance, 10% increased size, and 8% tenacity. Stacks expire one by one when the duration ends, with the decay rate being faster the more stacks you have.",
       "wikiRarity": "prismatic",
-      "description_zh_TW": "受到或造成傷害時獲得層數。每累積7層，便獲得適性之力、物防、魔防、體型和韌性。",
-      "description_zh_CN": "在承受或造成伤害时获得层数。每7层，获得适应之力、护甲、魔法抗性、体型和韧性。",
-      "description_ja": "ダメージを受けるかダメージを与えるとスタックを獲得する。7スタックごとに、アダプティブフォース、物理防御、魔法防御、サイズ、行動妨害耐性が増加する。",
-      "description_ko": "피해를 받거나 입히면 중첩을 얻습니다. 7중첩마다 적응형 능력치, 방어력, 마법 저항력, 크기, 강인함을 얻습니다.",
-      "description_es": "Al infligir y recibir daño, obtienes acumulaciones. Cada vez que reúnes 7 acumulaciones, obtienes fuerza adaptable, armadura, resistencia mágica, tamaño y tenacidad.",
-      "description_pt_BR": "Receba acúmulos ao sofrer ou causar dano. A cada 7 acúmulos, recebe Força Adaptativa, Armadura, Resistência Mágica, Tamanho e Tenacidade.",
-      "description_de": "Du erhältst Steigerungen, wenn du Schaden erleidest oder verursachst. Für je 7 Steigerungen erhältst du adaptive Kraft, Rüstung, Magieresistenz, Größe und Zähigkeit.",
-      "description_fr": "Vous gagnez des effets cumulés en subissant ou en infligeant des dégâts. Tous les 7 effets cumulés, vous gagnez de la force adaptative, de l'armure, de la résistance magique, de la taille et de la ténacité.",
-      "description_ru": "Вы получаете заряды при получении и нанесении урона. За каждые 7 зар. вы получаете адапт. силу, броню, сопр. магии, размер и стойкость.",
-      "description_vi": "Nhận cộng dồn khi nhận hoặc gây sát thương. Mỗi 7 cộng dồn, nhận Sức Mạnh Thích Ứng, Giáp, Kháng Phép, Kích Cỡ và Kháng Hiệu Ứng.",
-      "description_tr": "Hasar verdiğinde veya aldığında yük biriktirirsin. Her 7 yük için değişken kuvvet, zırh, büyü direnci, boyut ve sıvışma kazanırsın.",
-      "description_pl": "Zdobywaj ładunki, gdy otrzymujesz lub zadajesz obrażenia. Co każdy 7. ładunek zyskujesz siłę adaptacyjną, pancerz, odporność na magię, rozmiar i nieustępliwość."
+      "description_zh_TW": "受到或造成傷害時獲得層數。每累積8層，便獲得適性之力、物防、魔防、體型和韌性。",
+      "description_zh_CN": "在承受或造成伤害时获得层数。每8层，获得适应之力、护甲、魔法抗性、体型和韧性。",
+      "description_ja": "ダメージを受けるかダメージを与えるとスタックを獲得する。8スタックごとに、アダプティブフォース、物理防御、魔法防御、サイズ、行動妨害耐性が増加する。",
+      "description_ko": "피해를 받거나 입히면 중첩을 얻습니다. 8중첩마다 적응형 능력치, 방어력, 마법 저항력, 크기, 강인함을 얻습니다.",
+      "description_es": "Al infligir y recibir daño, obtienes acumulaciones. Cada vez que reúnes 8 acumulaciones, obtienes fuerza adaptable, armadura, resistencia mágica, tamaño y tenacidad.",
+      "description_pt_BR": "Receba acúmulos ao sofrer ou causar dano. A cada 8 acúmulos, recebe Força Adaptativa, Armadura, Resistência Mágica, Tamanho e Tenacidade.",
+      "description_de": "Du erhältst Steigerungen, wenn du Schaden erleidest oder verursachst. Für je 8 Steigerungen erhältst du adaptive Kraft, Rüstung, Magieresistenz, Größe und Zähigkeit.",
+      "description_fr": "Vous gagnez des effets cumulés en subissant ou en infligeant des dégâts. Tous les 8 effets cumulés, vous gagnez de la force adaptative, de l'armure, de la résistance magique, de la taille et de la ténacité.",
+      "description_ru": "Вы получаете заряды при получении и нанесении урона. За каждые 8 зар. вы получаете адапт. силу, броню, сопр. магии, размер и стойкость.",
+      "description_vi": "Nhận cộng dồn khi nhận hoặc gây sát thương. Mỗi 8 cộng dồn, nhận Sức Mạnh Thích Ứng, Giáp, Kháng Phép, Kích Cỡ và Kháng Hiệu Ứng.",
+      "description_tr": "Hasar verdiğinde veya aldığında yük biriktirirsin. Her 8 yük için değişken kuvvet, zırh, büyü direnci, boyut ve sıvışma kazanırsın.",
+      "description_pl": "Zdobywaj ładunki, gdy otrzymujesz lub zadajesz obrażenia. Co każdy 8. ładunek zyskujesz siłę adaptacyjną, pancerz, odporność na magię, rozmiar i nieustępliwość."
     },
     {
       "augmentId": "ARAM_Multishot",
@@ -10975,14 +10975,14 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed",
+        "lifecycle": "active",
         "lifecycle_patch": "26.19",
         "lifecycle_event": "added",
         "lifecycle_provenance": "snapshot_diff"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "高能量場域",
       "name_zh_CN": "电涌力场",
@@ -10996,19 +10996,20 @@
       "name_vi": "Trường Năng Lượng",
       "name_tr": "Akım Bölgesi",
       "name_pl": "Pole Przypływu",
-      "description_zh_TW": "施放大絕時，生成一個區域，為你提供技能加速和跑速。在裡面時，會發射飛彈，造成等同於你@MissileDamagePercent*100@%的傷害。",
-      "description_zh_CN": "在施放终极技能时，在你周围生成一个地带来提供技能急速和移动速度。在其中时，它会发射飞弹，飞弹造成相当于你造成的@MissileDamagePercent*100@%伤害。",
-      "description_ja": "アルティメットスキル使用時、スキルヘイストと移動速度が増加するゾーンを発生させる。その範囲内にいる間は、ミサイルが発射されて自身のダメージの@MissileDamagePercent*100@%のダメージを与える。",
-      "description_ko": "궁극기 사용 시 스킬 가속과 이동 속도를 부여하는 영역을 생성합니다. 영역 내부에 있는 동안 투사체를 발사해 피해량의 @MissileDamagePercent*100@%만큼 피해를 입힙니다.",
-      "description_es": "Al lanzar la definitiva, aparece una Zona que otorga Aceleración de Habilidad y Velocidad de Movimiento. Mientras estás dentro, dispara misiles que infligen un @MissileDamagePercent*100@% de tu daño.",
-      "description_pt_BR": "Ao usar a ultimate, cria uma Zona que concede Aceleração de Habilidade e Velocidade de Movimento. Enquanto você estiver dentro dela, ela dispara projéteis que causam @MissileDamagePercent*100@% do seu dano.",
-      "description_de": "Wenn du deine ultimative Fähigkeit einsetzt, erschaffst du eine Zone, die Fähigkeitstempo und Lauftempo gewährt. Während du dich darin befindest, werden Geschosse abgefeuert, die @MissileDamagePercent*100@ % deines Schadens verursachen.",
-      "description_fr": "Lors du lancement votre ultime, vous créez une zone qui confère de l'accélération de compétence et de la vitesse de déplacement. À l'intérieur, des missiles sont tirés et infligent @MissileDamagePercent*100@% de vos dégâts.",
-      "description_ru": "При применении абс. умения вы создаете область, дающую ускорение умений и скорость передвижения. Когда вы в ней, она выпускает снаряды, наносящие @MissileDamagePercent*100@% от вашего урона.",
-      "description_vi": "Khi dùng Chiêu Cuối, tạo ra một Vùng giúp tăng Điểm Hồi Kỹ Năng và Tốc Độ Di Chuyển. Khi đứng bên trong, nó sẽ bắn ra các đường đạn gây @MissileDamagePercent*100@% sát thương của bạn.",
-      "description_tr": "Ulti kullandığında etrafında yetenek hızı ve hareket hızı sağlayan bir alan oluşur. Alanın içindeyken hasarının %@MissileDamagePercent*100@ kadarına eşdeğer miktarda hasar veren atışlar gönderirsin.",
-      "description_pl": "Po użyciu superumiejętności stwórz strefę, która zapewnia przyspieszenie umiejętności i prędkość ruchu. Gdy jesteś w środku, wystrzeliwuje pociski, które zadają @MissileDamagePercent*100@% twoich obrażeń.",
-      "description": "On Ultimate cast, spawn a Zone that grants Ability Haste and Movement Speed. While inside, it fires missiles that deal @MissileDamagePercent*100@% of your damage."
+      "wikiDescription": "Replace a summoner spell with Surge Field. Surge Field: Active: Summon a surge zone beneath you that lasts for 10 seconds and has a 300 unit radius. While within the zone, you gain 150 ability haste and 40% bonus movement speed, and your damage dealt to enemy champions fires missiles at them that deal 30% of the triggering damage instance pre-mitigation as bonus magic damage. The missile effect cannot trigger from itself. If you leave the zone's radius for the first time, it moves to your current location.",
+      "wikiRarity": "prismatic",
+      "description_zh_TW": "獲得高能量場域召喚師技能。 施放時，生成一個區域，賦予你跑速和技能加速。你在區域內時，會發射飛彈，造成等同於你@MissileDamagePercent@的傷害。",
+      "description_zh_CN": "获得召唤师技能电涌力场。 施放时生成一片区域，该区域可为你提供移动速度和技能急速。当你处于该区域内时，它会发射飞弹，飞弹造成相当于你造成的@MissileDamagePercent@伤害。",
+      "description_ja": "サモナースペル「サージフィールド」を獲得する。 使用すると、移動速度とスキルヘイストを増加させるゾーンを発生させる。その中にいる間は、ミサイルが発射されて@MissileDamagePercent@自身のダメージののダメージを与える。",
+      "description_ko": "방출 역장 소환사 주문을 얻습니다. 사용 시 이동 속도와 스킬 가속을 부여하는 영역을 생성합니다. 영역 내부에 있는 동안 투사체를 발사해 피해량의 @MissileDamagePercent@만큼 피해를 입힙니다.",
+      "description_es": "Obtienes el hechizo de invocador Campo de Sobrecarga. Al lanzarlo, creas un área que te otorga velocidad de movimiento y aceleración de habilidad. Mientras estás dentro, disparas proyectiles que infligen un @MissileDamagePercent@ de tu daño.",
+      "description_pt_BR": "Recebe o Feitiço de Invocador Campo de Impulso. Ao conjurar, cria uma Zona que concede Velocidade de Movimento e Aceleração de Habilidade. Enquanto você estiver dentro dela, ela disparará projéteis que causam @MissileDamagePercent@ do seu dano.",
+      "description_de": "Du erhältst den Beschwörerzauber Wogenfeld. Bei Aktivierung erscheint eine Zone, die dir Lauftempo und Fähigkeitstempo gewährt. Während du dich darin befindest, werden Geschosse abgefeuert, die @MissileDamagePercent@ deines Schadens verursachen.",
+      "description_fr": "Vous gagnez le sort d'invocateur Champ de surcharge. Au lancement, vous créez une zone qui vous octroie de la vitesse de déplacement et de l'accélération de compétence. Tant que vous êtes à l'intérieur, des projectiles sont tirés et infligent @MissileDamagePercent@ de vos dégâts.",
+      "description_ru": "Вы получаете заклинание призывателя Разрядное поле. Применяя его, вы создаете область, дающую вам скорость передвижения и ускорение умений. Когда вы в ней, она выпускает снаряды, наносящие @MissileDamagePercent@ от вашего урона.",
+      "description_vi": "Nhận Phép Bổ Trợ Trường Năng Lượng. Khi thi triển, tạo một Vùng cho bạn Tốc Độ Di Chuyển và Điểm Hồi Kỹ Năng. Khi bạn ở bên trong, vùng này sẽ bắn ra các đường đạn gây @MissileDamagePercent@ sát thương của bạn và",
+      "description_tr": "Akım Bölgesi sihirdar büyüsünü kazanırsın. Kullanıldığında sana hareket hızı ve yetenek hızı kazandıran bir alan oluşur. Alanın içindeyken hasarının @MissileDamagePercent@ kadarını veren atışlar gönderirsin.",
+      "description_pl": "Zyskujesz czar przywoływacza Pole Przypływu. Przy użyciu tworzysz strefę, która zapewnia ci prędkość ruchu oraz przyspieszenie umiejętności. Gdy jesteś w jej obrębie, strefa wystrzeliwuje pociski, które zadają @MissileDamagePercent@ twoich obrażeń."
     },
     {
       "augmentId": "GoldenSnowball",
@@ -12135,11 +12136,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "小惡魔在低語",
       "name_zh_CN": "你肩上的恶魔",
@@ -12685,11 +12686,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "惡趣味",
       "name_zh_CN": "恶趣味",
@@ -13304,11 +13305,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "衛星雷射炮",
       "name_zh_CN": "轨道镭射",
@@ -13425,11 +13426,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "剛毅",
       "name_zh_CN": "坚韧",
@@ -13606,11 +13607,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "量子計算",
       "name_zh_CN": "量子计算",
@@ -14046,11 +14047,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "細煮慢燉",
       "name_zh_CN": "慢炖",
@@ -14847,11 +14848,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "升級米凱的祝福",
       "name_zh_CN": "升级：米凯尔的祝福",
@@ -15625,11 +15626,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "全自動",
       "name_zh_CN": "完全自动化",
@@ -15740,11 +15741,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "活力補給",
       "name_zh_CN": "活力再生",
@@ -15854,11 +15855,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "ability",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "躍回",
       "name_zh_CN": "复位",
@@ -15970,11 +15971,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "良性循環",
       "name_zh_CN": "良性循环",
@@ -16027,11 +16028,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "塵土變鑽石",
       "name_zh_CN": "变废为宝",
@@ -16084,11 +16085,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "背水一戰",
       "name_zh_CN": "或杀或死",
@@ -16141,11 +16142,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "割個不停",
       "name_zh_CN": "黑切联盟",
@@ -16198,11 +16199,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "多蘭的頭號粉絲",
       "name_zh_CN": "多兰的最铁粉丝",
@@ -16255,11 +16256,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "一飲而盡",
       "name_zh_CN": "一饮而尽",
@@ -16312,11 +16313,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "時間扭曲：雄心之鋼",
       "name_zh_CN": "时光发条：心之钢",
@@ -16369,11 +16370,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "欲速則不達",
       "name_zh_CN": "欲速则不达",
@@ -16426,11 +16427,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "刺刺",
       "name_zh_CN": "又快又狠",
@@ -16483,11 +16484,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "升級：冥火之擁",
       "name_zh_CN": "升级：冥火之拥",
@@ -16540,11 +16541,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "升級：支配寶匣",
       "name_zh_CN": "升级：激发之匣",
@@ -16597,11 +16598,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "removed"
+        "lifecycle": "active"
       },
       "type": "standalone",
       "availability": {
-        "status": "disabled"
+        "status": "confirmed_live"
       },
       "name_zh_TW": "升級：虛空之門",
       "name_zh_CN": "升级：兹若特传送门",
@@ -16985,7 +16986,7 @@
       "name_vi": "Nâng Cấp Giáo Thiên Ly",
       "name_tr": "Geliştirme: Yarık Gökyüzü",
       "name_pl": "Ulepszenie Rozdartego Nieba",
-      "wikiDescription": "Upgrades Sundered Sky, empowering Lightshield Strike with an increased heal health ratio of 9% of your missing health and a reduced cooldown of 5 seconds. Additionally, gain 500.",
+      "wikiDescription": "Upgrades Sundered Sky, empowering Lightshield Strike with an increased heal health ratio of 15% of your missing health and a reduced cooldown of 5 seconds. Additionally, gain 500.",
       "wikiRarity": "gold",
       "description_zh_TW": "突破天際對每個目標的冷卻時間縮短至@PerTargetCooldown@秒，並治療自身@MissingHealthRatio@已損失生命。 獲得@Gold@金錢。",
       "description_zh_CN": "将【焚天】对每个目标的冷却时间缩短至@PerTargetCooldown@秒，并且治疗你@MissingHealthRatio@已损失生命值。 获得@Gold@金币。",
@@ -17004,12 +17005,6 @@
           "b": [
             5.0
           ]
-        },
-        "MissingHealthRatio": {
-          "b": [
-            9.0
-          ],
-          "pct": true
         },
         "Gold": {
           "b": [
@@ -17247,20 +17242,20 @@
       "name_vi": "Tai To Mặt Lớn",
       "name_tr": "İtibarlı",
       "name_pl": "Gruba Ryba",
-      "wikiDescription": "Convert 75% of your total attack speed into critical strike damage, at a rate of 0.67% critical strike damage per 1% attack speed. Additionally, you gain 25% bonus attack damage and 35% critical strike damage.",
+      "wikiDescription": "Convert 75% of your total attack speed into critical strike damage, at a rate of 0.67% critical strike damage per 1% attack speed. Additionally, you gain 10% bonus attack damage, 40 bonus attack damage, and 35% critical strike damage.",
       "wikiRarity": "prismatic",
-      "description_zh_TW": "獲得@Calc_Bonus_Crit_Damage@暴擊傷害和@Calc_Bonus_AD@額外物攻。 @Calc_Percent_AS_To_Convert@攻速轉換為暴擊傷害。",
-      "description_zh_CN": "获得@Calc_Bonus_Crit_Damage@暴击伤害和@Calc_Bonus_AD@额外攻击力。 你的@Calc_Percent_AS_To_Convert@攻击速度转化为暴击伤害。",
-      "description_ja": "@Calc_Bonus_Crit_Damage@のクリティカルダメージと@Calc_Bonus_AD@の増加攻撃力を獲得する。 攻撃速度の@Calc_Percent_AS_To_Convert@がクリティカルダメージに変換される。",
-      "description_ko": "치명타 피해량을 @Calc_Bonus_Crit_Damage@, 추가 공격력을 @Calc_Bonus_AD@ 얻습니다. 공격 속도의 @Calc_Percent_AS_To_Convert@에 해당하는 수치가 치명타 피해량으로 전환됩니다.",
-      "description_es": "Obtienes @Calc_Bonus_Crit_Damage@ de daño de Golpe Crítico y @Calc_Bonus_AD@ de Daño de Ataque adicional. Un @Calc_Percent_AS_To_Convert@ de la Velocidad de Ataque se convierte en daño de Golpe Crítico.",
-      "description_pt_BR": "Recebe @Calc_Bonus_Crit_Damage@ de Dano de Acerto Crítico e @Calc_Bonus_AD@ de Dano de Ataque adicional. @Calc_Percent_AS_To_Convert@ da sua Velocidade de Ataque se converte em Dano de Acerto Crítico.",
-      "description_de": "Du erhältst @Calc_Bonus_Crit_Damage@ kritischen Trefferschaden und @Calc_Bonus_AD@ zusätzlichen Angriffsschaden. @Calc_Percent_AS_To_Convert@ deines Angriffstempos wird in kritischen Trefferschaden umgewandelt.",
-      "description_fr": "Vous gagnez @Calc_Bonus_Crit_Damage@ de dégâts de coup critique et @Calc_Bonus_AD@ dégâts d'attaque bonus. @Calc_Percent_AS_To_Convert@ de votre vitesse d'attaque est convertie en dégâts de coup critique.",
-      "description_ru": "Вы получаете @Calc_Bonus_Crit_Damage@ крит. урона и @Calc_Bonus_AD@ доп. силы атаки. @Calc_Percent_AS_To_Convert@ вашей скорости атаки преобразуется в крит. урон.",
-      "description_vi": "Nhận @Calc_Bonus_Crit_Damage@ Sát Thương Chí Mạng và @Calc_Bonus_AD@ Sức Mạnh Công Kích cộng thêm. @Calc_Percent_AS_To_Convert@ Tốc Độ Đánh của bạn được chuyển đổi thành Sát Thương Chí Mạng.",
-      "description_tr": "@Calc_Bonus_Crit_Damage@ Kritik Vuruş Hasarı ve @Calc_Bonus_AD@ İlave Saldırı Gücü kazanırsın. Saldırı hızının @Calc_Percent_AS_To_Convert@ kadarı kritik vuruş hasarına dönüştürülür.",
-      "description_pl": "Zyskaj @Calc_Bonus_Crit_Damage@ obrażeń od trafienia krytycznego i @Calc_Bonus_AD@ dodatkowych obrażeń od ataku. @Calc_Percent_AS_To_Convert@ twojej prędkości ataku jest zamieniane na obrażenia od trafienia krytycznego."
+      "description_zh_TW": "獲得@Calc_Bonus_Crit_Damage@暴擊傷害、@Calc_Bonus_AD@額外物攻和40額外物攻。 @Calc_Percent_AS_To_Convert@攻速轉換為暴擊傷害。",
+      "description_zh_CN": "获得@Calc_Bonus_Crit_Damage@暴击伤害、@Calc_Bonus_AD@额外攻击力和40额外攻击力。 你的@Calc_Percent_AS_To_Convert@攻击速度转化为暴击伤害。",
+      "description_ja": "@Calc_Bonus_Crit_Damage@のクリティカルダメージと@Calc_Bonus_AD@ + 40の増加攻撃力を獲得する。 攻撃速度の@Calc_Percent_AS_To_Convert@がクリティカルダメージに変換される。",
+      "description_ko": "치명타 피해량을 @Calc_Bonus_Crit_Damage@, 추가 공격력을 @Calc_Bonus_AD@ 얻으며, 40의 추가 공격력을 얻습니다. 공격 속도의 @Calc_Percent_AS_To_Convert@에 해당하는 수치가 치명타 피해량으로 전환됩니다.",
+      "description_es": "Obtienes @Calc_Bonus_Crit_Damage@ de daño de Golpe Crítico, @Calc_Bonus_AD@ de Daño de Ataque adicional y 40 de Daño de Ataque adicional. Un @Calc_Percent_AS_To_Convert@ de la Velocidad de Ataque se convierte en daño de Golpe Crítico.",
+      "description_pt_BR": "Recebe @Calc_Bonus_Crit_Damage@ de Dano de Acerto Crítico, @Calc_Bonus_AD@ de Dano de Ataque adicional e 40 de Dano de Ataque adicional. @Calc_Percent_AS_To_Convert@ da sua Velocidade de Ataque se converte em Dano de Acerto Crítico.",
+      "description_de": "Du erhältst @Calc_Bonus_Crit_Damage@ kritischen Trefferschaden, @Calc_Bonus_AD@ zusätzlichen Angriffsschaden und 40zusätzlichen Angriffsschaden. @Calc_Percent_AS_To_Convert@ deines Angriffstempos wird in kritischen Trefferschaden umgewandelt.",
+      "description_fr": "Vous gagnez @Calc_Bonus_Crit_Damage@ dégâts de coup critique, @Calc_Bonus_AD@ de dégâts d'attaque bonus, et 40 dégâts d'attaque bonus. @Calc_Percent_AS_To_Convert@ de votre vitesse d'attaque est convertie en dégâts de coup critique.",
+      "description_ru": "Вы получаете @Calc_Bonus_Crit_Damage@ крит. урона, @Calc_Bonus_AD@ доп. силы атаки и 40 доп. силы атаки. @Calc_Percent_AS_To_Convert@ вашей скорости атаки преобразуется в крит. урон.",
+      "description_vi": "Tăng @Calc_Bonus_Crit_Damage@ Sát Thương Chí Mạng, @Calc_Bonus_AD@ Sức Mạnh Công Kích cộng thêm và 40 Sức Mạnh Công Kích cộng thêm. @Calc_Percent_AS_To_Convert@ Tốc Độ Đánh của bạn được chuyển đổi thành Sát Thương Chí Mạng.",
+      "description_tr": "@Calc_Bonus_Crit_Damage@ Kritik Vuruş Hasarı, @Calc_Bonus_AD@ İlave Saldırı Gücü ve 40 İlave Saldırı Gücü kazanırsın. Saldırı hızının @Calc_Percent_AS_To_Convert@ kadarı kritik vuruş hasarına dönüştürülür.",
+      "description_pl": "Zyskaj @Calc_Bonus_Crit_Damage@ pkt. obrażeń trafienia krytycznego, @Calc_Bonus_AD@ pkt. dodatkowych obrażeń od ataku i 40 pkt. dodatkowych obrażeń od ataku. @Calc_Percent_AS_To_Convert@ twojej prędkości ataku jest zamieniane na obrażenia trafienia krytycznego."
     },
     {
       "augmentId": "BlueBarrier",
@@ -17381,7 +17376,7 @@
       "description_fr": "Après avoir lancé une compétence, votre prochaine attaque rebondit sur l'ennemi le plus proche. MISSION: faites rebondir des attaques sur des champions ennemis. RÉCOMPENSE: vous gagnez 30 dégâts d'attaque et un rebond supplémentaire par niveau de quête.",
       "description_ru": "Следующая атака после применения умения отскакивает в ближайшего врага ЗАДАНИЕ: поразить враж. чемпионов отскоками атак НАГРАДА: +30 силы атаки и по доп. отскоку за уровень задания",
       "description_vi": "Sau khi thi triển một kỹ năng, Đòn Đánh kế tiếp của bạn sẽ nảy sang kẻ địch gần nhất NHIỆM VỤ: Nảy Đòn Đánh trúng Tướng địch PHẦN THƯỞNG: Nhận +30 Sức Mạnh Công Kích và thêm một lần nảy với mỗi Cấp Nhiệm Vụ",
-      "description_tr": "Bir yetenek kullandıktan sonraki ilk saldırın en yakındaki rakibe seker. HEDEF: Saldırıları rakip şampiyonlara sektir. ÖDÜL: Hedef seviyesi başına Saldırı Gücü 30 ve fazladan sekme kazanırsın.",
+      "description_tr": "Bir yetenek kullandıktan sonraki ilk saldırın en yakındaki rakibe seker. HEDEF: Saldırıları rakip şampiyonlara sektir. ÖDÜL: Hedef seviyesi başına 30 Saldırı Gücü ve fazladan sekme kazanırsın.",
       "description_pl": "Po użyciu umiejętności twój następny atak odbija się w stronę najbliższego wroga ZADANIE: Spraw, by ataki odbiły się w kierunku wrogich bohaterów NAGRODA: Zyskaj +30 obrażeń od ataku i dodatkowe odbicie za każdy poziom zadania"
     },
     {
@@ -17430,7 +17425,7 @@
       "name_vi": "Cú Thổi Chấn Động",
       "name_tr": "Zattıri Zort",
       "name_pl": "Mosiężny Wybuch",
-      "wikiDescription": "Replace a summoner spell with Brass Blast. Brass Blast - Active: You summon a large trumpet in front of you and begin charging for a minimum of 0.25 seconds and up to 2.5 seconds to increase Brass Blast's range, damage, and knock back distance over the first 1.5 seconds of the channel. While charging, you are slowed by 10% and can reactivate the spell. The recast occurs automatically if the charge reaches its maximum duration or is interrupted. Recast: After a 0.5-second delay, blow into the trumpet, unleashing a blast of sound in a cone in the target direction that deals between 120 – 140 (based on level) (+ 70% bonus AD) (+ 50% AP) to 200 – 600 (based on level) (+ 115% bonus AD) (+ 80% AP) magic damage to enemy champions hit and knocking back all enemies hit up to 500 units over 0.75 seconds. If the charge is interrupted, 50% of the cooldown is refunded. Brass Blast uses quick casting by default, which requires the active to be held and the recast to occur on release. The cone has an initial radius of 700 units. Knock back speed is 1300.",
+      "wikiDescription": "Replace a summoner spell with Brass Blast. Brass Blast - Active: You summon a large trumpet in front of you and begin charging for a minimum of 0.25 seconds and up to 2.5 seconds to increase Brass Blast's range, damage, and knock back distance over the first 1.5 seconds of the channel. While charging, you are slowed by 10% and can reactivate the spell. The recast occurs automatically if the charge reaches its maximum duration or is interrupted. Recast: After a 0.5-second delay, blow into the trumpet, unleashing a blast of sound in a cone in the target direction that deals between 90 – 160 (based on level) (+ 80% bonus AD) (+ 60% AP) to 200 – 700 (based on level) (+ 125% bonus AD) (+ 90% AP) magic damage to enemy champions hit and knocking back all enemies hit up to 500 units over 0.75 seconds. If the charge is interrupted, 50% of the cooldown is refunded. Brass Blast uses quick casting by default, which requires the active to be held and the recast to occur on release. The cone has an initial radius of 700 units. Knock back speed is 1300.",
       "wikiRarity": "gold",
       "description_zh_TW": "將一個召喚師技能替換為銅管爆破。 銅管爆破：為巨型號角蓄能，擊退敵軍並對其造成魔法傷害。",
       "description_zh_CN": "将一个召唤师技能替换为黄铜爆音。 黄铜爆音：蓄力吹响大喇叭，击退并对敌人造成魔法伤害。",
@@ -17625,7 +17620,7 @@
       "description_fr": "Soigner ou octroyer un bouclier aux champions alliés permet de rassembler des papillons. Après avoir récupéré @MaxButterfly@ papillons, infliger des dégâts à un champion ennemi lance tous les papillons sur la cible pour infliger des dégâts magiques.",
       "description_ru": "При лечении союзных чемпионов или наложении на них щитов вы собираете бабочек. Когда собрано @MaxButterfly@, при нанесении урона враж. чемпиону вы выпустите в него всех бабочек, нанеся маг. урон.",
       "description_vi": "Hồi Máu hoặc Tạo Lá Chắn cho tướng đồng minh sẽ thu hút Bướm. Sau khi thu hút @MaxButterfly@ con Bướm, gây sát thương lên tướng địch sẽ phóng toàn bộ lượng Bướm vào mục tiêu, gây Sát Thương Phép.",
-      "description_tr": "Takım arkadaşlarını iyileştirmek veya onlara kalkan sağlamak kelebek biriktirir. @MaxButterfly@ kelebeğe ulaşıldığında bir rakip şampiyona hasar vermek tüm kelebekleri ona göndererek büyü hasarı verir.",
+      "description_tr": "Takım arkadaşlarını iyileştirmek veya onlara kalkan sağlamak kelebek biriktirir. @MaxButterfly@ kelebeğe ulaşıldığında bir rakip şampiyona hasar vermek, tüm kelebekleri ona göndererek büyü hasarı verir.",
       "description_pl": "Leczenie lub nakładanie tarcz na sojuszniczych bohaterów zbiera motyle. Po zebraniu @MaxButterfly@ motyli zadanie obrażeń wrogiemu bohaterowi wystrzeliwuje je wszystkie, zadając mu obrażenia magiczne.",
       "description": "Healing or Shielding allied champions gathers Butterflies around you. After collecting @MaxButterfly@ Butterflies, damaging an enemy champion fires all of them each dealing @SingleFireDamage@ Magic damage with subsequent hits dealing @RepeatDamageMod@ damage."
     },
@@ -17980,7 +17975,7 @@
       "name_vi": "Đừng Đụng Vào Tài Năng",
       "name_tr": "Sanatçılara Dokunma!",
       "name_pl": "Łapy Precz od Talentów",
-      "wikiDescription": "Basic attacks against enemies hit farther than 75% of your total attack range deal 15% bonus AD (+ 20% AP) bonus physical damage.",
+      "wikiDescription": "Basic attacks against enemies hit farther than 75% of your total attack range deal 22% bonus AD (+ 20% AP) bonus physical damage.",
       "wikiRarity": "silver",
       "description_zh_TW": "攻擊距離如接近最大射程，會於命中時額外造成物理傷害。",
       "description_zh_CN": "在接近最大攻击距离处打出的攻击会附带额外物理伤害攻击特效。",
@@ -18720,7 +18715,7 @@
       "name_vi": "Take'em Down Down Down",
       "name_tr": "İndir İndir İndir Onları",
       "name_pl": "Miażdż, Miażdż, Miażdż Ich",
-      "wikiDescription": "Basic attacks on-hit and ability hits against enemy champions apply a stack for 5 seconds, refreshing on subsequent applications and stacking up to 5 times, and deal ( 5 – 30 / 2.5 – 15) (based on level) (+ ( 35% / 17.5%) bonus AD) (+ ( 15% / 7.5%) AP) bonus magic damage plus ( 1 – 6 / 0.5 – 3) (based on level) (+ ( 7% / 3.5%) bonus AD) (+ ( 3% / 1.5%) AP) additional magic damage per stack on the target. The fifth stack against a target consumes them all to deal additional magic damage equal to ( 17% / 8.5%) of the target's missing health and heal you for ( 67% / 33.5%) of the post-mitigation damage dealt.",
+      "wikiDescription": "Basic attacks on-hit and ability hits against enemy champions apply a stack for 5 seconds, refreshing on subsequent applications and stacking up to 5 times, and deal ( 5 – 30 / 2.5 – 15) (based on level) (+ ( 35% / 17.5%) bonus AD) (+ ( 15% / 7.5%) AP) bonus magic damage plus ( 1 – 6 / 0.5 – 3) (based on level) (+ ( 7% / 3.5%) bonus AD) (+ ( 3% / 1.5%) AP) additional magic damage per stack on the target. The fifth stack against a target consumes them all to deal 75 – 275 (based on level) additional magic damage (+ 10% of the target's missing health) and heal you for ( 67% / 33.5%) of the post-mitigation damage dealt.",
       "wikiRarity": "gold",
       "description_zh_TW": "普攻和技能會造成額外魔法傷害，並對敵方英雄附加層數。 滿層時，會消耗層數造成已損失生命的魔法傷害，並根據傷害量為你回復生命。",
       "description_zh_CN": "普攻和技能在命中时造成额外魔法伤害并对敌方英雄施加层数。 在满层时，消耗所有层数，基于已损失生命值造成魔法伤害，并基于造成的伤害回复生命值。",
@@ -19222,7 +19217,7 @@
       "name_vi": "Một Bài Nổi Luôn",
       "name_tr": "Tek Kişilik Dev Kadro",
       "name_pl": "Artysta Jednego Hitu",
-      "wikiDescription": "The cooldown of one of your champion's abilities is no longer affected by ability haste. In return, that ability now deals 7.5% increased damage per 10 ability haste you have. The cooldown of the ability can still be reduced by basic ability haste as well as augments that grant haste on them — either on a exclusive or specific basis — which includes the following augments: Bread and Butter/Cheese/Jam, Dashing, Pursuit of Haste, Pentakill: DOOM/HEAVY/POWER/THRASH, and Spin To Win. These same sources of haste will also not count for the damage increase ratio.",
+      "wikiDescription": "The cooldown of one of your champion's abilities is no longer affected by ability haste. In return, that ability now deals 7.5% increased damage per 10 ability haste you have. The cooldown of the ability can still be reduced by basic ability haste. Augments that grant ability haste on the ability count. This counts augments that grant haste to the ability either on a exclusive or specific basis — which includes the following augments: Bread and Butter/Cheese/Jam, Dashing, Pursuit of Haste, Pentakill: DOOM/HEAVY/POWER/THRASH, and Spin To Win.",
       "wikiRarity": "gold",
       "description_zh_TW": "每有 @AHMultiplier@技能加速，{{SpellName}}的傷害增加@Calc_AbilityDamagetoAH@%，但不再受益於技能加速。",
       "description_zh_CN": "每拥有@AHMultiplier@技能急速，【{{SpellName}}】技能的伤害就会提升@Calc_AbilityDamagetoAH@%，但它不再受益于技能急速。",
@@ -19316,7 +19311,7 @@
         "de": "Auf den Schleim gegangen",
         "fr": "Bavure",
         "ru": "Берегись, слизь!",
-        "vi": "Nổ Nhớt",
+        "vi": "Nổ Slime",
         "tr": "Balçık Vakti",
         "pl": "Godzina Śluzu"
       },
@@ -19324,7 +19319,7 @@
       "flags": {
         "system_breaker": false,
         "lifecycle": "active",
-        "lifecycle_patch": "26.23",
+        "lifecycle_patch": "26.24",
         "lifecycle_event": "added",
         "lifecycle_provenance": "snapshot_diff"
       },
@@ -19341,21 +19336,21 @@
       "name_de": "Auf den Schleim gegangen",
       "name_fr": "Bavure",
       "name_ru": "Берегись, слизь!",
-      "name_vi": "Nổ Nhớt",
+      "name_vi": "Nổ Slime",
       "name_tr": "Balçık Vakti",
       "name_pl": "Godzina Śluzu",
       "wikiDescription": "Automatically cast Zac's Unstable Matter, releasing a burst of slime in a 450 radius around you and dealing 40 – 80 (based on level) (+ 3% – 8% (based on level) (+ 1.5% per 100 bonus AD) (+ 1.5% per 100 AP) of target's maximum health) magic damage to enemies hit (6 second cooldown). Additionally, hitting a champion secretes a slime blob toward a nearby location. Both you and enemy champions can interact with the blob by moving over it; you may consume it to heal yourself for 6% – 15% (based on level) of your maximum health, while an enemy may destroy it to deny the effect.",
       "wikiRarity": "silver",
-      "description_zh_TW": "每隔數秒，自動施放爆炸史萊姆，對鄰近敵軍造成魔法傷害。 若命中英雄，則在附近生成1坨黏液，踏過黏液可回復生命。",
-      "description_zh_CN": "每几秒，自动施放来自你身体的一团粘液，对附近的敌人们造成魔法伤害。 如果你命中了一个英雄，则会分泌出一个液团，走到液团上会治疗你。",
-      "description_ja": "数秒ごとに自身の体から爆発スライムを自動発動し、近くの敵に魔法ダメージを与える。 チャンピオンに当たるとスライムが1体放たれ、その上を歩くと体力が回復する。",
+      "description_zh_TW": "每隔數秒，自動施放大量史萊姆，對鄰近敵軍造成魔法傷害。 若命中英雄，則在附近生成1坨黏液，踏過黏液可回復生命。",
+      "description_zh_CN": "每几秒，自动施放来自你身体的一团粘液，对附近敌人造成魔法伤害。 如果你命中了一个英雄，则会分泌出一个液团，走到液团上会治疗你。",
+      "description_ja": "数秒ごとに自身の体からスライムの爆発を自動発動し、近くの敵に魔法ダメージを与える。 チャンピオンに当たるとスライムが1体放たれ、その上を歩くと体力が回復する。",
       "description_ko": "몇 초마다 자동 사용으로 몸에서 점액을 터뜨려 주변 적에게 마법 피해를 입힙니다. 챔피언에게 적중 시, 밟으면 체력이 회복되는 방울을 분비합니다.",
-      "description_es": "Cada pocos seg, autolanzas una baba explosiva de tu cuerpo que inflige daño mágico a los enemigos cercanos. Si impactas a un campeón, sueltas una masa que te cura al caminar sobre ella.",
-      "description_pt_BR": "De poucos em poucos segundos, conjura automaticamente uma explosão de gosma do seu corpo, causando Dano Mágico a inimigos próximos. Se atingir um Campeão, expelirá uma gosma que cura ao passar por cima dela.",
-      "description_de": "Alle paar Sekunden feuerst du automatisch einen Schleimschuss ab, der Gegnern in der Nähe magischen Schaden zufügt. Triffst du einen Champion, erzeugst du einen Glibber in der Nähe, der dich heilt, wenn du ihn aufsammelst.",
+      "description_es": "Cada pocos seg, autolanzas una ráfaga de baba de tu cuerpo, la cual inflige daño mágico a los enemigos cercanos. Si impactas a un campeón, sueltas una masa que te cura si caminas sobre ella.",
+      "description_pt_BR": "De poucos em poucos segundos, Conjura Automaticamente uma explosão de gosma do seu corpo, causando Dano Mágico a inimigos próximos. Se atingir um Campeão, expelirá uma gosma que Cura ao passar por cima dela.",
+      "description_de": "Alle paar Sekunden sonderst du automatisch Schleim ab, der Gegnern in der Nähe magischen Schaden zufügt. Triffst du einen Champion, erzeugst du einen Klumpen in der Nähe, der dich heilt, wenn du ihn aufsammelst.",
       "description_fr": "Périodiquement, vous projetez automatiquement de la bave, infligeant des dégâts magiques aux ennemis proches. Si vous touchez un champion, vous invoquez un blob qui vous rend des PV quand vous marchez dessus.",
       "description_ru": "Автоматически: раз в несколько секунд вы выпускаете волну слизи, наносящую маг. урон ближайшим врагам. Если слизь поражает чемпиона, появляется капля, лечащая вас при подборе.",
-      "description_vi": "Sau mỗi vài giây, Tự Động Thi Triển một vụ nổ nhớt ra xung quanh, gây sát thương phép lên những kẻ địch ở gần. Nếu bạn đánh trúng một tướng, tạo ra một vũng nhớt có khả năng hồi máu cho bạn khi bước qua.",
+      "description_vi": "Sau mỗi vài giây, Thi Triển Tự Động một vụ nổ slime ra xung quanh, gây sát thương phép lên những kẻ địch ở gần. Nếu bạn đánh trúng một tướng, tạo ra một vũng nhầy có khả năng hồi máu cho bạn khi bước qua.",
       "description_tr": "Her birkaç saniyede bir bedeninden otomatik olarak balçık fışkırır ve yakındaki rakiplere büyü hasarı verir. Bir şampiyona isabet ettirirsen üstüne basıldığında iyileştiren bir pelte oluşturur.",
       "description_pl": "Co kilka sekund z twojego ciała automatycznie wybucha śluz, zadając pobliskim wrogom obrażenia magiczne. Jeśli trafisz bohatera, wydzielasz w pobliżu kapkę, która leczy cię, gdy po niej przejdziesz."
     },

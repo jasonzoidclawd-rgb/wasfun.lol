@@ -3,9 +3,9 @@
   "entity_type": "augment",
   "branch": "latest",
   "lane": "live",
-  "source_version": "16.23.8418428+branch.releases-16-23.content.release",
-  "source_patch_label": "26.23",
-  "observed_at": "2026-12-08T07:36:37.765974Z",
+  "source_version": "16.24.8451217+branch.releases-16-24.content.release",
+  "source_patch_label": "26.24",
+  "observed_at": "2026-12-09T13:31:21.939113Z",
   "source_url": "",
   "entities": [
     {
@@ -19,7 +19,7 @@
           "listed": true
         },
         "rarity": "silver",
-        "tooltip": "Convert <scaleAD>Bonus Attack Damage</scaleAD> to <scaleAP>Ability Power</scaleAP>, and gain <scaleAP>@APAmpCalcTooltip@ Ability Power</scaleAP>.<br><br>Current Conversion: @f1@<br><br><rules>Converts at a rate of <scaleAP>@ConversionRate@ Ability Power</scaleAP> per point of <scaleAD>Attack Damage</scaleAD>.</rules>",
+        "tooltip": "Convert <scaleAD>Bonus Attack Damage</scaleAD> to <scaleAP>Ability Power</scaleAP>, and gain <scaleAP>@f2@ Ability Power</scaleAP>.<br><br>Current Conversion: @f1@<br><br><rules>Converts at a rate of <scaleAP>@ConversionRate@ Ability Power</scaleAP> per point of <scaleAD>Attack Damage</scaleAD>.</rules>",
         "values": {
           "APAmp": 0.15,
           "ConversionRate": 1.66666,
@@ -2191,7 +2191,7 @@
           "MaxLevel": 2.0,
           "Stack_Duration": 6.0,
           "StacksPerHit": 1.0,
-          "Stacks_Max": 7.0
+          "Stacks_Max": 8.0
         }
       },
       "id": "ARAM_ImTheJuggernaut",
@@ -3964,6 +3964,59 @@
     },
     {
       "fields": {
+        "formulas": {
+          "BaseDamage.0.EndValue": 80.0,
+          "BaseDamage.0.StartValue": 40.0,
+          "BlobHeal.0.EndValue": 0.15,
+          "BlobHeal.0.StartValue": 0.06,
+          "PercentDamage.0.EndValue": 0.08,
+          "PercentDamage.0.StartValue": 0.03,
+          "PercentDamage.1.Coefficient": 0.00015,
+          "PercentDamage.2.Coefficient": 0.00015,
+          "PercentDamage.2.Stat": 2.0,
+          "PercentDamage.2.StatFormula": 2.0
+        },
+        "name": "Slime Time",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
+        "rarity": "silver",
+        "tooltip": "Every @Cooldown@ seconds, <keywordMajor>Autocast</keywordMajor> a burst of slime from your body, dealing <magicDamage>@BaseDamage@ plus @PercentDamage@ max Health magic damage</magicDamage> to nearby enemies. If you hit a champion, secrete a blob nearby. Walking over the blob restores <healing>@BlobHeal@ Health</healing> to you, while enemies destroy the blob.",
+        "values": {
+          "Cooldown": 6.0,
+          "Radius": 450.0,
+          "SlimeSpawns": [
+            1.0,
+            1.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ]
+        }
+      },
+      "id": "ARAM_SlimeTime",
+      "names": {
+        "de": "Auf den Schleim gegangen",
+        "en": "Slime Time",
+        "es": "Hora del Slime",
+        "fr": "Bavure",
+        "ja": "スライムタイム",
+        "ko": "점액 천지",
+        "pl": "Godzina Śluzu",
+        "pt-BR": "Hora da Geleca",
+        "ru": "Берегись, слизь!",
+        "tr": "Balçık Vakti",
+        "vi": "Nổ Nhớt",
+        "zh-CN": "史莱姆时间",
+        "zh-TW": "史萊姆時間"
+      },
+      "slug": "slime-time"
+    },
+    {
+      "fields": {
         "name": "Slow And Steady",
         "pool": {
           "listed": false
@@ -5492,29 +5545,6 @@
     },
     {
       "fields": {
-        "name": "Echo Cast",
-        "pool": {
-          "enabled": true,
-          "listed": true
-        },
-        "rarity": "prismatic",
-        "tooltip": "Casting your {{SpellName}} sends a clone of the ability toward your mouse position and recasts it after @DelayTime@ seconds.",
-        "values": {
-          "CloneDamageRatio": 1.0,
-          "CloneDuration": 4.0,
-          "CloneMissileSpeed": 1000.0,
-          "CloneMoveToDistance": 500.0,
-          "DelayTime": 0.25
-        }
-      },
-      "id": "Ability_SelfAOE_DoubleCast",
-      "names": {
-        "en": "Echo Cast"
-      },
-      "slug": "ability_-self-a-o-e_-double-cast"
-    },
-    {
-      "fields": {
         "name": "Adamant",
         "pool": {
           "listed": false
@@ -5681,7 +5711,7 @@
         "formulas": {
           "{4b3b9be0}.0.DataValue": "ConversionCritNum",
           "{5615d931}.0.Number": 0.75,
-          "{cdab7380}.0.Number": 0.25,
+          "{cdab7380}.0.Number": 0.1,
           "{cf517884}.0.Number": 0.01,
           "{d130a2db}.0.Number": 0.35
         },
@@ -5691,9 +5721,10 @@
           "listed": true
         },
         "rarity": "prismatic",
-        "tooltip": "Gain <crit>@Calc_Bonus_Crit_Damage@ Critical Strike Damage</crit> and <scaleAD>@Calc_Bonus_AD@ bonus Attack Damage</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ of your Attack Speed</attackSpeed> is converted into <crit>Critical Strike Damage</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Attack Speed</attackSpeed> to <crit>@Calc_Crit_Damage_Per_AS@ Critical Strike Damage</crit>)<br><br><rules>Current bonus Critical Strike Damage: @f1.1@%</rules>",
+        "tooltip": "Gain <crit>@Calc_Bonus_Crit_Damage@ Critical Strike Damage</crit>, <scaleAD>@Calc_Bonus_AD@ bonus Attack Damage</scaleAD>, and <scaleAD>@FlatAD@ bonus Attack Damage</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ of your Attack Speed</attackSpeed> is converted into <crit>Critical Strike Damage</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Attack Speed</attackSpeed> to <crit>@Calc_Crit_Damage_Per_AS@ Critical Strike Damage</crit>)<br><br><rules>Current bonus Critical Strike Damage: @f1.1@%</rules>",
         "values": {
           "ConversionCritNum": 0.0067,
+          "FlatAD": 40.0,
           "KillTrackDuration": 3.0,
           "VFX_Breakpoint_High": 85.0,
           "VFX_Breakpoint_Medium": 55.0
@@ -5849,28 +5880,28 @@
     {
       "fields": {
         "formulas": {
-          "Augment_BrassBlast_ChargeUp.{24319826}.0.EndValue": 140.0,
-          "Augment_BrassBlast_ChargeUp.{24319826}.0.StartValue": 120.0,
-          "Augment_BrassBlast_ChargeUp.{24319826}.1.Coefficient": 0.5,
-          "Augment_BrassBlast_ChargeUp.{24319826}.2.Coefficient": 0.7,
+          "Augment_BrassBlast_ChargeUp.{24319826}.0.EndValue": 160.0,
+          "Augment_BrassBlast_ChargeUp.{24319826}.0.StartValue": 90.0,
+          "Augment_BrassBlast_ChargeUp.{24319826}.1.Coefficient": 0.6,
+          "Augment_BrassBlast_ChargeUp.{24319826}.2.Coefficient": 0.8,
           "Augment_BrassBlast_ChargeUp.{24319826}.2.Stat": 2.0,
           "Augment_BrassBlast_ChargeUp.{24319826}.2.StatFormula": 2.0,
-          "Augment_BrassBlast_ChargeUp.{3646cf34}.0.EndValue": 600.0,
+          "Augment_BrassBlast_ChargeUp.{3646cf34}.0.EndValue": 700.0,
           "Augment_BrassBlast_ChargeUp.{3646cf34}.0.StartValue": 200.0,
-          "Augment_BrassBlast_ChargeUp.{3646cf34}.1.Coefficient": 0.8,
-          "Augment_BrassBlast_ChargeUp.{3646cf34}.2.Coefficient": 1.15,
+          "Augment_BrassBlast_ChargeUp.{3646cf34}.1.Coefficient": 0.9,
+          "Augment_BrassBlast_ChargeUp.{3646cf34}.2.Coefficient": 1.25,
           "Augment_BrassBlast_ChargeUp.{3646cf34}.2.Stat": 2.0,
           "Augment_BrassBlast_ChargeUp.{3646cf34}.2.StatFormula": 2.0,
-          "{24319826}.0.EndValue": 140.0,
-          "{24319826}.0.StartValue": 120.0,
-          "{24319826}.1.Coefficient": 0.5,
-          "{24319826}.2.Coefficient": 0.7,
+          "{24319826}.0.EndValue": 160.0,
+          "{24319826}.0.StartValue": 90.0,
+          "{24319826}.1.Coefficient": 0.6,
+          "{24319826}.2.Coefficient": 0.8,
           "{24319826}.2.Stat": 2.0,
           "{24319826}.2.StatFormula": 2.0,
-          "{3646cf34}.0.EndValue": 600.0,
+          "{3646cf34}.0.EndValue": 700.0,
           "{3646cf34}.0.StartValue": 200.0,
-          "{3646cf34}.1.Coefficient": 0.8,
-          "{3646cf34}.2.Coefficient": 1.15,
+          "{3646cf34}.1.Coefficient": 0.9,
+          "{3646cf34}.2.Coefficient": 1.25,
           "{3646cf34}.2.Stat": 2.0,
           "{3646cf34}.2.StatFormula": 2.0
         },
@@ -7303,7 +7334,7 @@
         "rarity": "silver",
         "tooltip": "Attacks fired at more than @MaxDistanceProximityTooltip@ of max Attack Range deal bonus <physicalDamage>@AdditionalDamage@ physical damage</physicalDamage> {{ Item_Keyword_OnHit }}.<br><br><rules>Long Range Attacks Fired: @f1@</rules><br>",
         "values": {
-          "IncreasedDamage": 0.15,
+          "IncreasedDamage": 0.22,
           "MaxDistanceProximity": 0.75
         }
       },
@@ -8877,12 +8908,25 @@
     },
     {
       "fields": {
+        "formulas": {
+          "Augment_SurgeField.{2a606923}.0.Number": 0.3,
+          "Augment_SurgeField.{fb39b301}.0.Number": 0.4,
+          "{2a606923}.0.Number": 0.3,
+          "{fb39b301}.0.Number": 0.4
+        },
         "name": "Surge Field",
         "pool": {
-          "listed": false
+          "enabled": true,
+          "listed": true
         },
         "rarity": "prismatic",
-        "tooltip": ""
+        "tooltip": "",
+        "values": {
+          "Buff_Duration": 10.0,
+          "MaxLevel": 1.0,
+          "Radius": 360.0,
+          "ZoneAbilityHaste": 150.0
+        }
       },
       "id": "SurgeField",
       "names": {
@@ -8947,7 +8991,10 @@
     {
       "fields": {
         "formulas": {
-          "{0c0f49f5}.0.Number": 0.17,
+          "{0c0f49f5}.0.EndValue": 275.0,
+          "{0c0f49f5}.0.StartValue": 75.0,
+          "{0c0f49f5}.1.Coefficient": 0.1,
+          "{0c0f49f5}.1.Stat": 15.0,
           "{0c0f49f5}.RangedMultiplier.Number": 0.5,
           "{25caecdf}.ModifiedGameCalculation": "{c75ec8fe}",
           "{25caecdf}.Multiplier.Number": 0.2,

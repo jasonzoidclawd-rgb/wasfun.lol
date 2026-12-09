@@ -4,6 +4,39 @@
   "entries": [
     {
       "entity_type": "augment",
+      "canonical_id": "ARAM_ADAPt",
+      "field": "tooltip",
+      "base_patch": "16.23",
+      "target_patch": "16.24",
+      "complete": true,
+      "text": {
+        "zh-cn": {
+          "before": "将<scaleAD>额外攻击力</scaleAD>转化为<scaleAP>法术强度</scaleAP>，并获得<scaleAP>@APAmpCalcTooltip@法术强度</scaleAP>。<br><br>当前转化：@f1@<br><br><rules>每点<scaleAD>攻击力</scaleAD>转化为<scaleAP>@ConversionRate@法术强度</scaleAP>。</rules>",
+          "after": "将<scaleAD>额外攻击力</scaleAD>转化为<scaleAP>法术强度</scaleAP>，同时获得<scaleAP>@f2@法术强度</scaleAP>。<br><br>当前转化：@f1@<br><br><rules>每点<scaleAD>攻击力</scaleAD>转化为<scaleAP>@ConversionRate@法术强度</scaleAP>。</rules>"
+        },
+        "fr-fr": {
+          "before": "Convertit les <scaleAD>dégâts d'attaque bonus</scaleAD> en <scaleAP>puissance</scaleAP>, et vous gagnez <scaleAP>+@APAmpCalcTooltip@ puissance</scaleAP>.<br><br>Conversion actuelle : @f1@.<br><br><rules>Convertit à raison de <scaleAP>@ConversionRate@ puissance</scaleAP> par point de <scaleAD>dégâts d'attaque</scaleAD>.</rules>",
+          "after": "Convertit les <scaleAD>dégâts d'attaque bonus</scaleAD> en <scaleAP>puissance</scaleAP>, et vous gagnez <scaleAP>@f2@ puissance</scaleAP>.<br><br>Conversion actuelle : @f1@.<br><br><rules>Convertit à raison de <scaleAP>@ConversionRate@ puissance</scaleAP> par point de <scaleAD>dégâts d'attaque</scaleAD>.</rules>"
+        },
+        "vi-vn": {
+          "before": "Chuyển hóa <scaleAD>Sức Mạnh Công Kích Cộng Thêm</scaleAD> thành <scaleAP>Sức Mạnh Phép Thuật</scaleAP>, và nhận <scaleAP>@APAmpCalcTooltip@ Sức Mạnh Phép Thuật</scaleAP>.<br><br>Lượng Chuyển Hóa Hiện Tại: @f1@<br><br><rules>Chuyển hóa theo tỷ lệ <scaleAP>@ConversionRate@ Sức Mạnh Phép Thuật</scaleAP> với mỗi điểm <scaleAD>Sức Mạnh Công Kích</scaleAD>.</rules>",
+          "after": "Chuyển hóa <scaleAD>Sức Mạnh Công Kích Cộng Thêm</scaleAD> thành <scaleAP>Sức Mạnh Phép Thuật</scaleAP>, và nhận <scaleAP>@f2@ Sức Mạnh Phép Thuật</scaleAP>.<br><br>Lượng Chuyển Hóa Hiện Tại: @f1@<br><br><rules>Chuyển hóa theo tỉ lệ <scaleAP>@ConversionRate@ Sức Mạnh Phép Thuật</scaleAP> với mỗi điểm <scaleAD>Sức Mạnh Công Kích</scaleAD>.</rules>"
+        }
+      },
+      "dropped": {
+        "zh-tw": "numbers differ from the English change",
+        "ja-jp": "numbers differ from the English change",
+        "ko-kr": "numbers differ from the English change",
+        "es-mx": "text did not change in this language",
+        "pt-br": "text did not change in this language",
+        "de-de": "text did not change in this language",
+        "ru-ru": "numbers differ from the English change",
+        "tr-tr": "text did not change in this language",
+        "pl-pl": "text did not change in this language"
+      }
+    },
+    {
+      "entity_type": "augment",
       "canonical_id": "ARAM_ClownCollege",
       "field": "tooltip",
       "base_patch": "16.18",
@@ -124,6 +157,64 @@
         "vi-vn": "text did not change in this language",
         "tr-tr": "text did not change in this language",
         "pl-pl": "text did not change in this language"
+      }
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "BigShot",
+      "field": "tooltip",
+      "base_patch": "16.23",
+      "target_patch": "16.24",
+      "complete": true,
+      "text": {
+        "zh-tw": {
+          "before": "獲得<crit>@Calc_Bonus_Crit_Damage@暴擊傷害</crit>和<scaleAD>@Calc_Bonus_AD@額外物攻</scaleAD>。<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@攻速</attackSpeed>轉換為<crit>暴擊傷害</crit>。<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@攻速</attackSpeed>轉換為<crit>@Calc_Crit_Damage_Per_AS@暴擊傷害</crit>)<br><br><rules>目前額外暴擊傷害：@f1.1@%</rules>",
+          "after": "獲得<crit>@Calc_Bonus_Crit_Damage@暴擊傷害</crit>、<scaleAD>@Calc_Bonus_AD@額外物攻</scaleAD>和<scaleAD>@FlatAD@額外物攻</scaleAD>。<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@攻速</attackSpeed>轉換為<crit>暴擊傷害</crit>。<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@攻速</attackSpeed>轉換為<crit>@Calc_Crit_Damage_Per_AS@暴擊傷害</crit>)<br><br><rules>目前額外暴擊傷害：@f1.1@%</rules>"
+        },
+        "zh-cn": {
+          "before": "获得<crit>@Calc_Bonus_Crit_Damage@暴击伤害</crit>和<scaleAD>@Calc_Bonus_AD@额外攻击力</scaleAD>。<br><br><attackSpeed>你的@Calc_Percent_AS_To_Convert@攻击速度</attackSpeed>转化为<crit>暴击伤害</crit>。<br>(每<attackSpeed>@Calc_AS_To_Crit_Damage@攻击速度</attackSpeed>转为<crit>@Calc_Crit_Damage_Per_AS@暴击伤害</crit>)<br><br><rules>当前暴击伤害：@f1.1@%</rules>",
+          "after": "获得<crit>@Calc_Bonus_Crit_Damage@暴击伤害</crit>、<scaleAD>@Calc_Bonus_AD@额外攻击力</scaleAD>和<scaleAD>@FlatAD@额外攻击力</scaleAD>。<br><br><attackSpeed>你的@Calc_Percent_AS_To_Convert@攻击速度</attackSpeed>转化为<crit>暴击伤害</crit>。<br>(每<attackSpeed>@Calc_AS_To_Crit_Damage@攻击速度</attackSpeed>转为<crit>@Calc_Crit_Damage_Per_AS@暴击伤害</crit>)<br><br><rules>当前额外暴击伤害：@f1.1@%</rules>"
+        },
+        "ja-jp": {
+          "before": "<crit>@Calc_Bonus_Crit_Damage@のクリティカルダメージ</crit>と<scaleAD>@Calc_Bonus_AD@の増加攻撃力</scaleAD>を獲得する。<br><br><attackSpeed>攻撃速度の@Calc_Percent_AS_To_Convert@</attackSpeed>が<crit>クリティカルダメージ</crit>に変換される。<br>(<attackSpeed>攻撃速度@Calc_AS_To_Crit_Damage@</attackSpeed>を<crit>クリティカルダメージ@Calc_Crit_Damage_Per_AS@</crit>に変換)<br><br><rules>現在の追加クリティカルダメージ: @f1.1@%</rules>",
+          "after": "<crit>@Calc_Bonus_Crit_Damage@のクリティカルダメージ</crit>と<scaleAD>@Calc_Bonus_AD@</scaleAD> + <scaleAD>@FlatAD@の増加攻撃力</scaleAD>を獲得する。<br><br><attackSpeed>攻撃速度の@Calc_Percent_AS_To_Convert@</attackSpeed>が<crit>クリティカルダメージ</crit>に変換される。<br>(<attackSpeed>攻撃速度@Calc_AS_To_Crit_Damage@</attackSpeed>を<crit>クリティカルダメージ@Calc_Crit_Damage_Per_AS@</crit>に変換)<br><br><rules>現在の追加クリティカルダメージ: @f1.1@%</rules>"
+        },
+        "ko-kr": {
+          "before": "<crit>치명타 피해량을 @Calc_Bonus_Crit_Damage@</crit>, <scaleAD>추가 공격력을 @Calc_Bonus_AD@</scaleAD> 얻습니다.<br><br><attackSpeed>공격 속도의 @Calc_Percent_AS_To_Convert@</attackSpeed>에 해당하는 수치가 <crit>치명타 피해량</crit>으로 전환됩니다.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@의 공격 속도</attackSpeed>가 <crit>@Calc_Crit_Damage_Per_AS@의 치명타 피해량</crit>으로 전환)<br><br><rules>현재 추가 치명타 피해량: @f1.1@%</rules>",
+          "after": "<crit>치명타 피해량을 @Calc_Bonus_Crit_Damage@</crit>, <scaleAD>추가 공격력을 @Calc_Bonus_AD@</scaleAD> 얻으며, <scaleAD>@FlatAD@의 추가 공격력</scaleAD>을 얻습니다.<br><br><attackSpeed>공격 속도의 @Calc_Percent_AS_To_Convert@</attackSpeed>에 해당하는 수치가 <crit>치명타 피해량</crit>으로 전환됩니다.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@의 공격 속도</attackSpeed>가 <crit>@Calc_Crit_Damage_Per_AS@의 치명타 피해량</crit>으로 전환)<br><br><rules>현재 추가 치명타 피해량: @f1.1@%</rules>"
+        },
+        "es-mx": {
+          "before": "Obtienes <crit>@Calc_Bonus_Crit_Damage@ de daño de Golpe Crítico</crit> y <scaleAD>@Calc_Bonus_AD@ de Daño de Ataque adicional</scaleAD>.<br><br><attackSpeed>Un @Calc_Percent_AS_To_Convert@ de tu Velocidad de Ataque</attackSpeed> se convierte en <crit>daño de Golpe Crítico</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ de Velocidad de Ataque</attackSpeed> a <crit>@Calc_Crit_Damage_Per_AS@ de daño de Golpe Crítico</crit>).<br><br><rules>Daño de Golpe Crítico adicional actual: @f1.1@%</rules>",
+          "after": "Obtienes <crit>@Calc_Bonus_Crit_Damage@ de daño de Golpe Crítico</crit>, <scaleAD>@Calc_Bonus_AD@ de Daño de Ataque adicional</scaleAD> y <scaleAD>@FlatAD@ de Daño de Ataque adicional</scaleAD>.<br><br><attackSpeed>Un @Calc_Percent_AS_To_Convert@ de tu Velocidad de Ataque</attackSpeed> se convierte en <crit>daño de Golpe Crítico</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ de Velocidad de Ataque</attackSpeed> a <crit>@Calc_Crit_Damage_Per_AS@ de daño de Golpe Crítico</crit>).<br><br><rules>Daño de Golpe Crítico adicional actual: @f1.1@%</rules>"
+        },
+        "pt-br": {
+          "before": "Recebe <crit>@Calc_Bonus_Crit_Damage@ de Dano de Acerto Crítico</crit> e <scaleAD>@Calc_Bonus_AD@ de Dano de Ataque adicional</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ da sua Velocidade de Ataque</attackSpeed> é convertida em <crit>Dano de Acerto Crítico</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ da Velocidade de Ataque</attackSpeed> é convertida em <crit>@Calc_Crit_Damage_Per_AS@ de Dano de Acerto Crítico</crit>)<br><br><rules>Dano de Acerto Crítico adicional atual: @f1.1@%</rules>",
+          "after": "Recebe <crit>@Calc_Bonus_Crit_Damage@ de Dano de Acerto Crítico</crit>, <scaleAD>@Calc_Bonus_AD@ de Dano de Ataque adicional</scaleAD> e <scaleAD>@FlatAD@ de Dano de Ataque adicional</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ da sua Velocidade de Ataque</attackSpeed> é convertida em <crit>Dano de Acerto Crítico</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ da Velocidade de Ataque</attackSpeed> é convertida em <crit>@Calc_Crit_Damage_Per_AS@ de Dano de Acerto Crítico</crit>)<br><br><rules>Dano de Acerto Crítico adicional atual: @f1.1@%</rules>"
+        },
+        "de-de": {
+          "before": "Du erhältst <crit>@Calc_Bonus_Crit_Damage@ kritischen Trefferschaden</crit> und <scaleAD>@Calc_Bonus_AD@ zusätzlichen Angriffsschaden</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ deines Angriffstempos</attackSpeed> wird in <crit>kritischen Trefferschaden</crit> umgewandelt.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Angriffstempo</attackSpeed> zu <crit>@Calc_Crit_Damage_Per_AS@ kritischem Trefferschaden</crit>)<br><br><rules>Aktueller zusätzlicher kritischer Trefferschaden: @f1.1@ %</rules>",
+          "after": "Du erhältst <crit>@Calc_Bonus_Crit_Damage@ kritischen Trefferschaden</crit>, <scaleAD>@Calc_Bonus_AD@ zusätzlichen Angriffsschaden</scaleAD> und <scaleAD>@FlatAD@zusätzlichen Angriffsschaden</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ deines Angriffstempos</attackSpeed> wird in <crit>kritischen Trefferschaden</crit> umgewandelt.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Angriffstempo</attackSpeed> zu <crit>@Calc_Crit_Damage_Per_AS@ kritischem Trefferschaden</crit>)<br><br><rules>Aktueller zusätzlicher kritischer Trefferschaden: @f1.1@ %</rules>"
+        },
+        "fr-fr": {
+          "before": "Vous gagnez <crit>@Calc_Bonus_Crit_Damage@ de dégâts de coup critique</crit> et <scaleAD>@Calc_Bonus_AD@ dégâts d'attaque bonus</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ de votre vitesse d'attaque</attackSpeed> est convertie en <crit>dégâts de coup critique</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ vitesse d'attaque</attackSpeed> en <crit>@Calc_Crit_Damage_Per_AS@ pts de dégâts de coup critique</crit>)<br><br><rules>Bonus de dégâts de coup critique actuel : @f1.1@%.</rules>",
+          "after": "Vous gagnez <crit>@Calc_Bonus_Crit_Damage@ dégâts de coup critique</crit>, <scaleAD>@Calc_Bonus_AD@ de dégâts d'attaque bonus</scaleAD>, et <scaleAD>@FlatAD@ dégâts d'attaque bonus</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ de votre vitesse d'attaque</attackSpeed> est convertie en <crit>dégâts de coup critique</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ vitesse d'attaque</attackSpeed> en <crit>@Calc_Crit_Damage_Per_AS@ pts de dégâts de coup critique</crit>)<br><br><rules>Bonus de dégâts de coup critique actuel : @f1.1@%.</rules>"
+        },
+        "ru-ru": {
+          "before": "Вы получаете <crit>@Calc_Bonus_Crit_Damage@ крит. урона</crit> и <scaleAD>@Calc_Bonus_AD@ доп. силы атаки</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ вашей скорости атаки</attackSpeed> преобразуется в <crit>крит. урон</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ скорости атаки</attackSpeed> в <crit>@Calc_Crit_Damage_Per_AS@ крит. урона</crit>)<br><br><rules>Тек. доп. крит. урон: @f1.1@%</rules>",
+          "after": "Вы получаете <crit>@Calc_Bonus_Crit_Damage@ крит. урона</crit>, <scaleAD>@Calc_Bonus_AD@ доп. силы атаки</scaleAD> и <scaleAD>@FlatAD@ доп. силы атаки</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ вашей скорости атаки</attackSpeed> преобразуется в <crit>крит. урон</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ скорости атаки</attackSpeed> в <crit>@Calc_Crit_Damage_Per_AS@ крит. урона</crit>)<br><br><rules>Тек. доп. крит. урон: @f1.1@%</rules>"
+        },
+        "vi-vn": {
+          "before": "Nhận <crit>@Calc_Bonus_Crit_Damage@ Sát Thương Chí Mạng</crit> và <scaleAD>@Calc_Bonus_AD@ Sức Mạnh Công Kích cộng thêm</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ Tốc Độ Đánh</attackSpeed> của bạn được chuyển đổi thành <crit>Sát Thương Chí Mạng</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Tốc Độ Đánh</attackSpeed> thành <crit>@Calc_Crit_Damage_Per_AS@ Sát Thương Chí Mạng</crit>)<br><br><rules>Sát Thương Chí Mạng cộng thêm hiện tại: @f1.1@%</rules>",
+          "after": "Tăng <crit>@Calc_Bonus_Crit_Damage@ Sát Thương Chí Mạng</crit>, <scaleAD>@Calc_Bonus_AD@ Sức Mạnh Công Kích cộng thêm</scaleAD> và <scaleAD>@FlatAD@ Sức Mạnh Công Kích cộng thêm</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ Tốc Độ Đánh</attackSpeed> của bạn được chuyển đổi thành <crit>Sát Thương Chí Mạng</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Tốc Độ Đánh</attackSpeed> thành <crit>@Calc_Crit_Damage_Per_AS@ Sát Thương Chí Mạng</crit>)<br><br><rules>Sát Thương Chí Mạng cộng thêm hiện tại: @f1.1@%</rules>"
+        },
+        "tr-tr": {
+          "before": "<crit>@Calc_Bonus_Crit_Damage@ Kritik Vuruş Hasarı</crit> ve <scaleAD>@Calc_Bonus_AD@ İlave Saldırı Gücü</scaleAD> kazanırsın.<br><br><attackSpeed>Saldırı hızının @Calc_Percent_AS_To_Convert@ kadarı</attackSpeed> <crit>kritik vuruş hasarına</crit> dönüştürülür.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Saldırı Hızı</attackSpeed> <crit>@Calc_Crit_Damage_Per_AS@ Kritik Vuruş Hasarına</crit>)<br><br><rules>Mevcut İlave Kritik Vuruş Hasarı: %@f1.1@</rules>",
+          "after": "<crit>@Calc_Bonus_Crit_Damage@ Kritik Vuruş Hasarı</crit>, <scaleAD>@Calc_Bonus_AD@ İlave Saldırı Gücü</scaleAD> ve <scaleAD>@FlatAD@ İlave Saldırı Gücü</scaleAD> kazanırsın.<br><br><attackSpeed>Saldırı hızının @Calc_Percent_AS_To_Convert@ kadarı</attackSpeed> <crit>kritik vuruş hasarına</crit> dönüştürülür.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Saldırı Hızı</attackSpeed> <crit>@Calc_Crit_Damage_Per_AS@ Kritik Vuruş Hasarına</crit>)<br><br><rules>Mevcut İlave Kritik Vuruş Hasarı: %@f1.1@</rules>"
+        },
+        "pl-pl": {
+          "before": "Zyskaj <crit>@Calc_Bonus_Crit_Damage@ obrażeń od trafienia krytycznego</crit> i <scaleAD>@Calc_Bonus_AD@ dodatkowych obrażeń od ataku</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ twojej prędkości ataku</attackSpeed> jest zamieniane na <crit>obrażenia od trafienia krytycznego</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ prędkości ataku</attackSpeed> na <crit>@Calc_Crit_Damage_Per_AS@ obrażeń trafienia krytycznego</crit>.<br><br><rules>Aktualne dodatkowe obrażenia trafienia krytycznego: @f1.1@%</rules>",
+          "after": "Zyskaj <crit>@Calc_Bonus_Crit_Damage@ pkt. obrażeń trafienia krytycznego</crit>, <scaleAD>@Calc_Bonus_AD@ pkt. dodatkowych obrażeń od ataku</scaleAD> i <scaleAD>@FlatAD@ pkt. dodatkowych obrażeń od ataku</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ twojej prędkości ataku</attackSpeed> jest zamieniane na <crit>obrażenia trafienia krytycznego</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ prędkości ataku</attackSpeed> na <crit>@Calc_Crit_Damage_Per_AS@ obrażeń trafienia krytycznego</crit>).<br><br><rules>Aktualne dodatkowe obrażenia trafienia krytycznego: @f1.1@%</rules>"
+        }
       }
     },
     {
@@ -435,6 +526,64 @@
         "pl-pl": {
           "before": "<mainText><stats><attention>45 pkt.</attention> mocy umiejętności<br><attention>12%</attention> siły leczenia i tarcz<br><attention>200%</attention> podstawowej regeneracji many</stats><br><br><passive>Pierwsze Światło</passive><br>Zyskujesz <healing>3% siły leczenia i tarcz</healing> oraz <scaleAP>10 pkt. mocy umiejętności</scaleAP> za każde <scaleMana>100% podstawowej regeneracji many</scaleMana>.</mainText>",
           "after": "<mainText><stats><attention>45 pkt.</attention> mocy umiejętności<br><attention>12%</attention> siły leczenia i tarcz<br><attention>200%</attention> podstawowej regeneracji many</stats><br><br><passive>Pierwsze Światło</passive><br>Zyskujesz <healing>3% siły leczenia i tarcz</healing> oraz <scaleAP>15 pkt. mocy umiejętności</scaleAP> za każde <scaleMana>100% podstawowej regeneracji many</scaleMana>.</mainText>"
+        }
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "226662",
+      "field": "description",
+      "base_patch": "16.23",
+      "target_patch": "16.24",
+      "complete": true,
+      "text": {
+        "zh-tw": {
+          "before": "<mainText><stats><attention>300</attention> 生命<br><attention>45</attention> 物理防禦<br><attention>15</attention> 技能加速</stats><br><br><passive>魔法彎刀</passive><br>使用技能後，下一次普攻造成<physicalDamage>額外物理傷害</physicalDamage><OnHit>命中效果</OnHit>，並生成一個會<status>緩速</status>的寒霜領域，持續2秒。</mainText>",
+          "after": "<mainText><stats><attention>300</attention> 生命<br><attention>45</attention> 物理防禦<br><attention>20</attention> 技能加速</stats><br><br><passive>魔法彎刀</passive><br>使用技能後，下一次普攻造成<physicalDamage>額外物理傷害</physicalDamage><OnHit>命中效果</OnHit>，並生成一個會<status>緩速</status>的寒霜領域，持續2秒。</mainText>"
+        },
+        "zh-cn": {
+          "before": "<mainText><stats><attention>300</attention>生命值<br><attention>45</attention>护甲<br><attention>15</attention>技能急速</stats><br><br><passive>咒刃</passive><br>在施放一个技能后，你的下一次攻击造成<physicalDamage>额外物理伤害</physicalDamage><OnHit>攻击特效</OnHit>并生成一个持续2秒的冰冷地带，这个地带可造成<status>减速</status>。</mainText>",
+          "after": "<mainText><stats><attention>300</attention>生命值<br><attention>45</attention>护甲<br><attention>20</attention>技能急速</stats><br><br><passive>咒刃</passive><br>在施放一个技能后，你的下一次攻击造成<physicalDamage>额外物理伤害</physicalDamage><OnHit>攻击特效</OnHit>并生成一个持续2秒的冰冷地带，这个地带可造成<status>减速</status>。</mainText>"
+        },
+        "ja-jp": {
+          "before": "<mainText><stats>体力<attention>300</attention><br>物理防御 <attention>45</attention><br>スキルヘイスト<attention>15</attention></stats><br><br><passive>追撃</passive><br>スキル使用後、次の通常攻撃が<physicalDamage>追加物理ダメージ</physicalDamage> <OnHit>通常攻撃時効果</OnHit>を与え、2秒間、<status>スロウ効果</status>を与える凍てつくゾーンを発生させる。</mainText>",
+          "after": "<mainText><stats>体力<attention>300</attention><br>物理防御 <attention>45</attention><br>スキルヘイスト<attention>20</attention></stats><br><br><passive>追撃</passive><br>スキル使用後、次の通常攻撃が<physicalDamage>追加物理ダメージ</physicalDamage> <OnHit>通常攻撃時効果</OnHit>を与え、2秒間、<status>スロウ効果</status>を与える凍てつくゾーンを発生させる。</mainText>"
+        },
+        "ko-kr": {
+          "before": "<mainText><stats>체력 <attention>300</attention><br>방어력 <attention>45</attention><br>스킬 가속 <attention>15</attention></stats><br><br><passive>주문 검</passive><br>스킬을 사용하고 나면 다음 기본 공격 시 <physicalDamage>추가 물리 피해</physicalDamage>(<OnHit>적중 시</OnHit> )를 입힙니다. 또한 <status>둔화</status>시키는 서리 영역을 2초 동안 생성합니다.</mainText>",
+          "after": "<mainText><stats>체력 <attention>300</attention><br>방어력 <attention>45</attention><br>스킬 가속 <attention>20</attention></stats><br><br><passive>주문 검</passive><br>스킬을 사용하고 나면 다음 기본 공격 시 <physicalDamage>추가 물리 피해</physicalDamage>(<OnHit>적중 시</OnHit> )를 입힙니다. 또한 <status>둔화</status>시키는 서리 영역을 2초 동안 생성합니다.</mainText>"
+        },
+        "es-mx": {
+          "before": "<mainText><stats><attention>300</attention> de Vida<br><attention>45</attention> de Armadura<br><attention>15</attention> de Aceleración de Habilidad</stats><br><br><passive>Espada Encantada</passive><br>Después de usar una habilidad, tu siguiente ataque inflige <physicalDamage>daño físico adicional</physicalDamage> <OnHit>al impacto</OnHit> y crea un campo congelado que <status>ralentiza</status> durante 2 seg.</mainText>",
+          "after": "<mainText><stats><attention>300</attention> de Vida<br><attention>45</attention> de Armadura<br><attention>20</attention> de Aceleración de Habilidad</stats><br><br><passive>Espada Encantada</passive><br>Después de usar una habilidad, tu siguiente ataque inflige <physicalDamage>daño físico adicional</physicalDamage> <OnHit>al impacto</OnHit> y crea un campo congelado que <status>ralentiza</status> durante 2 seg.</mainText>"
+        },
+        "pt-br": {
+          "before": "<mainText><stats><attention>300</attention> de Vida<br><attention>45</attention> de Armadura<br><attention>15</attention> de Aceleração de Habilidade</stats><br><br><passive>Lâmina Arcana</passive><br>Depois de usar uma Habilidade, seu próximo Ataque causará <physicalDamage>Dano Físico adicional</physicalDamage> <OnHit>ao contato</OnHit> e criará um campo congelado por 2s, causando <status>Lentidão</status>.</mainText>",
+          "after": "<mainText><stats><attention>300</attention> de Vida<br><attention>45</attention> de Armadura<br><attention>20</attention> de Aceleração de Habilidade</stats><br><br><passive>Lâmina Arcana</passive><br>Depois de usar uma Habilidade, seu próximo Ataque causará <physicalDamage>Dano Físico adicional</physicalDamage> <OnHit>ao contato</OnHit> e criará um campo congelado por 2s, causando <status>Lentidão</status>.</mainText>"
+        },
+        "de-de": {
+          "before": "<mainText><stats><attention>300</attention>&nbsp;Leben<br><attention>45</attention>&nbsp;Rüstung<br><attention>15</attention>&nbsp;Fähigkeitstempo</stats><br><br><passive>Zauberklinge</passive><br>Nach dem Einsatz einer Fähigkeit verursacht dein nächster Angriff <physicalDamage>zusätzlichen normalen Schaden</physicalDamage> <OnHit>bei Treffern</OnHit> und erzeugt 2&nbsp;Sekunden lang ein Frostfeld, das <status>verlangsamt</status>.</mainText>",
+          "after": "<mainText><stats><attention>300</attention>&nbsp;Leben<br><attention>45</attention>&nbsp;Rüstung<br><attention>20</attention>&nbsp;Fähigkeitstempo</stats><br><br><passive>Zauberklinge</passive><br>Nach dem Einsatz einer Fähigkeit verursacht dein nächster Angriff <physicalDamage>zusätzlichen normalen Schaden</physicalDamage> <OnHit>bei Treffern</OnHit> und erzeugt 2&nbsp;Sekunden lang ein Frostfeld, das <status>verlangsamt</status>.</mainText>"
+        },
+        "fr-fr": {
+          "before": "<mainText><stats><attention>+300</attention> PV<br><attention>+45</attention> armure<br><attention>+15</attention> accélération de compétence</stats><br><br><passive>Lame enchantée</passive><br>Après avoir utilisé une de vos compétences, votre prochaine attaque inflige des <physicalDamage>dégâts physiques bonus</physicalDamage> <OnHit>à l'impact</OnHit> et crée un champ de givre pendant 2 sec qui <status>ralentit</status> les ennemis.</mainText>",
+          "after": "<mainText><stats><attention>+300</attention> PV<br><attention>+45</attention> armure<br><attention>+20</attention> accélération de compétence</stats><br><br><passive>Lame enchantée</passive><br>Après avoir utilisé une de vos compétences, votre prochaine attaque inflige des <physicalDamage>dégâts physiques bonus</physicalDamage> <OnHit>à l'impact</OnHit> et crée un champ de givre pendant 2 sec qui <status>ralentit</status> les ennemis.</mainText>"
+        },
+        "ru-ru": {
+          "before": "<mainText><stats><attention>300</attention> здоровья<br><attention>45</attention> брони<br><attention>15</attention> ускорения умений</stats><br><br><passive>Чародейский клинок</passive><br>Ваша следующая автоатака после применения умения наносит <physicalDamage>дополнительный физический урон</physicalDamage> <OnHit>при попадании</OnHit>, а также на 2 сек. создает ледяное поле, которое <status>замедляет</status> врагов.</mainText>",
+          "after": "<mainText><stats><attention>300</attention> здоровья<br><attention>45</attention> брони<br><attention>20</attention> ускорения умений</stats><br><br><passive>Чародейский клинок</passive><br>Ваша следующая автоатака после применения умения наносит <physicalDamage>дополнительный физический урон</physicalDamage> <OnHit>при попадании</OnHit>, а также на 2 сек. создает ледяное поле, которое <status>замедляет</status> врагов.</mainText>"
+        },
+        "vi-vn": {
+          "before": "<mainText><stats><attention>300</attention> Máu<br><attention>45</attention> Giáp<br><attention>15</attention> Điểm Hồi Kỹ Năng</stats><br><br><passive>Kiếm Phép</passive><br>Sau khi sử dụng Kỹ Năng, Đòn Đánh kế tiếp sẽ gây <physicalDamage>sát thương vật lý cộng thêm</physicalDamage> <OnHit>Khi Đánh Trúng</OnHit> và tạo ra một vùng đóng băng trong 2 giây, gây <status>Làm Chậm</status>.</mainText>",
+          "after": "<mainText><stats><attention>300</attention> Máu<br><attention>45</attention> Giáp<br><attention>20</attention> Điểm Hồi Kỹ Năng</stats><br><br><passive>Kiếm Phép</passive><br>Sau khi sử dụng Kỹ Năng, Đòn Đánh kế tiếp sẽ gây <physicalDamage>sát thương vật lý cộng thêm</physicalDamage> <OnHit>Khi Đánh Trúng</OnHit> và tạo ra một vùng đóng băng trong 2 giây, gây <status>Làm Chậm</status>.</mainText>"
+        },
+        "tr-tr": {
+          "before": "<mainText><stats><attention>300</attention> Can<br><attention>45</attention> Zırh<br><attention>15</attention> Yetenek Hızı</stats><br><br><passive>Büyülükılıç</passive><br>Bir yetenek kullandıktan sonraki saldırın <OnHit>isabet halinde</OnHit> <physicalDamage>ilave fiziksel hasar</physicalDamage> verir ve 2 saniyeliğine <status>yavaşlatan</status> bir buz alanı oluşturur.</mainText>",
+          "after": "<mainText><stats><attention>300</attention> Can<br><attention>45</attention> Zırh<br><attention>20</attention> Yetenek Hızı</stats><br><br><passive>Büyülükılıç</passive><br>Bir yetenek kullandıktan sonraki saldırın <OnHit>isabet halinde</OnHit> <physicalDamage>ilave fiziksel hasar</physicalDamage> verir ve 2 saniyeliğine <status>yavaşlatan</status> bir buz alanı oluşturur.</mainText>"
+        },
+        "pl-pl": {
+          "before": "<mainText><stats><attention>300 pkt.</attention> zdrowia<br><attention>45 pkt.</attention> pancerza<br><attention>15 jedn.</attention> przyspieszenia umiejętności</stats><br><br><passive>Czaroostrze</passive><br>Po użyciu umiejętności następny atak zadaje <physicalDamage>dodatkowe obrażenia fizyczne</physicalDamage> <OnHit>przy trafieniu</OnHit> oraz na 2 sek. tworzy pole lodowe, które <status>spowalnia</status>.</mainText>",
+          "after": "<mainText><stats><attention>300 pkt.</attention> zdrowia<br><attention>45 pkt.</attention> pancerza<br><attention>20 jedn.</attention> przyspieszenia umiejętności</stats><br><br><passive>Czaroostrze</passive><br>Po użyciu umiejętności następny atak zadaje <physicalDamage>dodatkowe obrażenia fizyczne</physicalDamage> <OnHit>przy trafieniu</OnHit> oraz na 2 sek. tworzy pole lodowe, które <status>spowalnia</status>.</mainText>"
         }
       }
     },
@@ -1014,6 +1163,64 @@
         "pl-pl": {
           "before": "<mainText><stats><attention>45 pkt.</attention> mocy umiejętności<br><attention>16%</attention> siły leczenia i tarcz<br><attention>100%</attention> podstawowej regeneracji many</stats><br><br><passive>Pierwsze Światło</passive><br>Zyskujesz <healing>2% siły leczenia i tarcz</healing> oraz <scaleAP>10 pkt. mocy umiejętności</scaleAP> za każde 100% podstawowej regeneracji many.</mainText>",
           "after": "<mainText><stats><attention>45 pkt.</attention> mocy umiejętności<br><attention>16%</attention> siły leczenia i tarcz<br><attention>100%</attention> podstawowej regeneracji many</stats><br><br><passive>Pierwsze Światło</passive><br>Zyskujesz <healing>2% siły leczenia i tarcz</healing> oraz <scaleAP>15 pkt. mocy umiejętności</scaleAP> za każde 100% podstawowej regeneracji many.</mainText>"
+        }
+      }
+    },
+    {
+      "entity_type": "item",
+      "canonical_id": "6662",
+      "field": "description",
+      "base_patch": "16.23",
+      "target_patch": "16.24",
+      "complete": true,
+      "text": {
+        "zh-tw": {
+          "before": "<mainText><stats><attention>300</attention> 生命<br><attention>50</attention> 物理防禦<br><attention>15</attention> 技能加速</stats><br><br><passive>魔法彎刀</passive><br>使用技能後，下一次普攻造成<physicalDamage>額外物理傷害</physicalDamage><OnHit>命中效果</OnHit>，並生成一個會<status>緩速</status>的寒霜領域，持續2秒。</mainText>",
+          "after": "<mainText><stats><attention>300</attention> 生命<br><attention>50</attention> 物理防禦<br><attention>20</attention> 技能加速</stats><br><br><passive>魔法彎刀</passive><br>使用技能後，下一次普攻造成<physicalDamage>額外物理傷害</physicalDamage><OnHit>命中效果</OnHit>，並生成一個會<status>緩速</status>的寒霜領域，持續2秒。</mainText>"
+        },
+        "zh-cn": {
+          "before": "<mainText><stats><attention>300</attention>生命值<br><attention>50</attention>护甲<br><attention>15</attention>技能急速</stats><br><br><passive>咒刃</passive><br>在施放一个技能后，你的下一次攻击造成<physicalDamage>额外物理伤害</physicalDamage><OnHit>攻击特效</OnHit>并生成一个持续2秒的冰冷地带，这个地带可造成<status>减速</status>。</mainText>",
+          "after": "<mainText><stats><attention>300</attention>生命值<br><attention>50</attention>护甲<br><attention>20</attention>技能急速</stats><br><br><passive>咒刃</passive><br>在施放一个技能后，你的下一次攻击造成<physicalDamage>额外物理伤害</physicalDamage><OnHit>攻击特效</OnHit>并生成一个持续2秒的冰冷地带，这个地带可造成<status>减速</status>。</mainText>"
+        },
+        "ja-jp": {
+          "before": "<mainText><stats>体力<attention>300</attention><br>物理防御 <attention>50</attention><br>スキルヘイスト<attention>15</attention></stats><br><br><passive>追撃</passive><br>スキル使用後、次の通常攻撃が<physicalDamage>追加物理ダメージ</physicalDamage> <OnHit>通常攻撃時効果</OnHit>を与え、2秒間、<status>スロウ効果</status>を与える凍てつくゾーンを発生させる。</mainText>",
+          "after": "<mainText><stats>体力<attention>300</attention><br>物理防御 <attention>50</attention><br>スキルヘイスト<attention>20</attention></stats><br><br><passive>追撃</passive><br>スキル使用後、次の通常攻撃が<physicalDamage>追加物理ダメージ</physicalDamage> <OnHit>通常攻撃時効果</OnHit>を与え、2秒間、<status>スロウ効果</status>を与える凍てつくゾーンを発生させる。</mainText>"
+        },
+        "ko-kr": {
+          "before": "<mainText><stats>체력 <attention>300</attention><br>방어력 <attention>50</attention><br>스킬 가속 <attention>15</attention></stats><br><br><passive>주문 검</passive><br>스킬을 사용하고 나면 다음 기본 공격 시 <physicalDamage>추가 물리 피해</physicalDamage>(<OnHit>적중 시</OnHit> )를 입힙니다. 또한 <status>둔화</status>시키는 서리 영역을 2초 동안 생성합니다.</mainText>",
+          "after": "<mainText><stats>체력 <attention>300</attention><br>방어력 <attention>50</attention><br>스킬 가속 <attention>20</attention></stats><br><br><passive>주문 검</passive><br>스킬을 사용하고 나면 다음 기본 공격 시 <physicalDamage>추가 물리 피해</physicalDamage>(<OnHit>적중 시</OnHit> )를 입힙니다. 또한 <status>둔화</status>시키는 서리 영역을 2초 동안 생성합니다.</mainText>"
+        },
+        "es-mx": {
+          "before": "<mainText><stats><attention>300</attention> de Vida<br><attention>50</attention> de Armadura<br><attention>15</attention> de Aceleración de Habilidad</stats><br><br><passive>Espada Encantada</passive><br>Después de usar una habilidad, tu siguiente ataque inflige <physicalDamage>daño físico adicional</physicalDamage> <OnHit>al impacto</OnHit> y crea un campo congelado que <status>ralentiza</status> durante 2 seg.</mainText>",
+          "after": "<mainText><stats><attention>300</attention> de Vida<br><attention>50</attention> de Armadura<br><attention>20</attention> de Aceleración de Habilidad</stats><br><br><passive>Espada Encantada</passive><br>Después de usar una habilidad, tu siguiente ataque inflige <physicalDamage>daño físico adicional</physicalDamage> <OnHit>al impacto</OnHit> y crea un campo congelado que <status>ralentiza</status> durante 2 seg.</mainText>"
+        },
+        "pt-br": {
+          "before": "<mainText><stats><attention>300</attention> de Vida<br><attention>50</attention> de Armadura<br><attention>15</attention> de Aceleração de Habilidade</stats><br><br><passive>Lâmina Arcana</passive><br>Depois de usar uma Habilidade, seu próximo Ataque causará <physicalDamage>Dano Físico adicional</physicalDamage> <OnHit>ao contato</OnHit> e criará um campo congelado por 2s, causando <status>Lentidão</status>.</mainText>",
+          "after": "<mainText><stats><attention>300</attention> de Vida<br><attention>50</attention> de Armadura<br><attention>20</attention> de Aceleração de Habilidade</stats><br><br><passive>Lâmina Arcana</passive><br>Depois de usar uma Habilidade, seu próximo Ataque causará <physicalDamage>Dano Físico adicional</physicalDamage> <OnHit>ao contato</OnHit> e criará um campo congelado por 2s, causando <status>Lentidão</status>.</mainText>"
+        },
+        "de-de": {
+          "before": "<mainText><stats><attention>300</attention>&nbsp;Leben<br><attention>50</attention>&nbsp;Rüstung<br><attention>15</attention>&nbsp;Fähigkeitstempo</stats><br><br><passive>Zauberklinge</passive><br>Nach dem Einsatz einer Fähigkeit verursacht dein nächster Angriff <physicalDamage>zusätzlichen normalen Schaden</physicalDamage> <OnHit>bei Treffern</OnHit> und erzeugt 2&nbsp;Sekunden lang ein Frostfeld, das <status>verlangsamt</status>.</mainText>",
+          "after": "<mainText><stats><attention>300</attention>&nbsp;Leben<br><attention>50</attention>&nbsp;Rüstung<br><attention>20</attention>&nbsp;Fähigkeitstempo</stats><br><br><passive>Zauberklinge</passive><br>Nach dem Einsatz einer Fähigkeit verursacht dein nächster Angriff <physicalDamage>zusätzlichen normalen Schaden</physicalDamage> <OnHit>bei Treffern</OnHit> und erzeugt 2&nbsp;Sekunden lang ein Frostfeld, das <status>verlangsamt</status>.</mainText>"
+        },
+        "fr-fr": {
+          "before": "<mainText><stats><attention>+300</attention> PV<br><attention>+50</attention> armure<br><attention>+15</attention> accélération de compétence</stats><br><br><passive>Lame enchantée</passive><br>Après avoir utilisé une de vos compétences, votre prochaine attaque inflige des <physicalDamage>dégâts physiques bonus</physicalDamage> <OnHit>à l'impact</OnHit> et crée un champ de givre pendant 2 sec qui <status>ralentit</status> les ennemis.</mainText>",
+          "after": "<mainText><stats><attention>+300</attention> PV<br><attention>+50</attention> armure<br><attention>+20</attention> accélération de compétence</stats><br><br><passive>Lame enchantée</passive><br>Après avoir utilisé une de vos compétences, votre prochaine attaque inflige des <physicalDamage>dégâts physiques bonus</physicalDamage> <OnHit>à l'impact</OnHit> et crée un champ de givre pendant 2 sec qui <status>ralentit</status> les ennemis.</mainText>"
+        },
+        "ru-ru": {
+          "before": "<mainText><stats><attention>300</attention> здоровья<br><attention>50</attention> брони<br><attention>15</attention> ускорения умений</stats><br><br><passive>Чародейский клинок</passive><br>Ваша следующая автоатака после применения умения наносит <physicalDamage>дополнительный физический урон</physicalDamage> <OnHit>при попадании</OnHit>, а также на 2 сек. создает ледяное поле, которое <status>замедляет</status> врагов.</mainText>",
+          "after": "<mainText><stats><attention>300</attention> здоровья<br><attention>50</attention> брони<br><attention>20</attention> ускорения умений</stats><br><br><passive>Чародейский клинок</passive><br>Ваша следующая автоатака после применения умения наносит <physicalDamage>дополнительный физический урон</physicalDamage> <OnHit>при попадании</OnHit>, а также на 2 сек. создает ледяное поле, которое <status>замедляет</status> врагов.</mainText>"
+        },
+        "vi-vn": {
+          "before": "<mainText><stats><attention>300</attention> Máu<br><attention>50</attention> Giáp<br><attention>15</attention> Điểm Hồi Kỹ Năng</stats><br><br><passive>Kiếm Phép</passive><br>Sau khi sử dụng Kỹ Năng, Đòn Đánh kế tiếp sẽ gây <physicalDamage>sát thương vật lý cộng thêm</physicalDamage> <OnHit>Khi Đánh Trúng</OnHit> và tạo ra một vùng đóng băng trong 2 giây, gây <status>Làm Chậm</status>.</mainText>",
+          "after": "<mainText><stats><attention>300</attention> Máu<br><attention>50</attention> Giáp<br><attention>20</attention> Điểm Hồi Kỹ Năng</stats><br><br><passive>Kiếm Phép</passive><br>Sau khi sử dụng Kỹ Năng, Đòn Đánh kế tiếp sẽ gây <physicalDamage>sát thương vật lý cộng thêm</physicalDamage> <OnHit>Khi Đánh Trúng</OnHit> và tạo ra một vùng đóng băng trong 2 giây, gây <status>Làm Chậm</status>.</mainText>"
+        },
+        "tr-tr": {
+          "before": "<mainText><stats><attention>300</attention> Can<br><attention>50</attention> Zırh<br><attention>15</attention> Yetenek Hızı</stats><br><br><passive>Büyülükılıç</passive><br>Bir yetenek kullandıktan sonraki saldırın <OnHit>isabet halinde</OnHit> <physicalDamage>ilave fiziksel hasar</physicalDamage> verir ve 2 saniyeliğine <status>yavaşlatan</status> bir buz alanı oluşturur.</mainText>",
+          "after": "<mainText><stats><attention>300</attention> Can<br><attention>50</attention> Zırh<br><attention>20</attention> Yetenek Hızı</stats><br><br><passive>Büyülükılıç</passive><br>Bir yetenek kullandıktan sonraki saldırın <OnHit>isabet halinde</OnHit> <physicalDamage>ilave fiziksel hasar</physicalDamage> verir ve 2 saniyeliğine <status>yavaşlatan</status> bir buz alanı oluşturur.</mainText>"
+        },
+        "pl-pl": {
+          "before": "<mainText><stats><attention>300 pkt.</attention> zdrowia<br><attention>50 pkt.</attention> pancerza<br><attention>15 jedn.</attention> przyspieszenia umiejętności</stats><br><br><passive>Czaroostrze</passive><br>Po użyciu umiejętności następny atak zadaje <physicalDamage>dodatkowe obrażenia fizyczne</physicalDamage> <OnHit>przy trafieniu</OnHit> oraz na 2 sek. tworzy pole lodowe, które <status>spowalnia</status>.</mainText>",
+          "after": "<mainText><stats><attention>300 pkt.</attention> zdrowia<br><attention>50 pkt.</attention> pancerza<br><attention>20 jedn.</attention> przyspieszenia umiejętności</stats><br><br><passive>Czaroostrze</passive><br>Po użyciu umiejętności następny atak zadaje <physicalDamage>dodatkowe obrażenia fizyczne</physicalDamage> <OnHit>przy trafieniu</OnHit> oraz na 2 sek. tworzy pole lodowe, które <status>spowalnia</status>.</mainText>"
         }
       }
     },

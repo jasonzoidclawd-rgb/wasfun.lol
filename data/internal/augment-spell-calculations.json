@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "source_version": "16.23.8396405+branch.releases-16-23.content.release",
-  "source_patch_label": "26.23",
-  "observed_at": "2026-11-18T10:31:54.605089Z",
+  "source_version": "16.24.8451217+branch.releases-16-24.content.release",
+  "source_patch_label": "26.24",
+  "observed_at": "2026-12-09T13:31:21.939113Z",
   "note": "CommunityDragon kiwi.bin: each augment's DataValues and mSpellCalculations trees with __type kept. Evaluated by scripts/spell_formula.py.",
   "augments": {
     "ARAM_ADAPt": {
@@ -1152,7 +1152,7 @@
     },
     "ARAM_ImTheJuggernaut": {
       "values": {
-        "Stacks_Max": 7.0,
+        "Stacks_Max": 8.0,
         "Stack_Duration": 6.0,
         "StacksPerHit": 1.0,
         "MaxLevel": 2.0
@@ -2640,7 +2640,8 @@
         "KillTrackDuration": 3.0,
         "VFX_Breakpoint_High": 85.0,
         "VFX_Breakpoint_Medium": 55.0,
-        "ConversionCritNum": 0.0067
+        "ConversionCritNum": 0.0067,
+        "FlatAD": 40.0
       },
       "calculations": {
         "{4b3b9be0}": {
@@ -2666,7 +2667,7 @@
           "mFormulaParts": [
             {
               "__type": "NumberCalculationPart",
-              "mNumber": 0.25
+              "mNumber": 0.1
             }
           ]
         },
@@ -2805,16 +2806,16 @@
           "mFormulaParts": [
             {
               "__type": "ByCharLevelInterpolationCalculationPart",
-              "mEndValue": 140.0,
-              "mStartValue": 120.0
+              "mEndValue": 160.0,
+              "mStartValue": 90.0
             },
             {
               "__type": "StatByCoefficientCalculationPart",
-              "mCoefficient": 0.5
+              "mCoefficient": 0.6
             },
             {
               "__type": "StatByCoefficientCalculationPart",
-              "mCoefficient": 0.7,
+              "mCoefficient": 0.8,
               "mStat": 2,
               "mStatFormula": 2
             }
@@ -2825,16 +2826,16 @@
           "mFormulaParts": [
             {
               "__type": "ByCharLevelInterpolationCalculationPart",
-              "mEndValue": 600.0,
+              "mEndValue": 700.0,
               "mStartValue": 200.0
             },
             {
               "__type": "StatByCoefficientCalculationPart",
-              "mCoefficient": 0.8
+              "mCoefficient": 0.9
             },
             {
               "__type": "StatByCoefficientCalculationPart",
-              "mCoefficient": 1.15,
+              "mCoefficient": 1.25,
               "mStat": 2,
               "mStatFormula": 2
             }
@@ -3947,7 +3948,7 @@
     "HandsOffTheTalent": {
       "values": {
         "MaxDistanceProximity": 0.75,
-        "IncreasedDamage": 0.15
+        "IncreasedDamage": 0.22
       },
       "calculations": {
         "AdditionalDamage": {
@@ -5471,6 +5472,38 @@
         "OmnivampPerMissingPercentHP": 0.0035
       }
     },
+    "SurgeField": {
+      "values": {
+        "Buff_Duration": 10.0,
+        "Radius": 360.0,
+        "ZoneAbilityHaste": 150.0,
+        "MaxLevel": 1.0,
+        "Augment_SurgeField.Buff_Duration": 10.0,
+        "Augment_SurgeField.Radius": 360.0,
+        "Augment_SurgeField.ZoneAbilityHaste": 150.0,
+        "Augment_SurgeField.MaxLevel": 1.0
+      },
+      "calculations": {
+        "{2a606923}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.3
+            }
+          ]
+        },
+        "{fb39b301}": {
+          "__type": "GameCalculation",
+          "mFormulaParts": [
+            {
+              "__type": "NumberCalculationPart",
+              "mNumber": 0.4
+            }
+          ]
+        }
+      }
+    },
     "SwiftAndSafe": {
       "values": {
         "Cooldown": 5.0,
@@ -5515,8 +5548,15 @@
           "__type": "{e9a3c91d}",
           "mFormulaParts": [
             {
-              "__type": "NumberCalculationPart",
-              "mNumber": 0.17
+              "__type": "ByCharLevelInterpolationCalculationPart",
+              "mEndValue": 275.0,
+              "mStartValue": 75.0
+            },
+            {
+              "__type": "StatByCoefficientCalculationPart",
+              "mCoefficient": 0.1,
+              "mStat": 15,
+              "{a8cb9c14}": true
             }
           ],
           "mRangedMultiplier": {
@@ -6078,7 +6118,7 @@
           "mFormulaParts": [
             {
               "__type": "NumberCalculationPart",
-              "mNumber": 0.09
+              "mNumber": 0.15
             }
           ]
         },

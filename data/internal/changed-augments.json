@@ -878,6 +878,182 @@
      "Fixed a bug where Weapon of Destiny could not apply to unique items like Wooglet's Witchcap."
     ]
    }
+  },
+  "26.24": {
+   "patch": "26.24",
+   "parsedAt": "2026-12-09T13:33:55.007555+00:00",
+   "status": "provisional",
+   "policyWhileProvisional": "treat every augment as changed",
+   "sources": {
+    "patchNotes": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-24-notes",
+    "patchNotesPublishedAt": "2026-12-08T19:00:00.000Z",
+    "patchNotesMayhemSection": true,
+    "cdragonDiffEvents": 8
+   },
+   "changed": [
+    {
+     "augmentId": "ARAM_ADAPt",
+     "evidence": [
+      "cdragon-diff:text"
+     ]
+    },
+    {
+     "augmentId": "ARAM_Archmage",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "ARAM_ClownCollege",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "ARAM_Dashing",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "ARAM_FeyMagic",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "ARAM_ImTheJuggernaut",
+     "evidence": [
+      "cdragon-diff:numeric"
+     ]
+    },
+    {
+     "augmentId": "ARAM_PandorasBox",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "ARAM_SlimeTime",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "ArcaneAxiom",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "BigShot",
+     "evidence": [
+      "cdragon-diff:text"
+     ]
+    },
+    {
+     "augmentId": "BouncingBees",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "BrassBlast",
+     "evidence": [
+      "cdragon-diff:numeric"
+     ]
+    },
+    {
+     "augmentId": "CrimsonCobalt",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "GroupHug",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "HandsOffTheTalent",
+     "evidence": [
+      "cdragon-diff:numeric"
+     ]
+    },
+    {
+     "augmentId": "SpellVolley",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "SurgeField",
+     "evidence": [
+      "cdragon-diff:text"
+     ]
+    },
+    {
+     "augmentId": "TakeemDownDownDown",
+     "evidence": [
+      "cdragon-diff:text"
+     ]
+    },
+    {
+     "augmentId": "TheBoomAndTheBass",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    },
+    {
+     "augmentId": "Totentanz",
+     "evidence": [
+      "patch-notes:bugfix"
+     ]
+    }
+   ],
+   "unmatchedNames": [],
+   "riotLines": {
+    "ARAM_Archmage": [
+     "Fixed a bug with Nidalee not getting cooldown reduced with Archmage"
+    ],
+    "ARAM_ClownCollege": [
+     "Fixed a bug with where players with Clown College and One Hit Wonder could do unexpectedly high damage on death"
+    ],
+    "ARAM_Dashing": [
+     "Fixed a bug where Dashing fail to work on some champion's spells such as Fizz E, Aurora R, and Pyke R"
+    ],
+    "ARAM_FeyMagic": [
+     "Fixed a bug where Yuumi R did not trigger Fey Magic",
+     "Fixed a bug where Udyr's awakening abilities fail to trigger Fey Magic or Ultimate Awakening"
+    ],
+    "ARAM_PandorasBox": [
+     "Fixed a bug with Pandora's Box and Ultra Hydra where a player's Tiamat would be removed"
+    ],
+    "ArcaneAxiom": [
+     "Fixed a bug while takedowns with Arcane Axiom weren't reducing the cooldown of Riven R"
+    ],
+    "BouncingBees": [
+     "Fixed a bug where Ezreal's first Q wasn't triggering Bouncing Bees",
+     "Fixed a bug where Bouncing Bees damage with Corki basic attacks was much lower than expected",
+     "Fixed a bug where Corki did less damage than expected with Bouncing Bees"
+    ],
+    "CrimsonCobalt": [
+     "Fixed a bug where Karma's Enhanced Inner Flame wasn't applying Crimson Cobalt marks"
+    ],
+    "GroupHug": [
+     "Fixed a bug where Yuumi E was not granting resourceless champs a shield with the Augment Group Hug"
+    ],
+    "SpellVolley": [
+     "Fixed a bug where Brand's R with Tripleshot would fizzle if bouncing to the same target"
+    ],
+    "TheBoomAndTheBass": [
+     "Fixed a visual bug with champion attack animations with The Boom and The Bass"
+    ],
+    "Totentanz": [
+     "Fixed a bug where Pyke R would not execute enemies if Pyke uses the Totentanz Augment"
+    ]
+   }
   }
  }
 }

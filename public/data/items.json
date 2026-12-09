@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-08T07:25:19.158363+00:00",
+  "scraped_at": "2026-12-09T13:21:19.063943+00:00",
   "mayhemExclusive": [
     {
       "slug": "atmas-reckoning",
@@ -296,11 +296,11 @@
       "wikiPassives": [
         {
           "label": "Unique - Ultra Hydra:",
-          "text": "Your next basic attack on-hit within 10 seconds modifies and empowers Ultra Cleave to deal 160% AD physical damage to enemies within a 450 radius in front of you and 6% maximum health bonus physical damage to the attack target and 10% maximum health physical damage to other enemies in a cone in the direction of the attack target (10 second cooldown, starts after using the empowered attack).Ultra Hydra resets the user's basic attack timer."
+          "text": "Your next basic attack on-hit within 10 seconds modifies and empowers Ultra Cleave to deal 160% AD physical damage to enemies within a 450 radius in front of you and 4% maximum health bonus physical damage to the attack target and 7% maximum health physical damage to other enemies in a cone in the direction of the attack target (10 second cooldown, starts after using the empowered attack).Ultra Hydra resets the user's basic attack timer."
         },
         {
           "label": "Unique - Ultra Cleave:",
-          "text": "Basic attacks on-hit deal 80% AD (+ 2% maximum health) physical damage to other enemies in a 350 radius centered around the target. This damage benefits from life steal at 100% effectiveness."
+          "text": "Basic attacks on-hit deal 60% AD (+ 2% maximum health) physical damage to other enemies in a 350 radius centered around the target. This damage benefits from life steal at 100% effectiveness."
         }
       ],
       "wikiNotes": [],
@@ -421,7 +421,7 @@
       "id": 773109,
       "name": "Madred's Bloodrazor",
       "cost": 3800,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3126_madreds_bloodrazor.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3126_madreds_bloodrazor.png",
       "categories": [
         "Armor",
         "Damage",
@@ -4399,7 +4399,7 @@
       "id": 773073,
       "name": "Stack of Sunfire Capes",
       "cost": 3000,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/jade/773073_stack_of_sunfire_capes.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/jade/773073_stack_of_sunfire_capes.png",
       "categories": [
         "Health",
         "Armor",
@@ -4512,7 +4512,7 @@
       "id": 773516,
       "name": "Perfect Hex Core",
       "cost": 3000,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3200_hexcore.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3200_hexcore.png",
       "categories": [
         "Damage",
         "SpellDamage",
@@ -4551,7 +4551,7 @@
       "id": 4402,
       "name": "Innervating Locket",
       "cost": 2950,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3032_innervating_locket.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3032_innervating_locket_jade.png",
       "categories": [
         "Health",
         "Damage",
@@ -4611,7 +4611,7 @@
       "id": 773107,
       "name": "Runic Bulwark",
       "cost": 2950,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3107_runic_bulwark.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3107_runic_bulwark.png",
       "categories": [
         "Health",
         "SpellBlock",
@@ -4885,7 +4885,7 @@
         "OnHit",
         "AbilityHaste"
       ],
-      "description": "300 Health 50 Armor 15 Ability HasteSpellbladeAfter using an Ability, your next Attack deals bonus physical damage  On-Hit and creates a frost field for 2s that Slows.",
+      "description": "300 Health 50 Armor 20 Ability HasteSpellbladeAfter using an Ability, your next Attack deals bonus physical damage  On-Hit and creates a frost field for 2s that Slows.",
       "tier": "legendary",
       "wikiPassives": [],
       "wikiNotes": [],
@@ -5308,7 +5308,7 @@
         "OnHit",
         "AbilityHaste"
       ],
-      "description": "300 Health 45 Armor 15 Ability HasteSpellbladeAfter using an Ability, your next Attack deals bonus physical damage  On-Hit and creates a frost field for 2s that Slows.",
+      "description": "300 Health 45 Armor 20 Ability HasteSpellbladeAfter using an Ability, your next Attack deals bonus physical damage  On-Hit and creates a frost field for 2s that Slows.",
       "tier": "legendary",
       "wikiPassives": [
         {
@@ -5921,7 +5921,7 @@
       "id": 773172,
       "name": "Zephyr",
       "cost": 2850,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3172_zephyr.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3172_zephyr_jade.png",
       "categories": [
         "Damage",
         "AttackSpeed",
@@ -5960,7 +5960,7 @@
       "id": 773056,
       "name": "Ohmwrecker",
       "cost": 2835,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3056_ohmwrecker.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3056_ohmwrecker_jade.png",
       "categories": [
         "Health",
         "HealthRegen",
@@ -8213,7 +8213,7 @@
       "id": 447104,
       "name": "Innervating Locket",
       "cost": 2750,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3032_innervating_locket.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3032_innervating_locket_jade.png",
       "categories": [
         "Health",
         "SpellDamage",
@@ -10705,7 +10705,7 @@
       "id": 773161,
       "name": "Moonflair Spellblade",
       "cost": 2600,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3170_moonflair_spellblade.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3170_moonflair_spellblade.png",
       "categories": [
         "SpellBlock",
         "Armor",
@@ -11125,7 +11125,7 @@
       "id": 773001,
       "name": "Abyssal Scepter",
       "cost": 2560,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3001_abyssal_scepter.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3001_abyssal_scepter_jade.png",
       "categories": [
         "SpellBlock",
         "SpellDamage",
@@ -11158,7 +11158,7 @@
       "id": 773050,
       "name": "Stark's Fervor",
       "cost": 2550,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3050_rallying_banner.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3050_rallying_banner.png",
       "categories": [
         "Health",
         "Damage",
@@ -11193,7 +11193,7 @@
       "id": 773152,
       "name": "Will of the Ancients",
       "cost": 2550,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2008_tome_of_combat_mastery.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2008_tome_of_combat_mastery.png",
       "categories": [
         "SpellDamage",
         "Aura",
@@ -12516,7 +12516,7 @@
       "id": 773222,
       "name": "Mikael's Crucible",
       "cost": 2500,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3222_mikaels_crucible.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3222_mikaels_crucible.png",
       "categories": [
         "SpellBlock",
         "HealthRegen",
@@ -12935,7 +12935,7 @@
       "id": 773060,
       "name": "Banner of Command",
       "cost": 2360,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3060_banner_of_command.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3060_banner_of_command.png",
       "categories": [
         "HealthRegen",
         "Armor",
@@ -13370,7 +13370,7 @@
       "id": 773005,
       "name": "Atma's Impaler",
       "cost": 2300,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3005_atmas_impaler.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3005_atmas_impaler.png",
       "categories": [
         "Armor",
         "Damage",
@@ -13472,7 +13472,7 @@
       "id": 773063,
       "name": "Soul Shroud",
       "cost": 2285,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3063_soul_shroud.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3063_soul_shroud.png",
       "categories": [
         "Health",
         "ManaRegen",
@@ -13874,7 +13874,7 @@
       "id": 773084,
       "name": "Innervating Locket",
       "cost": 2250,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/773084_innervating_locket.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/773084_innervating_locket.png",
       "categories": [
         "Health",
         "Damage",
@@ -13907,7 +13907,7 @@
       "id": 773515,
       "name": "Hex Core mk-2",
       "cost": 2250,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3200_hexcore.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3200_hexcore.png",
       "categories": [
         "Damage",
         "SpellDamage",
@@ -14710,7 +14710,7 @@
       "id": 773069,
       "name": "Shurelya's Reverie",
       "cost": 2100,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3069_shurelyas_firecrest.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3069_shurelyas_firecrest.png",
       "categories": [
         "Health",
         "HealthRegen",
@@ -14824,7 +14824,7 @@
       "id": 773154,
       "name": "Wriggle's Lantern",
       "cost": 2000,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3154_wrigglelantern.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3154_wrigglelantern.png",
       "categories": [
         "Armor",
         "Damage",
@@ -15013,7 +15013,7 @@
       "id": 773178,
       "name": "Ionic Spark",
       "cost": 1950,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3178_ionicspark.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3178_ionicspark.png",
       "categories": [
         "Health",
         "AttackSpeed",
@@ -15048,7 +15048,7 @@
       "id": 773023,
       "name": "Twin Shadows",
       "cost": 1900,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3023_wraith_collar.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3023_wraith_collar.png",
       "categories": [
         "SpellBlock",
         "SpellDamage",
@@ -15178,7 +15178,7 @@
       "id": 772045,
       "name": "Ruby Sightstone",
       "cost": 1700,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2049_ruby_ward.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2049_ruby_ward.png",
       "categories": [
         "Health",
         "Consumable",
@@ -15349,7 +15349,7 @@
       "id": 773092,
       "name": "Shard of True Ice",
       "cost": 1600,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3092_kages_last_breath.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3092_kages_last_breath.png",
       "categories": [
         "SpellDamage",
         "ManaRegen",
@@ -15496,7 +15496,7 @@
       "id": 773514,
       "name": "Hex Core mk-1",
       "cost": 1500,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3200_hexcore.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3200_hexcore.png",
       "categories": [
         "Damage",
         "SpellDamage",
@@ -15531,7 +15531,7 @@
       "id": 773136,
       "name": "Haunting Guise",
       "cost": 1485,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3014_doppleganker.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3014_doppleganker.png",
       "categories": [
         "Health",
         "SpellDamage",
@@ -15788,7 +15788,7 @@
       "id": 773162,
       "name": "Cloak and Dagger",
       "cost": 1330,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3172_cloak_and_dagger.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3172_cloak_and_dagger.png",
       "categories": [
         "CriticalStrike",
         "AttackSpeed"
@@ -16007,7 +16007,7 @@
       "id": 773138,
       "name": "Leviathan",
       "cost": 1275,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3138_leviathan.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3138_leviathan.png",
       "categories": [
         "Health"
       ],
@@ -16509,7 +16509,7 @@
       "id": 773010,
       "name": "Catalyst the Protector",
       "cost": 1200,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3010_catalyst_the_protector.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3010_catalyst_the_protector.png",
       "categories": [
         "Health",
         "Mana"
@@ -16616,7 +16616,7 @@
       "id": 773141,
       "name": "Sword of the Occult",
       "cost": 1200,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3034_kenyus_kukri.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3034_kenyus_kukri_jade.png",
       "categories": [
         "Damage"
       ],
@@ -17215,7 +17215,7 @@
       "id": 773173,
       "name": "Eleisa's Miracle",
       "cost": 1100,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3173_eleisas_miracle.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3173_eleisas_miracle.png",
       "categories": [
         "HealthRegen",
         "ManaRegen"
@@ -18664,7 +18664,7 @@
       "id": 773132,
       "name": "Heart of Gold",
       "cost": 825,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3051_renewal_tunic.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3051_renewal_tunic_jade.png",
       "categories": [
         "Health",
         "GoldPer"
@@ -19153,7 +19153,7 @@
       "id": 773513,
       "name": "Prototype Hex Core",
       "cost": 750,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3200_hexcore.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3200_hexcore.png",
       "categories": [
         "Damage",
         "SpellDamage",
@@ -19404,7 +19404,7 @@
       "id": 773106,
       "name": "Madred's Razors",
       "cost": 700,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/139_strygwyrs_reaver.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/139_strygwyrs_reaver.png",
       "categories": [
         "Armor",
         "OnHit",
@@ -20829,7 +20829,7 @@
       "id": 772042,
       "name": "Oracle's Elixir",
       "cost": 400,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2026_arcane_protection_potion.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2026_arcane_protection_potion.png",
       "categories": [
         "Consumable",
         "Vision",
@@ -20961,7 +20961,7 @@
       "id": 772037,
       "name": "Elixir of Fortitude",
       "cost": 350,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2037_potion_of_giant_strength.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2037_potion_of_giant_strength_jade.png",
       "categories": [
         "Health",
         "Damage",
@@ -21283,7 +21283,7 @@
       "id": 773037,
       "name": "Mana Manipulator",
       "cost": 300,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3037_mana_manipulator.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3037_mana_manipulator.png",
       "categories": [
         "ManaRegen",
         "Aura"
@@ -21369,7 +21369,7 @@
       "id": 772038,
       "name": "Elixir of Agility",
       "cost": 250,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2038_potion_of_elusiveness.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2038_potion_of_elusiveness.png",
       "categories": [
         "CriticalStrike",
         "AttackSpeed",
@@ -21400,7 +21400,7 @@
       "id": 772039,
       "name": "Elixir of Brilliance",
       "cost": 250,
-      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2039_potion_of_brilliance.project_jade.png",
+      "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2039_potion_of_brilliance.png",
       "categories": [
         "SpellDamage",
         "Consumable",

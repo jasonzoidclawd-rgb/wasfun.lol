@@ -1,6 +1,6 @@
 {
- "fetchedAt": "2026-12-08T07:23:38Z",
- "ddragonVersion": "16.23.1",
+ "fetchedAt": "2026-12-09T13:20:49Z",
+ "ddragonVersion": "16.24.1",
  "sources": [
   "https://ddragon.leagueoflegends.com",
   "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/"
@@ -1216,7 +1216,6 @@
     "ARAM_YowchMyCoins": "¡Ay, mis monedas!",
     "ARAM_Zealot": "Zealot",
     "ARAM_escAPADe": "EscaPHaDA",
-    "Ability_SelfAOE_DoubleCast": "Lanzamiento con eco",
     "Adamant": "Firme",
     "ArcaneAxiom": "Axioma arcano",
     "ArmoredImpact": "Impacto blindado",
@@ -1255,6 +1254,7 @@
     "DrinkUp": "De un trago",
     "Dropybara_Active": "Capoeibara",
     "DustToDiamonds": "Diamante en polvo",
+    "Ability_SelfAOE_DoubleCast": "Lanzamiento con eco",
     "EmpyreanPromise": "Promesa empírea",
     "EnchantingButterflies": "Mariposas encantadoras",
     "EndlessDecimation": "Diezmo infinito",

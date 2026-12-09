@@ -414,10 +414,12 @@ def version_sql(project: str) -> str:
 
 
 def patch_key(patch: str) -> tuple:
+    """Newest numeric patch/version first, then any text ("not reported") by name. The first element keeps the
+    two kinds apart: run 48308692094 failed comparing (-0, -3, -19) with (0, "not reported") on a device-count tie."""
     try:
-        return tuple(-int(p) for p in patch.split("."))
+        return (0, tuple(-int(p) for p in patch.split(".")))
     except ValueError:
-        return (0, patch)
+        return (1, (patch,))
 
 
 def build_summary(row: dict, patches: list[dict], versions: list[dict], now: datetime, copied_at: str) -> dict:
