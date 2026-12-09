@@ -148,7 +148,7 @@ export function PlansStorefront({ catalog, checkout, paddle }: { catalog: PlanCa
               {tier.id !== "free" && (
                 <div className="mt-5">
                   {held ? (
-                    <p className="min-h-11 content-center text-sm font-semibold text-[var(--color-neon-primary)]">{plan === tier.id ? t("currentPlan") : null}</p>
+                    <p className="min-h-11 content-center text-sm font-semibold text-[var(--color-neon-primary)]">{plan === tier.id ? t("currentPlan") : t("includedInVip")}</p>
                   ) : !checkout ? (
                     <button type="button" disabled className="min-h-11 w-full rounded-lg border border-[var(--color-border-hover)] px-4 text-sm text-[var(--color-text-muted)]">
                       {t("notOnSale")}

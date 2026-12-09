@@ -1218,7 +1218,20 @@
       "excluded_resource_mismatch": "Needs a resource this champion doesn't use",
       "excluded_tag_mismatch": "Doesn't fit this champion's kit",
       "excluded_item_exclusion": "Conflicts with your items"
-    }
+    },
+    "sourceSubscription": "Paid subscription",
+    "sourceCode": "Redeemed code",
+    "sourceGranted": "Granted by an admin",
+    "roleAdmin": "Admin",
+    "adminNote": "This account can grant and revoke memberships and see site vitals.",
+    "adminOpen": "Open admin",
+    "planTitle": "Your plan: {plan}",
+    "expiredNote": "Your {kind} expired on {date}.",
+    "kindMember": "Member",
+    "kindVip": "VIP",
+    "kindTrial": "Member trial",
+    "kindOverlayTester": "wasfun.app tester access",
+    "benefitAdvisor": "Advisor: grades your three augment offers for your champion and round"
   },
   "companion": {
     "title": "Companion",
@@ -1560,7 +1573,8 @@
       "everythingMember": "Everything in Member",
       "overlayFull": "Full wasfun.app: reroll odds, This game logged by itself, build order, and layout controls",
       "pandora": "Pandora's Box graded for what you hold"
-    }
+    },
+    "includedInVip": "Included in VIP"
   },
   "overlay": {
     "metaTitle": "ARAM Mayhem Overlay: Augment Grades (Windows & Mac)",
@@ -1839,7 +1853,9 @@
     "offered": "{count} offered",
     "poolNote": "The list is {champion}'s augment pool: every augment {source} recorded on {champion}. An augment the game does not offer {champion} is not listed.",
     "unseenGlobal": "{count} more · no stats yet",
-    "poolUnavailable": "Augment availability data is currently unavailable for this champion."
+    "poolUnavailable": "Augment availability data is currently unavailable for this champion.",
+    "vip": "VIP · unlimited plans",
+    "vipShort": "VIP"
   },
   "memberPage": {
     "kicker": "Membership",

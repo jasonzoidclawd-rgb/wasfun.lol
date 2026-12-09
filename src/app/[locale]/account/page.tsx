@@ -4,12 +4,14 @@ import { ManageBillingButton, MembershipPricing, type ViewerState } from "@/comp
 import { AuthErrorBanner } from "@/components/auth/AuthErrorBanner";
 import { SignInOptions } from "@/components/auth/SignInOptions";
 import { Link } from "@/i18n/navigation";
-import { pickActiveEntitlement, pickActiveMemberEntitlement, type EntitlementRow } from "@/lib/entitlements/core";
+import { pickActiveMemberEntitlement } from "@/lib/entitlements/core";
+import { summarizeAccount, type AccountRow } from "@/lib/membership/account-state";
+import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
 import { createClient } from "@/lib/supabase/server";
 import { isAuthRetryableFetchError, type User } from "@supabase/supabase-js";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SavedGames } from "@/components/member/SavedGames";
-import { memberExtrasEnabled } from "@/lib/plans/flags";
+import { memberExtrasEnabled, memberPickEnabled } from "@/lib/plans/flags";
 import { readAugmentsFile, readChampionsFile } from "@/lib/data/read-public-file";
 import { localizedName, type LocalizedNameRecord } from "@/lib/i18n/localized-name";
 import { getStatsProvider, providerMessageKey } from "@/lib/data/stats-provider";
@@ -54,7 +56,7 @@ interface SessionRow {
 type Account = {
   viewer: ViewerState;
   user: User | null;
-  entitlements: EntitlementRow[];
+  entitlements: AccountRow[];
   billing: BillingRow | null;
   hasCustomer: boolean;
   history: SessionRow[];
@@ -71,7 +73,7 @@ async function readAccount(): Promise<Account> {
     // Slow or unreachable auth is unknown, not signed out: a member must not be asked to sign in.
     if (!user) return isAuthRetryableFetchError(error) ? { ...none, viewer: "unknown" } : none;
     const [ents, customer, subs, sessions] = await Promise.all([
-      supabase.from("entitlements").select("kind,status,starts_at,expires_at").eq("user_id", user.id),
+      supabase.from("entitlements").select("kind,status,starts_at,expires_at,note").eq("user_id", user.id),
       supabase.from("billing_customers").select("user_id").eq("user_id", user.id).maybeSingle(),
       supabase
         .from("billing_subscriptions")
@@ -94,7 +96,7 @@ async function readAccount(): Promise<Account> {
     };
     // A failed lookup is unknown, never "free": a member must not be offered a second purchase.
     if (ents.error) return { ...base, viewer: "unknown", entitlements: [] };
-    const entitlements = (ents.data as EntitlementRow[]) ?? [];
+    const entitlements = (ents.data as AccountRow[]) ?? [];
     // Membership decides the plan cards; an overlay tester entitlement is not membership.
     const verdict = pickActiveMemberEntitlement(entitlements, new Date());
     const viewer: ViewerState = !verdict.active ? "free" : verdict.entitlement.kind === "member" || verdict.entitlement.kind === "vip" ? "member" : "trial";
@@ -152,19 +154,35 @@ export default async function AccountPage({
               ? tb("billingIncomplete")
               : tb("billingEnded", { date: billingDate(billing.updated_at) });
 
-  const verdict = pickActiveEntitlement(entitlements, new Date());
-  const activeRow = verdict.active
-    ? entitlements.find((row) => row.kind === verdict.entitlement.kind && row.status === "active")
-    : undefined;
-  const statusLabel = !verdict.active
-    ? t("statusFree")
-    : verdict.entitlement.kind === "vip"
+  // What kind of account this is, how it got that, until when, and what it holds today.
+  const tr = await getTranslations();
+  const account = summarizeAccount({
+    rows: entitlements,
+    admin: (user?.app_metadata as { role?: string } | undefined)?.role === "admin",
+    now: new Date(),
+    flags: { memberExtras: memberExtrasEnabled(), memberPick: memberPickEnabled(), augmentStats: augmentStatsEnabled() },
+  });
+  const statusLabel =
+    account.kind === "vip"
       ? t("statusActiveVip")
-      : verdict.entitlement.kind === "member"
-      ? t("statusActiveMember")
-      : verdict.entitlement.kind === "overlay_tester"
-        ? t("statusActiveOverlayTester")
-        : t("statusActiveTrial");
+      : account.kind === "member"
+        ? t("statusActiveMember")
+        : account.kind === "trial"
+          ? t("statusActiveTrial")
+          : account.kind === "overlay_tester"
+            ? t("statusActiveOverlayTester")
+            : t("statusFree");
+  const kindLabel = (kind: string) =>
+    kind === "vip" ? t("kindVip") : kind === "member" ? t("kindMember") : kind === "trial" ? t("kindTrial") : t("kindOverlayTester");
+  const day = (iso: string) => new Date(iso).toLocaleDateString(locale, { timeZone: "UTC" });
+  // Free accounts see the plan cards; a code trial only while checkout can actually keep it going.
+  const showPitch = !signedIn || (account.pitch && (account.kind !== "trial" || checkout));
+  const statusChips = [
+    statusLabel,
+    account.source === "subscription" ? t("sourceSubscription") : account.source === "code" ? t("sourceCode") : account.source === "granted" ? t("sourceGranted") : null,
+    account.kind ? (account.expiresAt ? `${t("expiresLabel")} ${day(account.expiresAt)}` : t("noExpiry")) : null,
+    account.admin ? t("roleAdmin") : null,
+  ].filter((c): c is string => c !== null);
 
   const meta = (user?.user_metadata ?? {}) as Record<string, unknown>;
   const displayName = [meta.full_name, meta.name, user?.email].find((v): v is string => typeof v === "string" && v.trim() !== "") ?? "";
@@ -181,7 +199,9 @@ export default async function AccountPage({
           [tb("faqTrialQ"), tb("faqTrialA", { days: TRIAL_DAYS })],
           [tb("faqCancelQ"), tb("faqCancelA")],
         ] as [string, string][])
-      : ([[tb("faqSoonQ"), tb("faqSoonA")]] as [string, string][])),
+      : !showPitch
+        ? []
+        : ([[tb("faqSoonQ"), tb("faqSoonA")]] as [string, string][])),
     [tb("faqDataQ"), tb(providerMessageKey("faqDataA", getStatsProvider()))],
     [tb("faqRiotQ"), tb("faqRiotA")],
   ];
@@ -233,13 +253,26 @@ export default async function AccountPage({
               </span>
               <div className="min-w-0">
                 <h1 className="bc-h1 leading-none">{tn("account")}</h1>
-                <p className="mt-2 truncate text-[15px] text-[var(--color-text-secondary)]">
-                  {user?.email ? `${user.email} · ` : ""}
-                  <span className="font-semibold text-[var(--color-text-primary)]">{statusLabel}</span>
-                  {verdict.active && activeRow?.expires_at
-                    ? ` · ${t("expiresLabel")} ${new Date(activeRow.expires_at).toLocaleDateString(locale)}`
-                    : ""}
-                </p>
+                {user?.email && <p className="mt-2 truncate text-[15px] text-[var(--color-text-secondary)]">{user.email}</p>}
+                <ul aria-label={t("statusTitle")} className="mt-2.5 flex flex-wrap gap-2" data-account-status>
+                  {statusChips.map((chip, i) => (
+                    <li
+                      key={chip}
+                      className={`border px-2 py-1 font-display text-[13px] font-bold uppercase leading-none tracking-[.08em] ${
+                        i === 0
+                          ? "border-[var(--color-neon-primary)] text-[var(--color-text-primary)]"
+                          : "border-[var(--color-border-hover)] text-[var(--color-text-secondary)]"
+                      }`}
+                    >
+                      {chip}
+                    </li>
+                  ))}
+                </ul>
+                {account.lapsed && (
+                  <p className="mt-2 text-[13.5px] text-[var(--color-text-muted)]">
+                    {t("expiredNote", { kind: kindLabel(account.lapsed.kind), date: day(account.lapsed.at) })}
+                  </p>
+                )}
               </div>
             </div>
             <form action={`/api/auth/signout?next=${encodeURIComponent(signoutNext)}`} method="post">
@@ -260,6 +293,15 @@ export default async function AccountPage({
                 {t("overlayOpen")} →
               </Link>
             </section>
+            {account.admin && (
+              <section className="bc-card p-5">
+                <h2 className="bc-label">{t("roleAdmin")}</h2>
+                <p className="mt-2.5 text-[15px] text-[var(--color-text-secondary)]">{t("adminNote")}</p>
+                <Link href="/admin" className="bc-link mt-3.5 inline-block text-[13px]">
+                  {t("adminOpen")} →
+                </Link>
+              </section>
+            )}
             {billingLine && (
               <section className="bc-card p-5">
                 <h2 className="bc-label">{tb("billingTitle")}</h2>
@@ -282,6 +324,22 @@ export default async function AccountPage({
         </>
       )}
 
+      {signedIn && account.kind && account.benefits.length > 0 && (
+        // A paid or granted tier is told what it holds, not sold it again.
+        <section id={showPitch ? undefined : "plans"} className="scroll-mt-24 pt-[clamp(40px,6vw,64px)]" data-account-plan>
+          <h2 className="bc-h2">{t("planTitle", { plan: kindLabel(account.kind) })}</h2>
+          <ul className="mt-5 grid gap-x-8 gap-y-3 border-t border-[var(--color-border-hover)] pt-5 text-[15.5px] font-medium leading-[1.4] text-[var(--color-text-primary)] [grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))]">
+            {account.benefits.map((key) => (
+              <li key={key} className="flex gap-2.5">
+                <span aria-hidden="true" className="text-[var(--color-neon-primary)]">✓</span>
+                <span>{tr(key)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {showPitch && (
       <section id="plans" className="scroll-mt-24 pt-[clamp(40px,6vw,64px)]">
         <h2 className="bc-h2">{tb("title")}</h2>
         <p className="mt-2 max-w-[640px] text-[15.5px] text-[var(--color-text-secondary)]">{tb("lead", { free: FREE_PLANS_ANON, signed })}</p>
@@ -296,6 +354,7 @@ export default async function AccountPage({
           signInNext={afterSignIn}
         />
       </section>
+      )}
 
       {history.length > 0 && (
         <section className="bc-card mt-8 p-5">

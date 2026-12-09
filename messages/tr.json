@@ -1218,7 +1218,20 @@
       "excluded_resource_mismatch": "Bu şampiyonun kullanmadığı bir kaynak gerekir",
       "excluded_tag_mismatch": "Bu şampiyonun kitine uymaz",
       "excluded_item_exclusion": "Eşyalarınla çakışır"
-    }
+    },
+    "sourceSubscription": "Ücretli abonelik",
+    "sourceCode": "Kullanılan kod",
+    "sourceGranted": "Yönetici tarafından verildi",
+    "roleAdmin": "Yönetici",
+    "adminNote": "Bu hesap üyelik verip geri alabilir ve site verilerini görebilir.",
+    "adminOpen": "Yönetimi aç",
+    "planTitle": "Planın: {plan}",
+    "expiredNote": "{kind} {date} tarihinde sona erdi.",
+    "kindMember": "Üye",
+    "kindVip": "VIP",
+    "kindTrial": "Üyelik denemesi",
+    "kindOverlayTester": "wasfun.app test erişimi",
+    "benefitAdvisor": "Danışman: şampiyonuna ve turuna göre üç eklenti seçeneğini puanlar"
   },
   "companion": {
     "title": "Yardımcı",
@@ -1560,7 +1573,8 @@
       "everythingMember": "Üye planındaki her şey",
       "overlayFull": "Tam wasfun.app: yenileme olasılıkları, kendiliğinden kaydedilen Bu oyun, eşya sırası ve düzen ayarları",
       "pandora": "Pandora'nın Kutusu, elindekilere göre notlanmış"
-    }
+    },
+    "includedInVip": "VIP'e dahil"
   },
   "overlay": {
     "metaTitle": "ARAM: Şamata (ARAM Mayhem) overlay – Windows ve Mac",
@@ -1839,7 +1853,9 @@
     "offered": "{count} sunuldu",
     "poolNote": "Liste, {champion} şampiyonunun eklenti havuzudur: {source} kaynağının {champion} üzerinde kaydettiği her eklenti. Oyunun {champion} şampiyonuna sunmadığı eklentiler listede yer almaz.",
     "unseenGlobal": "{count} tane daha · henüz istatistik yok",
-    "poolUnavailable": "Bu şampiyon için eklenti mevcudiyeti verisi şu anda kullanılamıyor."
+    "poolUnavailable": "Bu şampiyon için eklenti mevcudiyeti verisi şu anda kullanılamıyor.",
+    "vip": "VIP · sınırsız plan",
+    "vipShort": "VIP"
   },
   "memberPage": {
     "kicker": "Üyelik",

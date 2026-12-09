@@ -1218,7 +1218,20 @@
       "excluded_resource_mismatch": "Braucht eine Ressource, die dieser Champion nicht nutzt",
       "excluded_tag_mismatch": "Passt nicht zum Kit dieses Champions",
       "excluded_item_exclusion": "Kollidiert mit deinen Gegenständen"
-    }
+    },
+    "sourceSubscription": "Bezahltes Abo",
+    "sourceCode": "Eingelöster Code",
+    "sourceGranted": "Von einem Admin vergeben",
+    "roleAdmin": "Admin",
+    "adminNote": "Dieses Konto kann Mitgliedschaften vergeben und entziehen und die Website-Kennzahlen sehen.",
+    "adminOpen": "Admin öffnen",
+    "planTitle": "Dein Plan: {plan}",
+    "expiredNote": "Dein {kind} ist am {date} abgelaufen.",
+    "kindMember": "Mitglied",
+    "kindVip": "VIP",
+    "kindTrial": "Mitglied-Testzugang",
+    "kindOverlayTester": "wasfun.app-Testerzugang",
+    "benefitAdvisor": "Berater: bewertet deine drei Augment-Angebote für Champion und Runde"
   },
   "companion": {
     "title": "Begleiter",
@@ -1560,7 +1573,8 @@
       "everythingMember": "Alles aus „Mitglied“",
       "overlayFull": "wasfun.app vollständig: Neu-Wurf-Chancen, automatisch erfasstes „Dieses Spiel“, Kaufreihenfolge und Layout-Einstellungen",
       "pandora": "Büchse der Pandora, benotet für das, was du hast"
-    }
+    },
+    "includedInVip": "In VIP enthalten"
   },
   "overlay": {
     "metaTitle": "ARAM: Chaos (ARAM Mayhem) Overlay für Windows & Mac",
@@ -1839,7 +1853,9 @@
     "offered": "{count} angeboten",
     "poolNote": "Die Liste ist der Augmentierungs-Pool von {champion}: jede Augmentierung, die {source} bei {champion} erfasst hat. Augmentierungen, die das Spiel {champion} nicht anbietet, fehlen.",
     "unseenGlobal": "{count} weitere · noch keine Statistiken",
-    "poolUnavailable": "Daten zur Verfügbarkeit von Augmentierungen sind für diesen Champion derzeit nicht verfügbar."
+    "poolUnavailable": "Daten zur Verfügbarkeit von Augmentierungen sind für diesen Champion derzeit nicht verfügbar.",
+    "vip": "VIP · unbegrenzte Pläne",
+    "vipShort": "VIP"
   },
   "memberPage": {
     "kicker": "Mitgliedschaft",

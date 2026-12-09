@@ -1218,7 +1218,20 @@
       "excluded_resource_mismatch": "Necesita un recurso que este campeón no usa",
       "excluded_tag_mismatch": "No encaja con el kit de este campeón",
       "excluded_item_exclusion": "Choca con tus objetos"
-    }
+    },
+    "sourceSubscription": "Suscripción de pago",
+    "sourceCode": "Código canjeado",
+    "sourceGranted": "Otorgado por un administrador",
+    "roleAdmin": "Administrador",
+    "adminNote": "Esta cuenta puede otorgar y revocar membresías y ver las métricas del sitio.",
+    "adminOpen": "Abrir administración",
+    "planTitle": "Tu plan: {plan}",
+    "expiredNote": "Tu {kind} venció el {date}.",
+    "kindMember": "Miembro",
+    "kindVip": "VIP",
+    "kindTrial": "prueba de Miembro",
+    "kindOverlayTester": "acceso de tester de wasfun.app",
+    "benefitAdvisor": "Asesor: califica tus tres aumentos según tu campeón y ronda"
   },
   "companion": {
     "title": "Compañero",
@@ -1560,7 +1573,8 @@
       "everythingMember": "Todo lo de Miembro",
       "overlayFull": "wasfun.app completo: probabilidades de tirada, Esta partida registrada sola, orden de build y controles de diseño",
       "pandora": "Caja de Pandora calificada según lo que tienes"
-    }
+    },
+    "includedInVip": "Incluido en VIP"
   },
   "overlay": {
     "metaTitle": "Overlay de ARAM: Caos (ARAM Mayhem) para Windows y Mac",
@@ -1839,7 +1853,9 @@
     "offered": "{count} ofrecidos",
     "poolNote": "La lista es el conjunto de aumentos de {champion}: todos los aumentos que {source} registró en {champion}. Un aumento que el juego no ofrece a {champion} no aparece.",
     "unseenGlobal": "{count} más · aún sin estadísticas",
-    "poolUnavailable": "Los datos de disponibilidad de aumentos no están disponibles por ahora para este campeón."
+    "poolUnavailable": "Los datos de disponibilidad de aumentos no están disponibles por ahora para este campeón.",
+    "vip": "VIP · planes ilimitados",
+    "vipShort": "VIP"
   },
   "memberPage": {
     "kicker": "Membresía",
