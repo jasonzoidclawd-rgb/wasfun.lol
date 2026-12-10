@@ -6849,5 +6849,368 @@
   ],
   "patch": "26.23",
   "checked_at": "2026-12-09"
+ },
+ {
+  "id": "erdeng-6b190b84-tahm-passive-hp-ap",
+  "creator": "erdeng-binggan",
+  "video_id": "6b190b840000000015025f32",
+  "url": "https://www.xiaohongshu.com/explore/6b190b840000000015025f32",
+  "t": "0:13",
+  "claim": "塔姆被動（後天美食家）的傷害同時吃額外生命和魔攻，所以小蜜蜂塔姆出裝要生命、魔攻兩邊都堆。",
+  "champion": "tahmkench",
+  "augment": "bees",
+  "kind": "mechanic",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "python3 scripts/cdragon_formulas.py champion tahmkench --slot P (TahmKenchPassive TotalDamage: 等級值 + 4% 額外生命 + 魔攻 × APRatioPer100BonusHP 0.0125 × 額外生命/100)",
+    "note": "檔案的被動傷害有 4% 額外生命，魔攻係數是每 100 額外生命 1.25%：生命越多魔攻越值錢，說法和檔案一致。例：2000 額外生命、300 魔攻時 = 等級值 + 80 + 75。影片的出裝圖示太小沒讀到（缺口）"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-10"
+ },
+ {
+  "id": "erdeng-6b190b84-rumble-bees-overheat",
+  "creator": "erdeng-binggan",
+  "video_id": "6b190b840000000015025f32",
+  "url": "https://www.xiaohongshu.com/explore/6b190b840000000015025f32",
+  "t": "0:22",
+  "claim": "藍寶小蜜蜂要在「紅溫」時讓蜂巢落地，傷害才會最高。",
+  "champion": "rumble",
+  "augment": "bees",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json bees wikiDescription (on-hit effects at 40% every 0.5 s, 4 times); python3 scripts/cdragon_formulas.py champion rumble --slot P (RumbleHeatSystem TotalBaseDamage 5-40 + 25% AP, OverheatPercBonusDamage 0.04)",
+    "note": "蜂巢每 0.5 秒帶 40% 攻擊特效、共 4 次；藍寶過熱時普攻多 5-40 (+25% 魔攻) + 目標最大生命 4% 魔傷。過熱的這份算不算蜂巢帶的攻擊特效檔案沒寫（缺口）；「紅溫」是指過熱還是危險區（50 熱度）影片沒說清楚。待驗 V106"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "蜂巢的攻擊特效會帶上過熱的額外傷害",
+    "formula": "每跳 = (140 + 0.7 × 魔攻)/4 + 0.4 × (40 + 0.25 × 魔攻 + 4% 目標最大生命)；18 級、300 魔攻、目標 3000 生命：87.5 + 94 = 181.5，過熱 ÷ 不過熱 = 2.07",
+    "expected": 2.07
+   },
+   {
+    "hypothesis": "蜂巢傷害不受藍寶熱度影響",
+    "formula": "過熱 ÷ 不過熱 = 1",
+    "expected": 1
+   }
+  ],
+  "measure": "實戰或回放觀測：遇到拿小蜜蜂的藍寶，同一目標上讀過熱時蜂巢每跳的跳字 ÷ 不過熱時的跳字（同等級、同魔攻、扣同樣魔抗）：約 2（看目標生命）= 會帶、1 = 不會",
+  "patch": "26.24",
+  "checked_at": "2026-12-10"
+ },
+ {
+  "id": "erdeng-6b190b84-ekko-bees-passive",
+  "creator": "erdeng-binggan",
+  "video_id": "6b190b840000000015025f32",
+  "url": "https://www.xiaohongshu.com/explore/6b190b840000000015025f32",
+  "t": "0:07",
+  "claim": "艾克拿小蜜蜂！！！，一次蜂巢就夠觸發被動的三下共振。",
+  "champion": "ekko",
+  "augment": "bees",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json bees wikiDescription (on-hit effects at 40% every 0.5 s, 4 times; counts as persistent area damage)",
+    "note": "蜂巢每 0.5 秒帶一次攻擊特效、共 4 次，但艾克被動要「普攻或傷害技能」打 3 下；蜂巢的跳算不算一下檔案沒寫（缺口）。待驗 V107"
+   }
+  ],
+  "not_formula": "觸發不觸發是有或沒有：艾克只丟一次技能、蜂巢落地後目標身上有沒有共振爆炸與減速",
+  "measure": "實戰或回放觀測：遇到拿小蜜蜂的艾克，目標原本 0 層共振，只有一次技能命中後的蜂巢在打時，看有沒有共振爆炸（有 = 算、沒有 = 不算）",
+  "patch": "26.24",
+  "checked_at": "2026-12-10"
+ },
+ {
+  "id": "fytzjy-5RSqEG2_zlI-brass-blast-2624-buff",
+  "creator": "fytzjy",
+  "video_id": "5RSqEG2_zlI",
+  "url": "https://www.youtube.com/watch?v=5RSqEG2_zlI",
+  "t": "0:03",
+  "claim": "銅管爆破在 12/10 的 26.24 大幅加強，傷害是吃魔攻和額外物攻的魔法傷害。",
+  "augment": "brass-blast",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json BrassBlast formulas; public/data/patch-notes.json 26.24 Brass Blast (riotNotes not-listed)",
+    "note": "CommunityDragon 正式服 26.24：短蓄 90-160 (+60% 魔攻 +80% 額外物攻)、滿蓄 200-700 (+90% 魔攻 +125% 額外物攻)，比 26.23 的 120-140/50%/70%、上限 600/80%/115% 高；Riot 公告沒列這條，所以不是 official。和 ningjing-kitty GcJRclmfNO0 的 PBE 數字一致"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-10"
+ },
+ {
+  "id": "fytzjy-5RSqEG2_zlI-brass-blast-bees",
+  "creator": "fytzjy",
+  "video_id": "5RSqEG2_zlI",
+  "url": "https://www.youtube.com/watch?v=5RSqEG2_zlI",
+  "t": "0:13",
+  "claim": "銅管爆破打到人能觸發小蜜蜂！！！（也能觸發升級雷霆風暴）。",
+  "augment": "brass-blast",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json bees wikiDescription (hitting an enemy champion with an ability); brass-blast wikiDescription (replaces a summoner spell); upgrade-stormsurge wikiDescription",
+    "note": "小蜜蜂寫「技能」命中，銅管爆破在召喚師技能欄，算不算技能沒寫（缺口，和 V23 雪球、V52 罪惡快感同一類）。雷霆風暴是裝備被動，看的是傷害量，任何傷害都算，這半句不用測。待驗 V108"
+   }
+  ],
+  "not_formula": "丟不丟蜂巢是有或沒有",
+  "measure": "實戰或回放觀測：遇到同時拿銅管爆破和小蜜蜂的玩家，只有銅管爆破打中英雄、前 2 秒沒放別的技能時，看有沒有蜂巢飛出（有 = 算、沒有 = 不算）",
+  "patch": "26.24",
+  "checked_at": "2026-12-10"
+ },
+ {
+  "id": "fytzjy-5RSqEG2_zlI-heartsteel-ezreal-sticker",
+  "creator": "fytzjy",
+  "video_id": "5RSqEG2_zlI",
+  "url": "https://www.youtube.com/watch?v=5RSqEG2_zlI",
+  "t": "0:25",
+  "claim": "心之鋼主秀的伊澤瑞爾貼紙每升一級加 4 物攻和 4 魔攻，拿兩張到 18 級共 +144 物攻、+144 魔攻。",
+  "champion": "ezreal",
+  "kind": "number",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/headliners.json heartsteel details (each member provides a unique bonus); data/internal/cdragon-augment-latest.json (no member bonus values)",
+    "note": "我們的檔案只有「每個成員給不同加成」，伊澤貼紙的數字和從幾級開始算都沒有（缺口）。影片 0:28 的說明面板寫 2 張、18 級、+144，等於從 1 級算（讀自創作者影片，未驗證）。待驗 V109"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "每張每級 +4，從 1 級起算",
+    "formula": "2 張 × 4 × 18 級",
+    "expected": 144
+   },
+   {
+    "hypothesis": "每張每級 +4，只算拿到之後升的級（7 級拿）",
+    "formula": "2 張 × 4 × (18 − 7)",
+    "expected": 88
+   }
+  ],
+  "measure": "實戰或回放觀測：遇到心之鋼主秀拿到伊澤貼紙的玩家，讀貼紙說明的目前加成 ÷ 張數 ÷ 目前等級：4 = 從 1 級算；小於 4 = 只算拿到後的等級",
+  "patch": "26.24",
+  "checked_at": "2026-12-10"
+ },
+ {
+  "id": "xianyanbao-HwSk1zRya3Y-wod-gunblade-per-upgrade",
+  "creator": "xianyanbao",
+  "video_id": "HwSk1zRya3Y",
+  "url": "https://www.youtube.com/watch?v=HwSk1zRya3Y",
+  "t": "1:30",
+  "claim": "命定武器綁在海克斯科技槍刃上，每次升級 +3.33 魔攻、+2 物攻、+1.67% 全能吸血。",
+  "augment": "weapon-of-destiny",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/weapon-of-destiny.json (GoldValue 200, BaselineGoldAmp 1000, UpgradeAP 50, UpgradeAD 30, UpgradeOmnivamp 0.25); src/lib/augments/weapon-of-destiny.ts upgradeRow",
+    "note": "200 金平分給 3 種屬性：66.7/1000 × 50 = 3.33 魔攻、× 30 = 2 物攻、× 25% = 1.67% 全能吸血，和影片一致；只是我們的檔案算出來（未實測）"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-10"
+ },
+ {
+  "id": "xianyanbao-HwSk1zRya3Y-wod-rod-of-ages-per-upgrade",
+  "creator": "xianyanbao",
+  "video_id": "HwSk1zRya3Y",
+  "url": "https://www.youtube.com/watch?v=HwSk1zRya3Y",
+  "t": "1:50",
+  "claim": "命定武器綁在時光之杖上，每次升級 +3.33 魔攻、+25 生命、+66.67 魔力。",
+  "augment": "weapon-of-destiny",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/weapon-of-destiny.json (UpgradeAP 50, UpgradeHealth 375, UpgradeMana 1000); src/lib/augments/weapon-of-destiny.ts upgradeRow",
+    "note": "3 種屬性平分 200 金：3.33 魔攻、375 × 0.0667 = 25 生命、1000 × 0.0667 = 66.7 魔力，和影片一致（我們的檔案算出，未實測）"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-10"
+ },
+ {
+  "id": "xianyanbao-HwSk1zRya3Y-wod-heartsteel-per-upgrade",
+  "creator": "xianyanbao",
+  "video_id": "HwSk1zRya3Y",
+  "url": "https://www.youtube.com/watch?v=HwSk1zRya3Y",
+  "t": "1:19",
+  "claim": "命定武器綁在雄心之鋼上，基礎生命回復不升級，所以 200 金全給生命，每次升級 +75 生命。",
+  "augment": "weapon-of-destiny",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/weapon-of-destiny.json (UpgradeHealth 375; no base health regen upgrade); src/lib/augments/weapon-of-destiny.ts NOT_UPGRADED",
+    "note": "只有 1 種可升屬性：200/1000 × 375 = 75 生命，和影片一致（我們的檔案算出，未實測）"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-10"
+ },
+ {
+  "id": "xianyanbao-HwSk1zRya3Y-wod-yuntal-per-upgrade",
+  "creator": "xianyanbao",
+  "video_id": "HwSk1zRya3Y",
+  "url": "https://www.youtube.com/watch?v=HwSk1zRya3Y",
+  "t": "1:39",
+  "claim": "命定武器綁在雲陶狂箭上，每次升級 +3 物攻、+4% 攻速（影片說 26.23 修好暴擊聯動，犽宿、犽凝可以出）。",
+  "augment": "weapon-of-destiny",
+  "kind": "number",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/game-tooltips/en.json items 3032 stats (AD 50, AS 45%, Critical Strike Chance line with no value); src/lib/augments/weapon-of-destiny.ts upgradeRow (counts every stat line with an Upgrade value)",
+    "note": "雲陶狂箭的屬性欄有暴擊率一行但數值是 0（暴擊來自被動）。我們網站把這行算成第 3 種屬性：每次 +2 物攻、+2.67% 攻速、+1.67% 暴擊；影片的表寫 +3 物攻、+4% 攻速（只分 2 種），兩邊不一致（缺口）。影片又說現在能給暴擊，和它自己的表互相矛盾。測出來若是 3/4，網站這列要改。待驗 V110"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "暴擊那行算一種屬性（網站現在的算法）",
+    "formula": "200/3 金：66.7/1000 × 30",
+    "expected": 2
+   },
+   {
+    "hypothesis": "數值 0 的暴擊行不分金（影片的表）",
+    "formula": "200/2 金：100/1000 × 30",
+    "expected": 3
+   }
+  ],
+  "measure": "實戰或回放觀測：遇到命定武器綁雲陶狂箭的玩家，讀裝備說明上命定加的物攻 ÷ 升級次數：2 = 暴擊有分、3 = 沒分；同時看暴擊率有沒有跟著升",
+  "patch": "26.24",
+  "checked_at": "2026-12-10"
+ },
+ {
+  "id": "xianyanbao-HwSk1zRya3Y-wod-pandora-freeze",
+  "creator": "xianyanbao",
+  "video_id": "HwSk1zRya3Y",
+  "url": "https://www.youtube.com/watch?v=HwSk1zRya3Y",
+  "t": "2:32",
+  "claim": "拿潘朵拉的寶盒把命定武器變掉後，裝備保留已經升的層數，但之後不再成長。",
+  "augment": "weapon-of-destiny",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json pandorasbox wikiDescription (current augments transform into random Prismatic ones); weapon-of-destiny tooltip",
+    "note": "潘朵拉會把現有增幅換掉；命定武器被換掉後，已加的屬性留不留、還會不會長，檔案都沒寫（缺口）。待驗 V111"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "保留、不再成長（影片）",
+    "formula": "潘朵拉前升級 5 次，之後再參與 3 次擊殺：5",
+    "expected": 5
+   },
+   {
+    "hypothesis": "保留、照樣成長",
+    "formula": "5 + 3",
+    "expected": 8
+   },
+   {
+    "hypothesis": "增幅一換掉屬性就消失",
+    "formula": "0",
+    "expected": 0
+   }
+  ],
+  "measure": "實戰或回放觀測：遇到先拿命定武器、後拿潘朵拉的寶盒的玩家，記下潘朵拉前裝備說明的升級次數 N，再參與 3 次擊殺後讀一次：仍是 N = 凍結、N+3 = 照長、0 = 消失（預測以 N = 5 舉例）",
+  "patch": "26.24",
+  "checked_at": "2026-12-10"
+ },
+ {
+  "id": "xianyanbao-HwSk1zRya3Y-wod-shield-assist",
+  "creator": "xianyanbao",
+  "video_id": "HwSk1zRya3Y",
+  "url": "https://www.youtube.com/watch?v=HwSk1zRya3Y",
+  "t": "2:21",
+  "claim": "命定武器只算你 3 秒內打過傷害的英雄死亡；只給隊友護盾或增益拿到的助攻不會升級。",
+  "augment": "weapon-of-destiny",
+  "kind": "mechanic",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json WeaponOfDestiny tooltip (When a champion you damaged within the last 3 seconds dies)",
+    "note": "Riot 說明只寫「3 秒內被你傷害過的英雄死亡」，沒提助攻；所以純護盾助攻不算，和說明一致（未實測）"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-10"
+ },
+ {
+  "id": "dahan-BV19YCvzUEsS-snowball-dash-untargetable",
+  "creator": "dahan",
+  "video_id": "BV19YCvzUEsS",
+  "url": "https://www.bilibili.com/video/BV19YCvzUEsS",
+  "t": "0:12",
+  "claim": "雪球第二段衝過去的途中有一小段無法被選取，能躲死歌大招、飛魚大招這類延遲大絕，時機對還能讓對方普攻失去目標。",
+  "kind": "mechanic",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json snowball-upgrade description; data/internal/cdragon-augment-latest.json (no untargetable flag for Mark dash)",
+    "note": "我們的檔案沒寫雪球衝刺有無法選取（缺口）。熱門留言反駁：躲不掉罪惡快感的火箭、衝刺途中觸發大混戰免控會中斷；B 站 AI 字幕，影片沒字幕檔以外的說明。待驗 V112"
+   }
+  ],
+  "not_formula": "躲不躲得掉是有或沒有",
+  "measure": "實戰或回放觀測：遇到卡爾瑟斯大絕落地瞬間正在雪球第二段衝刺的玩家，看他有沒有吃到大絕跳字（沒有 = 有無法選取、有 = 沒有）",
+  "patch": "26.24",
+  "checked_at": "2026-12-10"
+ },
+ {
+  "id": "dahan-BV19YCvzUEsS-triggered-inferno-snowball-dot",
+  "creator": "dahan",
+  "video_id": "BV19YCvzUEsS",
+  "url": "https://www.bilibili.com/video/BV19YCvzUEsS",
+  "t": "0:38",
+  "claim": "扳機煉獄：持續傷害本來只給 1 層，但在持續傷害中間丟一顆雪球，之後持續傷害的每一跳都會給層，能瞬間疊滿。",
+  "augment": "triggered-inferno",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_InfernoTriggered tooltip (different from the previous one); public/data/augments.json triggered-inferno wikiDescription (unique champion)",
+    "note": "照 Riot 說明「和上一下不同」，雪球後第一跳和雪球不同給 1 層，第二跳和第一跳相同就不給，所以只多 2 層；影片說之後每跳都給。wiki 又寫「不同英雄」（V102 未決）。待驗 V113"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "Riot 說明：和上一下不同才給",
+    "formula": "持續傷害第 1 跳 + 雪球 + 雪球後第 1 跳",
+    "expected": 3
+   },
+   {
+    "hypothesis": "影片：雪球後每跳都給",
+    "formula": "1 + 1 + 之後 5 跳以上，封頂 7",
+    "expected": 7
+   },
+   {
+    "hypothesis": "wiki：只打同一個英雄不給",
+    "formula": "只有第一下",
+    "expected": 1
+   }
+  ],
+  "measure": "實戰或回放觀測：遇到拿扳機煉獄又有雪球的玩家，只對一個英雄放持續傷害技能、中間丟雪球、之後再沒其他命中，讀風格等級：3 = Riot 說明、7 = 影片、1 = wiki；同時記錄 V102",
+  "patch": "26.24",
+  "checked_at": "2026-12-10"
  }
 ]
