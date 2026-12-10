@@ -3638,5 +3638,117 @@
     "source_ref": "Replay file TW2-469375950.rofl (game version 16.23.841.8428) header statsJson, read 2026-12-07 with scripts/replay_clips.py read_rofl: Draven row SPELL1_CAST 72, SPELL2_CAST 126, SPELL3_CAST 34, SPELL4_CAST 30. Whether the recast (axe return) counts is not documented in the data.",
     "checked_at": "2026-12-07",
     "patch": "26.23"
+  },
+  {
+    "id": "so-game",
+    "text": "26.23 大混戰，索娜 13 殺 8 死 61 助攻，18 級，獲勝，遊戲長度 19 分 29 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-469869239.rofl (game version 16.23.841.8428) header statsJson, read 2026-12-10 (scripts/replay_clips.py read_rofl; ~/Movies/wasfun待審/2026-12-10_索娜/data/rofl_stats.json keeps only champion, team and stat fields, no names or ids): Sona row TEAM 100 CHAMPIONS_KILLED 13, NUM_DEATHS 8, ASSISTS 61, LEVEL 18, WIN Win; gameLength 1169187 ms. the same replay played from 0 to the end at speed 8 with /liveclientdata/eventdata, read 2026-12-10 (~/Movies/wasfun待審/2026-12-10_索娜/data/replay_events_full.json); this is the same file, so it is Riot's raw data read two ways, not two independent implementations: 13 ChampionKill events with KillerName 索娜, 8 with VictimName 索娜, 61 with 索娜 in Assisters; GameEnd at 1169.2 s Result Win.",
+    "checked_at": "2026-12-10",
+    "patch": "26.23"
+  },
+  {
+    "id": "so-team-kills",
+    "text": "索娜的隊伍共 82 殺，索娜參與了 74 殺（13 殺＋61 助攻）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-469869239.rofl (game version 16.23.841.8428) header statsJson, read 2026-12-10 (scripts/replay_clips.py read_rofl; ~/Movies/wasfun待審/2026-12-10_索娜/data/rofl_stats.json keeps only champion, team and stat fields, no names or ids): TEAM 100 CHAMPIONS_KILLED 14+9+28+18+13 = 82; Sona 13 + 61 = 74. the same replay played from 0 to the end at speed 8 with /liveclientdata/eventdata, read 2026-12-10 (~/Movies/wasfun待審/2026-12-10_索娜/data/replay_events_full.json); this is the same file, so it is Riot's raw data read two ways, not two independent implementations: 82 ChampionKill events whose killer is on ORDER, 74 of them with 索娜 as killer or assister.",
+    "checked_at": "2026-12-10",
+    "patch": "26.23"
+  },
+  {
+    "id": "so-heal",
+    "text": "索娜總治療量 47,068，十人中最多，第二名 8,396；治療隊友 23,908，其他九人最多 1,346。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-469869239.rofl (game version 16.23.841.8428) header statsJson, read 2026-12-10 (scripts/replay_clips.py read_rofl; ~/Movies/wasfun待審/2026-12-10_索娜/data/rofl_stats.json keeps only champion, team and stat fields, no names or ids): TOTAL_HEAL Sona 47068; the other nine at most 8396 (Sivir row); TOTAL_HEAL_ON_TEAMMATES Sona 23908, the other nine at most 1346 (Kayle row).",
+    "checked_at": "2026-12-10",
+    "patch": "26.23"
+  },
+  {
+    "id": "so-shield",
+    "text": "索娜給隊友的護盾擋下 43,966 傷害；其他九人都是 0。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-469869239.rofl (game version 16.23.841.8428) header statsJson, read 2026-12-10 (scripts/replay_clips.py read_rofl; ~/Movies/wasfun待審/2026-12-10_索娜/data/rofl_stats.json keeps only champion, team and stat fields, no names or ids): TOTAL_DAMAGE_SHIELDED_ON_TEAMMATES Sona 43966; 0 on the other nine rows.",
+    "checked_at": "2026-12-10",
+    "patch": "26.23"
+  },
+  {
+    "id": "so-damage",
+    "text": "索娜對英雄傷害 51,158，十人第二（第一 58,475）；魔法傷害 48,328，十人最多。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-469869239.rofl (game version 16.23.841.8428) header statsJson, read 2026-12-10 (scripts/replay_clips.py read_rofl; ~/Movies/wasfun待審/2026-12-10_索娜/data/rofl_stats.json keeps only champion, team and stat fields, no names or ids): TOTAL_DAMAGE_DEALT_TO_CHAMPIONS Sona 51158, Gangplank 58475 (highest), next below Sona 50502; MAGIC_DAMAGE_DEALT_TO_CHAMPIONS Sona 48328, the other nine at most 39005.",
+    "checked_at": "2026-12-10",
+    "patch": "26.23"
+  },
+  {
+    "id": "so-kill-timeline",
+    "text": "索娜的 13 殺在遊戲時鐘 2:35、2:39、4:36、5:45、6:32、9:35、9:45、11:42、11:46、13:05、13:14、14:05、15:47（秒數無條件捨去，和畫面上的時鐘一致）；四次雙殺（2:39、9:45、11:46、13:14），沒有三殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the same replay played from 0 to the end at speed 8 with /liveclientdata/eventdata, read 2026-12-10 (~/Movies/wasfun待審/2026-12-10_索娜/data/replay_events_full.json); this is the same file, so it is Riot's raw data read two ways, not two independent implementations: ChampionKill with KillerName 索娜 at 155.3, 160.0, 276.1, 345.9, 392.8, 575.9, 585.7, 702.8, 706.2, 785.3, 794.1, 845.8, 947.3 s; Multikill KillStreak 2 for 索娜 at 160.0, 585.7, 706.2, 794.1. Replay file TW2-469869239.rofl (game version 16.23.841.8428) header statsJson, read 2026-12-10 (scripts/replay_clips.py read_rofl; ~/Movies/wasfun待審/2026-12-10_索娜/data/rofl_stats.json keeps only champion, team and stat fields, no names or ids): DOUBLE_KILLS 4, TRIPLE_KILLS 0, LARGEST_MULTI_KILL 2.",
+    "checked_at": "2026-12-10",
+    "patch": "26.23"
+  },
+  {
+    "id": "so-double-death",
+    "text": "11:46 索娜拿到雙殺的同一刻也陣亡。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the same replay played from 0 to the end at speed 8 with /liveclientdata/eventdata, read 2026-12-10 (~/Movies/wasfun待審/2026-12-10_索娜/data/replay_events_full.json); this is the same file, so it is Riot's raw data read two ways, not two independent implementations: ChampionKill KillerName 索娜 at 706.164 s (second kill, Multikill KillStreak 2 at 706.164) and ChampionKill VictimName 索娜 at 706.2 s (same EventTime to 0.1 s).",
+    "checked_at": "2026-12-10",
+    "patch": "26.23"
+  },
+  {
+    "id": "so-ace",
+    "text": "15:47 索娜的擊殺完成團滅。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the same replay played from 0 to the end at speed 8 with /liveclientdata/eventdata, read 2026-12-10 (~/Movies/wasfun待審/2026-12-10_索娜/data/replay_events_full.json); this is the same file, so it is Riot's raw data read two ways, not two independent implementations: ChampionKill KillerName 索娜 at 947.264 s and Ace AcingTeam ORDER Acer 索娜 at 947.264 s.",
+    "checked_at": "2026-12-10",
+    "patch": "26.23"
+  },
+  {
+    "id": "so-items",
+    "text": "索娜最後的裝備：破曉之核、黑焰火炬、愛歐尼亞之靴、歌謠之冠、月之石再生裝置、流水之杖、普羅的飼料。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-469869239.rofl (game version 16.23.841.8428) header statsJson, read 2026-12-10 (scripts/replay_clips.py read_rofl; ~/Movies/wasfun待審/2026-12-10_索娜/data/rofl_stats.json keeps only champion, team and stat fields, no names or ids): ITEM0-6 6621, 2503, 3158, 2530, 6617, 6616, 220013; names from CommunityDragon 16.23 v1/items.json zh_tw (zh_cn: 黎明核心、黯炎火炬、明朗之靴、歌之权冠、月石再生器、流水法杖、魄罗佳肴). Purchase order not read.",
+    "checked_at": "2026-12-10",
+    "patch": "26.23"
+  },
+  {
+    "id": "so-augments",
+    "text": "索娜的增幅：力量金屬、命定武器、無限循環、迷人蝶影、靈魂炸彈（另有一個名稱空白的 3176）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file TW2-469869239.rofl (game version 16.23.841.8428) header statsJson, read 2026-12-10 (scripts/replay_clips.py read_rofl; ~/Movies/wasfun待審/2026-12-10_索娜/data/rofl_stats.json keeps only champion, team and stat fields, no names or ids): PLAYER_AUGMENT_1-6 3176, 3171, 3081, 1388, 3163, 2104; names from CommunityDragon 16.23 v1/cherry-augments.json zh_tw (3176 GoH_PentakillAug_Generic has the blank name '   '). Pick order and pick times are not read; the slot order is not claimed as pick order.",
+    "checked_at": "2026-12-10",
+    "patch": "26.23"
+  },
+  {
+    "id": "so-card-text",
+    "text": "選卡畫面四張卡（zh_TW）：迷人蝶影「為友方英雄治療或賦予護盾時會收集蝴蝶。收集7隻蝴蝶後，對敵方英雄造成傷害時，會放出所有蝴蝶，造成魔法傷害。」；靈魂炸彈「對友方英雄進行治療和護盾會累積靈魂炸彈。滿層時，將該炸彈丟到生命最低的友軍身上，為其及附近友軍提供治療並護盾。」；無限循環「增加60技能加速，每次參與擊殺則額外增加3技能加速。」；命定武器「你的第一個傳說道具會變成命定武器。每次參與擊殺英雄時，該武器都會獲得能力值加成。」",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23 and 16.24 kiwi.bin AugmentData DescriptionTra (Kiwi_Augment_EnchantingButterflies_Description, Kiwi_Augment_SpiritBomb_Summary, Kiwi_InfiniteRecursion_Summary, Kiwi_Augment_WeaponOfDestiny_Description) in zh_tw lol.stringtable, identical in both patches (compared 2026-12-10); @StartingHaste@ 60 and @HastePerStack@ 3 from the InfiniteRecursion DataValues; @MaxButterfly@ 7 from public/data/game-tooltips/zh-TW.json (not in the 16.23 bin's DataValues); rarity and tags from v1/cherry-augments.json (3163 kGold kDamage 傷害, 2104 kPrismatic kAlly+kResilience 隊友/韌性, 1388 kPrismatic kUtility 輔助, 3081 kGold kGeneral 一般). Cards redrawn by sona_cards.py; 靈魂炸彈 shows only its first tag (a card with two tags was never measured).",
+    "checked_at": "2026-12-10",
+    "patch": "26.24"
+  },
+  {
+    "id": "so-pentakill-w",
+    "text": "力量金屬：強化 W 堅毅詠嘆調，獲得 20 技能加速、造成的傷害提升 10%、治療與護盾量提升 10%。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23/16.24 kiwi.bin AugmentData 3171 GoH_PentakillAug_W, NameTra GoH_PentakillAug_2_Name 力量金屬, AugmentTooltipTra Kiwi_GoH_PentakillAug_Generic_Tooltip (zh_tw); the slot is W per goh_pentakillaug_2_modifier_suffix @SpellSlot.W:DisplayName@; Sona W = generatedtip_spell_sonaw_displayname 堅毅詠嘆調 (16.23 zh_tw stringtable). How the game renders {{SpellName}} on the card is not known, so no card is drawn.",
+    "checked_at": "2026-12-10",
+    "patch": "26.24"
+  },
+  {
+    "id": "so-sona-w",
+    "text": "索娜 W 堅毅詠嘆調：治療自己和一名附近受傷最重的友方英雄，並給周圍友軍護盾。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.23 zh_tw lol.stringtable generatedtip_spell_sonaw_tooltip / _description (主動：索娜為自身和一名附近的友方英雄回復生命，優先選擇傷勢最重的英雄 … 旋律：提供友方英雄護盾).",
+    "checked_at": "2026-12-10",
+    "patch": "26.23"
+  },
+  {
+    "id": "so-takedown-timeline",
+    "text": "索娜參與擊殺（擊殺＋助攻）的累計次數：2:35 第 7 次、2:39 第 8、4:36 第 15、5:45 第 21、6:32 第 23、9:35 第 34、9:45 第 35、11:42 第 42、11:46 第 43、13:05 第 46、13:14 第 47、14:05 第 52、15:47 第 58、16:49 第 63、19:06 第 71、19:22 第 74（遊戲時鐘，秒數無條件捨去）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "the same replay played from 0 to the end at speed 8 with /liveclientdata/eventdata, read 2026-12-10 (~/Movies/wasfun待審/2026-12-10_索娜/data/replay_events_full.json); this is the same file, so it is Riot's raw data read two ways, not two independent implementations: every ChampionKill whose KillerName is 索娜 or whose Assisters list holds 索娜, counted in EventTime order (74 in all, matching CHAMPIONS_KILLED 13 + ASSISTS 61 in the rofl statsJson).",
+    "checked_at": "2026-12-10",
+    "patch": "26.23"
   }
 ]

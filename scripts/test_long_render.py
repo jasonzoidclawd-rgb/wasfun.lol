@@ -67,6 +67,20 @@ class LongRenderTest(unittest.TestCase):
             self.assertNotIn(line[0], lr.sr.CLOSERS + " ")
         self.assertTrue(any("1000" in line for line in lines))
 
+    def test_an_overlay_is_drawn_at_its_own_pixel_size_where_the_board_puts_it(self):
+        # true size at 1920x1080 is the game's own 1080p size: the card image is never scaled
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            card = Image.new("RGBA", (484, 706), (0, 0, 0, 0))
+            card.paste((200, 150, 60, 255), (10, 10, 474, 696))
+            card.save(Path(tmp) / "card.png")
+            out = lr.overlay_image({"image": "card.png", "x": 120, "y": 60}, Path(tmp), Path(tmp), Path(tmp) / "o.png")
+            frame = Image.open(out)
+            self.assertEqual(frame.size, (lr.W, lr.H))
+            self.assertEqual(frame.getbbox(), (130, 70, 594, 756))
+            with self.assertRaises(ValueError):
+                lr.overlay_image({"image": "card.png", "x": 1500, "y": 60}, Path(tmp), Path(tmp), Path(tmp) / "p.png")
+
     def test_a_panel_too_tall_for_the_frame_is_refused(self):
         font = Path("/System/Library/Fonts/STHeiti Medium.ttc")
         if not font.exists():

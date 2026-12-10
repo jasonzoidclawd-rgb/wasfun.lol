@@ -29,7 +29,9 @@ eases in a row of item icons over the top of the footage, and "zoom": {"at", "sc
 "五連殺" announcement big) and holds; "punches": [{"at", "scale"}] bump into the footage for
 0.4 s with a small shake (a kill landing). "transition": "whip" | "zoom" | "flash" (or
 {"kind", "seconds"}) carries the scene in from the scene before's last frame. "sticker": {"image", "at"} pops a sticker (a Riot
-emote, owner decision 2026-11-22) onto the footage's upper-right corner, over a hook card. "music": {"file", "volume", "under_voice", "fade_out"} lays a
+emote, owner decision 2026-11-22) onto the footage's upper-right corner, over a hook card. "overlay": {"image", "at",
+"tag"} lays a picture over the footage at its own pixel size (a Riot card drawn at true size, owner request
+2026-12-09), its visible part from the safe area's top-left, fading in at "at" and stamped with "tag". "music": {"file", "volume", "under_voice", "fade_out"} lays a
 looped bed under the whole film (scripts/shorts_sounds.py makes one), at "volume",
 times "under_voice" in a scene with "say" or the scene's own "bed" multiplier, fading out
 over the last "fade_out" seconds (1.5; 0 for a film that loops); a scene's "sfx": [{"at", "sound", "volume"}] drops a sound effect at that
@@ -518,6 +520,17 @@ def banner_look(t: float, at: float) -> tuple[float, float] | None:
     return scale, alpha
 
 
+def overlay_spot(image) -> tuple[int, int]:
+    """Where a scene's "overlay" goes, unscaled: its visible part (alpha > 0) starts at the safe area's top-left.
+    A picture that would leave the safe area, or reach below RAIL_TOP right of RAIL_LEFT, is refused."""
+    left, top, right, bottom = image.getchannel("A").getbbox() or (0, 0, 1, 1)
+    x, y = SAFE_LEFT - left, SAFE_TOP - top
+    edge = RAIL_LEFT if y + bottom > RAIL_TOP else SAFE_RIGHT
+    if x + right > edge or y + bottom > SAFE_BOTTOM:
+        raise ValueError(f"overlay {right - left}x{bottom - top} does not fit the safe area at its own size")
+    return x, y
+
+
 TRANSITION_SECONDS = 0.3  # a scene's "transition" (whip / zoom / flash) runs over its first 0.3 s
 TRANSITIONS = ("whip", "zoom", "flash")
 
@@ -663,6 +676,7 @@ def check_lines(board: dict) -> list[str]:
         build = scene.get("build", {})
         lines += [build.get("title", ""), *(item.get("name", "") for item in build.get("items", []))]
         lines += [scene.get("tag", ""), scene.get("app", {}).get("note", "")] if scene.get("kind") == "cards" else []
+        lines += [scene.get("overlay", {}).get("tag", "")]
     end = board.get("end") or {}
     lines += [end.get("say", ""), end.get("title", ""), end.get("line", "")]
     return [line for line in [*board.get("header", []), *lines] if line]
@@ -1110,6 +1124,9 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
                 plan["graphic_art"] = graphic_image(scene["graphic"])
             if scene.get("hook"):
                 plan["hook_art"] = hook_image(scene["hook"])
+            if scene.get("overlay"):
+                plan["overlay_art"] = art(scene["overlay"]["image"]).convert("RGBA")
+                plan["overlay_at"] = overlay_spot(plan["overlay_art"])
             if scene.get("sticker"):
                 plan["sticker_art"] = art(scene["sticker"]["image"]).convert("RGBA").resize((300, 300))
             if scene.get("build"):
@@ -1401,12 +1418,30 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             draw_clip(frame, draw, plan, t, fresh)
         if scene.get("kind") in ("art", "still"):
             draw_art(frame, plan, t)
-        if title_art is not None:
+        # a true-size card takes the headline's place while it is up
+        carded = plan.get("overlay_art") is not None and t >= float(scene["overlay"].get("at", 0))
+        if title_art is not None and not carded:
             frame.alpha_composite(title_art, (0, 0))
         elif title:
             y = centered(draw, (SAFE_TOP + 60 if has_art else 620) + int(30 * (1 - rise)), title,
                          headline_face(title) if has_art else big, GOLD + (int(255 * rise),),
                          marks=marked(scene.get("title", "")), hot=HOT)
+        if plan.get("overlay_art") is not None:  # over the headline too: a true-size card needs the height
+            shown = ease((t - float(scene["overlay"].get("at", 0))) / 0.2)
+            if shown > 0:
+                art = plan["overlay_art"]
+                frame.alpha_composite(faded(art, shown), plan["overlay_at"])
+                if scene["overlay"].get("tag"):  # in the footage right of the card, one word per line
+                    right = plan["overlay_at"][0] + art.getchannel("A").getbbox()[2]
+                    words = spoken(scene["overlay"]["tag"]).split()
+                    width = max(draw.textlength(word, font=tiny) for word in words) + 28
+                    top, line_h = max(cy, SAFE_TOP) + 12, int(tiny.size * 1.25)
+                    draw.rounded_rectangle((SAFE_RIGHT - width, top, SAFE_RIGHT, top + line_h * len(words) + 16), radius=16,
+                                           fill=(0, 0, 0, int(170 * shown)))
+                    for row, word in enumerate(words):
+                        draw.text((SAFE_RIGHT - 14, top + 8 + row * line_h), word, font=tiny, fill=WHITE + (int(255 * shown),), anchor="ra")
+                    if SAFE_RIGHT - width < right:
+                        raise ValueError(f"overlay tag {scene['overlay']['tag']!r} runs into the card")
         if scene.get("kind") == "cards":
             draw_cards(frame, draw, plan, t, max(y + 70, cy + 110 if header else 520))  # below the band-top watermark and tag
             if scene.get("tag"):
@@ -1437,7 +1472,9 @@ def render(board: dict, out: Path, font: Path, work: Path, base: Path) -> None:
             frame.paste(transition_frame(leaving, frame.convert("RGB").crop(region), *moving), region[:2])
             draw = ImageDraw.Draw(frame)
         shown_band = frame.convert("RGB").crop((cx, cy, cx + cw, cy + ch) if header else (0, 0, W, H))
-        if header:  # a small mark in the footage's corner, like the studied channels' watermarks
+        if carded:
+            pass
+        elif header:  # a small mark in the footage's corner, like the studied channels' watermarks
             draw.text((SAFE_LEFT, cy + 18), "wasfun.lol", font=tiny, fill=(230, 230, 240, 200), stroke_width=3, stroke_fill=(0, 0, 0))
         else:  # the headline starts SAFE_TOP + 60 below the player's top buttons
             draw.text((SAFE_LEFT, SAFE_TOP), "wasfun.lol", font=tiny, fill=(230, 230, 240, 230), stroke_width=3, stroke_fill=(0, 0, 0))

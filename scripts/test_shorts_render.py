@@ -622,6 +622,18 @@ class ShortsRenderTests(unittest.TestCase):
             side, slots = render.icon_grid(count)
             self.assertTrue(all(render.SAFE_LEFT <= x and x + side <= render.SAFE_RIGHT for x, _ in slots))
 
+    def test_an_overlay_keeps_its_pixel_size_and_its_visible_part_stays_in_the_safe_area(self):
+        # a Riot card drawn at true size (sona 2026-12-10: 774 x 1129 with glow, card body 582 wide) is placed as is
+        from PIL import Image
+        image = Image.new("RGBA", (774, 1129), (0, 0, 0, 0))
+        image.paste((200, 150, 60, 255), (21, 20, 753, 1097))
+        x, y = render.overlay_spot(image)
+        self.assertEqual((x + 21, y + 20), (render.SAFE_LEFT, render.SAFE_TOP))
+        self.assertLessEqual(y + 1097, render.SAFE_BOTTOM)
+        self.assertLessEqual(x + 753, render.RAIL_LEFT)  # it reaches below RAIL_TOP, so it stays left of the like column
+        with self.assertRaises(ValueError):
+            render.overlay_spot(Image.new("RGBA", (900, 1300), (255, 255, 255, 255)))
+
     def test_a_board_is_stale_once_the_game_patch_moves_past_its_claims(self):
         board = json.loads(sorted((ROOT / "data/shorts/boards").glob("*.json"))[0].read_text(encoding="utf-8"))
         self.assertTrue(any("stale claim" in error for error in render.check(board, current="99.1")))
