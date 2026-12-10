@@ -210,8 +210,8 @@
       "text": "Vos effets de ralentissement réduisent la vitesse de déplacement des cibles de 75 pts supplémentaires."
     },
     "ARAM_ImTheJuggernaut": {
-      "source": "6b839c3b7550b81f",
-      "text": "Vous générez un effet cumulé de Mastodonte pour chaque occurrence de dégâts que vous infligez ou subissez (hors dégâts sur la durée) ; il dure 6 sec et se réinitialise à chaque nouvelle occurrence de dégâts infligés ou subis. Tous les 7 effets cumulés de Mastodonte, vous gagnez 15 – 45 (selon le niveau) pts de dégâts d'attaque bonus ou 25 – 75 (selon le niveau) pts de puissance (adaptatif), 5 – 10 (selon le niveau) d'armure bonus et de résistance magique bonus, une taille augmentée de 10% et 8% de ténacité. Les effets cumulés expirent un par un à la fin de la durée, et ils disparaissent d'autant plus vite que vous en avez beaucoup."
+      "source": "731616ca287b1fce",
+      "text": "Vous générez un effet cumulé de Mastodonte pour chaque occurrence de dégâts que vous infligez ou subissez (hors dégâts sur la durée) ; il dure 6 sec, se réinitialise à chaque nouvelle occurrence de dégâts infligés ou subis et se cumule sans limite. Tous les 8 effets cumulés de Mastodonte, vous gagnez 15 – 45 (selon le niveau) pts de dégâts d'attaque bonus ou 25 – 75 (selon le niveau) pts de puissance (adaptatif), 5 – 10 (selon le niveau) d'armure bonus et de résistance magique bonus, une taille augmentée de 10% et 8% de ténacité. Les effets cumulés expirent un par un à la fin de la durée, et ils disparaissent d'autant plus vite que vous en avez beaucoup."
     },
     "ARAM_Impassable": {
       "source": "41a628ad351b10b2",
@@ -570,8 +570,8 @@
       "text": "Toucher un champion ennemi avec une compétence vous fait lancer sur lui une ruche qui met 1,1 sec à arriver et qui, à son arrivée, explose dans un rayon de 425 et fait assaillir les champions ennemis touchés par des abeilles pendant 2 sec (délai de récupération de 15 – 10 (selon le niveau) sec). Tant qu'elles sont assaillies, les cibles subissent「 75 – 140 (selon le niveau) (+ 150% des dégâts d'attaque bonus) (+ 70% de la puissance) pts de dégâts magiques 」「 18,75 – 35 (selon le niveau) (+ 37,5% des dégâts d'attaque bonus) (+ 17,5% de la puissance) pts de dégâts magiques toutes les 0,5 sec 」sur la durée, subissent les effets à l'impact avec 40% d'efficacité toutes les 0,5 sec (4 fois au total) et sont ralenties de 20%. Les dégâts de cet augment comptent comme des dégâts de zone persistants et peuvent donc déclencher des effets de sort."
     },
     "BigShot": {
-      "source": "2369a4fe157b239b",
-      "text": "Convertit 75% de votre vitesse d'attaque totale en dégâts de coup critique, à raison de 0,67% de dégâts de coup critique par tranche de 1% de vitesse d'attaque. De plus, vous gagnez 25% de dégâts d'attaque bonus et 35% de dégâts de coup critique."
+      "source": "afe4fefc19e6ca82",
+      "text": "Convertit 75% de votre vitesse d'attaque totale en dégâts de coup critique, à raison de 0,67% de dégâts de coup critique par tranche de 1% de vitesse d'attaque. De plus, vous gagnez 10% de dégâts d'attaque bonus, 40 pts de dégâts d'attaque bonus et 35% de dégâts de coup critique."
     },
     "BiggestSnowballEver": {
       "source": "269982f335ad59d4",
@@ -590,8 +590,8 @@
       "text": "Après avoir lancé une compétence, votre prochaine attaque de base est renforcée et fait rebondir une abeille de la cible principale vers le champion ennemi le plus proche à moins de 700 unités d'elle, infligeant à son arrivée 60% des dégâts de l'attaque déclenchante. De plus, des quêtes vous sont attribuées, qui exigent de faire rebondir des abeilles sur des champions ennemis un certain nombre de fois. Il existe trois paliers de quête, et chaque palier terminé vous récompense avec des dégâts d'attaque bonus et un rebond d'abeille supplémentaire sur l'attaque renforcée, qui repart de la nouvelle cible à chaque rebond, formant une chaîne d'attaques d'abeilles."
     },
     "BrassBlast": {
-      "source": "14a2950f3a6870a6",
-      "text": "Remplace un sort d'invocateur par Atomisation cuivrée. Atomisation cuivrée - Actif : vous invoquez une grande trompette devant vous et commencez à charger pendant 0,25 sec minimum et jusqu'à 2,5 sec, ce qui augmente la portée, les dégâts et la distance de repoussement d'Atomisation cuivrée pendant les 1,5 premières sec de la canalisation. Pendant la charge, vous êtes ralenti de 10% et pouvez réactiver le sort. La relance se produit automatiquement si la charge atteint sa durée maximale ou est interrompue. Relance : après un délai de 0,5 sec, vous soufflez dans la trompette et libérez une onde sonore en cône dans la direction ciblée, qui inflige entre 120 – 140 (selon le niveau) (+ 70% des dégâts d'attaque bonus) (+ 50% de la puissance) et 200 – 600 (selon le niveau) (+ 115% des dégâts d'attaque bonus) (+ 80% de la puissance) pts de dégâts magiques aux champions ennemis touchés et repousse tous les ennemis touchés de jusqu'à 500 unités en 0,75 sec. Si la charge est interrompue, 50% du délai de récupération est remboursé. Atomisation cuivrée utilise le lancement rapide par défaut : l'actif doit être maintenu et la relance se produit au relâchement. Le cône a un rayon initial de 700 unités. La vitesse de repoussement est de 1300."
+      "source": "baf90a0115443e10",
+      "text": "Remplace un sort d'invocateur par Atomisation cuivrée. Atomisation cuivrée - Actif : vous invoquez une grande trompette devant vous et commencez à charger pendant 0,25 sec minimum et jusqu'à 2,5 sec, ce qui augmente la portée, les dégâts et la distance de repoussement d'Atomisation cuivrée pendant les 1,5 premières sec de la canalisation. Pendant la charge, vous êtes ralenti de 10% et pouvez réactiver le sort. La relance se produit automatiquement si la charge atteint sa durée maximale ou est interrompue. Relance : après un délai de 0,5 sec, vous soufflez dans la trompette et libérez une onde sonore en cône dans la direction ciblée, qui inflige entre 90 – 160 (selon le niveau) (+ 80% des dégâts d'attaque bonus) (+ 60% de la puissance) et 200 – 700 (selon le niveau) (+ 125% des dégâts d'attaque bonus) (+ 90% de la puissance) pts de dégâts magiques aux champions ennemis touchés et repousse tous les ennemis touchés de jusqu'à 500 unités en 0,75 sec. Si la charge est interrompue, 50% du délai de récupération est remboursé. Atomisation cuivrée utilise le lancement rapide par défaut : l'actif doit être maintenu et la relance se produit au relâchement. Le cône a un rayon initial de 700 unités. La vitesse de repoussement est de 1300."
     },
     "BurstingTeeth": {
       "source": "8e39c128fd7e3011",
@@ -710,8 +710,8 @@
       "text": "Vous gagnez une version modifiée de Main du baron, qui octroie seulement 25% de force adaptative supplémentaire et renforce grandement les sbires alliés proches."
     },
     "HandsOffTheTalent": {
-      "source": "d17399e5e487b743",
-      "text": "Les attaques de base contre des ennemis touchés à plus de 75% de votre portée d'attaque totale infligent 15% des dégâts d'attaque bonus (+ 20% de la puissance) en dégâts physiques bonus."
+      "source": "027b29b0e4fd663b",
+      "text": "Les attaques de base contre des ennemis touchés à plus de 75% de votre portée d'attaque totale infligent 22% des dégâts d'attaque bonus (+ 20% de la puissance) en dégâts physiques bonus."
     },
     "HeavyIsTheCrown": {
       "source": "f318dbeec41e1ff1",
@@ -794,8 +794,8 @@
       "text": "Lancer vos compétences coûte désormais 5% de vos PV actuels. En contrepartie, vous gagnez de la puissance selon vos PV manquants, jusqu'à 75 – 150 (selon le niveau) à 70% de PV manquants, 0% – 50% (selon les PV manquants) de vitesse de déplacement bonus et 0% – 20% (selon les PV manquants) d'omnivampirisme."
     },
     "OneHitWonder": {
-      "source": "ff1fcf8721b7c494",
-      "text": "Le délai de récupération d'une des compétences de votre champion n'est plus affecté par l'accélération de compétence. En contrepartie, cette compétence inflige désormais 7,5% de dégâts en plus par tranche de 10 pts d'accélération de compétence que vous possédez. Le délai de récupération de la compétence peut toujours être réduit par l'accélération des compétences de base et par les augments qui confèrent de l'accélération aux compétences (de façon exclusive ou spécifique), notamment : Maîtrise du A/Maîtrise du E/Maîtrise du Z, Ruée des braves, Quête de hâte, Pentakill : DOOM/HEAVY/POWER/THRASH et Tourbilol. Ces mêmes sources d'accélération ne comptent pas non plus pour l'augmentation des dégâts."
+      "source": "928b30adb74825c1",
+      "text": "Le délai de récupération d'une des compétences de votre champion n'est plus affecté par l'accélération de compétence. En contrepartie, cette compétence inflige désormais 7,5% de dégâts en plus par tranche de 10 pts d'accélération de compétence que vous possédez. Le délai de récupération de la compétence peut toujours être réduit par l'accélération des compétences de base. Les augments qui confèrent de l'accélération de compétence à cette compétence sont comptés. Cela inclut les augments qui confèrent de l'accélération à la compétence de façon exclusive ou spécifique : Maîtrise du A/Maîtrise du E/Maîtrise du Z, Ruée des braves, Quête de hâte, Pentakill : DOOM/HEAVY/POWER/THRASH et Tourbilol."
     },
     "Overextender": {
       "source": "4b83dca9b81928e3",
@@ -814,8 +814,8 @@
       "text": "Chaque fois que vous êtes à moins de 200 unités d'un champion allié, il vous tape dans le dos, ce qui vous octroie pendant 3 sec un bouclier de 50 – 150 (selon le niveau) (+ 25% de la vitesse de déplacement bonus) PV et 30% de vitesse de déplacement bonus (délai de récupération de 9 sec). Les passages suivants ne font que réinitialiser la durée des effets."
     },
     "PinCushion": {
-      "source": "9543c5a988062e01",
-      "text": "Lorsque vous subissez des dégâts de la part de champions ennemis, vous accumulez une rafale d'aiguilles en vous, stockant jusqu'à 400 – 3900 (selon le niveau) pts de dégâts subis avant réduction. Une fois le maximum de dégâts stockés atteint, vous consommez ces dégâts pour projeter les aiguilles autour de vous dans un rayon de 400, infligeant 75 – 200 (selon le niveau) (+ 125% de l'armure bonus) (+ 125% de la résistance magique bonus) pts de dégâts physiques aux ennemis touchés et les ralentissant de 30% pendant 2 sec."
+      "source": "c1793fcc94fdbc3b",
+      "text": "Lorsque vous subissez des dégâts de la part de champions ennemis, vous accumulez une rafale d'aiguilles en vous, stockant les dégâts subis jusqu'à un certain seuil. Une fois le maximum de dégâts stockés atteint, vous consommez ces dégâts pour projeter les aiguilles autour de vous dans un rayon de 400, infligeant 75 – 200 (selon le niveau) (+ 125% de l'armure bonus) (+ 125% de la résistance magique bonus) pts de dégâts physiques aux ennemis touchés et les ralentissant de 30% pendant 2 sec."
     },
     "PinballSnowball": {
       "source": "37d24830a724bf19",
@@ -914,16 +914,16 @@
       "text": "Vous gagnez 0% – 200% (selon vos PV manquants) de vitesse d'attaque bonus et 0% – 35% (selon vos PV manquants) de vol de vie."
     },
     "SurgeField": {
-      "source": "149216858c35f59a",
-      "text": "Lorsque vous lancez votre compétence ultime, vous faites apparaître sous vous une zone de surcharge d'un rayon de 300. Tant que vous êtes dans la zone, vous gagnez 50 d'accélération de compétence et 40% de vitesse de déplacement bonus, et les dégâts que vous infligez aux champions ennemis tirent sur eux des projectiles qui infligent 20% des dégâts avant réduction de l'occurrence déclenchante sous forme de dégâts magiques bonus. L'effet de projectile ne peut pas se déclencher lui-même. La zone dure indéfiniment tant que vous restez dans son rayon. Si vous quittez le rayon de la zone pour la première fois, elle se déplace à votre position actuelle. Quitter la zone une deuxième fois la fait disparaître si vous n'y revenez pas dans les 1,25 sec."
+      "source": "32d85b5f6fe569fc",
+      "text": "Remplace un sort d'invocateur par Champ de surcharge. Champ de surcharge - Actif : vous invoquez sous vous une zone de surcharge qui dure 10 sec et a un rayon de 300 unités. Tant que vous êtes dans la zone, vous gagnez 150 d'accélération de compétence et 40% de vitesse de déplacement bonus, et les dégâts que vous infligez aux champions ennemis tirent sur eux des projectiles qui infligent 30% des dégâts avant réduction de l'occurrence déclenchante sous forme de dégâts magiques bonus. L'effet de projectile ne peut pas se déclencher lui-même. Si vous quittez le rayon de la zone pour la première fois, elle se déplace à votre position actuelle."
     },
     "SwiftAndSafe": {
       "source": "e319c5316b3748ec",
       "text": "Après une ruée ou un saut instantané, vous gagnez un bouclier qui dure 2 sec et absorbe 65 – 290 (selon le niveau) (+ 65% des dégâts d'attaque) (+ 26% de la puissance) pts de dégâts (délai de récupération de 5 sec)."
     },
     "TakeemDownDownDown": {
-      "source": "3abd18a0e0e7cc25",
-      "text": "Les attaques de base à l'impact et les compétences qui touchent des champions ennemis appliquent un effet cumulé pendant 5 sec, qui se réinitialise à chaque nouvelle application et se cumule jusqu'à 5 fois, et infligent ( 5 – 30 / 2,5 – 15) (selon le niveau) (+ ( 35% / 17,5%) des dégâts d'attaque bonus) (+ ( 15% / 7,5%) de la puissance) pts de dégâts magiques bonus, plus ( 1 – 6 / 0,5 – 3) (selon le niveau) (+ ( 7% / 3,5%) des dégâts d'attaque bonus) (+ ( 3% / 1,5%) de la puissance) pts de dégâts magiques supplémentaires par effet cumulé sur la cible. Le cinquième effet cumulé sur une cible les consomme tous pour infliger des dégâts magiques supplémentaires équivalents à ( 17% / 8,5%) des PV manquants de la cible et vous soigner à hauteur de ( 67% / 33,5%) des dégâts après réduction infligés."
+      "source": "170c6fe4d757f06e",
+      "text": "Les attaques de base à l'impact et les compétences qui touchent des champions ennemis appliquent un effet cumulé pendant 5 sec, qui se réinitialise à chaque nouvelle application et se cumule jusqu'à 5 fois, et infligent ( 5 – 30 / 2,5 – 15) (selon le niveau) (+ ( 35% / 17,5%) des dégâts d'attaque bonus) (+ ( 15% / 7,5%) de la puissance) pts de dégâts magiques bonus, plus ( 1 – 6 / 0,5 – 3) (selon le niveau) (+ ( 7% / 3,5%) des dégâts d'attaque bonus) (+ ( 3% / 1,5%) de la puissance) pts de dégâts magiques supplémentaires par effet cumulé sur la cible. Le cinquième effet cumulé sur une cible les consomme tous pour infliger 75 – 275 (selon le niveau) pts de dégâts magiques supplémentaires (+ 10% des PV manquants de la cible) et vous soigner à hauteur de ( 67% / 33,5%) des dégâts après réduction infligés."
     },
     "Terraind": {
       "source": "ee367b320f272a23",
@@ -978,8 +978,8 @@
       "text": "Améliore Onde orageuse : après son délai, Rafale frappe la zone autour de la cible principale d'un éclair (rayon de 350), infligeant aux ennemis touchés des dégâts magiques équivalents à 10% (+ 2% par tranche de 100 pts de puissance) des PV max de la cible. Les champions ennemis touchés par l'explosion subissent aussi Rafale : après le même délai, un éclair frappe à son tour la zone autour d'eux et inflige les mêmes dégâts. Les explosions suivantes de ces cibles secondaires n'appliquent pas Rafale aux champions touchés. De plus, vous gagnez 500 PO. Le champ électrique de Rafale, créé lorsque la cible meurt avant la frappe de l'éclair, n'applique pas les effets de cet augment. L'amélioration de l'objet est permanente et n'est pas perdue si cet augment est retiré ou remplacé."
     },
     "Upgrade_SunderedSky": {
-      "source": "eb69ba384a7c442d",
-      "text": "Améliore Ciel éventré : Frappe de Lightshield bénéficie d'un ratio de soin augmenté à 9% de vos PV manquants et d'un délai de récupération réduit à 5 sec. De plus, vous gagnez 500 PO."
+      "source": "c0bf9604d40edb88",
+      "text": "Améliore Ciel éventré : Frappe de Lightshield bénéficie d'un ratio de soin augmenté à 15% de vos PV manquants et d'un délai de récupération réduit à 5 sec. De plus, vous gagnez 500 PO."
     },
     "Upgrade_SwordOfBlossom": {
       "source": "847bf6a225fa426d",

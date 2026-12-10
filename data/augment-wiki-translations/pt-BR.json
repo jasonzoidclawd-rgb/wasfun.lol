@@ -210,8 +210,8 @@
       "text": "Seus efeitos de Lentidão reduzem a Velocidade de Movimento dos alvos em mais 75."
     },
     "ARAM_ImTheJuggernaut": {
-      "source": "6b839c3b7550b81f",
-      "text": "Você gera um acúmulo de Colosso para cada instância de dano que causa ou sofre (exceto dano ao longo do tempo), durando 6 segundos e sendo renovado a cada novo dano causado ou sofrido. A cada 7 acúmulos de Colosso, você recebe 15 – 45 (com base no nível) de Dano de Ataque adicional ou 25 – 75 (com base no nível) de Poder de Habilidade (Adaptativo), 5 – 10 (com base no nível) de Armadura adicional e de Resistência Mágica adicional, 10% de aumento de tamanho e 8% de Tenacidade. Os acúmulos expiram um a um quando a duração termina, e a taxa de decaimento é mais rápida quanto mais acúmulos você tiver."
+      "source": "731616ca287b1fce",
+      "text": "Você gera um acúmulo de Colosso para cada instância de dano que causa ou sofre (exceto dano ao longo do tempo), durando 6 segundos, sendo renovado a cada novo dano causado ou sofrido e acumulando sem limite. A cada 8 acúmulos de Colosso, você recebe 15 – 45 (com base no nível) de Dano de Ataque adicional ou 25 – 75 (com base no nível) de Poder de Habilidade (Adaptativo), 5 – 10 (com base no nível) de Armadura adicional e de Resistência Mágica adicional, 10% de aumento de tamanho e 8% de Tenacidade. Os acúmulos expiram um a um quando a duração termina, e a taxa de decaimento é mais rápida quanto mais acúmulos você tiver."
     },
     "ARAM_Impassable": {
       "source": "41a628ad351b10b2",
@@ -570,8 +570,8 @@
       "text": "Atingir um Campeão inimigo com uma habilidade faz você arremessar nele uma colmeia que leva 1,1 segundo para chegar e que, ao chegar, explode em um raio de 425, envolvendo os Campeões inimigos atingidos num enxame de abelhas por 2 segundos (15 – 10 (com base no nível) segundos de Tempo de Recarga). Enquanto estão no enxame, os alvos sofrem「 75 – 140 (com base no nível) (+ 150% do DdA adicional) (+ 70% do PdH) de Dano Mágico 」「 18,75 – 35 (com base no nível) (+ 37,5% do DdA adicional) (+ 17,5% do PdH) de Dano Mágico a cada 0,5 segundo 」ao longo da duração, recebem efeitos ao contato com 40% de eficácia a cada 0,5 segundo (4 vezes no total) e sofrem 20% de Lentidão. O dano causado por este Aprimoramento conta como dano em área persistente, portanto pode ativar efeitos de feitiço."
     },
     "BigShot": {
-      "source": "2369a4fe157b239b",
-      "text": "Converte 75% da sua Velocidade de Ataque total em Dano de Acerto Crítico, na proporção de 0,67% de Dano de Acerto Crítico a cada 1% de Velocidade de Ataque. Além disso, você recebe 25% de Dano de Ataque adicional e 35% de Dano de Acerto Crítico."
+      "source": "afe4fefc19e6ca82",
+      "text": "Converte 75% da sua Velocidade de Ataque total em Dano de Acerto Crítico, na proporção de 0,67% de Dano de Acerto Crítico a cada 1% de Velocidade de Ataque. Além disso, você recebe 10% de Dano de Ataque adicional, 40 de Dano de Ataque adicional e 35% de Dano de Acerto Crítico."
     },
     "BiggestSnowballEver": {
       "source": "269982f335ad59d4",
@@ -590,8 +590,8 @@
       "text": "Após conjurar uma habilidade, seu próximo ataque básico é fortalecido para fazer uma abelha ricochetear do alvo principal até o Campeão inimigo mais próximo dele a até 700 unidades, causando 60% do dano do ataque que a ativou ao chegar. Além disso, você recebe missões que exigem que você faça abelhas ricochetearem em Campeões inimigos um certo número de vezes. Há três níveis de missão, e cada nível concluído recompensa você com Dano de Ataque adicional e um ricochete de abelha adicional no ataque fortalecido, que se repete a partir do novo alvo a cada ricochete, formando uma corrente de ataques de abelhas."
     },
     "BrassBlast": {
-      "source": "14a2950f3a6870a6",
-      "text": "Substitui um Feitiço de Invocador por Explosão Musical. Explosão Musical - Ativo: você invoca um trompete enorme à sua frente e começa a carregar por no mínimo 0,25 segundo e até 2,5 segundos, aumentando o alcance, o dano e a distância de repulsão de Explosão Musical ao longo dos primeiros 1,5 segundo da canalização. Enquanto carrega, você sofre 10% de Lentidão e pode reativar o feitiço. A reconjuração ocorre automaticamente se a carga atingir a duração máxima ou for interrompida. Reconjuração: após um atraso de 0,5 segundo, sopra o trompete, liberando uma explosão sonora em cone na direção-alvo que causa entre 120 – 140 (com base no nível) (+ 70% do DdA adicional) (+ 50% do PdH) e 200 – 600 (com base no nível) (+ 115% do DdA adicional) (+ 80% do PdH) de Dano Mágico aos Campeões inimigos atingidos e Empurra para trás todos os inimigos atingidos até 500 unidades ao longo de 0,75 segundo. Se a carga for interrompida, 50% do Tempo de Recarga é restituído. Explosão Musical usa conjuração rápida por padrão, o que exige manter o ativo pressionado e realiza a reconjuração ao soltar. O cone tem um raio inicial de 700 unidades. A velocidade da repulsão é 1300."
+      "source": "baf90a0115443e10",
+      "text": "Substitui um Feitiço de Invocador por Explosão Musical. Explosão Musical - Ativo: você invoca um trompete enorme à sua frente e começa a carregar por no mínimo 0,25 segundo e até 2,5 segundos, aumentando o alcance, o dano e a distância de repulsão de Explosão Musical ao longo dos primeiros 1,5 segundo da canalização. Enquanto carrega, você sofre 10% de Lentidão e pode reativar o feitiço. A reconjuração ocorre automaticamente se a carga atingir a duração máxima ou for interrompida. Reconjuração: após um atraso de 0,5 segundo, sopra o trompete, liberando uma explosão sonora em cone na direção-alvo que causa entre 90 – 160 (com base no nível) (+ 80% do DdA adicional) (+ 60% do PdH) e 200 – 700 (com base no nível) (+ 125% do DdA adicional) (+ 90% do PdH) de Dano Mágico aos Campeões inimigos atingidos e Empurra para trás todos os inimigos atingidos até 500 unidades ao longo de 0,75 segundo. Se a carga for interrompida, 50% do Tempo de Recarga é restituído. Explosão Musical usa conjuração rápida por padrão, o que exige manter o ativo pressionado e realiza a reconjuração ao soltar. O cone tem um raio inicial de 700 unidades. A velocidade da repulsão é 1300."
     },
     "BurstingTeeth": {
       "source": "8e39c128fd7e3011",
@@ -710,8 +710,8 @@
       "text": "Recebe uma Mão do Barão modificada, que concede apenas 25% de aumento de Força Adaptativa e fortalece muito as tropas aliadas próximas."
     },
     "HandsOffTheTalent": {
-      "source": "d17399e5e487b743",
-      "text": "Ataques básicos contra inimigos atingidos a mais de 75% do seu Alcance de Ataque total causam 15% do DdA adicional (+ 20% do PdH) de Dano Físico adicional."
+      "source": "027b29b0e4fd663b",
+      "text": "Ataques básicos contra inimigos atingidos a mais de 75% do seu Alcance de Ataque total causam 22% do DdA adicional (+ 20% do PdH) de Dano Físico adicional."
     },
     "HeavyIsTheCrown": {
       "source": "f318dbeec41e1ff1",
@@ -794,8 +794,8 @@
       "text": "Suas habilidades agora têm um custo de Vida de 5% da Vida atual para serem conjuradas. Em troca, você recebe Poder de Habilidade com base na sua Vida perdida, até 75 – 150 (com base no nível) com 70% de Vida perdida, 0% – 50% (com base na Vida perdida) de Velocidade de Movimento adicional e 0% – 20% (com base na Vida perdida) de Vampirismo Universal."
     },
     "OneHitWonder": {
-      "source": "ff1fcf8721b7c494",
-      "text": "O Tempo de Recarga de uma das habilidades do seu Campeão não é mais afetado por Aceleração de Habilidade. Em troca, essa habilidade agora causa 7,5% a mais de dano a cada 10 de Aceleração de Habilidade que você tiver. O Tempo de Recarga da habilidade ainda pode ser reduzido por Aceleração de Habilidade básica e por Aprimoramentos que concedem aceleração às habilidades (de forma exclusiva ou específica), incluindo: Pão com Manteiga/Pão com Queijo/Pão com Geleia, Avançar, Busca por Aceleração, Pentakill: DOOM/HEAVY/POWER/THRASH e Giro da Vitória. Essas mesmas fontes de aceleração também não contam para o aumento de dano."
+      "source": "928b30adb74825c1",
+      "text": "O Tempo de Recarga de uma das habilidades do seu Campeão não é mais afetado por Aceleração de Habilidade. Em troca, essa habilidade agora causa 7,5% a mais de dano a cada 10 de Aceleração de Habilidade que você tiver. O Tempo de Recarga da habilidade ainda pode ser reduzido por Aceleração de Habilidade básica. Aprimoramentos que concedem Aceleração de Habilidade a essa habilidade contam. Isso inclui Aprimoramentos que concedem aceleração à habilidade de forma exclusiva ou específica: Pão com Manteiga/Pão com Queijo/Pão com Geleia, Avançar, Busca por Aceleração, Pentakill: DOOM/HEAVY/POWER/THRASH e Giro da Vitória."
     },
     "Overextender": {
       "source": "4b83dca9b81928e3",
@@ -814,8 +814,8 @@
       "text": "Sempre que você estiver a até 200 unidades de um Campeão aliado, ele dá um tapinha nas suas costas, concedendo a você um Escudo de 50 – 150 (com base no nível) (+ 25% da Velocidade de Movimento adicional) e 30% de Velocidade de Movimento adicional por 3 segundos (9 segundos de Tempo de Recarga). Passagens subsequentes apenas renovam a duração dos efeitos."
     },
     "PinCushion": {
-      "source": "9543c5a988062e01",
-      "text": "Você acumula uma rajada de agulhas dentro de si ao sofrer dano de Campeões inimigos, armazenando até 400 – 3900 (com base no nível) de dano pré-mitigação sofrido. Depois de atingir o máximo de dano armazenado, você consome o dano armazenado para disparar as agulhas para fora em um raio de 400, causando 75 – 200 (com base no nível) (+ 125% da Armadura adicional) (+ 125% da Resistência Mágica adicional) de Dano Físico aos inimigos atingidos e aplicando 30% de Lentidão a eles por 2 segundos."
+      "source": "c1793fcc94fdbc3b",
+      "text": "Você acumula uma rajada de agulhas dentro de si ao sofrer dano de Campeões inimigos, armazenando o dano sofrido até um certo limite. Depois de atingir o máximo de dano armazenado, você consome o dano armazenado para disparar as agulhas para fora em um raio de 400, causando 75 – 200 (com base no nível) (+ 125% da Armadura adicional) (+ 125% da Resistência Mágica adicional) de Dano Físico aos inimigos atingidos e aplicando 30% de Lentidão a eles por 2 segundos."
     },
     "PinballSnowball": {
       "source": "37d24830a724bf19",
@@ -914,16 +914,16 @@
       "text": "Recebe 0% – 200% (com base na sua Vida perdida) de Velocidade de Ataque adicional e 0% – 35% (com base na sua Vida perdida) de Roubo de Vida."
     },
     "SurgeField": {
-      "source": "149216858c35f59a",
-      "text": "Ao conjurar sua ultimate, você cria abaixo de si uma zona de impulso com raio de 300. Enquanto estiver dentro da zona, você recebe 50 de Aceleração de Habilidade e 40% de Velocidade de Movimento adicional, e o dano que você causa a Campeões inimigos dispara projéteis contra eles que causam 20% da instância de dano que os ativou (pré-mitigação) como Dano Mágico adicional. O efeito dos projéteis não pode ser ativado por si mesmo. A zona dura indefinidamente enquanto você permanecer dentro do raio dela. Se você sair do raio da zona pela primeira vez, ela se move para a sua posição atual. Sair da zona pela segunda vez faz com que ela desapareça se você não voltar à área em até 1,25 segundo."
+      "source": "32d85b5f6fe569fc",
+      "text": "Substitui um Feitiço de Invocador por Campo de Impulso. Campo de Impulso - Ativo: invoca abaixo de você uma zona de impulso que dura 10 segundos e tem raio de 300 unidades. Enquanto estiver dentro da zona, você recebe 150 de Aceleração de Habilidade e 40% de Velocidade de Movimento adicional, e o dano que você causa a Campeões inimigos dispara projéteis contra eles que causam 30% da instância de dano que os ativou (pré-mitigação) como Dano Mágico adicional. O efeito dos projéteis não pode ser ativado por si mesmo. Se você sair do raio da zona pela primeira vez, ela se move para a sua posição atual."
     },
     "SwiftAndSafe": {
       "source": "e319c5316b3748ec",
       "text": "Após avançar ou se teleportar, recebe um Escudo que dura 2 segundos e absorve 65 – 290 (com base no nível) (+ 65% do DdA) (+ 26% do PdH) de dano (5 segundos de Tempo de Recarga)."
     },
     "TakeemDownDownDown": {
-      "source": "3abd18a0e0e7cc25",
-      "text": "Ataques básicos, ao contato, e acertos de habilidades contra Campeões inimigos aplicam um acúmulo por 5 segundos, renovado a cada nova aplicação e acumulando até 5 vezes, e causam ( 5 – 30 / 2,5 – 15) (com base no nível) (+ ( 35% / 17,5%) do DdA adicional) (+ ( 15% / 7,5%) do PdH) de Dano Mágico adicional, mais ( 1 – 6 / 0,5 – 3) (com base no nível) (+ ( 7% / 3,5%) do DdA adicional) (+ ( 3% / 1,5%) do PdH) de Dano Mágico extra por acúmulo no alvo. O quinto acúmulo contra um alvo consome todos eles para causar Dano Mágico extra equivalente a ( 17% / 8,5%) da Vida perdida do alvo e curar você em ( 67% / 33,5%) do dano pós-mitigação causado."
+      "source": "170c6fe4d757f06e",
+      "text": "Ataques básicos, ao contato, e acertos de habilidades contra Campeões inimigos aplicam um acúmulo por 5 segundos, renovado a cada nova aplicação e acumulando até 5 vezes, e causam ( 5 – 30 / 2,5 – 15) (com base no nível) (+ ( 35% / 17,5%) do DdA adicional) (+ ( 15% / 7,5%) do PdH) de Dano Mágico adicional, mais ( 1 – 6 / 0,5 – 3) (com base no nível) (+ ( 7% / 3,5%) do DdA adicional) (+ ( 3% / 1,5%) do PdH) de Dano Mágico extra por acúmulo no alvo. O quinto acúmulo contra um alvo consome todos eles para causar 75 – 275 (com base no nível) de Dano Mágico extra (+ 10% da Vida perdida do alvo) e curar você em ( 67% / 33,5%) do dano pós-mitigação causado."
     },
     "Terraind": {
       "source": "ee367b320f272a23",
@@ -978,8 +978,8 @@
       "text": "Aprimora o Ápice da Tempestade, fortalecendo Dilúvio para atingir a área ao redor do alvo principal com um relâmpago (raio de 350) após o atraso, causando Dano Mágico equivalente a 10% (+ 2% a cada 100 de PdH) da Vida máxima do alvo aos inimigos atingidos. Campeões inimigos atingidos pela explosão também recebem Dilúvio, fazendo com que um relâmpago atinja a área ao redor deles após o mesmo atraso, causando o mesmo dano. As explosões seguintes desses alvos secundários não aplicam Dilúvio aos Campeões atingidos. Além disso, recebe 500 de ouro. O campo elétrico de Dilúvio gerado quando o alvo morre antes da queda do relâmpago não aplica os efeitos deste Aprimoramento. O aprimoramento do item é permanente e não é perdido se este Aprimoramento for removido ou substituído."
     },
     "Upgrade_SunderedSky": {
-      "source": "eb69ba384a7c442d",
-      "text": "Aprimora o Céu Dividido, fortalecendo Golpe Escudo de Luz com uma proporção de cura aumentada para 9% da sua Vida perdida e um Tempo de Recarga reduzido para 5 segundos. Além disso, recebe 500 de ouro."
+      "source": "c0bf9604d40edb88",
+      "text": "Aprimora o Céu Dividido, fortalecendo Golpe Escudo de Luz com uma proporção de cura aumentada para 15% da sua Vida perdida e um Tempo de Recarga reduzido para 5 segundos. Além disso, recebe 500 de ouro."
     },
     "Upgrade_SwordOfBlossom": {
       "source": "847bf6a225fa426d",

@@ -210,8 +210,8 @@
       "text": "Twoje efekty spowalniające zmniejszają prędkość ruchu celów o dodatkowe 75 jedn."
     },
     "ARAM_ImTheJuggernaut": {
-      "source": "6b839c3b7550b81f",
-      "text": "Za każde zadanie lub otrzymanie obrażeń (z wyjątkiem obrażeń rozłożonych w czasie) zyskujesz ładunek Kolosa na 6 sek.; ładunki odnawiają się przy kolejnych zadanych lub otrzymanych obrażeniach. Za każde 7 ładunków Kolosa zyskujesz 15 – 45 (zależnie od poziomu) pkt. dodatkowych obrażeń od ataku lub 25 – 75 (zależnie od poziomu) pkt. mocy umiejętności (adaptacyjnie), 5 – 10 (zależnie od poziomu) pkt. dodatkowego pancerza i dodatkowej odporności na magię, rozmiar zwiększony o 10% i 8% nieustępliwości. Po zakończeniu czasu trwania ładunki wygasają jeden po drugim, a tempo ich zanikania jest tym szybsze, im więcej ładunków masz."
+      "source": "731616ca287b1fce",
+      "text": "Za każde zadanie lub otrzymanie obrażeń (z wyjątkiem obrażeń rozłożonych w czasie) zyskujesz ładunek Kolosa na 6 sek.; ładunki odnawiają się przy kolejnych zadanych lub otrzymanych obrażeniach i kumulują się bez limitu. Za każde 8 ładunków Kolosa zyskujesz 15 – 45 (zależnie od poziomu) pkt. dodatkowych obrażeń od ataku lub 25 – 75 (zależnie od poziomu) pkt. mocy umiejętności (adaptacyjnie), 5 – 10 (zależnie od poziomu) pkt. dodatkowego pancerza i dodatkowej odporności na magię, rozmiar zwiększony o 10% i 8% nieustępliwości. Po zakończeniu czasu trwania ładunki wygasają jeden po drugim, a tempo ich zanikania jest tym szybsze, im więcej ładunków masz."
     },
     "ARAM_Impassable": {
       "source": "41a628ad351b10b2",
@@ -570,8 +570,8 @@
       "text": "Trafienie wrogiego bohatera umiejętnością sprawia, że rzucasz w niego ulem, który leci 1,1 sek. i po dotarciu wybucha w promieniu 425 jedn., a pszczoły oblegają trafionych wrogich bohaterów przez 2 sek. (15 – 10 (zależnie od poziomu) sek. czasu odnowienia). Oblegane cele otrzymują「 75 – 140 (zależnie od poziomu) (+ 150% dodatkowych obrażeń od ataku) (+ 70% mocy umiejętności) pkt. obrażeń magicznych 」「 18,75 – 35 (zależnie od poziomu) (+ 37,5% dodatkowych obrażeń od ataku) (+ 17,5% mocy umiejętności) pkt. obrażeń magicznych co 0,5 sek. 」w czasie trwania, co 0,5 sek. zostają na nie nałożone efekty przy trafieniu z 40% skutecznością (łącznie 4 razy) i zostają spowolnione o 20%. Obrażenia zadawane przez to ulepszenie liczą się jako trwałe obrażenia obszarowe, więc mogą aktywować efekty czarów."
     },
     "BigShot": {
-      "source": "2369a4fe157b239b",
-      "text": "Zamienia 75% twojej całkowitej prędkości ataku na obrażenia trafienia krytycznego w stosunku 0,67% obrażeń trafienia krytycznego za każdy 1% prędkości ataku. Dodatkowo zyskujesz 25% dodatkowych obrażeń od ataku i 35% obrażeń trafienia krytycznego."
+      "source": "afe4fefc19e6ca82",
+      "text": "Zamienia 75% twojej całkowitej prędkości ataku na obrażenia trafienia krytycznego w stosunku 0,67% obrażeń trafienia krytycznego za każdy 1% prędkości ataku. Dodatkowo zyskujesz 10% dodatkowych obrażeń od ataku, 40 pkt. dodatkowych obrażeń od ataku i 35% obrażeń trafienia krytycznego."
     },
     "BiggestSnowballEver": {
       "source": "269982f335ad59d4",
@@ -590,8 +590,8 @@
       "text": "Po użyciu umiejętności twój następny atak podstawowy zostaje wzmocniony i odbija pszczołę od głównego celu do najbliższego wrogiego bohatera w promieniu 700 jedn. od niego, która po dotarciu zadaje 60% obrażeń ataku, który ją wywołał. Dodatkowo otrzymujesz zadania wymagające określonej liczby odbić pszczół we wrogich bohaterów. Istnieją trzy poziomy zadania, a każdy ukończony poziom nagradza cię dodatkowymi obrażeniami od ataku i dodatkowym odbiciem pszczoły przy wzmocnionym ataku, które przy każdym odbiciu powtarza się od nowego celu, tworząc łańcuch pszczelich ataków."
     },
     "BrassBlast": {
-      "source": "14a2950f3a6870a6",
-      "text": "Zastępuje czar przywoływacza Mosiężnym Wybuchem. Mosiężny Wybuch – Użycie: Przywołujesz przed sobą wielką trąbę i zaczynasz ładować przez co najmniej 0,25 sek. i maksymalnie 2,5 sek., zwiększając zasięg, obrażenia i dystans odrzucenia Mosiężnego Wybuchu przez pierwsze 1,5 sek. ładowania. Podczas ładowania jesteś spowolniony o 10% i możesz ponownie aktywować czar. Ponowne użycie następuje automatycznie, jeśli ładowanie osiągnie maksymalny czas lub zostanie przerwane. Ponowne użycie: Po 0,5 sek. opóźnienia dmiesz w trąbę, uwalniając falę dźwięku w stożku we wskazanym kierunku, która zadaje trafionym wrogim bohaterom od 120 – 140 (zależnie od poziomu) (+ 70% dodatkowych obrażeń od ataku) (+ 50% mocy umiejętności) do 200 – 600 (zależnie od poziomu) (+ 115% dodatkowych obrażeń od ataku) (+ 80% mocy umiejętności) pkt. obrażeń magicznych i odrzuca wszystkich trafionych wrogów na odległość do 500 jedn. w ciągu 0,75 sek. Jeśli ładowanie zostanie przerwane, zwracane jest 50% czasu odnowienia. Mosiężny Wybuch domyślnie korzysta z szybkiego użycia, co wymaga przytrzymania przycisku aktywacji, a ponowne użycie następuje po jego zwolnieniu. Stożek ma początkowy promień 700 jedn. Prędkość odrzucenia wynosi 1300."
+      "source": "baf90a0115443e10",
+      "text": "Zastępuje czar przywoływacza Mosiężnym Wybuchem. Mosiężny Wybuch – Użycie: Przywołujesz przed sobą wielką trąbę i zaczynasz ładować przez co najmniej 0,25 sek. i maksymalnie 2,5 sek., zwiększając zasięg, obrażenia i dystans odrzucenia Mosiężnego Wybuchu przez pierwsze 1,5 sek. ładowania. Podczas ładowania jesteś spowolniony o 10% i możesz ponownie aktywować czar. Ponowne użycie następuje automatycznie, jeśli ładowanie osiągnie maksymalny czas lub zostanie przerwane. Ponowne użycie: Po 0,5 sek. opóźnienia dmiesz w trąbę, uwalniając falę dźwięku w stożku we wskazanym kierunku, która zadaje trafionym wrogim bohaterom od 90 – 160 (zależnie od poziomu) (+ 80% dodatkowych obrażeń od ataku) (+ 60% mocy umiejętności) do 200 – 700 (zależnie od poziomu) (+ 125% dodatkowych obrażeń od ataku) (+ 90% mocy umiejętności) pkt. obrażeń magicznych i odrzuca wszystkich trafionych wrogów na odległość do 500 jedn. w ciągu 0,75 sek. Jeśli ładowanie zostanie przerwane, zwracane jest 50% czasu odnowienia. Mosiężny Wybuch domyślnie korzysta z szybkiego użycia, co wymaga przytrzymania przycisku aktywacji, a ponowne użycie następuje po jego zwolnieniu. Stożek ma początkowy promień 700 jedn. Prędkość odrzucenia wynosi 1300."
     },
     "BurstingTeeth": {
       "source": "8e39c128fd7e3011",
@@ -710,8 +710,8 @@
       "text": "Zyskujesz zmodyfikowanego Namiestnika Barona, który zapewnia tylko 25% zwiększonej siły adaptacyjnej i znacznie wzmacnia pobliskie sojusznicze stwory."
     },
     "HandsOffTheTalent": {
-      "source": "d17399e5e487b743",
-      "text": "Ataki podstawowe przeciwko wrogom trafionym z odległości większej niż 75% twojego całkowitego zasięgu ataku zadają dodatkowe obrażenia fizyczne równe 15% dodatkowych obrażeń od ataku (+ 20% mocy umiejętności)."
+      "source": "027b29b0e4fd663b",
+      "text": "Ataki podstawowe przeciwko wrogom trafionym z odległości większej niż 75% twojego całkowitego zasięgu ataku zadają dodatkowe obrażenia fizyczne równe 22% dodatkowych obrażeń od ataku (+ 20% mocy umiejętności)."
     },
     "HeavyIsTheCrown": {
       "source": "f318dbeec41e1ff1",
@@ -794,8 +794,8 @@
       "text": "Użycie twoich umiejętności kosztuje teraz zdrowie równe 5% obecnego zdrowia. W zamian zyskujesz moc umiejętności zależną od brakującego zdrowia, maksymalnie 75 – 150 (zależnie od poziomu) pkt. przy 70% brakującego zdrowia, 0% – 50% (zależnie od brakującego zdrowia) dodatkowej prędkości ruchu i 0% – 20% (zależnie od brakującego zdrowia) wszechwampiryzmu."
     },
     "OneHitWonder": {
-      "source": "ff1fcf8721b7c494",
-      "text": "Na czas odnowienia jednej z umiejętności twojego bohatera nie wpływa już przyspieszenie umiejętności. W zamian ta umiejętność zadaje teraz o 7,5% więcej obrażeń za każde 10 pkt. przyspieszenia umiejętności, które posiadasz. Czas odnowienia tej umiejętności wciąż mogą skracać przyspieszenie podstawowych umiejętności oraz ulepszenia zapewniające przyspieszenie umiejętnościom (na wyłączność lub dla konkretnych umiejętności), w tym: Bułka z Masłem/Bułka z Serem/Bułka z Dżemem, Skoczność, Pogoń za Przyspieszeniem, Pentakill: DOOM/HEAVY/POWER/THRASH i Młyniec. Te same źródła przyspieszenia nie liczą się też do zwiększenia obrażeń."
+      "source": "928b30adb74825c1",
+      "text": "Na czas odnowienia jednej z umiejętności twojego bohatera nie wpływa już przyspieszenie umiejętności. W zamian ta umiejętność zadaje teraz o 7,5% więcej obrażeń za każde 10 pkt. przyspieszenia umiejętności, które posiadasz. Czas odnowienia tej umiejętności wciąż może skracać przyspieszenie podstawowych umiejętności. Ulepszenia zapewniające tej umiejętności przyspieszenie umiejętności są wliczane. Obejmuje to ulepszenia zapewniające umiejętności przyspieszenie na wyłączność lub dla konkretnych umiejętności: Bułka z Masłem/Bułka z Serem/Bułka z Dżemem, Skoczność, Pogoń za Przyspieszeniem, Pentakill: DOOM/HEAVY/POWER/THRASH i Młyniec."
     },
     "Overextender": {
       "source": "4b83dca9b81928e3",
@@ -814,8 +814,8 @@
       "text": "Gdy znajdziesz się w promieniu 200 jedn. od sojuszniczego bohatera, poklepuje cię on po plecach, zapewniając ci tarczę o wytrzymałości 50 – 150 (zależnie od poziomu) (+ 25% dodatkowej prędkości ruchu) pkt. i 30% dodatkowej prędkości ruchu na 3 sek. (9 sek. czasu odnowienia). Kolejne mijanie jedynie odnawia czas trwania efektów."
     },
     "PinCushion": {
-      "source": "9543c5a988062e01",
-      "text": "Gdy otrzymujesz obrażenia od wrogich bohaterów, gromadzisz w sobie igły, przechowując do 400 – 3900 (zależnie od poziomu) pkt. otrzymanych obrażeń przed redukcją. Po osiągnięciu maksymalnej ilości przechowanych obrażeń zużywasz je, wystrzeliwując igły na zewnątrz w promieniu 400 jedn., co zadaje trafionym wrogom 75 – 200 (zależnie od poziomu) (+ 125% dodatkowego pancerza) (+ 125% dodatkowej odporności na magię) pkt. obrażeń fizycznych i spowalnia ich o 30% na 2 sek."
+      "source": "c1793fcc94fdbc3b",
+      "text": "Gdy otrzymujesz obrażenia od wrogich bohaterów, gromadzisz w sobie igły, przechowując otrzymane obrażenia do określonego limitu. Po osiągnięciu maksymalnej ilości przechowanych obrażeń zużywasz je, wystrzeliwując igły na zewnątrz w promieniu 400 jedn., co zadaje trafionym wrogom 75 – 200 (zależnie od poziomu) (+ 125% dodatkowego pancerza) (+ 125% dodatkowej odporności na magię) pkt. obrażeń fizycznych i spowalnia ich o 30% na 2 sek."
     },
     "PinballSnowball": {
       "source": "37d24830a724bf19",
@@ -914,16 +914,16 @@
       "text": "Zyskujesz 0% – 200% (zależnie od twojego brakującego zdrowia) dodatkowej prędkości ataku i 0% – 35% (zależnie od twojego brakującego zdrowia) kradzieży życia."
     },
     "SurgeField": {
-      "source": "149216858c35f59a",
-      "text": "Po użyciu superumiejętności tworzysz pod sobą strefę przypływu o promieniu 300 jedn. Gdy przebywasz w strefie, zyskujesz 50 jedn. przyspieszenia umiejętności i 40% dodatkowej prędkości ruchu, a obrażenia zadawane przez ciebie wrogim bohaterom wystrzeliwują w nich pociski zadające dodatkowe obrażenia magiczne równe 20% obrażeń (przed redukcją), które je wywołały. Efekt pocisków nie może aktywować się sam od siebie. Strefa utrzymuje się bezterminowo, dopóki pozostajesz w jej promieniu. Jeśli po raz pierwszy opuścisz jej promień, przesuwa się ona do twojego obecnego położenia. Jeśli opuścisz strefę po raz drugi, zniknie, chyba że wrócisz na jej obszar w ciągu 1,25 sek."
+      "source": "32d85b5f6fe569fc",
+      "text": "Zastępuje czar przywoływacza Polem Przypływu. Pole Przypływu – Użycie: Przywołujesz pod sobą strefę przypływu, która trwa 10 sek. i ma promień 300 jedn. Gdy przebywasz w strefie, zyskujesz 150 jedn. przyspieszenia umiejętności i 40% dodatkowej prędkości ruchu, a obrażenia zadawane przez ciebie wrogim bohaterom wystrzeliwują w nich pociski zadające dodatkowe obrażenia magiczne równe 30% obrażeń (przed redukcją), które je wywołały. Efekt pocisków nie może aktywować się sam od siebie. Jeśli po raz pierwszy opuścisz jej promień, przesuwa się ona do twojego obecnego położenia."
     },
     "SwiftAndSafe": {
       "source": "e319c5316b3748ec",
       "text": "Po wykonaniu doskoku lub mignięcia zyskujesz trwającą 2 sek. tarczę, która pochłania 65 – 290 (zależnie od poziomu) (+ 65% obrażeń od ataku) (+ 26% mocy umiejętności) pkt. obrażeń (5 sek. czasu odnowienia)."
     },
     "TakeemDownDownDown": {
-      "source": "3abd18a0e0e7cc25",
-      "text": "Ataki podstawowe przy trafieniu i trafienia umiejętnościami wrogich bohaterów nakładają ładunek na 5 sek., który odnawia się przy kolejnych nałożeniach i kumuluje się do 5 razy, oraz zadają ( 5 – 30 / 2,5 – 15) (zależnie od poziomu) (+ ( 35% / 17,5%) dodatkowych obrażeń od ataku) (+ ( 15% / 7,5%) mocy umiejętności) pkt. dodatkowych obrażeń magicznych plus ( 1 – 6 / 0,5 – 3) (zależnie od poziomu) (+ ( 7% / 3,5%) dodatkowych obrażeń od ataku) (+ ( 3% / 1,5%) mocy umiejętności) pkt. dodatkowych obrażeń magicznych za każdy ładunek na celu. Piąty ładunek na celu zużywa je wszystkie, zadając dodatkowe obrażenia magiczne równe ( 17% / 8,5%) brakującego zdrowia celu i lecząc cię o ( 67% / 33,5%) zadanych obrażeń po redukcji."
+      "source": "170c6fe4d757f06e",
+      "text": "Ataki podstawowe przy trafieniu i trafienia umiejętnościami wrogich bohaterów nakładają ładunek na 5 sek., który odnawia się przy kolejnych nałożeniach i kumuluje się do 5 razy, oraz zadają ( 5 – 30 / 2,5 – 15) (zależnie od poziomu) (+ ( 35% / 17,5%) dodatkowych obrażeń od ataku) (+ ( 15% / 7,5%) mocy umiejętności) pkt. dodatkowych obrażeń magicznych plus ( 1 – 6 / 0,5 – 3) (zależnie od poziomu) (+ ( 7% / 3,5%) dodatkowych obrażeń od ataku) (+ ( 3% / 1,5%) mocy umiejętności) pkt. dodatkowych obrażeń magicznych za każdy ładunek na celu. Piąty ładunek na celu zużywa je wszystkie, zadając 75 – 275 (zależnie od poziomu) pkt. dodatkowych obrażeń magicznych (+ 10% brakującego zdrowia celu) i lecząc cię o ( 67% / 33,5%) zadanych obrażeń po redukcji."
     },
     "Terraind": {
       "source": "ee367b320f272a23",
@@ -978,8 +978,8 @@
       "text": "Ulepsza Przepływ Burzy, wzmacniając Nawałnicę tak, że po opóźnieniu uderza piorunem w obszar wokół głównego celu (promień 350 jedn.), zadając trafionym wrogom obrażenia magiczne równe 10% (+ 2% za każde 100 pkt. mocy umiejętności) maksymalnego zdrowia celu. Wrodzy bohaterowie trafieni wybuchem również zostają objęci Nawałnicą, przez co po tym samym opóźnieniu piorun uderza także w obszar wokół nich, zadając te same obrażenia. Kolejne wybuchy tych celów pobocznych nie nakładają Nawałnicy na trafionych bohaterów. Dodatkowo zyskujesz 500 szt. złota. Pole elektryczne Nawałnicy powstające, gdy cel zginie przed uderzeniem pioruna, nie nakłada efektów tego ulepszenia. Ulepszenie przedmiotu jest trwałe i nie przepada, jeśli to ulepszenie zostanie usunięte lub zastąpione."
     },
     "Upgrade_SunderedSky": {
-      "source": "eb69ba384a7c442d",
-      "text": "Ulepsza Rozdarte Niebo, wzmacniając Uderzenie Świetlistej Tarczy zwiększonym współczynnikiem leczenia wynoszącym 9% twojego brakującego zdrowia i czasem odnowienia skróconym do 5 sek. Dodatkowo zyskujesz 500 szt. złota."
+      "source": "c0bf9604d40edb88",
+      "text": "Ulepsza Rozdarte Niebo, wzmacniając Uderzenie Świetlistej Tarczy zwiększonym współczynnikiem leczenia wynoszącym 15% twojego brakującego zdrowia i czasem odnowienia skróconym do 5 sek. Dodatkowo zyskujesz 500 szt. złota."
     },
     "Upgrade_SwordOfBlossom": {
       "source": "847bf6a225fa426d",
