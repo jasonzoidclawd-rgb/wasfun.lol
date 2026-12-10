@@ -2,8 +2,8 @@
   "schema_version": 1,
   "branch": "pbe",
   "lane": "preview",
-  "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-  "observed_at": "2026-12-10T10:32:58.328092Z",
+  "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+  "observed_at": "2026-12-10T21:44:06.649556Z",
   "status": "fresh",
   "events": [
     {
@@ -2531,6 +2531,41 @@
     },
     {
       "after": {
+        "tooltip": "Using {{SpellName}} restores additional <healing>@f1@ Health</healing><br><br>Total Healing Done: @f2@<br><rules>Heal amount equal to @HealAmount@, scale up to @BonusPercentMax*100@% more for longer cooldown abilities.</rules>"
+      },
+      "before": {
+        "tooltip": "Using {{SpellName}} restores <healing>@f1@ Health</healing><br><br>Total Healing Done: @f2@<br><rules>Heal amount equal to @HealAmount@, scale up to @BonusPercentMax*100@% more for longer cooldown abilities.</rules>"
+      },
+      "branch": "pbe",
+      "canonical_id": "ARAM_RabbleRousing",
+      "change_kind": "text",
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+        "target_branch": "pbe",
+        "target_version": "17.1.8470040+branch.main.content.beta"
+      },
+      "detected_at": "2026-12-10T21:44:06.649556Z",
+      "entity_type": "augment",
+      "fields_changed": [
+        "tooltip"
+      ],
+      "is_hotfix": false,
+      "landed": false,
+      "lane": "preview",
+      "names": {
+        "en": "Rejuvenation"
+      },
+      "slug": "rabble-rousing",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "lifecycle": "upcoming",
+      "first_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "observed_cycles": 1,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
+    },
+    {
+      "after": {
         "name": "Recoil",
         "rarity": "gold",
         "tooltip": ""
@@ -2765,9 +2800,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "augment",
       "fields_changed": [
         "values.Augment_AloneTime_ScatterBomb.CDRefundPerc",
@@ -2780,12 +2815,12 @@
         "en": "Snowblast"
       },
       "slug": "snowbomb",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -3413,9 +3448,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "augment",
       "fields_changed": [
         "tooltip"
@@ -3427,12 +3462,12 @@
         "en": "Stay Resolute"
       },
       "slug": "titans-pulse",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -3630,9 +3665,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "augment",
       "fields_changed": [
         "tooltip"
@@ -3656,12 +3691,12 @@
         "zh-TW": "升級雷霆風暴"
       },
       "slug": "upgrade_-stormsurge",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -3773,9 +3808,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.attackDamagePerLevel",
@@ -3788,12 +3823,12 @@
         "en": "Aatrox"
       },
       "slug": "aatrox",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -3982,9 +4017,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.attackDamagePerLevel",
@@ -3997,12 +4032,12 @@
         "en": "Cho'Gath"
       },
       "slug": "chogath",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -4140,9 +4175,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.attackDamagePerLevel",
@@ -4155,12 +4190,12 @@
         "en": "Dr. Mundo"
       },
       "slug": "drmundo",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -4300,9 +4335,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.armorPerLevel"
@@ -4314,12 +4349,12 @@
         "en": "Fiora"
       },
       "slug": "fiora",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -4335,9 +4370,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.armorPerLevel"
@@ -4349,12 +4384,12 @@
         "en": "Gangplank"
       },
       "slug": "gangplank",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -4370,9 +4405,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.armorPerLevel"
@@ -4384,12 +4419,12 @@
         "en": "Gwen"
       },
       "slug": "gwen",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -4405,9 +4440,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.armorPerLevel"
@@ -4419,12 +4454,12 @@
         "en": "Irelia"
       },
       "slug": "irelia",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -4440,9 +4475,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.armorPerLevel"
@@ -4454,12 +4489,12 @@
         "en": "Jax"
       },
       "slug": "jax",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -5422,9 +5457,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.attackDamagePerLevel",
@@ -5437,12 +5472,12 @@
         "en": "Nasus"
       },
       "slug": "nasus",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -5743,9 +5778,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.armorPerLevel"
@@ -5757,12 +5792,12 @@
         "en": "Riven"
       },
       "slug": "riven",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -6199,9 +6234,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.attackDamagePerLevel",
@@ -6214,12 +6249,12 @@
         "en": "Sett"
       },
       "slug": "sett",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -6636,9 +6671,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.attackDamagePerLevel",
@@ -6651,12 +6686,12 @@
         "en": "Trundle"
       },
       "slug": "trundle",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -6672,9 +6707,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.armorPerLevel"
@@ -6686,12 +6721,12 @@
         "en": "Tryndamere"
       },
       "slug": "tryndamere",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -7284,9 +7319,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.armorPerLevel"
@@ -7298,12 +7333,12 @@
         "en": "Yasuo"
       },
       "slug": "yasuo",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -7319,9 +7354,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.armorPerLevel"
@@ -7333,12 +7368,12 @@
         "en": "Yone"
       },
       "slug": "yone",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -7356,9 +7391,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.attackDamagePerLevel",
@@ -7371,12 +7406,12 @@
         "en": "Yorick"
       },
       "slug": "yorick",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -7528,9 +7563,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.attackDamagePerLevel",
@@ -7543,12 +7578,12 @@
         "en": "Zaahen"
       },
       "slug": "zaahen",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -7657,9 +7692,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -7669,12 +7704,12 @@
         "en": "Avarice Blade"
       },
       "slug": "avarice-blade",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -7783,9 +7818,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [
         "categories",
@@ -7799,12 +7834,12 @@
         "en": "Blade of The Ruined King"
       },
       "slug": "blade-of-the-ruined-king",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -7820,9 +7855,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -7834,12 +7869,12 @@
         "en": "Bot Lane Quest Reward"
       },
       "slug": "bot-lane-quest-reward",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -7855,9 +7890,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -7869,12 +7904,12 @@
         "en": "Bounty of Worlds"
       },
       "slug": "bounty-of-worlds",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -8067,9 +8102,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -8081,12 +8116,12 @@
         "en": "Doran's Shield"
       },
       "slug": "doran-s-shield",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -8102,9 +8137,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -8116,12 +8151,12 @@
         "en": "Elixir of Sorcery"
       },
       "slug": "elixir-of-sorcery",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -8137,9 +8172,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -8151,12 +8186,12 @@
         "en": "Farsight Alteration"
       },
       "slug": "farsight-alteration",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -8178,9 +8213,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -8190,12 +8225,12 @@
         "en": "Fatetaker"
       },
       "slug": "fatetaker",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -8281,9 +8316,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -8295,12 +8330,12 @@
         "en": "Gluttonous Greaves"
       },
       "slug": "gluttonous-greaves",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -8316,9 +8351,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -8330,12 +8365,12 @@
         "en": "Gluttonous Greaves"
       },
       "slug": "gluttonous-greaves",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -8357,9 +8392,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -8369,12 +8404,12 @@
         "en": "Gravescourge"
       },
       "slug": "gravescourge",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {},
@@ -8796,9 +8831,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -8808,12 +8843,12 @@
         "en": "Heart Of Gold"
       },
       "slug": "heart-of-gold",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -8834,9 +8869,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -8846,12 +8881,12 @@
         "en": "Hextech Revolver"
       },
       "slug": "hextech-revolver",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -8938,9 +8973,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -8952,12 +8987,12 @@
         "en": "Horizon Focus"
       },
       "slug": "horizon-focus",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -9148,9 +9183,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -9162,12 +9197,12 @@
         "en": "Immortal Path"
       },
       "slug": "immortal-path",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "landed",
       "first_seen_cycle": "pbe-cycle-16.14.7942794+branch.releases-16-14.content.release",
-      "observed_cycles": 4,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z",
+      "observed_cycles": 5,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z",
       "landed_at": "2026-09-10T08:39:45.762098Z"
     },
     {
@@ -9184,9 +9219,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -9198,12 +9233,12 @@
         "en": "Jungle Quest"
       },
       "slug": "jungle-quest",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -9219,9 +9254,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -9233,12 +9268,12 @@
         "en": "Jungle Quest Reward"
       },
       "slug": "jungle-quest-reward",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -9258,9 +9293,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -9270,12 +9305,12 @@
         "en": "Kage's Lucky Pick"
       },
       "slug": "kage-s-lucky-pick",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -9333,9 +9368,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -9345,12 +9380,12 @@
         "en": "Lifebloom Crown"
       },
       "slug": "lifebloom-crown",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -9371,9 +9406,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -9383,12 +9418,12 @@
         "en": "Looted Oracle's Extract"
       },
       "slug": "looted-oracle-s-extract",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -9408,9 +9443,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -9420,12 +9455,12 @@
         "en": "Mana Potion"
       },
       "slug": "mana-potion",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -9459,9 +9494,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [
         "categories",
@@ -9475,12 +9510,12 @@
         "en": "Mikael's Blessing"
       },
       "slug": "mikael-s-blessing",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -9512,9 +9547,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [
         "categories",
@@ -9527,12 +9562,12 @@
         "en": "Mikael's Blessing"
       },
       "slug": "mikael-s-blessing",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -9548,9 +9583,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -9562,12 +9597,12 @@
         "en": "Mikael's Blessing"
       },
       "slug": "mikael-s-blessing",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -9870,9 +9905,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -9882,12 +9917,12 @@
         "en": "Peering Farsight Ward"
       },
       "slug": "peering-farsight-ward",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -9979,9 +10014,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -9991,12 +10026,12 @@
         "en": "Philosopher's Stone"
       },
       "slug": "philosopher-s-stone",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -10017,9 +10052,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -10029,12 +10064,12 @@
         "en": "Pilfered Elixir of Force"
       },
       "slug": "pilfered-elixir-of-force",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -10054,9 +10089,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -10066,12 +10101,12 @@
         "en": "Pilfered Health Potion"
       },
       "slug": "pilfered-health-potion",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -10089,9 +10124,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [
         "cost",
@@ -10104,12 +10139,12 @@
         "en": "Pilfered Stealth Ward"
       },
       "slug": "pilfered-stealth-ward",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -10256,10 +10291,10 @@
       },
       "slug": "redemption",
       "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "last_seen_at": "2026-12-09T13:31:25.154268Z"
     },
     {
@@ -10300,10 +10335,10 @@
       },
       "slug": "redemption",
       "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "last_seen_at": "2026-12-09T13:31:25.154268Z"
     },
     {
@@ -10347,10 +10382,10 @@
       },
       "slug": "redemption",
       "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "lifecycle": "upcoming",
+      "lifecycle": "aged_out",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "last_seen_at": "2026-12-09T13:31:25.154268Z"
     },
     {
@@ -10367,9 +10402,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -10381,12 +10416,12 @@
         "en": "Redemption"
       },
       "slug": "redemption",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "observed_cycles": 1,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 2,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -10415,9 +10450,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [
         "categories",
@@ -10431,12 +10466,12 @@
         "en": "Riftmaker"
       },
       "slug": "riftmaker",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -10452,9 +10487,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -10466,12 +10501,12 @@
         "en": "Rod of Ages"
       },
       "slug": "rod-of-ages",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -10487,9 +10522,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -10501,12 +10536,12 @@
         "en": "Rod of Ages"
       },
       "slug": "rod-of-ages",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -10557,9 +10592,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -10571,12 +10606,12 @@
         "en": "Serpent's Fang"
       },
       "slug": "serpent-s-fang",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -10595,9 +10630,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -10607,12 +10642,12 @@
         "en": "Sly Sack of Gold"
       },
       "slug": "sly-sack-of-gold",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -10663,9 +10698,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -10677,12 +10712,12 @@
         "en": "Stealth Ward"
       },
       "slug": "stealth-ward",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -10700,9 +10735,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [
         "cost",
@@ -10715,12 +10750,12 @@
         "en": "Terminus"
       },
       "slug": "terminus",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -10736,9 +10771,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -10750,12 +10785,12 @@
         "en": "Terminus"
       },
       "slug": "terminus",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -10882,9 +10917,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -10894,12 +10929,12 @@
         "en": "Travel Size Elixir of Iron"
       },
       "slug": "travel-size-elixir-of-iron",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -10920,9 +10955,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -10932,12 +10967,12 @@
         "en": "Travel Size Elixir of Sorcery"
       },
       "slug": "travel-size-elixir-of-sorcery",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -10959,9 +10994,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -10971,12 +11006,12 @@
         "en": "Travel Size Elixir of Wrath"
       },
       "slug": "travel-size-elixir-of-wrath",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -11076,9 +11111,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [
         "categories",
@@ -11092,12 +11127,12 @@
         "en": "Wit's End"
       },
       "slug": "wit-s-end",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {
@@ -11113,9 +11148,9 @@
         "base_branch": "latest",
         "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "pbe",
-        "target_version": "17.1.8465341+branch.main.content.beta"
+        "target_version": "17.1.8470040+branch.main.content.beta"
       },
-      "detected_at": "2026-12-10T10:32:58.328092Z",
+      "detected_at": "2026-12-10T21:44:06.649556Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -11127,12 +11162,12 @@
         "en": "Wit's End"
       },
       "slug": "wit-s-end",
-      "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+      "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "lifecycle": "upcoming",
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-      "observed_cycles": 2,
-      "last_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-      "last_seen_at": "2026-12-10T10:32:58.328092Z"
+      "observed_cycles": 3,
+      "last_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+      "last_seen_at": "2026-12-10T21:44:06.649556Z"
     },
     {
       "after": {

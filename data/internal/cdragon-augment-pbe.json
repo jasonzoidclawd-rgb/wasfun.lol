@@ -3,9 +3,9 @@
   "entity_type": "augment",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "17.1.8465341+branch.main.content.beta",
-  "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
-  "observed_at": "2026-12-10T10:32:58.328092Z",
+  "source_version": "17.1.8470040+branch.main.content.beta",
+  "source_patch_label": "pbe-cycle-17.1.8470040+branch.main.content.beta",
+  "observed_at": "2026-12-10T21:44:06.649556Z",
   "source_url": "",
   "entities": [
     {
@@ -3547,7 +3547,7 @@
           "listed": true
         },
         "rarity": "gold",
-        "tooltip": "Using {{SpellName}} restores <healing>@f1@ Health</healing><br><br>Total Healing Done: @f2@<br><rules>Heal amount equal to @HealAmount@, scale up to @BonusPercentMax*100@% more for longer cooldown abilities.</rules>",
+        "tooltip": "Using {{SpellName}} restores additional <healing>@f1@ Health</healing><br><br>Total Healing Done: @f2@<br><rules>Heal amount equal to @HealAmount@, scale up to @BonusPercentMax*100@% more for longer cooldown abilities.</rules>",
         "values": {
           "AP": 0.15,
           "BonusHealthPercentageHeal": 0.05,
