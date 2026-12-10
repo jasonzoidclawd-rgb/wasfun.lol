@@ -9,6 +9,15 @@ name: Search segments
 # (workflow-lead-pr-runner.test.ts, workflow-token-permissions.test.ts).
 on:
   workflow_dispatch:
+    inputs:
+      split:
+        description: "Compare augment pages before/after this day (YYYY-MM-DD); empty = the 28-day segments"
+        required: false
+        default: ""
+      days:
+        description: "Days on each side of split"
+        required: false
+        default: "14"
 
 permissions:
   contents: read
@@ -36,9 +45,16 @@ jobs:
         run: python3 -m pip install --quiet google-auth requests
 
       - name: Read search segments
+        env:
+          SPLIT: ${{ inputs.split }}
+          DAYS: ${{ inputs.days }}
         run: |
           cd scripts
-          python3 search_segments.py --since 2026-11-01 --out ../out/search-segments.json | tee ../out-summary.md
+          if [ -n "$SPLIT" ]; then
+            python3 search_segments.py --split "$SPLIT" --days "${DAYS:-14}" --out ../out/search-segments.json | tee ../out-summary.md
+          else
+            python3 search_segments.py --since 2026-11-01 --out ../out/search-segments.json | tee ../out-summary.md
+          fi
           cat ../out-summary.md >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4

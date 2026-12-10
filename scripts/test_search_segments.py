@@ -70,6 +70,22 @@ class SearchSegments(unittest.TestCase):
         self.assertEqual(block["latest_day"], "2026-11-30")
         self.assertEqual(block["current"]["rows"], [{"key": "aram mayhem", "clicks": 1, "impressions": 40, "position": 7.0}])
 
+    def test_split_compares_the_same_page_and_query_by_language(self):
+        def query(body):
+            after = body["startDate"] >= "2026-12-04"
+            if body["dimensions"] == ["date", "page"]:
+                return [{"date": body["startDate"], "page": "https://wasfun.lol/augments/bees", "clicks": 1, "impressions": 10, "position": 8.0}]
+            return [
+                {"page": "https://wasfun.lol/augments/bees", "query": "bees", "clicks": 1 if after else 4, "impressions": 100, "position": 6.0},
+                {"page": "https://wasfun.lol/ko/augments/bees", "query": "벌", "clicks": 3, "impressions": 100, "position": 6.0},
+            ]
+        split = ss.collect_split(query, date(2026, 12, 4), 14, date(2026, 12, 10))
+        self.assertEqual(split["windows"]["after"], ["2026-12-04", "2026-12-09"])
+        self.assertEqual(split["windows"]["before"], ["2026-11-20", "2026-12-03"])
+        text = ss.render_split(split)
+        self.assertIn("- en (1 pairs): 4 / 100 / 4.00% / 6.0 | 1 / 100 / 1.00% / 6.0", text)
+        self.assertIn("- ko (1 pairs): 3 / 100 / 3.00% / 6.0 | 3 / 100 / 3.00% / 6.0", text)
+
 
 if __name__ == "__main__":
     unittest.main()

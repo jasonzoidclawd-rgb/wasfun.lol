@@ -148,6 +148,65 @@ def collect_bing(api_key: str, today: date, fetch: Callable[[str, dict[str, str]
     return result
 
 
+def collect_split(query: Query, split: date, days: int, today: date) -> dict[str, Any]:
+    """Augment pages the `days` before `split` against `split` onward, by page and query.
+
+    Pages and queries that appear on both sides are compared like for like, and
+    every row carries its site language, so a change that touched one language
+    can be read against the others as a control.
+    """
+    end = today - timedelta(days=1)
+    spans = {"before": (split - timedelta(days=days), split - timedelta(days=1)), "after": (split, min(end, split + timedelta(days=days - 1)))}
+    out: dict[str, Any] = {"split": split.isoformat(), "windows": {k: [a.isoformat(), b.isoformat()] for k, (a, b) in spans.items()}}
+    for name, (start, stop) in spans.items():
+        body = {"startDate": start.isoformat(), "endDate": stop.isoformat(), "dimensions": ["page", "query"],
+                "rowLimit": 25000, "dataState": "all",
+                "dimensionFilterGroups": [{"filters": [{"dimension": "page", "operator": "contains", "expression": "/augments/"}]}]}
+        out[name] = query(body)
+        out[name + "_daily"] = query({**body, "dimensions": ["date", "page"]})
+    return out
+
+
+def render_split(split: dict[str, Any]) -> str:
+    lines = [f"# Augment pages before/after {split['split']} (clicks / impressions / CTR / position)",
+             f"before {split['windows']['before']}, after {split['windows']['after']}, dataState all"]
+
+    def ctr(row: dict[str, Any]) -> str:
+        return f"{row['clicks']} / {row['impressions']} / {100 * row['clicks'] / row['impressions']:.2f}% / {row['position']}" if row["impressions"] else "0 / 0"
+
+    def lang(row: dict[str, Any]) -> str:
+        return site_language(row["page"])
+
+    for name in ("before", "after"):
+        lines.append(f"\n## {name}: by site language\n")
+        for key, numbers in sorted(grouped(split[name], lang).items(), key=lambda kv: -kv[1]["impressions"]):
+            lines.append(f"- {key}: {ctr(numbers)}")
+    pair = lambda r: f"{r['page']}|{r['query']}"  # noqa: E731
+    before = {pair(r): r for r in split["before"]}
+    after = {pair(r): r for r in split["after"]}
+    both = sorted(set(before) & set(after))
+    lines.append(f"\n## Same page + query on both sides ({len(both)} pairs), by language: before | after\n")
+    for language in sorted({site_language(k.split('|')[0]) for k in both}):
+        keys = [k for k in both if site_language(k.split("|")[0]) == language]
+        lines.append(f"- {language} ({len(keys)} pairs): {ctr(total(before[k] for k in keys))} | {ctr(total(after[k] for k in keys))}")
+    for band, low, high in (("position <= 5", 0, 5), ("position 5-10", 5, 10), ("position > 10", 10, 1000)):
+        for language in ("en", "other"):
+            keys = [k for k in both if low < before[k]["position"] <= high
+                    and (site_language(k.split("|")[0]) == "en") == (language == "en")]
+            if keys:
+                lines.append(f"- {language}, before {band} ({len(keys)} pairs): {ctr(total(before[k] for k in keys))} | {ctr(total(after[k] for k in keys))}")
+    lines.append("\n## English pairs, most impressions: before | after\n")
+    english = sorted((k for k in both if site_language(k.split("|")[0]) == "en"), key=lambda k: -(before[k]["impressions"] + after[k]["impressions"]))
+    lines += [f"- {k}: {ctr(before[k])} | {ctr(after[k])}" for k in english[:40]]
+    lines.append("\n## Daily, augment pages: en | other languages\n")
+    for day in sorted({r["date"] for r in split["before_daily"] + split["after_daily"]}):
+        rows = [r for r in split["before_daily"] + split["after_daily"] if r["date"] == day]
+        en = total(r for r in rows if site_language(r["page"]) == "en")
+        other = total(r for r in rows if site_language(r["page"]) != "en")
+        lines.append(f"- {day}: {ctr(en)} | {ctr(other)}")
+    return "\n".join(lines) + "\n"
+
+
 def change(current: dict[str, Any] | None, previous: dict[str, Any] | None) -> str:
     cur, prev = current or {}, previous or {}
     return (f"{cur.get('clicks', 0)} / {cur.get('impressions', 0)} / {cur.get('position') or '—'}"
@@ -198,8 +257,18 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", help="write every row read as JSON here")
     parser.add_argument("--since", default=None, help="first day of the daily series (default: 56 days back)")
+    parser.add_argument("--split", default=None, help="compare augment pages before/after this day (YYYY-MM-DD) instead")
+    parser.add_argument("--days", type=int, default=14, help="days on each side of --split")
     args = parser.parse_args(argv)
     today = date.today()
+    if args.split:
+        split = collect_split(gsc_query(os.environ["GSC_SERVICE_ACCOUNT_JSON"]), date.fromisoformat(args.split), args.days, today)
+        if args.out:
+            os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
+            with open(args.out, "w", encoding="utf-8") as handle:
+                json.dump(split, handle, ensure_ascii=False, indent=1)
+        print(render_split(split))
+        return 0
     since = date.fromisoformat(args.since) if args.since else windows(today)["previous"][0]
     gsc = bing = None
     errors: list[str] = []
