@@ -198,6 +198,12 @@ def render_split(split: dict[str, Any]) -> str:
     lines.append("\n## English pairs, most impressions: before | after\n")
     english = sorted((k for k in both if site_language(k.split("|")[0]) == "en"), key=lambda k: -(before[k]["impressions"] + after[k]["impressions"]))
     lines += [f"- {k}: {ctr(before[k])} | {ctr(after[k])}" for k in english[:40]]
+    lines.append("\n## Pages that lost or gained the most impressions (all queries): before | after\n")
+    by_page = {name: grouped(split[name + "_daily"], lambda r: r["page"]) for name in ("before", "after")}
+    empty = {"clicks": 0, "impressions": 0, "position": None}
+    moved = sorted(set(by_page["before"]) | set(by_page["after"]),
+                   key=lambda p: -abs(by_page["before"].get(p, empty)["impressions"] - by_page["after"].get(p, empty)["impressions"]))
+    lines += [f"- {p}: {ctr(by_page['before'].get(p, empty))} | {ctr(by_page['after'].get(p, empty))}" for p in moved[:25]]
     lines.append("\n## Daily, augment pages: en | other languages\n")
     for day in sorted({r["date"] for r in split["before_daily"] + split["after_daily"]}):
         rows = [r for r in split["before_daily"] + split["after_daily"] if r["date"] == day]

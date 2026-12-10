@@ -85,6 +85,7 @@ class SearchSegments(unittest.TestCase):
         text = ss.render_split(split)
         self.assertIn("- en (1 pairs): 4 / 100 / 4.00% / 6.0 | 1 / 100 / 1.00% / 6.0", text)
         self.assertIn("- ko (1 pairs): 3 / 100 / 3.00% / 6.0 | 3 / 100 / 3.00% / 6.0", text)
+        self.assertIn("## Pages that lost or gained the most impressions", text)
 
 
 if __name__ == "__main__":
