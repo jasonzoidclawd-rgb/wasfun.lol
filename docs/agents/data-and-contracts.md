@@ -68,6 +68,14 @@ a checked-in snapshot only drifts.
   The drain is paused unless `WASFUN_TELEMETRY_DRAIN=1` in `/etc/wasfun/web.env`
   (2026-12-09, Supabase disk IO budget); paused receipts stay
   "stored" and are drained once it is switched back on.
+- Augment offer odds (owner test, decision 2026-12-09: owner first, paid
+  members once he says it is ready): `scripts/augment_offer_model.py` writes
+  `data/internal/augment-offer-model.json`; `/admin/offer-odds` shows it to the
+  vitals owner. `/api/overlay/champion-rates` adds an `offer` block only while
+  `WASFUN_OFFER_ODDS_OVERLAY=1` in `/etc/wasfun/web.env`, and the overlay shows
+  it only with `"owner_preview": true` in its settings.json (no tray switch).
+  Uploads carry each player's `spellIds` and each screen's `champLevel` once
+  migration `20261210_telemetry_spells_and_screen_level.sql` is applied.
 - Website visitors online: the serving process copies Google Analytics realtime
   counts (30 minutes, 5 minutes, per country; aggregates only) into the single
   Supabase row `site_live` once a minute (`src/lib/vitals/site-live.ts`, started

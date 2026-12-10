@@ -140,6 +140,13 @@ class Sanitizer(unittest.TestCase):
             game["platformId"] = bad
             self.assertNotIn("platformId", sanitize(game), bad)
 
+    def test_summoner_spells_are_kept_only_as_a_pair_of_positive_ids(self):
+        self.assertEqual(sanitize()["participants"][0]["spellIds"], [32, 4])
+        for bad in (None, 0, -4, "4", 1.5, True):
+            game = json.loads(json.dumps(GAME))
+            game["participants"][0]["spell2Id"] = bad
+            self.assertNotIn("spellIds", sanitize(game)["participants"][0], bad)
+
     def test_rejects_non_mayhem_and_broken_games(self):
         for change in (
             {"queueId": 450, "gameMode": "ARAM"},

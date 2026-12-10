@@ -229,6 +229,7 @@ describe("withGradedAugments", () => {
     gamePatch: "26.21",
     builds: null,
     pairs: [],
+    offer: null,
     ...over,
   });
 

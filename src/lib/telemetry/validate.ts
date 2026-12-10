@@ -95,6 +95,7 @@ function parseParticipant(raw: unknown): SafeMatchExport["participants"][number]
   }
   const style = parseStyle(stats);
   if (!style) return null;
+  const spellIds = parseSpellIds(p.spellIds);
   return {
     slot: p.slot,
     team: p.team,
@@ -102,6 +103,7 @@ function parseParticipant(raw: unknown): SafeMatchExport["participants"][number]
     augmentSlugs: p.augmentSlugs,
     itemIds: p.itemIds,
     won: p.won,
+    ...(spellIds ? { spellIds } : {}),
     stats: {
       kills: stats.kills as number,
       deaths: stats.deaths as number,
@@ -110,6 +112,21 @@ function parseParticipant(raw: unknown): SafeMatchExport["participants"][number]
       ...style,
     },
   };
+}
+
+// Summoner spell ids as the client numbers them (4 = Flash, 32 = Mark). A bad
+// pair is dropped rather than costing the whole game, like the server code.
+const MAX_SPELL_ID = 100_000;
+
+function parseSpellIds(raw: unknown): [number, number] | undefined {
+  if (!Array.isArray(raw) || raw.length !== 2) return undefined;
+  const valid = raw.every((id) => typeof id === "number" && Number.isInteger(id) && id > 0 && id <= MAX_SPELL_ID);
+  return valid ? [raw[0] as number, raw[1] as number] : undefined;
+}
+
+// The champion level at a screen; a bad one is dropped, the round kept.
+function parseRoundLevel(raw: unknown): number | undefined {
+  return typeof raw === "number" && Number.isInteger(raw) && raw >= 1 && raw <= 30 ? raw : undefined;
 }
 
 type ContributorRound = NonNullable<SafeMatchExport["contributorRounds"]>[number];
@@ -192,6 +209,7 @@ function parseContributorRounds(raw: unknown, durationSeconds: number): SafeMatc
       return null;
     }
     seen.add(r.round as number);
+    const champLevel = parseRoundLevel(r.champLevel);
     rounds.push({
       round: r.round as ContributorRound["round"],
       offeredAugmentSlugs: offered,
@@ -203,6 +221,7 @@ function parseContributorRounds(raw: unknown, durationSeconds: number): SafeMatc
       ocrConfidence: r.ocrConfidence as number,
       ...(shownTiers ? { shownTiers } : {}),
       ...(typeof r.tierVersion === "string" ? { tierVersion: r.tierVersion } : {}),
+      ...(champLevel !== undefined ? { champLevel } : {}),
     });
   }
   return rounds;

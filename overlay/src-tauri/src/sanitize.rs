@@ -48,6 +48,11 @@ pub struct SafeParticipant {
     pub augment_slugs: Vec<String>,
     pub item_ids: Vec<String>,
     pub won: bool,
+    /// The player's two summoner spells as the client numbers them (4 =
+    /// Flash), slot order; left out when the game page lacks either. Flash 2
+    /// and Flashbang need Flash, so the offer odds need the spells.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub spell_ids: Option<[u64; 2]>,
     pub stats: SafeStats,
 }
 
@@ -128,6 +133,11 @@ pub struct ContributorRound {
     /// Which grade table those letters came from.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tier_version: Option<String>,
+    /// The contributor's champion level when the overlay first saw this
+    /// screen (Live Client Data), so a late-started overlay's first screen is
+    /// not taken for round 1.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub champ_level: Option<u32>,
 }
 
 /// What turns the client's numeric ids into the site's slugs: champion id to
@@ -305,6 +315,7 @@ fn sanitize_participant(
             .get("win")
             .and_then(serde_json::Value::as_bool)
             .unwrap_or(false),
+        spell_ids: spell_ids(raw),
         stats: SafeStats {
             kills: u64_field(stats, "kills"),
             deaths: u64_field(stats, "deaths"),
@@ -327,6 +338,13 @@ fn sanitize_participant(
             true_damage_to_champions: optional_u64(stats, "trueDamageDealtToChampions"),
         },
     })
+}
+
+/// The participant's `spell1Id` and `spell2Id`, when both are positive
+/// whole numbers.
+fn spell_ids(raw: &serde_json::Value) -> Option<[u64; 2]> {
+    let spell = |field: &str| optional_u64(raw, field).filter(|id| (1..=100_000).contains(id));
+    Some([spell("spell1Id")?, spell("spell2Id")?])
 }
 
 pub(crate) fn value_as_string(value: &serde_json::Value) -> Option<String> {
@@ -464,6 +482,7 @@ mod tests {
                 ],
                 "itemIds": ["3071", "3111", "6655", "3020", "3340"],
                 "won": true,
+                "spellIds": [32, 4],
                 "stats": {
                     "kills": 6,
                     "deaths": 9,
@@ -489,6 +508,21 @@ mod tests {
         raw["platformId"] = json!("na1");
         let safe = sanitize_match(&raw, &catalog(), MatchSource::OwnedHistory, None).unwrap();
         assert_eq!(safe.platform_id.as_deref(), Some("NA1"));
+    }
+
+    #[test]
+    fn summoner_spells_are_copied_only_as_a_pair_of_positive_ids() {
+        let safe =
+            sanitize_match(&mayhem_match(), &catalog(), MatchSource::OwnedHistory, None).unwrap();
+        assert_eq!(safe.participants[0].spell_ids, Some([32, 4]));
+        for bad in [json!(null), json!(0), json!(-4), json!("4"), json!(1.5)] {
+            let mut raw = mayhem_match();
+            raw["participants"][0]["spell2Id"] = bad.clone();
+            let safe = sanitize_match(&raw, &catalog(), MatchSource::OwnedHistory, None).unwrap();
+            assert_eq!(safe.participants[0].spell_ids, None, "kept {bad}");
+            let serialized = serde_json::to_value(&safe.participants[0]).unwrap();
+            assert!(serialized.get("spellIds").is_none());
+        }
     }
 
     #[test]

@@ -196,6 +196,7 @@ def sanitize_game(
             raise ValueError("participant is missing championId")
         stats = raw.get("stats") if isinstance(raw.get("stats"), dict) else {}
         augment_ids = [_count(stats, f"playerAugment{index}") for index in range(1, 7)]
+        spells = spell_ids(raw)
         participants.append({
             "slot": slot(),
             "team": team,
@@ -203,6 +204,7 @@ def sanitize_game(
             "augmentSlugs": [augments.get(aid, f"roster-{aid}") for aid in augment_ids if aid > 0],
             "itemIds": [str(item) for item in (_count(stats, f"item{i}") for i in range(7)) if item > 0],
             "won": stats.get("win") is True,
+            **({"spellIds": spells} if spells else {}),
             "stats": {
                 "kills": _count(stats, "kills"),
                 "deaths": _count(stats, "deaths"),
@@ -227,6 +229,16 @@ def sanitize_game(
     if server:
         export["platformId"] = server
     return export
+
+
+def spell_ids(participant: dict) -> list[int] | None:
+    """The participant's two summoner spells (spell1Id, spell2Id; 4 = Flash),
+    or None unless both are positive whole numbers; the same rule as
+    sanitize.rs spell_ids."""
+    ids = [participant.get("spell1Id"), participant.get("spell2Id")]
+    if all(type(i) is int and 1 <= i <= 100_000 for i in ids):
+        return ids
+    return None
 
 
 def platform_code(raw: object) -> str | None:

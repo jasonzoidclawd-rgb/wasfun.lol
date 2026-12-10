@@ -192,6 +192,9 @@ struct RecordedPick {
     first_seen_epoch_ms: i64,
     /// The grades the badges showed on the latest offer, when they showed any.
     grades: Option<ShownGrades>,
+    /// The player's level at the first sight of this screen, when the game
+    /// reported it.
+    champ_level: Option<u32>,
 }
 
 /// The grade letter on each card of one offer (lined up with it, `None` where
@@ -692,6 +695,7 @@ fn rounds_for_game(
                 ocr_confidence: pick.ocr_confidence,
                 shown_tiers: pick.grades.as_ref().map(|grades| grades.tiers.clone()),
                 tier_version: pick.grades.as_ref().map(|grades| grades.version.clone()),
+                champ_level: pick.champ_level,
             })
         })
         .collect()
@@ -759,6 +763,7 @@ fn record_offer(
     confidence: f64,
     now_ms: i64,
     grades: Option<ShownGrades>,
+    champ_level: Option<u32>,
 ) {
     picks.retain(|pick| now_ms - pick.first_seen_epoch_ms < SCREEN_RETENTION_MS);
     // A screen number seen again after a long gap is a new game's.
@@ -784,6 +789,7 @@ fn record_offer(
             ocr_confidence: confidence,
             first_seen_epoch_ms: now_ms,
             grades,
+            champ_level,
         }),
     }
 }
@@ -1270,6 +1276,7 @@ pub async fn record_offer_screen(
     ocr_confidence: f64,
     shown_tiers: Option<Vec<Option<String>>>,
     tier_version: Option<String>,
+    champ_level: Option<u32>,
 ) -> Result<(), String> {
     if !state.accepted() {
         return Ok(());
@@ -1288,6 +1295,7 @@ pub async fn record_offer_screen(
         ocr_confidence.clamp(0.0, 1.0),
         chrono::Utc::now().timestamp_millis(),
         grades,
+        champ_level.filter(|level| (1..=30).contains(level)),
     );
     Ok(())
 }
@@ -1431,6 +1439,7 @@ mod tests {
                 ocr_confidence: 0.9,
                 first_seen_epoch_ms: START + 180_000,
                 grades: None,
+                champ_level: None,
             },
             RecordedPick {
                 screen: 2,
@@ -1438,6 +1447,7 @@ mod tests {
                 ocr_confidence: 0.8,
                 first_seen_epoch_ms: START + 500_000,
                 grades: None,
+                champ_level: None,
             },
             // A screen from another game, an hour later.
             RecordedPick {
@@ -1446,6 +1456,7 @@ mod tests {
                 ocr_confidence: 1.0,
                 first_seen_epoch_ms: START + 3_600_000,
                 grades: None,
+                champ_level: None,
             },
         ];
 
@@ -1491,6 +1502,7 @@ mod tests {
             ocr_confidence: 1.0,
             first_seen_epoch_ms: START + 60_000,
             grades: None,
+            champ_level: None,
         }];
 
         let rounds = rounds_for_game(
@@ -1504,6 +1516,23 @@ mod tests {
     }
 
     #[test]
+    fn a_round_carries_the_level_of_its_first_sight() {
+        let mut picks = Vec::new();
+        record_offer(&mut picks, 1, offer(["dropkick", "goliath", "eureka"]), 0.9, START + 180_000, None, Some(3));
+        // A reroll a level later keeps the level the screen was first seen at.
+        record_offer(&mut picks, 1, offer(["dropkick", "tank-engine", "eureka"]), 0.9, START + 190_000, None, Some(4));
+        record_offer(&mut picks, 2, offer(["heavy-hitter", "", "eureka"]), 0.8, START + 500_000, None, None);
+
+        let export = export_game(&detail(), &catalog(), "forbidden-puuid-1", &picks).unwrap();
+        let rounds = export.contributor_rounds.unwrap();
+        assert_eq!(rounds[0].champ_level, Some(3));
+        assert_eq!(rounds[1].champ_level, None);
+        let serialized = serde_json::to_value(&rounds).unwrap();
+        assert_eq!(serialized[0]["champLevel"], 3);
+        assert!(serialized[1].get("champLevel").is_none());
+    }
+
+    #[test]
     fn a_game_without_the_contributor_or_screens_carries_no_rounds() {
         let export = export_game(&detail(), &catalog(), "someone-else", &[]).unwrap();
 
@@ -1514,10 +1543,10 @@ mod tests {
     #[test]
     fn a_reroll_adds_a_screen_and_a_repeat_adds_nothing() {
         let mut picks = Vec::new();
-        record_offer(&mut picks, 1, offer(["a", "b", "c"]), 0.9, START, None);
-        record_offer(&mut picks, 1, offer(["a", "b", "c"]), 0.9, START + 1000, None);
-        record_offer(&mut picks, 1, offer(["a", "d", "c"]), 0.7, START + 5000, None);
-        record_offer(&mut picks, 2, offer(["e", "f", "g"]), 1.0, START + 300_000, None);
+        record_offer(&mut picks, 1, offer(["a", "b", "c"]), 0.9, START, None, None);
+        record_offer(&mut picks, 1, offer(["a", "b", "c"]), 0.9, START + 1000, None, None);
+        record_offer(&mut picks, 1, offer(["a", "d", "c"]), 0.7, START + 5000, None, None);
+        record_offer(&mut picks, 2, offer(["e", "f", "g"]), 1.0, START + 300_000, None, None);
 
         assert_eq!(picks.len(), 2);
         assert_eq!(picks[0].offers.len(), 2);
@@ -1538,16 +1567,16 @@ mod tests {
     #[test]
     fn the_grades_follow_the_latest_offer_and_reach_the_round() {
         let mut picks = Vec::new();
-        record_offer(&mut picks, 1, offer(["a", "b", "c"]), 0.9, START, None);
+        record_offer(&mut picks, 1, offer(["a", "b", "c"]), 0.9, START, None, None);
         // The site's grades arrive after the first sight of the same offer.
         let site = grades(["S+", "", "B"], "aramkit:26.22:2026-11-14");
-        record_offer(&mut picks, 1, offer(["a", "b", "c"]), 0.9, START + 1000, site.clone());
+        record_offer(&mut picks, 1, offer(["a", "b", "c"]), 0.9, START + 1000, site.clone(), None);
         // The same offer again without grades keeps the ones it has.
-        record_offer(&mut picks, 1, offer(["a", "b", "c"]), 0.9, START + 2000, None);
+        record_offer(&mut picks, 1, offer(["a", "b", "c"]), 0.9, START + 2000, None, None);
         assert_eq!(picks[0].grades, site);
         // A reroll takes the new screen's grades.
         let after = grades(["S+", "A", "B"], "aramkit:26.22:2026-11-14");
-        record_offer(&mut picks, 1, offer(["a", "d", "c"]), 0.9, START + 5000, after.clone());
+        record_offer(&mut picks, 1, offer(["a", "d", "c"]), 0.9, START + 5000, after.clone(), None);
         assert_eq!(picks[0].grades, after);
 
         let rounds = rounds_for_game(&picks, START, 1265, &["d".to_string()]);
@@ -1584,6 +1613,7 @@ mod tests {
                 ocr_confidence: 0.67,
                 first_seen_epoch_ms: START,
                 grades: None,
+                champ_level: None,
             }],
             START,
             1265,

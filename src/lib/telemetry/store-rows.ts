@@ -49,6 +49,8 @@ export interface StoreParticipantRow {
   physical_damage_to_champions?: number;
   magic_damage_to_champions?: number;
   true_damage_to_champions?: number;
+  // Same rule (migration 20261210_telemetry_spells_and_screen_level.sql).
+  summoner_spell_ids?: number[];
 }
 
 // Columns a row names only when its upload sent the number.
@@ -87,6 +89,8 @@ export interface StoreRoundRow {
   /** The grade on each card of the last screen, "" where none showed; null when the overlay sent none. */
   shown_tiers: string[] | null;
   tier_version: string | null;
+  // Only on rows that sent it (migration 20261210_telemetry_spells_and_screen_level.sql).
+  champ_level?: number;
 }
 
 export interface StoreRows {
@@ -135,6 +139,7 @@ export function toStoreRows(matches: SafeMatchExport[], batchId: string): StoreR
         gold_earned: participant.stats.goldEarned ?? null,
         champ_level: participant.stats.champLevel ?? null,
         ...sentOnly(participant.stats),
+        ...(participant.spellIds ? { summoner_spell_ids: participant.spellIds } : {}),
       });
     }
     for (const round of match.contributorRounds ?? []) {
@@ -148,6 +153,7 @@ export function toStoreRows(matches: SafeMatchExport[], batchId: string): StoreR
         ocr_confidence: round.ocrConfidence,
         shown_tiers: round.shownTiers ? round.shownTiers.map((tier) => tier ?? "") : null,
         tier_version: round.tierVersion ?? null,
+        ...(round.champLevel !== undefined ? { champ_level: round.champLevel } : {}),
       });
     }
   }

@@ -76,6 +76,7 @@ describe("poolIsCurrent", () => {
     changeSince: null,
     builds: null,
     pairs: [],
+    offer: null,
   });
 
   it("holds only when the data is for the patch being played", () => {
@@ -117,6 +118,7 @@ describe("parseChampionRates", () => {
       changeSince: null,
       builds: null,
       pairs: [],
+      offer: null,
     });
   });
 
@@ -259,6 +261,22 @@ describe("pick rates and the win rate's change", () => {
   });
 });
 
+describe("parseChampionRates offer", () => {
+  it("reads the offer-odds block when the site sends it", () => {
+    const body = {
+      champion: "yasuo",
+      augments: {},
+      offer: { patch: "26.23", rarityChain: { first: { gold: 2 } }, cards: { bees: { rarity: "gold", weight: 1.25 } } },
+    };
+    expect(parseChampionRates(body, "yasuo")?.offer).toEqual({
+      patch: "26.23",
+      rarityChain: { first: { gold: 2 }, next: {} },
+      cards: { bees: { rarity: "gold", weight: 1.25 } },
+    });
+    expect(parseChampionRates({ champion: "yasuo", augments: {} }, "yasuo")?.offer).toBeNull();
+  });
+});
+
 describe("withheldRates", () => {
   const answer = {
     provider: "aramkit", patch: "26.22", dataDate: "2026-11-17", gamePatch: "26.22", changeSince: null,
@@ -266,6 +284,7 @@ describe("withheldRates", () => {
     tiers: { "tank-engine": 2 }, pool: { "tank-engine": 2 },
     live: [{ slug: "tank-engine", rarity: "gold", names: ["Tank Engine"] }],
     builds: null, pairs: [{} as ChampionRates["pairs"][number]],
+    offer: { patch: "26.22", rarityChain: { first: { gold: 1 }, next: {} }, cards: { "tank-engine": { rarity: "gold", weight: 1 } } },
   } satisfies ChampionRates;
 
   it("takes the rates, tiers, reroll pool and pairs out of an answer fetched before the switch", () => {
@@ -274,6 +293,7 @@ describe("withheldRates", () => {
     expect(off.tiers).toBeNull();
     expect(off.pool).toBeNull();
     expect(off.pairs).toEqual([]);
+    expect(off.offer).toBeNull();
     expect(off.live).toBe(answer.live);
   });
 

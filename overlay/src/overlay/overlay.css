@@ -712,3 +712,23 @@ html, body, #root {
   border-radius: 6px;
   z-index: 100;
 }
+
+/* The owner's offer-odds panel (offerPanel.ts, settings.rs owner_preview):
+   top left like the diagnostics, below them when both are up. */
+.offer-odds {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  max-width: min(460px, calc(100vw - 16px));
+  padding: 8px 10px;
+  color: #e2e8f0;
+  font: 12px/1.5 system-ui, -apple-system, "Segoe UI", "Microsoft JhengHei", sans-serif;
+  white-space: pre-wrap;
+  background: rgba(8, 12, 20, 0.86);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  border-radius: 6px;
+  z-index: 99;
+}
+.offer-odds-low {
+  top: 50vh;
+}

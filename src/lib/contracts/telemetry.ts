@@ -16,6 +16,13 @@ export interface SafeMatchExport {
     augmentSlugs: string[];
     itemIds: string[];
     won: boolean;
+    /**
+     * The player's two summoner spells as the client numbers them (4 = Flash),
+     * in slot order. Overlay builds after 0.3.19 and the crawler after the same
+     * change send it; older uploads leave it out. Augments such as Flash 2 and
+     * Flashbang need Flash, so offer odds need the spells.
+     */
+    spellIds?: [number, number];
     stats: {
       kills: number;
       deaths: number;
@@ -68,6 +75,13 @@ export interface SafeMatchExport {
     shownTiers?: (TierLetter | null)[];
     /** Which grade table those letters came from, e.g. "aramkit:26.22:2026-11-14" or "bundled:<data version>". */
     tierVersion?: string;
+    /**
+     * The contributor's champion level when the screen was first seen (Live
+     * Client Data), so a screen can be matched to its level threshold and a
+     * late-started overlay's first screen is not taken for round 1. Overlay
+     * builds after 0.3.19.
+     */
+    champLevel?: number;
   }>;
   /** The `slot` of the uploader's row; only alongside `contributorRounds`. */
   contributorSlot?: string;

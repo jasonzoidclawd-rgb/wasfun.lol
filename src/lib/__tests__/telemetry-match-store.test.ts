@@ -36,6 +36,20 @@ describe("toStoreRows", () => {
     expect("platform_id" in toStoreRows([match()], BATCH_ID).matches[0]).toBe(false);
   });
 
+  test("names the spell and screen-level columns only when the upload sent them", () => {
+    const sent = match({
+      contributorSlot: "s0",
+      contributorRounds: [{ round: 1, offeredAugmentSlugs: ["a", "b", "c"], offsetSeconds: 90, ocrConfidence: 1, champLevel: 3 }],
+    });
+    sent.participants[0].spellIds = [4, 32];
+    const rows = toStoreRows([sent], BATCH_ID);
+    expect(rows.participants[0].summoner_spell_ids).toEqual([4, 32]);
+    expect("summoner_spell_ids" in rows.participants[1]).toBe(false);
+    expect(rows.rounds[0].champ_level).toBe(3);
+    const old = toStoreRows([match({ contributorSlot: "s0", contributorRounds: [{ round: 1, offeredAugmentSlugs: ["a", "b", "c"], offsetSeconds: 90, ocrConfidence: 1 }] })], BATCH_ID);
+    expect("champ_level" in old.rounds[0]).toBe(false);
+  });
+
   test("one match row and ten participant rows, tied to the batch", () => {
     const rows = toStoreRows([match()], BATCH_ID);
     expect(rows.matches).toEqual([

@@ -210,6 +210,37 @@ describe("parseBatch (server-side allowlist re-validation)", () => {
     expect(parseBatch([validMatch({ contributorSlot: "nobody", contributorRounds: [round] })]).ok).toBe(false);
   });
 
+  test("keeps each player's two summoner spells and drops a bad pair without losing the game", () => {
+    const withSpells = (spellIds: unknown) => {
+      const raw = validMatch();
+      (raw.participants as Array<Record<string, unknown>>)[0].spellIds = spellIds;
+      return raw;
+    };
+    const kept = parseBatch([withSpells([4, 32])]);
+    expect(kept.ok).toBe(true);
+    if (kept.ok) {
+      expect(kept.matches[0].participants[0].spellIds).toEqual([4, 32]);
+      expect("spellIds" in kept.matches[0].participants[1]).toBe(false);
+    }
+    for (const spellIds of [[4], [4, 32, 3], [4, "32"], [0, 4], [4, 1.5], "4,32", null]) {
+      const result = parseBatch([withSpells(spellIds)]);
+      expect(result.ok, JSON.stringify(spellIds)).toBe(true);
+      if (result.ok) expect("spellIds" in result.matches[0].participants[0], JSON.stringify(spellIds)).toBe(false);
+    }
+  });
+
+  test("keeps the level a screen was seen at and drops a bad one without losing the round", () => {
+    const round = { round: 1, offeredAugmentSlugs: ["a", "b", "c"], offsetSeconds: 180, ocrConfidence: 0.9 };
+    const kept = parseBatch([validMatch({ contributorSlot: "s0", contributorRounds: [{ ...round, champLevel: 3 }] })]);
+    expect(kept.ok).toBe(true);
+    if (kept.ok) expect(kept.matches[0].contributorRounds?.[0].champLevel).toBe(3);
+    for (const champLevel of [0, 31, 2.5, "3", null]) {
+      const result = parseBatch([validMatch({ contributorSlot: "s0", contributorRounds: [{ ...round, champLevel }] })]);
+      expect(result.ok, JSON.stringify(champLevel)).toBe(true);
+      if (result.ok) expect("champLevel" in result.matches[0].contributorRounds![0], JSON.stringify(champLevel)).toBe(false);
+    }
+  });
+
   test("keeps a server code and drops a bad one without losing the game", () => {
     const kept = parseBatch([validMatch({ platformId: "TW2" })]);
     expect(kept.ok).toBe(true);
