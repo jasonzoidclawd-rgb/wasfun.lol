@@ -14,6 +14,10 @@ on:
         description: "Compare augment pages before/after this day (YYYY-MM-DD); empty = the 28-day segments"
         required: false
         default: ""
+      inspect:
+        description: "Space-separated URLs for Search Console URL Inspection (overrides split)"
+        required: false
+        default: ""
       days:
         description: "Days on each side of split"
         required: false
@@ -48,9 +52,13 @@ jobs:
         env:
           SPLIT: ${{ inputs.split }}
           DAYS: ${{ inputs.days }}
+          INSPECT: ${{ inputs.inspect }}
         run: |
           cd scripts
-          if [ -n "$SPLIT" ]; then
+          if [ -n "$INSPECT" ]; then
+            # shellcheck disable=SC2086
+            python3 search_segments.py --inspect $INSPECT | tee ../out-summary.md
+          elif [ -n "$SPLIT" ]; then
             python3 search_segments.py --split "$SPLIT" --days "${DAYS:-14}" --out ../out/search-segments.json | tee ../out-summary.md
           else
             python3 search_segments.py --since 2026-11-01 --out ../out/search-segments.json | tee ../out-summary.md

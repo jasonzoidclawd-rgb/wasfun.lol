@@ -148,6 +148,25 @@ def collect_bing(api_key: str, today: date, fetch: Callable[[str, dict[str, str]
     return result
 
 
+def inspect_urls(credentials_json: str, urls: list[str], site: str = GSC_SITE) -> list[dict[str, Any]]:
+    """Search Console URL Inspection (read-only): Google's own index state for each URL."""
+    from google.auth.transport.requests import AuthorizedSession  # type: ignore[import-not-found]
+    from google.oauth2 import service_account  # type: ignore[import-not-found]
+
+    credentials = service_account.Credentials.from_service_account_info(
+        json.loads(credentials_json), scopes=["https://www.googleapis.com/auth/webmasters.readonly"])
+    session = AuthorizedSession(credentials)
+    out = []
+    for url in urls:
+        response = session.post("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
+                                json={"inspectionUrl": url, "siteUrl": site}, timeout=120)
+        result = response.json().get("inspectionResult", {}).get("indexStatusResult", {}) if response.ok else {"error": response.status_code}
+        keep = ("verdict", "coverageState", "indexingState", "robotsTxtState", "pageFetchState",
+                "lastCrawlTime", "googleCanonical", "userCanonical", "crawledAs", "error")
+        out.append({"url": url, **{k: result.get(k) for k in keep if k in result}})
+    return out
+
+
 def collect_split(query: Query, split: date, days: int, today: date) -> dict[str, Any]:
     """Augment pages the `days` before `split` against `split` onward, by page and query.
 
@@ -264,9 +283,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", help="write every row read as JSON here")
     parser.add_argument("--since", default=None, help="first day of the daily series (default: 56 days back)")
     parser.add_argument("--split", default=None, help="compare augment pages before/after this day (YYYY-MM-DD) instead")
+    parser.add_argument("--inspect", nargs="*", default=None, help="URL Inspection for these URLs (index state, canonical, last crawl)")
     parser.add_argument("--days", type=int, default=14, help="days on each side of --split")
     args = parser.parse_args(argv)
     today = date.today()
+    if args.inspect:
+        for row in inspect_urls(os.environ["GSC_SERVICE_ACCOUNT_JSON"], args.inspect):
+            print(json.dumps(row, ensure_ascii=False))
+        return 0
     if args.split:
         split = collect_split(gsc_query(os.environ["GSC_SERVICE_ACCOUNT_JSON"]), date.fromisoformat(args.split), args.days, today)
         if args.out:
