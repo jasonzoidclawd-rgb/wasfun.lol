@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "identity_key": "CDragon augmentNameId",
-  "generated_at": "2026-12-09T13:20:47.314058+00:00",
+  "generated_at": "2026-12-10T10:18:05.788418+00:00",
   "source": "https://raw.communitydragon.org/latest",
   "sources": {
     "roster": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json",
@@ -77,17 +77,17 @@
     "withAllLocaleEffectText": 314,
     "withAllLocaleNames": 317,
     "kiwiDefinitionTokens": 309,
-    "kiwiUnmatchedTokens": 19,
+    "kiwiUnmatchedTokens": 18,
     "kiwiAmbiguousTokens": 0,
     "kiwiAliasedTokens": 9,
     "wikiCorroboratedRows": 0,
     "manifestListedRows": 0,
-    "kiwiPoolRows": 27
+    "kiwiPoolRows": 26
   },
   "reports": {
     "kiwiDefinitions": {
       "definitionTokens": 309,
-      "matchedRegistryRows": 290,
+      "matchedRegistryRows": 291,
       "unmatchedTokens": [
         {
           "token": "burn",
@@ -108,14 +108,6 @@
           "keys": [
             "kiwi_augment_dimensionshift_playerbuff_name",
             "kiwi_augment_dimensionshift_playerbuff_tooltip"
-          ]
-        },
-        {
-          "token": "echocast",
-          "keys": [
-            "kiwi_echocast_name",
-            "kiwi_echocast_summary",
-            "kiwi_echocast_tooltip"
           ]
         },
         {
@@ -1424,7 +1416,6 @@
         "ARAM_BangBang",
         "ARAM_SpecializedRecursion",
         "ARAM_SustainingStrike",
-        "Ability_SelfAOE_DoubleCast",
         "BouncingBees",
         "DontChangeTheChannel",
         "ForgedByTheMaster",
@@ -41340,18 +41331,25 @@
         "augmentNameId": "Ability_SelfAOE_DoubleCast",
         "arenaApiName": null,
         "stringtableTokens": [
-          "abilityselfaoedoublecast",
-          "echocast"
+          "echocast",
+          "abilityselfaoedoublecast"
         ],
         "kiwi": {
           "present": true,
-          "tokens": [],
-          "keys": [],
-          "kinds": [],
+          "tokens": [
+            "echocast"
+          ],
+          "keys": [
+            "kiwi_echocast_name",
+            "kiwi_echocast_summary",
+            "kiwi_echocast_tooltip"
+          ],
+          "kinds": [
+            "name",
+            "summary",
+            "tooltip"
+          ],
           "pool": true
-        },
-        "membership": {
-          "source": "kiwi_pool"
         }
       },
       "name": "Echo Cast",
@@ -41521,8 +41519,7 @@
           }
         },
         "dataValues": "",
-        "calculations": "",
-        "membership": "cdragon:kiwi.bin.AugmentList"
+        "calculations": ""
       }
     },
     {

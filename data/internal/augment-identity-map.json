@@ -7,7 +7,7 @@
     "aliases": 1,
     "source_matches": {
       "internal_augments": 317,
-      "wiki": 240,
+      "wiki": 241,
       "arammayhem_win_rate": 234
     }
   },
@@ -2528,7 +2528,7 @@
             },
             "slug": "guilty-pleasure",
             "rarity": "silver",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": true
           }
         ],
@@ -3366,7 +3366,7 @@
             },
             "slug": "devil-on-your-shoulder",
             "rarity": "prismatic",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": false
           }
         ],
@@ -3996,7 +3996,7 @@
             },
             "slug": "orbitallaser",
             "rarity": "prismatic",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": false
           }
         ],
@@ -4167,7 +4167,7 @@
             },
             "slug": "perseverance",
             "rarity": "gold",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": false
           }
         ],
@@ -4392,7 +4392,7 @@
             },
             "slug": "quantum-computing",
             "rarity": "prismatic",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": false
           }
         ],
@@ -5322,7 +5322,7 @@
             },
             "slug": "slow-cooker",
             "rarity": "prismatic",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": false
           }
         ],
@@ -7278,7 +7278,7 @@
             },
             "slug": "yowch-my-coins",
             "rarity": "gold",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": true
           }
         ],
@@ -8320,7 +8320,7 @@
             },
             "slug": "do-or-die",
             "rarity": "prismatic",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": false
           }
         ],
@@ -8443,7 +8443,7 @@
             },
             "slug": "dont-stop-cleavin",
             "rarity": "gold",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": false
           }
         ],
@@ -8470,7 +8470,7 @@
             },
             "slug": "dorans-biggest-fan",
             "rarity": "prismatic",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": false
           }
         ],
@@ -8593,7 +8593,7 @@
             },
             "slug": "drink-up",
             "rarity": "silver",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": false
           }
         ],
@@ -8647,7 +8647,7 @@
             },
             "slug": "dust-to-diamonds",
             "rarity": "silver",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": false
           }
         ],
@@ -9229,7 +9229,7 @@
             },
             "slug": "fully-automated",
             "rarity": "silver",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": false
           }
         ],
@@ -9256,7 +9256,7 @@
             },
             "slug": "time-warp-heartsteel",
             "rarity": "gold",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": false
           }
         ],
@@ -9769,7 +9769,7 @@
             },
             "slug": "haste-makes-waste",
             "rarity": "prismatic",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": false
           }
         ],
@@ -11391,7 +11391,7 @@
             },
             "slug": "reenergize",
             "rarity": "silver",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": false
           }
         ],
@@ -11589,7 +11589,7 @@
             },
             "slug": "shark-tempest",
             "rarity": "gold",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": false
           }
         ],
@@ -11691,7 +11691,7 @@
             },
             "slug": "snap-back",
             "rarity": "gold",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": true
           }
         ],
@@ -12107,7 +12107,7 @@
             },
             "slug": "stabby-stabby",
             "rarity": "silver",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": false
           }
         ],
@@ -12230,11 +12230,21 @@
             },
             "slug": "surge-field",
             "rarity": "prismatic",
-            "lifecycle": "removed",
-            "hasWikiDescription": false
+            "lifecycle": "active",
+            "hasWikiDescription": true
           }
         ],
-        "wiki": [],
+        "wiki": [
+          {
+            "sourceKey": "Surge Field",
+            "name": "Surge Field",
+            "match": {
+              "method": "normalized",
+              "token": "surgefield"
+            },
+            "hasWikiDescription": true
+          }
+        ],
         "arammayhem_win_rate": []
       }
     },
@@ -12908,7 +12918,7 @@
             },
             "slug": "upgrade-deathfire-grasp",
             "rarity": "gold",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": false
           }
         ],
@@ -12935,7 +12945,7 @@
             },
             "slug": "upgrade-innervating-locket",
             "rarity": "gold",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": false
           }
         ],
@@ -12962,7 +12972,7 @@
             },
             "slug": "upgrade-mikaels-blessing",
             "rarity": "prismatic",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": false
           }
         ],
@@ -13208,7 +13218,7 @@
             },
             "slug": "upgrade-zzrot-portal",
             "rarity": "silver",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": false
           }
         ],
@@ -13310,7 +13320,7 @@
             },
             "slug": "virtuous-cycle",
             "rarity": "silver",
-            "lifecycle": "removed",
+            "lifecycle": "active",
             "hasWikiDescription": false
           }
         ],

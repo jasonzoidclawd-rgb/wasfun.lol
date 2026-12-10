@@ -1662,7 +1662,7 @@
     "listed": 0,
     "bugfix": 0,
     "mid-patch": 0,
-    "not-listed": 9,
+    "not-listed": 10,
     "unknown": 0
    },
    "rows": [
@@ -1751,6 +1751,36 @@
       }
      },
      "detectedAt": "2026-12-09T13:31:21.939113Z",
+     "isHotfix": false,
+     "riot": "not-listed",
+     "riotLines": [],
+     "inGame": "untested"
+    },
+    {
+     "augmentId": "Ability_SelfAOE_DoubleCast",
+     "slug": "echo-cast",
+     "name": "Echo Cast",
+     "nameZhTW": "共鳴施放",
+     "changeKind": "added",
+     "fields": [],
+     "before": {},
+     "after": {
+      "name": "Echo Cast",
+      "pool": {
+       "enabled": true,
+       "listed": true
+      },
+      "rarity": "prismatic",
+      "tooltip": "Casting your {{SpellName}} sends a clone of the ability toward your mouse position and recasts it after @DelayTime@ seconds.",
+      "values": {
+       "CloneDamageRatio": 1.0,
+       "CloneDuration": 4.0,
+       "CloneMissileSpeed": 1000.0,
+       "CloneMoveToDistance": 500.0,
+       "DelayTime": 0.25
+      }
+     },
+     "detectedAt": "2026-12-10T10:32:49.985267Z",
      "isHotfix": false,
      "riot": "not-listed",
      "riotLines": [],

@@ -881,14 +881,14 @@
   },
   "26.24": {
    "patch": "26.24",
-   "parsedAt": "2026-12-09T13:33:55.007555+00:00",
+   "parsedAt": "2026-12-10T10:46:00.791900+00:00",
    "status": "provisional",
    "policyWhileProvisional": "treat every augment as changed",
    "sources": {
     "patchNotes": "https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-24-notes",
     "patchNotesPublishedAt": "2026-12-08T19:00:00.000Z",
     "patchNotesMayhemSection": true,
-    "cdragonDiffEvents": 8
+    "cdragonDiffEvents": 9
    },
    "changed": [
     {
@@ -935,6 +935,12 @@
     },
     {
      "augmentId": "ARAM_SlimeTime",
+     "evidence": [
+      "cdragon-diff:added"
+     ]
+    },
+    {
+     "augmentId": "Ability_SelfAOE_DoubleCast",
      "evidence": [
       "cdragon-diff:added"
      ]

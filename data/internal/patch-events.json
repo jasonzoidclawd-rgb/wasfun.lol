@@ -3,7 +3,7 @@
   "branch": "latest",
   "lane": "live",
   "current_open_cycle": "26.24",
-  "observed_at": "2026-12-09T13:31:21.939113Z",
+  "observed_at": "2026-12-10T10:32:49.985267Z",
   "status": "fresh",
   "comparisons": [
     {
@@ -615,7 +615,31 @@
       "target_version": "16.24.8451217+branch.releases-16-24.content.release"
     },
     {
+      "entity_type": "augment",
+      "source_patch_label": "26.24",
+      "base_branch": "latest",
+      "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+      "target_branch": "latest",
+      "target_version": "16.24.8451217+branch.releases-16-24.content.release"
+    },
+    {
       "entity_type": "champion",
+      "source_patch_label": "26.24",
+      "base_branch": "latest",
+      "base_version": "16.23.8418428+branch.releases-16-23.content.release",
+      "target_branch": "latest",
+      "target_version": "16.24.8451217+branch.releases-16-24.content.release"
+    },
+    {
+      "entity_type": "champion",
+      "source_patch_label": "26.24",
+      "base_branch": "latest",
+      "base_version": "16.24.8451217+branch.releases-16-24.content.release",
+      "target_branch": "latest",
+      "target_version": "16.24.8451217+branch.releases-16-24.content.release"
+    },
+    {
+      "entity_type": "item",
       "source_patch_label": "26.24",
       "base_branch": "latest",
       "base_version": "16.23.8418428+branch.releases-16-23.content.release",
@@ -626,7 +650,7 @@
       "entity_type": "item",
       "source_patch_label": "26.24",
       "base_branch": "latest",
-      "base_version": "16.23.8418428+branch.releases-16-23.content.release",
+      "base_version": "16.24.8451217+branch.releases-16-24.content.release",
       "target_branch": "latest",
       "target_version": "16.24.8451217+branch.releases-16-24.content.release"
     }
@@ -15703,6 +15727,57 @@
       "comparison": {
         "base_branch": "latest",
         "base_version": "16.23.8418428+branch.releases-16-23.content.release",
+        "target_branch": "latest",
+        "target_version": "16.24.8451217+branch.releases-16-24.content.release"
+      }
+    },
+    {
+      "entity_type": "augment",
+      "canonical_id": "Ability_SelfAOE_DoubleCast",
+      "slug": "ability_-self-a-o-e_-double-cast",
+      "names": {
+        "de": "Echo-Aktivierung",
+        "en": "Echo Cast",
+        "es": "Lanzamiento en Eco",
+        "fr": "Écho",
+        "ja": "エコー キャスト",
+        "ko": "메아리 시전",
+        "pl": "Użycie Echa",
+        "pt-BR": "Conjuração Ecoante",
+        "ru": "Отзвук умения",
+        "tr": "Yankılı Yetenek",
+        "vi": "Thi Triển Dội Âm",
+        "zh-CN": "回响施放",
+        "zh-TW": "共鳴施放"
+      },
+      "branch": "latest",
+      "lane": "live",
+      "change_kind": "added",
+      "fields_changed": [],
+      "before": {},
+      "after": {
+        "name": "Echo Cast",
+        "pool": {
+          "enabled": true,
+          "listed": true
+        },
+        "rarity": "prismatic",
+        "tooltip": "Casting your {{SpellName}} sends a clone of the ability toward your mouse position and recasts it after @DelayTime@ seconds.",
+        "values": {
+          "CloneDamageRatio": 1.0,
+          "CloneDuration": 4.0,
+          "CloneMissileSpeed": 1000.0,
+          "CloneMoveToDistance": 500.0,
+          "DelayTime": 0.25
+        }
+      },
+      "detected_at": "2026-12-10T10:32:49.985267Z",
+      "source_patch_label": "26.24",
+      "landed": false,
+      "is_hotfix": false,
+      "comparison": {
+        "base_branch": "latest",
+        "base_version": "16.24.8451217+branch.releases-16-24.content.release",
         "target_branch": "latest",
         "target_version": "16.24.8451217+branch.releases-16-24.content.release"
       }
