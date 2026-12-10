@@ -3,9 +3,9 @@
   "entity_type": "item",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "17.1.8460050+branch.main.content.beta",
-  "source_patch_label": "pbe-cycle-17.1.8460050+branch.main.content.beta",
-  "observed_at": "2026-12-09T13:31:25.154268Z",
+  "source_version": "17.1.8465341+branch.main.content.beta",
+  "source_patch_label": "pbe-cycle-17.1.8465341+branch.main.content.beta",
+  "observed_at": "2026-12-10T02:04:07.398858Z",
   "source_url": "",
   "entities": [
     {
@@ -3408,8 +3408,9 @@
         "active_effects": true,
         "categories": [
           "Health",
-          "HealthRegen",
-          "ManaRegen"
+          "ManaRegen",
+          "CooldownReduction",
+          "AbilityHaste"
         ],
         "cost": 2500,
         "description": "<mainText><stats><attention> 30</attention> Ability Power<br><attention> 15</attention> Ability Haste<br><attention> 100%</attention> Base Mana Regen<br><attention> 10%</attention> Heal and Shield Power</stats><br><br><br><br> <active>ACTIVE</active>  (0s)<br><active>Intervention</active><br>Target an area within. After 2.5 seconds, call down a beam of light to restore Health to allies and damage enemy champions.</mainText>"
@@ -6516,9 +6517,10 @@
       "fields": {
         "active_effects": true,
         "categories": [
-          "Health",
-          "HealthRegen",
-          "ManaRegen"
+          "SpellDamage",
+          "ManaRegen",
+          "CooldownReduction",
+          "AbilityHaste"
         ],
         "cost": 2300,
         "description": "<mainText><stats><attention> 30</attention> Ability Power<br><attention> 15</attention> Ability Haste<br><attention> 100%</attention> Base Mana Regen<br><attention> 10%</attention> Heal and Shield Power</stats><br><br> <active>Intervention</active><br>Restore <healing>150 - 350 Health</healing> to allied units and deal <trueDamage>10% max Health true damage</trueDamage> to enemy champions after 2.5 seconds.</mainText>"
@@ -7693,9 +7695,10 @@
       "fields": {
         "active_effects": true,
         "categories": [
-          "Health",
-          "HealthRegen",
-          "ManaRegen"
+          "SpellDamage",
+          "ManaRegen",
+          "CooldownReduction",
+          "AbilityHaste"
         ],
         "cost": 2800,
         "description": "<mainText><stats><attention> 30</attention> Ability Power<br><attention> 400</attention> Health<br><attention> 15</attention> Ability Haste<br><attention> 100%</attention> Base Mana Regen<br><attention> 10%</attention> Heal and Shield Power</stats><br><br> <active>Intervention</active><br>Restore <healing>150 - 350 Health</healing> to allied units and deal <trueDamage>10% max Health true damage</trueDamage> to enemy champions after 2.5 seconds.</mainText>"
