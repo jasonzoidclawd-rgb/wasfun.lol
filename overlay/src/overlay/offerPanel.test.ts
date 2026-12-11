@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { NO_OFFER_MEMORY, recordOfferLook, type OfferInputs, type OfferLook } from "../model/offerOdds";
-import { offerPanelLines, percent } from "./offerPanel";
+import { comboLines, offerPanelLines, percent } from "./offerPanel";
 
 const offer: OfferInputs = {
   patch: "26.23",
@@ -77,5 +77,38 @@ describe("percent", () => {
     expect(percent(0.004)).toBe("<1%");
     expect(percent(0)).toBe("0%");
     expect(percent(0.255)).toBe("26%");
+  });
+});
+
+describe("comboLines", () => {
+  const name = (slug: string) => slug.toUpperCase();
+  it("names each out, why a blocked one cannot come, and the pairs still open", () => {
+    const lines = comboLines(
+      {
+        ok: true,
+        rounds: [3, 4],
+        outs: [
+          { held: "a", partner: "b", blocked: null, chance: { three: 0.31, six: 0.52 } },
+          { held: "a", partner: "c", blocked: null, chance: { three: 0.1, six: 0.2 } },
+          { held: "a", partner: "d", blocked: "shown", chance: { three: 0, six: 0 } },
+          { held: "a", partner: "e", blocked: "not-in-pool", chance: { three: 0, six: 0 } },
+        ],
+        anyOut: { three: 0.38, six: 0.61 },
+        goals: [{ augments: ["x", "y"], chance: { three: 0.004, six: 0.02 } }],
+      },
+      name,
+    );
+    expect(lines).toEqual([
+      "組合 A + B：剩下 2 輪出現 B 31%（全重骰 52%）",
+      "組合 A + C：剩下 2 輪出現 C 10%（全重骰 20%）",
+      "組合 A + D：D 本局已出現過，不會再來",
+      "組合 A + E：E 不在這隻英雄的牌池",
+      "任一組合補齊：38%（全重骰 61%）",
+      "還沒拿：X + Y 在不同輪都出現 <1%（全重骰 2%）",
+    ]);
+  });
+
+  it("adds nothing when the odds are a gap", () => {
+    expect(comboLines({ ok: false, reason: "rarity-unknown" }, name)).toEqual([]);
   });
 });

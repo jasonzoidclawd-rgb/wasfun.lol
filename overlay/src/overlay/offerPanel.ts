@@ -4,6 +4,7 @@
 // model output (unverified) and the panel says what it cannot know instead of
 // guessing.
 
+import type { ComboOdds, TwoWays } from "../model/comboOdds";
 import {
   gameOffer,
   nextScreenOdds,
@@ -32,6 +33,33 @@ export interface OfferPanelInput {
   reroll: WeightedReroll | null;
   /** An augment's name in the game's language. */
   name: (slug: string) => string;
+  /** Combo outs for the rounds to come (model/comboOdds.ts), worked out by the caller once per game state. */
+  combos?: ComboOdds | null;
+}
+
+/** Combo outs shown at most. */
+export const PANEL_COMBO_LINES = 4;
+
+const both = (chance: TwoWays) => `${percent(chance.three)}（全重骰 ${percent(chance.six)}）`;
+
+/** The combo lines: outs for the pairs the player holds one card of, then pairs still open. */
+export function comboLines(combos: ComboOdds, name: (slug: string) => string): string[] {
+  if (!combos.ok) return [];
+  const lines: string[] = [];
+  const left = `剩下 ${combos.rounds.length} 輪`;
+  for (const out of combos.outs.slice(0, PANEL_COMBO_LINES)) {
+    const head = `組合 ${name(out.held)} + ${name(out.partner)}：`;
+    if (out.blocked === "shown") lines.push(`${head}${name(out.partner)} 本局已出現過，不會再來`);
+    else if (out.blocked === "not-in-pool") lines.push(`${head}${name(out.partner)} 不在這隻英雄的牌池`);
+    else lines.push(`${head}${left}出現 ${name(out.partner)} ${both(out.chance)}`);
+  }
+  const live = combos.outs.filter((out) => !out.blocked).length;
+  if (combos.anyOut && live > 1) lines.push(`任一組合補齊：${both(combos.anyOut)}`);
+  for (const goal of combos.goals) {
+    const [a, b] = goal.augments;
+    lines.push(`還沒拿：${name(a)} + ${name(b)} 在不同輪都出現 ${both(goal.chance)}`);
+  }
+  return lines;
 }
 
 export function offerPanelLines(input: OfferPanelInput): string[] {
@@ -78,6 +106,7 @@ export function offerPanelLines(input: OfferPanelInput): string[] {
     .map((card) => `${name(card.slug)} ${percent(card.chance)}`)
     .join(" · ");
   if (top) lines.push(`最可能出現：${top}`);
+  if (input.combos) lines.push(...comboLines(input.combos, name));
   lines.push("若下一次是額外選擇（K/DA 小卡），以上不適用");
   return lines;
 }

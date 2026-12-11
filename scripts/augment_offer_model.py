@@ -18,12 +18,17 @@ What the model is, and what each part rests on (labels from CLAUDE.md "Claims ab
   limited to ARAMKit availableStages, minus every card already shown this game ("dead cards").
   Pool membership and stage limits are checked against our OCR screens (two independent sources);
   dead cards are measured on our screens.
-- the round's rarity follows the rarity chain counted on our first screens (measured in game).
+- round 1's rarity is counted on our first screens (measured in game). Later rounds follow the
+  rarity of the round before: counted on our first screens, or, with --picks, on the end-of-game
+  augment lists of every player with exactly four augments in our uploaded games (pick order =
+  list order, checked 799/803 against the overlay's screens). The pick counts cover ~800k players
+  on 26.23 against ~1k games of screens; `python3 scripts/augment_offer_model.py --picks-sql
+  --patch <patch>` prints their read-only query (one row per rarity sequence like "gsps").
 - cards are drawn without replacement with one weight per augment, fitted here with shrinkage
   toward 1 (tau chosen by two-fold cross-validation on games) - measured in game, our data only.
 Everything the model then predicts per champion is unverified.
 
-Usage: python3 scripts/augment_offer_model.py --rounds rounds.json --patch 26.23
+Usage: python3 scripts/augment_offer_model.py --rounds rounds.json --patch 26.23 [--picks picks.json]
 """
 from __future__ import annotations
 
@@ -246,13 +251,61 @@ def build(rows: list[dict], patch: str) -> dict:
     }
 
 
+RARITY_LETTER = {"silver": "s", "gold": "g", "prismatic": "p"}
+
+
+def picks_sql(patch: str) -> str:
+    """Read-only query: how many four-augment players picked each rarity sequence (e.g. "gsps")."""
+    rarity = load_catalog()[0]
+    values = ",".join(f"('{slug}','{RARITY_LETTER[r]}')" for slug, r in sorted(rarity.items()) if r in RARITY_LETTER)
+    return (
+        f"with r(slug, rar) as (values {values}), p as (select tp.augment_slugs a from public.telemetry_participants tp "
+        f"join public.telemetry_matches m on m.game_hash = tp.game_hash where m.patch = '{patch}' "
+        "and cardinality(tp.augment_slugs) = 4) select r1.rar||r2.rar||r3.rar||r4.rar seq, count(*) n from p "
+        "join r r1 on r1.slug = p.a[1] join r r2 on r2.slug = p.a[2] join r r3 on r3.slug = p.a[3] "
+        "join r r4 on r4.slug = p.a[4] group by 1 order by 1;"
+    )
+
+
+def pick_chain(sequences: dict[str, int]) -> dict[str, dict[str, dict[str, int]]]:
+    """Rarity of pick i+1 by rarity of pick i, from counts of four-letter rarity sequences."""
+    names = {v: k for k, v in RARITY_LETTER.items()}
+    out: dict[str, dict[str, collections.Counter]] = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
+    for seq, n in sequences.items():
+        if len(seq) != 4 or any(ch not in names for ch in seq):
+            raise ValueError(f"not a rarity sequence: {seq!r}")
+        for i in range(3):
+            out[f"{i + 1}-{i + 2}"][names[seq[i]]][names[seq[i + 1]]] += int(n)
+    return {k: {r: dict(c) for r, c in sorted(v.items())} for k, v in sorted(out.items())}
+
+
+def apply_picks(model: dict, sequences: dict[str, int]) -> dict:
+    """Later rounds' rarity from the end-of-game pick counts; the screen-counted chain is kept beside it."""
+    model["rarityChainScreens"] = model["rarityChain"]
+    model["rarityChain"] = {"first": model["rarityChain"]["first"], "next": pick_chain(sequences)}
+    model["sample"]["picks"] = {
+        "source": "telemetry_participants augment_slugs, players with exactly four augments",
+        "players": sum(int(n) for n in sequences.values()),
+    }
+    return model
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--rounds", required=True, help="exported rows JSON (see module docstring)")
+    ap.add_argument("--rounds", help="exported rows JSON (see module docstring)")
     ap.add_argument("--patch", required=True)
+    ap.add_argument("--picks", help='end-of-game rarity sequence counts JSON {"gsps": n, ...} (--picks-sql)')
+    ap.add_argument("--picks-sql", action="store_true", help="print the read-only query for --picks and stop")
     ap.add_argument("--out", default=str(ROOT / "data/internal/augment-offer-model.json"))
     args = ap.parse_args()
+    if args.picks_sql:
+        print(picks_sql(args.patch))
+        return
+    if not args.rounds:
+        ap.error("--rounds is required")
     model = build(json.loads(Path(args.rounds).read_text()), args.patch)
+    if args.picks:
+        model = apply_picks(model, json.loads(Path(args.picks).read_text()))
     Path(args.out).write_text(json.dumps(model, ensure_ascii=False, separators=(",", ":")) + "\n")
     print(json.dumps({k: model[k] for k in ("patch", "sample", "tau", "checks")}, indent=1))
 
