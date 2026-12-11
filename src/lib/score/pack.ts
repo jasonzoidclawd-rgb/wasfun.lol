@@ -120,6 +120,7 @@ export function providerLabel(provider: string | undefined): string {
   if (provider === "aramgg") return "aramgg.com";
   if (provider === "aramkit") return "aramkit.com";
   if (provider === "aramhex") return "github.com/czgreat/aramhex-data";
+  if (provider === "wasfun") return "wasfun.lol";
   return provider ?? "unknown";
 }
 

@@ -13,6 +13,7 @@ const COPY_TOKEN: Record<string, RegExp> = {
   aramgg: /aramgg/i,
   aramkit: /aramkit/i,
   aramhex: /aramhex/i,
+  wasfun: /wasfun/i,
 };
 /** the host each provider id publishes from (the catalog's meta.json names a URL, the feeds an id) */
 const PROVIDER_HOST: Record<string, string> = {
@@ -20,6 +21,7 @@ const PROVIDER_HOST: Record<string, string> = {
   aramgg: "aramgg.com",
   aramkit: "aramkit.com",
   aramhex: "github.com",
+  wasfun: "wasfun.lol",
 };
 /** provider id → the message-key suffix the selector (providerMessageKey) picks */
 const VARIANT: Record<string, string> = {
@@ -27,6 +29,7 @@ const VARIANT: Record<string, string> = {
   aramgg: "aramgg",
   aramkit: "aramkit",
   aramhex: "aramhex",
+  wasfun: "wasfun",
 };
 const host = (source: string) => source.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
 

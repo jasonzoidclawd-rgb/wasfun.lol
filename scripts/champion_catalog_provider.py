@@ -41,6 +41,8 @@ PROVIDERS = {
     "aramkit": {"name": "ARAMKit", "url": "https://aramkit.com"},
     # the gap filler while ARAMKit has no release for Riot's patch (aramhex_contract.py)
     "aramhex": {"name": "AramHex", "url": "https://github.com/czgreat/aramhex-data"},
+    # our own deduplicated games, a gap lane before AramHex (wasfun_stats_contract.py, owner decision 2026-12-11)
+    "wasfun": {"name": "wasfun.lol", "url": "https://wasfun.lol"},
 }
 TIER_BY_SOURCE_TIER = {1: "S+", 2: "S", 3: "A", 4: "B", 5: "C"}
 STAT_FIELDS = ("tier", "rank", "win_rate", "pick_rate")

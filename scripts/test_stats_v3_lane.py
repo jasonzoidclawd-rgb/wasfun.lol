@@ -19,11 +19,11 @@ SNAPSHOTTING_ARAMGG = 'mkdir -p "$DATA_DIR/stats-snapshots/2026-09-26"; echo new
 
 
 def run_lane(data: Path, fail_at: str, aramgg_exit: int = 2, aramgg_extra: str = "",
-             aramkit_exit: int | tuple[int, ...] = 2, aramhex_exit: int = 2,
+             aramkit_exit: int | tuple[int, ...] = 2, aramhex_exit: int = 2, own_exit: int = 2,
              cp_fails: bool = False) -> subprocess.CompletedProcess:
     """Stub python3: every step 'writes' its outputs; the step named fail_at exits 1.
-    The ARAMKit, AramHex and ARAMGG steps exit `aramkit_exit` / `aramhex_exit` /
-    `aramgg_exit` (2 = not enabled) and write their provider's feeds only on 0.
+    The ARAMKit, own-data, AramHex and ARAMGG steps exit `aramkit_exit` / `own_exit` /
+    `aramhex_exit` / `aramgg_exit` (2 = not enabled) and write their provider's feeds only on 0.
     `aramkit_exit` may be a sequence: one exit per ARAMKit call, in order.
     Every invocation is logged to $DATA_DIR/../calls; an ARAMKit call made with
     WASFUN_ARAMHEX_GAP=off is logged with a trailing ":gap-off"."""
@@ -37,6 +37,10 @@ case "$1" in *fetch_aramkit_stats*)
   code=${{exits[$((n - 1))]:-${{exits[-1]}}}}
   [ "$code" -eq 0 ] && for f in augment-stats-feed.json champion-build-feed.json; do echo '"provider": "aramkit"' > "$DATA_DIR/$f"; done
   exit "$code";;
+esac
+case "$1" in *fetch_own_stats*)
+  [ {own_exit} -eq 0 ] && for f in augment-stats-feed.json champion-build-feed.json; do echo '"provider": "wasfun"' > "$DATA_DIR/$f"; done
+  exit {own_exit};;
 esac
 case "$1" in *fetch_aramhex_stats*)
   [ {aramhex_exit} -eq 0 ] && for f in augment-stats-feed.json champion-build-feed.json; do echo '"provider": "aramhex"' > "$DATA_DIR/$f"; done
@@ -228,6 +232,7 @@ class AramkitRoutingTests(unittest.TestCase):
 
 
 ARAMHEX = "scripts/fetch_aramhex_stats.py"
+OWN = "scripts/fetch_own_stats.py"
 
 
 class AramhexGapTests(unittest.TestCase):
@@ -250,7 +255,7 @@ class AramhexGapTests(unittest.TestCase):
     def test_aramkit_behind_and_aramhex_has_the_patch_promotes_aramhex_alone(self):
         result, calls, files = self.lane((4,), aramhex_exit=0)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(calls[:2], [ARAMKIT, ARAMHEX])
+        self.assertEqual(calls[:3], [ARAMKIT, OWN, ARAMHEX])
         self.assertEqual(calls.count(ARAMKIT), 1)
         self.assertNotIn("scripts/fetch_aramgg_stats.py", calls)
         self.assertNotIn("scripts/scrape_mayhem_stats.py", calls)
@@ -258,14 +263,14 @@ class AramhexGapTests(unittest.TestCase):
     def test_aramhex_without_the_patch_reruns_aramkit_without_the_riot_patch_check(self):
         result, calls, files = self.lane((4, 0), aramhex_exit=2)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(calls[:3], [ARAMKIT, ARAMHEX, f"{ARAMKIT}:gap-off"])
+        self.assertEqual(calls[:4], [ARAMKIT, OWN, ARAMHEX, f"{ARAMKIT}:gap-off"])
         self.assertNotIn("scripts/fetch_aramgg_stats.py", calls)
 
     def test_failed_aramhex_keeps_its_newer_feeds_when_aramkit_is_still_behind(self):
         feed = '{"provenance": {"provider": "aramhex"}}'
         result, calls, files = self.lane((4, 4), aramhex_exit=3, feed=feed)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(calls[:3], [ARAMKIT, ARAMHEX, f"{ARAMKIT}:gap-off"])
+        self.assertEqual(calls[:4], [ARAMKIT, OWN, ARAMHEX, f"{ARAMKIT}:gap-off"])
         self.assertNotIn("scripts/fetch_aramgg_stats.py", calls)
         self.assertNotIn("scripts/scrape_mayhem_stats.py", calls)
 
@@ -282,6 +287,54 @@ class AramhexGapTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(calls[0], ARAMKIT)
         self.assertNotIn(ARAMHEX, calls)
+        self.assertNotIn(OWN, calls)
+
+
+class OwnDataGapTests(unittest.TestCase):
+    """Own data first in the gap (owner decision 2026-12-11); below its gate AramHex runs as before."""
+
+    def lane(self, aramkit_exit, own_exit: int = 2, aramhex_exit: int = 2, feed: str | None = None):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        data = Path(tmp.name) / "data"
+        data.mkdir()
+        for f in FILES:
+            (data / f).write_text("old")
+        if feed is not None:
+            (data / FILES[0]).write_text(feed)
+            (data / FILES[1]).write_text(feed)
+        result = run_lane(data, "nothing-fails", 0, aramkit_exit=aramkit_exit, aramhex_exit=aramhex_exit,
+                          own_exit=own_exit)
+        calls = (Path(tmp.name) / "calls").read_text().split()
+        return result, calls, {f: (data / f).read_text().strip() for f in FILES}
+
+    def test_own_data_over_the_gate_promotes_alone_and_aramhex_is_not_asked(self):
+        result, calls, files = self.lane((4,), own_exit=0, aramhex_exit=0)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(calls[:2], [ARAMKIT, OWN])
+        self.assertNotIn(ARAMHEX, calls)
+        self.assertNotIn("scripts/fetch_aramgg_stats.py", calls)
+        self.assertNotIn("scripts/scrape_mayhem_stats.py", calls)
+
+    def test_own_data_below_the_gate_hands_the_gap_to_aramhex(self):
+        result, calls, files = self.lane((4,), own_exit=2, aramhex_exit=0)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(calls[:3], [ARAMKIT, OWN, ARAMHEX])
+
+    def test_failed_own_data_keeps_its_newer_feeds_when_nobody_else_has_the_patch(self):
+        feed = '{"provenance": {"provider": "wasfun"}}'
+        result, calls, files = self.lane((4, 4), own_exit=3, aramhex_exit=2, feed=feed)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(calls[:4], [ARAMKIT, OWN, ARAMHEX, f"{ARAMKIT}:gap-off"])
+        self.assertNotIn("scripts/fetch_aramgg_stats.py", calls)
+        self.assertNotIn("scripts/scrape_mayhem_stats.py", calls)
+
+    def test_failed_aramkit_keeps_promoted_own_feeds_and_never_tries_aramgg(self):
+        feed = '{"provenance": {"provider": "wasfun"}}'
+        result, calls, files = self.lane((3,), feed=feed)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(calls, [ARAMKIT])
+        self.assertEqual(files[FILES[1]], feed)
 
 
 if __name__ == "__main__":

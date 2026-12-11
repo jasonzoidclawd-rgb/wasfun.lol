@@ -232,6 +232,21 @@ def _aramhex_release_patch() -> str:
     return release(AramhexHttpClient().fetch_version_payload())["patch"]
 
 
+def _wasfun_release_patch() -> str:
+    """Our own store's newest patch: the one the valid-game count of Riot's patch belongs to. Needs
+    SUPABASE_DB_URL + psql; without them the check is a gap (raises), never another provider's answer."""
+    from fetch_aramgg_stats import structural_patch_now
+    from wasfun_stats_client import WasfunStoreClient
+
+    structural = structural_patch_now()
+    if structural is None:
+        raise RuntimeError("no structural patch to count our own games for")
+    release = WasfunStoreClient(structural).fetch_version_payload()
+    if not release.get("matches"):
+        raise RuntimeError(f"no valid own games for {structural}")
+    return release["patch"]
+
+
 def _aramgg_release_patch() -> str:
     # config.json is ARAMGG's free endpoint; the key is still required to call it.
     from aramgg_adapter_contract import CONFIRMED_CONTRACT
@@ -247,6 +262,7 @@ PROVIDER_RELEASE_PATCH = {
     "aramkit": _aramkit_release_patch,
     "aramhex": _aramhex_release_patch,
     "aramgg": _aramgg_release_patch,
+    "wasfun": _wasfun_release_patch,
 }
 
 
