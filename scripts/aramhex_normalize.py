@@ -122,7 +122,17 @@ def _object(payload: object, where: str) -> dict:
 
 
 class AramhexNormalizer:
-    """Maps AramHex's files. See the module docstring."""
+    """Maps AramHex's files. See the module docstring.
+
+    `provider`, `population` and `_release` are the only provider-specific parts: the own-data lane
+    (wasfun_stats_normalize.WasfunNormalizer) reuses every count-to-row rule below with its own release."""
+
+    provider = PROVIDER
+    population = "tencent/CN"
+
+    @staticmethod
+    def _release(version: object) -> dict:
+        return release(version)
 
     def __init__(self, catalog: dict[str, dict] | None = None) -> None:
         self.catalog = catalog if catalog is not None else load_catalog()
@@ -130,13 +140,13 @@ class AramhexNormalizer:
 
     # ── release ────────────────────────────────────────────────────────────
     def release_identity(self, version: object) -> str:
-        return release(version)["dataVersion"]
+        return self._release(version)["dataVersion"]
 
     def release_patch(self, version: object) -> str:
-        return release(version)["patch"]
+        return self._release(version)["patch"]
 
     def check_lists(self, version: object, global_payload: object, index_payload: object) -> None:
-        release(version)
+        self._release(version)
         self._pairs(global_payload)
         self._heroes(index_payload)
 
@@ -202,7 +212,7 @@ class AramhexNormalizer:
             source_id=aid, source_name=card["name"], rarity=card["rarity"],  # type: ignore[arg-type]
             availability="live", win_rate_pct=to_pct(wins / games, SCALE, f"augment {aid} win rate"),  # type: ignore[arg-type]
             pick_rate_pct=to_pct(games / player_games, SCALE, f"augment {aid} pick rate"),  # type: ignore[arg-type]
-            games=games, wins=wins, source_key=card["augmentId"], population="tencent/CN",
+            games=games, wins=wins, source_key=card["augmentId"], population=self.population,
             source_rank=rank, source_tier=tiers[aid],
         ) for rank, (aid, card, games, wins) in enumerate(kept, start=1)]
         self.report["augmentsNotInCatalog"] = sorted(not_in_catalog, key=_id_order)
@@ -212,7 +222,7 @@ class AramhexNormalizer:
         return out
 
     def global_rows(self, version: object, global_augments: object) -> tuple[NormalizedGlobalAugment, ...]:
-        return tuple(self._global_augments(release(version), global_augments))
+        return tuple(self._global_augments(self._release(version), global_augments))
 
     # ── one champion ───────────────────────────────────────────────────────
     def _champion_augments(self, cid: str, rows: object, champion_games: int, champion_wr: float,
@@ -245,7 +255,7 @@ class AramhexNormalizer:
             source_augment_id=aid, rarity=card["rarity"],
             win_rate_pct=to_pct(wins / games, SCALE, f"{cid} {aid} win rate"),
             pick_rate_pct=to_pct(games / champion_games, SCALE, f"{cid} {aid} pick rate"),
-            games=games, wins=wins, win_rate_semantics="champion-specific", population="tencent/CN",
+            games=games, wins=wins, win_rate_semantics="champion-specific", population=self.population,
             source_rank=rank, source_tier=tiers[aid],
         ) for rank, (_, games, aid, card, wins) in enumerate(scored, start=1))
 
@@ -272,7 +282,7 @@ class AramhexNormalizer:
     def normalize(self, version: object, global_augments: object, index: object,
                   details: dict[str, object]) -> NormalizedAramggBatch:
         self.report = {}
-        rel = release(version)
+        rel = self._release(version)
         glob = self._global_augments(rel, global_augments)
         heroes = self._heroes(index)
         wanted = self.champion_ids(index)
@@ -292,7 +302,7 @@ class AramhexNormalizer:
                 pick_rate_pct=to_pct(games / rel["matches"], SCALE, f"heroes.json {cid} pick rate"),
                 games=games,
                 augments=self._champion_augments(cid, detail.get("augments"), games, wins / games, found),
-                population="tencent/CN",
+                population=self.population,
                 source_tier=tiers[cid],
                 source_rank=rank,
                 loadout=_loadout(cid, {"summoners": summoners}, self.catalog, found) if summoners else None,
@@ -310,7 +320,7 @@ class AramhexNormalizer:
         })
         return NormalizedAramggBatch(
             observation=Observation(patch=rel["patch"], observed_at=rel["observedAt"], data_date=rel["dataDate"],
-                                    data_version=rel["dataVersion"], provider=PROVIDER,
+                                    data_version=rel["dataVersion"], provider=self.provider,
                                     source_patch=rel["gamePatch"], published_at=None),
             global_augments=tuple(glob),
             champions=tuple(champions),

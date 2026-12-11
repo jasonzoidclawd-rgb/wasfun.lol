@@ -53,6 +53,17 @@ describe("describeStatsProvider", () => {
     expect(describeStatsProvider(feed("aramgg"), null).perChampionAugmentWr).toBe("unknown");
   });
 
+  it("maps our own game counts (the own-data gap lane) with champion-specific per-champion augment WR", () => {
+    expect(describeStatsProvider(feed("wasfun"), build("champion-specific"))).toEqual({
+      id: "wasfun",
+      name: "wasfun.lol",
+      url: "https://wasfun.lol",
+      perChampionAugmentWr: "champion-specific",
+    });
+    expect(providerMessageKey("lead", describeStatsProvider(feed("wasfun"), null))).toBe("lead_wasfun");
+    expect(describeCatalogSource("https://wasfun.lol").id).toBe("wasfun");
+  });
+
   it("selects a provider-specific message key; unknown falls back to the legacy variant", () => {
     expect(providerMessageKey("sources_p", describeStatsProvider(feed("aramgg"), null))).toBe("sources_p_aramgg");
     expect(providerMessageKey("sources_p", describeStatsProvider(feed("aramkit"), null))).toBe("sources_p_aramkit");
@@ -79,11 +90,12 @@ describe("statistics copy follows the promoted provider", () => {
   for (const locale of LOCALES) {
     const m = messages(locale);
 
-    it(`${locale}: provider-dependent keys exist only as _aramkit, _aramhex, _aramgg and _arammayhem variants`, () => {
+    it(`${locale}: provider-dependent keys exist only as _aramkit, _aramhex, _wasfun, _aramgg and _arammayhem variants`, () => {
       for (const [ns, key] of PROVIDER_KEYS) {
         expect(m[ns][key], `${locale} ${ns}.${key} must not exist un-variant`).toBeUndefined();
         expect(typeof m[ns][`${key}_aramkit`], `${locale} ${ns}.${key}_aramkit`).toBe("string");
         expect(typeof m[ns][`${key}_aramhex`], `${locale} ${ns}.${key}_aramhex`).toBe("string");
+        expect(typeof m[ns][`${key}_wasfun`], `${locale} ${ns}.${key}_wasfun`).toBe("string");
         expect(typeof m[ns][`${key}_aramgg`], `${locale} ${ns}.${key}_aramgg`).toBe("string");
         expect(typeof m[ns][`${key}_arammayhem`], `${locale} ${ns}.${key}_arammayhem`).toBe("string");
       }
@@ -96,13 +108,17 @@ describe("statistics copy follows the promoted provider", () => {
         expect(legacy, `${ns}.${key}_arammayhem`).toMatch(/arammayhem/i);
         expect(legacy, `${ns}.${key}_arammayhem`).not.toMatch(/aramgg|tencent|騰訊|腾讯|テンセント|텐센트/i);
         expect(gg, `${ns}.${key}_aramgg`).toMatch(/ARAMGG/);
-        expect(gg, `${ns}.${key}_aramgg`).not.toMatch(/arammayhem|aramkit|aramhex/i);
+        expect(gg, `${ns}.${key}_aramgg`).not.toMatch(/arammayhem|aramkit|aramhex|wasfun/i);
         const hex = m[ns][`${key}_aramhex`];
         expect(hex, `${ns}.${key}_aramhex`).toMatch(/AramHex/);
-        expect(hex, `${ns}.${key}_aramhex`).not.toMatch(/arammayhem|aramgg|aramkit|tencent|騰訊|腾讯|テンセント|텐센트/i);
+        expect(hex, `${ns}.${key}_aramhex`).not.toMatch(/arammayhem|aramgg|aramkit|wasfun|tencent|騰訊|腾讯|テンセント|텐센트/i);
         const kit = m[ns][`${key}_aramkit`];
         expect(kit, `${ns}.${key}_aramkit`).toMatch(/ARAMKit/);
-        expect(kit, `${ns}.${key}_aramkit`).not.toMatch(/arammayhem|aramgg|aramhex|tencent|騰訊|腾讯|テンセント|텐센트/i);
+        expect(kit, `${ns}.${key}_aramkit`).not.toMatch(/arammayhem|aramgg|aramhex|wasfun|tencent|騰訊|腾讯|テンセント|텐센트/i);
+        // our own games come from many servers: the copy names wasfun.lol and never another provider or a China-only sample
+        const own = m[ns][`${key}_wasfun`];
+        expect(own, `${ns}.${key}_wasfun`).toMatch(/wasfun\.lol/);
+        expect(own, `${ns}.${key}_wasfun`).not.toMatch(/arammayhem|aramgg|aramkit|aramhex|tencent|騰訊|腾讯|テンセント|텐센트|國服|国服/i);
       }
     });
 
@@ -122,10 +138,11 @@ describe("statistics copy follows the promoted provider", () => {
       expect(m.planMeter.footnote_aramgg).toContain("{wrNote}");
       expect(m.planMeter.footnote_aramkit).toContain("{wrNote}");
       expect(m.planMeter.footnote_aramhex).toContain("{wrNote}");
+      expect(m.planMeter.footnote_wasfun).toContain("{wrNote}");
       expect(m.planMeter.footnote_arammayhem).toContain("{wrNote}");
       expect(typeof m.planMeter.wrNote_globalCopy).toBe("string");
       expect(m.planMeter.wrNote_championSpecific).toContain("{source}");
-      for (const k of ["footnote_aramkit", "footnote_aramhex", "footnote_aramgg", "footnote_arammayhem", "wrNote_championSpecific"]) {
+      for (const k of ["footnote_aramkit", "footnote_aramhex", "footnote_wasfun", "footnote_aramgg", "footnote_arammayhem", "wrNote_championSpecific"]) {
         expect(m.planMeter[k], k).not.toMatch(/(copy of the global|複製|复制|複製|복사)/i);
       }
     });

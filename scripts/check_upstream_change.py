@@ -180,13 +180,13 @@ def decide(
         signals.append(f"cdragon {cdragon_build.split('+', 1)[0]}")
     stats = stats or {}
     aramkit_behind = False
-    if aramkit_release and stats.get("provider") == "aramhex":
+    if aramkit_release and stats.get("provider") in ("aramhex", "wasfun"):
         from aramgg_normalize import patch_from_client_version
         from aramkit_normalize import DATA_PATH_RE
 
         match = DATA_PATH_RE.fullmatch(aramkit_release)
         aramkit_patch = patch_from_client_version(match.group(1), "ARAMKit dataPath") if match else None
-        # an ARAMKit release older than the gap filler's patch would not replace it
+        # an ARAMKit release older than a gap lane's patch (AramHex, own data) would not replace it
         aramkit_behind = _patch_older(aramkit_patch, stats.get("patch"))
     if aramhex_is_news(stats, published, aramhex_release):
         reasons.append(f"aramhex: release {aramhex_release['dataVersion']} for patch {published} "

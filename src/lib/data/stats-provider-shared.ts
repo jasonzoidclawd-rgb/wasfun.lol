@@ -5,7 +5,7 @@
  * arammayhem.com fallback). Pure and client-safe; the file-reading half is stats-provider.ts.
  */
 
-export type StatsProviderId = "aramkit" | "aramhex" | "aramgg" | "arammayhem" | "unknown";
+export type StatsProviderId = "aramkit" | "aramhex" | "wasfun" | "aramgg" | "arammayhem" | "unknown";
 export type PerChampionAugmentWr = "champion-specific" | "global-copy" | "unknown";
 
 export type StatsProvider = {
@@ -22,6 +22,8 @@ const ARAMKIT = { name: "ARAMKit", url: "https://aramkit.com" } as const;
 // the gap filler while ARAMKit has no release for Riot's patch (scripts/aramhex_contract.py);
 // its CC BY-NC licence asks for credit to the repository, so the link goes there
 const ARAMHEX = { name: "AramHex", url: "https://github.com/czgreat/aramhex-data" } as const;
+// our own deduplicated games, a gap lane before AramHex (scripts/wasfun_stats_contract.py, owner decision 2026-12-11)
+const WASFUN = { name: "wasfun.lol", url: "https://wasfun.lol" } as const;
 const ARAMGG = { name: "ARAMGG", url: "https://aramgg.com" } as const;
 const ARAMMAYHEM = { name: "arammayhem.com", url: "https://arammayhem.com" } as const;
 
@@ -33,16 +35,19 @@ export function describeStatsProvider(augmentFeed: FeedLike, buildFeed: BuildFee
     status === "champion-specific" || status === "global-copy" ? status : "unknown";
   if (provider === "aramkit") return { id: "aramkit", ...ARAMKIT, perChampionAugmentWr };
   if (provider === "aramhex") return { id: "aramhex", ...ARAMHEX, perChampionAugmentWr };
+  if (provider === "wasfun") return { id: "wasfun", ...WASFUN, perChampionAugmentWr };
   if (provider === "aramgg") return { id: "aramgg", ...ARAMGG, perChampionAugmentWr };
   if (provider === "arammayhem.com") return { id: "arammayhem", ...ARAMMAYHEM, perChampionAugmentWr };
   // Unrecognised or missing: the legacy name/link keep the pre-switch behaviour, but the id says it is unproven.
   return { id: "unknown", ...ARAMMAYHEM, perChampionAugmentWr };
 }
 
-/** `<base>_aramkit`, `<base>_aramhex`, `<base>_aramgg` or `<base>_arammayhem`; an unknown provider keeps the legacy copy. */
+/** `<base>_aramkit`, `<base>_aramhex`, `<base>_wasfun`, `<base>_aramgg` or `<base>_arammayhem`; an unknown provider keeps the legacy copy. */
 export function providerMessageKey(base: string, provider: Pick<StatsProvider, "id">): string {
   const suffix =
-    provider.id === "aramkit" || provider.id === "aramhex" || provider.id === "aramgg" ? provider.id : "arammayhem";
+    provider.id === "aramkit" || provider.id === "aramhex" || provider.id === "wasfun" || provider.id === "aramgg"
+      ? provider.id
+      : "arammayhem";
   return `${base}_${suffix}`;
 }
 
@@ -54,8 +59,10 @@ export function describeCatalogSource(source: unknown): StatsProvider {
       ? "aramkit"
       : host === "github.com" && /^https?:\/\/github\.com\/czgreat\/aramhex-data\/?$/.test(String(source))
         ? "aramhex"
-        : host === "aramgg.com"
-          ? "aramgg"
+        : host === "wasfun.lol"
+          ? "wasfun"
+          : host === "aramgg.com"
+            ? "aramgg"
           : host === "arammayhem.com"
             ? "arammayhem.com"
             : undefined;

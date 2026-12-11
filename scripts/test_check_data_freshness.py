@@ -456,7 +456,7 @@ class UpstreamProviderTests(unittest.TestCase):
         import tempfile
         import check_data_freshness as cdf
         asked = []
-        readers = {name: (lambda name=name: asked.append(name) or "26.23") for name in ("aramkit", "aramhex", "aramgg")}
+        readers = {name: (lambda name=name: asked.append(name) or "26.23") for name in ("aramkit", "aramhex", "aramgg", "wasfun")}
         with tempfile.TemporaryDirectory() as d:
             feed = {"provenance": {"provider": provider}} if provider else {}
             Path(d, "augment-stats-feed.json").write_text(json.dumps(feed))
@@ -465,7 +465,7 @@ class UpstreamProviderTests(unittest.TestCase):
                 return cdf.fetch_upstream_patch(Path(d)), asked
 
     def test_each_promoted_provider_is_asked_for_its_own_release(self):
-        for provider in ("aramkit", "aramhex", "aramgg"):
+        for provider in ("aramkit", "aramhex", "aramgg", "wasfun"):
             self.assertEqual(self.ask(provider), ("26.23", [provider]))
 
     def test_an_unknown_provider_is_a_gap_not_another_sites_patch(self):

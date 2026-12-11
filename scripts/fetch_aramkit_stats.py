@@ -22,8 +22,9 @@ refresh at once and the previous feeds stay.
 The lane runs only when switched on (`WASFUN_ARAMKIT_LANE=on`, or --enable for
 a manual run).
 
-Gap rule (owner decision 2026-11-06, "Gap filler, ship now"): while the AramHex
-gap lane is on (`WASFUN_ARAMHEX_LANE=on`), this lane steps aside, touching
+Gap rule (owner decision 2026-11-06, "Gap filler, ship now"): while a gap lane
+is on (the AramHex lane `WASFUN_ARAMHEX_LANE=on`, or the own-data lane
+`WASFUN_OWN_STATS_LANE=on`, owner decision 2026-12-11), this lane steps aside, touching
 nothing, when ARAMKit's newest release is older than Riot's structural patch
 (so AramHex may fill the gap) or older than the feeds already promoted (never
 step back a patch). `WASFUN_ARAMHEX_GAP=off` drops the first check only:
@@ -54,6 +55,8 @@ LANE_SWITCH = "WASFUN_ARAMKIT_LANE"
 # every champion file again (--resume, --replay); never validated, promoted or committed
 RAW_ARCHIVE_DIR = ROOT / ".aramkit-raw-archive"
 GAP_LANE_SWITCH = "WASFUN_ARAMHEX_LANE"
+# the own-data lane (fetch_own_stats.py) fills the same gap, before AramHex
+OWN_GAP_LANE_SWITCH = "WASFUN_OWN_STATS_LANE"
 GAP_CHECK_SWITCH = "WASFUN_ARAMHEX_GAP"
 STEPPED_ASIDE = 4
 
@@ -74,11 +77,17 @@ def promoted_patch(data_dir: Path = INTERNAL_DATA_DIR) -> str | None:
     return patch if isinstance(patch, str) else None
 
 
+def gap_lane_on(environ: dict | None = None) -> bool:
+    """A gap lane (AramHex or own data) is switched on."""
+    env = os.environ if environ is None else environ
+    return any(env.get(name, "").strip().lower() == "on" for name in (GAP_LANE_SWITCH, OWN_GAP_LANE_SWITCH))
+
+
 def gap_reason(release_patch: str, structural: str | None, promoted: str | None,
                environ: dict | None = None) -> str | None:
-    """Why this lane steps aside for the AramHex gap lane, or None to run as usual."""
+    """Why this lane steps aside for a gap lane, or None to run as usual."""
     env = os.environ if environ is None else environ
-    if env.get(GAP_LANE_SWITCH, "").strip().lower() != "on":
+    if not gap_lane_on(env):
         return None
     if _older(release_patch, promoted):
         return f"ARAMKit's newest release is {release_patch}; the promoted feeds already hold {promoted}"
@@ -117,7 +126,7 @@ def main(argv: list[str] | None = None) -> int:
     if structural is None:
         print("warning: no structural patch (patch-metadata.json): the patch cross-check is skipped", file=sys.stderr)
     normalizer = AramkitNormalizer()
-    if not args.replay and os.environ.get(GAP_LANE_SWITCH, "").strip().lower() == "on":
+    if not args.replay and gap_lane_on():
         try:
             release_patch = normalizer.release_patch(client.fetch_version_payload())
         except Exception as exc:  # noqa: BLE001 - the refresh below reports the same failure
@@ -125,7 +134,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"warning: ARAMKit release check failed ({exc}); running the refresh as usual", file=sys.stderr)
         reason = gap_reason(release_patch, structural, promoted_patch()) if release_patch else None
         if reason:
-            print(f"ARAMKit lane stepped aside for the AramHex gap lane: {reason}")
+            print(f"ARAMKit lane stepped aside for the gap lanes: {reason}")
             return STEPPED_ASIDE
     try:
         summary = run_refresh(client, normalizer, ARAMKIT_CONTRACT,

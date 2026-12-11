@@ -79,6 +79,14 @@ jobs:
           # recorded in scripts/aramhex_contract.py). Anything but "on" turns
           # the gap filler off and leaves ARAMKit as it was.
           WASFUN_ARAMHEX_LANE: "on"
+          # Our own deduplicated games as a gap lane BEFORE AramHex (owner
+          # decision 2026-12-11, "use our own data 去重"; scripts/fetch_own_stats.py):
+          # promotes Riot's patch only once 90% of champions and of the augment
+          # pool have 400+ valid games. Switched on by the owner (2026-12-11,
+          # "直接打開"); anything but "on" turns it off. It reads the match
+          # store through psql with SUPABASE_DB_URL.
+          WASFUN_OWN_STATS_LANE: "on"
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           ARAMGG_DATA_API_KEY: ${{ secrets.ARAMGG_DATA_API_KEY }}
         run: ./scripts/update-data.sh
 
@@ -283,6 +291,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          # only read while our own data holds the feeds (check_data_freshness._wasfun_release_patch)
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: |
           set +e
           python3 scripts/check_data_freshness.py --json > freshness.json

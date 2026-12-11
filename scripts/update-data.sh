@@ -490,23 +490,36 @@ run_stats_v3() {
   # has none (2) or fails (3), the ARAMKit lane reruns without the Riot-patch
   # check, and a 4 then means the promoted feeds are newer than ARAMKit's and stay.
   # Once ARAMKit publishes Riot's patch it takes the feeds back on the next run.
+  #
+  # Own-data gap lane (owner decision 2026-12-11, "use our own data 去重";
+  # scripts/fetch_own_stats.py): with WASFUN_OWN_STATS_LANE=on it runs first in
+  # the gap, before AramHex, and promotes our own deduplicated games for Riot's
+  # patch once they pass its readiness gate; below the gate (2) or on a failure
+  # (3) AramHex gets the gap as before.
   local aramkit=0
   python3 scripts/fetch_aramkit_stats.py || aramkit=$?
   if [ "$aramkit" -eq 4 ]; then
-    local aramhex=0
-    python3 scripts/fetch_aramhex_stats.py || aramhex=$?
-    if [ "$aramhex" -eq 0 ]; then
+    local own=0
+    python3 scripts/fetch_own_stats.py || own=$?
+    if [ "$own" -eq 0 ]; then
       aramkit=0
     else
-      [ "$aramhex" -ne 2 ] && DEGRADED_LANES+=("aramhex")
-      aramkit=0
-      WASFUN_ARAMHEX_GAP=off python3 scripts/fetch_aramkit_stats.py || aramkit=$?
-      [ "$aramkit" -eq 4 ] && aramkit=0
+      [ "$own" -ne 2 ] && DEGRADED_LANES+=("wasfun")
+      local aramhex=0
+      python3 scripts/fetch_aramhex_stats.py || aramhex=$?
+      if [ "$aramhex" -eq 0 ]; then
+        aramkit=0
+      else
+        [ "$aramhex" -ne 2 ] && DEGRADED_LANES+=("aramhex")
+        aramkit=0
+        WASFUN_ARAMHEX_GAP=off python3 scripts/fetch_aramkit_stats.py || aramkit=$?
+        [ "$aramkit" -eq 4 ] && aramkit=0
+      fi
     fi
   fi
-  # the feeds count as a production provider's when ARAMKit's or the AramHex gap lane's
+  # the feeds count as a production provider's when ARAMKit's or a gap lane's (AramHex, own data)
   local promoted_aramkit=0
-  grep -Eq '"provider": *"(aramkit|aramhex)"' "$DATA_DIR/augment-stats-feed.json" "$DATA_DIR/champion-build-feed.json" 2>/dev/null \
+  grep -Eq '"provider": *"(aramkit|aramhex|wasfun)"' "$DATA_DIR/augment-stats-feed.json" "$DATA_DIR/champion-build-feed.json" 2>/dev/null \
     && promoted_aramkit=1
   local aramgg=2
   if [ "$aramkit" -eq 0 ]; then
