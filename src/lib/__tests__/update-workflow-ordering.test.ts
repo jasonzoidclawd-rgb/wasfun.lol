@@ -210,3 +210,28 @@ describe("data publishers run normal CI before they push", () => {
     expect(read(file)).toMatch(checkout);
   });
 });
+
+
+describe("data publication failures are not freshness-only issues", () => {
+  const workflow = readFileSync(
+    path.join(process.cwd(), ".github/workflows/update-data.yml"),
+    "utf-8",
+  );
+  const notify = workflow.slice(workflow.indexOf("- name: Notify on failure"));
+  const close = workflow.slice(
+    workflow.indexOf("- name: Close publish failure issue after a successful data publish"),
+    workflow.indexOf("- name: Notify on failure"),
+  );
+
+  test("freshness recovery cannot close a failed publication issue", () => {
+    expect(notify).toContain("--label data-publish-failure");
+    expect(notify).not.toContain("--label data-staleness");
+    expect(notify).not.toContain("steps.freshness.outputs.issue");
+  });
+
+  test("a publish failure is closed only after a later real data publish succeeds", () => {
+    expect(close).toContain("if: success() && steps.stage.outputs.publish == 'true'");
+    expect(close).toContain("--label data-publish-failure");
+    expect(close).toContain("gh issue close");
+  });
+});
