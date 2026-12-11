@@ -68,6 +68,9 @@ a checked-in snapshot only drifts.
   The drain is paused unless `WASFUN_TELEMETRY_DRAIN=1` in `/etc/wasfun/web.env`
   (2026-12-09, Supabase disk IO budget); paused receipts stay
   "stored" and are drained once it is switched back on.
+  `scripts/own_stats_readiness.py` says per patch whether these games are
+  enough to stand in for ARAMKit (champion and augment gates, pair coverage,
+  cross-source check against the promoted ARAMKit feeds); internal only.
 - Augment offer odds (owner test, decision 2026-12-09: owner first, paid
   members once he says it is ready): `scripts/augment_offer_model.py` writes
   `data/internal/augment-offer-model.json`; `/admin/offer-odds` shows it to the
