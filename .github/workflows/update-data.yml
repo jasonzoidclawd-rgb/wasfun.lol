@@ -347,23 +347,35 @@ jobs:
 
       # The Mac mini deploy (deploy/mac-mini/deploy.sh) picks up main on its own — no explicit step needed
 
+      # A freshness-only check may be healthy even when this publish job failed
+      # its content tests. Keep publish failures in a separate issue class so a
+      # later Freshness Check cannot close them merely because upstream is fresh.
+      - name: Close publish failure issue after a successful data publish
+        if: success() && steps.stage.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create data-publish-failure --color B60205 --description "Data publisher failed before a successful publish" 2>/dev/null || true
+          for n in $(gh issue list --label data-publish-failure --state open --limit 20 --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "A subsequent data publish completed successfully. Run: $RUN_URL"
+          done
+
       - name: Notify on failure
         if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          # Surface silent scrape decay: reuse a single open issue rather than spamming.
-          gh label create data-staleness --color D93F0B --description "Automated data refresh failed" 2>/dev/null || true
-          existing="${{ steps.freshness.outputs.issue }}"
-          if [ -z "$existing" ]; then
-            existing=$(gh issue list --label data-staleness --state open --limit 1 --json number --jq '.[0].number')
-          fi
+          # Publish failures have their own label: freshness-only recovery must
+          # not close an issue for a run that failed before publishing.
+          gh label create data-publish-failure --color B60205 --description "Data publisher failed before a successful publish" 2>/dev/null || true
+          existing=$(gh issue list --label data-publish-failure --state open --limit 1 --json number --jq '.[0].number')
           if [ -n "$existing" ]; then
             gh issue comment "$existing" --body "Data update run failed again: $RUN_URL"
           else
             gh issue create \
-              --title "Data update workflow failed — data may be going stale" \
-              --label data-staleness \
-              --body "The daily \`update-data\` run failed, so \`public/data/\` was not refreshed. Investigate before the published patch data drifts. Run: $RUN_URL"
+              --title "Data update workflow failed — public data was not refreshed" \
+              --label data-publish-failure \
+              --body "The daily \`update-data\` run failed before publishing \`public/data/\`. Investigate the failed gate. Run: $RUN_URL"
           fi
