@@ -7,7 +7,8 @@ import { allNames, displayName } from "../model/names";
 import { keyAugments } from "../model/keyAugments";
 import { badgeLocale, cardTier, tierLetter } from "../model/presentation";
 import { poolIsCurrent, rerollBeatsBest, withheldRates } from "../model/reroll";
-import { weightedReroll } from "../model/offerOdds";
+import { gameOffer, weightedReroll } from "../model/offerOdds";
+import { comboOdds } from "../model/comboOdds";
 import { offerPanelLines } from "./offerPanel";
 import { useOfferMemory } from "./useOfferMemory";
 import { useOwnerPreview } from "./useOwnerPreview";
@@ -372,6 +373,21 @@ export default function Overlay() {
           rarityOf,
         )
       : null);
+  // The owner's combo outs for the rounds to come (model/comboOdds.ts), worked
+  // out once per game state between screens: a few thousand simulated games.
+  const combos = useMemo(
+    () =>
+      ownerOffer && !scan.pickOpen
+        ? comboOdds({
+            offer: ownerOffer,
+            game: gameOffer(ownerOffer, offerMemory),
+            dead: offerMemory.dead,
+            taken: takenSlugs,
+            pairs: fetched?.pairs ?? [],
+          })
+        : null,
+    [ownerOffer, scan.pickOpen, offerMemory, takenSlugs, fetched],
+  );
 
   // An augment's name as the game shows it, for the partner a badge names.
   const augmentName = useMemo(() => {
@@ -516,6 +532,7 @@ export default function Overlay() {
             pickOpen: scan.pickOpen,
             reroll: weighted,
             name: augmentName,
+            combos,
           }).join("\n")}
         </pre>
       )}

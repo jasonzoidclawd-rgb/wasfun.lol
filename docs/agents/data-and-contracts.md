@@ -79,6 +79,11 @@ a checked-in snapshot only drifts.
   it only with `"owner_preview": true` in its settings.json (no tray switch).
   Uploads carry each player's `spellIds` and each screen's `champLevel` once
   migration `20261210_telemetry_spells_and_screen_level.sql` is applied.
+  Rarity transitions between rounds come from end-of-game pick sequences
+  (`--picks`, query from `--picks-sql`); round 1 stays on OCR first screens.
+  The same owner panel shows combo outs (`overlay/src/model/comboOdds.ts`):
+  the chance the rounds left still offer the partner of a pair from the
+  champion's pair list. No win rate is shown there (Riot overlay policy).
 - Website visitors online: the serving process copies Google Analytics realtime
   counts (30 minutes, 5 minutes, per country; aggregates only) into the single
   Supabase row `site_live` once a minute (`src/lib/vitals/site-live.ts`, started

@@ -58,3 +58,24 @@ class Weights(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PickChain(unittest.TestCase):
+    def test_counts_each_step_of_each_sequence(self):
+        chain = m.pick_chain({"gsps": 3, "ggpg": 2})
+        self.assertEqual(chain["1-2"], {"gold": {"silver": 3, "gold": 2}})
+        self.assertEqual(chain["2-3"], {"gold": {"prismatic": 2}, "silver": {"prismatic": 3}})
+        self.assertEqual(chain["3-4"], {"prismatic": {"silver": 3, "gold": 2}})
+
+    def test_refuses_anything_but_four_rarity_letters(self):
+        for bad in ("gsp", "gspx", "GSPS"):
+            with self.assertRaises(ValueError):
+                m.pick_chain({bad: 1})
+
+    def test_keeps_round_one_and_the_screen_chain_beside_it(self):
+        model = {"rarityChain": {"first": {"gold": 5}, "next": {"1-2": {"gold": {"gold": 1}}}}, "sample": {}}
+        out = m.apply_picks(model, {"gggg": 4})
+        self.assertEqual(out["rarityChain"]["first"], {"gold": 5})
+        self.assertEqual(out["rarityChain"]["next"]["1-2"], {"gold": {"gold": 4}})
+        self.assertEqual(out["rarityChainScreens"]["next"]["1-2"], {"gold": {"gold": 1}})
+        self.assertEqual(out["sample"]["picks"]["players"], 4)

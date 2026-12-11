@@ -1,0 +1,220 @@
+// Combo outs (owner test): with the offer model (offerOdds.ts), the chance the
+// rest of this game still shows the card that completes a pair from the
+// champion's pair list (combos.ts). Like outs in hold'em: the partner cards
+// are the outs, the cards already shown are dead, the remaining regular
+// rounds are the streets to come.
+//
+// The rounds still to come are simulated (seeded, so the same game state
+// always gives the same numbers): each round's rarity from the rarity chain,
+// three cards by weight without replacement (six when every slot is
+// rerolled), every card shown becoming dead for the rounds after. Extra picks
+// (K/DA photocards) have no known rule and are left out. Every number here is
+// a model output (unverified).
+
+import type { AugmentPair } from "./combos";
+import {
+  OFFER_RARITIES,
+  REGULAR_ROUNDS,
+  offerDeck,
+  screenRarityOdds,
+  type DeckEntry,
+  type GameOffer,
+  type OfferInputs,
+  type OfferRarity,
+} from "./offerOdds";
+
+export const COMBO_TRIALS = 4000;
+const COMBO_SEED = 20261211;
+
+/** Seeded generator (mulberry32), the same as the site model's. */
+export function seededRandom(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function pickRarity(odds: Record<OfferRarity, number>, rand: () => number): OfferRarity {
+  let r = rand();
+  for (const rarity of OFFER_RARITIES) {
+    r -= odds[rarity];
+    if (r < 0) return rarity;
+  }
+  return OFFER_RARITIES.filter((rarity) => odds[rarity] > 0).at(-1) ?? "gold";
+}
+
+/** A deck with its running weight totals, built once per rarity and round. */
+interface Prepared {
+  slugs: string[];
+  cumulative: number[];
+}
+
+function prepare(deck: readonly DeckEntry[]): Prepared {
+  let total = 0;
+  return { slugs: deck.map((card) => card.slug), cumulative: deck.map((card) => (total += card.weight)) };
+}
+
+/**
+ * `count` cards by weight without replacement, skipping cards in `gone`: a
+ * draw that lands on a card already gone is drawn again, which gives each
+ * remaining card the same chance as drawing from the deck without them.
+ */
+function draw(deck: Prepared, gone: ReadonlySet<string>, count: number, rand: () => number): string[] {
+  const out: string[] = [];
+  const left = deck.slugs.filter((slug) => !gone.has(slug)).length;
+  const total = deck.cumulative.at(-1) ?? 0;
+  while (out.length < Math.min(count, left)) {
+    const r = rand() * total;
+    let lo = 0;
+    let hi = deck.cumulative.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (deck.cumulative[mid] > r) hi = mid;
+      else lo = mid + 1;
+    }
+    const slug = deck.slugs[lo];
+    if (!gone.has(slug) && !out.includes(slug)) out.push(slug);
+  }
+  return out;
+}
+
+/** Two chances for one event: three cards a round, and six when every slot is rerolled once. */
+export interface TwoWays {
+  three: number;
+  six: number;
+}
+
+/** A pair the player holds one card of: the chance its partner still comes up. */
+export interface ComboOut {
+  held: string;
+  partner: string;
+  /** Why it cannot come up, when it cannot. */
+  blocked: "shown" | "not-in-pool" | null;
+  chance: TwoWays;
+}
+
+/** A pair the player holds neither card of: the chance both come up in different rounds. */
+export interface ComboGoal {
+  augments: [string, string];
+  chance: TwoWays;
+}
+
+export type ComboOdds =
+  | { ok: true; rounds: number[]; outs: ComboOut[]; anyOut: TwoWays | null; goals: ComboGoal[] }
+  | { ok: false; reason: "no-rounds-left" | "round-unknown" | "rarity-unknown" };
+
+export interface ComboOddsInput {
+  offer: OfferInputs;
+  game: GameOffer;
+  dead: ReadonlySet<string>;
+  /** The augments the player took this game. */
+  taken: readonly string[];
+  /** The champion's pair list, best first (combos.ts). */
+  pairs: readonly AugmentPair[];
+  /** Pairs with neither card taken to follow, from the top of the list. */
+  goalCount?: number;
+  trials?: number;
+  seed?: number;
+}
+
+/** Rounds each tracked card showed up in, per simulated game. */
+function simulate(
+  input: ComboOddsInput,
+  rounds: number[],
+  perRound: number,
+  tracked: ReadonlySet<string>,
+): Array<Map<string, number[]>> | null {
+  const { offer, game, dead } = input;
+  const rand = seededRandom((input.seed ?? COMBO_SEED) + perRound);
+  const runs: Array<Map<string, number[]>> = [];
+  const decks = new Map<string, Prepared>();
+  const deckFor = (rarity: OfferRarity, round: number) => {
+    const key = `${rarity}:${round}`;
+    let deck = decks.get(key);
+    if (!deck) decks.set(key, (deck = prepare(offerDeck(offer, rarity, round, dead))));
+    return deck;
+  };
+  for (let trial = 0; trial < (input.trials ?? COMBO_TRIALS); trial++) {
+    // the cards this simulated game showed; `dead` is already out of every deck
+    const gone = new Set<string>();
+    const seen = new Map<string, number[]>();
+    let previous = game.previous;
+    for (const round of rounds) {
+      const odds = screenRarityOdds(offer, round, previous);
+      if (!odds) return null;
+      const rarity = pickRarity(odds, rand);
+      const shown = draw(deckFor(rarity, round), gone, perRound, rand);
+      for (const slug of shown) {
+        gone.add(slug);
+        if (tracked.has(slug)) seen.set(slug, [...(seen.get(slug) ?? []), round]);
+      }
+      previous = rarity;
+    }
+    runs.push(seen);
+  }
+  return runs;
+}
+
+const share = (runs: Array<Map<string, number[]>>, hit: (seen: Map<string, number[]>) => boolean) =>
+  runs.filter(hit).length / runs.length;
+
+/** Both cards on screens of different rounds, so one can be taken each round. */
+function bothTakeable(seen: Map<string, number[]>, a: string, b: string): boolean {
+  const ra = seen.get(a) ?? [];
+  const rb = seen.get(b) ?? [];
+  return ra.some((i) => rb.some((j) => i !== j));
+}
+
+export function comboOdds(input: ComboOddsInput): ComboOdds {
+  const { offer, game, dead, taken, pairs } = input;
+  if (game.nextRound === null) {
+    return { ok: false, reason: game.regular.length === 0 ? "round-unknown" : "no-rounds-left" };
+  }
+  if (!screenRarityOdds(offer, game.nextRound, game.previous)) return { ok: false, reason: "rarity-unknown" };
+  const rounds: number[] = [];
+  for (let round = game.nextRound; round <= REGULAR_ROUNDS; round++) rounds.push(round);
+
+  const held = new Set(taken);
+  const outs: ComboOut[] = [];
+  const seenPartner = new Set<string>();
+  for (const pair of pairs) {
+    const [a, b] = pair.augments;
+    const mine = held.has(a) ? a : held.has(b) ? b : null;
+    if (!mine) continue;
+    const partner = mine === a ? b : a;
+    if (held.has(partner) || seenPartner.has(partner)) continue;
+    seenPartner.add(partner);
+    const blocked = dead.has(partner) ? "shown" : offer.cards[partner] ? null : "not-in-pool";
+    outs.push({ held: mine, partner, blocked, chance: { three: 0, six: 0 } });
+  }
+  const goals: ComboGoal[] = pairs
+    .filter((pair) => pair.augments.every((slug) => !held.has(slug) && !dead.has(slug) && offer.cards[slug]))
+    .slice(0, input.goalCount ?? 3)
+    .map((pair) => ({ augments: pair.augments, chance: { three: 0, six: 0 } }));
+
+  const tracked = new Set([
+    ...outs.filter((out) => !out.blocked).map((out) => out.partner),
+    ...goals.flatMap((goal) => goal.augments),
+  ]);
+  if (!tracked.size) return { ok: true, rounds, outs, anyOut: null, goals };
+
+  const live = outs.filter((out) => !out.blocked).map((out) => out.partner);
+  const anyOut: TwoWays | null = live.length ? { three: 0, six: 0 } : null;
+  for (const [perRound, key] of [
+    [3, "three"],
+    [6, "six"],
+  ] as const) {
+    const runs = simulate(input, rounds, perRound, tracked);
+    if (!runs) return { ok: false, reason: "rarity-unknown" };
+    for (const out of outs) {
+      if (!out.blocked) out.chance[key] = share(runs, (seen) => seen.has(out.partner));
+    }
+    if (anyOut) anyOut[key] = share(runs, (seen) => live.some((slug) => seen.has(slug)));
+    for (const goal of goals) goal.chance[key] = share(runs, (seen) => bothTakeable(seen, ...goal.augments));
+  }
+  return { ok: true, rounds, outs, anyOut, goals };
+}
