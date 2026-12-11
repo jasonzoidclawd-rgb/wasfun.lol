@@ -82,9 +82,10 @@ jobs:
           # Our own deduplicated games as a gap lane BEFORE AramHex (owner
           # decision 2026-12-11, "use our own data 去重"; scripts/fetch_own_stats.py):
           # promotes Riot's patch only once 90% of champions and of the augment
-          # pool have 400+ valid games. OFF until the owner flips it to "on";
-          # it reads the match store through psql with SUPABASE_DB_URL.
-          WASFUN_OWN_STATS_LANE: "off"
+          # pool have 400+ valid games. Switched on by the owner (2026-12-11,
+          # "直接打開"); anything but "on" turns it off. It reads the match
+          # store through psql with SUPABASE_DB_URL.
+          WASFUN_OWN_STATS_LANE: "on"
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           ARAMGG_DATA_API_KEY: ${{ secrets.ARAMGG_DATA_API_KEY }}
         run: ./scripts/update-data.sh

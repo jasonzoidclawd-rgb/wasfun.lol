@@ -28,7 +28,7 @@ a checked-in snapshot only drifts.
   publish: when data looks stale, check the latest Update Data run first.
 - Statistics providers, in order: ARAMKit, the gap lanes (only while ARAMKit
   lacks Riot's structural patch): our own games first (`fetch_own_stats.py`,
-  owner decision 2026-12-11, off until `WASFUN_OWN_STATS_LANE=on`, deduplicated
+  owner decision 2026-12-11, `WASFUN_OWN_STATS_LANE=on` in update-data.yml, deduplicated
   by game content, promotes only past its 400-game gate), then AramHex; ARAMGG, then the arammayhem scrape
   (only before any provider has promoted). Whole feeds, never mixed. Each
   lane's rights reading (`rights.basis` in its contract script) is an
