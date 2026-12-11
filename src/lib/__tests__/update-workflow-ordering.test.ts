@@ -38,12 +38,11 @@ describe("update-data workflow ordering", () => {
     expect(workflow).toContain("statistics_stale");
   });
 
-  test("one run opens at most one tracking issue", () => {
-    // #359 and #360 (2026-11-14): the freshness step opened an issue, then
-    // "Notify on failure" listed issues before GitHub indexed it and opened another.
-    expect(workflow).toMatch(/echo "issue=\$existing" >> "\$GITHUB_OUTPUT"/);
+  test("publisher failure notification uses its separate issue class", () => {
+    // Freshness recovery must not own or close the issue for a failed publish.
     const notify = workflow.slice(workflow.indexOf("- name: Notify on failure"));
-    expect(notify).toContain("steps.freshness.outputs.issue");
+    expect(notify).toContain("--label data-publish-failure");
+    expect(notify).not.toContain("steps.freshness.outputs.issue");
   });
 });
 
