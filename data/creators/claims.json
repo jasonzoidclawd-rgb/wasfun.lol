@@ -7212,5 +7212,240 @@
   "measure": "實戰或回放觀測：遇到拿扳機煉獄又有雪球的玩家，只對一個英雄放持續傷害技能、中間丟雪球、之後再沒其他命中，讀風格等級：3 = Riot 說明、7 = 影片、1 = wiki；同時記錄 V102",
   "patch": "26.24",
   "checked_at": "2026-12-10"
+ },
+ {
+  "id": "fytzjy-MrKvkkfq2gM-riftmaker-infinity-171",
+  "creator": "fytzjy",
+  "video_id": "MrKvkkfq2gM",
+  "url": "https://www.youtube.com/watch?v=MrKvkkfq2gM",
+  "t": "1:20",
+  "claim": "下個大版本（PBE 17.1）的峽谷製造者：價格維持 3200 金，70 魔攻、300 生命、10% 全能吸血，新被動每秒對英雄作戰多 0.7% 真實傷害、沒有上限，打 50 秒多 35%、100 秒多 70%，額外生命轉魔攻保留。",
+  "champion": null,
+  "augment": null,
+  "kind": "number",
+  "status": "partly",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-pbe.json (17.1.8470040 PBE) item 4633 cost/description; Mini Chrome read of raw.communitydragon.org pbe items.cdtb.bin.json Items/4633 mDataValues; data/internal/cdragon-item-latest.json 4633 (26.24)",
+    "note": "PBE 4633：3200 金、70 魔攻、300 生命、10% 全能吸血、DamageIncreasePerSecond 0.007、CombatTimer 5（持續傷害 3）、HealthToAPConversionPercent 0.025，資料裡沒有上限值，所以「沒上限」我們的檔案也這樣寫（未驗證）。不對的地方：現行 26.24 是 3100 金，PBE 漲 100，不是「沒變」；轉換從 2% 變 2.5%，不只是保留。「100 秒 70%」要 100 秒內每 5 秒都打到英雄才不斷層。17.1 大混戰會不會賣這件裝備，PBE 檔案沒寫（缺口）"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-11"
+ },
+ {
+  "id": "fytzjy-MrKvkkfq2gM-lifebloom-crown-171",
+  "creator": "fytzjy",
+  "video_id": "MrKvkkfq2gM",
+  "url": "https://www.youtube.com/watch?v=MrKvkkfq2gM",
+  "t": "0:21",
+  "claim": "PBE 17.1 新裝備生命華冠：3000 金，80 魔攻、20 技能急速、10% 全能吸血；生命高於 70% 時多 10–40 魔攻，溢出的治療變成護盾，最多 400。",
+  "champion": null,
+  "augment": null,
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-pbe.json (17.1.8470040 PBE) item 3150 Lifebloom Crown; Mini Chrome read of PBE items.cdtb.bin.json Items/3150 mDataValues",
+    "note": "3150：3000 金、80 魔攻、20 急速、10% 全能吸血；HealthThreshold 0.7、MaxHPAP 10–40；吸取溢出治療生成 1–4 隻仙子、每隻 OverhealPerFaerie 100，合計 400，和影片一致。只有 PBE 檔案，未上線、未實測"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-11"
+ },
+ {
+  "id": "fytzjy-MrKvkkfq2gM-gravescourge-171",
+  "creator": "fytzjy",
+  "video_id": "MrKvkkfq2gM",
+  "url": "https://www.youtube.com/watch?v=MrKvkkfq2gM",
+  "t": "0:42",
+  "claim": "PBE 17.1 新裝備墳墓之災：2500 金，50 物攻、15 穿甲、5% 移速，主動召喚迷霧幽靈讓敵人顯形。",
+  "champion": null,
+  "augment": null,
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-pbe.json (17.1.8470040 PBE) item 3151 Gravescourge",
+    "note": "3151：2500 金、50 物攻、15 穿甲、5% 移速；主動召喚 Mistwraiths 追附近敵方英雄，緩速並顯形，參與擊殺強化幽靈。影片漏了緩速。只有 PBE 檔案"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-11"
+ },
+ {
+  "id": "fytzjy-MrKvkkfq2gM-fatetaker-171",
+  "creator": "fytzjy",
+  "video_id": "MrKvkkfq2gM",
+  "url": "https://www.youtube.com/watch?v=MrKvkkfq2gM",
+  "t": "0:57",
+  "claim": "PBE 17.1 新裝備獵命者：3200 金，40% 攻速、50% 護甲；每 3 次攻擊緩速、造成魔法傷害，並回復該次傷害 20–45% 的生命。",
+  "champion": null,
+  "augment": null,
+  "kind": "number",
+  "status": "partly",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-pbe.json (17.1.8470040 PBE) item 9503 Fatetaker; Mini Chrome read of PBE items.cdtb.bin.json Items/9503 mDataValues",
+    "note": "9503：3200 金、40% 攻速、50 點護甲（固定值，不是 50%）；同一目標 3 次命中特效（HitsToTriggerSlow 3、StackDuration 3.5）緩速 SlowAmount 0.30、1 秒、魔法傷害並回血。回血 20–45% 不在我們讀到的 mDataValues（缺口，可能在技能檔）"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-11"
+ },
+ {
+  "id": "fytzjy-44Rd1oZxw8I-karthus-q-range",
+  "creator": "fytzjy",
+  "video_id": "44Rd1oZxw8I",
+  "url": "https://www.youtube.com/watch?v=44Rd1oZxw8I",
+  "t": "0:19",
+  "claim": "卡爾瑟斯 Q 施放距離只有 800，在大混戰容易被走位躲掉，所以該主 E。",
+  "champion": "karthus",
+  "augment": null,
+  "kind": "number",
+  "status": "partly",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/abilities.json karthus Q Lay Waste range",
+    "note": "我們的檔案寫 Q 距離 875，不是 800；「該主 E」是加點建議，靠勝率，不檢查"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-11"
+ },
+ {
+  "id": "fytzjy-44Rd1oZxw8I-corki-w-per-rank",
+  "creator": "fytzjy",
+  "video_id": "44Rd1oZxw8I",
+  "url": "https://www.youtube.com/watch?v=44Rd1oZxw8I",
+  "t": "2:04",
+  "claim": "庫奇 W 每升一級多 75 傷害、冷卻少 2 秒；Q 每升一級冷卻只少 0.5 秒，所以 W 的升級收益高得多。",
+  "champion": "corki",
+  "augment": null,
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/abilities.json corki W/Q; python3 scripts/cdragon_formulas.py champion corki --slot W",
+    "note": "W 基礎傷害 150/225/300/375/450（每級 +75）、冷卻 20/18/16/14/12（每級 −2）；Q 冷卻 9/8.5/8/7.5/7（每級 −0.5）、傷害每級 +45。和影片一致，只有我們的檔案"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-11"
+ },
+ {
+  "id": "fytzjy-44Rd1oZxw8I-caitlyn-q-per-rank",
+  "creator": "fytzjy",
+  "video_id": "44Rd1oZxw8I",
+  "url": "https://www.youtube.com/watch?v=44Rd1oZxw8I",
+  "t": "2:35",
+  "claim": "凱特琳 Q 每升一級冷卻只少 1 秒，所以大混戰該主 W 夾子。",
+  "champion": "caitlyn",
+  "augment": null,
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/abilities.json caitlyn Q/W",
+    "note": "Q 冷卻 10/9/8/7/6（每級 −1），W 冷卻 26/22/18/14/10（每級 −4）。數字一致；主 W 是加點建議，不檢查"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-11"
+ },
+ {
+  "id": "fytzjy-44Rd1oZxw8I-skill-order-winrates",
+  "creator": "fytzjy",
+  "video_id": "44Rd1oZxw8I",
+  "url": "https://www.youtube.com/watch?v=44Rd1oZxw8I",
+  "t": "1:13",
+  "claim": "大混戰加點：卡爾瑟斯、卡特蓮娜、庫奇都主 E 比主 Q 勝率高約 3 個百分點，凱特琳該主 W。",
+  "champion": null,
+  "augment": null,
+  "kind": "winrate",
+  "status": "dropped",
+  "evidence": [],
+  "patch": "26.24",
+  "checked_at": "2026-12-11"
+ },
+ {
+  "id": "xianyanbao-hQPqMjl997g-vladimir-crown-46-overflow",
+  "creator": "xianyanbao",
+  "video_id": "hQPqMjl997g",
+  "url": "https://www.youtube.com/watch?v=hQPqMjl997g",
+  "t": "0:29",
+  "claim": "弗拉迪米爾拿沉重王冠＋靈活轉換，出峽谷製造者和滅世者的死亡之帽，王冠疊到 46 層，生命和魔攻都會衝到 21 億（溢位）。",
+  "champion": "vladimir",
+  "augment": "heavy-is-the-crown",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json HeavyIsTheCrown (InitialStatIncrease 0.1, StatIncreasePercentPerTakedown 0.05); public/data/augments.json adapt (AP +15%); KB §8 V92",
+    "note": "和 V92 同一個問題（被動換來的魔攻吃不吃王冠、會不會回灌），不另開列。照我們的公式：46 層王冠倍率 m = 1.1 + 0.05×46 = 3.4，加帽子 ×1.3、靈活轉換 ×1.15 得 5.08；每點魔攻經被動變 1.6 生命、再經被動 1/30 和峽谷製造者 2% 變回魔攻，回灌係數 g = 5.08 × 1.6 × (1/30 + 0.02) = 0.43 < 1，會收斂、不會溢位；要 g ≥ 1 得 m ≥ 11.7 ÷ 1.495 ≈ 7.8，約 135 層。影片畫面生命 4693479687／-2147483648、魔攻 -2147 是溢位畫面，沒同時顯示王冠層數，算不出"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "被動只算一次，不回灌",
+    "formula": "面板魔攻 ÷ [5.08 × (裝備魔攻 + 額外生命/30)]",
+    "expected": 1
+   },
+   {
+    "hypothesis": "回灌但收斂（我們的公式）",
+    "formula": "1 ÷ (1 − 0.43)",
+    "expected": 1.75
+   },
+   {
+    "hypothesis": "影片：46 層就無限放大到溢位",
+    "formula": "面板數值到 2147483647",
+    "expected": 2147483647
+   }
+  ],
+  "measure": "實戰或回放觀測：同 V92，遇到 46 層左右王冠、帶靈活轉換與帽子的弗拉迪米爾，讀面板魔攻與裝備魔攻、額外生命，算面板 ÷ [5.08 × (裝備魔攻 + 額外生命/30)]：1 = 只算一次、約 1.75 = 收斂回灌、面板直接溢位 = 影片",
+  "patch": "26.24",
+  "checked_at": "2026-12-11"
+ },
+ {
+  "id": "pobe-RpXVpQ8cvrQ-gragas-ethereal-w",
+  "creator": "pobe",
+  "video_id": "RpXVpQ8cvrQ",
+  "url": "https://www.youtube.com/watch?v=RpXVpQ8cvrQ",
+  "t": "0:01",
+  "claim": "古拉格斯拿幻影武器，技能命中時會帶出 W（醉酒狂暴）強化普攻的範圍傷害，不用普攻也能打出 W。",
+  "champion": "gragas",
+  "augment": "ethereal-weapon",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/augments.json ethereal-weapon (abilities apply on-hit, 1 s per target); public/data/abilities.json gragas W Drunken Rage (next basic attack)",
+    "note": "幻影武器只寫「技能套用命中特效」；W 寫的是「下一次普攻」造成範圍魔法傷害，算不算命中特效檔案沒寫。和 V71（心之鋼的下一次普攻）、V78（血色鈷石標記）同一類：幻影武器送出的命中特效能不能消耗「下一次普攻」型強化。韓文由我們讀，無母語校對。影片 0:04 另說靠幻影武器不普攻也能引爆血色鈷石，就是 V78，不另記。待驗 V114。留言問幻影武器何時觸發、何時不觸發，我們的增幅頁沒回答"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "技能帶出的命中特效會用掉 W 強化",
+    "formula": "W 後只用 E 撞到英雄，之後第一次普攻有無 W 範圍傷害跳字",
+    "expected": 0
+   },
+   {
+    "hypothesis": "只有真普攻能用掉 W 強化",
+    "formula": "同上",
+    "expected": 1
+   }
+  ],
+  "measure": "實戰或回放觀測：拿幻影武器的古拉格斯，W 喝完後不普攻、先用 Q 或 E 打到英雄，數之後第一次普攻有沒有 W 的範圍魔法傷害跳字：0 = 技能已送出 W、1 = 只有普攻能送",
+  "patch": "26.24",
+  "checked_at": "2026-12-11"
  }
 ]
