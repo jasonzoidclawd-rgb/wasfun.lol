@@ -16,6 +16,7 @@ import {
 import type { CSSProperties } from "react";
 import type { CardDirection } from "../model/direction";
 import type { IconAnswer } from "./clientIcons";
+import type { BadgeOdds } from "./offerPanel";
 import { useUiLocale } from "./uiLocale";
 import { pickPickRate, pickWinRate, type AugmentRate, type RerollOdds } from "../model/reroll";
 import {
@@ -91,7 +92,11 @@ export interface BadgeCombo {
  * taken augments are on, how many of the games holding it built that way
  * against the champion's usual, the direction's core as icons and the other
  * augments leading there (`direction`); its core then stands in for the
- * items line, so a card never suggests two builds.
+ * items line, so a card never suggests two builds. On the owner's test only
+ * (settings.rs `owner_preview`, a model for the patch played), the card's
+ * combo odds from the offer model (offerPanel.ts pickBadgeOdds): the chance a
+ * listed partner shows in the rounds left, or that it completes or has none,
+ * and what rerolling it brings (`odds`).
  */
 export function Badge({
   tier,
@@ -100,6 +105,7 @@ export function Badge({
   pick,
   swap,
   combo = null,
+  odds = null,
   items = null,
   direction = null,
   fresh = false,
@@ -112,6 +118,8 @@ export function Badge({
   pick: number | null;
   swap?: BadgeSwap | null;
   combo?: BadgeCombo | null;
+  /** The owner's combo odds for this card (owner preview only; model output, unverified). */
+  odds?: BadgeOdds | null;
   /** The champion's items this augment pays off, best first, in the player's language. */
   items?: readonly string[] | null;
   /** The build family the games holding this augment built, and whether it is the player's (model/direction.ts). */
@@ -209,13 +217,26 @@ export function Badge({
           </div>
         )}
       </div>
-      {((shown && reroll) || combo || direction || (items && items.length > 0)) && (
-        // The reroll line first and across the whole badge (its label is long in most languages); it never folds.
-        <div className={`badge-stats badge-body${shown && reroll ? " has-reroll" : ""}`}>
+      {((shown && reroll) || odds || combo || direction || (items && items.length > 0)) && (
+        // The reroll line first and across the whole badge (its label is long in most languages); it never folds,
+        // nor do the owner's combo odds and their reroll share (their partners fold first).
+        <div className={`badge-stats badge-body${(shown && reroll) || odds ? " has-reroll" : ""}`}>
           {shown && reroll && (
             <span className="stat reroll">
               <span className="stat-label">{localizedRerollLabel(locale)}</span>{" "}
               <span className="stat-value">{formatChance(reroll.up, locale)}</span>
+            </span>
+          )}
+          {odds && (
+            <span className="stat combo-odds">
+              <span className="stat-label">{odds.label}</span> <span className="stat-value">{odds.value}</span>
+            </span>
+          )}
+          {odds?.partners && <span className="stat combo-odds-partners">{odds.partners}</span>}
+          {odds?.reroll && (
+            <span className="stat combo-reroll">
+              <span className="stat-label">{odds.reroll.label}</span>{" "}
+              <span className="stat-value">{odds.reroll.value}</span>
             </span>
           )}
           {combo && (

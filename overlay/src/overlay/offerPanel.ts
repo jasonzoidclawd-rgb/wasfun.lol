@@ -37,8 +37,6 @@ export interface OfferPanelInput {
   combos?: ComboOdds | null;
   /** The open screen card by card (model/comboOdds.ts pickCombos), worked out by the caller once per screen. */
   pickCombos?: PickCombos | null;
-  /** The augments taken this game. */
-  taken?: readonly string[];
 }
 
 /** Combo outs shown at most. */
@@ -49,32 +47,65 @@ const both = (chance: TwoWays) => `${percent(chance.three)}（全重骰 ${percen
 /** Partners named per card at most. */
 export const PANEL_PICK_PARTNERS = 2;
 
-/** The open screen, card by card: what each card does for the pair list, and what one reroll can bring. */
-export function pickComboLines(pick: PickCombos, name: (slug: string) => string, holding: boolean): string[] {
-  if (!pick.ok) {
-    return pick.reason === "round-unknown" ? ["組合：不知道這是第幾輪（額外選擇或 overlay 晚開），不顯示"] : [];
-  }
-  const lines = ["組合（拿哪張、要不要重骰）："];
+/**
+ * One card's combo odds as its badge shows them on the open screen (Badge.tsx
+ * `odds`), as ready-made zh-TW text like the rest of the owner's panel: a
+ * label with its figure, the partners it counts, and what rerolling the card
+ * brings (left off on a card that already completes a pair, which no reroll
+ * beats).
+ */
+export interface BadgeOdds {
+  label: string;
+  value: string;
+  partners: string | null;
+  reroll: { label: string; value: string } | null;
+}
+
+/** The open screen card by card (model/comboOdds.ts pickCombos), keyed by slug; empty when the round is unknown. */
+export function pickBadgeOdds(
+  pick: PickCombos,
+  name: (slug: string) => string,
+  holding: boolean,
+): Map<string, BadgeOdds> {
+  const odds = new Map<string, BadgeOdds>();
+  if (!pick.ok) return odds;
   const left = pick.later.length;
+  const reroll = pick.reroll
+    ? {
+        label: "重骰換到組合牌",
+        value:
+          holding && pick.reroll.completes > 0
+            ? `${percent(pick.reroll.listed)}（直接成 ${percent(pick.reroll.completes)}）`
+            : percent(pick.reroll.listed),
+      }
+    : null;
   for (const card of pick.cards) {
-    const head = `· ${name(card.slug)}：`;
     if (card.completes.length) {
-      lines.push(`${head}和已拿的 ${card.completes.map(name).join("、")} 直接成組合`);
-    } else if (!card.partners.length) {
-      lines.push(`${head}組合清單上沒有還能補的搭檔`);
+      odds.set(card.slug, {
+        label: "組合",
+        value: "直接成組合",
+        partners: `＋${card.completes.map(name).join("・")}`,
+        reroll: null,
+      });
+      continue;
+    }
+    const named = card.partners.slice(0, PANEL_PICK_PARTNERS).map(name).join("・");
+    const more = card.partners.length > PANEL_PICK_PARTNERS ? ` 等 ${card.partners.length} 張` : "";
+    const partners = card.partners.length ? `搭檔 ${named}${more}` : null;
+    if (!card.partners.length) {
+      odds.set(card.slug, { label: "組合", value: "清單上無搭檔", partners: null, reroll });
     } else if (!card.later) {
-      lines.push(`${head}最後一輪，之後補不到搭檔`);
+      odds.set(card.slug, { label: "組合", value: "最後一輪補不到", partners, reroll });
     } else {
-      const partners = card.partners.slice(0, PANEL_PICK_PARTNERS).map(name).join("、");
-      const more = card.partners.length > PANEL_PICK_PARTNERS ? ` 等 ${card.partners.length} 張` : "";
-      lines.push(`${head}拿了之後 ${left} 輪內出現搭檔 ${both(card.later)}（${partners}${more}）`);
+      odds.set(card.slug, {
+        label: `組合·後 ${left} 輪`,
+        value: `${percent(card.later.three)}｜全重骰 ${percent(card.later.six)}`,
+        partners,
+        reroll,
+      });
     }
   }
-  if (pick.reroll) {
-    const completes = holding ? `，能和已拿的直接成組合 ${percent(pick.reroll.completes)}` : "";
-    lines.push(`重骰一張：換到組合清單上的牌 ${percent(pick.reroll.listed)}${completes}`);
-  }
-  return lines;
+  return odds;
 }
 
 /** The combo lines: outs for the pairs the player holds one card of, then pairs still open. */
@@ -115,7 +146,10 @@ export function offerPanelLines(input: OfferPanelInput): string[] {
         `重骰換到更好評級：${percent(reroll.up)}（${reroll.poolSize} 張候選，已排除本局出現過的 ${reroll.dead} 張）`,
       );
     }
-    if (input.pickCombos) lines.push(...pickComboLines(input.pickCombos, name, (input.taken ?? []).length > 0));
+    // The combo odds stand on each card's badge (pickBadgeOdds); only a round the overlay cannot place is said here.
+    if (input.pickCombos && !input.pickCombos.ok && input.pickCombos.reason === "round-unknown") {
+      lines.push("組合：不知道這是第幾輪（額外選擇或 overlay 晚開），徽章上不顯示");
+    }
     return lines;
   }
 

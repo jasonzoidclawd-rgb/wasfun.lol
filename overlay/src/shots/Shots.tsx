@@ -4,6 +4,7 @@ import { badgeAnchors } from "../calibration";
 import { BadgeRow } from "../overlay/BadgeRow";
 import { RatesNote } from "../overlay/RatesNote";
 import { badgeRow } from "../overlay/placement";
+import { pickBadgeOdds } from "../overlay/offerPanel";
 import type { TierLetter } from "../model/presentation";
 import type { AugmentRate, RerollOdds } from "../model/reroll";
 import { PanelView } from "../champselect/ChampSelectPanel";
@@ -28,6 +29,7 @@ import "./shots.css";
  * ?scene=pending  the directions screen with the middle card still being read
  * ?scene=xerath   Xerath's prismatic screen of 2026-12-08: two cards leaning to a small route, one that leans
  *                 nowhere and shows what most of its games built
+ * ?scene=odds     the owner's test: each badge with its combo odds and reroll share (sample numbers)
  * &down=1       any scene above with the note that live rates could not be fetched
  * &cards=4      any scene above with a four-card offer (the first card repeated as the fourth)
  */
@@ -319,6 +321,25 @@ export function Shots() {
     );
   }
   const cards = fill(rolled ? [FIRST[0], FIRST[1], REROLLED] : FIRST);
+  // The owner's test on a first pick: one card with listed partners, one completing nothing, one with none.
+  const odds =
+    scene === "odds"
+      ? pickBadgeOdds(
+          {
+            ok: true,
+            round: 1,
+            later: [2, 3, 4],
+            cards: [
+              { slug: "0", completes: [], partners: ["溫泉加速", "腿部訓練日", "轟鳴低音"], later: { three: 0.34, six: 0.52 } },
+              { slug: "1", completes: [], partners: ["祕術拳擊"], later: { three: 0.12, six: 0.21 } },
+              { slug: "2", completes: [], partners: [], later: null },
+            ],
+            reroll: { listed: 0.11, completes: 0 },
+          },
+          (slug) => slug,
+          false,
+        )
+      : null;
   return (
     <div className="shot-stage" style={{ width: W, height: H }} data-ready="">
       {anchors.map((a, i) => (
@@ -336,6 +357,7 @@ export function Shots() {
               pick={2}
               swap={c.swap ?? null}
               combo={scene === "combo" ? comboFor(i) : null}
+              odds={odds?.get(String(i % 3)) ?? null}
               column={i + 1}
             />
           ))}
