@@ -71,9 +71,13 @@ cd /
 say "Checking tools"
 command -v brew >/dev/null || die "Homebrew is missing: install it from https://brew.sh first"
 xcode-select -p >/dev/null 2>&1 || die "git is missing: run 'xcode-select --install' first"
-command -v gh >/dev/null || brew install --no-upgrade gh
+# Newer Homebrew dropped `brew install --no-upgrade` (it fails as an invalid
+# option) and asks for confirmation by default; these settings mean the same on
+# old and new versions: install only what is missing, upgrade nothing, never ask.
+export HOMEBREW_NO_INSTALL_UPGRADE=1 HOMEBREW_NO_ASK=1
+command -v gh >/dev/null || brew install gh
 # the model-signing tests need OpenSSL 3 for Ed25519; macOS ships LibreSSL
-brew list openssl@3 >/dev/null 2>&1 || brew install --no-upgrade openssl@3
+brew list openssl@3 >/dev/null 2>&1 || brew install openssl@3
 BREW_BIN="$(brew --prefix)/bin"
 OPENSSL_BIN="$(brew --prefix openssl@3)/bin"
 
