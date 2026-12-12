@@ -156,9 +156,14 @@ export function Badge({
   // The site measures moves over all picks only, so an arrow goes beside a number only when that number is the
   // all-picks one too; beside a round's own rate it would read as that round's move.
   const wrMove = shown?.pick === null ? (rate?.wrChange ?? null) : null;
+  const strongOwn = odds?.strong ? odds : null;
+  const strong = Boolean(strongOwn || combo);
   const prMove = shownPr?.pick === null ? (rate?.prChange ?? null) : null;
   return (
-    <div className={`badge ${TIER_CLASS[tier]}${swap ? " swapped" : ""}`} style={{ gridColumn: column }}>
+    <div
+      className={`badge ${TIER_CLASS[tier]}${swap ? " swapped" : ""}${strong ? " combo-hit" : ""}`}
+      style={{ gridColumn: column }}
+    >
       <div className="badge-head">
         <div className="badge-frame">
           <span className="ring" aria-hidden="true" />
@@ -222,12 +227,34 @@ export function Badge({
       </div>
       {((shown && reroll) || verdict || odds || combo || direction || (items && items.length > 0)) && (
         // The reroll line first and across the whole badge (its label is long in most languages); it never folds,
-        // nor do the owner's combo odds and their reroll share (their partners fold first).
-        <div className={`badge-stats badge-body${(shown && reroll) || odds || verdict ? " has-reroll" : ""}`}>
+        // nor do the owner's combo odds and their reroll share (their partners fold first). A strong combo (the card
+        // pairs with one taken or offered earlier) comes first, never folds, and lights the badge's frame.
+        <div className={`badge-stats badge-body${(shown && reroll) || odds || verdict || strong ? " has-reroll" : ""}`}>
           {verdict && (
             <span className="stat combo-verdict">
               <span className="stat-label">{verdict.label}</span> <span className="stat-value">{verdict.value}</span>
             </span>
+          )}
+          {strongOwn ? (
+            // A card that completes a listed pair with a taken augment (owner preview): first and loud.
+            <span className="stat combo-odds combo-strong">
+              <span className="stat-label">{strongOwn.label}</span> <span className="stat-value">{strongOwn.value}</span>
+            </span>
+          ) : (
+            combo && (
+              <span className="stat combo combo-strong">
+                <span className="stat-label">{localizedPairLabels(locale).combo}</span>{" "}
+                <span className="combo-partner">＋{combo.partner}</span>
+                {combo.vs !== null && (
+                  <Change
+                    direction={directionOf(combo.vs)}
+                    points={combo.vs}
+                    quiet={Math.abs(combo.vs) < NOTABLE_WR_MOVE}
+                    className="stat-change"
+                  />
+                )}
+              </span>
+            )
           )}
           {shown && reroll && (
             <span className="stat reroll">
@@ -235,7 +262,7 @@ export function Badge({
               <span className="stat-value">{formatChance(reroll.up, locale)}</span>
             </span>
           )}
-          {odds && (
+          {odds && !strongOwn && (
             <span className="stat combo-odds">
               <span className="stat-label">{odds.label}</span> <span className="stat-value">{odds.value}</span>
             </span>
@@ -245,20 +272,6 @@ export function Badge({
             <span className="stat combo-reroll">
               <span className="stat-label">{odds.reroll.label}</span>{" "}
               <span className="stat-value">{odds.reroll.value}</span>
-            </span>
-          )}
-          {combo && (
-            <span className="stat combo">
-              <span className="stat-label">{localizedPairLabels(locale).combo}</span>{" "}
-              <span className="combo-partner">＋{combo.partner}</span>
-              {combo.vs !== null && (
-                <Change
-                  direction={directionOf(combo.vs)}
-                  points={combo.vs}
-                  quiet={Math.abs(combo.vs) < NOTABLE_WR_MOVE}
-                  className="stat-change"
-                />
-              )}
             </span>
           )}
           {direction && <DirectionLines direction={direction} />}

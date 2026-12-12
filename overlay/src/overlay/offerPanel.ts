@@ -105,6 +105,8 @@ export const PANEL_PICK_PARTNERS = 2;
  * beats).
  */
 export interface BadgeOdds {
+  /** The card completes a listed pair with a taken augment: the badge shows it first and lights up. */
+  strong?: true;
   label: string;
   value: string;
   partners: string | null;
@@ -132,9 +134,10 @@ export function pickBadgeOdds(
   for (const card of pick.cards) {
     if (card.completes.length) {
       odds.set(card.slug, {
-        label: "組合",
-        value: "直接成組合",
-        partners: `＋${card.completes.map(name).join("・")}`,
+        strong: true,
+        label: "強力組合",
+        value: `＋${card.completes.map(name).join("・")} 直接成組合`,
+        partners: null,
         reroll: null,
       });
       continue;
@@ -195,6 +198,14 @@ export function offerPanelLines(input: OfferPanelInput): string[] {
       lines.push(
         `重骰換到更好評級：${percent(reroll.up)}（${reroll.poolSize} 張候選，已排除本局出現過的 ${reroll.dead} 張）`,
       );
+    }
+    // A strong combo on screen: said first, so it is never missed.
+    if (input.pickCombos?.ok) {
+      for (const card of input.pickCombos.cards) {
+        if (card.completes.length) {
+          lines.push(`強力組合：拿 ${name(card.slug)}，和已拿的 ${card.completes.map(name).join("、")} 直接成組合`);
+        }
+      }
     }
     if (input.verdict) lines.push(...verdictLines(input.verdict, name, input.verdictShown ?? []));
     // The combo odds stand on each card's badge (pickBadgeOdds); only a round the overlay cannot place is said here.

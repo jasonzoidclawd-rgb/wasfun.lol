@@ -304,7 +304,7 @@ html, body, #root {
 .badge-row:is([data-fold="2"], [data-fold="3"], [data-fold="4"]) .direction-core:not(.most),
 .badge-row:is([data-fold="3"], [data-fold="4"]) .direction-why,
 .badge-row[data-fold="4"] .badge-body:not(.has-reroll),
-.badge-row[data-fold="4"] .badge-body > :not(.reroll, .combo-odds, .combo-reroll, .combo-verdict) {
+.badge-row[data-fold="4"] .badge-body > :not(.reroll, .combo-odds, .combo-reroll, .combo-verdict, .combo-strong) {
   display: none;
 }
 .badge-stats .pending-note {
@@ -437,6 +437,24 @@ html, body, #root {
 .badge-stats :is(.combo-odds, .combo-reroll) {
   font-size: 14px;
   color: #fde68a;
+}
+/*
+ * A strong combo on screen: the card pairs with an augment taken (owner preview) or offered earlier this game.
+ * Its line comes first, larger, and the badge's frame lights up so it reads at a glance.
+ */
+.badge.combo-hit {
+  box-shadow:
+    0 0 0 2px #fbbf24,
+    0 0 18px rgba(251, 191, 36, 0.55);
+}
+.badge-stats .combo-strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fcd34d;
+}
+.badge-stats .combo-strong .combo-partner {
+  font-size: 15px;
+  font-weight: 700;
 }
 /* The owner's keep-or-reroll verdict (offerPanel.ts badgeVerdict): first in the body, never folds. */
 .badge-stats .combo-verdict {
