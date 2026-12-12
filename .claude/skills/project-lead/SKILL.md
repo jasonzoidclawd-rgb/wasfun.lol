@@ -67,6 +67,12 @@ something new about them.
   run around 04:00-06:00 UTC; other schedules are late too, on and off the hour. It is
   not a failure and moving the cron minute is not a known fix. Report it only when a
   scheduled workflow has not run at all for more than 36 hours.
+- **CI on your own PRs stays queued.** `ci.yml` sends `claude/lead-*` pull requests
+  only to the runner labelled `wasfun-ci-pr` (user `cipr`), which Jason has not set
+  up (asked 2026-12-11). Their `test-and-lint` waits in the queue and GitHub cancels
+  it after about 24 hours. A queued or cancelled check there is not a failure:
+  don't ask for "Update branch" or a re-run. Once Jason merges, `main`'s CI runs the
+  tests. Raise it only when state.md shows the PR's check actually failed.
 - **Ads (step 3)**: AdSense is still in review; Jason supplies the ad unit ID and flips
   the flag once it is approved. Mention ads only when state.md shows the approval.
 
