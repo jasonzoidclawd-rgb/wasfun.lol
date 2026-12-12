@@ -234,7 +234,7 @@ html, body, #root {
   color: #9ca3af;
 }
 /* Rates and the reroll estimate: label on the left, the figure in a right-aligned column of even-width digits. */
-.badge-stats :is(.stat-wr, .pr, .reroll, .combo-odds, .combo-reroll) {
+.badge-stats :is(.stat-wr, .pr, .reroll, .combo-odds, .combo-reroll, .combo-verdict) {
   display: flex;
   align-items: baseline;
   align-items: last baseline;
@@ -264,7 +264,7 @@ html, body, #root {
 .badge-row[data-narrow] .badge-head .badge-stats {
   padding-right: 4px;
 }
-.badge-row[data-narrow] .badge-stats :is(.stat-wr, .pr, .reroll, .combo-odds, .combo-reroll) {
+.badge-row[data-narrow] .badge-stats :is(.stat-wr, .pr, .reroll, .combo-odds, .combo-reroll, .combo-verdict) {
   gap: 6px;
 }
 .badge-row[data-narrow] .stat-change {
@@ -304,7 +304,7 @@ html, body, #root {
 .badge-row:is([data-fold="2"], [data-fold="3"], [data-fold="4"]) .direction-core:not(.most),
 .badge-row:is([data-fold="3"], [data-fold="4"]) .direction-why,
 .badge-row[data-fold="4"] .badge-body:not(.has-reroll),
-.badge-row[data-fold="4"] .badge-body > :not(.reroll, .combo-odds, .combo-reroll) {
+.badge-row[data-fold="4"] .badge-body > :not(.reroll, .combo-odds, .combo-reroll, .combo-verdict) {
   display: none;
 }
 .badge-stats .pending-note {
@@ -437,6 +437,12 @@ html, body, #root {
 .badge-stats :is(.combo-odds, .combo-reroll) {
   font-size: 14px;
   color: #fde68a;
+}
+/* The owner's keep-or-reroll verdict (offerPanel.ts badgeVerdict): first in the body, never folds. */
+.badge-stats .combo-verdict {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fef3c7;
 }
 .badge-stats .combo-odds-partners {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;

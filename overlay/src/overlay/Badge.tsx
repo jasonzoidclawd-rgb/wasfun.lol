@@ -106,6 +106,7 @@ export function Badge({
   swap,
   combo = null,
   odds = null,
+  verdict = null,
   items = null,
   direction = null,
   fresh = false,
@@ -120,6 +121,8 @@ export function Badge({
   combo?: BadgeCombo | null;
   /** The owner's combo odds for this card (owner preview only; model output, unverified). */
   odds?: BadgeOdds | null;
+  /** The owner's keep-or-reroll verdict for this card (owner preview only; offerPanel.ts badgeVerdict). */
+  verdict?: { label: string; value: string } | null;
   /** The champion's items this augment pays off, best first, in the player's language. */
   items?: readonly string[] | null;
   /** The build family the games holding this augment built, and whether it is the player's (model/direction.ts). */
@@ -217,10 +220,15 @@ export function Badge({
           </div>
         )}
       </div>
-      {((shown && reroll) || odds || combo || direction || (items && items.length > 0)) && (
+      {((shown && reroll) || verdict || odds || combo || direction || (items && items.length > 0)) && (
         // The reroll line first and across the whole badge (its label is long in most languages); it never folds,
         // nor do the owner's combo odds and their reroll share (their partners fold first).
-        <div className={`badge-stats badge-body${(shown && reroll) || odds ? " has-reroll" : ""}`}>
+        <div className={`badge-stats badge-body${(shown && reroll) || odds || verdict ? " has-reroll" : ""}`}>
+          {verdict && (
+            <span className="stat combo-verdict">
+              <span className="stat-label">{verdict.label}</span> <span className="stat-value">{verdict.value}</span>
+            </span>
+          )}
           {shown && reroll && (
             <span className="stat reroll">
               <span className="stat-label">{localizedRerollLabel(locale)}</span>{" "}

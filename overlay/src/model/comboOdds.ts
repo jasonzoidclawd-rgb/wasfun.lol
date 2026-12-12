@@ -325,3 +325,27 @@ export function pickCombos(input: PickCombosInput): PickCombos {
   return { ok: true, round, later, cards, reroll };
 }
 
+
+/**
+ * The chance each of `slugs` is shown in the regular rounds after `round`
+ * (three cards a round, no rerolls), given the screen of `rarity` on now and
+ * every card in `dead` out. Empty after the last round; null when the rarity
+ * rule for a later round is unknown.
+ */
+export function laterChances(
+  offer: OfferInputs,
+  round: number,
+  rarity: OfferRarity,
+  dead: ReadonlySet<string>,
+  slugs: readonly string[],
+  trials?: number,
+  seed?: number,
+): Map<string, number> | null {
+  const rounds: number[] = [];
+  for (let next = round + 1; next <= REGULAR_ROUNDS; next++) rounds.push(next);
+  if (!rounds.length || !slugs.length) return new Map();
+  const game: GameOffer = { regular: [], extras: 0, nextRound: rounds[0], previous: rarity };
+  const runs = simulate({ offer, game, dead, taken: [], pairs: [], trials, seed }, rounds, 3, new Set(slugs));
+  if (!runs) return null;
+  return new Map(slugs.map((slug) => [slug, share(runs, (seen) => seen.has(slug))]));
+}

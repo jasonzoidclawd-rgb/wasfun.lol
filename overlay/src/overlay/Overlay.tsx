@@ -9,7 +9,8 @@ import { badgeLocale, cardTier, tierLetter } from "../model/presentation";
 import { poolIsCurrent, rerollBeatsBest, withheldRates } from "../model/reroll";
 import { gameOffer, weightedReroll } from "../model/offerOdds";
 import { comboOdds, pickCombos } from "../model/comboOdds";
-import { offerPanelLines, pickBadgeOdds } from "./offerPanel";
+import { badgeVerdict, offerPanelLines, pickBadgeOdds } from "./offerPanel";
+import { rerollVerdict } from "../model/rerollEv";
 import { useOfferMemory } from "./useOfferMemory";
 import { useOwnerPreview } from "./useOwnerPreview";
 import { compareSwap } from "../model/swap";
@@ -421,6 +422,25 @@ export default function Overlay() {
     [ownerOffer, pickShown, pick?.stats, offerMemory.dead, takenSlugs, fetched],
   );
 
+  // The owner's keep-or-reroll verdict in expected win rate (model/rerollEv.ts), once per screen state.
+  const rerolledKey = scan.pickOpen
+    ? scan.cards.map((card) => (swaps.get(card.regionIndex)?.from ? "1" : "0")).join("")
+    : "";
+  const verdict = useMemo(
+    () =>
+      ownerOffer && pickShown
+        ? rerollVerdict({
+            offer: ownerOffer,
+            round: pick?.stats ?? null,
+            shown: pickShown.split(","),
+            rerolled: rerolledKey.split("").map((flag) => flag === "1"),
+            dead: offerMemory.dead,
+            taken: takenSlugs,
+          })
+        : null,
+    [ownerOffer, pickShown, rerolledKey, pick?.stats, offerMemory.dead, takenSlugs],
+  );
+
   // An augment's name as the game shows it, for the partner a badge names.
   const augmentName = useMemo(() => {
     const language = gameLanguage ?? badgeLocale(navigator.language);
@@ -515,6 +535,7 @@ export default function Overlay() {
         swap,
         combo: comboOf(card.augment.slug),
         odds: badgeOdds?.get(card.augment.slug) ?? null,
+        verdict: verdict ? badgeVerdict(verdict, index, Boolean(swaps.get(card.regionIndex)?.from)) : null,
         items: itemsFor(card.augment.slug),
         direction: directionFor(card.augment.slug),
         fresh: freshSlugs.has(card.augment.slug),
@@ -534,6 +555,7 @@ export default function Overlay() {
           Boolean(badge.props.reroll),
           badge.props.combo?.partner ?? null,
           badge.props.odds ?? null,
+          badge.props.verdict ?? null,
           badge.props.items?.join() ?? null,
           badge.props.direction
             ? [badge.props.direction.name, badge.props.direction.partners.length, badge.props.direction.core.length]
@@ -575,6 +597,8 @@ export default function Overlay() {
               name: augmentName,
               combos,
               pickCombos: pickCombo,
+              verdict,
+              verdictShown: pickShown ? pickShown.split(",") : [],
             }).join("\n")}
           </pre>
         )}

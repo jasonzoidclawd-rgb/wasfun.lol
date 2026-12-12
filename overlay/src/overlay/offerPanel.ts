@@ -5,6 +5,8 @@
 // guessing.
 
 import type { ComboOdds, PickCombos, TwoWays } from "../model/comboOdds";
+import { formatOneDecimal } from "../model/presentation";
+import type { RerollVerdict } from "../model/rerollEv";
 import {
   gameOffer,
   nextScreenOdds,
@@ -37,12 +39,60 @@ export interface OfferPanelInput {
   combos?: ComboOdds | null;
   /** The open screen card by card (model/comboOdds.ts pickCombos), worked out by the caller once per screen. */
   pickCombos?: PickCombos | null;
+  /** The open screen's reroll verdict in expected win rate (model/rerollEv.ts), once per screen. */
+  verdict?: RerollVerdict | null;
+  /** The cards on screen the verdict was worked out for, in slot order. */
+  verdictShown?: readonly string[];
 }
 
 /** Combo outs shown at most. */
 export const PANEL_COMBO_LINES = 4;
 
 const both = (chance: TwoWays) => `${percent(chance.three)}（全重骰 ${percent(chance.six)}）`;
+
+const points = (value: number) => `${value > 0 ? "+" : value < 0 ? "−" : "±"}${formatOneDecimal(Math.abs(value), "zh-TW")}%`;
+const rate = (value: number) => `${formatOneDecimal(value, "zh-TW")}%`;
+
+const VERDICT_GAP: Record<Exclude<RerollVerdict, { ok: true }>["reason"], string> = {
+  "no-values": "期望勝率：網站沒送這隻英雄的勝率資料（或少於 10 筆），不判定",
+  "round-unknown": "期望勝率：不知道這是第幾輪，不判定",
+  "rarity-unknown": "期望勝率：看不出這個畫面的稀有度，不判定",
+  "shown-unvalued": "期望勝率：畫面上有牌沒有勝率資料，不判定",
+  "deck-empty": "期望勝率：重骰牌池裡沒有有勝率的牌，不判定",
+  "rule-unknown": "期望勝率：之後幾輪的稀有度規則不明，算不出燒牌成本，不判定",
+};
+
+/**
+ * The open screen's verdict for the panel (owner decision 2026-12-12): keep
+ * or reroll with the expected gain, the chance the next reroll and every
+ * reroll left beat the best card, and the cards that would.
+ */
+export function verdictLines(verdict: RerollVerdict, name: (slug: string) => string, shown: readonly string[]): string[] {
+  if (!verdict.ok) return [VERDICT_GAP[verdict.reason]];
+  const best = name(shown[verdict.best]);
+  if (verdict.slotsLeft === 0) return [`判定：直接拿 ${best}（${rate(verdict.bestValue)}，沒有能重骰的格子了）`];
+  const lines = [
+    verdict.delta > 0
+      ? `判定：建議重骰（${points(verdict.delta)} 期望勝率）`
+      : `判定：直接拿 ${best}（${rate(verdict.bestValue)}；重骰期望 ${points(verdict.delta)}）`,
+    `重骰期望：上檔 ${points(verdict.upside)}，燒掉 ${best} 的搭檔 ${points(-verdict.burn)}`,
+    `下次重骰出更強：${percent(verdict.next)}（剩 ${verdict.slotsLeft} 格${verdict.total !== null && verdict.slotsLeft > 1 ? `共 ${percent(verdict.total)}` : ""}）`,
+  ];
+  if (verdict.targets.length) {
+    lines.push(`更強的：${verdict.targets.map((target) => `${name(target.slug)} ${rate(target.value)}`).join("・")}`);
+  }
+  if (verdict.unvalued >= 0.005) lines.push(`重骰牌池有 ${percent(verdict.unvalued)} 沒有勝率資料，未計入`);
+  return lines;
+}
+
+/** One card's verdict on its badge: "keep" on the best card, "reroll +x%" on each slot worth rerolling. */
+export function badgeVerdict(verdict: RerollVerdict, slot: number, rerolled: boolean): { label: string; value: string } | null {
+  if (!verdict.ok) return null;
+  const keep = verdict.delta <= 0 || verdict.slotsLeft === 0;
+  if (slot === verdict.best) return keep ? { label: "判定", value: "直接拿" } : null;
+  if (keep || rerolled) return null;
+  return { label: "判定", value: `重骰 ${points(verdict.delta)}` };
+}
 
 /** Partners named per card at most. */
 export const PANEL_PICK_PARTNERS = 2;
@@ -146,6 +196,7 @@ export function offerPanelLines(input: OfferPanelInput): string[] {
         `重骰換到更好評級：${percent(reroll.up)}（${reroll.poolSize} 張候選，已排除本局出現過的 ${reroll.dead} 張）`,
       );
     }
+    if (input.verdict) lines.push(...verdictLines(input.verdict, name, input.verdictShown ?? []));
     // The combo odds stand on each card's badge (pickBadgeOdds); only a round the overlay cannot place is said here.
     if (input.pickCombos && !input.pickCombos.ok && input.pickCombos.reason === "round-unknown") {
       lines.push("組合：不知道這是第幾輪（額外選擇或 overlay 晚開），徽章上不顯示");

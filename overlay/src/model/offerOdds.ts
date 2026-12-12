@@ -37,6 +37,63 @@ export interface OfferInputs {
   /** What rarity a reroll on a screen of each rarity brought, counted; absent on models before 2026-12-12. */
   rerollRarity?: Partial<Record<OfferRarity, RarityCounts>>;
   cards: Record<string, OfferCard>;
+  /** Win rates with their games for the owner's expected-win-rate verdict (rerollEv.ts); absent from older sites. */
+  values?: OfferValues;
+}
+
+/** A rate (percent) with the games it is measured on. */
+export interface Measured {
+  wr: number;
+  games: number;
+}
+
+export interface OfferValues {
+  champion: Measured | null;
+  /** Per augment: its rate on this champion, and per pick ("1"-"4") when the provider has it. */
+  cards: Record<string, Measured & { picks?: Record<string, Measured> }>;
+  pairs: Array<Measured & { augments: [string, string] }>;
+}
+
+const isMeasured = (wr: unknown, games: unknown) =>
+  typeof wr === "number" && Number.isFinite(wr) && wr >= 0 && wr <= 100 && typeof games === "number" && games > 0;
+
+function parseValues(value: unknown): OfferValues | null {
+  if (typeof value !== "object" || value === null) return null;
+  const record = value as Record<string, unknown>;
+  const champion = record.champion as Record<string, unknown> | null | undefined;
+  const cards: OfferValues["cards"] = {};
+  if (typeof record.cards === "object" && record.cards !== null) {
+    for (const [slug, raw] of Object.entries(record.cards as Record<string, unknown>)) {
+      const row = raw as Record<string, unknown> | null;
+      if (!row || !isMeasured(row.wr, row.games)) continue;
+      const picks: Record<string, Measured> = {};
+      for (const [pick, pair] of Object.entries((row.picks as Record<string, unknown>) ?? {})) {
+        if (/^[1-4]$/.test(pick) && Array.isArray(pair) && isMeasured(pair[0], pair[1])) {
+          picks[pick] = { wr: pair[0] as number, games: pair[1] as number };
+        }
+      }
+      cards[slug] = { wr: row.wr as number, games: row.games as number, ...(Object.keys(picks).length ? { picks } : {}) };
+    }
+  }
+  const pairs: OfferValues["pairs"] = [];
+  for (const raw of Array.isArray(record.pairs) ? record.pairs : []) {
+    const row = raw as Record<string, unknown> | null;
+    const augments = row?.augments;
+    if (
+      row &&
+      Array.isArray(augments) &&
+      augments.length === 2 &&
+      augments.every((slug) => typeof slug === "string" && slug) &&
+      isMeasured(row.wr, row.games)
+    ) {
+      pairs.push({ augments: [augments[0], augments[1]], wr: row.wr as number, games: row.games as number });
+    }
+  }
+  return {
+    champion: champion && isMeasured(champion.wr, champion.games) ? { wr: champion.wr as number, games: champion.games as number } : null,
+    cards,
+    pairs,
+  };
 }
 
 /** Regular augment rounds; screens past them are extra picks whose rarity rule is unknown. */
@@ -95,11 +152,13 @@ export function parseOffer(value: unknown): OfferInputs | null {
       if (isRarity(rarity) && parsed) rerollRarity[rarity] = parsed;
     }
   }
+  const values = parseValues(record.values);
   return {
     patch: record.patch,
     rarityChain: { first, next },
     ...(Object.keys(rerollRarity).length ? { rerollRarity } : {}),
     cards,
+    ...(values ? { values } : {}),
   };
 }
 

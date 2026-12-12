@@ -88,7 +88,13 @@ a checked-in snapshot only drifts.
   games is a gap (exit 3, old model kept, the panel hides on the new patch).
   The same owner panel shows combo outs (`overlay/src/model/comboOdds.ts`):
   the chance the rounds left still offer the partner of a pair from the
-  champion's pair list. No win rate is shown there (Riot overlay policy).
+  champion's pair list. A reroll's rarity follows `rerollRarity` (counted on
+  overlay screens; it changes about one time in twenty). Owner decision
+  2026-12-12 (card 「做完整期望勝率判定」, Riot overlay win-rate policy named on
+  the card): the pick screen also gets a keep-or-reroll verdict in expected
+  win rate (`overlay/src/model/rerollEv.ts`, empirical-Bayes shrunk rates,
+  burn cost of a listed partner), from `offer.values` (every row's rate and
+  games), which the site sends only inside the owner `offer` block.
 - Website visitors online: the serving process copies Google Analytics realtime
   counts (30 minutes, 5 minutes, per country; aggregates only) into the single
   Supabase row `site_live` once a minute (`src/lib/vitals/site-live.ts`, started

@@ -420,7 +420,24 @@ describe("handleChampionRates", () => {
     expect("offer" in off).toBe(false);
     resetRateLimits();
     const on = await handleChampionRates(get("?champion=garen"), deps({ offer: () => offer, offerOddsOn: () => true })).json();
-    expect(on.offer).toEqual(offer);
+    // the owner's block also carries every row's games for the expected-win-rate verdict (rerollEv.ts)
+    expect(on.offer).toEqual({
+      ...offer,
+      values: {
+        champion: null,
+        cards: {
+          "tank-engine": { wr: 55.432, games: 9000, picks: { "1": [58.46, 3000], "2": [50, 399], "4": [52.04, 500] } },
+          deft: { wr: 47.05, games: 400 },
+          thin: { wr: 70, games: 399 },
+          rare: { wr: 40, games: 120 },
+        },
+        pairs: [
+          { augments: ["tank-engine", "rare"], wr: 55, games: 1000 },
+          { augments: ["tank-engine", "deft"], wr: 60.04, games: 3000 },
+          { augments: ["tank-engine", "thin"], wr: 70, games: 300 },
+        ],
+      },
+    });
     resetRateLimits();
     const none = await handleChampionRates(get("?champion=garen"), deps({ offer: () => null, offerOddsOn: () => true })).json();
     expect("offer" in none).toBe(false);

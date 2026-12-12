@@ -201,6 +201,25 @@ describe("reroll rarity", () => {
   });
 });
 
+describe("offer values", () => {
+  it("keep well-formed rows, turn pick pairs into rates with games, and drop the rest", () => {
+    const parsed = parseOffer({
+      ...offer,
+      values: {
+        champion: { wr: 51.2, games: 9000 },
+        cards: { "g-a": { wr: 55, games: 900, picks: { "1": [57, 300], "7": [50, 10], "2": [50, 0] } }, bad: { wr: 101, games: 5 } },
+        pairs: [{ augments: ["g-a", "g-b"], wr: 60, games: 200 }, { augments: ["g-a"], wr: 60, games: 200 }],
+      },
+    })!;
+    expect(parsed.values).toEqual({
+      champion: { wr: 51.2, games: 9000 },
+      cards: { "g-a": { wr: 55, games: 900, picks: { "1": { wr: 57, games: 300 } } } },
+      pairs: [{ augments: ["g-a", "g-b"], wr: 60, games: 200 }],
+    });
+    expect(parseOffer(offer)!.values).toBeUndefined();
+  });
+});
+
 describe("recordOfferLook and gameOffer", () => {
   const look = (overrides: Partial<OfferLook>): OfferLook => ({
     game: "yasuo",
