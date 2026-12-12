@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { GUIDE_LANGUAGES } from "../setup/strings";
 import { TRAY_WORDS } from "./trayWords";
@@ -33,7 +33,7 @@ describe("tray and status words in every language", () => {
   });
 
   it("names exactly the fields tray.rs reads, so no menu line is left in English", () => {
-    const rust = readFileSync(path.join(process.cwd(), "src-tauri/src/tray_labels.rs"), "utf-8");
+    const rust = readFileSync(fileURLToPath(new URL("../../src-tauri/src/tray_labels.rs", import.meta.url)), "utf-8");
     const struct = rust.slice(rust.indexOf("pub struct TrayLabels {"), rust.indexOf("}", rust.indexOf("pub struct TrayLabels {")));
     const fields = [...struct.matchAll(/pub (\w+): String/g)].map(([, name]) =>
       name.replace(/_(\w)/g, (_, letter: string) => letter.toUpperCase()),
