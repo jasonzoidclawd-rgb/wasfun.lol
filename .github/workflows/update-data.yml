@@ -118,6 +118,18 @@ jobs:
           patch=$(python3 -c "import json; print(json.load(open('public/data/pipeline-status.json'))['structural']['patch'])")
           python3 scripts/augment_offer_model.py --from-db --patch "$patch"
 
+      # Champion pools on the member Overview and the Pick tracker are the
+      # provider's champion rows plus the augments our own games saw each
+      # champion holding (owner decision 2026-12-12; scripts/own_champion_augments.py).
+      # A failed read keeps the last file; never blocks the publish.
+      - name: Refresh own champion augment lists
+        continue-on-error: true
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          patch=$(python3 -c "import json; print(json.load(open('public/data/pipeline-status.json'))['structural']['patch'])")
+          python3 scripts/own_champion_augments.py --from-db --patch "$patch"
+
       - name: Verify active champion roster coverage
         run: python3 scripts/check_roster_coverage.py
 
