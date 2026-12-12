@@ -7447,5 +7447,338 @@
   "measure": "實戰或回放觀測：拿幻影武器的古拉格斯，W 喝完後不普攻、先用 Q 或 E 打到英雄，數之後第一次普攻有沒有 W 的範圍魔法傷害跳字：0 = 技能已送出 W、1 = 只有普攻能送",
   "patch": "26.24",
   "checked_at": "2026-12-11"
+ },
+ {
+  "id": "erdeng-6b1ba4d4-shiv-chain-onhit-poison",
+  "creator": "erdeng-binggan",
+  "video_id": "6b1ba4d4000000001502638c",
+  "url": "https://www.xiaohongshu.com/explore/6b1ba4d4000000001502638c",
+  "t": "0:09",
+  "claim": "提摩出電刀時，電刀的連鎖閃電會對每個被彈到的敵人施加攻擊特效，所以 E 的毒能一次掛給附近所有敵人。",
+  "champion": "teemo",
+  "augment": "ethereal-weapon",
+  "kind": "interaction",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-latest.json 3087 Statikk Shiv description (Electrospark: chain lightning, applying On-Hit effects to nearby targets); public/data/abilities.json teemo E (isOnHit)",
+    "note": "Riot 的電刀說明寫連鎖閃電對附近目標施加攻擊特效，提摩 E 是攻擊特效，兩者一致；wiki 另註閃電本身是 proc 傷害、不帶技能效果，不衝突。只有我們的檔案這樣寫，未實測"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-12"
+ },
+ {
+  "id": "erdeng-6b1ba4d4-poison-ticks-proc-ethereal",
+  "creator": "erdeng-binggan",
+  "video_id": "6b1ba4d4000000001502638c",
+  "url": "https://www.xiaohongshu.com/explore/6b1ba4d4000000001502638c",
+  "t": "0:15",
+  "claim": "提摩拿幻影武器，E 的毒持續 4 秒、幻影武器每目標冷卻 1 秒，所以一次中毒能觸發 4 次納什之牙的被動。",
+  "champion": "teemo",
+  "augment": "ethereal-weapon",
+  "kind": "number",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json TeemoE PoisonDuration 4, TickFrequency 1; public/data/abilities.json teemo E tags Trait_DamageAbility/Trait_DoT; data/internal/cdragon-augment-latest.json ARAM_EtherealWeapon (tooltip \"1 second Cooldown per target\", values.Cooldown 1.5)",
+    "note": "缺兩塊：(1) E 的毒每跳（持續傷害、標成技能傷害）算不算幻影武器的「技能命中」，檔案沒寫；(2) 幻影武器卡面寫每目標 1 秒、cdragon 的 Cooldown 是 1.5 秒（V47、V78 也順便問過）。毒在第 1、2、3、4 秒各跳一次：1 秒冷卻 = 4 次、1.5 秒 = 第 1、3 秒 2 次、毒跳不算 = 0 次。待驗 V115"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "毒每跳都算技能命中，冷卻 1 秒（卡面）",
+    "formula": "毒跳 4 + 幻影觸發 4（第 1、2、3、4 秒）",
+    "expected": 8
+   },
+   {
+    "hypothesis": "毒每跳都算，冷卻 1.5 秒（cdragon 數值）",
+    "formula": "毒跳 4 + 幻影觸發 2（第 1、3 秒）",
+    "expected": 6
+   },
+   {
+    "hypothesis": "毒跳不算技能命中",
+    "formula": "毒跳 4 + 0",
+    "expected": 4
+   }
+  ],
+  "measure": "實戰或回放觀測：拿幻影武器、有納什之牙、沒有暮夜與黎明的提摩，只普攻某個敵人一下之後 4 秒內沒再用任何東西打到他，數這 4 秒他頭上冒出的魔法傷害跳字：8 = 1 秒冷卻且毒跳算、6 = 1.5 秒冷卻、4 = 毒跳不算",
+  "patch": "26.24",
+  "checked_at": "2026-12-12"
+ },
+ {
+  "id": "erdeng-6b1ba4d4-1400-per-target",
+  "creator": "erdeng-binggan",
+  "video_id": "6b1ba4d4000000001502638c",
+  "url": "https://www.xiaohongshu.com/explore/6b1ba4d4000000001502638c",
+  "t": "0:24",
+  "claim": "這套提摩一次中毒對每個目標約 1400 傷害（E 一下＋毒＋4 次納什之牙＋2 次暮夜與黎明），電刀彈到 5 個人就是約 7000。",
+  "champion": "teemo",
+  "augment": "ethereal-weapon",
+  "kind": "number",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json TeemoE (rank 5 impact 65 + 30% AP + 5% bonus AD, tick 30 + 10% AP + 2.5% bonus AD); public/data/items.json 223115 Nashor (15 + 15% AP on-hit), 222510 Dusk and Dawn wiki (75% base AD + 10% AP, 1.5 s cooldown, next basic attack); data/internal/champions.json teemo baseAD 54 adGrowth 3",
+    "note": "我們照創作者的假設算：影片 0:07 畫面上 E 說明寫命中 261、毒 388（從創作者影片讀，未驗證），倒推約 646 魔攻；18 級基礎物攻 105。261 + 毒 383 + 納什 4×112 + 暮夜與黎明 2×143 = 1378，和「約 1400」對得上，但都是抗性前、不含電刀本身傷害，乘 5 的 7000 也是抗性前（有虛空之杖也打不到）。成不成立取決於 V115（毒跳算不算、冷卻 1 或 1.5 秒）以及暮夜與黎明寫「下一次普攻」能不能被幻影武器送出（和 V71、V78、V114 同類）"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "毒跳算、冷卻 1 秒、暮夜與黎明也被送出 2 次（創作者）",
+    "formula": "261 + 383 + 4×(15+0.15×646) + 2×(0.75×105+0.1×646)",
+    "expected": 1378
+   },
+   {
+    "hypothesis": "毒跳算、冷卻 1.5 秒、暮夜與黎明 1 次",
+    "formula": "261 + 383 + 2×112 + 1×143",
+    "expected": 1011
+   },
+   {
+    "hypothesis": "毒跳不算、暮夜與黎明不被送出",
+    "formula": "261 + 383",
+    "expected": 644
+   }
+  ],
+  "measure": "實戰或回放觀測：先做 V115 的跳字計數；再讀死亡回顧裡提摩納什之牙的總傷害 ÷ 每下（15 + 15% 魔攻，扣抗性前後要同一口徑）得到觸發次數，代回公式",
+  "patch": "26.24",
+  "checked_at": "2026-12-12"
+ },
+ {
+  "id": "erdeng-6b1ba4d4-build",
+  "creator": "erdeng-binggan",
+  "video_id": "6b1ba4d4000000001502638c",
+  "url": "https://www.xiaohongshu.com/explore/6b1ba4d4000000001502638c",
+  "t": "0:32",
+  "claim": "幻影武器提摩不出常規的雙燒（蘭德里＋惡意），改出：史提克彈簧刀、納什之牙、暮夜與黎明、影焰、死亡之帽、虛空之杖。",
+  "champion": "teemo",
+  "augment": "ethereal-weapon",
+  "kind": "build",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-latest.json 3087 / 3115 / 2510 / 4645 / 3089 / 3135 (cost 3000 / 2900 / 3100 / 3200 / 3500 / 3000)",
+    "note": "影片裝備欄只有圖示和價格，用價格＋圖示對 CommunityDragon 辨認。出裝本身沒有對錯可驗，只記錄"
+   },
+   {
+    "source_kind": "aramkit",
+    "ref": "data/internal/routes/26.23-all.jsonl teemo augment_routing ethereal-weapon",
+    "note": "26.23 ARAMKit：拿幻影武器的提摩 504 筆裡 438 筆（87%）還是走常規路線（蘭德里、惡意、影焰、死亡之帽），這套電刀出法在資料裡沒有成路線。只是有多少人這樣出，不是好壞"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-12"
+ },
+ {
+  "id": "erdeng-6b1ba4d4-mushroom-fires-shiv",
+  "creator": "erdeng-binggan",
+  "video_id": "6b1ba4d4000000001502638c",
+  "url": "https://www.xiaohongshu.com/explore/6b1ba4d4000000001502638c",
+  "t": "0:40",
+  "claim": "提摩拿幻影武器後，敵人踩到蘑菇也能放出電刀的連鎖閃電，不用普攻。",
+  "champion": "teemo",
+  "augment": "ethereal-weapon",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-latest.json 3087 Statikk Shiv (Energized Attacks fire chain lightning); public/data/augments.json ethereal-weapon wikiDescription (abilities apply on-hit, 1 s per target)",
+    "note": "電刀寫的是「充能普攻」放閃電；幻影武器只讓技能帶攻擊特效，技能帶出的攻擊特效算不算充能普攻、會不會用掉充能，檔案沒寫（缺口）。和 V114 同一類（技能能不能送出「普攻才有」的效果）。待驗 V116"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "幻影武器的技能命中也會用掉充能、放出閃電",
+    "formula": "充能滿時一次蘑菇爆炸後，旁邊敵人被閃電彈到的次數",
+    "expected": 1
+   },
+   {
+    "hypothesis": "只有真普攻能放電刀閃電",
+    "formula": "同上",
+    "expected": 0
+   }
+  ],
+  "measure": "實戰或回放觀測：拿幻影武器又有電刀的提摩，電刀充能滿（裝備欄圖示亮）、他沒在普攻時，敵人踩到蘑菇，看有沒有閃電彈到旁邊其他敵人：1 = 蘑菇能放、0 = 不能",
+  "patch": "26.24",
+  "checked_at": "2026-12-12"
+ },
+ {
+  "id": "fytzjy-4rAmI0eg2Uc-surge-field-four-missiles",
+  "creator": "fytzjy",
+  "video_id": "4rAmI0eg2Uc",
+  "url": "https://www.youtube.com/watch?v=4rAmI0eg2Uc",
+  "t": "0:28",
+  "claim": "高能量場域的飛彈其實一次射 4 顆、每顆是觸發那下傷害的 30%，合計 120%，不是卡面寫的 30%（影片說是 bug）。",
+  "augment": "surge-field",
+  "kind": "number",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json SurgeField (Buff_Duration 10, Radius 360, ZoneAbilityHaste 150, formulas {2a606923} 0.3, {fb39b301} 0.4); public/data/augments.json surge-field wikiDescription",
+    "note": "我們的檔案只有一個 0.3（{2a606923}，未命名），沒寫飛彈顆數；wiki 寫「飛彈（複數）造成觸發傷害 30%」，看不出是每顆還是合計（缺口）。影片 0:40 另說是總傷害之外另算、英雄技能本身的增傷不算進飛彈，沒有字幕細節，不另記。待驗 V117"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "合計 30%（卡面）",
+    "formula": "同一下觸發後所有飛彈跳字總和 ÷ 觸發那下的跳字",
+    "expected": 0.3
+   },
+   {
+    "hypothesis": "4 顆各 30%（影片）",
+    "formula": "4 × 0.3",
+    "expected": 1.2
+   }
+  ],
+  "measure": "實戰或回放觀測：拿高能量場域的玩家站在區域內，用一下魔法傷害打到一個英雄（觸發和飛彈都是魔法、抗性相同），讀那下的跳字和之後飛到同一目標的飛彈跳字總和，相除：0.3 = 卡面、1.2 = 影片",
+  "patch": "26.24",
+  "checked_at": "2026-12-12"
+ },
+ {
+  "id": "fytzjy-4rAmI0eg2Uc-aurelionsol-surge-field-no-cd",
+  "creator": "fytzjy",
+  "video_id": "4rAmI0eg2Uc",
+  "url": "https://www.youtube.com/watch?v=4rAmI0eg2Uc",
+  "t": "0:53",
+  "claim": "翱銳龍獸拿高能量場域時，這個召喚師技能的冷卻會變 0，可以一直放（影片說是 bug）。",
+  "champion": "aurelionsol",
+  "augment": "surge-field",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json SurgeField (Buff_Duration 10, Radius 360, ZoneAbilityHaste 150, formulas {2a606923} 0.3, {fb39b301} 0.4); public/data/augments.json surge-field wikiDescription; public/data/abilities.json aurelionsol",
+    "note": "我們的 cdragon 檔案沒有高能量場域的冷卻數字（影片說 60 秒，未驗證），也看不出翱銳龍獸身上有什麼會把召喚師技能冷卻歸零（缺口）。待驗 V119"
+   }
+  ],
+  "not_formula": "是否有冷卻是有或沒有：翱銳龍獸放完高能量場域後，召喚師技能欄有沒有冷卻倒數",
+  "measure": "實戰或回放觀測：拿高能量場域的翱銳龍獸放出區域後，看他的召喚師技能欄有沒有冷卻倒數、10 秒內能不能再放一次（能 = 影片說的 bug、不能 = 正常）",
+  "patch": "26.24",
+  "checked_at": "2026-12-12"
+ },
+ {
+  "id": "fytzjy-4rAmI0eg2Uc-ohw-counts-surge-field-haste",
+  "creator": "fytzjy",
+  "video_id": "4rAmI0eg2Uc",
+  "url": "https://www.youtube.com/watch?v=4rAmI0eg2Uc",
+  "t": "1:16",
+  "claim": "同時拿一片歌手和高能量場域時，區域給的 150 技能急速也會算進一片歌手的增傷（影片以傑西示範），不只算面板上的急速。",
+  "augment": "one-hit-wonder",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json one-hit-wonder wikiDescription (7.5% per 10 haste; lists augments whose haste counts); data/internal/cdragon-augment-latest.json SurgeField (Buff_Duration 10, Radius 360, ZoneAbilityHaste 150, formulas {2a606923} 0.3, {fb39b301} 0.4); public/data/augments.json surge-field wikiDescription",
+    "note": "一片歌手每 10 急速 +7.5% 傷害；wiki 列出的「算進去的增幅」沒有高能量場域，區域的 150 急速是不是一般急速、算不算進去沒寫（缺口）。150 急速若算進去是 +112.5%。待驗 V118"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "區域急速算進一片歌手",
+    "formula": "(1 + 0.075 × (h + 150) / 10) ÷ (1 + 0.075 × h / 10)，例：面板 h = 100 → 2.875 ÷ 1.75",
+    "expected": 1.643
+   },
+   {
+    "hypothesis": "區域急速不算",
+    "formula": "區域內外同一招傷害相同",
+    "expected": 1
+   }
+  ],
+  "measure": "實戰或回放觀測：拿一片歌手和高能量場域的玩家，同一招打同一個英雄，區域內那下跳字 ÷ 區域外那下跳字（面板急速 h 先讀好）：約 1.643（h = 100）= 算、1 = 不算",
+  "patch": "26.24",
+  "checked_at": "2026-12-12"
+ },
+ {
+  "id": "fytzjy-4rAmI0eg2Uc-udyr-fey-magic-awakened-r",
+  "creator": "fytzjy",
+  "video_id": "4rAmI0eg2Uc",
+  "url": "https://www.youtube.com/watch?v=4rAmI0eg2Uc",
+  "t": "1:28",
+  "claim": "妖精魔法的 bug 修了，但烏迪爾一般 R 還是不會讓敵人變形，只有覺醒 R 會；奧恩拿妖精魔法也一樣不行。",
+  "champion": "udyr",
+  "augment": "fey-magic",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json fey-magic wikiDescription (ultimate ability damage polymorphs, 15 s per target); public/data/abilities.json udyr R Wingborne Storm",
+    "note": "和 fytzjy HBY1LAF-Xj0（說一般和覺醒 R 都不觸發、W 反而觸發）講法不同，兩支影片互相矛盾，一起由待驗 V56 判（V48 是奧恩）。烏迪爾 R 在我們的檔案是 Trait_DamageAbility，看不出為什麼不算大絕傷害"
+   }
+  ],
+  "not_formula": "有或沒有：烏迪爾一般 R、覺醒 R 各自打到英雄時，目標有沒有變成小動物",
+  "measure": "實戰或回放觀測：V56：拿妖精魔法的烏迪爾，分別看一般 R 與覺醒 R 打到英雄（15 秒內沒變形過）後有沒有變形（有 = 觸發、沒有 = 不觸發）",
+  "patch": "26.24",
+  "checked_at": "2026-12-12"
+ },
+ {
+  "id": "fytzjy-r7mhDcxgFcY-sona-archmage-we-100",
+  "creator": "fytzjy",
+  "video_id": "r7mhDcxgFcY",
+  "url": "https://www.youtube.com/watch?v=r7mhDcxgFcY",
+  "t": "0:34",
+  "claim": "娑娜拿大法師，只要 100 技能急速就能 W、E 互刷；加點用 W 4 級、E 5 級。",
+  "champion": "sona",
+  "augment": "archmage",
+  "kind": "number",
+  "status": "partly",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_Archmage RefundPercent 0.3; public/data/augments.json archmage wikiDescription (refund another random ability by 30% of the casted ability base cooldown); data/internal/cdragon-champion-latest.json sona W cooldown 10 (all ranks), E 14 (all ranks); public/data/abilities.json sona W 13, E 14; data/internal/champion-mode-balance.json sona (no haste override)",
+    "note": "我們算的：100 急速時 W 冷卻 10×100/200 = 5 秒、E 7 秒；放 E 退 0.3×14 = 4.2 秒、放 W 退 3 秒，而且退給隨機另一招（Q、R 也會分走），所以只是轉得快，不是無縫互刷。W、E 冷卻各級都一樣，W 4 級 E 5 級不影響冷卻（只差數值與耗魔）。另外我們兩份檔案的 W 冷卻不同（cdragon 10 秒、abilities.json 13 秒），是缺口；用 13 秒算更不夠。退基礎冷卻還是急速後冷卻 = 待驗 V31"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-12"
+ },
+ {
+  "id": "xianyanbao-gBl2Lg5OJLE-poppy-w5-e3-12s",
+  "creator": "xianyanbao",
+  "video_id": "gBl2Lg5OJLE",
+  "url": "https://www.youtube.com/watch?v=gBl2Lg5OJLE",
+  "t": "0:24",
+  "claim": "波比 W 滿級和 E 3 級的冷卻都是 12 秒，所以大法師波比 W 點滿、E 點到 3 級。",
+  "champion": "poppy",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json poppy W 20/18/16/14/12, E 14/13/12/11/10; public/data/abilities.json poppy (same)",
+    "note": "我們的兩份檔案都寫 W 5 級 12 秒、E 3 級 12 秒，相同；冷卻相同時大法師互退的秒數也相同（0.3×12 = 3.6 秒）"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-12"
+ },
+ {
+  "id": "xianyanbao-gBl2Lg5OJLE-poppy-archmage-200",
+  "creator": "xianyanbao",
+  "video_id": "gBl2Lg5OJLE",
+  "url": "https://www.youtube.com/watch?v=gBl2Lg5OJLE",
+  "t": "0:26",
+  "claim": "大法師波比實測 200 技能急速就能 W、E 互刷，E 可以一直把人推走。",
+  "champion": "poppy",
+  "augment": "archmage",
+  "kind": "number",
+  "status": "partly",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_Archmage RefundPercent 0.3; public/data/augments.json archmage wikiDescription (refund another random ability by 30% of the casted ability base cooldown); data/internal/cdragon-champion-latest.json poppy W rank 5 12 s, E rank 3 12 s",
+    "note": "我們算的：200 急速時 W、E 都是 12×100/300 = 4 秒；每放一次退對方 0.3×12 = 3.6 秒，就算每次都退到對方也差 0.4 秒，接近但不是無限；退給隨機另一招，Q、R 也會分走。和庫奇那列（xianyanbao U1vAR1VF4zU）同一算法。退基礎冷卻還是急速後冷卻 = 待驗 V31"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-12"
  }
 ]
