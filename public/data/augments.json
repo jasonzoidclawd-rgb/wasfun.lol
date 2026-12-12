@@ -1,6 +1,6 @@
 {
   "patch": "26.24",
-  "scraped_at": "2026-12-12T12:50:37.248109+00:00",
+  "scraped_at": "2026-12-12T13:42:28.919921+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -10,9 +10,9 @@
   "counts": {
     "augments": 322,
     "availability": {
-      "confirmed_live": 260,
+      "confirmed_live": 236,
       "candidate_registry_present": 0,
-      "disabled": 2,
+      "disabled": 26,
       "removed": 57,
       "unverified_legacy": 3,
       "conflict": 0
@@ -7180,11 +7180,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "哎呀，我的金幣！",
       "name_zh_CN": "哎哟，我的硬币！",
@@ -9810,11 +9810,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "鯊魚風暴",
       "name_zh_CN": "鲨鱼暴风",
@@ -12136,11 +12136,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "小惡魔在低語",
       "name_zh_CN": "你肩上的恶魔",
@@ -12686,11 +12686,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "惡趣味",
       "name_zh_CN": "恶趣味",
@@ -13305,11 +13305,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "衛星雷射炮",
       "name_zh_CN": "轨道镭射",
@@ -13426,11 +13426,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "剛毅",
       "name_zh_CN": "坚韧",
@@ -13607,11 +13607,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "量子計算",
       "name_zh_CN": "量子计算",
@@ -14047,11 +14047,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "細煮慢燉",
       "name_zh_CN": "慢炖",
@@ -14848,11 +14848,11 @@
       ],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "升級米凱的祝福",
       "name_zh_CN": "升级：米凯尔的祝福",
@@ -15626,11 +15626,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "全自動",
       "name_zh_CN": "完全自动化",
@@ -15741,11 +15741,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "活力補給",
       "name_zh_CN": "活力再生",
@@ -15855,11 +15855,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "ability",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "躍回",
       "name_zh_CN": "复位",
@@ -15971,11 +15971,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "良性循環",
       "name_zh_CN": "良性循环",
@@ -16028,11 +16028,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "塵土變鑽石",
       "name_zh_CN": "变废为宝",
@@ -16085,11 +16085,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "背水一戰",
       "name_zh_CN": "或杀或死",
@@ -16142,11 +16142,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "割個不停",
       "name_zh_CN": "黑切联盟",
@@ -16199,11 +16199,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "多蘭的頭號粉絲",
       "name_zh_CN": "多兰的最铁粉丝",
@@ -16256,11 +16256,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "一飲而盡",
       "name_zh_CN": "一饮而尽",
@@ -16313,11 +16313,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "時間扭曲：雄心之鋼",
       "name_zh_CN": "时光发条：心之钢",
@@ -16370,11 +16370,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "欲速則不達",
       "name_zh_CN": "欲速则不达",
@@ -16427,11 +16427,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "刺刺",
       "name_zh_CN": "又快又狠",
@@ -16484,11 +16484,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "升級：冥火之擁",
       "name_zh_CN": "升级：冥火之拥",
@@ -16541,11 +16541,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "升級：支配寶匣",
       "name_zh_CN": "升级：激发之匣",
@@ -16598,11 +16598,11 @@
       "kit_tags": [],
       "flags": {
         "system_breaker": false,
-        "lifecycle": "active"
+        "lifecycle": "removed"
       },
       "type": "standalone",
       "availability": {
-        "status": "confirmed_live"
+        "status": "disabled"
       },
       "name_zh_TW": "升級：虛空之門",
       "name_zh_CN": "升级：兹若特传送门",
