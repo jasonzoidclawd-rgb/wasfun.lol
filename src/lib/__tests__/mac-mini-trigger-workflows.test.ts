@@ -21,7 +21,7 @@ afterEach(() => {
  * A fake `gh` that logs what it was asked and answers `run list` with a count,
  * or, for the "--limit 1" age query, with the seconds since that workflow's last run.
  */
-function run(queued: number, inProgress: number, ages: Record<string, number> = {}) {
+function run(queued: number, inProgress: number, ages: Record<string, number> = {}, staleQueued = 0) {
   const dir = mkdtempSync(path.join(tmpdir(), "trigger-"));
   dirs.push(dir);
   const log = path.join(dir, "calls.log");
@@ -34,7 +34,8 @@ if [ "$1 $2" = "run list" ]; then
   case "$*" in
 ${Object.entries(ages).map(([wf, age]) => `    *"--workflow ${wf} --limit 1"*) echo ${age};;`).join("\n")}
     *"--limit 1"*) echo 999999999;;
-    *"--status queued"*) echo ${queued};;
+    *"--status queued"*"--created"*) echo ${queued};;
+    *"--status queued"*) echo ${queued + staleQueued};;
     *) echo ${inProgress};;
   esac
 fi
@@ -66,6 +67,16 @@ describe("Mac mini workflow trigger", () => {
       expect(calls).not.toContain("workflow run");
       expect(result.stdout).toContain("skipping");
     }
+  });
+
+  test("a run stuck in the queue for hours does not block dispatch forever", () => {
+    // 2026-12-07 19:26Z a Feedback to Issues dispatch stayed "queued" for 5 days; every
+    // 30-minute pass then skipped, and a visitor's report waited for GitHub's sparse cron.
+    const { result, calls } = run(0, 0, {}, 1);
+    expect(result.status).toBe(0);
+    expect(calls).toContain("workflow run feedback-to-issues.yml -R jasonzoidclawd-rgb/wasfun.lol --ref main");
+    expect(calls).toMatch(/--status queued --created >=\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z/);
+    expect(result.stdout).toContain("ignoring 1 run(s) queued for over 3 h");
   });
 
   test("starts the BigQuery mirror at most hourly and the Supabase backup at most daily", () => {
