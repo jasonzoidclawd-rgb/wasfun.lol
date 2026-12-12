@@ -210,8 +210,8 @@
       "text": "Deine Verlangsamungseffekte verringern das Lauftempo der Ziele zusätzlich um 75."
     },
     "ARAM_ImTheJuggernaut": {
-      "source": "6b839c3b7550b81f",
-      "text": "Für jede Schadensinstanz, die du verursachst oder erleidest (ausgenommen Schaden über Zeit), erzeugst du eine Steigerung von „Juggernauting“, die 6 Sekunden lang anhält und bei weiterem verursachtem oder erlittenem Schaden erneuert wird. Für je 7 Steigerungen von „Juggernauting“ erhältst du 15 – 45 (abhängig von der Stufe) zusätzlichen Angriffsschaden oder 25 – 75 (abhängig von der Stufe) Fähigkeitsstärke (adaptiv), 5 – 10 (abhängig von der Stufe) zusätzliche Rüstung und zusätzliche Magieresistenz, 10 % erhöhte Größe und 8 % Zähigkeit. Nach Ablauf der Dauer verfallen die Steigerungen einzeln, wobei sie umso schneller abfallen, je mehr Steigerungen du hast."
+      "source": "731616ca287b1fce",
+      "text": "Für jede Schadensinstanz, die du verursachst oder erleidest (ausgenommen Schaden über Zeit), erzeugst du eine Steigerung von „Juggernauting“, die 6 Sekunden lang anhält, bei weiterem verursachtem oder erlittenem Schaden erneuert wird und unbegrenzt steigerbar ist. Für je 8 Steigerungen von „Juggernauting“ erhältst du 15 – 45 (abhängig von der Stufe) zusätzlichen Angriffsschaden oder 25 – 75 (abhängig von der Stufe) Fähigkeitsstärke (adaptiv), 5 – 10 (abhängig von der Stufe) zusätzliche Rüstung und zusätzliche Magieresistenz, 10 % erhöhte Größe und 8 % Zähigkeit. Nach Ablauf der Dauer verfallen die Steigerungen einzeln, wobei sie umso schneller abfallen, je mehr Steigerungen du hast."
     },
     "ARAM_Impassable": {
       "source": "41a628ad351b10b2",
@@ -570,8 +570,8 @@
       "text": "Wenn du einen gegnerischen Champion mit einer Fähigkeit triffst, wirfst du über 1,1 Sekunden einen Bienenstock auf ihn, der bei der Ankunft in einem Radius von 425 explodiert und getroffene gegnerische Champions 2 Sekunden lang mit Bienen umschwärmt (15 – 10 (abhängig von der Stufe) Sekunden Abklingzeit). Während sie umschwärmt werden, erleiden Ziele über die Dauer「 75 – 140 (abhängig von der Stufe) (+ 150 % zusätzlicher Angriffsschaden) (+ 70 % Fähigkeitsstärke) magischen Schaden 」「 18,75 – 35 (abhängig von der Stufe) (+ 37,5 % zusätzlicher Angriffsschaden) (+ 17,5 % Fähigkeitsstärke) magischen Schaden alle 0,5 Sekunden 」, werden alle 0,5 Sekunden mit Treffereffekten mit 40 % Effektivität belegt (insgesamt 4-mal) und um 20 % verlangsamt. Der Schaden dieser Augmentierung zählt als andauernder Flächenschaden und kann daher Zaubereffekte auslösen."
     },
     "BigShot": {
-      "source": "2369a4fe157b239b",
-      "text": "Wandelt 75 % deines Gesamtangriffstempos im Verhältnis 0,67 % kritischer Trefferschaden pro 1 % Angriffstempo in kritischen Trefferschaden um. Zusätzlich erhältst du 25 % zusätzlichen Angriffsschaden und 35 % kritischen Trefferschaden."
+      "source": "afe4fefc19e6ca82",
+      "text": "Wandelt 75 % deines Gesamtangriffstempos im Verhältnis 0,67 % kritischer Trefferschaden pro 1 % Angriffstempo in kritischen Trefferschaden um. Zusätzlich erhältst du 10 % zusätzlichen Angriffsschaden, 40 zusätzlichen Angriffsschaden und 35 % kritischen Trefferschaden."
     },
     "BiggestSnowballEver": {
       "source": "269982f335ad59d4",
@@ -590,8 +590,8 @@
       "text": "Nach dem Einsatz einer Fähigkeit ist dein nächster normaler Angriff verstärkt und lässt eine Biene vom Primärziel zum nächsten gegnerischen Champion innerhalb von 700 Einheiten um dieses springen, die bei der Ankunft 60 % des Schadens des auslösenden Angriffs verursacht. Zusätzlich erhältst du Quests, bei denen du Bienen eine bestimmte Anzahl von Malen auf gegnerische Champions springen lassen musst. Es gibt drei Quest-Stufen und jede abgeschlossene Stufe belohnt dich mit zusätzlichem Angriffsschaden und einem weiteren Bienensprung beim verstärkten Angriff, der sich mit jedem Sprung vom neuen Ziel aus wiederholt und so eine Kette von Bienenangriffen bildet."
     },
     "BrassBlast": {
-      "source": "14a2950f3a6870a6",
-      "text": "Ersetzt einen Beschwörerzauber durch Messing-Explosion. Messing-Explosion – Aktiv: Du beschwörst eine große Trompete vor dir und beginnst, mindestens 0,25 Sekunden und bis zu 2,5 Sekunden lang aufzuladen, wodurch Reichweite, Schaden und Rückstoßdistanz von Messing-Explosion über die ersten 1,5 Sekunden der Kanalisierung erhöht werden. Während des Aufladens wirst du um 10 % verlangsamt und kannst den Zauber reaktivieren. Die Reaktivierung erfolgt automatisch, wenn das Aufladen seine maximale Dauer erreicht oder unterbrochen wird. Reaktivierung: Nach einer Verzögerung von 0,5 Sekunden bläst du in die Trompete und entfesselst einen Schallstoß in einem Kegel in die Zielrichtung, der getroffenen gegnerischen Champions zwischen 120 – 140 (abhängig von der Stufe) (+ 70 % zusätzlicher Angriffsschaden) (+ 50 % Fähigkeitsstärke) und 200 – 600 (abhängig von der Stufe) (+ 115 % zusätzlicher Angriffsschaden) (+ 80 % Fähigkeitsstärke) magischen Schaden zufügt und alle getroffenen Gegner über 0,75 Sekunden bis zu 500 Einheiten zurückstößt. Wird das Aufladen unterbrochen, werden 50 % der Abklingzeit erstattet. Messing-Explosion verwendet standardmäßig Schnellzauber, wobei die Aktivierung gehalten werden muss und die Reaktivierung beim Loslassen erfolgt. Der Kegel hat einen anfänglichen Radius von 700 Einheiten. Die Rückstoßgeschwindigkeit beträgt 1300."
+      "source": "baf90a0115443e10",
+      "text": "Ersetzt einen Beschwörerzauber durch Messing-Explosion. Messing-Explosion – Aktiv: Du beschwörst eine große Trompete vor dir und beginnst, mindestens 0,25 Sekunden und bis zu 2,5 Sekunden lang aufzuladen, wodurch Reichweite, Schaden und Rückstoßdistanz von Messing-Explosion über die ersten 1,5 Sekunden der Kanalisierung erhöht werden. Während des Aufladens wirst du um 10 % verlangsamt und kannst den Zauber reaktivieren. Die Reaktivierung erfolgt automatisch, wenn das Aufladen seine maximale Dauer erreicht oder unterbrochen wird. Reaktivierung: Nach einer Verzögerung von 0,5 Sekunden bläst du in die Trompete und entfesselst einen Schallstoß in einem Kegel in die Zielrichtung, der getroffenen gegnerischen Champions zwischen 90 – 160 (abhängig von der Stufe) (+ 80 % zusätzlicher Angriffsschaden) (+ 60 % Fähigkeitsstärke) und 200 – 700 (abhängig von der Stufe) (+ 125 % zusätzlicher Angriffsschaden) (+ 90 % Fähigkeitsstärke) magischen Schaden zufügt und alle getroffenen Gegner über 0,75 Sekunden bis zu 500 Einheiten zurückstößt. Wird das Aufladen unterbrochen, werden 50 % der Abklingzeit erstattet. Messing-Explosion verwendet standardmäßig Schnellzauber, wobei die Aktivierung gehalten werden muss und die Reaktivierung beim Loslassen erfolgt. Der Kegel hat einen anfänglichen Radius von 700 Einheiten. Die Rückstoßgeschwindigkeit beträgt 1300."
     },
     "BurstingTeeth": {
       "source": "8e39c128fd7e3011",
@@ -710,8 +710,8 @@
       "text": "Du erhältst eine veränderte Hand des Barons, die nur 25 % erhöhte adaptive Kraft gewährt und verbündete Vasallen in der Nähe stark verstärkt."
     },
     "HandsOffTheTalent": {
-      "source": "d17399e5e487b743",
-      "text": "Normale Angriffe gegen Gegner, die weiter als 75 % deiner gesamten Angriffsreichweite entfernt getroffen werden, verursachen 15 % zusätzlichen Angriffsschaden (+ 20 % Fähigkeitsstärke) als zusätzlichen normalen Schaden."
+      "source": "027b29b0e4fd663b",
+      "text": "Normale Angriffe gegen Gegner, die weiter als 75 % deiner gesamten Angriffsreichweite entfernt getroffen werden, verursachen 22 % zusätzlichen Angriffsschaden (+ 20 % Fähigkeitsstärke) als zusätzlichen normalen Schaden."
     },
     "HeavyIsTheCrown": {
       "source": "f318dbeec41e1ff1",
@@ -794,8 +794,8 @@
       "text": "Der Einsatz deiner Fähigkeiten kostet jetzt Leben in Höhe von 5 % deines aktuellen Lebens. Im Gegenzug erhältst du Fähigkeitsstärke abhängig von deinem fehlenden Leben, bis zu 75 – 150 (abhängig von der Stufe) bei 70 % fehlendem Leben, 0 % – 50 % (abhängig vom fehlenden Leben) zusätzliches Lauftempo und 0 % – 20 % (abhängig vom fehlenden Leben) Omnivampir."
     },
     "OneHitWonder": {
-      "source": "ff1fcf8721b7c494",
-      "text": "Die Abklingzeit einer Fähigkeit deines Champions wird nicht mehr von Fähigkeitstempo beeinflusst. Im Gegenzug verursacht diese Fähigkeit jetzt pro 10 Fähigkeitstempo, das du besitzt, 7,5 % mehr Schaden. Die Abklingzeit der Fähigkeit kann weiterhin durch Fähigkeitstempo für Grundfähigkeiten sowie durch Augmentierungen verringert werden, die Fähigkeiten Tempo gewähren (exklusiv oder für bestimmte Fähigkeiten), darunter: Das A und Q/Das A und E/Das A und W, Ungestüm, Streben nach Hast, Pentakill: DOOM/HEAVY/POWER/THRASH und Abgedreht. Dieselben Tempoquellen zählen auch nicht für die Schadenserhöhung."
+      "source": "928b30adb74825c1",
+      "text": "Die Abklingzeit einer Fähigkeit deines Champions wird nicht mehr von Fähigkeitstempo beeinflusst. Im Gegenzug verursacht diese Fähigkeit jetzt pro 10 Fähigkeitstempo, das du besitzt, 7,5 % mehr Schaden. Die Abklingzeit der Fähigkeit kann weiterhin durch Fähigkeitstempo für Grundfähigkeiten verringert werden. Augmentierungen, die dieser Fähigkeit Fähigkeitstempo gewähren, zählen mit. Dazu gehören Augmentierungen, die der Fähigkeit exklusiv oder gezielt Tempo gewähren: Das A und Q/Das A und E/Das A und W, Ungestüm, Streben nach Hast, Pentakill: DOOM/HEAVY/POWER/THRASH und Abgedreht."
     },
     "Overextender": {
       "source": "4b83dca9b81928e3",
@@ -814,8 +814,8 @@
       "text": "Immer wenn du dich innerhalb von 200 Einheiten eines verbündeten Champions befindest, klopft er dir auf die Schulter und gewährt dir 3 Sekunden lang einen Schild in Höhe von 50 – 150 (abhängig von der Stufe) (+ 25 % zusätzliches Lauftempo) sowie 30 % zusätzliches Lauftempo (9 Sekunden Abklingzeit). Weitere Begegnungen erneuern nur die Dauer der Effekte."
     },
     "PinCushion": {
-      "source": "9543c5a988062e01",
-      "text": "Wenn du Schaden durch gegnerische Champions erleidest, sammelt sich in dir eine Salve von Nadeln an, die bis zu 400 – 3900 (abhängig von der Stufe) erlittenen Schaden vor Schadensminderung speichert. Nach Erreichen des maximal gespeicherten Schadens verbrauchst du den gespeicherten Schaden, um die Nadeln in einem Radius von 400 nach außen zu schießen, wodurch getroffene Gegner 75 – 200 (abhängig von der Stufe) (+ 125 % zusätzliche Rüstung) (+ 125 % zusätzliche Magieresistenz) normalen Schaden erleiden und 2 Sekunden lang um 30 % verlangsamt werden."
+      "source": "c1793fcc94fdbc3b",
+      "text": "Wenn du Schaden durch gegnerische Champions erleidest, sammelt sich in dir eine Salve von Nadeln an, die erlittenen Schaden bis zu einer Obergrenze speichert. Nach Erreichen des maximal gespeicherten Schadens verbrauchst du den gespeicherten Schaden, um die Nadeln in einem Radius von 400 nach außen zu schießen, wodurch getroffene Gegner 75 – 200 (abhängig von der Stufe) (+ 125 % zusätzliche Rüstung) (+ 125 % zusätzliche Magieresistenz) normalen Schaden erleiden und 2 Sekunden lang um 30 % verlangsamt werden."
     },
     "PinballSnowball": {
       "source": "37d24830a724bf19",
@@ -914,16 +914,16 @@
       "text": "Du erhältst 0 % – 200 % (abhängig von deinem fehlenden Leben) zusätzliches Angriffstempo und 0 % – 35 % (abhängig von deinem fehlenden Leben) Lebensraub."
     },
     "SurgeField": {
-      "source": "149216858c35f59a",
-      "text": "Wenn du deine ultimative Fähigkeit einsetzt, erschaffst du unter dir eine Wogenzone mit einem Radius von 300. Solange du dich in der Zone befindest, erhältst du 50 Fähigkeitstempo und 40 % zusätzliches Lauftempo und dein Schaden an gegnerischen Champions feuert Geschosse auf sie ab, die 20 % der auslösenden Schadensinstanz vor Schadensminderung als zusätzlichen magischen Schaden verursachen. Der Geschosseffekt kann sich nicht selbst auslösen. Die Zone bleibt unbegrenzt bestehen, solange du in ihrem Radius bleibst. Wenn du den Radius der Zone zum ersten Mal verlässt, bewegt sie sich zu deiner aktuellen Position. Verlässt du die Zone ein zweites Mal, verschwindet sie, wenn du den Bereich nicht innerhalb von 1,25 Sekunden wieder betrittst."
+      "source": "32d85b5f6fe569fc",
+      "text": "Ersetzt einen Beschwörerzauber durch Wogenfeld. Wogenfeld – Aktiv: Du beschwörst unter dir eine Wogenzone, die 10 Sekunden lang anhält und einen Radius von 300 Einheiten hat. Solange du dich in der Zone befindest, erhältst du 150 Fähigkeitstempo und 40 % zusätzliches Lauftempo und dein Schaden an gegnerischen Champions feuert Geschosse auf sie ab, die 30 % der auslösenden Schadensinstanz vor Schadensminderung als zusätzlichen magischen Schaden verursachen. Der Geschosseffekt kann sich nicht selbst auslösen. Wenn du den Radius der Zone zum ersten Mal verlässt, bewegt sie sich zu deiner aktuellen Position."
     },
     "SwiftAndSafe": {
       "source": "e319c5316b3748ec",
       "text": "Nach einem Sprint oder Blinzeln erhältst du einen Schild, der 2 Sekunden lang hält und 65 – 290 (abhängig von der Stufe) (+ 65 % Angriffsschaden) (+ 26 % Fähigkeitsstärke) Schaden absorbiert (5 Sekunden Abklingzeit)."
     },
     "TakeemDownDownDown": {
-      "source": "3abd18a0e0e7cc25",
-      "text": "Normale Angriffe bei Treffer und Fähigkeitstreffer gegen gegnerische Champions belegen das Ziel 5 Sekunden lang mit einer Steigerung, die bei weiteren Anwendungen erneuert wird und bis zu 5-mal steigerbar ist, und verursachen ( 5 – 30 / 2,5 – 15) (abhängig von der Stufe) (+ ( 35 % / 17,5 %) zusätzlicher Angriffsschaden) (+ ( 15 % / 7,5 %) Fähigkeitsstärke) zusätzlichen magischen Schaden plus ( 1 – 6 / 0,5 – 3) (abhängig von der Stufe) (+ ( 7 % / 3,5 %) zusätzlicher Angriffsschaden) (+ ( 3 % / 1,5 %) Fähigkeitsstärke) weiteren magischen Schaden pro Steigerung auf dem Ziel. Die fünfte Steigerung gegen ein Ziel verbraucht alle Steigerungen, verursacht weiteren magischen Schaden in Höhe von ( 17 % / 8,5 %) des fehlenden Lebens des Ziels und heilt dich um ( 67 % / 33,5 %) des verursachten Schadens nach Schadensminderung."
+      "source": "170c6fe4d757f06e",
+      "text": "Normale Angriffe bei Treffer und Fähigkeitstreffer gegen gegnerische Champions belegen das Ziel 5 Sekunden lang mit einer Steigerung, die bei weiteren Anwendungen erneuert wird und bis zu 5-mal steigerbar ist, und verursachen ( 5 – 30 / 2,5 – 15) (abhängig von der Stufe) (+ ( 35 % / 17,5 %) zusätzlicher Angriffsschaden) (+ ( 15 % / 7,5 %) Fähigkeitsstärke) zusätzlichen magischen Schaden plus ( 1 – 6 / 0,5 – 3) (abhängig von der Stufe) (+ ( 7 % / 3,5 %) zusätzlicher Angriffsschaden) (+ ( 3 % / 1,5 %) Fähigkeitsstärke) weiteren magischen Schaden pro Steigerung auf dem Ziel. Die fünfte Steigerung gegen ein Ziel verbraucht alle Steigerungen, verursacht 75 – 275 (abhängig von der Stufe) weiteren magischen Schaden (+ 10 % des fehlenden Lebens des Ziels) und heilt dich um ( 67 % / 33,5 %) des verursachten Schadens nach Schadensminderung."
     },
     "Terraind": {
       "source": "ee367b320f272a23",
@@ -978,8 +978,8 @@
       "text": "Wertet Sturmblitz auf, sodass „Sturmbö“ nach ihrer Verzögerung den Bereich um das Hauptziel mit einem Blitz trifft (Radius 350), der getroffenen Gegnern magischen Schaden in Höhe von 10 % (+ 2 % pro 100 Fähigkeitsstärke) des maximalen Lebens des Ziels zufügt. Von der Explosion getroffene gegnerische Champions werden ebenfalls mit „Sturmbö“ belegt, wodurch nach derselben Verzögerung auch der Bereich um sie von einem Blitz getroffen wird, der denselben Schaden verursacht. Die folgenden Explosionen dieser sekundären Ziele belegen getroffene Champions nicht mit „Sturmbö“. Zusätzlich erhältst du 500 Gold. Das elektrische Feld von „Sturmbö“, das entsteht, wenn das Ziel vor dem Blitzeinschlag stirbt, wendet die Effekte dieser Augmentierung nicht an. Die Gegenstandsaufwertung ist dauerhaft und geht nicht verloren, wenn diese Augmentierung entfernt oder ersetzt wird."
     },
     "Upgrade_SunderedSky": {
-      "source": "eb69ba384a7c442d",
-      "text": "Wertet Gespaltener Himmel auf, sodass „Lichtschildschlag“ eine erhöhte Heilungsskalierung von 9 % deines fehlenden Lebens und eine verringerte Abklingzeit von 5 Sekunden erhält. Zusätzlich erhältst du 500 Gold."
+      "source": "c0bf9604d40edb88",
+      "text": "Wertet Gespaltener Himmel auf, sodass „Lichtschildschlag“ eine erhöhte Heilungsskalierung von 15 % deines fehlenden Lebens und eine verringerte Abklingzeit von 5 Sekunden erhält. Zusätzlich erhältst du 500 Gold."
     },
     "Upgrade_SwordOfBlossom": {
       "source": "847bf6a225fa426d",

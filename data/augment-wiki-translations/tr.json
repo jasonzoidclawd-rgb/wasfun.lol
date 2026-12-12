@@ -210,8 +210,8 @@
       "text": "Yavaşlatma etkilerin hedeflerin hareket hızını fazladan 75 azaltır."
     },
     "ARAM_ImTheJuggernaut": {
-      "source": "6b839c3b7550b81f",
-      "text": "Verdiğin veya aldığın her hasar uygulaması için (zamanla verilen hasar hariç) bir Devleşme yükü oluşturursun; yük 6 saniye sürer ve sonraki verilen veya alınan hasarlarda yenilenir. Her 7 Devleşme yükü için 15 – 45 (seviyeye bağlı olarak) ilave saldırı gücü veya 25 – 75 (seviyeye bağlı olarak) yetenek gücü (değişken), 5 – 10 (seviyeye bağlı olarak) ilave zırh ve ilave büyü direnci, %10 daha büyük boyut ve %8 sıvışma kazanırsın. Süre dolduğunda yükler teker teker sona erer; ne kadar çok yükün varsa azalma hızı o kadar yüksek olur."
+      "source": "731616ca287b1fce",
+      "text": "Verdiğin veya aldığın her hasar uygulaması için (zamanla verilen hasar hariç) bir Devleşme yükü oluşturursun; yük 6 saniye sürer, sonraki verilen veya alınan hasarlarda yenilenir ve sınırsız birikir. Her 8 Devleşme yükü için 15 – 45 (seviyeye bağlı olarak) ilave saldırı gücü veya 25 – 75 (seviyeye bağlı olarak) yetenek gücü (değişken), 5 – 10 (seviyeye bağlı olarak) ilave zırh ve ilave büyü direnci, %10 daha büyük boyut ve %8 sıvışma kazanırsın. Süre dolduğunda yükler teker teker sona erer; ne kadar çok yükün varsa azalma hızı o kadar yüksek olur."
     },
     "ARAM_Impassable": {
       "source": "41a628ad351b10b2",
@@ -570,8 +570,8 @@
       "text": "Bir rakip şampiyona yetenek isabet ettirmek ona 1,1 saniyede ulaşan bir arı kovanı fırlatmana neden olur; kovan vardığında 425 yarıçapta patlayarak isabet ettiği rakip şampiyonları 2 saniyeliğine arı sürüsüyle sarar (15 – 10 (seviyeye bağlı olarak) saniye bekleme süresi). Arı sürüsü altındayken hedefler süre boyunca 「 75 – 140 (seviyeye bağlı olarak) (+ %150 ilave saldırı gücü) (+ %70 yetenek gücü) büyü hasarı 」「 her 0,5 saniyede 18,75 – 35 (seviyeye bağlı olarak) (+ %37,5 ilave saldırı gücü) (+ %17,5 yetenek gücü) büyü hasarı 」alır, her 0,5 saniyede %40 verimlilikle isabet etkilerine maruz kalır (toplam 4 kez) ve %20 yavaşlar. Bu eklentinin verdiği hasar kalıcı alan hasarı sayılır, bu yüzden büyü etkilerini tetikleyebilir."
     },
     "BigShot": {
-      "source": "2369a4fe157b239b",
-      "text": "Toplam saldırı hızının %75'ini, her %1 saldırı hızı başına %0,67 kritik vuruş hasarı oranında kritik vuruş hasarına dönüştürürsün. Ayrıca %25 ilave saldırı gücü ve %35 kritik vuruş hasarı kazanırsın."
+      "source": "afe4fefc19e6ca82",
+      "text": "Toplam saldırı hızının %75'ini, her %1 saldırı hızı başına %0,67 kritik vuruş hasarı oranında kritik vuruş hasarına dönüştürürsün. Ayrıca %10 ilave saldırı gücü, 40 ilave saldırı gücü ve %35 kritik vuruş hasarı kazanırsın."
     },
     "BiggestSnowballEver": {
       "source": "269982f335ad59d4",
@@ -590,8 +590,8 @@
       "text": "Bir yetenek kullandıktan sonra bir sonraki normal saldırın güçlenerek birincil hedeften onun 700 birim içindeki en yakın rakip şampiyona bir arı sektirir; arı vardığında tetikleyen saldırının hasarının %60'ı kadar hasar verir. Ayrıca sana rakip şampiyonlara belirli sayıda arı sektirmeni gerektiren görevler verilir. Üç görev kademesi vardır ve tamamlanan her kademe sana ilave saldırı gücü ve güçlendirilmiş saldırıda fazladan bir arı sekmesi kazandırır; bu sekme her seferinde yeni hedeften tekrarlanarak bir arı saldırısı zinciri oluşturur."
     },
     "BrassBlast": {
-      "source": "14a2950f3a6870a6",
-      "text": "Bir sihirdar büyünü Zattıri Zort ile değiştirirsin. Zattıri Zort - Etkin: Önünde büyük bir trompet çağırırsın ve en az 0,25, en fazla 2,5 saniye boyunca güç toplamaya başlarsın; yoğunlaşmanın ilk 1,5 saniyesi boyunca Zattıri Zort'un menzili, hasarı ve geri savurma mesafesi artar. Güç toplarken %10 yavaşlarsın ve büyüyü yeniden etkinleştirebilirsin. Güç toplama azami süresine ulaşırsa veya kesintiye uğrarsa yeniden kullanım otomatik olarak gerçekleşir. Yeniden Kullanım: 0,5 saniyelik bir gecikmenin ardından trompete üfleyerek hedef yönde koni şeklinde bir ses dalgası salarsın; dalga isabet ettiği rakip şampiyonlara 120 – 140 (seviyeye bağlı olarak) (+ %70 ilave saldırı gücü) (+ %50 yetenek gücü) ile 200 – 600 (seviyeye bağlı olarak) (+ %115 ilave saldırı gücü) (+ %80 yetenek gücü) arasında büyü hasarı verir ve isabet ettiği tüm rakipleri 0,75 saniye içinde 500 birime kadar geri savurur. Güç toplama kesintiye uğrarsa bekleme süresinin %50'si iade edilir. Zattıri Zort varsayılan olarak hızlı kullanım kullanır; bu, etkin özelliğin basılı tutulmasını ve yeniden kullanımın tuş bırakıldığında gerçekleşmesini gerektirir. Koninin başlangıç yarıçapı 700 birimdir. Geri savurma hızı 1300'dür."
+      "source": "baf90a0115443e10",
+      "text": "Bir sihirdar büyünü Zattıri Zort ile değiştirirsin. Zattıri Zort - Etkin: Önünde büyük bir trompet çağırırsın ve en az 0,25, en fazla 2,5 saniye boyunca güç toplamaya başlarsın; yoğunlaşmanın ilk 1,5 saniyesi boyunca Zattıri Zort'un menzili, hasarı ve geri savurma mesafesi artar. Güç toplarken %10 yavaşlarsın ve büyüyü yeniden etkinleştirebilirsin. Güç toplama azami süresine ulaşırsa veya kesintiye uğrarsa yeniden kullanım otomatik olarak gerçekleşir. Yeniden Kullanım: 0,5 saniyelik bir gecikmenin ardından trompete üfleyerek hedef yönde koni şeklinde bir ses dalgası salarsın; dalga isabet ettiği rakip şampiyonlara 90 – 160 (seviyeye bağlı olarak) (+ %80 ilave saldırı gücü) (+ %60 yetenek gücü) ile 200 – 700 (seviyeye bağlı olarak) (+ %125 ilave saldırı gücü) (+ %90 yetenek gücü) arasında büyü hasarı verir ve isabet ettiği tüm rakipleri 0,75 saniye içinde 500 birime kadar geri savurur. Güç toplama kesintiye uğrarsa bekleme süresinin %50'si iade edilir. Zattıri Zort varsayılan olarak hızlı kullanım kullanır; bu, etkin özelliğin basılı tutulmasını ve yeniden kullanımın tuş bırakıldığında gerçekleşmesini gerektirir. Koninin başlangıç yarıçapı 700 birimdir. Geri savurma hızı 1300'dür."
     },
     "BurstingTeeth": {
       "source": "8e39c128fd7e3011",
@@ -710,8 +710,8 @@
       "text": "Değiştirilmiş bir Baron'un Yaveri kazanırsın; bu yalnızca %25 artırılmış değişken kuvvet kazandırır ve yakındaki dost minyonları büyük ölçüde güçlendirir."
     },
     "HandsOffTheTalent": {
-      "source": "d17399e5e487b743",
-      "text": "Toplam saldırı menzilinin %75'inden daha uzaktan isabet eden rakiplere yapılan normal saldırılar %15 ilave saldırı gücü (+ %20 yetenek gücü) ilave fiziksel hasar verir."
+      "source": "027b29b0e4fd663b",
+      "text": "Toplam saldırı menzilinin %75'inden daha uzaktan isabet eden rakiplere yapılan normal saldırılar %22 ilave saldırı gücü (+ %20 yetenek gücü) ilave fiziksel hasar verir."
     },
     "HeavyIsTheCrown": {
       "source": "f318dbeec41e1ff1",
@@ -794,8 +794,8 @@
       "text": "Yeteneklerini kullanmak artık mevcut canının %5'i kadar can bedeli gerektirir. Karşılığında eksik canına bağlı olarak yetenek gücü (%70 eksik canda en fazla 75 – 150 (seviyeye bağlı olarak)), %0 – %50 (eksik cana bağlı olarak) ilave hareket hızı ve %0 – %20 (eksik cana bağlı olarak) mutlak sömürü kazanırsın."
     },
     "OneHitWonder": {
-      "source": "ff1fcf8721b7c494",
-      "text": "Şampiyonunun yeteneklerinden birinin bekleme süresi artık yetenek hızından etkilenmez. Bunun karşılığında o yetenek, sahip olduğun her 10 yetenek hızı başına %7,5 daha fazla hasar verir. Yeteneğin bekleme süresi yine de temel yetenek hızıyla ve yeteneklere hız kazandıran eklentilerle (özel veya belirli yetenekler için) azaltılabilir; bu eklentiler şunlardır: Yağlı Ekmek/Peynirli Ekmek/Reçelli Ekmek, Atılgan, Sürat Peşinde, Pentakill: DOOM/HEAVY/POWER/THRASH ve Dön Kazan. Bu hız kaynakları hasar artışı oranına da sayılmaz."
+      "source": "928b30adb74825c1",
+      "text": "Şampiyonunun yeteneklerinden birinin bekleme süresi artık yetenek hızından etkilenmez. Bunun karşılığında o yetenek, sahip olduğun her 10 yetenek hızı başına %7,5 daha fazla hasar verir. Yeteneğin bekleme süresi yine de temel yetenek hızıyla azaltılabilir. O yeteneğe yetenek hızı kazandıran eklentiler sayılır. Buna yeteneğe özel veya belirli şekilde hız kazandıran eklentiler dahildir: Yağlı Ekmek/Peynirli Ekmek/Reçelli Ekmek, Atılgan, Sürat Peşinde, Pentakill: DOOM/HEAVY/POWER/THRASH ve Dön Kazan."
     },
     "Overextender": {
       "source": "4b83dca9b81928e3",
@@ -814,8 +814,8 @@
       "text": "Bir dost şampiyonun 200 birim yakınına geldiğinde sırtını sıvazlar; bu sana 3 saniyeliğine 50 – 150 (seviyeye bağlı olarak) (+ %25 ilave hareket hızı) kalkan ve %30 ilave hareket hızı kazandırır (9 saniye bekleme süresi). Sonraki geçişler yalnızca etkilerin süresini yeniler."
     },
     "PinCushion": {
-      "source": "9543c5a988062e01",
-      "text": "Rakip şampiyonlardan hasar aldığında içinde bir iğne patlaması biriktirirsin; azaltma öncesi alınan hasardan en fazla 400 – 3900 (seviyeye bağlı olarak) depolanır. Depolanabilecek azami hasara ulaştığında depolanan hasarı tüketerek iğneleri 400 yarıçapta dışarı fırlatırsın; isabet alan rakiplere 75 – 200 (seviyeye bağlı olarak) (+ %125 ilave zırh) (+ %125 ilave büyü direnci) fiziksel hasar verir ve onları 2 saniyeliğine %30 yavaşlatırsın."
+      "source": "c1793fcc94fdbc3b",
+      "text": "Rakip şampiyonlardan hasar aldığında içinde bir iğne patlaması biriktirirsin; alınan hasar belirli bir miktara kadar depolanır. Depolanabilecek azami hasara ulaştığında depolanan hasarı tüketerek iğneleri 400 yarıçapta dışarı fırlatırsın; isabet alan rakiplere 75 – 200 (seviyeye bağlı olarak) (+ %125 ilave zırh) (+ %125 ilave büyü direnci) fiziksel hasar verir ve onları 2 saniyeliğine %30 yavaşlatırsın."
     },
     "PinballSnowball": {
       "source": "37d24830a724bf19",
@@ -914,16 +914,16 @@
       "text": "%0 – %200 (eksik canına bağlı olarak) ilave saldırı hızı ve %0 – %35 (eksik canına bağlı olarak) can çalma kazanırsın."
     },
     "SurgeField": {
-      "source": "149216858c35f59a",
-      "text": "Ultini kullandığında altında 300 yarıçapa sahip bir akım bölgesi oluşturursun. Bölgenin içindeyken 50 yetenek hızı ve %40 ilave hareket hızı kazanırsın; rakip şampiyonlara verdiğin hasar, onlara tetikleyen hasar uygulamasının azaltma öncesi değerinin %20'si kadar ilave büyü hasarı veren atışlar gönderir. Atış etkisi kendi kendini tetikleyemez. Bölge, sen yarıçapı içinde kaldığın sürece süresiz devam eder. Bölgenin yarıçapından ilk kez çıkarsan bölge mevcut konumuna taşınır. Bölgeden ikinci kez çıkarsan ve 1,25 saniye içinde alana yeniden girmezsen bölge kaybolur."
+      "source": "32d85b5f6fe569fc",
+      "text": "Bir sihirdar büyünü Akım Alanı ile değiştirirsin. Akım Alanı - Etkin: Altında 10 saniye süren, 300 birim yarıçapa sahip bir akım bölgesi çağırırsın. Bölgenin içindeyken 150 yetenek hızı ve %40 ilave hareket hızı kazanırsın; rakip şampiyonlara verdiğin hasar, onlara tetikleyen hasar uygulamasının azaltma öncesi değerinin %30'u kadar ilave büyü hasarı veren atışlar gönderir. Atış etkisi kendi kendini tetikleyemez. Bölgenin yarıçapından ilk kez çıkarsan bölge mevcut konumuna taşınır."
     },
     "SwiftAndSafe": {
       "source": "e319c5316b3748ec",
       "text": "Atıldıktan veya ışınlandıktan sonra 2 saniye süren ve 65 – 290 (seviyeye bağlı olarak) (+ %65 saldırı gücü) (+ %26 yetenek gücü) hasar emen bir kalkan kazanırsın (5 saniye bekleme süresi)."
     },
     "TakeemDownDownDown": {
-      "source": "3abd18a0e0e7cc25",
-      "text": "Rakip şampiyonlara isabet eden normal saldırılar ve yetenekler 5 saniyeliğine bir yük uygular; yük sonraki uygulamalarda yenilenir ve en fazla 5 kez birikir. Ayrıca (5 – 30 / 2,5 – 15) (seviyeye bağlı olarak) (+ (%35 / %17,5) ilave saldırı gücü) (+ (%15 / %7,5) yetenek gücü) ilave büyü hasarı ile birlikte hedefteki yük başına (1 – 6 / 0,5 – 3) (seviyeye bağlı olarak) (+ (%7 / %3,5) ilave saldırı gücü) (+ (%3 / %1,5) yetenek gücü) ek büyü hasarı verirler. Bir hedefe uygulanan beşinci yük tüm yükleri tüketerek hedefin eksik canının (%17 / %8,5) kadarı ek büyü hasarı verir ve seni verilen azaltma sonrası hasarın (%67 / %33,5) kadarı iyileştirir."
+      "source": "170c6fe4d757f06e",
+      "text": "Rakip şampiyonlara isabet eden normal saldırılar ve yetenekler 5 saniyeliğine bir yük uygular; yük sonraki uygulamalarda yenilenir ve en fazla 5 kez birikir. Ayrıca (5 – 30 / 2,5 – 15) (seviyeye bağlı olarak) (+ (%35 / %17,5) ilave saldırı gücü) (+ (%15 / %7,5) yetenek gücü) ilave büyü hasarı ile birlikte hedefteki yük başına (1 – 6 / 0,5 – 3) (seviyeye bağlı olarak) (+ (%7 / %3,5) ilave saldırı gücü) (+ (%3 / %1,5) yetenek gücü) ek büyü hasarı verirler. Bir hedefe uygulanan beşinci yük tüm yükleri tüketerek 75 – 275 (seviyeye bağlı olarak) ek büyü hasarı (+ hedefin eksik canının %10'u) verir ve seni verilen azaltma sonrası hasarın (%67 / %33,5) kadarı iyileştirir."
     },
     "Terraind": {
       "source": "ee367b320f272a23",
@@ -978,8 +978,8 @@
       "text": "Yıldırım Asası'nı geliştirir: Bora, gecikmesinin ardından ana hedefin etrafındaki alana (350 yarıçap) yıldırım düşürerek isabet alan rakiplere hedefin azami canının %10'u (+ her 100 yetenek gücü başına %2) kadar büyü hasarı verir. Patlamadan isabet alan rakip şampiyonlara da Bora uygulanır; böylece aynı gecikmenin ardından onların etrafındaki alana da yıldırım düşer ve aynı hasarı verir. Bu ikincil hedeflerden gelen sonraki patlamalar isabet alan şampiyonlara Bora uygulamaz. Ayrıca 500 altın kazanırsın. Hedefin yıldırım düşmeden önce ölmesiyle oluşan Bora elektrik alanı bu eklentinin etkilerini uygulamaz. Eşya geliştirmesi kalıcıdır ve bu eklenti kaldırılsa veya değiştirilse bile kaybolmaz."
     },
     "Upgrade_SunderedSky": {
-      "source": "eb69ba384a7c442d",
-      "text": "Yarık Gökyüzü'nü geliştirir: Işıkkalkan Vuruşu'nun iyileştirme can oranı eksik canının %9'una çıkar ve bekleme süresi 5 saniyeye düşer. Ayrıca 500 altın kazanırsın."
+      "source": "c0bf9604d40edb88",
+      "text": "Yarık Gökyüzü'nü geliştirir: Işıkkalkan Vuruşu'nun iyileştirme can oranı eksik canının %15'ine çıkar ve bekleme süresi 5 saniyeye düşer. Ayrıca 500 altın kazanırsın."
     },
     "Upgrade_SwordOfBlossom": {
       "source": "847bf6a225fa426d",

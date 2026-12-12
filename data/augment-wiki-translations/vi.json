@@ -210,8 +210,8 @@
       "text": "Hiệu ứng Làm Chậm của bạn giảm Tốc Độ Di Chuyển của mục tiêu thêm 75."
     },
     "ARAM_ImTheJuggernaut": {
-      "source": "6b839c3b7550b81f",
-      "text": "Bạn tạo một cộng dồn Cự Thần với mỗi lần gây hoặc chịu sát thương (không tính sát thương theo thời gian), kéo dài 6 giây và được làm mới ở những lần gây hoặc chịu sát thương tiếp theo. Với mỗi 7 cộng dồn Cự Thần, bạn nhận 15 – 45 (theo cấp) Sức Mạnh Công Kích cộng thêm hoặc 25 – 75 (theo cấp) Sức Mạnh Phép Thuật (Thích Ứng), 5 – 10 (theo cấp) Giáp cộng thêm và Kháng Phép cộng thêm, tăng 10% kích thước và 8% Kháng Hiệu Ứng. Cộng dồn hết hạn lần lượt từng cái khi thời gian hiệu lực kết thúc, với tốc độ giảm càng nhanh khi bạn có càng nhiều cộng dồn."
+      "source": "731616ca287b1fce",
+      "text": "Bạn tạo một cộng dồn Cự Thần với mỗi lần gây hoặc chịu sát thương (không tính sát thương theo thời gian), kéo dài 6 giây, được làm mới ở những lần gây hoặc chịu sát thương tiếp theo và cộng dồn không giới hạn. Với mỗi 8 cộng dồn Cự Thần, bạn nhận 15 – 45 (theo cấp) Sức Mạnh Công Kích cộng thêm hoặc 25 – 75 (theo cấp) Sức Mạnh Phép Thuật (Thích Ứng), 5 – 10 (theo cấp) Giáp cộng thêm và Kháng Phép cộng thêm, tăng 10% kích thước và 8% Kháng Hiệu Ứng. Cộng dồn hết hạn lần lượt từng cái khi thời gian hiệu lực kết thúc, với tốc độ giảm càng nhanh khi bạn có càng nhiều cộng dồn."
     },
     "ARAM_Impassable": {
       "source": "41a628ad351b10b2",
@@ -570,8 +570,8 @@
       "text": "Đánh trúng một tướng địch bằng Kỹ Năng khiến bạn ném một tổ ong bay trong 1,1 giây vào họ, khi tới nơi phát nổ trong bán kính 425, khiến bầy ong bu lấy các tướng địch trúng chiêu trong 2 giây (15 – 10 (theo cấp) giây hồi chiêu). Khi bị ong bu, mục tiêu chịu「 75 – 140 (theo cấp) (+ 150% SMCK cộng thêm) (+ 70% SMPT) sát thương phép 」「 18,75 – 35 (theo cấp) (+ 37,5% SMCK cộng thêm) (+ 17,5% SMPT) sát thương phép mỗi 0,5 giây 」trong suốt thời gian hiệu lực, bị áp dụng hiệu ứng Trên Đòn Đánh với 40% hiệu quả mỗi 0,5 giây (tổng cộng 4 lần), và bị Làm Chậm 20%. Sát thương do Lõi Nâng Cấp này gây ra được tính là sát thương diện rộng kéo dài, vì vậy có thể kích hoạt các hiệu ứng phép."
     },
     "BigShot": {
-      "source": "2369a4fe157b239b",
-      "text": "Chuyển đổi 75% tổng Tốc Độ Đánh của bạn thành Sát Thương Chí Mạng, theo tỉ lệ 0,67% Sát Thương Chí Mạng mỗi 1% Tốc Độ Đánh. Ngoài ra, bạn nhận 25% Sức Mạnh Công Kích cộng thêm và 35% Sát Thương Chí Mạng."
+      "source": "afe4fefc19e6ca82",
+      "text": "Chuyển đổi 75% tổng Tốc Độ Đánh của bạn thành Sát Thương Chí Mạng, theo tỉ lệ 0,67% Sát Thương Chí Mạng mỗi 1% Tốc Độ Đánh. Ngoài ra, bạn nhận 10% Sức Mạnh Công Kích cộng thêm, 40 Sức Mạnh Công Kích cộng thêm và 35% Sát Thương Chí Mạng."
     },
     "BiggestSnowballEver": {
       "source": "269982f335ad59d4",
@@ -590,8 +590,8 @@
       "text": "Sau khi thi triển một Kỹ Năng, Đòn Đánh kế tiếp của bạn được cường hóa để nảy một con ong từ mục tiêu chính sang tướng địch gần nhất trong phạm vi 700 đơn vị quanh mục tiêu đó, gây 60% sát thương của đòn đánh kích hoạt khi tới nơi. Ngoài ra, bạn được giao các nhiệm vụ yêu cầu nảy ong lên tướng địch một số lần nhất định. Có ba Cấp Nhiệm Vụ, và mỗi cấp hoàn thành thưởng cho bạn Sức Mạnh Công Kích cộng thêm và thêm một lần nảy ong cho đòn đánh được cường hóa, lặp lại từ mục tiêu mới sau mỗi lần nảy, tạo thành một chuỗi đòn tấn công của ong."
     },
     "BrassBlast": {
-      "source": "14a2950f3a6870a6",
-      "text": "Thay thế một Phép Bổ Trợ bằng Cú Thổi Chấn Động. Cú Thổi Chấn Động - Kích Hoạt: Bạn triệu hồi một chiếc kèn lớn trước mặt và bắt đầu vận sức tối thiểu 0,25 giây và tối đa 2,5 giây để tăng tầm, sát thương và khoảng cách Đẩy Lùi của Cú Thổi Chấn Động trong 1,5 giây đầu tiên của quá trình Vận Sức. Khi đang vận sức, bạn bị Làm Chậm 10% và có thể kích hoạt lại phép. Lần Tái Kích Hoạt tự động diễn ra nếu thời gian vận sức đạt tối đa hoặc bị gián đoạn. Tái Kích Hoạt: Sau 0,5 giây trễ, thổi vào kèn, giải phóng một luồng âm thanh hình nón theo hướng chỉ định, gây từ 120 – 140 (theo cấp) (+ 70% SMCK cộng thêm) (+ 50% SMPT) đến 200 – 600 (theo cấp) (+ 115% SMCK cộng thêm) (+ 80% SMPT) sát thương phép lên các tướng địch trúng chiêu và Đẩy Lùi mọi kẻ địch trúng chiêu tối đa 500 đơn vị trong 0,75 giây. Nếu quá trình vận sức bị gián đoạn, hoàn lại 50% thời gian hồi chiêu. Cú Thổi Chấn Động mặc định dùng thi triển nhanh, yêu cầu giữ phím kích hoạt và lần Tái Kích Hoạt diễn ra khi thả phím. Hình nón có bán kính ban đầu 700 đơn vị. Tốc độ Đẩy Lùi là 1300."
+      "source": "baf90a0115443e10",
+      "text": "Thay thế một Phép Bổ Trợ bằng Cú Thổi Chấn Động. Cú Thổi Chấn Động - Kích Hoạt: Bạn triệu hồi một chiếc kèn lớn trước mặt và bắt đầu vận sức tối thiểu 0,25 giây và tối đa 2,5 giây để tăng tầm, sát thương và khoảng cách Đẩy Lùi của Cú Thổi Chấn Động trong 1,5 giây đầu tiên của quá trình Vận Sức. Khi đang vận sức, bạn bị Làm Chậm 10% và có thể kích hoạt lại phép. Lần Tái Kích Hoạt tự động diễn ra nếu thời gian vận sức đạt tối đa hoặc bị gián đoạn. Tái Kích Hoạt: Sau 0,5 giây trễ, thổi vào kèn, giải phóng một luồng âm thanh hình nón theo hướng chỉ định, gây từ 90 – 160 (theo cấp) (+ 80% SMCK cộng thêm) (+ 60% SMPT) đến 200 – 700 (theo cấp) (+ 125% SMCK cộng thêm) (+ 90% SMPT) sát thương phép lên các tướng địch trúng chiêu và Đẩy Lùi mọi kẻ địch trúng chiêu tối đa 500 đơn vị trong 0,75 giây. Nếu quá trình vận sức bị gián đoạn, hoàn lại 50% thời gian hồi chiêu. Cú Thổi Chấn Động mặc định dùng thi triển nhanh, yêu cầu giữ phím kích hoạt và lần Tái Kích Hoạt diễn ra khi thả phím. Hình nón có bán kính ban đầu 700 đơn vị. Tốc độ Đẩy Lùi là 1300."
     },
     "BurstingTeeth": {
       "source": "8e39c128fd7e3011",
@@ -710,8 +710,8 @@
       "text": "Nhận một phiên bản điều chỉnh của Baron Chi Viện, chỉ cho 25% Sức Mạnh Thích Ứng tăng thêm và cường hóa mạnh mẽ lính đồng minh ở gần."
     },
     "HandsOffTheTalent": {
-      "source": "d17399e5e487b743",
-      "text": "Đòn Đánh lên kẻ địch trúng ở khoảng cách xa hơn 75% tổng Tầm Đánh của bạn gây thêm 15% SMCK cộng thêm (+ 20% SMPT) sát thương vật lý cộng thêm."
+      "source": "027b29b0e4fd663b",
+      "text": "Đòn Đánh lên kẻ địch trúng ở khoảng cách xa hơn 75% tổng Tầm Đánh của bạn gây thêm 22% SMCK cộng thêm (+ 20% SMPT) sát thương vật lý cộng thêm."
     },
     "HeavyIsTheCrown": {
       "source": "f318dbeec41e1ff1",
@@ -794,8 +794,8 @@
       "text": "Kỹ Năng của bạn giờ tiêu hao Máu bằng 5% Máu hiện tại để thi triển. Đổi lại, bạn nhận Sức Mạnh Phép Thuật dựa trên Máu đã mất, tối đa 75 – 150 (theo cấp) khi đã mất 70% Máu, 0% – 50% (theo Máu đã mất) Tốc Độ Di Chuyển cộng thêm, và 0% – 20% (theo Máu đã mất) Hút Máu Toàn Phần."
     },
     "OneHitWonder": {
-      "source": "ff1fcf8721b7c494",
-      "text": "Thời gian hồi chiêu của một Kỹ Năng của tướng không còn bị ảnh hưởng bởi Điểm Hồi Kỹ Năng. Đổi lại, Kỹ Năng đó giờ gây thêm 7,5% sát thương mỗi 10 Điểm Hồi Kỹ Năng bạn có. Thời gian hồi chiêu của Kỹ Năng vẫn có thể được giảm bởi Điểm Hồi Kỹ Năng cơ bản cũng như các Lõi Nâng Cấp cho điểm hồi lên kỹ năng (theo kiểu độc quyền hoặc cho kỹ năng cụ thể), gồm: Bánh Mỳ & Bơ/Bánh Mỳ & Phô-mai/Bánh Mỳ & Mứt, Thân Thủ Lả Lướt, Theo Đuổi Tốc Độ, Pentakill: DOOM/HEAVY/POWER/THRASH và Xoay Là Thắng. Những nguồn điểm hồi này cũng không được tính vào tỉ lệ tăng sát thương."
+      "source": "928b30adb74825c1",
+      "text": "Thời gian hồi chiêu của một Kỹ Năng của tướng không còn bị ảnh hưởng bởi Điểm Hồi Kỹ Năng. Đổi lại, Kỹ Năng đó giờ gây thêm 7,5% sát thương mỗi 10 Điểm Hồi Kỹ Năng bạn có. Thời gian hồi chiêu của Kỹ Năng vẫn có thể được giảm bởi Điểm Hồi Kỹ Năng cơ bản. Các Lõi Nâng Cấp cho Điểm Hồi Kỹ Năng lên kỹ năng đó được tính. Bao gồm các Lõi Nâng Cấp cho điểm hồi lên kỹ năng theo kiểu độc quyền hoặc cho kỹ năng cụ thể: Bánh Mỳ & Bơ/Bánh Mỳ & Phô-mai/Bánh Mỳ & Mứt, Thân Thủ Lả Lướt, Theo Đuổi Tốc Độ, Pentakill: DOOM/HEAVY/POWER/THRASH và Xoay Là Thắng."
     },
     "Overextender": {
       "source": "4b83dca9b81928e3",
@@ -814,8 +814,8 @@
       "text": "Mỗi khi bạn ở trong phạm vi 200 đơn vị của một tướng đồng minh, họ vỗ vai bạn, cho bạn một Lá Chắn 50 – 150 (theo cấp) (+ 25% Tốc Độ Di Chuyển cộng thêm) và 30% Tốc Độ Di Chuyển cộng thêm trong 3 giây (9 giây hồi chiêu). Những lần đi ngang qua tiếp theo chỉ làm mới thời gian hiệu lực của các hiệu ứng."
     },
     "PinCushion": {
-      "source": "9543c5a988062e01",
-      "text": "Bạn tích tụ một loạt kim nhọn bên trong khi chịu sát thương từ tướng địch, lưu trữ tối đa 400 – 3900 (theo cấp) sát thương trước giảm trừ đã nhận. Khi lượng sát thương lưu trữ đạt tối đa, bạn tiêu hao lượng sát thương đã lưu để bắn kim nhọn ra xung quanh trong bán kính 400, gây 75 – 200 (theo cấp) (+ 125% Giáp cộng thêm) (+ 125% Kháng Phép cộng thêm) sát thương vật lý lên kẻ địch trúng chiêu và Làm Chậm chúng 30% trong 2 giây."
+      "source": "c1793fcc94fdbc3b",
+      "text": "Bạn tích tụ một loạt kim nhọn bên trong khi chịu sát thương từ tướng địch, lưu trữ sát thương đã nhận đến một ngưỡng nhất định. Khi lượng sát thương lưu trữ đạt tối đa, bạn tiêu hao lượng sát thương đã lưu để bắn kim nhọn ra xung quanh trong bán kính 400, gây 75 – 200 (theo cấp) (+ 125% Giáp cộng thêm) (+ 125% Kháng Phép cộng thêm) sát thương vật lý lên kẻ địch trúng chiêu và Làm Chậm chúng 30% trong 2 giây."
     },
     "PinballSnowball": {
       "source": "37d24830a724bf19",
@@ -914,16 +914,16 @@
       "text": "Nhận 0% – 200% (theo Máu đã mất của bạn) Tốc Độ Đánh cộng thêm và 0% – 35% (theo Máu đã mất của bạn) Hút Máu."
     },
     "SurgeField": {
-      "source": "149216858c35f59a",
-      "text": "Khi thi triển Chiêu Cuối, bạn tạo ra một vùng năng lượng bên dưới bạn có bán kính 300. Khi bạn ở trong vùng, bạn nhận 50 Điểm Hồi Kỹ Năng và 40% Tốc Độ Di Chuyển cộng thêm, đồng thời sát thương bạn gây lên tướng địch sẽ bắn đường đạn vào họ, gây sát thương phép cộng thêm bằng 20% lượng sát thương trước giảm trừ của lần sát thương kích hoạt. Hiệu ứng đường đạn không thể tự kích hoạt chính nó. Vùng tồn tại vô thời hạn miễn là bạn ở trong bán kính của nó. Nếu bạn rời khỏi bán kính của vùng lần đầu tiên, nó di chuyển tới vị trí hiện tại của bạn. Rời khỏi vùng lần thứ hai sẽ khiến nó biến mất nếu bạn không quay lại khu vực trong vòng 1,25 giây."
+      "source": "32d85b5f6fe569fc",
+      "text": "Thay thế một Phép Bổ Trợ bằng Vùng Năng Lượng. Vùng Năng Lượng - Kích Hoạt: Triệu hồi một vùng năng lượng bên dưới bạn tồn tại trong 10 giây với bán kính 300 đơn vị. Khi bạn ở trong vùng, bạn nhận 150 Điểm Hồi Kỹ Năng và 40% Tốc Độ Di Chuyển cộng thêm, đồng thời sát thương bạn gây lên tướng địch sẽ bắn đường đạn vào họ, gây sát thương phép cộng thêm bằng 30% lượng sát thương trước giảm trừ của lần sát thương kích hoạt. Hiệu ứng đường đạn không thể tự kích hoạt chính nó. Nếu bạn rời khỏi bán kính của vùng lần đầu tiên, nó di chuyển tới vị trí hiện tại của bạn."
     },
     "SwiftAndSafe": {
       "source": "e319c5316b3748ec",
       "text": "Sau khi lướt hoặc dịch chuyển, nhận một Lá Chắn tồn tại trong 2 giây, hấp thụ 65 – 290 (theo cấp) (+ 65% SMCK) (+ 26% SMPT) sát thương (5 giây hồi chiêu)."
     },
     "TakeemDownDownDown": {
-      "source": "3abd18a0e0e7cc25",
-      "text": "Hiệu ứng Trên Đòn Đánh của Đòn Đánh và Kỹ Năng trúng tướng địch áp dụng một cộng dồn trong 5 giây, được làm mới ở những lần áp dụng tiếp theo và cộng dồn tối đa 5 lần, đồng thời gây ( 5 – 30 / 2,5 – 15) (theo cấp) (+ ( 35% / 17,5%) SMCK cộng thêm) (+ ( 15% / 7,5%) SMPT) sát thương phép cộng thêm cộng với ( 1 – 6 / 0,5 – 3) (theo cấp) (+ ( 7% / 3,5%) SMCK cộng thêm) (+ ( 3% / 1,5%) SMPT) sát thương phép bổ sung với mỗi cộng dồn trên mục tiêu. Cộng dồn thứ năm lên một mục tiêu tiêu hao toàn bộ cộng dồn để gây thêm sát thương phép bằng ( 17% / 8,5%) Máu đã mất của mục tiêu và hồi cho bạn ( 67% / 33,5%) lượng sát thương sau giảm trừ đã gây ra."
+      "source": "170c6fe4d757f06e",
+      "text": "Hiệu ứng Trên Đòn Đánh của Đòn Đánh và Kỹ Năng trúng tướng địch áp dụng một cộng dồn trong 5 giây, được làm mới ở những lần áp dụng tiếp theo và cộng dồn tối đa 5 lần, đồng thời gây ( 5 – 30 / 2,5 – 15) (theo cấp) (+ ( 35% / 17,5%) SMCK cộng thêm) (+ ( 15% / 7,5%) SMPT) sát thương phép cộng thêm cộng với ( 1 – 6 / 0,5 – 3) (theo cấp) (+ ( 7% / 3,5%) SMCK cộng thêm) (+ ( 3% / 1,5%) SMPT) sát thương phép bổ sung với mỗi cộng dồn trên mục tiêu. Cộng dồn thứ năm lên một mục tiêu tiêu hao toàn bộ cộng dồn để gây thêm 75 – 275 (theo cấp) sát thương phép (+ 10% Máu đã mất của mục tiêu) và hồi cho bạn ( 67% / 33,5%) lượng sát thương sau giảm trừ đã gây ra."
     },
     "Terraind": {
       "source": "ee367b320f272a23",
@@ -978,8 +978,8 @@
       "text": "Nâng cấp Quyền Trượng Bão Tố, cường hóa Gió Giật để giáng sét xuống khu vực quanh mục tiêu chính (bán kính 350) sau thời gian trễ của nó, gây sát thương phép bằng 10% (+ 2% mỗi 100 SMPT) Máu tối đa của mục tiêu lên kẻ địch trúng chiêu. Các tướng địch trúng vụ nổ cũng bị áp dụng Gió Giật, khiến sét giáng xuống khu vực quanh họ sau cùng thời gian trễ, gây cùng lượng sát thương. Các vụ nổ tiếp theo từ những mục tiêu phụ này không áp dụng Gió Giật lên các tướng trúng chiêu. Ngoài ra, nhận 500 Vàng. Trường điện của Gió Giật sinh ra khi mục tiêu chết trước khi sét đánh không áp dụng hiệu ứng của Lõi Nâng Cấp này. Việc nâng cấp trang bị là vĩnh viễn và không bị mất nếu Lõi Nâng Cấp này bị gỡ bỏ hoặc thay thế."
     },
     "Upgrade_SunderedSky": {
-      "source": "eb69ba384a7c442d",
-      "text": "Nâng cấp Giáo Thiên Ly, cường hóa Đòn Đánh Ánh Sáng với hệ số hồi máu tăng lên 9% Máu đã mất của bạn và thời gian hồi chiêu giảm xuống 5 giây. Ngoài ra, nhận 500 Vàng."
+      "source": "c0bf9604d40edb88",
+      "text": "Nâng cấp Giáo Thiên Ly, cường hóa Đòn Đánh Ánh Sáng với hệ số hồi máu tăng lên 15% Máu đã mất của bạn và thời gian hồi chiêu giảm xuống 5 giây. Ngoài ra, nhận 500 Vàng."
     },
     "Upgrade_SwordOfBlossom": {
       "source": "847bf6a225fa426d",
