@@ -8,7 +8,9 @@
  *   augment can appear in, minus dead cards: every card already shown this game
  *   (taken, skipped or rerolled) never comes back.
  * - Three cards are drawn without replacement, each card's chance proportional to its
- *   weight. Rerolling every slot once shows three more cards from the same deck.
+ *   weight. Rerolling every slot once shows three more cards, each of the rarity a
+ *   reroll brings (`rerollRarity`: usually the screen's, sometimes another, counted on
+ *   overlay screens).
  *
  * Inputs come from data/internal/augment-offer-model.json (scripts/augment_offer_model.py).
  * The rules above are measured on our overlay screens; every number this module
@@ -23,6 +25,8 @@ export interface OfferModelInputs {
   patch: string;
   weights: Record<string, number>;
   rarityChain: { first: RarityCounts; next: Record<string, Partial<Record<Rarity, RarityCounts>>> };
+  /** What rarity a reroll on a screen of each rarity brought, counted; absent on models before 2026-12-12. */
+  rerollRarity?: Partial<Record<Rarity, RarityCounts>>;
 }
 
 export interface DeckCard {
@@ -76,6 +80,42 @@ export function drawCards(model: OfferModelInputs, cards: DeckCard[], count: num
   return out;
 }
 
+/** The chance a reroll on a screen of `rarity` brings each rarity; the screen's own when the model has no counts. */
+export function rerollOdds(model: OfferModelInputs, rarity: Rarity): Record<Rarity, number> {
+  const counts = model.rerollRarity?.[rarity];
+  const total = counts ? RARITIES.reduce((s, r) => s + (counts[r] ?? 0), 0) : 0;
+  return Object.fromEntries(RARITIES.map((r) => [r, total ? (counts?.[r] ?? 0) / total : r === rarity ? 1 : 0])) as Record<
+    Rarity,
+    number
+  >;
+}
+
+function pick(odds: Record<Rarity, number>, rand: () => number): Rarity {
+  let x = rand();
+  for (const r of RARITIES) {
+    x -= odds[r];
+    if (x <= 0 && odds[r] > 0) return r;
+  }
+  return [...RARITIES].reverse().find((r) => odds[r] > 0) ?? RARITIES[0];
+}
+
+/** Three cards of `rarity`, then every slot rerolled once: each reroll one card of the rarity a reroll brings. */
+export function sixCards(
+  model: OfferModelInputs,
+  cards: DeckCard[],
+  round: number,
+  rarity: Rarity,
+  dead: ReadonlySet<string>,
+  rand: () => number,
+): string[] {
+  const shown = drawCards(model, deck(cards, round, rarity, dead), 3, rand);
+  for (let slot = 0; slot < 3; slot++) {
+    const gone = new Set([...dead, ...shown]);
+    shown.push(...drawCards(model, deck(cards, round, pick(rerollOdds(model, rarity), rand), gone), 1, rand));
+  }
+  return shown;
+}
+
 /** Exact chance each card is among the first three weighted draws (no rerolls). */
 export function firstScreenOdds(model: OfferModelInputs, cards: DeckCard[]): Map<string, number> {
   const w = cards.map((c) => weightOf(model, c.slug));
@@ -127,7 +167,9 @@ export function nextRoundOdds(args: {
     for (const [slug, p] of firstScreenOdds(model, d)) out.get(slug)!.three += rarity[r] * p;
     const rand = rng(seed + RARITIES.indexOf(r));
     const hits = new Map<string, number>();
-    for (let t = 0; t < trials; t++) for (const s of drawCards(model, d, 6, rand)) hits.set(s, (hits.get(s) ?? 0) + 1);
+    for (let t = 0; t < trials; t++) {
+      for (const s of sixCards(model, cards, round, r, dead, rand)) hits.set(s, (hits.get(s) ?? 0) + 1);
+    }
     for (const [slug, h] of hits) out.get(slug)!.six += (rarity[r] * h) / trials;
   }
   return { rarity, cards: out };
@@ -145,7 +187,8 @@ export interface GameOddsRow {
 /**
  * Simulate whole games from the start: four rounds, the rarity chain, dead cards. The
  * "three" columns assume no rerolls (three dead cards a round); the "six" columns
- * assume every slot is rerolled once (six dead cards a round).
+ * assume every slot is rerolled once (six dead cards a round, the rerolls of the
+ * rarity a reroll brings).
  */
 export function gameOdds(args: { model: OfferModelInputs; cards: DeckCard[]; games?: number; seed?: number }): GameOddsRow[] {
   const { model, cards, games = 10000, seed = 7 } = args;
@@ -170,7 +213,7 @@ export function gameOdds(args: { model: OfferModelInputs; cards: DeckCard[]; gam
       for (let round = 1; round <= 4; round++) {
         const r = drawRarity(rarityOdds(model, round, previous));
         previous = r;
-        const shown = drawCards(model, deck(cards, round, r, dead), six ? 6 : 3, rand);
+        const shown = six ? sixCards(model, cards, round, r, dead, rand) : drawCards(model, deck(cards, round, r, dead), 3, rand);
         for (const s of shown) {
           perRound[idx.get(s)!][round - 1] += 1;
           dead.add(s);

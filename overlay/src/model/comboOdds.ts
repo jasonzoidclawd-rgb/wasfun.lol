@@ -7,7 +7,7 @@
 // The rounds still to come are simulated (seeded, so the same game state
 // always gives the same numbers): each round's rarity from the rarity chain,
 // three cards by weight without replacement (six when every slot is
-// rerolled), every card shown becoming dead for the rounds after. Extra picks
+// rerolled, each reroll of the rarity a reroll brings), every card shown becoming dead for the rounds after. Extra picks
 // (K/DA photocards) have no known rule and are left out. Every number here is
 // a model output (unverified).
 
@@ -16,6 +16,8 @@ import {
   OFFER_RARITIES,
   REGULAR_ROUNDS,
   offerDeck,
+  rerollRarityOdds,
+  rerollShare,
   screenRarity,
   screenRarityOdds,
   type DeckEntry,
@@ -148,7 +150,12 @@ function simulate(
       const odds = screenRarityOdds(offer, round, previous);
       if (!odds) return null;
       const rarity = pickRarity(odds, rand);
-      const shown = draw(deckFor(rarity, round), gone, perRound, rand);
+      const shown = draw(deckFor(rarity, round), gone, 3, rand);
+      // Every slot rerolled once: each reroll one card of the rarity a reroll brings (offerOdds.ts rerollRarityOdds).
+      for (let slot = 0; perRound === 6 && slot < 3; slot++) {
+        const out = new Set([...gone, ...shown]);
+        shown.push(...draw(deckFor(pickRarity(rerollRarityOdds(offer, rarity), rand), round), out, 1, rand));
+      }
       for (const slug of shown) {
         gone.add(slug);
         if (tracked.has(slug)) seen.set(slug, [...(seen.get(slug) ?? []), round]);
@@ -264,8 +271,8 @@ export interface PickCombosInput {
  * The open screen, card by card (the "reroll combo" view): which card starts
  * or completes a pair, how likely its partner still comes later, and what one
  * reroll can bring. The cards on screen are dead for the rounds after this one
- * (cards never return), and a reroll draws from the same rarity and round
- * without the cards on screen.
+ * (cards never return), and a reroll draws from this round without the cards
+ * on screen, of the rarity a reroll brings (offerOdds.ts rerollShare).
  */
 export function pickCombos(input: PickCombosInput): PickCombos {
   const { offer, round, shown, taken, pairs } = input;
@@ -309,17 +316,36 @@ export function pickCombos(input: PickCombosInput): PickCombos {
     }
   }
 
-  // one reroll: a single card by weight from this rarity and round, minus every card seen
-  const deck = offerDeck(offer, rarity, round, dead);
-  const total = deck.reduce((sum, entry) => sum + entry.weight, 0);
+  // one reroll: a single card by weight, of the rarity a reroll brings, from this round, minus every card seen
   const listedSlugs = new Set(pairs.flatMap((pair) => pair.augments));
   const completing = new Set(taken.flatMap(partnersOf));
-  const weightOf = (keep: (slug: string) => boolean) =>
-    deck.filter((entry) => keep(entry.slug)).reduce((sum, entry) => sum + entry.weight, 0) / total;
-  const reroll =
-    total > 0
-      ? { listed: weightOf((slug) => listedSlugs.has(slug)), completes: weightOf((slug) => completing.has(slug)) }
-      : null;
+  const listed = rerollShare(offer, rarity, round, dead, (slug) => listedSlugs.has(slug));
+  const completes = rerollShare(offer, rarity, round, dead, (slug) => completing.has(slug));
+  const reroll = listed && completes ? { listed: listed.share, completes: completes.share } : null;
   return { ok: true, round, later, cards, reroll };
 }
 
+
+/**
+ * The chance each of `slugs` is shown in the regular rounds after `round`
+ * (three cards a round, no rerolls), given the screen of `rarity` on now and
+ * every card in `dead` out. Empty after the last round; null when the rarity
+ * rule for a later round is unknown.
+ */
+export function laterChances(
+  offer: OfferInputs,
+  round: number,
+  rarity: OfferRarity,
+  dead: ReadonlySet<string>,
+  slugs: readonly string[],
+  trials?: number,
+  seed?: number,
+): Map<string, number> | null {
+  const rounds: number[] = [];
+  for (let next = round + 1; next <= REGULAR_ROUNDS; next++) rounds.push(next);
+  if (!rounds.length || !slugs.length) return new Map();
+  const game: GameOffer = { regular: [], extras: 0, nextRound: rounds[0], previous: rarity };
+  const runs = simulate({ offer, game, dead, taken: [], pairs: [], trials, seed }, rounds, 3, new Set(slugs));
+  if (!runs) return null;
+  return new Map(slugs.map((slug) => [slug, share(runs, (seen) => seen.has(slug))]));
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { championDeck, displayNames, loadOfferModel } from "./load";
-import { deck, drawCards, firstScreenOdds, gameOdds, nextRoundOdds, rarityOdds, rng, type DeckCard, type OfferModelInputs } from "./model";
+import { deck, drawCards, firstScreenOdds, gameOdds, nextRoundOdds, rarityOdds, rerollOdds, rng, sixCards, type DeckCard, type OfferModelInputs } from "./model";
 
 const model: OfferModelInputs = {
   patch: "test",
@@ -104,5 +104,31 @@ describe("offer model file", () => {
   it("keeps what the model rests on next to it", () => {
     expect(file.checks.deadCards.reappeared).toBeLessThan(file.checks.deadCards.expectedIfNotRemoved / 10);
     expect(file.rarityChain.next["1-2"]).toBeDefined();
+  });
+});
+
+describe("rerolls of another rarity", () => {
+  const cards: DeckCard[] = [
+    ...["a", "b", "c", "d"].map((slug) => ({ slug, rarity: "silver" as const, rounds: [1, 2, 3, 4] })),
+    ...["g1", "g2"].map((slug) => ({ slug, rarity: "gold" as const, rounds: [1, 2, 3, 4] })),
+  ];
+  const base: OfferModelInputs = { patch: "t", weights: {}, rarityChain: { first: { silver: 1 }, next: {} } };
+
+  it("without counts a reroll keeps the screen's rarity; with them it follows the counts", () => {
+    expect(rerollOdds(base, "silver")).toEqual({ silver: 1, gold: 0, prismatic: 0 });
+    expect(rerollOdds({ ...base, rerollRarity: { silver: { silver: 3, gold: 1 } } }, "silver")).toEqual({ silver: 0.75, gold: 0.25, prismatic: 0 });
+  });
+
+  it("rerolling every slot can show a card of the tier above", () => {
+    const rand = rng(3);
+    const same = new Set<string>();
+    const mixed = new Set<string>();
+    const up = { ...base, rerollRarity: { silver: { silver: 1, gold: 1 } } };
+    for (let t = 0; t < 200; t++) {
+      for (const s of sixCards(base, cards, 1, "silver", new Set(), rand)) same.add(s);
+      for (const s of sixCards(up, cards, 1, "silver", new Set(), rand)) mixed.add(s);
+    }
+    expect(same.has("g1") || same.has("g2")).toBe(false);
+    expect(mixed.has("g1") && mixed.has("g2")).toBe(true);
   });
 });

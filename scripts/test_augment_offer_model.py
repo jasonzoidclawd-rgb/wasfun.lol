@@ -134,3 +134,23 @@ class RebuildFromStore(unittest.TestCase):
         for bad in ("26.24'; drop table x; --", "16.24.1", ""):
             with self.assertRaises(ValueError):
                 m.rounds_sql([bad])
+
+
+class RerollRarity(unittest.TestCase):
+    rarity = {"s1": "silver", "s2": "silver", "s3": "silver", "s4": "silver", "g1": "gold", "g2": "gold"}
+
+    def test_counts_what_a_card_of_the_screen_rarity_turned_into(self):
+        rounds = [{"init": ["s1", "s2", "s3"], "screens": [["s1", "s2", "s3"], ["g1", "s2", "s3"], ["g1", "s4", "s3"]]}]
+        counts, check = m.reroll_rarity(rounds, self.rarity)
+        self.assertEqual(counts, {"silver": {"gold": 1, "silver": 1}})
+        self.assertEqual(check, {"rounds": 1, "slotChangedTwice": 0})
+
+    def test_a_card_brought_up_then_rerolled_again_is_not_a_downgrade_and_is_flagged(self):
+        rounds = [{"init": ["s1", "s2", "s3"], "screens": [["s1", "s2", "s3"], ["g1", "s2", "s3"], ["s4", "s2", "s3"]]}]
+        counts, check = m.reroll_rarity(rounds, self.rarity)
+        self.assertEqual(counts, {"silver": {"gold": 1}})
+        self.assertEqual(check["slotChangedTwice"], 1)
+
+    def test_mixed_first_screens_are_left_out(self):
+        rounds = [{"init": ["s1", "g1", "s3"], "screens": [["s1", "g1", "s3"], ["s2", "g1", "s3"]]}]
+        self.assertEqual(m.reroll_rarity(rounds, self.rarity)[0], {})

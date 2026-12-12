@@ -122,6 +122,17 @@ describe("pickCombos", () => {
     expect(c).toMatchObject({ completes: [], partners: [], later: null });
   });
 
+  it("a reroll that can come up a tier counts the partners in the tier above", () => {
+    const same = pickCombos(pick({}));
+    const up = pickCombos(pick({ offer: { ...offer, rerollRarity: { gold: { gold: 3, prismatic: 1 } } } }));
+    if (!same.ok || !up.ok) throw new Error("not ok");
+    // gold deck left: g-d, g-e, g-f (none listed); prismatic: p-a, p-b listed of four equal weights
+    expect(same.reroll!.listed).toBe(0);
+    expect(up.reroll!.listed).toBeCloseTo(0.25 * (2 / 4), 12);
+    // and rerolling every slot now reaches prismatic partners too
+    expect(up.cards[0].later!.six).toBeGreaterThan(same.cards[0].later!.six);
+  });
+
   it("a card that pairs with a held card completes it", () => {
     const odds = pickCombos(pick({ round: 2, shown: ["p-b", "p-c", "p-d"], taken: ["s-a"], dead: new Set(["s-a"]) }));
     if (!odds.ok) throw new Error(odds.reason);

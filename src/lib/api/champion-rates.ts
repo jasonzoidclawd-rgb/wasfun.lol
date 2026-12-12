@@ -315,6 +315,49 @@ function augmentPairs(entry: FeedLoadout, byId: Map<string | null | undefined, C
   return out;
 }
 
+/**
+ * The owner's expected-win-rate reroll verdict (overlay model/rerollEv.ts)
+ * needs what the public rates leave out: every augment row's games (to
+ * shrink thin rows toward the champion's level) and each pick's own rate and
+ * games, plus the listed pairs with their games. Sent only inside the owner's
+ * `offer` block (owner test, decision 2026-12-12), never in public data. Rows
+ * without a rate or games are left out: the overlay reports them as a gap.
+ */
+export type OfferValues = {
+  champion: { wr: number; games: number } | null;
+  cards: Record<string, { wr: number; games: number; picks?: Record<string, [number, number]> }>;
+  pairs: { augments: [string, string]; wr: number; games: number }[];
+};
+
+export function offerValues(feed: ChampionRatesFeed, catalog: CatalogRow[], champion: string): OfferValues | null {
+  const entry = feed.champions[champion];
+  if (!entry) return null;
+  const byId = new Map(catalog.filter((row) => row.augmentId).map((row) => [row.augmentId, row.slug]));
+  const ok = (wr: unknown, games: unknown): wr is number => num(wr) && num(games) && (games as number) > 0;
+  const games = (entry as { games?: number | null }).games;
+  const cards: OfferValues["cards"] = {};
+  for (const row of entry.augments ?? []) {
+    const slug = row.augmentId ? byId.get(row.augmentId) : undefined;
+    if (!slug || !ok(row.winRate, row.games)) continue;
+    const picks: Record<string, [number, number]> = {};
+    for (const [pick, stage] of Object.entries(row.stages ?? {})) {
+      if (/^[1-4]$/.test(pick) && stage && ok(stage.winRate, stage.games)) picks[pick] = [stage.winRate, stage.games as number];
+    }
+    cards[slug] = { wr: row.winRate, games: row.games as number, ...(Object.keys(picks).length ? { picks } : {}) };
+  }
+  const pairs: OfferValues["pairs"] = [];
+  for (const row of entry.augmentPairs ?? []) {
+    const ids = Array.isArray(row.augments) ? row.augments : [];
+    const [a, b] = ids.map((id) => (typeof id === "string" ? byId.get(id) : undefined));
+    if (a && b && ok(row.winRate, row.games)) pairs.push({ augments: [a, b], wr: row.winRate, games: row.games as number });
+  }
+  return {
+    champion: ok(entry.winRate, games) ? { wr: entry.winRate as number, games: games as number } : null,
+    cards,
+    pairs,
+  };
+}
+
 /** The caller's address as the platform's proxy reports it. */
 export function handleChampionRates(request: Request, deps: ChampionRatesDeps): Response {
   if (!deps.statsEnabled()) return augmentStatsDisabledResponse();
@@ -368,7 +411,9 @@ export function handleChampionRates(request: Request, deps: ChampionRatesDeps): 
   if (additions && gamePatch !== null && additions.patch === gamePatch) {
     rates.live = liveAugments(catalog, new Set(additions.augmentIds));
   }
-  const offer = deps.offerOddsOn?.() ? (deps.offer?.(champion) ?? null) : null;
+  const model = deps.offerOddsOn?.() ? (deps.offer?.(champion) ?? null) : null;
+  const values = model ? offerValues(feed, catalog, champion) : null;
+  const offer = model ? { ...model, ...(values ? { values } : {}) } : null;
   return Response.json({ ...rates, gamePatch, builds, ...(offer ? { offer } : {}) }, { headers });
 }
 

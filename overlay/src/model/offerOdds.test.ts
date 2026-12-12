@@ -7,6 +7,8 @@ import {
   offerDeck,
   parseOffer,
   recordOfferLook,
+  rerollRarityOdds,
+  rerollShare,
   screenRarityOdds,
   weightedReroll,
   type OfferInputs,
@@ -164,6 +166,57 @@ describe("weightedReroll", () => {
 
   it("says nothing on an extra pick, whose deck rule is unknown", () => {
     expect(weightedReroll(offer, 5, ["g-b", "g-d", "g-e"], [3, 4, 3], tiers, new Set())).toBeNull();
+  });
+});
+
+describe("reroll rarity", () => {
+  // Gold screens: 9 rerolls stayed gold, 1 came up prismatic.
+  const mixed: OfferInputs = { ...offer, rerollRarity: { gold: { gold: 9, prismatic: 1 } } };
+
+  it("keeps the screen's rarity when the model has no counts, and follows the counts when it has", () => {
+    expect(rerollRarityOdds(offer, "gold")).toEqual({ silver: 0, gold: 1, prismatic: 0 });
+    expect(rerollRarityOdds(mixed, "gold")).toEqual({ silver: 0, gold: 0.9, prismatic: 0.1 });
+    // no counts for silver screens: the old assumption
+    expect(rerollRarityOdds(mixed, "silver")).toEqual({ silver: 1, gold: 0, prismatic: 0 });
+  });
+
+  it("mixes each rarity's deck by its odds, and lets an empty deck's share go to the others", () => {
+    const gone = new Set(["g-b", "g-d", "g-e"]);
+    // gold deck g-a 2 + g-c 0.5; prismatic deck p-a, p-b, p-c 1 each
+    const hit = (slug: string) => slug === "g-a" || slug === "p-a";
+    expect(rerollShare(mixed, "gold", 2, gone, hit)).toEqual({ share: 0.9 * (2 / 2.5) + 0.1 * (1 / 3), pool: 5 });
+    const noPrismatic = new Set([...gone, "p-a", "p-b", "p-c"]);
+    expect(rerollShare(mixed, "gold", 2, noPrismatic, hit)!.share).toBeCloseTo(2 / 2.5, 12);
+  });
+
+  it("travels in the offer block and moves the reroll odds", () => {
+    const parsed = parseOffer(JSON.parse(JSON.stringify(mixed)))!;
+    expect(parsed.rerollRarity).toEqual({ gold: { gold: 9, prismatic: 1 } });
+    expect(parseOffer(JSON.parse(JSON.stringify(offer)))!.rerollRarity).toBeUndefined();
+    const tiers: Record<string, number> = { "g-a": 1, "g-b": 3, "g-c": 2, "g-d": 4, "g-e": 3, "p-a": 0, "p-b": 4, "p-c": 4 };
+    // best on screen g-c (S, tier 2): gold g-a (2 of 3 gold weight) beats it, prismatic p-a (1 of 3) does
+    const up = weightedReroll(mixed, 2, ["g-c", "g-d", "g-e"], [2, 4, 3], tiers, new Set())!;
+    expect(up.up).toBeCloseTo(0.9 * (2 / 3) + 0.1 * (1 / 3), 12);
+    expect(up.poolSize).toBe(5);
+  });
+});
+
+describe("offer values", () => {
+  it("keep well-formed rows, turn pick pairs into rates with games, and drop the rest", () => {
+    const parsed = parseOffer({
+      ...offer,
+      values: {
+        champion: { wr: 51.2, games: 9000 },
+        cards: { "g-a": { wr: 55, games: 900, picks: { "1": [57, 300], "7": [50, 10], "2": [50, 0] } }, bad: { wr: 101, games: 5 } },
+        pairs: [{ augments: ["g-a", "g-b"], wr: 60, games: 200 }, { augments: ["g-a"], wr: 60, games: 200 }],
+      },
+    })!;
+    expect(parsed.values).toEqual({
+      champion: { wr: 51.2, games: 9000 },
+      cards: { "g-a": { wr: 55, games: 900, picks: { "1": { wr: 57, games: 300 } } } },
+      pairs: [{ augments: ["g-a", "g-b"], wr: 60, games: 200 }],
+    });
+    expect(parseOffer(offer)!.values).toBeUndefined();
   });
 });
 

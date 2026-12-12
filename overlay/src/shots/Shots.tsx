@@ -4,7 +4,7 @@ import { badgeAnchors } from "../calibration";
 import { BadgeRow } from "../overlay/BadgeRow";
 import { RatesNote } from "../overlay/RatesNote";
 import { badgeRow } from "../overlay/placement";
-import { pickBadgeOdds } from "../overlay/offerPanel";
+import { badgeVerdict, pickBadgeOdds } from "../overlay/offerPanel";
 import type { TierLetter } from "../model/presentation";
 import type { AugmentRate, RerollOdds } from "../model/reroll";
 import { PanelView } from "../champselect/ChampSelectPanel";
@@ -30,6 +30,7 @@ import "./shots.css";
  * ?scene=xerath   Xerath's prismatic screen of 2026-12-08: two cards leaning to a small route, one that leans
  *                 nowhere and shows what most of its games built
  * ?scene=odds     the owner's test: each badge with its combo odds and reroll share (sample numbers)
+ * ?scene=verdict  the same with the keep-or-reroll verdict: reroll the two weaker cards (sample numbers)
  * &down=1       any scene above with the note that live rates could not be fetched
  * &cards=4      any scene above with a four-card offer (the first card repeated as the fourth)
  */
@@ -323,7 +324,7 @@ export function Shots() {
   const cards = fill(rolled ? [FIRST[0], FIRST[1], REROLLED] : FIRST);
   // The owner's test on a first pick: one card with listed partners, one completing nothing, one with none.
   const odds =
-    scene === "odds"
+    scene === "odds" || scene === "verdict"
       ? pickBadgeOdds(
           {
             ok: true,
@@ -358,6 +359,16 @@ export function Shots() {
               swap={c.swap ?? null}
               combo={scene === "combo" ? comboFor(i) : null}
               odds={odds?.get(String(i % 3)) ?? null}
+              verdict={
+                scene === "verdict"
+                  ? badgeVerdict(
+                      { ok: true, round: 1, best: 1, bestValue: 56.4, upside: 1.3, burn: 0.2, delta: 1.1, next: 0.18,
+                        total: 0.33, slotsLeft: 2, targets: [], unvalued: 0, fit: { base: 50, m: 300, mPair: 200 } },
+                      i % 3,
+                      false,
+                    )
+                  : null
+              }
               column={i + 1}
             />
           ))}

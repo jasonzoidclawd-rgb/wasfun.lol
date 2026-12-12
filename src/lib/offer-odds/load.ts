@@ -22,6 +22,8 @@ export interface OfferModelFile extends OfferModelInputs {
     singleRarityScreens: Record<string, number>;
     deadCards: { reappeared: number; expectedIfNotRemoved: number };
     firstScreenCards: { total: number; inChampionList: number; outsideAvailableStages: number };
+    /** Rounds counted for rerollRarity, and those where one slot changed twice (a split or merged row). */
+    rerolls?: { rounds: number; slotChangedTwice: number };
   };
   slugs: string[];
   rarity: Record<string, Rarity>;
