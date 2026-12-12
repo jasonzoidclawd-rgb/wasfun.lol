@@ -6,7 +6,17 @@ import type { DeckCard, OfferModelInputs, Rarity } from "./model";
 /** data/internal/augment-offer-model.json, written by scripts/augment_offer_model.py. */
 export interface OfferModelFile extends OfferModelInputs {
   schemaVersion: 1;
-  sample: { games: number; cleanGames: number; cleanRounds: number; fittedScreens: number };
+  sample: {
+    games: number;
+    cleanGames: number;
+    cleanRounds: number;
+    fittedScreens: number;
+    /** Patches the screens come from when earlier patches were pooled in (--rounds-patches). */
+    patches?: string[];
+    picks?: { source: string; players: number };
+  };
+  /** Where the champion decks come from; ARAMKit can still be on the previous patch. */
+  poolSource?: { provider: string; file: string; patch: string | null };
   tau: number;
   checks: {
     singleRarityScreens: Record<string, number>;

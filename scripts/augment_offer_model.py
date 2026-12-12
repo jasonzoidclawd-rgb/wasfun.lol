@@ -28,7 +28,12 @@ What the model is, and what each part rests on (labels from CLAUDE.md "Claims ab
   toward 1 (tau chosen by two-fold cross-validation on games) - measured in game, our data only.
 Everything the model then predicts per champion is unverified.
 
+A new patch: pools come from the ARAMKit feed, which can still be the previous patch's (poolSource
+says which). Screens of the previous patch may be pooled with the new one's (--rounds-patches) while
+end-of-game lists show no augment added or removed; picks are always the new patch's own.
+
 Usage: python3 scripts/augment_offer_model.py --rounds rounds.json --patch 26.23 [--picks picks.json]
+       [--rounds-patches 26.23,26.24]
 """
 from __future__ import annotations
 
@@ -296,6 +301,8 @@ def main() -> None:
     ap.add_argument("--patch", required=True)
     ap.add_argument("--picks", help='end-of-game rarity sequence counts JSON {"gsps": n, ...} (--picks-sql)')
     ap.add_argument("--picks-sql", action="store_true", help="print the read-only query for --picks and stop")
+    ap.add_argument("--rounds-patches", help="patches the --rounds rows come from, comma-separated, recorded in "
+                    "sample (screens of earlier patches can be pooled while the augment set is unchanged)")
     ap.add_argument("--out", default=str(ROOT / "data/internal/augment-offer-model.json"))
     args = ap.parse_args()
     if args.picks_sql:
@@ -304,6 +311,8 @@ def main() -> None:
     if not args.rounds:
         ap.error("--rounds is required")
     model = build(json.loads(Path(args.rounds).read_text()), args.patch)
+    if args.rounds_patches:
+        model["sample"]["patches"] = [patch.strip() for patch in args.rounds_patches.split(",") if patch.strip()]
     if args.picks:
         model = apply_picks(model, json.loads(Path(args.picks).read_text()))
     Path(args.out).write_text(json.dumps(model, ensure_ascii=False, separators=(",", ":")) + "\n")
