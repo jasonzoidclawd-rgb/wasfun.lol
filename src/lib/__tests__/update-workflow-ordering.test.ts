@@ -38,12 +38,11 @@ describe("update-data workflow ordering", () => {
     expect(workflow).toContain("statistics_stale");
   });
 
-  test("one run opens at most one tracking issue", () => {
-    // #359 and #360 (2026-11-14): the freshness step opened an issue, then
-    // "Notify on failure" listed issues before GitHub indexed it and opened another.
-    expect(workflow).toMatch(/echo "issue=\$existing" >> "\$GITHUB_OUTPUT"/);
+  test("publisher failure notification uses its separate issue class", () => {
+    // Freshness recovery must not own or close the issue for a failed publish.
     const notify = workflow.slice(workflow.indexOf("- name: Notify on failure"));
-    expect(notify).toContain("steps.freshness.outputs.issue");
+    expect(notify).toContain("--label data-publish-failure");
+    expect(notify).not.toContain("steps.freshness.outputs.issue");
   });
 });
 
@@ -208,5 +207,30 @@ describe("data publishers run normal CI before they push", () => {
   test.each(publishers)("%s checks out the branch head, not the commit that queued it", (file) => {
     const checkout = /^ {6}- uses: actions\/checkout@\S+\n {8}with:\n(?: {10}\S.*\n)*? {10}ref: \$\{\{ github\.ref \}\}$/m;
     expect(read(file)).toMatch(checkout);
+  });
+});
+
+
+describe("data publication failures are not freshness-only issues", () => {
+  const workflow = readFileSync(
+    path.join(process.cwd(), ".github/workflows/update-data.yml"),
+    "utf-8",
+  );
+  const notify = workflow.slice(workflow.indexOf("- name: Notify on failure"));
+  const close = workflow.slice(
+    workflow.indexOf("- name: Close publish failure issue after a successful data publish"),
+    workflow.indexOf("- name: Notify on failure"),
+  );
+
+  test("freshness recovery cannot close a failed publication issue", () => {
+    expect(notify).toContain("--label data-publish-failure");
+    expect(notify).not.toContain("--label data-staleness");
+    expect(notify).not.toContain("steps.freshness.outputs.issue");
+  });
+
+  test("a publish failure is closed only after a later real data publish succeeds", () => {
+    expect(close).toContain("if: success() && steps.stage.outputs.publish == 'true'");
+    expect(close).toContain("--label data-publish-failure");
+    expect(close).toContain("gh issue close");
   });
 });
