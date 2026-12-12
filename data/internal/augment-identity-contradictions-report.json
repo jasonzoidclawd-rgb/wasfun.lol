@@ -4,7 +4,7 @@
     "identity": 0,
     "existence": 13,
     "rarity": 0,
-    "availability": 57
+    "availability": 81
   },
   "identity": [],
   "existence": [
@@ -145,8 +145,22 @@
     },
     {
       "source": "internal_augments",
+      "augmentNameId": "ARAM_YowchMyCoins",
+      "name": "Yowch, My Coins!",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
       "augmentNameId": "ARAM_SpiritualPurification",
       "name": "Spiritual Purification",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "SharkTempest",
+      "name": "Shark Tempest",
       "signal": "internal_removed_but_cdragon_registry_present",
       "note": "Registry presence is definition only; this is reported, not resolved."
     },
@@ -250,6 +264,13 @@
     },
     {
       "source": "internal_augments",
+      "augmentNameId": "ARAM_LittleDevil",
+      "name": "Devil on Your Shoulder",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
       "augmentNameId": "Dropybara_Active",
       "name": "Droppybara",
       "signal": "internal_removed_but_cdragon_registry_present",
@@ -294,6 +315,13 @@
       "source": "internal_augments",
       "augmentNameId": "GrandmasChiliOil",
       "name": "Grandma's Chili Oil",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "ARAM_GuiltyPleasure",
+      "name": "Guilty Pleasure",
       "signal": "internal_removed_but_cdragon_registry_present",
       "note": "Registry presence is definition only; this is reported, not resolved."
     },
@@ -348,8 +376,29 @@
     },
     {
       "source": "internal_augments",
+      "augmentNameId": "ARAM_OrbitalLaser_Active",
+      "name": "Orbital Laser",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "ARAM_Perseverance",
+      "name": "Perseverance",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
       "augmentNameId": "ARAM_Poro_Blast",
       "name": "Poro Blaster",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "ARAM_QuantumComputing",
+      "name": "Quantum Computing",
       "signal": "internal_removed_but_cdragon_registry_present",
       "note": "Registry presence is definition only; this is reported, not resolved."
     },
@@ -385,6 +434,13 @@
       "source": "internal_augments",
       "augmentNameId": "ARAM_SlowAndSteady",
       "name": "Slow And Steady",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "ARAM_SlowCooker",
+      "name": "Slow Cooker",
       "signal": "internal_removed_but_cdragon_registry_present",
       "note": "Registry presence is definition only; this is reported, not resolved."
     },
@@ -453,6 +509,13 @@
     },
     {
       "source": "internal_augments",
+      "augmentNameId": "Upgrade_MikaelsBlessing",
+      "name": "Upgrade Mikael's Blessing",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
       "augmentNameId": "Upgrade_Thornmail",
       "name": "Upgrade Thornmail",
       "signal": "internal_removed_but_cdragon_registry_present",
@@ -502,6 +565,13 @@
     },
     {
       "source": "internal_augments",
+      "augmentNameId": "FullyAutomated",
+      "name": "Fully Automated",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
       "augmentNameId": "Quest_Sneakerhead",
       "name": "Sneakerhead",
       "signal": "internal_removed_but_cdragon_registry_present",
@@ -509,8 +579,106 @@
     },
     {
       "source": "internal_augments",
+      "augmentNameId": "ReEnergize",
+      "name": "ReEnergize",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
       "augmentNameId": "SkipTheBasics",
       "name": "Ult Bot",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "SnapBack",
+      "name": "Snap Back",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "VirtuousCycle",
+      "name": "Virtuous Cycle",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "DustToDiamonds",
+      "name": "Dust To Diamonds",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "DoOrDie",
+      "name": "Do or Die",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "DontStopCleavin",
+      "name": "Don't Stop Cleavin'",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "DoransBiggestFan",
+      "name": "Doran's Biggest Fan",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "DrinkUp",
+      "name": "Drink Up",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "FutureSightHeartsteel",
+      "name": "Time Warp: Heartsteel",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "HasteMakesWaste",
+      "name": "Haste Makes Waste",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "StabbyStabby",
+      "name": "Stabby Stabby",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "Upgrade_DeathFireGrasp",
+      "name": "Upgrade: Deathfire Grasp",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "Upgrade_InnervatingLocket",
+      "name": "Upgrade: Innervating Locket",
+      "signal": "internal_removed_but_cdragon_registry_present",
+      "note": "Registry presence is definition only; this is reported, not resolved."
+    },
+    {
+      "source": "internal_augments",
+      "augmentNameId": "Upgrade_ZzRotPortal",
+      "name": "Upgrade: Zz'Rot Portal",
       "signal": "internal_removed_but_cdragon_registry_present",
       "note": "Registry presence is definition only; this is reported, not resolved."
     }
