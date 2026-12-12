@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
 import { routing } from "@/i18n/routing";
+import { guideStatus } from "@/lib/augments/augment-guides";
 import { wikiContradictionEntries } from "@/lib/augments/wiki-contradictions";
 import {
   buildInteractionContext,
@@ -111,6 +112,25 @@ describe("verified augment interactions", () => {
       const shown = verifiedInteractions(slug, ctx, "en");
       expect(shown, `${slug} live rows`).toHaveLength(rows.length);
     }
+  });
+
+  // The wiki's 2026-12-12 One Hit Wonder edit (guide-drift #666) folded basic ability haste in;
+  // the old sentence-long basis hid every row, and this test's live check then failed Update Data (#668).
+  test("One Hit Wonder rows and key points survive the wiki's 'or basic ability haste' wording", () => {
+    const oldText = augments.find((a) => a.slug === "one-hit-wonder")?.wikiDescription ?? "";
+    const oldHead =
+      "The cooldown of one of your champion's abilities is no longer affected by ability haste. In return, that ability now deals 7.5% increased damage per 10 ability haste you have. The cooldown of the ability can still be reduced by basic ability haste.";
+    const newHead =
+      "The cooldown of one of your champion's abilities is no longer affected by ability haste and basic ability haste. In return, that ability now deals 7.5% increased damage per 10 ability haste or basic ability haste you have.";
+    const wiki = oldText.replace(oldHead, newHead);
+    expect(wiki).toContain("or basic ability haste you have");
+    const edited = augments.map((a) => (a.slug === "one-hit-wonder" ? { ...a, wikiDescription: wiki } : a));
+    const ctx = buildInteractionContext(edited);
+    for (const [slug, rows] of entries) {
+      if (slug !== "one-hit-wonder" && !JSON.stringify(rows).includes("one-hit-wonder")) continue;
+      expect(verifiedInteractions(slug, ctx, "en"), slug).toHaveLength(rows.length);
+    }
+    expect(guideStatus("one-hit-wonder", { wiki, riot: null })?.hidden).toEqual([]);
   });
 
   test("hides only the row whose Riot value, wiki sentence or patch note moved", () => {
