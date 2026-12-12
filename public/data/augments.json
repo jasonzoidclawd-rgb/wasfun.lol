@@ -1,6 +1,6 @@
 {
-  "patch": "26.23",
-  "scraped_at": "2026-12-10T22:59:00.140272+00:00",
+  "patch": "26.24",
+  "scraped_at": "2026-12-12T12:50:37.248109+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -19217,7 +19217,7 @@
       "name_vi": "Một Bài Nổi Luôn",
       "name_tr": "Tek Kişilik Dev Kadro",
       "name_pl": "Artysta Jednego Hitu",
-      "wikiDescription": "The cooldown of one of your champion's abilities is no longer affected by ability haste. In return, that ability now deals 7.5% increased damage per 10 ability haste you have. The cooldown of the ability can still be reduced by basic ability haste. Augments that grant ability haste on the ability count. This counts augments that grant haste to the ability either on a exclusive or specific basis — which includes the following augments: Bread and Butter/Cheese/Jam, Dashing, Pursuit of Haste, Pentakill: DOOM/HEAVY/POWER/THRASH, and Spin To Win.",
+      "wikiDescription": "The cooldown of one of your champion's abilities is no longer affected by ability haste and basic ability haste. In return, that ability now deals 7.5% increased damage per 10 ability haste or basic ability haste you have. Augments that grant ability haste on the ability count. This counts augments that grant haste to the ability either on a exclusive or specific basis — which includes the following augments: Bread and Butter/Cheese/Jam, Dashing, Pursuit of Haste, Pentakill: DOOM/HEAVY/POWER/THRASH, and Spin To Win.",
       "wikiRarity": "gold",
       "description_zh_TW": "每有 @AHMultiplier@技能加速，{{SpellName}}的傷害增加@Calc_AbilityDamagetoAH@%，但不再受益於技能加速。",
       "description_zh_CN": "每拥有@AHMultiplier@技能急速，【{{SpellName}}】技能的伤害就会提升@Calc_AbilityDamagetoAH@%，但它不再受益于技能急速。",
