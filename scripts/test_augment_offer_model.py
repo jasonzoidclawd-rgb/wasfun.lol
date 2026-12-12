@@ -113,6 +113,12 @@ class RebuildFromStore(unittest.TestCase):
         self.assertEqual(model["unpooled"], ["brand-new"])
         self.assertEqual(model["sample"]["picks"]["players"], 30_000)
 
+    def test_headliner_upgrades_neither_block_pooling_nor_show_as_unpooled(self):
+        model, rounds = self.run_with(30_000, {"26.23": {"old-one": 900, "roster-3170": 900},
+                                               "26.24": {"old-one": 800, "roster-3171": 500}})
+        self.assertIn("('26.23','26.24')", rounds)
+        self.assertEqual(model["unpooled"], [])
+
     def test_an_augment_gone_on_the_new_patch_stops_the_pooling(self):
         model, rounds = self.run_with(30_000, {"26.23": {"old-one": 900, "removed": 400}, "26.24": {"old-one": 800}})
         self.assertIn("('26.24')", rounds)
