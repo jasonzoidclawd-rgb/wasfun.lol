@@ -61,7 +61,8 @@ export default async function OfferOddsPage({ searchParams }: { searchParams: Pr
       <h1 className="text-2xl font-bold">{copy.title}</h1>
       <p className="mt-1 text-sm text-[var(--color-text-secondary)]">{copy.lead}</p>
       <p className="mt-1 text-xs text-[var(--color-text-muted)]">
-        {copy.sample(model.sample.cleanGames, model.sample.cleanRounds, model.patch)} ·{" "}
+        {copy.sample(model.sample.cleanGames, model.sample.cleanRounds, model.patch, model.sample.patches)} ·{" "}
+        {model.poolSource?.patch && copy.poolSource(model.poolSource.provider, model.poolSource.patch, model.patch)}{" "}
         {copy.deadCheck(model.checks.deadCards.reappeared, formatDecimal(model.checks.deadCards.expectedIfNotRemoved, 0, "zh-TW"))}
       </p>
       <OfferOddsClient

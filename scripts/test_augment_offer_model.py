@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Round rebuilding and screen reading in augment_offer_model (synthetic overlay rows)."""
 
+import json
 import unittest
+from unittest import mock
 
 import augment_offer_model as m
 
@@ -79,3 +81,50 @@ class PickChain(unittest.TestCase):
         self.assertEqual(out["rarityChain"]["next"]["1-2"], {"gold": {"gold": 4}})
         self.assertEqual(out["rarityChainScreens"]["next"]["1-2"], {"gold": {"gold": 1}})
         self.assertEqual(out["sample"]["picks"]["players"], 4)
+
+
+class RebuildFromStore(unittest.TestCase):
+    """The Update Data rebuild: which patches it pools, and when it stops with a gap instead."""
+
+    def run_with(self, picks_players, counts, clean_games=500):
+        seen = []
+
+        def run(sql):
+            seen.append(sql)
+            if "json_object_agg(seq, n)" in sql:
+                return json.dumps({"gggg": picks_players})
+            if "json_object_agg(patch, slugs)" in sql:
+                return json.dumps(counts)
+            return "[]"
+
+        def fake_build(rows, patch):
+            return {"patch": patch, "sample": {"cleanGames": clean_games}, "slugs": ["old-one"],
+                    "rarityChain": {"first": {"gold": 1}, "next": {}}}
+
+        with mock.patch.object(m, "build", side_effect=fake_build):
+            model = m.rebuild_from_store("26.24", "26.23", run)
+        rounds = [sql for sql in seen if "telemetry_round_choices" in sql]
+        return model, rounds[0]
+
+    def test_pools_the_previous_patch_while_no_augment_vanished_and_lists_new_ones(self):
+        model, rounds = self.run_with(30_000, {"26.23": {"old-one": 900}, "26.24": {"old-one": 800, "brand-new": 60}})
+        self.assertIn("('26.23','26.24')", rounds)
+        self.assertEqual(model["sample"]["patches"], ["26.23", "26.24"])
+        self.assertEqual(model["unpooled"], ["brand-new"])
+        self.assertEqual(model["sample"]["picks"]["players"], 30_000)
+
+    def test_an_augment_gone_on_the_new_patch_stops_the_pooling(self):
+        model, rounds = self.run_with(30_000, {"26.23": {"old-one": 900, "removed": 400}, "26.24": {"old-one": 800}})
+        self.assertIn("('26.24')", rounds)
+        self.assertEqual(model["sample"]["patches"], ["26.24"])
+
+    def test_too_few_players_or_games_is_a_gap_not_a_model(self):
+        with self.assertRaises(m.ModelGap):
+            self.run_with(m.MIN_PICK_PLAYERS - 1, {})
+        with self.assertRaises(m.ModelGap):
+            self.run_with(30_000, {"26.23": {}, "26.24": {}}, clean_games=m.MIN_CLEAN_GAMES - 1)
+
+    def test_only_patch_labels_reach_the_sql(self):
+        for bad in ("26.24'; drop table x; --", "16.24.1", ""):
+            with self.assertRaises(ValueError):
+                m.rounds_sql([bad])

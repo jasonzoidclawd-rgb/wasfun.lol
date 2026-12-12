@@ -34,12 +34,16 @@ export const copy = {
     "每張卡的權重：用一半對局擬合、另一半檢驗（遊戲內實測，只有我們的資料）。",
     "這頁每個百分比都是模型輸出，未驗證。「全部重骰」＝三格各重骰一次，看到 6 張。各輪是「這一輪有發生」時的機率；整場假設四輪都有。",
   ],
-  sample: (games: number, rounds: number, patch: string) => `資料：${patch} overlay 選卡畫面 ${games} 筆對局、${rounds} 輪`,
+  sample: (games: number, rounds: number, patch: string, patches?: string[]) =>
+    `資料：${patches?.length ? patches.join(" + ") : patch} overlay 選卡畫面 ${games} 筆對局、${rounds} 輪`,
+  poolSource: (provider: string, poolPatch: string, patch: string) =>
+    poolPatch === patch ? "" : `牌堆沿用 ${provider} ${poolPatch} 版的英雄名單（${patch} 版還沒出）`,
   deadCheck: (back: number, expected: string) => `出現過的卡再出現：${back} 次（若不移除預期 ${expected} 次）`,
   gaps: [
     "二次閃現、閃光彈沒算進牌堆：我們 26.23 的選卡畫面 0 次（預期約 32 次），對局結束清單 115.6 萬筆裡只被選 243、278 次；兩張都要有閃現才有用，但「沒帶閃現就不出」沒有驗證（遙測沒有召喚師技能）。",
     "多出來的選擇（第 5、6 個海克斯）：26.23 有 15.8% 對局至少一人結束時有 5 個以上（115,598 筆對局；6 個的 728 筆），常常十人都有、不分隊伍，對局越長越多；有 Pentakill 的 8,981 筆對局一筆都沒有。符合「某個樂團的地圖機制」（PBE 筆記：K/DA 收集小卡），但遙測沒有樂團欄位，歸因未驗證。多出來那次的稀有度和時間點也還沒量到，這頁只算 4 輪。",
     "第 1 輪稜彩：我們 24.4%，ARAMKit 27.9%，差距未解（猜測：ARAMKit 數的是選到的稀有度，金色重骰會升級）。",
     "金色重骰、Command Line（重骰升稀有度）沒有建模。",
+    "26.24 新海克斯 surge-field（稜彩）不在 ARAMKit 26.23 的英雄名單，沒算進牌堆：26.24 選卡畫面看到 14 次、對局結束清單被選 891 次。",
   ],
 };

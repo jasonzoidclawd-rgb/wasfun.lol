@@ -105,6 +105,19 @@ jobs:
             --prev-augments "$RUNNER_TEMP/prev-augments.json" --prev-cdragon "$RUNNER_TEMP/prev-cdragon.json" \
             --json "$RUNNER_TEMP/guide-drift.json" --markdown "$RUNNER_TEMP/guide-drift.md"
 
+      # Offer odds model (owner test, overlay owner preview): rebuilt from the
+      # match store when the game patch moves, or when ARAMKit's champion lists
+      # catch up with it (scripts/augment_offer_model.py --from-db). Exit 3 =
+      # not enough new-patch games yet: the old model stays and the overlay
+      # panel hides on the new patch. Never blocks the publish.
+      - name: Rebuild offer odds model on a new patch
+        continue-on-error: true
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          patch=$(python3 -c "import json; print(json.load(open('public/data/pipeline-status.json'))['structural']['patch'])")
+          python3 scripts/augment_offer_model.py --from-db --patch "$patch"
+
       - name: Verify active champion roster coverage
         run: python3 scripts/check_roster_coverage.py
 

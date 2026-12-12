@@ -28,7 +28,12 @@ What the model is, and what each part rests on (labels from CLAUDE.md "Claims ab
   toward 1 (tau chosen by two-fold cross-validation on games) - measured in game, our data only.
 Everything the model then predicts per champion is unverified.
 
+A new patch: pools come from the ARAMKit feed, which can still be the previous patch's (poolSource
+says which). Screens of the previous patch may be pooled with the new one's (--rounds-patches) while
+end-of-game lists show no augment added or removed; picks are always the new patch's own.
+
 Usage: python3 scripts/augment_offer_model.py --rounds rounds.json --patch 26.23 [--picks picks.json]
+       [--rounds-patches 26.23,26.24]
 """
 from __future__ import annotations
 
@@ -36,6 +41,8 @@ import argparse
 import collections
 import json
 import math
+import os
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -290,20 +297,131 @@ def apply_picks(model: dict, sequences: dict[str, int]) -> dict:
     return model
 
 
+# --- rebuilding from the match store (Update Data, scripts/update-data.sh's step in update-data.yml) ---------------
+# A patch store label (26.24) is checked before it reaches any SQL text.
+PATCH_LABEL = re.compile(r"^\d{2}\.\d{1,2}$")
+# Below these the new patch's model is a gap: the old model stays and the overlay panel hides on the new patch.
+MIN_PICK_PLAYERS = 20_000
+MIN_CLEAN_GAMES = 100
+# Pooling an earlier patch's screens is refused when an augment picked this often there is gone on the new one.
+VANISHED_MIN_PICKS = 300
+# A new-patch augment picked this often but in no champion pool is listed as a gap in the model.
+UNPOOLED_MIN_PICKS = 50
+
+
+def checked_label(patch: str) -> str:
+    if not PATCH_LABEL.match(patch or ""):
+        raise ValueError(f"{patch!r} is not a store patch label like 26.24")
+    return patch
+
+
+def rounds_sql(patches: list[str]) -> str:
+    """Read-only query: every overlay round row of these patches as one JSON array (module docstring's columns)."""
+    labels = ",".join(f"'{checked_label(p)}'" for p in patches)
+    return (
+        "select coalesce(json_agg(rr order by g, k), '[]'::json)::text from (select left(r.game_hash,12) g, r.round k, "
+        "r.ocr_confidence c, r.offered_augment_slugs f, r.rerolled_from rf, r.selected_augment_slug s, "
+        "p.champion_slug ch, r.offset_seconds t from public.telemetry_round_choices r "
+        "join public.telemetry_matches m using (game_hash) left join public.telemetry_participants p "
+        f"on p.game_hash = m.game_hash and p.slot = m.contributor_slot where m.patch in ({labels})) rr;"
+    )
+
+
+def picks_json_sql(patch: str) -> str:
+    """picks_sql folded into one JSON object {"gsps": n, ...}."""
+    inner = picks_sql(checked_label(patch)).rstrip().rstrip(";")
+    return f"select coalesce(json_object_agg(seq, n), '{{}}'::json)::text from ({inner}) s;"
+
+
+def augment_counts_sql(patches: list[str]) -> str:
+    """End-of-game picks per augment per patch: {"26.24": {"slug": n}}."""
+    labels = ",".join(f"'{checked_label(p)}'" for p in patches)
+    return (
+        "select coalesce(json_object_agg(patch, slugs), '{}'::json)::text from (select patch, json_object_agg(slug, n) "
+        "slugs from (select m.patch, unnest(tp.augment_slugs) slug, count(*) n from public.telemetry_participants tp "
+        f"join public.telemetry_matches m on m.game_hash = tp.game_hash where m.patch in ({labels}) "
+        "group by 1, 2) c group by patch) x;"
+    )
+
+
+class ModelGap(Exception):
+    """The new patch's model cannot be built yet; the reason is printed and the old model is kept."""
+
+
+def rebuild_from_store(patch: str, previous: str | None, run) -> dict:
+    """The new patch's model straight from the match store; `run` executes one read-only statement."""
+    patch = checked_label(patch)
+    picks = json.loads(run(picks_json_sql(patch)) or "{}")
+    players = sum(int(n) for n in picks.values())
+    if players < MIN_PICK_PLAYERS:
+        raise ModelGap(f"{patch}: {players} four-augment players, the rarity chain needs {MIN_PICK_PLAYERS}")
+    patches = [patch]
+    counts: dict = {}
+    if previous and previous != patch:
+        counts = json.loads(run(augment_counts_sql([checked_label(previous), patch])) or "{}")
+        old, new = counts.get(previous, {}), counts.get(patch, {})
+        vanished = sorted(s for s, n in old.items() if n >= VANISHED_MIN_PICKS and not new.get(s))
+        if vanished:
+            print(f"not pooling {previous} screens: gone on {patch}: {', '.join(vanished)}")
+        else:
+            patches = [previous, patch]
+    model = build(json.loads(run(rounds_sql(patches)) or "[]"), patch)
+    if model["sample"]["cleanGames"] < MIN_CLEAN_GAMES:
+        raise ModelGap(f"{patch}: {model['sample']['cleanGames']} clean games of screens ({'+'.join(patches)}), "
+                       f"the weights need {MIN_CLEAN_GAMES}")
+    model["sample"]["patches"] = patches
+    model = apply_picks(model, picks)
+    pooled = set(model["slugs"])
+    new = counts.get(patch) or json.loads(run(augment_counts_sql([patch])) or "{}").get(patch, {})
+    model["unpooled"] = sorted(s for s, n in new.items()
+                               if n >= UNPOOLED_MIN_PICKS and s not in pooled and s not in UNMODELLED)
+    return model
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--rounds", help="exported rows JSON (see module docstring)")
     ap.add_argument("--patch", required=True)
     ap.add_argument("--picks", help='end-of-game rarity sequence counts JSON {"gsps": n, ...} (--picks-sql)')
     ap.add_argument("--picks-sql", action="store_true", help="print the read-only query for --picks and stop")
+    ap.add_argument("--rounds-patches", help="patches the --rounds rows come from, comma-separated, recorded in "
+                    "sample (screens of earlier patches can be pooled while the augment set is unchanged)")
+    ap.add_argument("--from-db", action="store_true",
+                    help="rebuild for --patch from the match store (SUPABASE_DB_URL + psql) when --out is another "
+                         "patch's; exit 3 with the reason when the data is not there yet")
     ap.add_argument("--out", default=str(ROOT / "data/internal/augment-offer-model.json"))
     args = ap.parse_args()
     if args.picks_sql:
         print(picks_sql(args.patch))
         return
+    if args.from_db:
+        from wasfun_stats_client import find_psql, psql_runner
+
+        out = Path(args.out)
+        existing = json.loads(out.read_text()) if out.exists() else {}
+        current = existing.get("patch")
+        feed_patch = load_catalog()[3]
+        # also rebuilt when ARAMKit catches up, so the decks move to the new patch's champion lists
+        if current == args.patch and (existing.get("poolSource") or {}).get("patch") == feed_patch:
+            print(f"offer model already {args.patch} (pools {feed_patch})")
+            return
+        previous = existing.get("sample", {}).get("patches", [current])[0] if current == args.patch else current
+        url, psql = os.environ.get("SUPABASE_DB_URL"), find_psql()
+        if not url or not psql:
+            raise SystemExit("--from-db needs SUPABASE_DB_URL and psql")
+        try:
+            model = rebuild_from_store(args.patch, previous, psql_runner(url, psql))
+        except ModelGap as gap:
+            print(f"offer model stays {current}: {gap}")
+            raise SystemExit(3)
+        out.write_text(json.dumps(model, ensure_ascii=False, separators=(",", ":")) + "\n")
+        print(json.dumps({k: model[k] for k in ("patch", "sample", "tau", "checks", "unpooled")}, indent=1))
+        return
     if not args.rounds:
         ap.error("--rounds is required")
     model = build(json.loads(Path(args.rounds).read_text()), args.patch)
+    if args.rounds_patches:
+        model["sample"]["patches"] = [patch.strip() for patch in args.rounds_patches.split(",") if patch.strip()]
     if args.picks:
         model = apply_picks(model, json.loads(Path(args.picks).read_text()))
     Path(args.out).write_text(json.dumps(model, ensure_ascii=False, separators=(",", ":")) + "\n")
