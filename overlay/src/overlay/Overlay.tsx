@@ -71,6 +71,7 @@ import { useItemSetSwitch } from "./useItemSetSwitch";
 import { useTakenAugments } from "./useTakenAugments";
 import { nameLocale, shopChampionAfter } from "../model/itemSet";
 import { usePickNumber } from "./usePickNumber";
+import { UiLocaleScope, uiLocaleOf } from "./uiLocale";
 import "./overlay.css";
 
 /**
@@ -106,6 +107,8 @@ export default function Overlay() {
   const ocrChecked = useCommandOnce<boolean>("check_ocr");
   // The player can change the client's language, or install a pack, any time.
   const cardReading = usePolledCommand<CardReading>("get_card_reading", 10_000);
+  // Labels and numbers follow the client's language once it is known (uiLocale.tsx); item set titles keep the system's.
+  const uiLocale = uiLocaleOf(cardReading?.game_language, navigator.language);
   const platform = useMemo(() => platformOf(navigator.userAgent), []);
   // macOS only: Screen Recording, without which no card can be read.
   const captureAllowed = usePolledCommand<boolean>("get_capture_access", 5000, platform === "macos");
@@ -297,8 +300,8 @@ export default function Overlay() {
   // The build card: the champion's build with the player's inventory laid
   // over it, up while the shop is in use and never over the augment screen.
   const card = useMemo(
-    () => buildCard(fetched?.builds ?? null, navigator.language, live?.items ?? null, live?.gold ?? null),
-    [fetched, live],
+    () => buildCard(fetched?.builds ?? null, uiLocale, live?.items ?? null, live?.gold ?? null),
+    [fetched, live, uiLocale],
   );
   const cardVisible = useBuildCardVisible(mayhemLive ? live : null);
   // The player's tray choice: at the shop (default), kept on screen, or hidden.
@@ -320,11 +323,11 @@ export default function Overlay() {
       ...(live.size ? Object.keys(builds.routes?.augments ?? builds.augments).filter((slug) => !live.has(slug)) : []),
     ]);
     for (const offered of scan.cards) {
-      const found = cardDirection(builds, offered.augment.slug, held, navigator.language, pickRates, exclude);
+      const found = cardDirection(builds, offered.augment.slug, held, uiLocale, pickRates, exclude);
       if (found) out.set(offered.augment.slug, found);
     }
     return out;
-  }, [fetched, takenSlugs, scan.cards, held]);
+  }, [fetched, takenSlugs, scan.cards, held, uiLocale]);
   const directionItemIds = useMemo(() => [...directions.values()].flatMap((found) => found.core), [directions]);
   const itemIcons = useItemIcons(card ? [...cardItemIds(card), ...directionItemIds] : directionItemIds);
 
@@ -408,7 +411,7 @@ export default function Overlay() {
   // (its kit tags), among the items this champion's players build.
   const itemsFor = (slug: string): string[] => {
     const tags = data?.augments.find((augment) => augment.slug === slug)?.kit_tags ?? [];
-    return augmentItemNames(fetched?.builds ?? null, tags, navigator.language);
+    return augmentItemNames(fetched?.builds ?? null, tags, uiLocale);
   };
 
   // A card's direction as its badge draws it: items and partners named in the player's language.
@@ -416,7 +419,7 @@ export default function Overlay() {
     const found = directions.get(slug);
     const builds = fetched?.builds;
     if (!found || !builds) return null;
-    const code = nameLocale(navigator.language);
+    const code = nameLocale(uiLocale);
     const core = found.core.flatMap((id) => {
       const name = builds.items[id]?.names[code] ?? builds.items[id]?.names.en;
       return name ? [{ id, name, icon: itemIcons.get(id) ?? null }] : [];
@@ -486,6 +489,7 @@ export default function Overlay() {
   });
   // What decides each badge's height: a change starts fitting the row over (BadgeRow.tsx).
   const fitKey = JSON.stringify([
+    uiLocale,
     badges.map(
       (badge) =>
         badge && [
@@ -505,62 +509,64 @@ export default function Overlay() {
   ]);
 
   return (
-    <div className="overlay-root">
-      <LockOnFrame state={windowState} />
+    <UiLocaleScope gameLanguage={cardReading?.game_language ?? null}>
+      <div className="overlay-root">
+        <LockOnFrame state={windowState} />
 
-      {inFront && (
-        <BadgeRow row={row} fitKey={fitKey}>
-          {ratesState.status === "failed" && scan.cards.length > 0 && <RatesNote error={ratesState.error} />}
-          {badges.map((badge) => badge && <Badge key={badge.slug} {...badge.props} />)}
-          {graded && unknownColumn !== null && (
-            // A card whose name matched no augment: new since the last data refresh.
-            <Badge key="unknown" tier={null} rate={null} reroll={null} pick={null} column={unknownColumn} />
-          )}
-        </BadgeRow>
-      )}
+        {inFront && (
+          <BadgeRow row={row} fitKey={fitKey}>
+            {ratesState.status === "failed" && scan.cards.length > 0 && <RatesNote error={ratesState.error} />}
+            {badges.map((badge) => badge && <Badge key={badge.slug} {...badge.props} />)}
+            {graded && unknownColumn !== null && (
+              // A card whose name matched no augment: new since the last data refresh.
+              <Badge key="unknown" tier={null} rate={null} reroll={null} pick={null} column={unknownColumn} />
+            )}
+          </BadgeRow>
+        )}
 
-      {inFront && mayhemLive && cardShown && !scan.pickOpen && card && (
-        <BuildCardView card={card} icons={itemIcons} locale={navigator.language} className="build-card-ingame" />
-      )}
+        {inFront && mayhemLive && cardShown && !scan.pickOpen && card && (
+          <BuildCardView card={card} icons={itemIcons} locale={uiLocale} className="build-card-ingame" />
+        )}
 
-      {inFront && mayhemLive && ownerPreview && fetched?.offer && (
-        <pre className={showDiagnostics ? "offer-odds offer-odds-low" : "offer-odds"}>
-          {offerPanelLines({
-            offer: fetched.offer,
-            gamePatch: fetched.gamePatch,
-            memory: offerMemory,
-            pickOpen: scan.pickOpen,
-            reroll: weighted,
-            name: augmentName,
-            combos,
-          }).join("\n")}
-        </pre>
-      )}
+        {inFront && mayhemLive && ownerPreview && fetched?.offer && (
+          <pre className={showDiagnostics ? "offer-odds offer-odds-low" : "offer-odds"}>
+            {offerPanelLines({
+              offer: fetched.offer,
+              gamePatch: fetched.gamePatch,
+              memory: offerMemory,
+              pickOpen: scan.pickOpen,
+              reroll: weighted,
+              name: augmentName,
+              combos,
+            }).join("\n")}
+          </pre>
+        )}
 
-      {showDiagnostics && (
-        <pre className="diagnostics">
-          {diagnosticLines({
-            ...status,
-            viewport,
-            live,
-            championSlug,
-            pickOpen: scan.pickOpen,
-            pick,
-            grades: data?.tiers ?? null,
-            latency: scan.latency,
-            paintMs,
-            rates: ratesState,
-            itemSets,
-            itemSetSwitch,
-            takenAugments: takenSlugs,
-            cardCount: scan.cardCount,
-            championFromPick: liveSlug === null && championSlug !== null,
-            itemIcons: card ? iconStatus(itemIconCache, cardItemIds(card)) : null,
-            lastFrame: scan.lastFrame,
-            scanning,
-          }).join("\n")}
-        </pre>
-      )}
-    </div>
+        {showDiagnostics && (
+          <pre className="diagnostics">
+            {diagnosticLines({
+              ...status,
+              viewport,
+              live,
+              championSlug,
+              pickOpen: scan.pickOpen,
+              pick,
+              grades: data?.tiers ?? null,
+              latency: scan.latency,
+              paintMs,
+              rates: ratesState,
+              itemSets,
+              itemSetSwitch,
+              takenAugments: takenSlugs,
+              cardCount: scan.cardCount,
+              championFromPick: liveSlug === null && championSlug !== null,
+              itemIcons: card ? iconStatus(itemIconCache, cardItemIds(card)) : null,
+              lastFrame: scan.lastFrame,
+              scanning,
+            }).join("\n")}
+          </pre>
+        )}
+      </div>
+    </UiLocaleScope>
   );
 }
