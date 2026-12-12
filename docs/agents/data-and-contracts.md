@@ -83,6 +83,9 @@ a checked-in snapshot only drifts.
   migration `20261210_telemetry_spells_and_screen_level.sql` is applied.
   Rarity transitions between rounds come from end-of-game pick sequences
   (`--picks`, query from `--picks-sql`); round 1 stays on OCR first screens.
+  Update Data rebuilds the model from the match store (`--from-db`) when the
+  game patch moves or ARAMKit's champion lists catch up; too few new-patch
+  games is a gap (exit 3, old model kept, the panel hides on the new patch).
   The same owner panel shows combo outs (`overlay/src/model/comboOdds.ts`):
   the chance the rounds left still offer the partner of a pair from the
   champion's pair list. No win rate is shown there (Riot overlay policy).
