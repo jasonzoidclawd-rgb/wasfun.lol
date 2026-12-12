@@ -136,7 +136,7 @@ describe("pickBadgeOdds", () => {
       partners: "搭檔 B・C 等 3 張",
       reroll: { label: "重骰換到組合牌", value: "18%" },
     });
-    expect(odds.get("e")).toEqual({ label: "組合", value: "直接成組合", partners: "＋H", reroll: null });
+    expect(odds.get("e")).toEqual({ strong: true, label: "強力組合", value: "＋H 直接成組合", partners: null, reroll: null });
     expect(odds.get("f")).toEqual({
       label: "組合",
       value: "清單上無搭檔",
@@ -163,7 +163,8 @@ describe("pickBadgeOdds", () => {
   it("leaves the panel only the note for a round it cannot place", () => {
     const memory = recordOfferLook(NO_OFFER_MEMORY, look({}));
     const open = offerPanelLines({ ...base, memory, pickOpen: true, pickCombos: pick });
-    expect(open.some((line) => line.includes("組合"))).toBe(false);
+    // the cards' combo odds stand on the badges; only a strong combo is also said here
+    expect(open.filter((line) => line.includes("組合"))).toEqual(["強力組合：拿 E，和已拿的 H 直接成組合"]);
     const unknown = offerPanelLines({ ...base, memory, pickOpen: true, pickCombos: { ok: false, reason: "round-unknown" } });
     expect(unknown.at(-1)).toContain("徽章上不顯示");
   });

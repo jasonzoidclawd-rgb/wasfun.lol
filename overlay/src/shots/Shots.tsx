@@ -30,6 +30,7 @@ import "./shots.css";
  * ?scene=xerath   Xerath's prismatic screen of 2026-12-08: two cards leaning to a small route, one that leans
  *                 nowhere and shows what most of its games built
  * ?scene=odds     the owner's test: each badge with its combo odds and reroll share (sample numbers)
+ * ?scene=strong   the owner's test with the first card completing a pair with a taken augment (sample numbers)
  * ?scene=verdict  the same with the keep-or-reroll verdict: reroll the two weaker cards (sample numbers)
  * &down=1       any scene above with the note that live rates could not be fetched
  * &cards=4      any scene above with a four-card offer (the first card repeated as the fourth)
@@ -324,14 +325,16 @@ export function Shots() {
   const cards = fill(rolled ? [FIRST[0], FIRST[1], REROLLED] : FIRST);
   // The owner's test on a first pick: one card with listed partners, one completing nothing, one with none.
   const odds =
-    scene === "odds" || scene === "verdict"
+    scene === "odds" || scene === "verdict" || scene === "strong"
       ? pickBadgeOdds(
           {
             ok: true,
             round: 1,
             later: [2, 3, 4],
             cards: [
-              { slug: "0", completes: [], partners: ["溫泉加速", "腿部訓練日", "轟鳴低音"], later: { three: 0.34, six: 0.52 } },
+              scene === "strong"
+                ? { slug: "0", completes: ["轟鳴低音"], partners: [], later: null }
+                : { slug: "0", completes: [], partners: ["溫泉加速", "腿部訓練日", "轟鳴低音"], later: { three: 0.34, six: 0.52 } },
               { slug: "1", completes: [], partners: ["祕術拳擊"], later: { three: 0.12, six: 0.21 } },
               { slug: "2", completes: [], partners: [], later: null },
             ],
@@ -360,9 +363,10 @@ export function Shots() {
               combo={scene === "combo" ? comboFor(i) : null}
               odds={odds?.get(String(i % 3)) ?? null}
               verdict={
-                scene === "verdict"
+                scene === "verdict" || scene === "strong"
                   ? badgeVerdict(
-                      { ok: true, round: 1, best: 1, bestValue: 56.4, upside: 1.3, burn: 0.2, delta: 1.1, next: 0.18,
+                      { ok: true, round: 1, best: scene === "strong" ? 0 : 1, bestValue: 56.4, upside: 1.3, burn: 0.2,
+                        delta: scene === "strong" ? -0.3 : 1.1, next: 0.18,
                         total: 0.33, slotsLeft: 2, targets: [], unvalued: 0, fit: { base: 50, m: 300, mPair: 200 } },
                       i % 3,
                       false,
