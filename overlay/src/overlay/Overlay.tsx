@@ -71,7 +71,9 @@ import { useItemSetSwitch } from "./useItemSetSwitch";
 import { useTakenAugments } from "./useTakenAugments";
 import { nameLocale, shopChampionAfter } from "../model/itemSet";
 import { usePickNumber } from "./usePickNumber";
-import { UiLocaleScope, uiLocaleOf } from "./uiLocale";
+import { UiLocaleScope, uiLocaleOf, useLanguageSettled } from "./uiLocale";
+import { pickLanguage } from "../setup/strings";
+import { TRAY_WORDS } from "./trayWords";
 import "./overlay.css";
 
 /**
@@ -107,8 +109,15 @@ export default function Overlay() {
   const ocrChecked = useCommandOnce<boolean>("check_ocr");
   // The player can change the client's language, or install a pack, any time.
   const cardReading = usePolledCommand<CardReading>("get_card_reading", 10_000);
-  // Labels and numbers follow the client's language once it is known (uiLocale.tsx); item set titles keep the system's.
+  // Every word and number the overlay writes follows the client's language once it is known, else the
+  // system's when it is one of the 13, else English (uiLocale.tsx, setup/strings pickLanguage).
   const uiLocale = uiLocaleOf(cardReading?.game_language, navigator.language);
+  const uiLanguage = pickLanguage(cardReading?.game_language ?? null, navigator.language);
+  // Item set titles stay in the client, so they wait for its language (or 15 s without an answer).
+  const languageSettled = useLanguageSettled(cardReading !== null);
+  useEffect(() => {
+    invoke("set_tray_labels", { labels: TRAY_WORDS[uiLanguage].menu }).catch(() => {});
+  }, [uiLanguage]);
   const platform = useMemo(() => platformOf(navigator.userAgent), []);
   // macOS only: Screen Recording, without which no card can be read.
   const captureAllowed = usePolledCommand<boolean>("get_capture_access", 5000, platform === "macos");
@@ -144,14 +153,14 @@ export default function Overlay() {
   }, [ratesState, data]);
   // An augment's name in the player's language, for the title of its set.
   const augmentSetName = useMemo(() => {
-    const locale = badgeLocale(navigator.language);
+    const locale = badgeLocale(uiLocale);
     const rows = new Map((data?.augments ?? []).map((augment) => [augment.slug, augment]));
     return (slug: string) => {
       const row = rows.get(slug);
       const name = row ? displayName(row, locale) : (fetched?.live.find((a) => a.slug === slug)?.names[0] ?? "");
       return { slug, name };
     };
-  }, [fetched, data]);
+  }, [fetched, data, uiLocale]);
   // The champion's key augments with a build of their own go into the shop
   // too, one set each, named in the player's language.
   const augmentSets = useMemo(() => {
@@ -174,8 +183,9 @@ export default function Overlay() {
   const itemSets = useItemSetImport(
     shopTarget.active,
     shopTarget.championId,
-    fetched?.builds ?? null,
+    languageSettled ? (fetched?.builds ?? null) : null,
     augmentSets,
+    uiLocale,
   );
   // The champion whose whole build the shop has (its item sets went in). In
   // game the shop's item set is then the build, and the overlay draws no card
@@ -232,9 +242,10 @@ export default function Overlay() {
   const itemSetSwitch = useItemSetSwitch(
     mayhemLive && buildInShop,
     championIdInGame,
-    fetched?.builds ?? null,
+    languageSettled ? (fetched?.builds ?? null) : null,
     augmentSets,
     taken,
+    uiLocale,
   );
   const ocrReady = ocrChecked === null ? null : ocrChecked && !scan.ocrBlocked;
   // Owner test (settings.rs owner_preview): every card read this game, for
@@ -261,7 +272,7 @@ export default function Overlay() {
     if (data) invoke("set_collector_catalog", { ...collectorCatalog(data) }).catch(() => {});
   }, [data]);
 
-  const updateProgress = useSelfUpdate(isPlaying(detection) || windowState?.found === true);
+  const updateProgress = useSelfUpdate(isPlaying(detection) || windowState?.found === true, uiLanguage);
   const update: UpdateState =
     updateProgress.step === "downloading" || updateProgress.step === "installing" ? "installing" : "idle";
 
@@ -292,7 +303,7 @@ export default function Overlay() {
     guided.current.add(problems);
     invoke("open_setup_guide").catch(() => {});
   }, [problems, inGame]);
-  const trayText = statusLine(status);
+  const trayText = statusLine(status, uiLanguage);
   useEffect(() => {
     invoke("set_tray_status", { text: trayText }).catch(() => {});
   }, [trayText]);

@@ -17,6 +17,7 @@
 //! The player picks the key from a short list in the tray (`HIDE_KEYS`), kept
 //! in `settings.json`; a key the list does not have reads as Home.
 
+use crate::tray_labels::TrayLabels;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Mutex;
 
@@ -71,9 +72,10 @@ pub fn key_name(accelerator: &str) -> &'static str {
         .map_or("Home", |(_, name)| name)
 }
 
-/// The tray line that changes the key: the key now, and that a click picks the next.
-pub fn key_menu_label(saved: &str) -> String {
-    format!("Hide key: {} (click: {})", key_name(saved), key_name(next_hide_key(saved)))
+/// The tray line that changes the key: the key now, and that a click picks the next,
+/// in the tray's language (`tray_labels.rs`).
+pub fn key_menu_label(labels: &TrayLabels, saved: &str) -> String {
+    crate::tray_labels::fill(&labels.hide_key, key_name(saved), key_name(next_hide_key(saved)))
 }
 
 /// The key in force: the player's pick when picking is on, else Home.
@@ -110,10 +112,11 @@ pub fn may_show(wanted: bool, hidden: bool) -> bool {
     wanted && !hidden
 }
 
-/// The tray item's text: what a click does now, and the key that does it.
-pub fn menu_label(hidden: bool, key: &str) -> String {
-    let action = if hidden { "Show overlay" } else { "Hide overlay" };
-    format!("{action} ({})", key_name(key))
+/// The tray item's text: what a click does now, and the key that does it,
+/// in the tray's language (`tray_labels.rs`).
+pub fn menu_label(labels: &TrayLabels, hidden: bool, key: &str) -> String {
+    let word = if hidden { &labels.show_overlay } else { &labels.hide_overlay };
+    crate::tray_labels::fill(word, key_name(key), "")
 }
 
 /// The tray item, kept to change its text after a toggle.
@@ -133,7 +136,7 @@ pub fn toggle(app: &AppHandle) {
     };
     let hidden = state.toggle();
     if let Some(item) = app.try_state::<ToggleItem>() {
-        let _ = item.0.set_text(menu_label(hidden, current_key(app)));
+        let _ = item.0.set_text(menu_label(&crate::tray_labels::current(app), hidden, current_key(app)));
     }
     if hidden {
         for label in ["overlay", crate::champ_select_window::PANEL_WINDOW] {
@@ -185,7 +188,7 @@ pub fn change_key(app: &AppHandle) -> Option<&'static str> {
         })
         .ok()?;
     if let Some(item) = app.try_state::<ToggleItem>() {
-        let _ = item.0.set_text(menu_label(is_hidden(app), next));
+        let _ = item.0.set_text(menu_label(&crate::tray_labels::current(app), is_hidden(app), next));
     }
     Some(next)
 }
@@ -266,9 +269,15 @@ mod tests {
 
     #[test]
     fn the_tray_text_names_the_action_and_the_key() {
-        assert_eq!(menu_label(false, "Home"), "Hide overlay (Home)");
-        assert_eq!(menu_label(true, "Home"), "Show overlay (Home)");
-        assert_eq!(menu_label(false, "Control+Shift+H"), "Hide overlay (Ctrl+Shift+H)");
+        let english = TrayLabels::default();
+        assert_eq!(menu_label(&english, false, "Home"), "Hide overlay (Home)");
+        assert_eq!(menu_label(&english, true, "Home"), "Show overlay (Home)");
+        assert_eq!(menu_label(&english, false, "Control+Shift+H"), "Hide overlay (Ctrl+Shift+H)");
+        let korean = TrayLabels {
+            hide_overlay: "오버레이 숨기기({key})".into(),
+            ..TrayLabels::default()
+        };
+        assert_eq!(menu_label(&korean, false, "Home"), "오버레이 숨기기(Home)");
     }
 
     #[test]
@@ -294,8 +303,9 @@ mod tests {
         assert_eq!(seen, ["Home", "End", "PageUp", "PageDown", "Control+Shift+H"]);
         assert_eq!(key, SHORTCUT_KEY);
         assert_eq!(next_hide_key("garbage"), "End");
-        assert_eq!(key_menu_label("Home"), "Hide key: Home (click: End)");
-        assert_eq!(key_menu_label("Control+Shift+H"), "Hide key: Ctrl+Shift+H (click: Home)");
+        let english = TrayLabels::default();
+        assert_eq!(key_menu_label(&english, "Home"), "Hide key: Home (click: End)");
+        assert_eq!(key_menu_label(&english, "Control+Shift+H"), "Hide key: Ctrl+Shift+H (click: Home)");
     }
 
     #[test]

@@ -1,4 +1,4 @@
-import { createContext, useContext, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
 /**
  * The language the overlay writes its own words and numbers in: the League
@@ -21,4 +21,21 @@ export function UiLocaleScope({ gameLanguage, children }: { gameLanguage: string
 /** The locale for the overlay's labels and numbers (uiLocaleOf); the system's outside a UiLocaleScope. */
 export function useUiLocale(): string {
   return uiLocaleOf(useContext(GameLanguage), navigator.language);
+}
+
+/**
+ * Whether the client's language is settled enough to write words the client
+ * keeps (item set titles): once get_card_reading has answered, or after
+ * `waitMs` without an answer (then the system's language is used). Writing
+ * before that would rewrite the client's item set list a second time when the
+ * answer comes.
+ */
+export function useLanguageSettled(answered: boolean, waitMs = 15_000): boolean {
+  const [timedOut, setTimedOut] = useState(false);
+  useEffect(() => {
+    if (answered) return;
+    const timer = setTimeout(() => setTimedOut(true), waitMs);
+    return () => clearTimeout(timer);
+  }, [answered, waitMs]);
+  return answered || timedOut;
 }

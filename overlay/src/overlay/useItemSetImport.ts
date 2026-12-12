@@ -31,8 +31,10 @@ export function useItemSetImport(
   builds: OverlayBuilds | null,
   /** The key augments to add a set for, after the play styles (itemSet.ts). */
   augments: readonly AugmentSetName[] = NO_AUGMENTS,
+  /** The language of the set titles: the client's (uiLocale.tsx). */
+  locale: string = navigator.language,
 ): ItemSetImportState {
-  const sets = useMemo(() => buildItemSets(builds, navigator.language, augments), [builds, augments]);
+  const sets = useMemo(() => buildItemSets(builds, locale, augments), [builds, locale, augments]);
   const [progress, setProgress] = useState<{
     key: string;
     attempt: number;

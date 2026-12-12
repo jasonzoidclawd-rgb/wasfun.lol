@@ -35,12 +35,12 @@ impl BuildCardMode {
         }
     }
 
-    /// The tray's line for this mode; clicking it picks the next one.
-    pub fn menu_label(self) -> &'static str {
+    /// The tray's line for this mode, in the tray's language (`tray_labels.rs`); clicking it picks the next one.
+    pub fn menu_label(self, labels: &crate::tray_labels::TrayLabels) -> &str {
         match self {
-            Self::Auto => "Build card in game: at the shop (click: keep on screen)",
-            Self::Always => "Build card in game: kept on screen (click: hide)",
-            Self::Hidden => "Build card in game: hidden (click: at the shop)",
+            Self::Auto => &labels.build_card_auto,
+            Self::Always => &labels.build_card_always,
+            Self::Hidden => &labels.build_card_hidden,
         }
     }
 

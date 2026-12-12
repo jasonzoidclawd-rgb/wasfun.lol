@@ -31,6 +31,7 @@ mod setup_window;
 mod share_card;
 mod teammates;
 mod tray;
+mod tray_labels;
 mod upload_queue;
 mod visibility;
 
@@ -770,6 +771,7 @@ pub fn run() {
             game_window::get_game_window_state,
             tray::set_tray_status,
             tray::set_update_status,
+            tray::set_tray_labels,
             tray::update_source,
             release_install::latest_release,
             release_install::install_release,

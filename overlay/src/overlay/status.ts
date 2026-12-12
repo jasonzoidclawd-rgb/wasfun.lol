@@ -9,6 +9,8 @@ import { describeDataVersion, type DataSource, type DataVersion } from "./dataSo
 import type { PickOnScreen } from "./pickCount";
 import type { RatesState } from "./useChampionRates";
 import { describeIcons, type IconStatus } from "./clientIcons";
+import { STATUS_WORDS, type StatusWords } from "./statusWords";
+import { languageLabel, type GuideLanguage } from "../setup/strings";
 import {
   isMayhemInProgress,
   isPlaying,
@@ -64,113 +66,103 @@ export interface PanelState {
 }
 
 /** Why the panel is or is not on screen, after the builds' line. */
-function panelNote(panel: PanelState | null | undefined): string {
+function panelNote(panel: PanelState | null | undefined, words: StatusWords): string {
   if (!panel) return "";
-  if (panel.view === "readFailed") return " · panel: champion select unreadable";
+  if (panel.view === "readFailed") return words.panelUnreadable;
   switch (panel.window) {
     case "shown":
-      return " · panel shown";
+      return words.panelShown;
     case "clientBehind":
-      return " · panel hidden: another window is over League";
+      return words.panelBehind;
     case "clientNotFound":
-      return " · panel hidden: League's window not found";
+      return words.panelNoWindow;
     case "hiddenByPlayer":
-      return " · panel hidden (hide key)";
+      return words.panelHidden;
     default:
       return "";
   }
 }
 
-const builds = (count: number) => `${count} ${count === 1 ? "build" : "builds"}`;
-
 /** The champion-select line: what became of the builds for the game's shop. */
-function champSelectLine(state: ItemSetImportState): string {
-  const prefix = "Champion select · ";
+function champSelectLine(state: ItemSetImportState, words: StatusWords): string {
+  const prefix = words.champSelect;
   switch (state.step) {
     case "waiting":
-      return state.for === "champion"
-        ? `${prefix}pick your champion`
-        : `${prefix}waiting for your champion's builds`;
+      return state.for === "champion" ? `${prefix}${words.pickChampion}` : `${prefix}${words.waitingBuilds}`;
     case "idle":
-      return `${prefix}waiting for your champion's builds`;
+      return `${prefix}${words.waitingBuilds}`;
     case "working":
-      return `${prefix}adding builds to the shop`;
+      return `${prefix}${words.addingBuilds}`;
     case "answered":
       switch (state.outcome) {
         case "written":
         case "unverified":
-          return `${prefix}${builds(state.sets)} added to the shop's Recommended tab`;
+          return `${prefix}${words.added(state.sets)}`;
         case "unchanged":
-          return `${prefix}${builds(state.sets)} ${state.sets === 1 ? "is" : "are"} in the shop's Recommended tab`;
+          return `${prefix}${words.inShop(state.sets)}`;
         case "disabled":
-          return `${prefix}builds for the shop are off in the tray`;
+          return `${prefix}${words.buildsOff}`;
         case "restoreFailed":
-          return `${prefix}the client dropped one of your item sets and refused to take your list back`;
+          return `${prefix}${words.restoreFailed}`;
         default:
-          return `${prefix}builds not added yet (${state.outcome})`;
+          return `${prefix}${words.notAdded(state.outcome)}`;
       }
   }
 }
 
-const DATA_SOURCE_NAMES: Record<DataSource, string> = {
-  bundled: "installed with the app",
-  cached: "saved copy",
-  fresh: "just downloaded",
+const DATA_SOURCE_KEYS: Record<DataSource, "bundled" | "cached" | "fresh"> = {
+  bundled: "bundled",
+  cached: "cached",
+  fresh: "fresh",
 };
 
 /** "26.22 (2026-11-04), saved copy": the patch and day of the data in use, and where it came from. */
-function dataInUse(input: Pick<StatusInput, "dataVersion" | "updateWaiting">): string | null {
+function dataInUse(input: Pick<StatusInput, "dataVersion" | "updateWaiting">, words: StatusWords): string | null {
   const { dataVersion } = input;
   return dataVersion
-    ? `${describeDataVersion(dataVersion.version)}, ${DATA_SOURCE_NAMES[dataVersion.source]}${input.updateWaiting ? " · update waiting" : ""}`
+    ? `${describeDataVersion(dataVersion.version)}, ${words[DATA_SOURCE_KEYS[dataVersion.source]]}${input.updateWaiting ? words.updateWaiting : ""}`
     : null;
 }
 
-/** One line for the tray menu: what the overlay is doing, or what blocks it. */
-export function statusLine(input: StatusInput): string {
-  const line = statusLineWithoutData(input);
-  const data = dataInUse(input);
-  return data ? `${line} · data ${data}` : line;
+/**
+ * One line for the tray menu: what the overlay is doing, or what blocks it,
+ * in `language` (the client's, uiLocale.tsx; English by default).
+ */
+export function statusLine(input: StatusInput, language: GuideLanguage = "en"): string {
+  const words = STATUS_WORDS[language];
+  const line = statusLineWithoutData(input, words, language);
+  const data = dataInUse(input, words);
+  return data ? `${line}${words.data(data)}` : line;
 }
 
-function statusLineWithoutData(input: StatusInput): string {
-  if (input.update === "installing") return "Installing an update…";
-  if (input.dataError) return "Overlay data failed to load";
-  if (input.captureAllowed === false) {
-    return "Allow Screen Recording for wasfun.lol in System Settings, then reopen it";
-  }
-  if (input.ocrReady === false) {
-    return input.platform === "macos"
-      ? "Card reading unavailable: needs macOS 10.15 or later"
-      : "Card reading unavailable: install a Windows OCR language pack";
-  }
+function statusLineWithoutData(input: StatusInput, words: StatusWords, language: GuideLanguage): string {
+  if (input.update === "installing") return words.installing;
+  if (input.dataError) return words.dataFailed;
+  if (input.captureAllowed === false) return words.allowScreenRecording;
+  if (input.ocrReady === false) return input.platform === "macos" ? words.ocrMac : words.ocrWindows;
 
   const { detection } = input;
-  if (!detection?.client_found) return "League is not running";
+  if (!detection?.client_found) return words.notRunning;
   if (input.cardReading?.state === "missing-language") {
-    return `Card reading needs the ${languageName(ocrPackLanguage(input.cardReading.game_language))} OCR language pack`;
+    const pack = ocrPackLanguage(input.cardReading.game_language);
+    const name = language === "en" ? languageName(pack) : (languageLabel(language, pack) ?? words.gameLanguage);
+    return words.needsPack(name);
   }
   if (input.cardReading?.client_locale && !input.cardReading.game_language) {
-    return `League's language (${input.cardReading.client_locale}) has no card names yet: switch League to English or another of our 13 languages`;
+    return words.unsupported(input.cardReading.client_locale);
   }
 
   if (isMayhemInProgress(detection)) {
     // On macOS the overlay sits above League's Fullscreen level.
-    if (input.displayMode === "fullscreen" && input.platform !== "macos") {
-      return "Mayhem game · League is in Fullscreen, switch to Borderless to see grades";
-    }
-    return input.inFront
-      ? "Mayhem game · reading the augment screen"
-      : "Mayhem game · shows when League is in front";
+    if (input.displayMode === "fullscreen" && input.platform !== "macos") return words.fullscreen;
+    return input.inFront ? words.reading : words.notInFront;
   }
-  if (isPlaying(detection)) return "In a game that is not ARAM: Mayhem · idle";
+  if (isPlaying(detection)) return words.otherGame;
 
   if (detection.is_mayhem && detection.phase === "champSelect" && input.itemSets) {
-    return champSelectLine(input.itemSets) + panelNote(input.panel);
+    return champSelectLine(input.itemSets, words) + panelNote(input.panel, words);
   }
-  return detection.is_mayhem
-    ? "Mayhem queue · waiting for the game to load"
-    : "League is open · waiting for an ARAM: Mayhem game";
+  return detection.is_mayhem ? words.mayhemQueue : words.lobby;
 }
 
 const LANGUAGE_NAMES: Record<string, string> = {
@@ -382,7 +374,7 @@ export function diagnosticLines(input: DiagnosticsInput): string[] {
         ? ""
         : `, augment pick ${input.pick.screen}${pickNote(input.pick)}`
     }`,
-    ...(dataInUse(input) ? [`overlay data: ${dataInUse(input)}`] : []),
+    ...(dataInUse(input, STATUS_WORDS.en) ? [`overlay data: ${dataInUse(input, STATUS_WORDS.en)}`] : []),
     `grades: ${gradeSource(input.grades, input.championSlug, input.rates)}`,
     `rates: ${rateSource(input.rates)}`,
     `item sets: ${describeItemSetImport(input.itemSets)}`,
