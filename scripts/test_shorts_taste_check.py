@@ -34,6 +34,14 @@ class TasteCheckTest(unittest.TestCase):
         self.assertEqual(self.levels(board), ["FAIL"])
         self.assertEqual(self.levels({**NO_KILLS, "scenes": [clip("a-100.webm", say="其他其他其他")]}), [])
 
+    def test_game_clock_times_fail_but_durations_pass(self):
+        for text in ("14:30 起，5 殺", "12 分多，衝進去", "不到四分半", "前 6 分鐘死 4 次", "at minute 12, 12 minutes in", "12분 만에"):
+            board = {**NO_KILLS, "scenes": [clip("a-100.webm", sub=text)]}
+            self.assertEqual(self.levels(board), ["FAIL"], text)
+        for text in ("31 秒內 5 殺", "冷卻 4.5 秒", "十分誇張", "三分之一的血", "第 5 殺 [[c:x-12:30]]"):
+            board = {**NO_KILLS, "scenes": [clip("a-100.webm", sub=text, say=text)]}
+            self.assertEqual(self.levels(board), [], text)
+
     def test_card_opener_and_untransitioned_switch_warn(self):
         board = {**NO_KILLS, "scenes": [{"kind": "cards"}, clip("a-100.webm"), clip("a-100.webm", hook={"name": "x"}, transition="zoom")]}
         self.assertEqual(self.levels(board), ["WARN", "WARN"])

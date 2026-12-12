@@ -39,6 +39,13 @@ CHAIN_LEAD_S = 3.0
 # Measured in game: the banner came 0-1.5 s after the kill on Katarina 704 and 2.5 s after it on
 # Lillia 760 (queued behind the double kill's), and stayed about 3 s, so it was gone 5 s after the kill.
 CHAIN_TAIL_S = 5.0
+# Jason 2026-12-12: "update the skill by not mention timestamps, focus on build augment choice and
+# progression". A game-clock time in voice, captions or titles: 14:30, 12 分 / 12 分鐘 / 四分半,
+# "12 minutes", 12분. Durations in seconds (「31 秒內」, cooldowns) are not clock times.
+GAME_CLOCK = re.compile(
+    r"\b\d{1,2}:\d{2}\b|\d+\s*分(?:鐘|钟|多|半|\s*\d+\s*秒)?(?![之数數])|[一二三四五六七八九十兩两]+分(?:鐘|钟|半)"
+    r"|\b\d+\s*(?:min|mins|minute|minutes)\b|\d+\s*분"
+)
 
 
 def stem(sound: str) -> str:
@@ -147,6 +154,14 @@ def check(board: dict) -> list[tuple[str, str]]:
         count = said.count(pronoun)
         if count > PRONOUN_LIMIT:
             found.append(("FAIL", f"voice says 「{pronoun}」 {count} times, limit {PRONOUN_LIMIT} ('fewer pronouns', 2026-11-24)"))
+
+    for i, scene in enumerate(scenes):
+        for field in ("say", "sub", "title"):
+            text = CITE.sub("", scene.get(field) or "")
+            match = GAME_CLOCK.search(text)
+            if match:
+                found.append(("FAIL", f"scene {i} {field}: game time 「{match.group(0).strip()}」 ('not mention timestamps, "
+                                      "focus on build augment choice and progression', 2026-12-12)"))
 
     if scenes and is_broll(scenes[0]):
         found.append(("WARN", "scene 0 is a card/build, not game footage ('shock value intro', 2026-11-24)"))

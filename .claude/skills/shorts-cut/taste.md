@@ -12,6 +12,19 @@ python3 scripts/shorts_taste_check.py data/shorts/boards/<board>.json
 FAIL 是他已經用話否決過的東西，一定要改；WARN 是意思還沒跟他確認、或之後的決定可能推翻的規則，要在交付訊息裡說明為什麼留著。
 通過檢查不代表符合他的品味：**只有他的評分算驗證**。交付時不要寫「符合你的品味」。
 
+## 0. 不講時間，講出裝、增幅選擇和推進（2026-12-12，最新）
+
+> "update the skill by not mention timestamps, focus on build augment choice and progression"
+
+- 旁白、字幕、標題、說明欄都**不寫比賽時間**：不寫「14:30」「12 分多」「前 6 分鐘」「不到四分半」這類。
+  `shorts_taste_check.py` 對旁白、字幕、標題裡的比賽時間報 FAIL。
+  「31 秒內 5 殺」這種經過的秒數、技能冷卻秒數不算比賽時間。
+- 故事主軸是**出裝、增幅選擇、局勢怎麼一路推進**：拿了什麼增幅（Riot 說明）、為什麼配這套裝、裝備和增幅讓戰鬥變成什麼樣。
+  用「第幾件裝」「第幾個增幅」「第幾殺」來標推進，不用時鐘。
+- 回放檔沒有選增幅的時間點和購買順序（結算只有身上最後的裝備），所以**不能暗示先後**：
+  只有時間軸資料真的有（例如擊殺順序、時間軸事件裡的購買）才說順序，沒有就只說「這場帶了」。缺口寫在報告。
+- 時間軸時間還是用來排畫面、找多殺（ledger 留著），只是不出現在觀眾看得到的文字和配音裡。
+
 ## 1. 工作順序（2026-11-24，最新、最重要）
 
 > "so this should go like, go over the game footage for scrip while also clip the a roll b roll as you go through it and follow the shock value intro, a roll b roll intertwine and progression towards end game."
@@ -189,6 +202,7 @@ xj1LEmfitxI（Dabuin「ONE-BONK Alistar.exe IS BACK!」，560 秒橫式）。480
 | 11-30 | 已上傳的娜米（手機 Shorts 播放器） | 「YouTube 点进去后很多地方都被挡住了，排版有些问题需要改进…左上角的logo 看不见了」 | — | 6 安全區 | 從第一支起每一支都是（標題頂到 y 0、浮水印貼左邊、字幕寬到 1000 以上）。模板改了，之後每支都照新版 |
 | 12-01 | 燼 4,396 暴擊（`jhin-4396-crit-*`） | "drop jhin video that was not a good pick to begin with" | 棄 | 8 選題 | 不做繁中版，於 `data/shorts/uploads.json` 標為 `dropped`。我的推論（待確認）：(1) 鉤子數字 4,396 畫面完全沒出現（`jh96-footage-en`）；(2) 內容只講標準三暴擊裝，不是大混戰增幅特色；(3) 46 分鐘 21/29 落敗且 0 次三殺，缺乏爽感與高潮；(4) 中文圈「4396」是嘲諷梗而非暴擊爽點 |
 | 12-07 | 達瑞文 46 殺錄影中（還沒剪） | "you didnt track victims angle, you need to ask yourself what does audience want to see here" | — | 2、6 遠程輸出 | 第二次違反上面 11-30「遠程輸出要拍到挨打的那一方」。這次的 R 擊殺都從 2,000 到 8,000 距離外出手，我只錄了達瑞文。補錄了受害者跟拍（`replay_follow.py --near` 處理泉水附近的人），分鏡改成「達瑞文出手 → 切到被打中的人」，同一個遊戲秒數接上。教訓：錄影清單排好之前，每個遠程擊殺都要先列出受害者是誰 |
+| 12-12 | 26.24 布蘭德／趙信（還沒剪） | "update the skill by not mention timestamps, focus on build augment choice and progression" | — | 0 | 之前的片幾乎都在字幕寫比賽時間（現有分鏡掃到 271 處） |
 
 **對答案（2026-11-25，莉莉亞／卡特 v3）**：(a) 音效怪：他沒提，**錯**；(b) 要轉場：他沒提，**錯**；
 (c) 莉莉亞進度跳：他沒直接說，只說「故事性要強一點」，**未確定**。三個預測 0 對、2 錯、1 未定。
