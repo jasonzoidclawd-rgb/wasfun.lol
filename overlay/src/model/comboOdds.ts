@@ -16,6 +16,7 @@ import {
   OFFER_RARITIES,
   REGULAR_ROUNDS,
   offerDeck,
+  screenRarity,
   screenRarityOdds,
   type DeckEntry,
   type GameOffer,
@@ -218,3 +219,107 @@ export function comboOdds(input: ComboOddsInput): ComboOdds {
   }
   return { ok: true, rounds, outs, anyOut, goals };
 }
+
+/**
+ * One card on the open pick screen: what taking it does for the pair list.
+ * `completes`: held cards it makes a pair with right away. `partners`: its
+ * list partners that can still come up later (not held, not shown, in the
+ * champion's cards). `later`: the chance at least one of them is shown in the
+ * rounds after this one, null when there are no rounds or no partners left.
+ */
+export interface PickCard {
+  slug: string;
+  completes: string[];
+  partners: string[];
+  later: TwoWays | null;
+}
+
+/** Rerolling one card on this screen: the replacement's chance to be useful. */
+export interface PickReroll {
+  /** On the pair list at all (a combo starter). */
+  listed: number;
+  /** Makes a pair with a card already held. */
+  completes: number;
+}
+
+export type PickCombos =
+  | { ok: true; round: number; later: number[]; cards: PickCard[]; reroll: PickReroll | null }
+  | { ok: false; reason: "round-unknown" | "rarity-unknown" };
+
+export interface PickCombosInput {
+  offer: OfferInputs;
+  /** The regular round of the open screen (pickCount), null on extra screens or when unknown. */
+  round: number | null;
+  /** The cards on the open screen. */
+  shown: readonly string[];
+  /** Every card shown this game, the open screen's included or not. */
+  dead: ReadonlySet<string>;
+  taken: readonly string[];
+  pairs: readonly AugmentPair[];
+  trials?: number;
+  seed?: number;
+}
+
+/**
+ * The open screen, card by card (the "reroll combo" view): which card starts
+ * or completes a pair, how likely its partner still comes later, and what one
+ * reroll can bring. The cards on screen are dead for the rounds after this one
+ * (cards never return), and a reroll draws from the same rarity and round
+ * without the cards on screen.
+ */
+export function pickCombos(input: PickCombosInput): PickCombos {
+  const { offer, round, shown, taken, pairs } = input;
+  if (round === null || round < 1 || round > REGULAR_ROUNDS) return { ok: false, reason: "round-unknown" };
+  const rarity = screenRarity(offer, shown);
+  if (!rarity) return { ok: false, reason: "rarity-unknown" };
+  const dead = new Set([...input.dead, ...shown]);
+  const held = new Set(taken);
+  const partnersOf = (slug: string) =>
+    pairs
+      .filter((pair) => pair.augments.includes(slug))
+      .map((pair) => (pair.augments[0] === slug ? pair.augments[1] : pair.augments[0]));
+
+  const later: number[] = [];
+  for (let next = round + 1; next <= REGULAR_ROUNDS; next++) later.push(next);
+  const cards: PickCard[] = shown.map((slug) => {
+    const all = [...new Set(partnersOf(slug))];
+    return {
+      slug,
+      completes: all.filter((partner) => held.has(partner)),
+      partners: all.filter((partner) => !held.has(partner) && !dead.has(partner) && offer.cards[partner]),
+      later: null,
+    };
+  });
+
+  const tracked = new Set(cards.flatMap((card) => card.partners));
+  if (later.length && tracked.size) {
+    const game: GameOffer = { regular: [], extras: 0, nextRound: later[0], previous: rarity };
+    const sim = { offer, game, dead, taken, pairs, trials: input.trials, seed: input.seed };
+    for (const [perRound, key] of [
+      [3, "three"],
+      [6, "six"],
+    ] as const) {
+      const runs = simulate(sim, later, perRound, tracked);
+      if (!runs) return { ok: false, reason: "rarity-unknown" };
+      for (const card of cards) {
+        if (!card.partners.length) continue;
+        card.later ??= { three: 0, six: 0 };
+        card.later[key] = share(runs, (seen) => card.partners.some((slug) => seen.has(slug)));
+      }
+    }
+  }
+
+  // one reroll: a single card by weight from this rarity and round, minus every card seen
+  const deck = offerDeck(offer, rarity, round, dead);
+  const total = deck.reduce((sum, entry) => sum + entry.weight, 0);
+  const listedSlugs = new Set(pairs.flatMap((pair) => pair.augments));
+  const completing = new Set(taken.flatMap(partnersOf));
+  const weightOf = (keep: (slug: string) => boolean) =>
+    deck.filter((entry) => keep(entry.slug)).reduce((sum, entry) => sum + entry.weight, 0) / total;
+  const reroll =
+    total > 0
+      ? { listed: weightOf((slug) => listedSlugs.has(slug)), completes: weightOf((slug) => completing.has(slug)) }
+      : null;
+  return { ok: true, round, later, cards, reroll };
+}
+
