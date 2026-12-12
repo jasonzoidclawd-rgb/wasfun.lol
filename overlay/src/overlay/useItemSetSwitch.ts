@@ -27,14 +27,16 @@ export function useItemSetSwitch(
   builds: OverlayBuilds | null,
   augments: readonly AugmentSetName[],
   taken: readonly AugmentSetName[],
+  /** The language of the set titles: the client's (uiLocale.tsx). */
+  locale: string = navigator.language,
 ): ItemSetSwitch | null {
   const withBuild = useMemo(
     () => (builds ? [...taken].reverse().filter((augment) => hasAugmentSet(builds, augment.slug)) : []),
     [builds, taken],
   );
   const sets = useMemo(
-    () => (withBuild.length ? buildItemSets(builds, navigator.language, augments, withBuild) : []),
-    [builds, augments, withBuild],
+    () => (withBuild.length ? buildItemSets(builds, locale, augments, withBuild) : []),
+    [builds, locale, augments, withBuild],
   );
   const [state, setState] = useState<{ key: string; outcome: ImportOutcome | null } | null>(null);
   // Forgotten when the game ends: champion select writes the list again, so

@@ -16,6 +16,7 @@ import {
 import type { CSSProperties } from "react";
 import type { CardDirection } from "../model/direction";
 import type { IconAnswer } from "./clientIcons";
+import { useUiLocale } from "./uiLocale";
 import { pickPickRate, pickWinRate, type AugmentRate, type RerollOdds } from "../model/reroll";
 import {
   NOTABLE_PR_MOVE,
@@ -47,10 +48,11 @@ export function Change({
   className: string;
   quiet?: boolean;
 }) {
+  const locale = useUiLocale();
   return (
     <span className={`chg ${direction}${quiet ? " quiet" : ""} ${className}`}>
       <span className="glyph" aria-hidden="true" />
-      {points !== null && <span className="points">{formatOneDecimal(Math.abs(points), navigator.language)}</span>}
+      {points !== null && <span className="points">{formatOneDecimal(Math.abs(points), locale)}</span>}
     </span>
   );
 }
@@ -119,8 +121,9 @@ export function Badge({
   /** The card's column in the row of badges (BadgeRow), from 1. */
   column: number;
 }) {
+  const locale = useUiLocale();
   if (!tier) {
-    const pending = localizedPending(navigator.language, fresh);
+    const pending = localizedPending(locale, fresh);
     return (
       <div className="badge pending" style={{ gridColumn: column }}>
         <div className="badge-head">
@@ -162,7 +165,7 @@ export function Badge({
         {swap?.change && (
           <span className="badge-swap">
             <Change direction={swap.change.direction} points={swap.change.points} className="badge-swap-change" />
-            <span className="badge-swap-label">{localizedSwapLabel(navigator.language)}</span>
+            <span className="badge-swap-label">{localizedSwapLabel(locale)}</span>
           </span>
         )}
         {shown && (
@@ -170,10 +173,10 @@ export function Badge({
             {shown && (
               <span className="stat stat-wr">
                 <span className="stat-label">
-                  {wrapBeforeMetric(localizedWinRateLabel(navigator.language, shown.pick))}
+                  {wrapBeforeMetric(localizedWinRateLabel(locale, shown.pick))}
                 </span>{" "}
                 <span className="stat-value">
-                  {formatRate(shown.wr, navigator.language)}
+                  {formatRate(shown.wr, locale)}
                   {wrMove !== null && (
                     <Change
                       direction={directionOf(wrMove)}
@@ -188,10 +191,10 @@ export function Badge({
             {shown && shownPr && (
               <span className="stat pr">
                 <span className="stat-label">
-                  {wrapBeforeMetric(localizedPickRateLabel(navigator.language, shownPr.pick))}
+                  {wrapBeforeMetric(localizedPickRateLabel(locale, shownPr.pick))}
                 </span>{" "}
                 <span className="stat-value">
-                  {formatRate(shownPr.pr, navigator.language)}
+                  {formatRate(shownPr.pr, locale)}
                   {prMove !== null && (
                     <Change
                       direction={directionOf(prMove)}
@@ -211,13 +214,13 @@ export function Badge({
         <div className={`badge-stats badge-body${shown && reroll ? " has-reroll" : ""}`}>
           {shown && reroll && (
             <span className="stat reroll">
-              <span className="stat-label">{localizedRerollLabel(navigator.language)}</span>{" "}
-              <span className="stat-value">{formatChance(reroll.up, navigator.language)}</span>
+              <span className="stat-label">{localizedRerollLabel(locale)}</span>{" "}
+              <span className="stat-value">{formatChance(reroll.up, locale)}</span>
             </span>
           )}
           {combo && (
             <span className="stat combo">
-              <span className="stat-label">{localizedPairLabels(navigator.language).combo}</span>{" "}
+              <span className="stat-label">{localizedPairLabels(locale).combo}</span>{" "}
               <span className="combo-partner">＋{combo.partner}</span>
               {combo.vs !== null && (
                 <Change
@@ -232,7 +235,7 @@ export function Badge({
           {direction && <DirectionLines direction={direction} />}
           {items && items.length > 0 && !direction?.core.length && (
             <span className="stat items">
-              <span className="stat-label">{localizedItemsLabel(navigator.language)}</span>{" "}
+              <span className="stat-label">{localizedItemsLabel(locale)}</span>{" "}
               <span className="items-names">{items.join("・")}</span>
             </span>
           )}
@@ -275,7 +278,7 @@ function CoreItems({ direction }: { direction: BadgeDirection }) {
 
 /** The direction block of a badge: name and mark, the shares that make the case, the core, the partners. */
 function DirectionLines({ direction }: { direction: BadgeDirection }) {
-  const locale = navigator.language;
+  const locale = useUiLocale();
   const labels = localizedDirectionLabels(locale);
   const usual = direction.usual === null ? null : formatRate(direction.usual, locale);
   return (

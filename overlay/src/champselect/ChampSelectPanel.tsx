@@ -28,6 +28,8 @@ import { useOverlayData, usePolledCommand } from "../overlay/hooks";
 import { useChampionRates } from "../overlay/useChampionRates";
 import { withheldRates } from "../model/reroll";
 import { useItemIcons } from "../overlay/useItemIcons";
+import { UiLocaleScope, uiLocaleOf, useUiLocale } from "../overlay/uiLocale";
+import type { CardReading } from "../overlay/types";
 import { useChampionIcons } from "./useChampionIcons";
 import { useChampionStrength } from "./useChampionStrength";
 import { teamComposition, type TeamComposition } from "../model/teamRoles";
@@ -63,7 +65,11 @@ export default function ChampSelectPanel() {
   const roles = strength.status === "ready" ? strength.roles : null;
   const icons = useChampionIcons(view ? [...view.team, ...view.bench] : []);
 
-  const locale = badgeLocale(navigator.language);
+  // Names, labels and numbers follow the client's language once it is known (overlay/uiLocale.tsx).
+  const cardReading = usePolledCommand<CardReading>("get_card_reading", 10_000);
+  const gameLanguage = cardReading?.game_language ?? null;
+  const uiLocale = uiLocaleOf(gameLanguage, navigator.language);
+  const locale = badgeLocale(uiLocale);
   const championById = useMemo(
     () => new Map((data?.champions ?? []).map((champion) => [Number(champion.id), champion])),
     [data],
@@ -77,15 +83,15 @@ export default function ChampSelectPanel() {
   const ownSlug = view?.own != null ? (resolveId?.(view.own) ?? catalog?.byId.get(view.own)?.slug ?? null) : null;
   const rates = useChampionRates(ownSlug);
   const build = useMemo(
-    () => (rates.status === "ready" ? buildCard(rates.rates.builds, navigator.language, null, null) : null),
-    [rates],
+    () => (rates.status === "ready" ? buildCard(rates.rates.builds, uiLocale, null, null) : null),
+    [rates, uiLocale],
   );
   const augmentBySlug = useMemo(() => new Map((data?.augments ?? []).map((augment) => [augment.slug, augment])), [data]);
   const builds = rates.status === "ready" ? rates.rates.builds : null;
   const styles: StyleBuildLine[] = useMemo(() => {
     if (rates.status !== "ready") return [];
     const { augments, live } = withheldRates(rates.rates, data?.withheld?.augmentStats === true);
-    const language = nameLocale(navigator.language);
+    const language = nameLocale(uiLocale);
     const itemName = (id: string) => {
       const names = builds?.items[id]?.names;
       return names?.[language] ?? names?.en ?? id;
@@ -107,23 +113,25 @@ export default function ChampSelectPanel() {
 
   if (!view) return <div className="cs-stage" />;
   return (
-    <PanelView
-      rows={panelRows(view, catalog)}
-      benchOrder={view.bench}
-      team={teamRows(view, catalog)}
-      teamSum={teamStrength(view, catalog)}
-      composition={teamComposition(view.team, roles)}
-      mates={teammateRows(parseTeammateRecords(rawMates), roles)}
-      own={view.own}
-      build={build}
-      shopSets={view.shopSets}
-      styles={styles}
-      icons={icons}
-      itemIcons={itemIcons}
-      nameOf={nameOf}
-      locale={navigator.language}
-      failure={strength.status === "failed" ? failureCode(strength.error) : null}
-    />
+    <UiLocaleScope gameLanguage={gameLanguage}>
+      <PanelView
+        rows={panelRows(view, catalog)}
+        benchOrder={view.bench}
+        team={teamRows(view, catalog)}
+        teamSum={teamStrength(view, catalog)}
+        composition={teamComposition(view.team, roles)}
+        mates={teammateRows(parseTeammateRecords(rawMates), roles)}
+        own={view.own}
+        build={build}
+        shopSets={view.shopSets}
+        styles={styles}
+        icons={icons}
+        itemIcons={itemIcons}
+        nameOf={nameOf}
+        locale={uiLocale}
+        failure={strength.status === "failed" ? failureCode(strength.error) : null}
+      />
+    </UiLocaleScope>
   );
 }
 
@@ -285,14 +293,15 @@ function Portrait({ row, name, icon, className = "" }: PortraitProps & { classNa
 
 function OwnChampion(props: PortraitProps) {
   const { strength } = props.row;
+  const locale = useUiLocale();
   return (
     <div className="cs-hero">
       <Portrait {...props} className="big" />
       <div className="cs-hero-text">
         <span className="cs-name">{props.name}</span>
         <span className="cs-hero-rates">
-          {strength?.wr != null && <span className="cs-wr">{formatRate(strength.wr, navigator.language)}</span>}
-          {strength?.pr != null && <span className="cs-pr">PR {formatRate(strength.pr, navigator.language)}</span>}
+          {strength?.wr != null && <span className="cs-wr">{formatRate(strength.wr, locale)}</span>}
+          {strength?.pr != null && <span className="cs-pr">PR {formatRate(strength.pr, locale)}</span>}
         </span>
       </div>
     </div>

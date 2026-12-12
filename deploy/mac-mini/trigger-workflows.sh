@@ -25,6 +25,11 @@ stamp() { date -u +%Y-%m-%dT%H:%M:%SZ; }
 
 command -v gh >/dev/null || { echo "$(stamp) gh not found"; exit 1; }
 
+STALE_QUEUED_HOURS=3
+# macOS date takes -v; GNU date (Linux test runs) takes -d.
+queued_cutoff=$(date -u -v-"${STALE_QUEUED_HOURS}"H +%Y-%m-%dT%H:%M:%SZ 2>/dev/null \
+  || date -u -d "$STALE_QUEUED_HOURS hours ago" +%Y-%m-%dT%H:%M:%SZ)
+
 for entry in "${WORKFLOWS[@]}"; do
   workflow=${entry%%:*}
   min_gap=${entry##*:}
@@ -38,12 +43,19 @@ for entry in "${WORKFLOWS[@]}"; do
     fi
   fi
   # One at a time: when the runners are slow, a second dispatch would only queue behind the first.
+  # A run queued for over STALE_QUEUED_HOURS is a lost one, not a slow one: on 2026-12-07 19:26Z a
+  # Feedback to Issues dispatch stayed "queued" for 5 days and every pass skipped behind it.
   busy=0
-  for status in queued in_progress; do
-    n=$(gh run list -R "$REPO" --workflow "$workflow" --status "$status" --json databaseId --jq length 2>/dev/null || echo error)
+  queued_all=$(gh run list -R "$REPO" --workflow "$workflow" --status queued --json databaseId --jq length 2>/dev/null || echo error)
+  queued_recent=$(gh run list -R "$REPO" --workflow "$workflow" --status queued --created ">=$queued_cutoff" --json databaseId --jq length 2>/dev/null || echo error)
+  running=$(gh run list -R "$REPO" --workflow "$workflow" --status in_progress --json databaseId --jq length 2>/dev/null || echo error)
+  for n in "$queued_all" "$queued_recent" "$running"; do
     [ "$n" = error ] && { echo "$(stamp) $workflow: could not read runs (gh login?)"; exit 1; }
-    busy=$(( busy + n ))
   done
+  if [ "$queued_all" -gt "$queued_recent" ]; then
+    echo "$(stamp) $workflow: ignoring $(( queued_all - queued_recent )) run(s) queued for over $STALE_QUEUED_HOURS h"
+  fi
+  busy=$(( queued_recent + running ))
   if [ "$busy" -gt 0 ]; then
     echo "$(stamp) $workflow: a run is already queued or running; skipping"
     continue

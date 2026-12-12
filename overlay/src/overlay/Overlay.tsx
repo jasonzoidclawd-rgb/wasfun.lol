@@ -71,6 +71,9 @@ import { useItemSetSwitch } from "./useItemSetSwitch";
 import { useTakenAugments } from "./useTakenAugments";
 import { nameLocale, shopChampionAfter } from "../model/itemSet";
 import { usePickNumber } from "./usePickNumber";
+import { UiLocaleScope, uiLocaleOf, useLanguageSettled } from "./uiLocale";
+import { pickLanguage } from "../setup/strings";
+import { TRAY_WORDS } from "./trayWords";
 import "./overlay.css";
 
 /**
@@ -106,6 +109,15 @@ export default function Overlay() {
   const ocrChecked = useCommandOnce<boolean>("check_ocr");
   // The player can change the client's language, or install a pack, any time.
   const cardReading = usePolledCommand<CardReading>("get_card_reading", 10_000);
+  // Every word and number the overlay writes follows the client's language once it is known, else the
+  // system's when it is one of the 13, else English (uiLocale.tsx, setup/strings pickLanguage).
+  const uiLocale = uiLocaleOf(cardReading?.game_language, navigator.language);
+  const uiLanguage = pickLanguage(cardReading?.game_language ?? null, navigator.language);
+  // Item set titles stay in the client, so they wait for its language (or 15 s without an answer).
+  const languageSettled = useLanguageSettled(cardReading !== null);
+  useEffect(() => {
+    invoke("set_tray_labels", { labels: TRAY_WORDS[uiLanguage].menu }).catch(() => {});
+  }, [uiLanguage]);
   const platform = useMemo(() => platformOf(navigator.userAgent), []);
   // macOS only: Screen Recording, without which no card can be read.
   const captureAllowed = usePolledCommand<boolean>("get_capture_access", 5000, platform === "macos");
@@ -141,14 +153,14 @@ export default function Overlay() {
   }, [ratesState, data]);
   // An augment's name in the player's language, for the title of its set.
   const augmentSetName = useMemo(() => {
-    const locale = badgeLocale(navigator.language);
+    const locale = badgeLocale(uiLocale);
     const rows = new Map((data?.augments ?? []).map((augment) => [augment.slug, augment]));
     return (slug: string) => {
       const row = rows.get(slug);
       const name = row ? displayName(row, locale) : (fetched?.live.find((a) => a.slug === slug)?.names[0] ?? "");
       return { slug, name };
     };
-  }, [fetched, data]);
+  }, [fetched, data, uiLocale]);
   // The champion's key augments with a build of their own go into the shop
   // too, one set each, named in the player's language.
   const augmentSets = useMemo(() => {
@@ -171,8 +183,9 @@ export default function Overlay() {
   const itemSets = useItemSetImport(
     shopTarget.active,
     shopTarget.championId,
-    fetched?.builds ?? null,
+    languageSettled ? (fetched?.builds ?? null) : null,
     augmentSets,
+    uiLocale,
   );
   // The champion whose whole build the shop has (its item sets went in). In
   // game the shop's item set is then the build, and the overlay draws no card
@@ -229,9 +242,10 @@ export default function Overlay() {
   const itemSetSwitch = useItemSetSwitch(
     mayhemLive && buildInShop,
     championIdInGame,
-    fetched?.builds ?? null,
+    languageSettled ? (fetched?.builds ?? null) : null,
     augmentSets,
     taken,
+    uiLocale,
   );
   const ocrReady = ocrChecked === null ? null : ocrChecked && !scan.ocrBlocked;
   // Owner test (settings.rs owner_preview): every card read this game, for
@@ -258,7 +272,7 @@ export default function Overlay() {
     if (data) invoke("set_collector_catalog", { ...collectorCatalog(data) }).catch(() => {});
   }, [data]);
 
-  const updateProgress = useSelfUpdate(isPlaying(detection) || windowState?.found === true);
+  const updateProgress = useSelfUpdate(isPlaying(detection) || windowState?.found === true, uiLanguage);
   const update: UpdateState =
     updateProgress.step === "downloading" || updateProgress.step === "installing" ? "installing" : "idle";
 
@@ -289,7 +303,7 @@ export default function Overlay() {
     guided.current.add(problems);
     invoke("open_setup_guide").catch(() => {});
   }, [problems, inGame]);
-  const trayText = statusLine(status);
+  const trayText = statusLine(status, uiLanguage);
   useEffect(() => {
     invoke("set_tray_status", { text: trayText }).catch(() => {});
   }, [trayText]);
@@ -297,8 +311,8 @@ export default function Overlay() {
   // The build card: the champion's build with the player's inventory laid
   // over it, up while the shop is in use and never over the augment screen.
   const card = useMemo(
-    () => buildCard(fetched?.builds ?? null, navigator.language, live?.items ?? null, live?.gold ?? null),
-    [fetched, live],
+    () => buildCard(fetched?.builds ?? null, uiLocale, live?.items ?? null, live?.gold ?? null),
+    [fetched, live, uiLocale],
   );
   const cardVisible = useBuildCardVisible(mayhemLive ? live : null);
   // The player's tray choice: at the shop (default), kept on screen, or hidden.
@@ -320,11 +334,11 @@ export default function Overlay() {
       ...(live.size ? Object.keys(builds.routes?.augments ?? builds.augments).filter((slug) => !live.has(slug)) : []),
     ]);
     for (const offered of scan.cards) {
-      const found = cardDirection(builds, offered.augment.slug, held, navigator.language, pickRates, exclude);
+      const found = cardDirection(builds, offered.augment.slug, held, uiLocale, pickRates, exclude);
       if (found) out.set(offered.augment.slug, found);
     }
     return out;
-  }, [fetched, takenSlugs, scan.cards, held]);
+  }, [fetched, takenSlugs, scan.cards, held, uiLocale]);
   const directionItemIds = useMemo(() => [...directions.values()].flatMap((found) => found.core), [directions]);
   const itemIcons = useItemIcons(card ? [...cardItemIds(card), ...directionItemIds] : directionItemIds);
 
@@ -426,7 +440,7 @@ export default function Overlay() {
   // (its kit tags), among the items this champion's players build.
   const itemsFor = (slug: string): string[] => {
     const tags = data?.augments.find((augment) => augment.slug === slug)?.kit_tags ?? [];
-    return augmentItemNames(fetched?.builds ?? null, tags, navigator.language);
+    return augmentItemNames(fetched?.builds ?? null, tags, uiLocale);
   };
 
   // A card's direction as its badge draws it: items and partners named in the player's language.
@@ -434,7 +448,7 @@ export default function Overlay() {
     const found = directions.get(slug);
     const builds = fetched?.builds;
     if (!found || !builds) return null;
-    const code = nameLocale(navigator.language);
+    const code = nameLocale(uiLocale);
     const core = found.core.flatMap((id) => {
       const name = builds.items[id]?.names[code] ?? builds.items[id]?.names.en;
       return name ? [{ id, name, icon: itemIcons.get(id) ?? null }] : [];
@@ -504,6 +518,7 @@ export default function Overlay() {
   });
   // What decides each badge's height: a change starts fitting the row over (BadgeRow.tsx).
   const fitKey = JSON.stringify([
+    uiLocale,
     badges.map(
       (badge) =>
         badge && [
@@ -523,64 +538,66 @@ export default function Overlay() {
   ]);
 
   return (
-    <div className="overlay-root">
-      <LockOnFrame state={windowState} />
+    <UiLocaleScope gameLanguage={cardReading?.game_language ?? null}>
+      <div className="overlay-root">
+        <LockOnFrame state={windowState} />
 
-      {inFront && (
-        <BadgeRow row={row} fitKey={fitKey}>
-          {ratesState.status === "failed" && scan.cards.length > 0 && <RatesNote error={ratesState.error} />}
-          {badges.map((badge) => badge && <Badge key={badge.slug} {...badge.props} />)}
-          {graded && unknownColumn !== null && (
-            // A card whose name matched no augment: new since the last data refresh.
-            <Badge key="unknown" tier={null} rate={null} reroll={null} pick={null} column={unknownColumn} />
-          )}
-        </BadgeRow>
-      )}
+        {inFront && (
+          <BadgeRow row={row} fitKey={fitKey}>
+            {ratesState.status === "failed" && scan.cards.length > 0 && <RatesNote error={ratesState.error} />}
+            {badges.map((badge) => badge && <Badge key={badge.slug} {...badge.props} />)}
+            {graded && unknownColumn !== null && (
+              // A card whose name matched no augment: new since the last data refresh.
+              <Badge key="unknown" tier={null} rate={null} reroll={null} pick={null} column={unknownColumn} />
+            )}
+          </BadgeRow>
+        )}
 
-      {inFront && mayhemLive && cardShown && !scan.pickOpen && card && (
-        <BuildCardView card={card} icons={itemIcons} locale={navigator.language} className="build-card-ingame" />
-      )}
+        {inFront && mayhemLive && cardShown && !scan.pickOpen && card && (
+          <BuildCardView card={card} icons={itemIcons} locale={uiLocale} className="build-card-ingame" />
+        )}
 
-      {inFront && mayhemLive && ownerPreview && fetched?.offer && (
-        <pre className={showDiagnostics ? "offer-odds offer-odds-low" : "offer-odds"}>
-          {offerPanelLines({
-            offer: fetched.offer,
-            gamePatch: fetched.gamePatch,
-            memory: offerMemory,
-            pickOpen: scan.pickOpen,
-            reroll: weighted,
-            name: augmentName,
-            combos,
-            pickCombos: pickCombo,
-            taken: takenSlugs,
-          }).join("\n")}
-        </pre>
-      )}
+        {inFront && mayhemLive && ownerPreview && fetched?.offer && (
+          <pre className={showDiagnostics ? "offer-odds offer-odds-low" : "offer-odds"}>
+            {offerPanelLines({
+              offer: fetched.offer,
+              gamePatch: fetched.gamePatch,
+              memory: offerMemory,
+              pickOpen: scan.pickOpen,
+              reroll: weighted,
+              name: augmentName,
+              combos,
+              pickCombos: pickCombo,
+              taken: takenSlugs,
+            }).join("\n")}
+          </pre>
+        )}
 
-      {showDiagnostics && (
-        <pre className="diagnostics">
-          {diagnosticLines({
-            ...status,
-            viewport,
-            live,
-            championSlug,
-            pickOpen: scan.pickOpen,
-            pick,
-            grades: data?.tiers ?? null,
-            latency: scan.latency,
-            paintMs,
-            rates: ratesState,
-            itemSets,
-            itemSetSwitch,
-            takenAugments: takenSlugs,
-            cardCount: scan.cardCount,
-            championFromPick: liveSlug === null && championSlug !== null,
-            itemIcons: card ? iconStatus(itemIconCache, cardItemIds(card)) : null,
-            lastFrame: scan.lastFrame,
-            scanning,
-          }).join("\n")}
-        </pre>
-      )}
-    </div>
+        {showDiagnostics && (
+          <pre className="diagnostics">
+            {diagnosticLines({
+              ...status,
+              viewport,
+              live,
+              championSlug,
+              pickOpen: scan.pickOpen,
+              pick,
+              grades: data?.tiers ?? null,
+              latency: scan.latency,
+              paintMs,
+              rates: ratesState,
+              itemSets,
+              itemSetSwitch,
+              takenAugments: takenSlugs,
+              cardCount: scan.cardCount,
+              championFromPick: liveSlug === null && championSlug !== null,
+              itemIcons: card ? iconStatus(itemIconCache, cardItemIds(card)) : null,
+              lastFrame: scan.lastFrame,
+              scanning,
+            }).join("\n")}
+          </pre>
+        )}
+      </div>
+    </UiLocaleScope>
   );
 }

@@ -13,6 +13,7 @@
 
 use crate::settings::SettingsState;
 use tauri::menu::{CheckMenuItem, Menu, MenuItem, PredefinedMenuItem};
+use crate::tray_labels::{TrayLabels, TrayLabelsState};
 use tauri::tray::{TrayIcon, TrayIconBuilder};
 use tauri::{AppHandle, Emitter, Manager, Wry};
 
@@ -72,6 +73,18 @@ struct BuildCardSwitch(MenuItem<Wry>);
 /// The line that picks the hide key, kept to change its text after a click.
 struct HideKeySwitch(MenuItem<Wry>);
 
+/// The fixed menu lines, kept to put them in the client's language (`set_tray_labels`).
+struct TrayItems {
+    setup: MenuItem<Wry>,
+    diagnostics: MenuItem<Wry>,
+    sharing: MenuItem<Wry>,
+    share_card: MenuItem<Wry>,
+    updates: MenuItem<Wry>,
+    feedback: MenuItem<Wry>,
+    quit: MenuItem<Wry>,
+    screen_recording: Option<MenuItem<Wry>>,
+}
+
 /// The pieces of the tray the frontend updates after startup.
 pub struct TrayHandles {
     status: MenuItem<Wry>,
@@ -91,9 +104,11 @@ pub fn clip_status(text: &str) -> String {
 }
 
 pub fn build(app: &AppHandle) -> tauri::Result<()> {
+    // English until the overlay sends the words in the client's language (tray_labels.rs).
+    let labels = TrayLabels::default();
     let status = MenuItem::with_id(app, TRAY_STATUS, IDLE_STATUS, false, None::<&str>)?;
     let separator = PredefinedMenuItem::separator(app)?;
-    let setup = MenuItem::with_id(app, TRAY_SETUP, "Setup guide…", true, None::<&str>)?;
+    let setup = MenuItem::with_id(app, TRAY_SETUP, &labels.setup, true, None::<&str>)?;
     let hide_key = crate::visibility::key_in_force(
         crate::visibility::KEY_CHOICE_ON,
         &app.state::<SettingsState>().get().hide_key,
@@ -101,28 +116,28 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
     let visibility = MenuItem::with_id(
         app,
         TRAY_VISIBILITY,
-        crate::visibility::menu_label(false, hide_key),
+        crate::visibility::menu_label(&labels, false, hide_key),
         true,
         None::<&str>,
     )?;
     let hide_key_switch = MenuItem::with_id(
         app,
         TRAY_HIDE_KEY,
-        crate::visibility::key_menu_label(hide_key),
+        crate::visibility::key_menu_label(&labels, hide_key),
         true,
         None::<&str>,
     )?;
     let diagnostics = MenuItem::with_id(
         app,
         TRAY_DIAGNOSTICS,
-        "Show or hide diagnostics",
+        &labels.diagnostics,
         true,
         None::<&str>,
     )?;
     let item_sets = CheckMenuItem::with_id(
         app,
         TRAY_ITEM_SETS,
-        "Add builds to the in-game shop",
+        &labels.item_sets,
         true,
         app.state::<SettingsState>().get().import_item_sets,
         None::<&str>,
@@ -130,7 +145,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
     let teammates = CheckMenuItem::with_id(
         app,
         TRAY_TEAMMATES,
-        "Show teammates' recent games",
+        &labels.teammates,
         true,
         app.state::<SettingsState>().get().teammate_scores,
         None::<&str>,
@@ -138,16 +153,16 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
     let build_card = MenuItem::with_id(
         app,
         TRAY_BUILD_CARD,
-        app.state::<SettingsState>().get().build_card.menu_label(),
+        app.state::<SettingsState>().get().build_card.menu_label(&labels),
         true,
         None::<&str>,
     )?;
-    let sharing = MenuItem::with_id(app, TRAY_SHARING, "Game sharing…", true, None::<&str>)?;
-    let share_card = MenuItem::with_id(app, TRAY_SHARE_CARD, "Share last game…", true, None::<&str>)?;
+    let sharing = MenuItem::with_id(app, TRAY_SHARING, &labels.sharing, true, None::<&str>)?;
+    let share_card = MenuItem::with_id(app, TRAY_SHARE_CARD, &labels.share_card, true, None::<&str>)?;
     let updates = MenuItem::with_id(
         app,
         TRAY_CHECK_UPDATES,
-        "Check for updates",
+        &labels.check_updates,
         true,
         None::<&str>,
     )?;
@@ -158,8 +173,8 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
         false,
         None::<&str>,
     )?;
-    let feedback = MenuItem::with_id(app, TRAY_FEEDBACK, "Report a problem or idea…", true, None::<&str>)?;
-    let quit = MenuItem::with_id(app, TRAY_QUIT, "Exit", true, None::<&str>)?;
+    let feedback = MenuItem::with_id(app, TRAY_FEEDBACK, &labels.feedback, true, None::<&str>)?;
+    let quit = MenuItem::with_id(app, TRAY_QUIT, &labels.exit, true, None::<&str>)?;
     let menu = Menu::with_items(
         app,
         &[
@@ -187,16 +202,13 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
         menu.insert(&hide_key_switch, 4)?;
     }
     #[cfg(target_os = "macos")]
-    menu.insert(
-        &MenuItem::with_id(
-            app,
-            TRAY_SCREEN_RECORDING,
-            "Screen Recording settings…",
-            true,
-            None::<&str>,
-        )?,
-        3,
-    )?;
+    let screen_recording = {
+        let item = MenuItem::with_id(app, TRAY_SCREEN_RECORDING, &labels.screen_recording, true, None::<&str>)?;
+        menu.insert(&item, 3)?;
+        Some(item)
+    };
+    #[cfg(not(target_os = "macos"))]
+    let screen_recording: Option<MenuItem<Wry>> = None;
 
     let mut builder = TrayIconBuilder::with_id("wasfun")
         .menu(&menu)
@@ -212,6 +224,17 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
         update_status,
         icon,
     });
+    app.manage(TrayItems {
+        setup,
+        diagnostics,
+        sharing,
+        share_card,
+        updates,
+        feedback,
+        quit,
+        screen_recording,
+    });
+    app.manage(TrayLabelsState::default());
     app.manage(ItemSetsSwitch(item_sets));
     app.manage(TeammatesSwitch(teammates));
     app.manage(BuildCardSwitch(build_card));
@@ -258,7 +281,7 @@ fn handle_menu_event(app: &AppHandle, id: &str) {
                 let _ = app
                     .state::<HideKeySwitch>()
                     .0
-                    .set_text(crate::visibility::key_menu_label(next));
+                    .set_text(crate::visibility::key_menu_label(&crate::tray_labels::current(app), next));
             }
         }
         TRAY_DIAGNOSTICS => {
@@ -308,7 +331,7 @@ fn handle_menu_event(app: &AppHandle, id: &str) {
                 })
                 .is_ok()
             {
-                let _ = line.0.set_text(next.menu_label());
+                let _ = line.0.set_text(next.menu_label(&crate::tray_labels::current(app)));
                 let _ = app.emit(BUILD_CARD_MODE_EVENT, next.word());
             }
         }
@@ -353,6 +376,46 @@ pub fn set_tray_status(handles: tauri::State<'_, TrayHandles>, text: String) {
     let status = clip_status(&text);
     let _ = handles.status.set_text(&status);
     let _ = handles.icon.set_tooltip(Some(tooltip(&status)));
+}
+
+/// The overlay sends the menu's words in the client's language (trayWords.ts);
+/// every line, the ones that name a key or a mode included, is rewritten in them.
+#[tauri::command]
+pub fn set_tray_labels(app: AppHandle, labels: TrayLabels) {
+    if !crate::tray_labels::replace(&app, &labels) {
+        return;
+    }
+    if let Some(items) = app.try_state::<TrayItems>() {
+        let _ = items.setup.set_text(&labels.setup);
+        let _ = items.diagnostics.set_text(&labels.diagnostics);
+        let _ = items.sharing.set_text(&labels.sharing);
+        let _ = items.share_card.set_text(&labels.share_card);
+        let _ = items.updates.set_text(&labels.check_updates);
+        let _ = items.feedback.set_text(&labels.feedback);
+        let _ = items.quit.set_text(&labels.exit);
+        if let Some(item) = &items.screen_recording {
+            let _ = item.set_text(&labels.screen_recording);
+        }
+    }
+    if let Some(switch) = app.try_state::<ItemSetsSwitch>() {
+        let _ = switch.0.set_text(&labels.item_sets);
+    }
+    if let Some(switch) = app.try_state::<TeammatesSwitch>() {
+        let _ = switch.0.set_text(&labels.teammates);
+    }
+    let settings = app.state::<SettingsState>().get();
+    if let Some(line) = app.try_state::<BuildCardSwitch>() {
+        let _ = line.0.set_text(settings.build_card.menu_label(&labels));
+    }
+    let key = crate::visibility::current_key(&app);
+    if let Some(line) = app.try_state::<HideKeySwitch>() {
+        let _ = line.0.set_text(crate::visibility::key_menu_label(&labels, key));
+    }
+    if let Some(item) = app.try_state::<crate::visibility::ToggleItem>() {
+        let _ = item
+            .0
+            .set_text(crate::visibility::menu_label(&labels, crate::visibility::is_hidden(&app), key));
+    }
 }
 
 /// The frontend reports which version runs and what the last update check found.

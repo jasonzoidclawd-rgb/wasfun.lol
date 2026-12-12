@@ -7,6 +7,7 @@ import { relaunch } from "@tauri-apps/plugin-process";
 import { useLatest } from "./hooks";
 import { CHECK_FOR_UPDATES_EVENT } from "./types";
 import { downloadPercent, failureReason, updateLine, type UpdateProgress } from "./updateStatus";
+import type { GuideLanguage } from "../setup/strings";
 
 const FIRST_CHECK_MS = 15_000;
 const CHECK_EVERY_MS = 6 * 60 * 60 * 1000;
@@ -21,7 +22,7 @@ const RETRY_WHEN_BUSY_MS = 30_000;
  * and a check asked from the tray installs that release over it
  * (release_install.rs), again only once no game is running.
  */
-export function useSelfUpdate(gameRunning: boolean): UpdateProgress {
+export function useSelfUpdate(gameRunning: boolean, language: GuideLanguage = "en"): UpdateProgress {
   const [progress, setProgress] = useState<UpdateProgress>({ step: "idle" });
   const [version, setVersion] = useState<string | null>(null);
   const gameRunningRef = useLatest(gameRunning);
@@ -30,7 +31,7 @@ export function useSelfUpdate(gameRunning: boolean): UpdateProgress {
     getVersion().then(setVersion, () => {});
   }, []);
 
-  const line = updateLine(version, progress);
+  const line = updateLine(version, progress, language);
   useEffect(() => {
     invoke("set_update_status", { text: line }).catch(() => {});
   }, [line]);
