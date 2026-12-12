@@ -8,8 +8,10 @@
 //   rounds a card can appear in, minus dead cards: every card already shown
 //   this game (taken, skipped or rerolled away) never comes back.
 // - Three cards are drawn without replacement, each in proportion to its
-//   fitted weight; a reroll draws one card from the same deck less the cards
-//   on screen.
+//   fitted weight; a reroll draws one card less the cards on screen, usually
+//   of the screen's rarity but sometimes another (`rerollRarity`, counted on
+//   overlay screens: a Golden or Hacked Reroll goes one tier up, and
+//   downgrades are seen too, cause unknown).
 //
 // Inputs arrive as `offer` in /api/overlay/champion-rates
 // (src/lib/offer-odds/overlay.ts). Every number here is a model output
@@ -32,6 +34,8 @@ export interface OfferInputs {
   /** The patch the weights were fitted on. */
   patch: string;
   rarityChain: { first: RarityCounts; next: Record<string, Partial<Record<OfferRarity, RarityCounts>>> };
+  /** What rarity a reroll on a screen of each rarity brought, counted; absent on models before 2026-12-12. */
+  rerollRarity?: Partial<Record<OfferRarity, RarityCounts>>;
   cards: Record<string, OfferCard>;
 }
 
@@ -84,7 +88,63 @@ export function parseOffer(value: unknown): OfferInputs | null {
     }
   }
   if (!Object.keys(cards).length) return null;
-  return { patch: record.patch, rarityChain: { first, next }, cards };
+  const rerollRarity: Partial<Record<OfferRarity, RarityCounts>> = {};
+  if (typeof record.rerollRarity === "object" && record.rerollRarity !== null) {
+    for (const [rarity, counts] of Object.entries(record.rerollRarity as Record<string, unknown>)) {
+      const parsed = parseCounts(counts);
+      if (isRarity(rarity) && parsed) rerollRarity[rarity] = parsed;
+    }
+  }
+  return {
+    patch: record.patch,
+    rarityChain: { first, next },
+    ...(Object.keys(rerollRarity).length ? { rerollRarity } : {}),
+    cards,
+  };
+}
+
+/**
+ * The chance a reroll on a screen of `rarity` brings each rarity. A model
+ * without the counts (before 2026-12-12) keeps the screen's rarity, as those
+ * models assumed.
+ */
+export function rerollRarityOdds(offer: OfferInputs, rarity: OfferRarity): Record<OfferRarity, number> {
+  const counts = offer.rerollRarity?.[rarity];
+  const total = counts ? OFFER_RARITIES.reduce((sum, r) => sum + (counts[r] ?? 0), 0) : 0;
+  return Object.fromEntries(
+    OFFER_RARITIES.map((r) => [r, total ? (counts?.[r] ?? 0) / total : r === rarity ? 1 : 0]),
+  ) as Record<OfferRarity, number>;
+}
+
+/**
+ * The share of one reroll's weight that lands on cards `hit` keeps, over the
+ * rarities a reroll can bring: each rarity's deck in proportion to its odds.
+ * A rarity whose deck is empty drops out and the others share its odds. Null
+ * when every deck is empty.
+ */
+export function rerollShare(
+  offer: OfferInputs,
+  rarity: OfferRarity,
+  round: number,
+  gone: ReadonlySet<string>,
+  hit: (slug: string) => boolean,
+  keep: (slug: string) => boolean = () => true,
+): { share: number; pool: number } | null {
+  const odds = rerollRarityOdds(offer, rarity);
+  let share = 0;
+  let mass = 0;
+  let pool = 0;
+  for (const r of OFFER_RARITIES) {
+    if (!odds[r]) continue;
+    const deck = offerDeck(offer, r, round, gone).filter((card) => keep(card.slug));
+    const total = deck.reduce((sum, card) => sum + card.weight, 0);
+    if (!total) continue;
+    const hits = deck.filter((card) => hit(card.slug)).reduce((sum, card) => sum + card.weight, 0);
+    share += odds[r] * (hits / total);
+    mass += odds[r];
+    pool += deck.length;
+  }
+  return mass ? { share: share / mass, pool } : null;
 }
 
 /**
@@ -197,8 +257,8 @@ export interface WeightedReroll {
 
 /**
  * `rerollBeatsBest` (reroll.ts) with the fitted weights and the game's dead
- * cards: a reroll draws one card of the best card's rarity, allowed in this
- * round, not on screen and not shown before. Only graded candidates count, as
+ * cards: a reroll draws one card allowed in this round, not on screen and not
+ * shown before, of the rarity a reroll brings (`rerollShare`). Only graded candidates count, as
  * there. Null in the same cases as there, and on an extra screen (round > 4),
  * whose deck rule is unknown.
  */
@@ -221,12 +281,17 @@ export function weightedReroll(
   const rarity = offer.cards[cards[best]]?.rarity;
   if (!rarity) return null;
   const out = new Set([...cards, ...dead]);
-  const candidates = offerDeck(offer, rarity, round, out).filter((card) => tiers[card.slug] !== undefined);
-  const total = candidates.reduce((sum, card) => sum + card.weight, 0);
-  if (!total) return null;
-  const better = candidates.filter((card) => tiers[card.slug] < bestTier).reduce((sum, card) => sum + card.weight, 0);
+  const found = rerollShare(
+    offer,
+    rarity,
+    round,
+    out,
+    (slug) => tiers[slug] < bestTier,
+    (slug) => tiers[slug] !== undefined,
+  );
+  if (!found) return null;
   const deadInDeck = [...dead].filter((slug) => !cards.includes(slug) && offer.cards[slug]?.rarity === rarity).length;
-  return { up: better / total, poolSize: candidates.length, best, dead: deadInDeck };
+  return { up: found.share, poolSize: found.pool, best, dead: deadInDeck };
 }
 
 /** The rarity a screen's cards share, by majority; null when none is known. */

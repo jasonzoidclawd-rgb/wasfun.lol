@@ -14,6 +14,7 @@ import type { OfferModelInputs, Rarity } from "./model";
 export interface OverlayOffer {
   patch: string;
   rarityChain: OfferModelInputs["rarityChain"];
+  rerollRarity?: OfferModelInputs["rerollRarity"];
   cards: Record<string, { rarity: Rarity; weight: number; rounds?: number[] }>;
 }
 
@@ -33,5 +34,10 @@ export function overlayOffer(model: OfferModelFile, champion: string): OverlayOf
       ...(rounds ? { rounds } : {}),
     };
   }
-  return { patch: model.patch, rarityChain: model.rarityChain, cards };
+  return {
+    patch: model.patch,
+    rarityChain: model.rarityChain,
+    ...(model.rerollRarity ? { rerollRarity: model.rerollRarity } : {}),
+    cards,
+  };
 }

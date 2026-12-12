@@ -178,6 +178,38 @@ def log_likelihood(screens, weights) -> float:
     return total
 
 
+def reroll_rarity(rounds: list[dict], rarity: dict[str, str]) -> tuple[dict, dict]:
+    """What rarity a reroll brings, counted on single-rarity first screens.
+
+    A reroll usually draws the screen's rarity, but our screens show it changing about one time
+    in twenty (a Golden or Hacked Reroll goes one tier up; downgrades are seen too, cause
+    unknown). Only a card still of the screen's rarity counts as the one rerolled, so a card a
+    reroll just brought up and is rerolled again does not count as a downgrade. Also counts
+    rounds where one slot changed more than once, which a single reroll per offering cannot do
+    (a split or merged round row), as a data check.
+    """
+    counts: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
+    repeats = rounds_seen = 0
+    for p in rounds:
+        base = screen_rarity(p["init"], rarity)
+        if not base:
+            continue
+        rounds_seen += 1
+        changed: collections.Counter = collections.Counter()
+        for before, after in zip(p["screens"], p["screens"][1:]):
+            if len(before) != 3 or len(after) != 3:
+                continue
+            for slot, (old, new) in enumerate(zip(before, after)):
+                if not old or not new or old == new:
+                    continue
+                changed[slot] += 1
+                if rarity.get(old) == base and rarity.get(new):
+                    counts[base][rarity[new]] += 1
+        repeats += any(n > 1 for n in changed.values())
+    return ({r: dict(c) for r, c in sorted(counts.items())},
+            {"rounds": rounds_seen, "slotChangedTwice": repeats})
+
+
 def build(rows: list[dict], patch: str) -> dict:
     rarity, pools, stages, feed_patch = load_catalog()
     by_game: dict[str, list[dict]] = collections.defaultdict(list)
@@ -226,6 +258,8 @@ def build(rows: list[dict], patch: str) -> dict:
                 in_pool += x in pools[g["ch"]]
                 off_stage += x in pools[g["ch"]] and (i + 1) not in stages[(g["ch"], x)]
 
+    reroll_counts, reroll_check = reroll_rarity([p for g in clean for p in g["rounds"]], rarity)
+
     # weights with tau chosen by two-fold cross-validation over games
     half_a = [g for g in clean if int(g["g"][:2], 16) % 2 == 0]
     half_b = [g for g in clean if int(g["g"][:2], 16) % 2 == 1]
@@ -248,6 +282,7 @@ def build(rows: list[dict], patch: str) -> dict:
         "sample": {"source": "telemetry_round_choices (overlay OCR)", "games": len(games), "cleanGames": len(clean),
                    "cleanRounds": sum(len(g["rounds"]) for g in clean), "fittedScreens": len(all_screens)},
         "rarityChain": {"first": dict(first), "next": {k: {r: dict(c) for r, c in v.items()} for k, v in sorted(nxt.items())}},
+        "rerollRarity": reroll_counts,
         "tau": tau,
         "crossValidation": {"logLikelihoodGainVsUniform": cv},
         "weights": {a: round(w, 4) for a, w in sorted(weights.items())},
@@ -255,6 +290,7 @@ def build(rows: list[dict], patch: str) -> dict:
             "singleRarityScreens": dict(sync),
             "deadCards": {"reappeared": int(back), "expectedIfNotRemoved": round(expected_back, 1)},
             "firstScreenCards": {"total": cards, "inChampionList": in_pool, "outsideAvailableStages": off_stage},
+            "rerolls": reroll_check,
         },
         "unmodelled": list(UNMODELLED),
         "slugs": slugs,
@@ -409,7 +445,9 @@ def main() -> None:
         current = existing.get("patch")
         feed_patch = load_catalog()[3]
         # also rebuilt when ARAMKit catches up, so the decks move to the new patch's champion lists
-        if current == args.patch and (existing.get("poolSource") or {}).get("patch") == feed_patch:
+        # and when the model predates a field the overlay reads (rerollRarity, 2026-12-12)
+        if (current == args.patch and (existing.get("poolSource") or {}).get("patch") == feed_patch
+                and "rerollRarity" in existing):
             print(f"offer model already {args.patch} (pools {feed_patch})")
             return
         previous = existing.get("sample", {}).get("patches", [current])[0] if current == args.patch else current

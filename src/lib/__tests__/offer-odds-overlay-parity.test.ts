@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
-import { chanceInThree, offerDeck, parseOffer, screenRarityOdds } from "../../../overlay/src/model/offerOdds";
+import { chanceInThree, offerDeck, parseOffer, rerollRarityOdds, screenRarityOdds } from "../../../overlay/src/model/offerOdds";
 import { championDeck, loadOfferModel } from "../offer-odds/load";
-import { deck, firstScreenOdds, rarityOdds, RARITIES } from "../offer-odds/model";
+import { deck, firstScreenOdds, rarityOdds, rerollOdds, RARITIES } from "../offer-odds/model";
 import { overlayOffer } from "../offer-odds/overlay";
 
 // The overlay works the odds out itself from the `offer` block the site sends
@@ -11,7 +11,7 @@ describe("offer odds: overlay and site agree", () => {
   const model = loadOfferModel();
 
   for (const champion of ["yasuo", "lux", "garen"]) {
-    test(`${champion}: same deck, three-card chance and rarity odds`, () => {
+    test(`${champion}: same deck, three-card chance, rarity and reroll-rarity odds`, () => {
       const offer = parseOffer(JSON.parse(JSON.stringify(overlayOffer(model, champion))));
       expect(offer).not.toBeNull();
       const cards = championDeck(model, champion);
@@ -25,10 +25,18 @@ describe("offer odds: overlay and site agree", () => {
         }
       }
       expect(screenRarityOdds(offer!, 1, null)).toEqual(rarityOdds(model, 1));
+      for (const rarity of RARITIES) expect(rerollRarityOdds(offer!, rarity)).toEqual(rerollOdds(model, rarity));
       for (const previous of RARITIES) {
         const overlay = screenRarityOdds(offer!, 3, previous);
         if (overlay) expect(overlay).toEqual(rarityOdds(model, 3, previous));
       }
     });
   }
+
+  test("the reroll-rarity counts reach the overlay unchanged", () => {
+    const counted = { ...model, rerollRarity: { silver: { silver: 19, gold: 1 }, gold: { gold: 18, prismatic: 1, silver: 1 } } };
+    const offer = parseOffer(JSON.parse(JSON.stringify(overlayOffer(counted, "garen"))))!;
+    expect(offer.rerollRarity).toEqual(counted.rerollRarity);
+    for (const rarity of RARITIES) expect(rerollRarityOdds(offer, rarity)).toEqual(rerollOdds(counted, rarity));
+  });
 });
