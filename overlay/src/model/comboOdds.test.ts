@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { comboOdds, type ComboOddsInput } from "./comboOdds";
+import { comboOdds, pickCombos, type ComboOddsInput, type PickCombosInput } from "./comboOdds";
 import type { AugmentPair } from "./combos";
 import { nextScreenOdds, type GameOffer, type OfferInputs } from "./offerOdds";
 
@@ -94,5 +94,53 @@ describe("comboOdds", () => {
       reason: "round-unknown",
     });
     expect(comboOdds(base({ game: game({ previous: null }) }))).toEqual({ ok: false, reason: "rarity-unknown" });
+  });
+});
+
+describe("pickCombos", () => {
+  const pick = (overrides: Partial<PickCombosInput>): PickCombosInput => ({
+    offer,
+    round: 1,
+    shown: ["g-a", "g-b", "g-c"],
+    dead: new Set(),
+    taken: [],
+    pairs: [pair("g-a", "p-a"), pair("g-a", "g-b"), pair("s-a", "p-b")],
+    ...overrides,
+  });
+
+  it("round 1 with nothing held: partners later, a partner on this screen is dead, no partner says so", () => {
+    const odds = pickCombos(pick({}));
+    if (!odds.ok) throw new Error(odds.reason);
+    expect(odds.later).toEqual([2, 3, 4]);
+    const [a, b, c] = odds.cards;
+    // g-b is on this screen, so it can never come back as g-a's partner
+    expect(a.partners).toEqual(["p-a"]);
+    expect(a.later!.three).toBeGreaterThan(0);
+    expect(a.later!.six).toBeGreaterThan(a.later!.three);
+    expect(b.partners).toEqual([]);
+    expect(b.later).toBeNull();
+    expect(c).toMatchObject({ completes: [], partners: [], later: null });
+  });
+
+  it("a card that pairs with a held card completes it", () => {
+    const odds = pickCombos(pick({ round: 2, shown: ["p-b", "p-c", "p-d"], taken: ["s-a"], dead: new Set(["s-a"]) }));
+    if (!odds.ok) throw new Error(odds.reason);
+    expect(odds.cards[0].completes).toEqual(["s-a"]);
+  });
+
+  it("the reroll draws one card by weight from this rarity, without the cards seen", () => {
+    // gold deck without g-a..g-c: g-d (1.75), g-e (2), g-f (2.25); only g-f is listed and pairs with held s-a
+    const odds = pickCombos(pick({ pairs: [pair("s-a", "g-f")], taken: ["s-a"] }));
+    if (!odds.ok) throw new Error(odds.reason);
+    expect(odds.reroll!.listed).toBeCloseTo(2.25 / 6, 6);
+    expect(odds.reroll!.completes).toBeCloseTo(2.25 / 6, 6);
+  });
+
+  it("the last round has no later rounds, and an unknown round is a gap", () => {
+    const last = pickCombos(pick({ round: 4 }));
+    if (!last.ok) throw new Error(last.reason);
+    expect(last.later).toEqual([]);
+    expect(last.cards[0].later).toBeNull();
+    expect(pickCombos(pick({ round: null }))).toEqual({ ok: false, reason: "round-unknown" });
   });
 });

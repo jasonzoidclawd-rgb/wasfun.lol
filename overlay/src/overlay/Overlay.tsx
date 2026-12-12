@@ -8,7 +8,7 @@ import { keyAugments } from "../model/keyAugments";
 import { badgeLocale, cardTier, tierLetter } from "../model/presentation";
 import { poolIsCurrent, rerollBeatsBest, withheldRates } from "../model/reroll";
 import { gameOffer, weightedReroll } from "../model/offerOdds";
-import { comboOdds } from "../model/comboOdds";
+import { comboOdds, pickCombos } from "../model/comboOdds";
 import { offerPanelLines } from "./offerPanel";
 import { useOfferMemory } from "./useOfferMemory";
 import { useOwnerPreview } from "./useOwnerPreview";
@@ -392,6 +392,24 @@ export default function Overlay() {
     [ownerOffer, scan.pickOpen, offerMemory, takenSlugs, fetched],
   );
 
+  // The open screen card by card for the owner (model/comboOdds.ts): which
+  // card starts or completes a pair, and what one reroll can bring.
+  const pickShown = scan.pickOpen ? scan.cards.map((card) => card.augment.slug).join(",") : "";
+  const pickCombo = useMemo(
+    () =>
+      ownerOffer && pickShown
+        ? pickCombos({
+            offer: ownerOffer,
+            round: pick?.stats ?? null,
+            shown: pickShown.split(","),
+            dead: offerMemory.dead,
+            taken: takenSlugs,
+            pairs: fetched?.pairs ?? [],
+          })
+        : null,
+    [ownerOffer, pickShown, pick?.stats, offerMemory.dead, takenSlugs, fetched],
+  );
+
   // An augment's name as the game shows it, for the partner a badge names.
   const augmentName = useMemo(() => {
     const language = gameLanguage ?? badgeLocale(navigator.language);
@@ -538,6 +556,8 @@ export default function Overlay() {
               reroll: weighted,
               name: augmentName,
               combos,
+              pickCombos: pickCombo,
+              taken: takenSlugs,
             }).join("\n")}
           </pre>
         )}

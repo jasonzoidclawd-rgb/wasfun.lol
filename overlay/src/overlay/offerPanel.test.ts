@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { NO_OFFER_MEMORY, recordOfferLook, type OfferInputs, type OfferLook } from "../model/offerOdds";
-import { comboLines, offerPanelLines, percent } from "./offerPanel";
+import { comboLines, offerPanelLines, percent, pickComboLines } from "./offerPanel";
 
 const offer: OfferInputs = {
   patch: "26.23",
@@ -110,5 +110,43 @@ describe("comboLines", () => {
 
   it("adds nothing when the odds are a gap", () => {
     expect(comboLines({ ok: false, reason: "rarity-unknown" }, name)).toEqual([]);
+  });
+});
+
+describe("pickComboLines", () => {
+  const name = (slug: string) => slug.toUpperCase();
+  it("says per card what it does for the pair list, then what one reroll brings", () => {
+    const lines = pickComboLines(
+      {
+        ok: true,
+        round: 1,
+        later: [2, 3, 4],
+        cards: [
+          { slug: "a", completes: [], partners: ["b", "c", "d"], later: { three: 0.42, six: 0.61 } },
+          { slug: "e", completes: ["h"], partners: [], later: null },
+          { slug: "f", completes: [], partners: [], later: null },
+        ],
+        reroll: { listed: 0.18, completes: 0.05 },
+      },
+      name,
+      false,
+    );
+    expect(lines).toEqual([
+      "組合（拿哪張、要不要重骰）：",
+      "· A：拿了之後 3 輪內出現搭檔 42%（全重骰 61%）（B、C 等 3 張）",
+      "· E：和已拿的 H 直接成組合",
+      "· F：組合清單上沒有還能補的搭檔",
+      "重骰一張：換到組合清單上的牌 18%",
+    ]);
+  });
+
+  it("adds the completing share once a card is held, and names an unknown round as a gap", () => {
+    const lines = pickComboLines(
+      { ok: true, round: 2, later: [3, 4], cards: [], reroll: { listed: 0.2, completes: 0.07 } },
+      name,
+      true,
+    );
+    expect(lines.at(-1)).toBe("重骰一張：換到組合清單上的牌 20%，能和已拿的直接成組合 7%");
+    expect(pickComboLines({ ok: false, reason: "round-unknown" }, name, false)[0]).toContain("不顯示");
   });
 });
