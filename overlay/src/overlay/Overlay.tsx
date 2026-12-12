@@ -9,7 +9,7 @@ import { badgeLocale, cardTier, tierLetter } from "../model/presentation";
 import { poolIsCurrent, rerollBeatsBest, withheldRates } from "../model/reroll";
 import { gameOffer, weightedReroll } from "../model/offerOdds";
 import { comboOdds, pickCombos } from "../model/comboOdds";
-import { offerPanelLines } from "./offerPanel";
+import { offerPanelLines, pickBadgeOdds } from "./offerPanel";
 import { useOfferMemory } from "./useOfferMemory";
 import { useOwnerPreview } from "./useOwnerPreview";
 import { compareSwap } from "../model/swap";
@@ -431,6 +431,11 @@ export default function Overlay() {
       return row ? displayName(row, language) : (fromSite.get(slug) ?? slug);
     };
   }, [data, fetched, gameLanguage]);
+  // The open screen's combo odds on each card's badge (owner preview, offerPanel.ts pickBadgeOdds).
+  const badgeOdds = useMemo(
+    () => (pickCombo ? pickBadgeOdds(pickCombo, augmentName, takenSlugs.length > 0) : null),
+    [pickCombo, augmentName, takenSlugs],
+  );
   const comboOf = (slug: string): BadgeCombo | null => {
     const found = comboFor(slug, earlier, fetched?.pairs ?? []);
     return found ? { partner: augmentName(found.partner), vs: found.pair.vs } : null;
@@ -509,6 +514,7 @@ export default function Overlay() {
         pick: pick?.stats ?? null,
         swap,
         combo: comboOf(card.augment.slug),
+        odds: badgeOdds?.get(card.augment.slug) ?? null,
         items: itemsFor(card.augment.slug),
         direction: directionFor(card.augment.slug),
         fresh: freshSlugs.has(card.augment.slug),
@@ -527,6 +533,7 @@ export default function Overlay() {
           Boolean(badge.props.rate),
           Boolean(badge.props.reroll),
           badge.props.combo?.partner ?? null,
+          badge.props.odds ?? null,
           badge.props.items?.join() ?? null,
           badge.props.direction
             ? [badge.props.direction.name, badge.props.direction.partners.length, badge.props.direction.core.length]
@@ -568,7 +575,6 @@ export default function Overlay() {
               name: augmentName,
               combos,
               pickCombos: pickCombo,
-              taken: takenSlugs,
             }).join("\n")}
           </pre>
         )}

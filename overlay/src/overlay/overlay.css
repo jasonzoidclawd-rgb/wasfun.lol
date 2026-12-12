@@ -234,7 +234,7 @@ html, body, #root {
   color: #9ca3af;
 }
 /* Rates and the reroll estimate: label on the left, the figure in a right-aligned column of even-width digits. */
-.badge-stats :is(.stat-wr, .pr, .reroll) {
+.badge-stats :is(.stat-wr, .pr, .reroll, .combo-odds, .combo-reroll) {
   display: flex;
   align-items: baseline;
   align-items: last baseline;
@@ -264,7 +264,7 @@ html, body, #root {
 .badge-row[data-narrow] .badge-head .badge-stats {
   padding-right: 4px;
 }
-.badge-row[data-narrow] .badge-stats :is(.stat-wr, .pr, .reroll) {
+.badge-row[data-narrow] .badge-stats :is(.stat-wr, .pr, .reroll, .combo-odds, .combo-reroll) {
   gap: 6px;
 }
 .badge-row[data-narrow] .stat-change {
@@ -300,11 +300,11 @@ html, body, #root {
  * A row too tall for the window above the cards (BadgeRow.tsx): the lines least needed to choose fold away first.
  * A "most built" card's items share its first line (Badge.tsx), so they stay until the whole body goes.
  */
-.badge-row:is([data-fold="1"], [data-fold="2"], [data-fold="3"], [data-fold="4"]) .direction-partners,
+.badge-row:is([data-fold="1"], [data-fold="2"], [data-fold="3"], [data-fold="4"]) :is(.direction-partners, .combo-odds-partners),
 .badge-row:is([data-fold="2"], [data-fold="3"], [data-fold="4"]) .direction-core:not(.most),
 .badge-row:is([data-fold="3"], [data-fold="4"]) .direction-why,
 .badge-row[data-fold="4"] .badge-body:not(.has-reroll),
-.badge-row[data-fold="4"] .badge-body > :not(.reroll) {
+.badge-row[data-fold="4"] .badge-body > :not(.reroll, .combo-odds, .combo-reroll) {
   display: none;
 }
 .badge-stats .pending-note {
@@ -432,6 +432,17 @@ html, body, #root {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 12px;
   font-weight: 600;
+}
+/* The owner's combo odds (offerPanel.ts pickBadgeOdds): the chance, the partners it counts, the reroll share. */
+.badge-stats :is(.combo-odds, .combo-reroll) {
+  font-size: 14px;
+  color: #fde68a;
+}
+.badge-stats .combo-odds-partners {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fcd34d;
 }
 /* The partner a card pairs with, from an earlier screen (model/combos.ts). */
 .badge-stats .combo {

@@ -6,6 +6,7 @@ import { guideStatus } from "@/lib/augments/augment-guides";
 import { wikiContradictionEntries } from "@/lib/augments/wiki-contradictions";
 import {
   buildInteractionContext,
+  interactionRowFailures,
   verifiedInteractionEntries,
   verifiedInteractions,
 } from "@/lib/augments/verified-interactions";
@@ -94,7 +95,7 @@ describe("verified augment interactions", () => {
     }
   });
 
-  test("every interaction carries a non-empty basis that currently holds on live repo data", () => {
+  test("every interaction carries a non-empty basis, and only rows whose basis holds are shown", () => {
     const ctx = buildInteractionContext(augments);
     for (const [slug, rows] of entries) {
       rows.forEach((row, i) => {
@@ -109,41 +110,63 @@ describe("verified augment interactions", () => {
         const patchSize = row.basis.patchNote ? 1 : 0;
         expect(selfSize + partnerSize + patchSize, `${slug}[${i}] basis`).toBeGreaterThan(0);
       });
-      const shown = verifiedInteractions(slug, ctx, "en");
-      expect(shown, `${slug} live rows`).toHaveLength(rows.length);
+      // A row whose basis no longer holds on live data is hidden, never shown wrong. That is a
+      // guide-drift report, not a test failure: asserting every live row holds blocked Update Data
+      // from 2026-12-11 to 12-12 (#667, #668) and left the site a patch behind.
+      const holding = rows.filter((row) => row.text.en && interactionRowFailures(slug, row, ctx).length === 0);
+      const shown = verifiedInteractions(slug, ctx, "en") ?? [];
+      expect(shown, `${slug} shown rows = rows whose basis holds`).toHaveLength(holding.length);
     }
   });
 
   // The wiki's 2026-12-12 One Hit Wonder edit (guide-drift #666) folded basic ability haste in;
   // the old sentence-long basis hid every row, and this test's live check then failed Update Data (#668).
   test("One Hit Wonder rows and key points survive the wiki's 'or basic ability haste' wording", () => {
-    const oldText = augments.find((a) => a.slug === "one-hit-wonder")?.wikiDescription ?? "";
-    const oldHead =
-      "The cooldown of one of your champion's abilities is no longer affected by ability haste. In return, that ability now deals 7.5% increased damage per 10 ability haste you have. The cooldown of the ability can still be reduced by basic ability haste.";
-    const newHead =
-      "The cooldown of one of your champion's abilities is no longer affected by ability haste and basic ability haste. In return, that ability now deals 7.5% increased damage per 10 ability haste or basic ability haste you have.";
-    const wiki = oldText.replace(oldHead, newHead);
-    expect(wiki).toContain("or basic ability haste you have");
+    // Frozen copy of the wiki text after its 2026-12-12 edit, so a later wiki edit (or drift in a
+    // partner's text) cannot fail this test: that is guide-drift's job, never a publish blocker.
+    const wiki =
+      "The cooldown of one of your champion's abilities is no longer affected by ability haste and basic ability haste. In return, that ability now deals 7.5% increased damage per 10 ability haste or basic ability haste you have. Augments that grant ability haste on the ability count. This counts augments that grant haste to the ability either on a exclusive or specific basis — which includes the following augments: Bread and Butter/Cheese/Jam, Dashing, Pursuit of Haste, Pentakill: DOOM/HEAVY/POWER/THRASH, and Spin To Win.";
     const edited = augments.map((a) => (a.slug === "one-hit-wonder" ? { ...a, wikiDescription: wiki } : a));
     const ctx = buildInteractionContext(edited);
+    let checked = 0;
     for (const [slug, rows] of entries) {
-      if (slug !== "one-hit-wonder" && !JSON.stringify(rows).includes("one-hit-wonder")) continue;
-      expect(verifiedInteractions(slug, ctx, "en"), slug).toHaveLength(rows.length);
+      rows.forEach((row, i) => {
+        const partners = Object.keys(row.basis.partners ?? {});
+        const fromOhw = (reason: string) =>
+          slug === "one-hit-wonder"
+            ? !reason.startsWith("patchNote ") && !reason.startsWith("missing ") && !partners.some((p) => reason.startsWith(`${p} `))
+            : reason.startsWith("one-hit-wonder ");
+        if (slug !== "one-hit-wonder" && !partners.includes("one-hit-wonder")) return;
+        checked += 1;
+        expect(interactionRowFailures(slug, row, ctx).filter(fromOhw), `${slug}[${i}]`).toEqual([]);
+      });
     }
+    expect(checked).toBeGreaterThan(0);
     expect(guideStatus("one-hit-wonder", { wiki, riot: null })?.hidden).toEqual([]);
   });
 
   test("hides only the row whose Riot value, wiki sentence or patch note moved", () => {
+    // Relative to whatever live data holds today, so drift elsewhere cannot fail it: removing one
+    // patch-note line hides exactly the rows resting on it and leaves every other row as it was.
     const base = buildInteractionContext(augments);
     const broken = {
       ...base,
       riotLines: new Map(base.riotLines),
     };
     broken.riotLines.set("26.22:ARAM_JeweledGauntlet", []);
-    const shown = verifiedInteractions("jeweled-gauntlet", broken, "en");
-    expect(shown).toHaveLength(2);
-    expect(shown?.some((r) => r.targets.includes("escapade"))).toBe(false);
-    expect(shown?.some((r) => r.targets.includes("jeweled-bracelet"))).toBe(true);
+    const rows = verifiedInteractionEntries()["jeweled-gauntlet"];
+    const onLine = (row: (typeof rows)[number]) =>
+      row.basis.patchNote?.patch === "26.22" && row.basis.patchNote.augmentId === "ARAM_JeweledGauntlet";
+    expect(rows.some(onLine)).toBe(true);
+    expect(rows.some((row) => !onLine(row))).toBe(true);
+    for (const row of rows) {
+      const before = interactionRowFailures("jeweled-gauntlet", row, base);
+      const after = interactionRowFailures("jeweled-gauntlet", row, broken);
+      if (onLine(row)) expect(after.length, row.targets.join(",")).toBeGreaterThan(0);
+      else expect(after, row.targets.join(",")).toEqual(before);
+    }
+    const shown = verifiedInteractions("jeweled-gauntlet", broken, "en") ?? [];
+    expect(shown.some((r) => r.targets.includes("escapade"))).toBe(false);
   });
 
   test("never rests on a wiki sentence Riot's tooltip contradicts or fabricates unsourced combos", () => {

@@ -56,6 +56,13 @@ MAX_FIRST_ROUND_START = 120
 # end-of-game augment lists (bees: 10,926). Both effects need Flash; whether the game offers
 # them only with Flash is not measured (telemetry has no summoner spells).
 UNMODELLED = ("flash-2", "flashbang")
+# Headliner upgrades stored as roster-317x slugs (wasfun_stats_client.EXCLUDED_AUGMENT_PREFIX): not augments a
+# player is offered, so they never block pooling and are never listed as unpooled.
+HEADLINER_PREFIX = "roster-317"
+
+
+def offered_counts(counts: dict) -> dict:
+    return {s: n for s, n in counts.items() if not s.startswith(HEADLINER_PREFIX)}
 TAUS = (2, 5, 10, 20, 40, 80)
 
 
@@ -359,7 +366,7 @@ def rebuild_from_store(patch: str, previous: str | None, run) -> dict:
     counts: dict = {}
     if previous and previous != patch:
         counts = json.loads(run(augment_counts_sql([checked_label(previous), patch])) or "{}")
-        old, new = counts.get(previous, {}), counts.get(patch, {})
+        old, new = offered_counts(counts.get(previous, {})), offered_counts(counts.get(patch, {}))
         vanished = sorted(s for s, n in old.items() if n >= VANISHED_MIN_PICKS and not new.get(s))
         if vanished:
             print(f"not pooling {previous} screens: gone on {patch}: {', '.join(vanished)}")
@@ -372,7 +379,7 @@ def rebuild_from_store(patch: str, previous: str | None, run) -> dict:
     model["sample"]["patches"] = patches
     model = apply_picks(model, picks)
     pooled = set(model["slugs"])
-    new = counts.get(patch) or json.loads(run(augment_counts_sql([patch])) or "{}").get(patch, {})
+    new = offered_counts(counts.get(patch) or json.loads(run(augment_counts_sql([patch])) or "{}").get(patch, {}))
     model["unpooled"] = sorted(s for s, n in new.items()
                                if n >= UNPOOLED_MIN_PICKS and s not in pooled and s not in UNMODELLED)
     return model

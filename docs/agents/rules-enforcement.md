@@ -29,6 +29,7 @@ docs last) and update the row. Checked 2026-11-22 by reading each named file; th
 | `/pick/<champion>` noindexed and out of the sitemap | `pick-champion-noindex.test.ts` |
 | Web and overlay scoring twins change together | `cross-parity.test.ts` (budget 0) |
 | Champion Overview follows the prototype; no ChampionHub | `champion-overview-prototype.test.ts` |
+| Upstream drift under a key point or verified interaction hides that row and is reported (`guide-drift` issue); it never fails the data publish | `recursive-loop.test.ts` and `verified-interactions.test.ts` assert hidden = drifted and run their mechanism checks on frozen or relative inputs. Broken 2026-12-11..12: live-data "zero drift" asserts failed Update Data #483-#487 and kept the site on 26.23 for ~26 h |
 | Guides follow GUIDE_RULES | `guides.test.ts` (banned phrases and data links; sourcing of each number is not checked) |
 | The only League client write is the item-set list; no process access | `lcu.rs` `the_only_client_write_is_the_item_set_list`, `overlay-no-process-access.test.ts` |
 | The TW crawler only reads the League client (no replay download/watch, no other client write; #610 removed) | `scripts/test_lcu_crawler.py` `ClientIsReadOnly`; `scripts/replay_clips.py` / `replay_follow.py` drive the client and the Replay API for shorts: the one owner-kept exception (decision 2026-11-03, kept by Jason 2026-12-07); nothing else may |
