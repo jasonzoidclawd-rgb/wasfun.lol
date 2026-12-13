@@ -9,6 +9,7 @@ from pathlib import Path
 from export_public_catalog import (
     add_public_localized_augment_descriptions,
     build_augment_introductions,
+    build_combo_teaser,
     build_public_augments,
     build_live_augment_slugs,
     build_shipped_augment_ids,
@@ -385,3 +386,54 @@ class ValueSlotTests(unittest.TestCase):
         add_public_localized_augment_descriptions(augment, {"ADAmp": 0.15})
         self.assertEqual(augment["description_zh_TW"], "增加15%物攻。")
         self.assertEqual(augment["description_de"], "Du erhältst 15 % Angriffsschaden.")
+
+
+class ComboTeaserTests(unittest.TestCase):
+    """The champion page shows the first three teaser combos as its synergy picks."""
+
+    COMBOS = [
+        {"champion": "fiora", "augment": "Armored Impact", "augmentSlug": "armored-impact", "tier": "S", "ref": "x"},
+        {"champion": "fiora", "augment": "BEES!!!", "augmentSlug": "bees", "tier": "S", "ref": "x"},
+        {"champion": "fiora", "augment": "Big Shot", "augmentSlug": "big-shot", "tier": "S", "ref": "x"},
+        {"champion": "fiora", "augment": "Mystic Punch", "augmentSlug": "mystic-punch", "tier": "S", "ref": "x"},
+        {"champion": "fiora", "augment": "The Boom and the Bass", "augmentSlug": "the-boom-and-the-bass", "tier": "S", "ref": "x"},
+        {"champion": "fiora", "augment": "Goredrink", "augmentSlug": "goredrink", "tier": "A", "ref": "x"},
+        {"champion": "zoe", "augment": "Big Shot", "augmentSlug": "big-shot", "tier": "S", "ref": "x"},
+    ]
+    IDS = {"bees": "ARAM_Bees", "mystic-punch": "ARAM_MysticPunch", "the-boom-and-the-bass": "ARAM_Boom", "goredrink": "ARAM_Gore"}
+
+    def feed(self, status="champion-specific"):
+        return {
+            "semantics": {"augments[].winRate": {"status": status}},
+            "champions": {"fiora": {"augments": [
+                {"augmentId": "ARAM_Bees", "winRate": 57.62, "games": 18410},
+                {"augmentId": "ARAM_MysticPunch", "winRate": 65.7, "games": 112904},
+                {"augmentId": "ARAM_Boom", "winRate": 63.26, "games": 118336},
+                {"augmentId": "ARAM_Gore", "winRate": 70.0, "games": 5000},
+            ]}},
+        }
+
+    def test_measured_champion_combos_rank_by_the_champions_own_win_rate(self):
+        # Before: all 42 Fiora S combos tie, so the first three alphabetically
+        # (Armored Impact, BEES!!!, Big Shot) became her synergy picks, two of
+        # them with no Fiora games at all.
+        teaser = build_combo_teaser(self.COMBOS, self.feed(), self.IDS)
+        fiora = [c["augment"] for c in teaser if c["champion"] == "fiora"]
+        self.assertEqual(fiora, ["Mystic Punch", "The Boom and the Bass", "BEES!!!"])
+        self.assertTrue(all(set(c) == {"champion", "augment", "tier"} for c in teaser))
+
+    def test_unmeasured_combos_only_fill_slots_measured_ones_leave(self):
+        combos = [c for c in self.COMBOS if c["augment"] not in ("Mystic Punch", "The Boom and the Bass")]
+        teaser = build_combo_teaser(combos, self.feed(), self.IDS)
+        fiora = [c["augment"] for c in teaser if c["champion"] == "fiora"]
+        self.assertEqual(fiora, ["BEES!!!", "Armored Impact", "Big Shot"])
+
+    def test_a_champion_without_own_rows_keeps_the_generator_order(self):
+        teaser = build_combo_teaser(self.COMBOS, self.feed(), self.IDS)
+        self.assertEqual([c["augment"] for c in teaser if c["champion"] == "zoe"], ["Big Shot"])
+
+    def test_global_or_missing_rates_never_order_combos(self):
+        for feed in (self.feed(status="global"), None):
+            teaser = build_combo_teaser(self.COMBOS, feed, self.IDS)
+            fiora = [c["augment"] for c in teaser if c["champion"] == "fiora"]
+            self.assertEqual(fiora, ["Armored Impact", "BEES!!!", "Big Shot"])

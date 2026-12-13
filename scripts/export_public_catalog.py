@@ -319,10 +319,42 @@ PUBLIC_COMBO_TIERS = {"S"}
 MAX_TEASER_PER_CHAMPION = 3
 
 
-def build_combo_teaser(combos: list[dict]) -> list[dict]:
-    """Top S-tier combos per champion, names + tier only (no internal ref)."""
-    teaser: list[dict] = []
-    per_champion: dict[str, int] = {}
+def champion_augment_win_rates(build_feed: dict | None, augment_ids: dict[str, str]) -> dict[str, dict[str, float]]:
+    """{champion: {augment slug: the champion's own win rate}}, only when the
+    provider labels augment win rates champion-specific (never global ones)."""
+    if not isinstance(build_feed, dict):
+        return {}
+    status = ((build_feed.get("semantics") or {}).get("augments[].winRate") or {}).get("status")
+    if status != "champion-specific":
+        return {}
+    slug_by_id = {augment_id: slug for slug, augment_id in augment_ids.items()}
+    out: dict[str, dict[str, float]] = {}
+    for champion, row in (build_feed.get("champions") or {}).items():
+        rates: dict[str, float] = {}
+        for augment in (row or {}).get("augments") or []:
+            slug = slug_by_id.get(str(augment.get("augmentId") or ""))
+            win_rate, games = augment.get("winRate"), augment.get("games")
+            if slug and isinstance(win_rate, (int, float)) and isinstance(games, (int, float)) and games > 0:
+                rates[slug] = float(win_rate)
+        if rates:
+            out[champion] = rates
+    return out
+
+
+def build_combo_teaser(
+    combos: list[dict],
+    build_feed: dict | None = None,
+    augment_ids: dict[str, str] | None = None,
+) -> list[dict]:
+    """Top S-tier combos per champion, names + tier only (no internal ref).
+
+    Every S combo ties on tier, and the generator lists ties alphabetically, so
+    the champion page's three "synergy" picks used to be whichever S combos
+    sorted first by name. When the champion has its own measured augment rows,
+    its measured combos come first, ordered by that win rate.
+    """
+    rates = champion_augment_win_rates(build_feed, augment_ids or {})
+    by_champion: dict[str, list[dict]] = {}
     for combo in combos:
         if combo.get("tier") not in PUBLIC_COMBO_TIERS:
             continue
@@ -330,14 +362,24 @@ def build_combo_teaser(combos: list[dict]) -> list[dict]:
         augment = combo.get("augment")
         if not (champion and augment):
             continue
-        if per_champion.get(champion, 0) >= MAX_TEASER_PER_CHAMPION:
-            continue
-        per_champion[champion] = per_champion.get(champion, 0) + 1
-        teaser.append({
-            "champion": champion,
-            "augment": augment,
-            "tier": combo["tier"],
-        })
+        by_champion.setdefault(champion, []).append(combo)
+
+    teaser: list[dict] = []
+    for champion, rows in by_champion.items():
+        own = rates.get(champion)
+        if own:
+            # Measured combos first by that rate; unmeasured ones keep the
+            # generator order and only fill slots the measured ones leave.
+            rows = sorted(
+                rows,
+                key=lambda row: (row.get("augmentSlug") not in own, -own.get(row.get("augmentSlug"), 0.0)),
+            )
+        for combo in rows[:MAX_TEASER_PER_CHAMPION]:
+            teaser.append({
+                "champion": champion,
+                "augment": combo["augment"],
+                "tier": combo["tier"],
+            })
     return teaser
 
 
@@ -573,7 +615,11 @@ def export_public_catalog(
     # as a conversion hook. The full 575-combo set, C-tier traps, oracle scores,
     # and the curated internal `ref` stay member-only.
     combos = read_json(internal_dir / "combos.json")
-    combos["combos"] = build_combo_teaser(combos.get("combos", []))
+    combos["combos"] = build_combo_teaser(
+        combos.get("combos", []),
+        read_optional_json(internal_dir / "champion-build-feed.json"),
+        {slug: augment_id for augment_id, slug in augment_slugs.items()},
+    )
     write_json(public_dir / "combos.json", combos)
 
     pool_rules = read_json(internal_dir / "pool-rules.json")
