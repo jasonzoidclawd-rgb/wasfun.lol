@@ -74,34 +74,49 @@ a checked-in snapshot only drifts.
   `scripts/own_stats_readiness.py` says per patch whether these games are
   enough to stand in for ARAMKit (champion and augment gates, pair coverage,
   cross-source check against the promoted ARAMKit feeds); internal only.
-- Augment offer odds (owner test, decision 2026-12-09: owner first, paid
-  members once he says it is ready): `scripts/augment_offer_model.py` writes
-  `data/internal/augment-offer-model.json`; `/admin/offer-odds` shows it to the
-  vitals owner. `/api/overlay/champion-rates` adds an `offer` block only while
-  `WASFUN_OFFER_ODDS_OVERLAY=1` in `/etc/wasfun/web.env`, and the overlay shows
-  it only with `"owner_preview": true` in its settings.json (no tray switch).
-  Uploads carry each player's `spellIds` and each screen's `champLevel` once
-  migration `20261210_telemetry_spells_and_screen_level.sql` is applied.
-  Rarity transitions between rounds come from end-of-game pick sequences
-  (`--picks`, query from `--picks-sql`); round 1 stays on OCR first screens.
-  Update Data rebuilds the model from the match store (`--from-db`) when the
-  game patch moves or ARAMKit's champion lists catch up; too few new-patch
-  games is a gap (exit 3, old model kept, the panel hides on the new patch).
-  The same owner panel shows combo outs (`overlay/src/model/comboOdds.ts`):
-  the chance the rounds left still offer the partner of a pair from the
-  champion's pair list. A reroll's rarity follows `rerollRarity` (counted on
-  overlay screens; it changes about one time in twenty). Owner decision
-  2026-12-12 (card 「做完整期望勝率判定」, Riot overlay win-rate policy named on
-  the card): the pick screen also gets a keep-or-reroll verdict in expected
-  win rate (`overlay/src/model/rerollEv.ts`, empirical-Bayes shrunk rates,
-  burn cost of a listed partner), from `offer.values` (every row's rate and
-  games), which the site sends only inside the owner `offer` block.
+- Augment offer odds are an owner test (2026-12-09). The owner requested a
+  keep-or-reroll estimate on 2026-12-12. Paid access still needs approval.
+  Check the [model inputs](#augment-offer-odds) and
+  [desktop display](../handoffs/overlay-current-state.md#owner-preview)
+  before describing what players can see.
 - Website visitors online: the serving process copies Google Analytics realtime
   counts (30 minutes, 5 minutes, per country; aggregates only) into the single
   Supabase row `site_live` once a minute (`src/lib/vitals/site-live.ts`, started
   by `src/instrumentation.ts`) for the owner's install globe. A failed read
   writes nothing, so a stale `updated_at` means stale numbers.
   `WASFUN_SITE_LIVE=0` in `/etc/wasfun/web.env` stops it.
+
+### Augment offer odds
+
+`scripts/augment_offer_model.py` writes `data/internal/augment-offer-model.json`.
+Update Data uses the match store (`--from-db`) when the patch changes or
+ARAMKit's champion lists catch up. Exit 3 means too few games for the new
+patch. The old model stays in place. Check the model patch against the game
+patch before using any estimate. Uploads carry `spellIds` and `champLevel`
+after migration `20261210_telemetry_spells_and_screen_level.sql`.
+
+[PR #692](https://github.com/jasonzoidclawd-rgb/wasfun.lol/pull/692)
+separates two sources of rarity estimates.
+
+- **Initial offers.** `rarityJointScreens` counts clean games with four
+  readable first screens, each showing one rarity before any reroll.
+  `src/lib/offer-odds/load.ts` prefers a valid explicit `rarityJoint`, then
+  a valid table from at least 500 such games. Otherwise it uses the
+  external ARAMKit seed `RARITY_JOINT_V16_23`. Check the input file for
+  provenance before attributing the estimate to our players.
+- **Picks.** End-of-game sequences (`--picks`, query from `--picks-sql`)
+  can supply later transitions in the older `rarityChain`. Rerolls can
+  change the final tier. Our script excludes those picks when fitting
+  the four-round table from overlay observations.
+  See [reroll assumptions](../../GAME_MECHANICS.md#reroll-rarity).
+
+`/admin/offer-odds` is for the vitals owner. With statistics enabled,
+`WASFUN_OFFER_ODDS_OVERLAY=1` and a model for the champion,
+`src/lib/api/champion-rates.ts` can include `offer` and available
+`offer.values` in the overlay response. The local `owner_preview`
+setting controls display. The handler does not check an owner or paid
+entitlement for this block. Review access and [distribution rights](../operations/monetization-launch.zh-TW.md)
+before enabling it or promising exclusivity.
 
 ## Contracts
 
@@ -215,6 +230,22 @@ even when app tests are green.
 legacy `ChampionHub`, fold the Overview into a generic drawer, or special-case
 named champions. Champion IA changes need an owner decision and a matching
 contract-test update.
+
+### Public synergy suggestions
+
+[PR #691](https://github.com/jasonzoidclawd-rgb/wasfun.lol/pull/691)
+changed the order in `public/data/combos.json`. In
+`scripts/export_public_catalog.py`, `build_combo_teaser` starts with
+curated S-tier rows and keeps up to three per champion. When the feed marks
+augment win rates `champion-specific`, rows with a matching ID, a numeric
+rate and positive games come first, ordered by descending rate. Ties and
+unmeasured rows preserve generator order. Without eligible rates the
+original order stands. Global win rates never rank this list.
+
+Each public row contains only the champion, augment name and tier.
+`champion-detail.tsx` resolves the names, removes duplicates and looks up
+display statistics separately. Check `scripts/test_export_public_catalog.py`
+when the suggestions change. The pool below uses a different rule.
 
 ### What counts as a champion's pool
 

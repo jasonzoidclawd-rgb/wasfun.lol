@@ -1,6 +1,6 @@
 # Site behaviour loop: measure, change, re-measure
 
-**Status** — CURRENT STANDING CONTRACT, reviewed 2026-12-13. Verify against
+**Status** — CURRENT STANDING CONTRACT, reviewed 2026-12-14. Verify against
 `src/lib/analytics.ts`, `src/components/analytics/AnalyticsRuntime.tsx` and
 `src/lib/vitals/behavior.ts`.
 
@@ -177,10 +177,11 @@ by invoice creation date. These windows and measures are not interchangeable.
    `ceil(max(0, F − A) / m)` gives the paid member-months needed. If the
    shortfall is positive and `m ≤ 0`, extra sales at that margin cannot close
    it. Missing inputs leave the result unknown.
-3. **Decision.** Choose one change per market. In CN check the house promo
-   destination and sign-in path first. Elsewhere use device and placement
-   reports before adding inventory. Keep a change only if incremental
-   contribution improves without harming search clicks, engagement or
+3. **Decision.** Choose one change per market. In CN follow the actual
+   promo destination. For `/overlay`, check the [released client](../handoffs/overlay-current-state.md#client-discovery)
+   and first use. For `/plans`, check sign-in and checkout. Elsewhere
+   use device and placement reports before adding inventory. Keep a change
+   only if incremental contribution improves without harming search clicks, engagement or
    access. Pause expansion on payment/grant mismatches or unresolved rights.
    Record inconclusive results when samples are too small.
 

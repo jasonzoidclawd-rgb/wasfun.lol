@@ -97,9 +97,13 @@ separate pointer regions. How often each layout occurs remains unknown.
 
 The April account described same-tier rerolls with a Golden Reroll exception
 and no duplicates on the screen. Treat those as dated observations.
-The owner preview uses `rerollRarity` counts from recorded screens and
-allows a change of rarity (`overlay/src/model/offerOdds.ts`). The counts
-alone do not explain which game mechanic caused a change.
+Recorded `rerollRarity` counts can include rarity changes. They cannot
+identify the cause. The owner's keep-or-reroll estimate in
+`overlay/src/model/rerollEv.ts` uses a separate upgrade probability
+(`pUp`). With a four-round table and no upgrade setting supplied by
+`Overlay.tsx`, it defaults to zero. This is a model assumption. The
+older path without a joint table can still use the recorded counts.
+See [the model inputs](docs/agents/data-and-contracts.md#augment-offer-odds).
 
 ---
 

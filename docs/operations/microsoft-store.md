@@ -92,8 +92,9 @@ separately.
    > Legends window, uses Windows OCR on the cards and draws a click-through
    > overlay. It uses the local League client API for champion select,
    > match history and item sets. It can read statistics from locally saved
-   > replays of games already shared. The app updates its own entries in
-   > the client's item-set list.
+   > replays of games already shared. The app can update its own entries
+   > in the client's item-set list. It skips writes when it recognizes
+   > the China client.
 
 9. Explain how to test the build.
 
@@ -112,7 +113,7 @@ separately.
 wasfun.app helps you compare augment choices and find item builds in League of Legends' ARAM Mayhem.
 
 - When data is available, the overlay shows a tier for your champion above recognized augment cards.
-- In champion select, the app can add builds to the shop's Item Sets tab. You can turn this off in the tray menu.
+- On supported clients, the app can add builds to the shop's Item Sets tab during champion select. You can turn this off in the tray menu. Item sets are unavailable on the China client.
 - The overlay lets clicks pass through to the game. Use Borderless or Windowed mode.
 - Available in 13 languages, including English and Traditional Chinese.
 
@@ -122,7 +123,7 @@ wasfun.app isn't endorsed by Riot Games and doesn't reflect the views or opinion
 
 **Product features**
 - Tiers for supported augment cards
-- Optional builds in Item Sets
+- Optional builds in Item Sets on supported clients
 - Click-through overlay
 - 13 languages
 
@@ -137,7 +138,7 @@ wasfun.app isn't endorsed by Riot Games and doesn't reflect the views or opinion
 wasfun.app 協助你在《英雄聯盟》「大混戰」比較增幅裝置並查找出裝。
 
 - 有資料時，在辨識出的增幅裝置卡片上方顯示該英雄的評級。
-- 選角時，可將出裝加入商店的「道具組合」分頁。可從系統匣選單關閉。
+- 選角時，可將出裝加入商店的「道具組合」分頁。可從系統匣選單關閉。中國大陸版遊戲用戶端不支援此功能。
 - 滑鼠點擊可穿過畫面標示。遊戲需設為「無邊框」或「視窗」模式。
 - 支援 13 種語言，包含繁體中文。
 
@@ -147,7 +148,7 @@ wasfun.app isn't endorsed by Riot Games and doesn't reflect the views or opinion
 
 **產品功能**
 - 顯示有資料的增幅裝置評級
-- 可選擇將出裝加入道具組合
+- 支援的用戶端可選擇將出裝加入道具組合
 - 滑鼠點擊可穿過畫面標示
 - 支援 13 種語言
 
@@ -160,3 +161,7 @@ wasfun.app isn't endorsed by Riot Games and doesn't reflect the views or opinion
 Record a Windows installation and launch from the exact MSIX, including
 WebView2 availability, the sharing prompt, item sets and the Store update
 path. The cross-build and package checks alone cannot establish these.
+Match both drafts to the submitted version. For a build that includes
+[WeGame detection](../handoffs/overlay-current-state.md#client-discovery),
+confirm the shop list stays unchanged on a recognized China client. Keep
+client support claims out of the listing until tested on that build.
