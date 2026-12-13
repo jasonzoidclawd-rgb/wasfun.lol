@@ -1,7 +1,7 @@
 # Overlay Current State
 
-**Status** — CURRENT OPERATIONAL HANDOFF, checked against source 2026-12-13
-through [#684](https://github.com/jasonzoidclawd-rgb/wasfun.lol/pull/684).
+**Status** — CURRENT OPERATIONAL HANDOFF, checked against source 2026-12-14
+through [#694](https://github.com/jasonzoidclawd-rgb/wasfun.lol/pull/694).
 This is a source review. For the installed version check the release and its
 `latest.json`. The Tauri identifier stays `com.mayhem-oracle.overlay` for
 compatibility. See [overlay setup](../../overlay/README.md) and
@@ -82,6 +82,23 @@ use the match store. They do not replace the overlay's own offer model.
   sync (`cross-parity.test.ts`). Check [Riot policy and launch conditions](../operations/monetization-launch.zh-TW.md)
   before any commercial rollout.
 
+## Owner preview
+
+The owner's local `owner_preview` setting defaults to off. Check the
+[server settings and model source](../agents/data-and-contracts.md#augment-offer-odds)
+separately. In `overlay/src/overlay/Overlay.tsx`, the estimate requires
+a model matching the game patch. A warning can still appear on a mismatch.
+
+- **On the pick screen**, the badges show the verdict and alternatives
+  when available. A line above them reports the model, cards seen and
+  gaps. Check three- and four-card layouts, unknown rounds and missing
+  rates. The upper-left forecast disappears while the pick is open.
+- **Between picks**, the upper-left forecast can show next-round odds and
+  the chance of finding a partner for a held card. The model tracks seen
+  cards by rarity. `rerollEv.ts` weighs the gain over the best card against
+  losing a possible partner for later rounds. The model sets this cost
+  to zero in round four. These estimates still need in-game validation.
+
 ## Compliance boundary
 
 The wide history lane and teammate display carry policy risk. Preserve the
@@ -94,11 +111,32 @@ before changing access.
 
 Overlay work is compliance-sensitive: no game automation, hidden-information access or client injection without explicit review. Do not expose game-session information the player could not normally know. This does not prohibit the advisor's logic over public patch data, the player's champion kit, visible augment offers, items, and explainable multiple-choice recommendations.
 
-The overlay finds the League client through files only (2026-10-09): Riot's install metadata names the install folder, the client's `lockfile` gives the local API port and token (its logs only when the lockfile exists but cannot be read or parsed), and credentials count only when that port answers, since a crash leaves a stale lockfile. The OCR language is the `locale` in Riot's product settings or the client's `Config/LeagueClientSettings.yaml`, whichever was written last (`overlay/src-tauri/src/lcu.rs`, `ocr.rs`). It never lists processes or reads another process's memory; the former `sysinfo` lookup asked to open every process with memory-read rights, the game included. On Windows it opens no other process: League's window is matched by title, because xcap names a window's app by opening its process (that is used only on macOS, where it reads the window list), and only monitors are captured. `src/lib/__tests__/overlay-no-process-access.test.ts` guards the first-party code, the manifest and Cargo.lock; dependencies' internals are outside it.
+### Client discovery
+
+Check `overlay/src-tauri/src/lcu.rs` and `settings.rs`. The app looks in
+Riot install metadata and common locations. On Windows,
+[#693](https://github.com/jasonzoidclawd-rgb/wasfun.lol/pull/693) also
+checks Tencent install locations in the registry and typical WeGame folders.
+`league_client_dir` in `settings.json` can name a custom installation.
+For OCR, check the newest readable locale in Riot product settings or
+`Config/LeagueClientSettings.yaml`.
+
+Windows matches the game window by title and captures monitors. macOS
+uses the window list. `overlay-no-process-access.test.ts` checks
+first-party code, the manifest and Cargo.lock. It cannot establish what
+every dependency does.
+
+**China client.** When the app recognizes this client,
+`item_sets_lcu.rs` returns `ChinaClient` before writing either an import
+or an in-game reorder. Region, browser language and client detection are
+separate signals. Test detection, OCR, sharing and preservation of the
+shop list on a real WeGame installation with the intended build. The
+source change alone cannot establish support in the published installer.
 
 ### Shop item sets
 
-The owner authorized one client write on 2026-10-24. The overlay replaces
+The owner authorized one client write on 2026-10-24. On supported clients
+other than the [China client](#client-discovery), the overlay replaces
 the item-set list through `PUT /lol-item-sets/v1/item-sets/{summonerId}/sets`.
 See `the_only_client_write_is_the_item_set_list` in `lcu.rs`. Keep runes,
 picks, bans and gameplay untouched. The tray setting “Add builds to the

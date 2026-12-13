@@ -7,8 +7,10 @@ Desktop companion overlay for ARAM Mayhem. Vite frontend + Tauri (Rust) shell.
 A tray icon and one transparent, click-through window. The window sits exactly
 on the League game window. In an ARAM: Mayhem game it watches for the blue
 button the game puts under the cards of every pick (augments, Pentakill ability
-upgrades, stat anvils); while that button is up it reads the three cards and
-shows a champion-specific tier where one is available. The bundled
+upgrades, stat anvils). While that button is up it reads the cards in
+three- or four-card layouts and shows a champion-specific tier where
+one is available. See the [owner preview](../docs/handoffs/overlay-current-state.md#owner-preview)
+for experimental forecasts. The bundled
 `champion-tiers.json` comes from `scripts/sync-data.mjs`. It carries
 tier numbers for the S+ to C badges, with a 400-game floor, when the
 source has champion-specific data and statistics are enabled. The
@@ -19,12 +21,15 @@ before distributing or marketing these features. The
 [web pool rules](../docs/agents/data-and-contracts.md#champion-pages)
 do not determine which cards get desktop badges.
 
-Once the button
-is gone it clears and waits for the next one. On Windows
+The badges clear when the pick closes. On Windows
 League must be in Borderless or Windowed (Exclusive Fullscreen cannot be drawn
-over); on macOS the overlay also sits above Fullscreen. In champion select it
-also adds the available builds for your champion to the game's own shop, as item sets on
-its 道具組合 (Item Sets) tab: one `wasfun.lol: …` set per play style and one per
+over). On macOS the overlay also sits above Fullscreen.
+
+Windows builds with [WeGame detection](../docs/handoffs/overlay-current-state.md#client-discovery)
+skip item-set imports and reordering on a recognized China client. Check the
+installed build before promising support. On other supported clients the
+overlay can add builds in champion select to the shop's 道具組合 (Item Sets)
+tab. The app creates one `wasfun.lol: …` set per play style and one per
 key augment (at most 8, `item_sets.rs`), written through the League client's
 item-set list. In game, when an augment screen closes, the overlay takes the card
 under the pointer as the one picked (the client has no endpoint for it) and

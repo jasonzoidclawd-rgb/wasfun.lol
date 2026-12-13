@@ -1,6 +1,6 @@
 # Site behaviour loop: measure, change, re-measure
 
-**Status** — CURRENT STANDING CONTRACT, reviewed 2026-12-13. Verify against
+**Status** — CURRENT STANDING CONTRACT, reviewed 2026-12-14. Verify against
 `src/lib/analytics.ts`, `src/components/analytics/AnalyticsRuntime.tsx` and
 `src/lib/vitals/behavior.ts`.
 
@@ -87,6 +87,25 @@ three queries per path. These samples cannot explain all lost clicks.
    unchanged group. Check reading depth, onward clicks and contribution.
    Mark the result inconclusive if rank, patch timing or low volume prevents
    a like-for-like comparison. Keep the site-wide metric as context.
+
+### Bing traffic to the China download page
+
+The [December 13, 18:56 UTC reading](https://github.com/jasonzoidclawd-rgb/wasfun.lol/issues/237#issuecomment-7678284705)
+shows 93 Bing clicks from 14,053 impressions for the site and 138 clicks
+from 8,169 impressions for `/zh-CN/overlay`. The two totals cover different
+periods. December 11 is the latest site data date. It cannot date all
+the clicks on that page.
+
+In `scripts/traffic_report.py`, `collect_bing` sums dated site rows in
+the seven days ending on the UTC report date. Missing days can shorten
+coverage. For pages and queries, `top_bing` includes rows dated on or
+after the report date minus 14 days, plus undated rows. The cutoff is
+inclusive. With daily data through today that can mean 15 dates.
+
+Use this page as a reason to check the [Windows download and first launch](../handoffs/overlay-current-state.md#client-discovery).
+For traffic share, obtain page and site totals for the same dates first.
+For activation, measure first use separately. The path identifies a
+language, and a search click cannot establish a download or installation.
 
 ## Search eligibility and ad review
 
@@ -177,10 +196,11 @@ by invoice creation date. These windows and measures are not interchangeable.
    `ceil(max(0, F − A) / m)` gives the paid member-months needed. If the
    shortfall is positive and `m ≤ 0`, extra sales at that margin cannot close
    it. Missing inputs leave the result unknown.
-3. **Decision.** Choose one change per market. In CN check the house promo
-   destination and sign-in path first. Elsewhere use device and placement
-   reports before adding inventory. Keep a change only if incremental
-   contribution improves without harming search clicks, engagement or
+3. **Decision.** Choose one change per market. In CN follow the actual
+   promo destination. For `/overlay`, check the [released client](../handoffs/overlay-current-state.md#client-discovery)
+   and first use. For `/plans`, check sign-in and checkout. Elsewhere
+   use device and placement reports before adding inventory. Keep a change
+   only if incremental contribution improves without harming search clicks, engagement or
    access. Pause expansion on payment/grant mismatches or unresolved rights.
    Record inconclusive results when samples are too small.
 
