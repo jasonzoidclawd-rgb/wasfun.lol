@@ -302,7 +302,7 @@ function simulate(
     };
     const seen = new Map<string, number[]>();
     let previous = game.previous;
-    let history: OfferRarity[] | null = baseHistory ? [...baseHistory] : null;
+    const history: OfferRarity[] | null = baseHistory ? [...baseHistory] : null;
     for (const round of rounds) {
       const odds = screenRarityOdds(offer, round, previous, history);
       if (!odds) return null;
