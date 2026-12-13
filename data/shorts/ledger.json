@@ -3750,5 +3750,189 @@
     "source_ref": "the same replay played from 0 to the end at speed 8 with /liveclientdata/eventdata, read 2026-12-10 (~/Movies/wasfun待審/2026-12-10_索娜/data/replay_events_full.json); this is the same file, so it is Riot's raw data read two ways, not two independent implementations: every ChampionKill whose KillerName is 索娜 or whose Assisters list holds 索娜, counted in EventTime order (74 in all, matching CHAMPIONS_KILLED 13 + ASSISTS 61 in the rofl statsJson).",
     "checked_at": "2026-12-10",
     "patch": "26.23"
+  },
+  {
+    "id": "br2624-kda",
+    "text": "布蘭德 39 殺 10 死 32 助攻，勝利。",
+    "source_kind": "riot_game_data",
+    "source_ref": "League client /lol-match-history/v1/games/470234740 and /game-timelines/470234740, read 2026-12-13 (Riot match data); participant 3 stats kills/deaths/assists, team 100 win",
+    "checked_at": "2026-12-13",
+    "patch": "26.24"
+  },
+  {
+    "id": "br2624-damage",
+    "text": "對英雄傷害 198,362，十人最高（第二名 101,792）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "League client /lol-match-history/v1/games/470234740 and /game-timelines/470234740, read 2026-12-13 (Riot match data); totalDamageDealtToChampions",
+    "checked_at": "2026-12-13",
+    "patch": "26.24"
+  },
+  {
+    "id": "br2624-multis",
+    "text": "三殺 4 次、四殺 1 次。",
+    "source_kind": "riot_game_data",
+    "source_ref": "League client /lol-match-history/v1/games/470234740 and /game-timelines/470234740, read 2026-12-13 (Riot match data); tripleKills 4, quadraKills 1, pentaKills 0",
+    "checked_at": "2026-12-13",
+    "patch": "26.24"
+  },
+  {
+    "id": "br2624-augments",
+    "text": "這場帶了：三連射、雙響炮、術士果汁盒、蜜蜂來襲！！！（順序未知）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "League client /lol-match-history/v1/games/470234740 and /game-timelines/470234740, read 2026-12-13 (Riot match data); playerAugment1-4 = 2054 SpellVolley, 1415 Twinfire, 2132 WarlockJuicebox, 3086 BEES; names public/data/augments.json name_zh_TW",
+    "checked_at": "2026-12-13",
+    "patch": "26.24"
+  },
+  {
+    "id": "br2624-items",
+    "text": "結算身上：黯影之炎、黑焰火炬、蒐集者、死亡之帽、法師之靴、黎安卓的折磨（購買順序未知）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "League client /lol-match-history/v1/games/470234740 and /game-timelines/470234740, read 2026-12-13 (Riot match data); item0-5 4645 2503 6676 3089 3020 6653; item6 220013 has no name in items.json (gap)",
+    "checked_at": "2026-12-13",
+    "patch": "26.24"
+  },
+  {
+    "id": "br2624-kill-timeline",
+    "text": "布蘭德擊殺時間（遊戲秒）：251.6, 271.3, 312.0, 390.7, 509.4, 563.7, 603.4, 604.1, 700.5, 700.5, 706.1, 712.2, 762.0, 814.6, 814.7, 815.3, 912.1, 912.8, 934.8, 952.4, 1015.3, 1021.6, 1030.8, 1078.2, 1125.4, 1221.5, 1223.6, 1223.6, 1275.9, 1358.4, 1371.3, 1374.6, 1399.3, 1429.6, 1429.8, 1490.9, 1529.6, 1551.1, 1606.4（共 39，第 9–12 殺為四殺）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "League client /lol-match-history/v1/games/470234740 and /game-timelines/470234740, read 2026-12-13 (Riot match data); CHAMPION_KILL events with killerId 3",
+    "checked_at": "2026-12-13",
+    "patch": "26.24"
+  },
+  {
+    "id": "tripleshot-fix-2624",
+    "text": "26.24 修正：布蘭德 R 配三連射時，彈到同一個目標不會再失效。",
+    "source_kind": "riot_notes",
+    "source_ref": "Riot patch 26.24 notes, ARAM: Mayhem bug fixes: \"Fixed a bug where Brand's R with Tripleshot would fizzle if bouncing to the same target\" (data/internal/changed-augments.json riotLines.SpellVolley)",
+    "checked_at": "2026-12-13",
+    "patch": "26.24"
+  },
+  {
+    "id": "tripleshot-text",
+    "text": "三連射：你的「{{SpellName}}」會額外鎖定你前方的2名敵軍。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/augments.json SpellVolley description_zh_TW (generated from Riot game data, 26.24); {{SpellName}} is filled live in game, so which Brand spell it named in this game is not in the data (gap)",
+    "checked_at": "2026-12-13",
+    "patch": "26.24"
+  },
+  {
+    "id": "xz2624-kda",
+    "text": "趙信 48 殺 16 死 26 助攻，輸了。",
+    "source_kind": "riot_game_data",
+    "source_ref": "League client /lol-match-history/v1/games/470953215 and /game-timelines/470953215, read 2026-12-13 (Riot match data); participant 10 stats, team 200 Fail",
+    "checked_at": "2026-12-13",
+    "patch": "26.24"
+  },
+  {
+    "id": "xz2624-damage",
+    "text": "對英雄傷害 264,474，十人最高（第二名 176,517）；承受傷害 161,080。",
+    "source_kind": "riot_game_data",
+    "source_ref": "League client /lol-match-history/v1/games/470953215 and /game-timelines/470953215, read 2026-12-13 (Riot match data); totalDamageDealtToChampions, totalDamageTaken",
+    "checked_at": "2026-12-13",
+    "patch": "26.24"
+  },
+  {
+    "id": "xz2624-multis",
+    "text": "五殺 3 次、四殺 3 次、三殺 5 次。",
+    "source_kind": "riot_game_data",
+    "source_ref": "League client /lol-match-history/v1/games/470953215 and /game-timelines/470953215, read 2026-12-13 (Riot match data); pentaKills 3, quadraKills 3, tripleKills 5",
+    "checked_at": "2026-12-13",
+    "patch": "26.24"
+  },
+  {
+    "id": "xz2624-augments",
+    "text": "這場帶了：極度邪惡、三度傷害、蜜蜂來襲！！！、全面擊潰，另有兩個五殺樂團升級（順序未知）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "League client /lol-match-history/v1/games/470953215 and /game-timelines/470953215, read 2026-12-13 (Riot match data); playerAugment1-6 = 3176 (Pentakill upgrade, no ability chosen; blank name), 3170 (Pentakill upgrade HEAVY [Q]), 1390 ARAM_PhenomenalEvil, 3016 ThirdTimesTheHarm, 3086 BEES, 3116 TakeemDownDownDown",
+    "checked_at": "2026-12-13",
+    "patch": "26.24"
+  },
+  {
+    "id": "xz2624-items",
+    "text": "結算身上：暮夜與黎明、殞落王者之劍、無盡飢渴、振奮盔甲、貪婪護脛、狂霸血甲（購買順序未知）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "League client /lol-match-history/v1/games/470953215 and /game-timelines/470953215, read 2026-12-13 (Riot match data); item0-5 2510 3153 2517 3065 3008 2501",
+    "checked_at": "2026-12-13",
+    "patch": "26.24"
+  },
+  {
+    "id": "xz2624-kill-timeline",
+    "text": "趙信擊殺時間（遊戲秒）：95.0, 145.8, 148.8, 199.4, 205.8, 348.5, 400.5, 498.6, 657.8, 663.8, 681.7, 750.0, 755.0, 838.5, 841.6, 932.1, 936.2, 940.4, 943.0, 948.1, 990.7, 996.6, 1141.1, 1150.4, 1208.4, 1209.4, 1216.5, 1219.8, 1222.3, 1345.7, 1349.7, 1352.8, 1357.5, 1358.9, 1478.9, 1487.0, 1490.5, 1503.6, 1539.8, 1546.5, 1561.2, 1569.2, 1612.0, 1614.1, 1656.0, 1662.8, 1668.8, 1759.3（共 48；第 16–20、25–29、30–34 殺為三次五殺）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "League client /lol-match-history/v1/games/470953215 and /game-timelines/470953215, read 2026-12-13 (Riot match data); CHAMPION_KILL events with killerId 10",
+    "checked_at": "2026-12-13",
+    "patch": "26.24"
+  },
+  {
+    "id": "xz2624-pentas",
+    "text": "三次五殺，第一殺到第五殺各花 16.0 秒、13.9 秒、13.2 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "League client /lol-match-history/v1/games/470953215 and /game-timelines/470953215, read 2026-12-13 (Riot match data); CHAMPION_KILL events by participant 10: 932.1-948.1, 1208.4-1222.3, 1345.7-1358.9 s; the seconds and counts are differences computed by our script from those event times (unverified: one implementation)",
+    "checked_at": "2026-12-13",
+    "patch": "26.24"
+  },
+  {
+    "id": "xz2624-back2back",
+    "text": "第 25 到 34 殺是連著兩次五殺，中間只死過一次。",
+    "source_kind": "riot_game_data",
+    "source_ref": "League client /lol-match-history/v1/games/470953215 and /game-timelines/470953215, read 2026-12-13 (Riot match data); kills 25-29 at 1208.4-1222.3 s and 30-34 at 1345.7-1358.9 s; deaths of participant 10 between them: 1254.8 s only; the seconds and counts are differences computed by our script from those event times (unverified: one implementation)",
+    "checked_at": "2026-12-13",
+    "patch": "26.24"
+  },
+  {
+    "id": "xz2624-heal",
+    "text": "趙信治療量 108,084，十人最高（第二名 81,376）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "League client /lol-match-history/v1/games/470953215 and /game-timelines/470953215, read 2026-12-13 (Riot match data); participants[].stats.totalHeal",
+    "checked_at": "2026-12-13",
+    "patch": "26.24"
+  },
+  {
+    "id": "xz-card-3016",
+    "text": "三度傷害：每連續第三次普攻敵方英雄時，造成真實傷害，並永久提升此效果造成的傷害。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.24 game/maps/modespecificdata/kiwi.bin.json AugmentData DescriptionTra -> game/zh_tw/data/menu/en_us/lol.stringtable.json (pick-screen card text), read 2026-12-13; augment 3016",
+    "checked_at": "2026-12-13",
+    "patch": "26.24"
+  },
+  {
+    "id": "xz-card-3116",
+    "text": "全面擊潰：普攻和技能會造成額外魔法傷害，並對敵方英雄附加層數。滿層時，會消耗層數造成已損失生命的魔法傷害，並根據傷害量為你回復生命。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.24 game/maps/modespecificdata/kiwi.bin.json AugmentData DescriptionTra -> game/zh_tw/data/menu/en_us/lol.stringtable.json (pick-screen card text), read 2026-12-13; augment 3116",
+    "checked_at": "2026-12-13",
+    "patch": "26.24"
+  },
+  {
+    "id": "xz2624-sustain",
+    "text": "結算身上 3 件吸血：殞落王者之劍（10% 普攻吸血）、無盡飢渴（5% 全能吸血）、貪婪護脛（參與擊殺疊全能吸血）；振奮盔甲：自身受到的治療與護盾效果增加 25%。",
+    "source_kind": "riot_game_data",
+    "source_ref": "League client /lol-match-history/v1/games/470953215 participant 10 item0-6, read 2026-12-13; item text: CommunityDragon 16.24 plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json (3153, 2517, 3008, 3065)",
+    "checked_at": "2026-12-13",
+    "patch": "26.24"
+  },
+  {
+    "id": "br-card-1415",
+    "text": "雙響炮（卡面，數值未解出）：造成技能傷害時發射飛彈，每一枚造成魔法傷害；增加暴擊率。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.24 game/maps/modespecificdata/kiwi.bin.json AugmentData DescriptionTra -> game/zh_tw/data/menu/en_us/lol.stringtable.json (pick-screen card text), read 2026-12-13; @...@ values are filled in game and were not resolved here; augment 1415 Kiwi_TwinFire_Summary",
+    "checked_at": "2026-12-13",
+    "patch": "26.24"
+  },
+  {
+    "id": "br-card-3086",
+    "text": "蜜蜂來襲！！！（卡面）：每隔一段時間，下一次技能命中敵方英雄時丟出會爆炸的蜂巢，緩速敵軍並造成魔法傷害；蜜蜂會附加命中效果。",
+    "source_kind": "riot_game_data",
+    "source_ref": "CommunityDragon 16.24 game/maps/modespecificdata/kiwi.bin.json AugmentData DescriptionTra -> game/zh_tw/data/menu/en_us/lol.stringtable.json (pick-screen card text), read 2026-12-13; @...@ values are filled in game and were not resolved here; augment 3086",
+    "checked_at": "2026-12-13",
+    "patch": "26.24"
+  },
+  {
+    "id": "br2624-burn",
+    "text": "結算身上 2 件燒傷裝：黑焰火炬（傷害性技能造成額外魔法傷害，持續 3 秒）、黎安卓的折磨（傷害性技能燃燒敵軍，每秒 2% 最大生命魔法傷害，持續 3 秒）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "League client /lol-match-history/v1/games/470234740 participant 3 item0-6, read 2026-12-13; item text: CommunityDragon 16.24 plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json (2503, 6653)",
+    "checked_at": "2026-12-13",
+    "patch": "26.24"
   }
 ]
