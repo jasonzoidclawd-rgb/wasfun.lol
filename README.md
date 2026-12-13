@@ -101,9 +101,9 @@ telemetry, secrets). Enforced by `scripts/export_public_catalog.py` and
 - New multi-tier billing uses Paddle (`WASFUN_BILLING_PROVIDER=paddle`).
   The existing Stripe path defaults to single-tier Member. See
   [checkout conditions](src/lib/billing/config.ts) and [plan flags](src/lib/plans/flags.ts).
-  The storefront can [change a subscription when a pass is selected](docs/plans/2026-12-06-monetization-and-tiered-plans.md#vip-upgrade-blocker).
-  Resolve this before launch. Desktop sign-in and feature enforcement also
-  remain incomplete.
+  Existing Member subscriptions can upgrade to VIP only for the same term
+  after a price preview and confirmation. Repeat the [six sandbox checks](docs/plans/2026-12-06-monetization-and-tiered-plans.md#vip-upgrade-blocker)
+  before launch. Desktop sign-in and feature enforcement remain incomplete.
 - The checked-in production build enables ad slots and Donate defaults on.
   Check [site approval and eligible pages](docs/operations/site-behavior-loop.md#search-eligibility-and-ad-review)
   separately. Display also depends on host settings, consent, market, plan and fill.

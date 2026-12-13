@@ -10,7 +10,7 @@ import { localizedUrl } from "@/lib/site";
 import type { Locale } from "@/i18n/routing";
 import { checkoutEnabled, stripeConfig, type BillingProvider } from "./config";
 import type { BillingDeps } from "./handlers";
-import { createPaddlePortalUrl, fetchPaddleSubscription, paddleConfig, upgradePaddleSubscription } from "./paddle";
+import { createPaddlePortalUrl, fetchPaddleSubscription, paddleConfig, previewPaddleUpgrade, upgradePaddleSubscription } from "./paddle";
 import type { PaddleDeps } from "./paddle-handlers";
 import { MissingUserError, type EntitlementTarget } from "./sync";
 
@@ -198,6 +198,7 @@ export function createPaddleDeps(): PaddleDeps {
       return {
         subscription: (id) => fetchPaddleSubscription(cfg, id),
         portalUrl: (customerId) => createPaddlePortalUrl(cfg, customerId),
+        preview: (id, priceId, interval) => previewPaddleUpgrade(cfg, id, priceId, interval),
         upgrade: (id, priceId) => upgradePaddleSubscription(cfg, id, priceId),
       };
     },
@@ -217,8 +218,9 @@ export function createPaddleDeps(): PaddleDeps {
         async openSubscription(userId: string) {
           const data = check(
             await db.from("billing_subscriptions").select("stripe_subscription_id,price_id").eq("user_id", userId)
-              .in("status", ["trialing", "active", "past_due"]).order("updated_at", { ascending: false }).limit(1),
+              .in("status", ["trialing", "active", "past_due"]).limit(2),
           ) as { stripe_subscription_id: string; price_id: string | null }[] | null;
+          if (data && data.length > 1) throw new Error("Ambiguous subscription for upgrade");
           const row = data?.[0];
           return row ? { id: row.stripe_subscription_id, priceId: row.price_id } : null;
         },

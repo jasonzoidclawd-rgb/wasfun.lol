@@ -59,7 +59,7 @@ describe("the ladder on /plans (owner decision 2026-12-06)", () => {
     for (const f of readdirSync("messages")) {
       const plans = JSON.parse(read(`messages/${f}`)).plans;
       for (const key of ["highRank", "pickRounds", "allCombos"]) expect(plans.features[key], `${f} ${key}`).toBeTruthy();
-      for (const key of ["intervalMonth", "intervalYear", "intervalPass", "buy", "upgrade", "currentPlan", "redeemTitle", "redeemCta", "redeemOnly"]) {
+      for (const key of ["intervalMonth", "intervalYear", "intervalPass", "buy", "upgrade", "reviewUpgrade", "confirmUpgrade", "cancelUpgrade", "termConflict", "upgradeChanged", "currentPlan", "redeemTitle", "redeemCta", "redeemOnly"]) {
         expect(plans[key], `${f} ${key}`).toBeTruthy();
       }
     }
@@ -75,8 +75,8 @@ describe("the ladder on /plans (owner decision 2026-12-06)", () => {
 
   test("the storefront buys through the billing routes and redeems codes inline", () => {
     const src = read("src/components/plans/PlansStorefront.tsx");
-    expect(src).toContain('goToStripe("checkout", { tier');
-    expect(src).toContain("/api/billing/upgrade");
+    expect(src).toContain("startPurchase(");
+    expect(src).toContain("confirmUpgrade(");
     expect(src).toContain("/api/invites/redeem");
     expect(src).toContain("PricePreview");
     expect(read("src/app/[locale]/plans/page.tsx")).toContain("<PlansStorefront");

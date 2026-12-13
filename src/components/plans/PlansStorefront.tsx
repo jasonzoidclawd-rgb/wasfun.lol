@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { goToStripe } from "@/components/membership/go-to-billing";
+import type { UpgradeQuote } from "@/lib/billing/paddle-handlers";
+import { confirmUpgrade, startPurchase, upgradePrice } from "./purchase";
 import { PLAN_FEATURES, type PlanCatalog, type PlanTier } from "@/lib/plans/config";
 import { marketCheckoutProfile } from "@/lib/plans/market-rails";
 import { refreshPlan, useCountry, usePlan, useSignedIn } from "@/lib/plans/usePlan";
@@ -15,18 +16,6 @@ export type StorefrontPaddle = {
   /** Paddle price ids by tier and interval (public: Paddle.js sends them from the browser anyway) */
   prices: Record<PaidTier, Record<PaddleInterval, string | null>>;
 };
-
-/** Member to VIP on the open subscription, prorated by Paddle; null when it went through, else the error code. */
-async function upgrade(): Promise<string | null> {
-  try {
-    const res = await fetch("/api/billing/upgrade", { method: "POST", headers: { "content-type": "application/json" }, credentials: "same-origin", body: "{}" });
-    if (res.ok) return null;
-    const data = (await res.json().catch(() => ({}))) as { error?: string };
-    return data.error ?? "error";
-  } catch {
-    return "network";
-  }
-}
 
 const INTERVALS: PaddleInterval[] = ["month", "year", "pass30d"];
 const configured = (tier: PlanTier, i: PaddleInterval) => (i === "month" ? tier.monthly : i === "year" ? tier.yearly : tier.pass30d);
@@ -52,6 +41,8 @@ export function PlansStorefront({ catalog, checkout, paddle }: { catalog: PlanCa
   const [localized, setLocalized] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState<PaidTier | null>(null);
   const [note, setNote] = useState<{ tier: PaidTier; text: string } | null>(null);
+  const [quote, setQuote] = useState<UpgradeQuote | null>(null);
+  const [submitted, setSubmitted] = useState(false);
   const canBuy = checkout && market.checkoutAvailable && paddle !== null;
 
   useEffect(() => {
@@ -86,27 +77,22 @@ export function PlansStorefront({ catalog, checkout, paddle }: { catalog: PlanCa
     return interval === "month" ? t("perMonth", { price: shown }) : interval === "year" ? t("perYearOnly", { price: shown }) : t("perPass", { price: shown });
   };
 
-  const buy = async (tier: PaidTier) => {
+  const buy = async (tier: PaidTier, confirmed?: UpgradeQuote) => {
+    if (busy || submitted || (confirmed && (tier !== "vip" || confirmed.interval !== interval))) return;
     setBusy(tier);
     setNote(null);
-    let err: string | null;
-    if (tier === "vip" && plan === "member" && interval !== "pass30d") {
-      err = await upgrade();
-      if (err === "no-member-subscription") err = await goToStripe("checkout", { tier, interval, locale });
-      else if (!err) {
-        setNote({ tier, text: t("upgraded") });
-        setTimeout(refreshPlan, 4000);
-      }
-    } else {
-      err = await goToStripe("checkout", { tier, interval, locale });
-      // a Member subscriber asking for a VIP pass: change the subscription instead
-      if (err === "upgrade-available" && !(err = await upgrade())) {
-        setNote({ tier, text: t("upgraded") });
-        setTimeout(refreshPlan, 4000);
-      }
+    const result = confirmed ? await confirmUpgrade(confirmed) : await startPurchase(tier, interval, locale);
+    setQuote("quote" in result ? result.quote : null);
+    if ("upgraded" in result) {
+      setSubmitted(true);
+      setNote({ tier, text: t("upgraded") });
+      setTimeout(refreshPlan, 4000);
+    } else if ("error" in result) {
+      const conflict = result.error === "pass-conflict" || result.error === "interval-mismatch";
+      const changed = confirmed || result.error === "subscription-changed";
+      setNote({ tier, text: conflict ? t("termConflict") : changed ? t("upgradeChanged") : t("failed") });
     }
     setBusy(null);
-    if (err) setNote({ tier, text: t("failed") });
   };
 
   const redeem = <RedeemBox key="redeem" signedIn={signedIn} />;
@@ -123,7 +109,8 @@ export function PlansStorefront({ catalog, checkout, paddle }: { catalog: PlanCa
               type="button"
               role="radio"
               aria-checked={interval === i}
-              onClick={() => setChosen(i)}
+              disabled={busy !== null || submitted}
+              onClick={() => { setQuote(null); setNote(null); setChosen(i); }}
               className={`min-h-11 px-4 text-sm font-semibold ${interval === i ? "bg-[var(--color-neon-primary)] text-[#0b0a10]" : "text-[var(--color-text-secondary)]"}`}
             >
               {i === "month" ? t("intervalMonth") : i === "year" ? t("intervalYear") : t("intervalPass")}
@@ -157,10 +144,29 @@ export function PlansStorefront({ catalog, checkout, paddle }: { catalog: PlanCa
                     <Link href={{ pathname: "/account", query: { next: "/plans" } }} className="bc-btn bc-btn-ghost inline-flex min-h-11 w-full items-center justify-center">
                       {t("signInToBuy")}
                     </Link>
-                  ) : (
+                  ) : tier.id === "vip" && quote && quote.interval === interval && signedIn ? (
+                    <div className="space-y-3">
+                      <p id="vip-quote" role="status" className="text-sm">
+                        {t("reviewUpgrade", {
+                          now: upgradePrice(quote.dueNow, quote.currency, locale),
+                          renewal: t(interval === "month" ? "perMonth" : "perYearOnly", {
+                            price: upgradePrice(quote.recurring, quote.currency, locale),
+                          }),
+                        })}
+                      </p>
+                      <button type="button" disabled={busy !== null} aria-describedby="vip-quote"
+                        onClick={() => buy("vip", quote)} className="bc-btn min-h-11 w-full disabled:opacity-60">
+                        {busy ? t("busy") : t("confirmUpgrade")}
+                      </button>
+                      <button type="button" disabled={busy !== null} onClick={() => setQuote(null)}
+                        className="bc-btn bc-btn-ghost min-h-11 w-full">
+                        {t("cancelUpgrade")}
+                      </button>
+                    </div>
+                  ) : submitted ? null : (
                     <button
                       type="button"
-                      disabled={busy !== null || signedIn !== true}
+                      disabled={busy !== null || signedIn !== true || quote !== null}
                       onClick={() => buy(tier.id as PaidTier)}
                       data-plan-buy={`${tier.id}-${interval}`}
                       className="bc-btn min-h-11 w-full disabled:opacity-60"
