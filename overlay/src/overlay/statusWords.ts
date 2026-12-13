@@ -29,6 +29,8 @@ export interface StatusWords {
   added: (count: number) => string;
   inShop: (count: number) => string;
   buildsOff: string;
+  /** The China client: the overlay does not write item sets there. */
+  chinaClientBuilds: string;
   restoreFailed: string;
   /** `outcome` is the client's answer code, kept as is. */
   notAdded: (outcome: string) => string;
@@ -71,6 +73,7 @@ export const STATUS_WORDS: Record<GuideLanguage, StatusWords> = {
     added: (n) => `${n} ${n === 1 ? "build" : "builds"} added to the shop's Recommended tab`,
     inShop: (n) => `${n} ${n === 1 ? "build is" : "builds are"} in the shop's Recommended tab`,
     buildsOff: "builds for the shop are off in the tray",
+    chinaClientBuilds: "builds are not added to the shop on the China client",
     restoreFailed: "the client dropped one of your item sets and refused to take your list back",
     notAdded: (outcome) => `builds not added yet (${outcome})`,
     panelUnreadable: " · panel: champion select unreadable",
@@ -107,6 +110,7 @@ export const STATUS_WORDS: Record<GuideLanguage, StatusWords> = {
     added: (n) => `已把 ${n} 套出裝加入商店的推薦分頁`,
     inShop: (n) => `商店的推薦分頁已有 ${n} 套出裝`,
     buildsOff: "托盤裡已關閉加入商店出裝",
+    chinaClientBuilds: "國服客戶端不加入商店出裝",
     restoreFailed: "用戶端丟掉了你的一套裝備方案，也不肯收回你的清單",
     notAdded: (outcome) => `出裝還沒加入（${outcome}）`,
     panelUnreadable: " · 面板：讀不到選角畫面",
@@ -143,6 +147,7 @@ export const STATUS_WORDS: Record<GuideLanguage, StatusWords> = {
     added: (n) => `已把 ${n} 套出装加入商店的推荐标签页`,
     inShop: (n) => `商店的推荐标签页已有 ${n} 套出装`,
     buildsOff: "托盘中已关闭加入商店出装",
+    chinaClientBuilds: "国服客户端不加入商店出装",
     restoreFailed: "客户端丢掉了你的一套装备方案，也不肯收回你的列表",
     notAdded: (outcome) => `出装尚未加入（${outcome}）`,
     panelUnreadable: " · 面板：读不到英雄选择界面",
@@ -180,6 +185,7 @@ export const STATUS_WORDS: Record<GuideLanguage, StatusWords> = {
     added: (n) => `ショップのおすすめタブにビルドを ${n} 件追加しました`,
     inShop: (n) => `ショップのおすすめタブにビルドが ${n} 件あります`,
     buildsOff: "ショップへのビルド追加はトレイでオフになっています",
+    chinaClientBuilds: "中国サーバーのクライアントではショップにビルドを追加しません",
     restoreFailed: "クライアントがアイテムセットを 1 つ消し、リストの書き戻しを拒否しました",
     notAdded: (outcome) => `ビルドはまだ追加されていません（${outcome}）`,
     panelUnreadable: " · パネル：チャンピオン選択を読み取れません",
@@ -217,6 +223,7 @@ export const STATUS_WORDS: Record<GuideLanguage, StatusWords> = {
     added: (n) => `상점 추천 탭에 빌드 ${n}개를 추가했습니다`,
     inShop: (n) => `상점 추천 탭에 빌드 ${n}개가 있습니다`,
     buildsOff: "트레이에서 상점 빌드 추가가 꺼져 있습니다",
+    chinaClientBuilds: "중국 서버 클라이언트에서는 상점에 빌드를 추가하지 않습니다",
     restoreFailed: "클라이언트가 아이템 세트 하나를 지웠고 목록을 되돌리는 것도 거부했습니다",
     notAdded: (outcome) => `빌드가 아직 추가되지 않았습니다(${outcome})`,
     panelUnreadable: " · 패널: 챔피언 선택을 읽을 수 없음",
@@ -254,6 +261,7 @@ export const STATUS_WORDS: Record<GuideLanguage, StatusWords> = {
     added: (n) => `${n} ${n === 1 ? "build añadida" : "builds añadidas"} a la pestaña Recomendado de la tienda`,
     inShop: (n) => `${n} ${n === 1 ? "build está" : "builds están"} en la pestaña Recomendado de la tienda`,
     buildsOff: "las builds para la tienda están desactivadas en la bandeja",
+    chinaClientBuilds: "en el cliente de China las builds no se añaden a la tienda",
     restoreFailed: "el cliente borró uno de tus conjuntos de objetos y no aceptó tu lista de vuelta",
     notAdded: (outcome) => `builds aún sin añadir (${outcome})`,
     panelUnreadable: " · panel: no se puede leer la selección de campeón",
@@ -291,6 +299,7 @@ export const STATUS_WORDS: Record<GuideLanguage, StatusWords> = {
     added: (n) => `${n} ${n === 1 ? "build adicionada" : "builds adicionadas"} à aba Recomendados da loja`,
     inShop: (n) => `${n} ${n === 1 ? "build está" : "builds estão"} na aba Recomendados da loja`,
     buildsOff: "as builds para a loja estão desligadas na bandeja",
+    chinaClientBuilds: "no cliente da China as builds não são adicionadas à loja",
     restoreFailed: "o cliente apagou um dos seus conjuntos de itens e recusou sua lista de volta",
     notAdded: (outcome) => `builds ainda não adicionadas (${outcome})`,
     panelUnreadable: " · painel: seleção de campeões ilegível",
@@ -328,6 +337,7 @@ export const STATUS_WORDS: Record<GuideLanguage, StatusWords> = {
     added: (n) => `${n} ${n === 1 ? "Build" : "Builds"} zum Tab „Empfohlen“ im Shop hinzugefügt`,
     inShop: (n) => `${n} ${n === 1 ? "Build ist" : "Builds sind"} im Tab „Empfohlen“ im Shop`,
     buildsOff: "Builds für den Shop sind im Tray ausgeschaltet",
+    chinaClientBuilds: "im chinesischen Client werden keine Builds zum Shop hinzugefügt",
     restoreFailed: "der Client hat eines deiner Item-Sets gelöscht und deine Liste nicht zurückgenommen",
     notAdded: (outcome) => `Builds noch nicht hinzugefügt (${outcome})`,
     panelUnreadable: " · Panel: Championauswahl nicht lesbar",
@@ -365,6 +375,7 @@ export const STATUS_WORDS: Record<GuideLanguage, StatusWords> = {
     added: (n) => `${n} ${n === 1 ? "build ajouté" : "builds ajoutés"} à l'onglet Recommandés de la boutique`,
     inShop: (n) => `${n} ${n === 1 ? "build est" : "builds sont"} dans l'onglet Recommandés de la boutique`,
     buildsOff: "les builds pour la boutique sont désactivés dans la barre d'état",
+    chinaClientBuilds: "sur le client chinois, les builds ne sont pas ajoutés à la boutique",
     restoreFailed: "le client a supprimé l'un de vos ensembles d'objets et a refusé de reprendre votre liste",
     notAdded: (outcome) => `builds pas encore ajoutés (${outcome})`,
     panelUnreadable: " · panneau : sélection des champions illisible",
@@ -402,6 +413,7 @@ export const STATUS_WORDS: Record<GuideLanguage, StatusWords> = {
     added: (n) => `Сборок добавлено во вкладку «Рекомендуемое» магазина: ${n}`,
     inShop: (n) => `Сборок во вкладке «Рекомендуемое» магазина: ${n}`,
     buildsOff: "сборки для магазина отключены в трее",
+    chinaClientBuilds: "в китайском клиенте сборки не добавляются в магазин",
     restoreFailed: "клиент удалил один из ваших наборов предметов и не принял ваш список обратно",
     notAdded: (outcome) => `сборки ещё не добавлены (${outcome})`,
     panelUnreadable: " · панель: не удаётся прочитать выбор чемпиона",
@@ -439,6 +451,7 @@ export const STATUS_WORDS: Record<GuideLanguage, StatusWords> = {
     added: (n) => `Đã thêm ${n} lối lên đồ vào thẻ Đề xuất của cửa hàng`,
     inShop: (n) => `Thẻ Đề xuất của cửa hàng đã có ${n} lối lên đồ`,
     buildsOff: "đã tắt thêm lối lên đồ vào cửa hàng trong khay",
+    chinaClientBuilds: "không thêm lối lên đồ vào cửa hàng trên máy khách Trung Quốc",
     restoreFailed: "client đã xóa một bộ trang bị của bạn và không nhận lại danh sách của bạn",
     notAdded: (outcome) => `chưa thêm lối lên đồ (${outcome})`,
     panelUnreadable: " · bảng: không đọc được màn hình chọn tướng",
@@ -476,6 +489,7 @@ export const STATUS_WORDS: Record<GuideLanguage, StatusWords> = {
     added: (n) => `Mağazanın Önerilen sekmesine ${n} dizilim eklendi`,
     inShop: (n) => `Mağazanın Önerilen sekmesinde ${n} dizilim var`,
     buildsOff: "mağaza dizilimleri tepside kapalı",
+    chinaClientBuilds: "Çin istemcisinde dizilimler mağazaya eklenmez",
     restoreFailed: "istemci eşya setlerinden birini sildi ve listeni geri almayı reddetti",
     notAdded: (outcome) => `dizilimler henüz eklenmedi (${outcome})`,
     panelUnreadable: " · panel: şampiyon seçimi okunamıyor",
@@ -513,6 +527,7 @@ export const STATUS_WORDS: Record<GuideLanguage, StatusWords> = {
     added: (n) => `Dodane buildy w karcie Polecane sklepu: ${n}`,
     inShop: (n) => `Buildy w karcie Polecane sklepu: ${n}`,
     buildsOff: "buildy do sklepu są wyłączone w zasobniku",
+    chinaClientBuilds: "w chińskim kliencie buildy nie są dodawane do sklepu",
     restoreFailed: "klient usunął jeden z twoich zestawów przedmiotów i nie przyjął twojej listy z powrotem",
     notAdded: (outcome) => `buildy jeszcze niedodane (${outcome})`,
     panelUnreadable: " · panel: nie można odczytać wyboru bohatera",

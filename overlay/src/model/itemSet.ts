@@ -212,6 +212,8 @@ export type ImportOutcome =
   | "championChanged"
   | "noSummoner"
   | "clientUnavailable"
+  /** The China client: the overlay reads it but does not write the list there. */
+  | "chinaClient"
   | "listUnreadable"
   | "writeFailed"
   | "badRequest";
@@ -292,6 +294,8 @@ export function describeItemSetImport(state: ItemSetImportState): string {
           return "the client dropped one of your sets and refused to take your list back";
         case "disabled":
           return "off in the tray";
+        case "chinaClient":
+          return "not written on the China client";
         default:
           return state.outcome;
       }

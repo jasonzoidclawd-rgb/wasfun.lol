@@ -102,6 +102,8 @@ function champSelectLine(state: ItemSetImportState, words: StatusWords): string 
           return `${prefix}${words.inShop(state.sets)}`;
         case "disabled":
           return `${prefix}${words.buildsOff}`;
+        case "chinaClient":
+          return `${prefix}${words.chinaClientBuilds}`;
         case "restoreFailed":
           return `${prefix}${words.restoreFailed}`;
         default:

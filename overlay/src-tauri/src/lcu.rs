@@ -90,6 +90,14 @@ pub(crate) fn discover_credentials_in(
     directories: &[PathBuf],
     is_live: impl Fn(u16) -> bool,
 ) -> Option<LeagueClientCredentials> {
+    discover_client_in(directories, is_live).map(|(_, credentials)| credentials)
+}
+
+/// `discover_credentials_in`, with the folder the credentials came from.
+fn discover_client_in(
+    directories: &[PathBuf],
+    is_live: impl Fn(u16) -> bool,
+) -> Option<(PathBuf, LeagueClientCredentials)> {
     directories.iter().find_map(|directory| {
         if !directory.join("lockfile").is_file() {
             return None;
@@ -100,7 +108,42 @@ pub(crate) fn discover_credentials_in(
                 discover_credentials_from_logs(directory)
                     .filter(|credentials| is_live(credentials.port))
             })
+            .map(|credentials| (directory.clone(), credentials))
     })
+}
+
+/// The running client's credentials, and whether it is the China client.
+pub(crate) struct FoundClient {
+    pub credentials: LeagueClientCredentials,
+    pub china: bool,
+}
+
+/// `discover_lcu_credentials`, telling the China client apart, for the one
+/// client write (the item-set list), which the overlay does not make there
+/// (owner decision 2026-12-13: China-server support reads only, until it has
+/// been tried on a China account).
+pub(crate) fn discover_lcu_client() -> Option<FoundClient> {
+    let china_directories = tencent_install_directories(&tencent_install_roots());
+    discover_client_in(&league_install_directories(), local_port_is_open).map(
+        |(directory, credentials)| FoundClient {
+            china: is_china_client_directory(&directory, &china_directories),
+            credentials,
+        },
+    )
+}
+
+/// A folder is the China client's when Tencent's registry or the usual WeGame
+/// folders name it, or when its path carries the China install's names (the
+/// folder a player names in settings.json is only known by its path). When in
+/// doubt it counts as China, which only turns the item-set write off.
+pub(crate) fn is_china_client_directory(directory: &Path, china_directories: &[PathBuf]) -> bool {
+    if china_directories.iter().any(|china| china == directory) {
+        return true;
+    }
+    let path = directory.to_string_lossy().to_lowercase();
+    ["英雄联盟", "wegame", "tencent"]
+        .iter()
+        .any(|name| path.contains(name))
 }
 
 /// The client is found through files only: the lockfile it writes in its
@@ -905,6 +948,46 @@ mod tests {
         .unwrap();
 
         assert!(discover_credentials_in(&[install.path().to_path_buf()], |_| true).is_none());
+    }
+
+    #[test]
+    fn china_client_folders_are_told_apart_from_riot_ones() {
+        let registry = [PathBuf::from(r"G:\Games\LOL")];
+        let china = tencent_install_directories(&registry);
+        assert!(is_china_client_directory(
+            &registry[0].join("LeagueClient"),
+            &china
+        ));
+        assert!(is_china_client_directory(
+            &PathBuf::from(r"D:\WeGameApps\英雄联盟\LeagueClient"),
+            &[]
+        ));
+        assert!(is_china_client_directory(
+            &PathBuf::from(r"E:\Tencent\LOL"),
+            &[]
+        ));
+        assert!(!is_china_client_directory(
+            &PathBuf::from(r"C:\Riot Games\League of Legends"),
+            &china
+        ));
+        assert!(!is_china_client_directory(
+            &PathBuf::from("/Applications/League of Legends.app/Contents/LoL"),
+            &china
+        ));
+    }
+
+    #[test]
+    fn the_found_folder_comes_back_with_the_credentials() {
+        let install = tempfile::tempdir().unwrap();
+        std::fs::write(
+            install.path().join("lockfile"),
+            "LeagueClient:1:61888:token:https",
+        )
+        .unwrap();
+        let (directory, credentials) =
+            discover_client_in(&[install.path().to_path_buf()], |_| true).unwrap();
+        assert_eq!(directory, install.path());
+        assert_eq!(credentials.port, 61888);
     }
 
     #[test]

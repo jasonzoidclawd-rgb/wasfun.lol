@@ -347,6 +347,8 @@ pub enum ImportOutcome {
     ChampionChanged,
     NoSummoner,
     ClientUnavailable,
+    /// The China client: the overlay reads it but does not write the list there.
+    ChinaClient,
     /// The client's list could not be read, so nothing was written.
     ListUnreadable,
     WriteFailed,
