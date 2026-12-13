@@ -16,7 +16,7 @@ import {
 import type { CSSProperties } from "react";
 import type { CardDirection } from "../model/direction";
 import type { IconAnswer } from "./clientIcons";
-import type { BadgeOdds } from "./offerPanel";
+import type { BadgeOdds, BadgeVerdict } from "./offerPanel";
 import { useUiLocale } from "./uiLocale";
 import { pickPickRate, pickWinRate, type AugmentRate, type RerollOdds } from "../model/reroll";
 import {
@@ -121,8 +121,11 @@ export function Badge({
   combo?: BadgeCombo | null;
   /** The owner's combo odds for this card (owner preview only; model output, unverified). */
   odds?: BadgeOdds | null;
-  /** The owner's keep-or-reroll verdict for this card (owner preview only; offerPanel.ts badgeVerdict). */
-  verdict?: { label: string; value: string } | null;
+  /**
+   * The owner's keep-or-reroll verdict for this card (owner preview only; offerPanel.ts badgeVerdict), with the
+   * chance a reroll beats the best card and the cards that would on that card's badge.
+   */
+  verdict?: BadgeVerdict | null;
   /** The champion's items this augment pays off, best first, in the player's language. */
   items?: readonly string[] | null;
   /** The build family the games holding this augment built, and whether it is the player's (model/direction.ts). */
@@ -157,6 +160,8 @@ export function Badge({
   // all-picks one too; beside a round's own rate it would read as that round's move.
   const wrMove = shown?.pick === null ? (rate?.wrChange ?? null) : null;
   const strongOwn = odds?.strong ? odds : null;
+  // The best card's badge carries the verdict's own reroll odds; what rerolling the card itself brings is moot there.
+  const comboReroll = verdict?.beat ? null : (odds?.reroll ?? null);
   const strong = Boolean(strongOwn || combo);
   const prMove = shownPr?.pick === null ? (rate?.prChange ?? null) : null;
   return (
@@ -235,6 +240,17 @@ export function Badge({
               <span className="stat-label">{verdict.label}</span> <span className="stat-value">{verdict.value}</span>
             </span>
           )}
+          {verdict?.beat && (
+            <span className="stat combo-verdict-beat">
+              <span className="stat-label">{verdict.beat.label}</span>{" "}
+              <span className="stat-value">{verdict.beat.value}</span>
+            </span>
+          )}
+          {verdict?.targets && (
+            <span className="stat combo-verdict-targets">
+              {verdict.targets.label} {verdict.targets.value}
+            </span>
+          )}
           {strongOwn ? (
             // A card that completes a listed pair with a taken augment (owner preview): first and loud.
             <span className="stat combo-odds combo-strong">
@@ -268,10 +284,10 @@ export function Badge({
             </span>
           )}
           {odds?.partners && <span className="stat combo-odds-partners">{odds.partners}</span>}
-          {odds?.reroll && (
+          {comboReroll && (
             <span className="stat combo-reroll">
-              <span className="stat-label">{odds.reroll.label}</span>{" "}
-              <span className="stat-value">{odds.reroll.value}</span>
+              <span className="stat-label">{comboReroll.label}</span>{" "}
+              <span className="stat-value">{comboReroll.value}</span>
             </span>
           )}
           {direction && <DirectionLines direction={direction} />}

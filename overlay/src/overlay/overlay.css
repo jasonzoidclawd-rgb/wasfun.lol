@@ -234,7 +234,7 @@ html, body, #root {
   color: #9ca3af;
 }
 /* Rates and the reroll estimate: label on the left, the figure in a right-aligned column of even-width digits. */
-.badge-stats :is(.stat-wr, .pr, .reroll, .combo-odds, .combo-reroll, .combo-verdict) {
+.badge-stats :is(.stat-wr, .pr, .reroll, .combo-odds, .combo-reroll, .combo-verdict, .combo-verdict-beat) {
   display: flex;
   align-items: baseline;
   align-items: last baseline;
@@ -264,7 +264,7 @@ html, body, #root {
 .badge-row[data-narrow] .badge-head .badge-stats {
   padding-right: 4px;
 }
-.badge-row[data-narrow] .badge-stats :is(.stat-wr, .pr, .reroll, .combo-odds, .combo-reroll, .combo-verdict) {
+.badge-row[data-narrow] .badge-stats :is(.stat-wr, .pr, .reroll, .combo-odds, .combo-reroll, .combo-verdict, .combo-verdict-beat) {
   gap: 6px;
 }
 .badge-row[data-narrow] .stat-change {
@@ -293,7 +293,7 @@ html, body, #root {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.badge-body > .direction-why {
+.badge-body > :is(.direction-why, .combo-verdict-targets) {
   white-space: normal;
 }
 /*
@@ -304,7 +304,7 @@ html, body, #root {
 .badge-row:is([data-fold="2"], [data-fold="3"], [data-fold="4"]) .direction-core:not(.most),
 .badge-row:is([data-fold="3"], [data-fold="4"]) .direction-why,
 .badge-row[data-fold="4"] .badge-body:not(.has-reroll),
-.badge-row[data-fold="4"] .badge-body > :not(.reroll, .combo-odds, .combo-reroll, .combo-verdict, .combo-strong) {
+.badge-row[data-fold="4"] .badge-body > :not(.reroll, .combo-odds, .combo-reroll, .combo-verdict, .combo-verdict-beat, .combo-verdict-targets, .combo-strong) {
   display: none;
 }
 .badge-stats .pending-note {
@@ -462,6 +462,17 @@ html, body, #root {
   font-weight: 700;
   color: #fef3c7;
 }
+/* Under the best card's verdict: the chance a reroll beats it, then the cards that would (wraps; never folds). */
+.badge-stats .combo-verdict-beat {
+  font-size: 14px;
+  color: #fde68a;
+}
+.badge-stats .combo-verdict-targets {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fef3c7;
+}
 .badge-stats .combo-odds-partners {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 12px;
@@ -516,6 +527,28 @@ html, body, #root {
   border-radius: 1px;
 }
 
+/* The notes over the row of badges (live rates down, the owner's offer-odds note), stacked on the row above. */
+.badge-row > .row-notes {
+  grid-row: 1;
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/*
+ * The owner's offer-odds note on the open screen (offerPanel.ts offerPanelLines, settings.rs owner_preview): the
+ * model, the cards seen and the gaps; the verdict and odds themselves stand on the badges.
+ */
+.odds-note {
+  margin-bottom: 6px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  background: rgba(8, 12, 20, 0.92);
+  color: #e2e8f0;
+  font: 12px/1.45 system-ui, -apple-system, "Segoe UI", "Microsoft JhengHei", sans-serif;
+  text-align: center;
+}
 /* Live rates could not be fetched: said once above the row of badges, which then carry the grade alone. */
 .rates-note {
   grid-row: 1;

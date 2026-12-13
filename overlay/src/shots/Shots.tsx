@@ -344,6 +344,9 @@ export function Shots() {
           false,
         )
       : null;
+  const verdictScene = scene === "verdict" || scene === "strong";
+  // The owner's note over the badges on the open screen (Overlay.tsx, offerPanel.ts offerPanelLines).
+  const ownerNote = scene === "odds" || verdictScene ? ["出牌機率測試版 · 模型 26.24 · 本局已出現 15 張"] : null;
   return (
     <div className="shot-stage" style={{ width: W, height: H }} data-ready="">
       {anchors.map((a, i) => (
@@ -351,13 +354,24 @@ export function Shots() {
       ))}
       {scene !== "cards" && (
         <BadgeRow row={row} fitKey={`${scene}-${rolled}`}>
-          {note}
+          {(note || ownerNote) && (
+            <div className="row-notes">
+              {note}
+              {ownerNote && (
+                <div className="odds-note">
+                  {ownerNote.map((line) => (
+                    <div key={line}>{line}</div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
           {cards.map((c, i) => (
             <Badge
               key={`${i}-${c.tier}-${!!c.swap}`}
               tier={c.tier}
               rate={down ? null : c.rate}
-              reroll={c.reroll}
+              reroll={verdictScene ? null : c.reroll}
               pick={2}
               swap={c.swap ?? null}
               combo={scene === "combo" ? comboFor(i) : null}
@@ -367,9 +381,15 @@ export function Shots() {
                   ? badgeVerdict(
                       { ok: true, round: 1, best: scene === "strong" ? 0 : 1, bestValue: 56.4, upside: 1.3, burn: 0.2,
                         delta: scene === "strong" ? -0.3 : 1.1, next: 0.18,
-                        total: 0.33, slotsLeft: 2, targets: [], unvalued: 0, fit: { base: 50, m: 300, mPair: 200 } },
+                        total: 0.33, slotsLeft: 2, unvalued: 0, fit: { base: 50, m: 300, mPair: 200 },
+                        targets: [
+                          { slug: "幻影武器", value: 63.2, chance: 0.04 },
+                          { slug: "超強大腦", value: 58.5, chance: 0.03 },
+                          { slug: "術士果汁盒", value: 58.4, chance: 0.03 },
+                        ] },
                       i % 3,
                       false,
+                      (slug) => slug,
                     )
                   : null
               }
