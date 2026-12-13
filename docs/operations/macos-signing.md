@@ -1,18 +1,21 @@
 # macOS signing and notarization (wasfun.app for Mac)
 
-Dated 2026-10-30, Screen Recording section 2026-11-03. Verify against `.github/workflows/release-overlay.yml`
-("Build signed macOS update", "Check macOS app") before trusting this page.
+The local default, PR builds and releases differ. Verify the target
+artifact against `.github/workflows/overlay-builds.yml` and the “Build
+signed macOS update” and “Check macOS app” steps in
+`.github/workflows/release-overlay.yml`.
 
-## Why
+## Which build does the player have?
 
-The Mac app is signed ad hoc (`tauri.conf.json` `signingIdentity: "-"`) and
-not notarized. On macOS 15 a downloaded copy opens a dialog, "Apple could not
-verify wasfun.lol is free of malware", with only Done and Move to Trash; the
-right-click → Open way around it is gone. The player must go to System
-Settings › Privacy & Security and choose Open Anyway (about an hour after the
-first try). The download page says so under the Mac button
-(`overlay.downloadMacGatekeeper`). Copies the in-app updater installs are not
-quarantined, so they open without the dialog.
+| Build | Signature and checks |
+| --- | --- |
+| Local Tauri | Ad hoc by default (`signingIdentity: "-"`). Screen Recording permission is tied to that build. |
+| Overlay Builds | The Mini signs with wasfun's own certificate and checks the signature. |
+| Release Overlay | With no Apple settings the Mini uses wasfun's certificate. With all six, the workflow requires Developer ID and notarization. Incomplete configuration fails the release. |
+
+Check the workflow log for the version being distributed before describing
+installation prompts or updating `overlay.downloadMacGatekeeper`. A stable
+Screen Recording grant alone cannot establish notarization.
 
 ## Screen Recording across builds (2026-11-03)
 

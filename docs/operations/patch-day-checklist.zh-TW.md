@@ -1,6 +1,6 @@
 # 版本日 Checklist（每個版本重複使用）
 
-狀態：維運手冊。數字與狀態一律從來源讀，不要抄這份文件裡的快照。
+**狀態**　CURRENT OPERATIONAL HANDOFF。數字與狀態一律從來源讀，不要抄這份文件裡的快照。
 來源：`public/data/pipeline-status.json`、`public/data/augments.json`、
 `data/internal/patch-metadata.json`、`data/internal/augment-riot-releases.json`。
 
@@ -9,22 +9,24 @@
 - [ ] Riot 英文版本說明已出？（`patch-watch.yml` 每小時看，會自動帶起資料更新）
 - [ ] 版本說明格式有沒有變？新增增幅裝置的寫法在 26.22 從「New Augments 標題」改成
       「綠色 NEW 標籤」。打開 `data/internal/patch-metadata.json` 的
-      `modeNotes.mayhem.newAugments`，數量要和 Riot 頁面一致；是 0 就是解析器
-      沒讀到，先修解析器，不要等資料刷新。
+      `modeNotes.mayhem.newAugments`，數量要和 Riot 頁面一致。若官方有列但結果為 0，
+      先查解析器與原文。官方沒有列出新卡時，0 可能正確。
 - [ ] 指南文章（`src/content/guides/patch-XX-XX-*.ts`）已合併，`published` 是版本當天。
 - [ ] 概念上會變動的舊指南（例如 Rumble 的小蜜蜂數值）列出清單，版本日後逐一對數字。
-- [ ] 上一個版本的測試全綠：Update Data workflow 裡有測試失敗會**靜默擋住發布**
-      （#263 的教訓），先看最近一次 `update-data.yml` 是不是綠的。
+- [ ] 確認最近一次 Update Data 的發布步驟與 `data-publish-failure` 議題。
+      Freshness Check 成功只代表時效檢查通過，發布失敗需等後續成功發布才會結案。
+      `guide-drift` 另行追蹤隱藏的內容。
 
 ## B. 自動發生的（只確認，不要手動插手）
 
 | 項目 | 何時 | 怎麼確認 |
 |---|---|---|
-| 結構資料換新版（CDragon + Riot 說明） | 版本說明出來後一小時內（patch-watch） | `pipeline-status.json` 的 `structural.patch` 變成新版 |
+| 結構資料換新版（CDragon + Riot 說明） | Patch Watch 每小時檢查，另計排隊、更新與部署時間 | `pipeline-status.json` 的 `structural.patch` 變成新版 |
 | 新增增幅裝置進目錄 | CDragon 上線該增幅裝置之後的下一次刷新 | `augments.json` 出現該 slug，且 `flags.lifecycle_patch` 是新版 |
-| 統計資料（ARAMKit） | ARAMKit 放出新版數據後約 3 小時內 | `statistics.patch` 與 `data_date` 變新；在那之前會是上一版，屬正常。ARAMKit 用客戶端版號：16.23 就是 26.23。ARAMKit 還沒出新版時，AramHex 補位（只在這段期間） |
+| 統計資料 | ARAMKit 未提供結構版本時，先查 wasfun 自家對局，未達門檻再查 AramHex | 對照 `statistics.patch`、`statistics.augment_stats.provider` 與資料日期。補位失敗時可能沿用先前快照，見[來源切換規則](../pipeline/lane-contract.md#statistics-providers) |
+| 英雄增幅裝置池 | Update Data 的 **Refresh own champion augment lists** 可獨立失敗 | 核對 `data/internal/own-champion-augments.json` 的主次版號是否符合統計或結構版本。會員頁採用符合條件的觀察紀錄，Pick 還需有評級。這一步不會切換勝率來源。 |
 | 定時刷新 | UTC 22:00（台北 06:00），每天一次 | `generated_at` 往前走、`overall` 為 `ok` |
-| IndexNow | 每天 UTC 23:30（台北 07:30）Verify Live SEO 線上檢查通過後 | 該次 run 摘要的 `### IndexNow`：只送 sitemap `lastmod` 在 26 小時內變過的網址 |
+| IndexNow | 每天 UTC 23:30（台北 07:30）Verify Live SEO 線上檢查通過後 | 依 D 區第 11 項核對。指南和版本頁看更新時間，資料頁按結構版發布日分批送出。單純刷新統計不會重啟批次 |
 | PBE 預覽 | 每 6 小時 | 不影響正式目錄 |
 
 沒有自動發生的情況先看：CDragon 是否已含新增幅裝置（沒有就是外部來源還沒出，等）、
@@ -32,9 +34,10 @@
 
 ## C. 需要 Jason 動手
 
-- [ ] 把版本指南 PR 按 Ready（要在刷新之前，否則解析器修正和文章會晚一輪）。
-- [ ] Mini 上拉 main（`git pull`），讓本機的 TW 爬蟲／重播工具用最新程式。
-- [ ] 要不要發新的 overlay 版本（Actions → Release Overlay；補丁變更時會自動發）。
+- [ ] 先確認解析器與版本指南 PR 的檢查結果，由 Jason 按 Ready 並合併。刷新只會讀到已合併的版本。
+- [ ] 若要使用 Mini 本機的 TW 爬蟲或重播工具，先確認所在分支與工作目錄，再更新工具。網站由獨立的部署流程處理。
+- [ ] 查 Actions → Release Overlay。只有 `OVERLAY_AUTO_RELEASE=on`、
+      main 的 Update Data 成功且遊戲版本與上次發行不同時，才走自動發行。
       Mac 與 Windows 都要能建。
 - [ ] 舊版重播在換版後打不開：要錄的話在換版**之前**決定。
 - [ ] 金流／廣告旗標只有 Jason 能開，這份清單不碰。
@@ -73,7 +76,7 @@
    增幅裝置頁應顯示「X 版新增」。
 4. **新增增幅裝置的分類**：`type` 要人工補（ability / quest / standalone）。新進來的預設
    是 standalone，要對照卡面文字確認。
-5. **多語系名稱**：新增幅裝置在五個主要語系（en / zh-TW / zh-CN / ja / ko）都有名稱；
+5. **多語系名稱**　按 `src/i18n/locales.json` 核對所有語系的顯示名稱。
    命定之武器（Weapon of Destiny）這類有官方譯名的，確認用的是官方 zh-TW。
    wiki 文字翻譯要重新對雜湊，否則會退回 Riot 卡面文字。
 6. **改動表**：Riot 列出的數值改動（削弱／加強）和版本頁、增幅裝置頁、overlay 的
@@ -83,12 +86,20 @@
 8. **指南頁**：zh-TW 與 en 都能打開、連結 token 解析正常、沒有被 GUIDE_RULES
    測試擋住的詞（練習模式／木樁／「Riot 的說明沒有」／「實戰已確認」）。
 9. **舊指南數字**：A 區清單上的舊指南逐一對新數值，不確定就先下架那段，不要留舊數字。
-10. **部署**：Mac mini 已部署最新 `main`：開 https://wasfun.lol/.well-known/wasfun-release.txt，第 1 行是目前上線的 commit（要等於 `main` 的最新 commit），第 3 行是主機 `mac-mini`（建置需要幾分鐘，不要承諾時間）。
-    **Cloudflare 快取**：有語系前綴的頁面由 Cloudflare 邊緣快取，每次部署切換時
-    `deploy/mac-mini/deploy.sh` 會清整個 zone。看 `/opt/wasfun/log/deploy.log` 這次部署有
-    `Cloudflare cache purged`；寫的是 `WARNING ... not purged`／`purge failed` 就代表訪客還會看到舊頁，
-    先修 `/etc/wasfun/deploy.env` 的權杖再強制重建（`sudo touch /opt/wasfun/state/force && sudo launchctl kickstart system/lol.wasfun.deploy`）。
-11. **索引**：新的指南與增幅裝置頁在 sitemap 裡，並出現在版本日隔天 07:30（台北）那次 IndexNow 送出的清單（`scripts/indexnow_submit.py`；Bing 等引擎用，Google 只看 sitemap）。
+10. **部署與快取**　核對[線上版本](https://wasfun.lol/.well-known/wasfun-release.txt)第 1 行的 commit、
+    第 2 行的發行識別碼和第 3 行的主機名稱。比對要驗收的資料發布版本、CI 與
+    `deploy/mac-mini/deploy.sh` 的 `WEB_PATHS`。只有文件改動時，線上 commit 可能落後 `main`。
+    查看 `/opt/wasfun/log/deploy.log`。一般部署預設兩次清除快取至少間隔 6 小時，
+    `Cloudflare cache purge skipped` 可能正常。強制部署或 `pipeline-status.json` 等
+    指定檔案變動時會嘗試立即清除。遇到警告先比對實際頁面和[主機設定](mac-mini-hosting.md)。
+11. **搜尋索引**　依[收錄條件](site-behavior-loop.md#which-pages-should-appear-in-search)
+    核對 sitemap、canonical、語系連結及 robots。新增卡片若缺少仍有效的自撰重點，
+    且未列入 `search-kept.json`，預期是 `noindex, follow`。指南只列實際有文章的語系。
+    `verify-live-seo.yml` 每日 23:30 UTC 排程的線上檢查通過，且 `WASFUN_INDEXNOW`
+    未設為 `off` 時，才執行 IndexNow。指南與版本頁看最近 26 小時，資料頁依
+    `structural.published_at` 每日最多 2,000 個網址。可用
+    `python3 scripts/indexnow_submit.py --all-locales --dry-run` 預覽當天的數量。
+    個別網址未排進第一批可能正常。另至 Search Console 查 Google 實際收錄情形。
 12. **統計開關**：`WASFUN_AUGMENT_STATS` 沒被誤開關；統計還是舊版時，頁面不要宣稱是新版數據。
 
 ## E. 常見卡關對照
@@ -97,11 +108,11 @@
 |---|---|
 | 資料沒更新 | `update-data.yml` 最近一次是否被測試擋；`overall`；CDragon 是否已更新 |
 | 新增幅裝置沒出現 | CDragon latest 有沒有；有的話看名稱比對（`!`、大小寫、稀有度） |
-| `newAugments` 為空 | 解析器對不上 Riot 新格式 |
+| `newAugments` 為空 | 先確認 Riot 原文是否有新卡，再查格式和解析器 |
 | 標籤顯示舊版本 | `augment-playable-patch.json` 與 `riot_patch_notes` 誰在覆蓋；下一次刷新才生效 |
-| 網頁看不出改動 | 程式已部署但資料還沒重新產生；看 `generated_at` |
+| 網頁看不出改動 | 比對[部署版本](https://wasfun.lol/.well-known/wasfun-release.txt)、CI、`generated_at` 和快取。合併時間與上線時間可能不同 |
 
-## 本次紀錄：26.22（台北 2026-11-05）
+## 歷史紀錄 26.22（台北 2026-11-05）
 
 - 結構資料 `structural.patch` 26.22 自 UTC 11/4 起。
 - 目錄已含 One Hit Wonder（一片歌手）、RISE（崛起），`lifecycle_patch` 26.22、
@@ -111,7 +122,7 @@
 - 待人工：RISE 與 One Hit Wonder 的 `type` 目前都是 standalone，需對照卡面確認；
   Rumble 指南裡小蜜蜂的舊數值需對新版。
 
-## 本次預備：26.23（台北 2026-11-18；PBE 2026-11-11 查）
+## 歷史預備紀錄 26.23（台北 2026-11-18；PBE 2026-11-11 查）
 
 - PBE 池子加 4 張：全面強化 Fortified、祕術衛士 MysticGuard、亦加堅定 SteadfastPresence、史萊姆時間 ARAM_SlimeTime。
   字串都是雜湊鍵 → 靠池子清單進目錄（上面 D-2）。上線後確認四張都在 `augments.json`、`lifecycle_patch` 26.23、`type` 人工確認（四張看起來都是 standalone）。

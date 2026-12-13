@@ -1,86 +1,97 @@
-# 付費方案與廣告上線清單（Jason 用）
+# 付費方案與廣告上線清單
 
-日期 2026-12-06。對應 `docs/plans/2026-12-06-monetization-and-tiered-plans.md` 的 M1–M6（草稿 PR #599）。
-這是待驗證的交接：照做前先對一次 repo 現況。順序不能換：**資料庫先，Paddle 後，旗標最後**。
+**狀態**　CURRENT OPERATIONAL HANDOFF，2026-12-13。
+[方案決策](../plans/2026-12-06-monetization-and-tiered-plans.md)的 M1–M6 已隨
+[PR #599](https://github.com/jasonzoidclawd-rgb/wasfun.lol/pull/599) 合併。
+合併紀錄只證明程式進了 `main`。正式環境的資料庫、收款設定、廣告收益與實際權益仍須分別核對。
 
-## 0. 先決條件
+**建議先暫緩新增收費。** 先處理下列政策、授權、文案及升級扣款問題。通過後優先驗證網頁 Member 的付款與權益。VIP 桌面功能尚未完成端到端驗收。現有廣告及贊助也要列入政策檢查。
 
-- PR #599 已合併並部署到 Mini。
-- Riot 政策風險自己知道：任何收費（含贊助）都要 Riot 註冊核可；網站顯示增幅裝置勝率本身就在 Riot 禁止範圍（記憶 2026-11-28）。這份清單不處理這件事。
+## 1. 上線前的決策
 
-## 1. Supabase（必須第一步）
+| 項目 | 判斷依據與通過條件 |
+| --- | --- |
+| AdSense 站點審核 | [PR #640](https://github.com/jasonzoidclawd-rgb/wasfun.lol/pull/640) 記錄 2026-12-09 第三次未通過，當時未指出特定頁面。先到 [AdSense「網站」](https://support.google.com/adsense/answer/12170222) 確認最新狀態與日期，核對是否為 Ready。另查 `ads.txt`。[排除搜尋索引的頁面仍可能請求廣告](site-behavior-loop.md#which-pages-can-request-ads)，送審前須逐類檢查內容與版位。 |
+| Riot | [一般政策](https://developer.riotgames.com/policies/general#_monetization)要求登記且狀態為 Approved 或 Acknowledged，保留免費層，收費內容須提供原創加值。核對登記範圍是否涵蓋目前網站、桌面版和新增功能。 |
+| 增幅裝置勝率 | [League 政策](https://developer.riotgames.com/docs/lol#game-policy_examples-of-unapproved-use-cases)將網站、應用程式與 overlay 顯示增幅裝置勝率列為不予核准的用途。移到會員區或改用自家資料也無法解決。由 Jason 決定移除或調整顯示範圍，取得適用的審核結果。若採用 `WASFUN_AUGMENT_STATS=off`，須重建並用 `scripts/verify_kill_switch.py` 檢查，另驗桌面版。 |
+| 資料來源 | [ARAMKit 條款](https://aramkit.com/en-US/terms)要求轉載署名並限制造成不合理負載的自動存取。[AramHex](https://github.com/czgreat/aramhex-data) 採 CC BY-NC 4.0。逐一核對主來源、補位來源和既有快照。未取得商用許可的來源須先排除。切換流程見[資料合約](../pipeline/lane-contract.md#statistics-providers)。 |
+| 對外承諾 | 對照 `src/i18n/locales.json` 逐檔查 `messages/<locale>.json`。本次掃描的 13 個語系中，`terms.s3Body`、`privacy.s6Body` 及 `memberPage` 下的 `trialFine`、`manageNote`、`successPending`、`faqTrialA`、`billingPastDue`、`noTrialFine` 都仍寫 Stripe。Paddle 流程不提供程式設定的七天試用。另核對 `nav.donateNote` 的免費承諾和 `plans.features.overlayFull`。 |
+| 升級扣款 | [六種升級組合](../plans/2026-12-06-monetization-and-tiered-plans.md#vip-upgrade-blocker)中，離線模擬有四種請求的週期與畫面選擇不同。既有 Member 選 VIP 30 天通行證，結帳回傳 `409 upgrade-available` 後，網頁會改送原週期的訂閱升級並要求[立即按比例計費](https://developer.paddle.com/api-reference/subscriptions/update-subscription/)。通行證不得在未經確認下改為續訂。修正後須在沙盒逐項比對實際金額、續訂週期與取消操作。 |
+| 會員價值 | 英雄頁仍公開部分分次選取資料及完整增幅裝置表。會員池依 [#684 的觀察資料規則](../agents/data-and-contracts.md#champion-pages)產生，無法保證抽到特定卡片。驗收時用未登入、免費、Member、VIP 和到期帳號對照實際差異。 |
 
-1. 套用 `supabase/migrations/20261206_vip_tier_and_prepaid_codes.sql`（Supabase SQL Editor 貼上執行，或 `supabase db push`）。
-   沒套就開 Paddle：webhook 會寫 `plan_tier` 欄位而失敗，付了錢拿不到權益。
-2. Authentication → Email Templates → Magic Link：內文要有 `{{ .Token }}`，Email 驗證碼登入才收得到 6 位數碼（中國訪客的登入方式）。
-3. 正式上線前在 Authentication → SMTP 設定自訂寄件（Supabase 內建寄件每小時只有幾封）。
+## 2. 分開驗證每個開關
 
-## 2. Paddle 後台
+Mini 的主機設定在 `/etc/wasfun/web.env`。先查 `.env.production` 的公開預設與主機覆寫。修改 `NEXT_PUBLIC_*` 後要重建，單純重啟無法更新瀏覽器裡的值。下表供核對，請勿整批開啟。
 
-1. Catalog → 建 6 個 Price：Member 月 / 年 / 30 天、VIP 月 / 年 / 30 天。30 天的兩個是 **one-time**（不續訂）。
-2. Checkout → Payment methods：打開 Alipay、KakaoPay、Naver Pay、Apple Pay、Google Pay、PayPal（網站上的錢包標章只是提示，實際能付什麼由這裡決定）。
-3. 各 Price 設 Country price overrides（土耳其、越南、巴西、墨西哥等低物價市場）。「Smart Pricing 自動換算」是否夠用 未驗證。
-4. Developer Tools → Notifications：webhook 指到 `https://wasfun.lol/api/billing/paddle-webhook`，勾 subscription.* 與 transaction.completed，抄下 secret。
-5. Developer Tools → Authentication：建 API key（伺服器用）與 client-side token（瀏覽器用）。
-6. 先用 sandbox 走一次：買 Member 月、升 VIP、買 30 天通行證、在 /plans 兌換一組預付碼。這四條路徑目前只有程式測試，沒有任何真實付款驗證。
+| 功能 | 必要條件與常見誤判 |
+| --- | --- |
+| 方案頁 | `NEXT_PUBLIC_WASFUN_PLANS=on` 且 `WASFUN_PRICE_MEMBER_MONTHLY`、`WASFUN_PRICE_VIP_MONTHLY` 都有正數才顯示 `/plans`。`/plan` 是選英雄工具。關閉方案頁仍可能從 `/account` 進入結帳。 |
+| Paddle 結帳 | `WASFUN_BILLING_PROVIDER=paddle`、`NEXT_PUBLIC_WASFUN_CHECKOUT=on`，以及第 3 節的必要設定。未指定 Paddle 會走既有 Stripe 路徑。`/membership` 會轉到 `/account`。 |
+| 會員網頁 | `NEXT_PUBLIC_WASFUN_MEMBER_PICK` 和 `NEXT_PUBLIC_WASFUN_MEMBER_EXTRAS` 分別控制 Pick 與其他功能。`/api/member/*` 由伺服器驗權，另受統計開關控制。 |
+| 桌面版 | `NEXT_PUBLIC_WASFUN_OVERLAY_DOWNLOAD` 控制頁面下載連結。`NEXT_PUBLIC_WASFUN_DEVICE_LINK` 控制 `/overlay` 綁定表單。下載可免登入，匿名上傳金鑰沒有 VIP 權益。先維持綁定關閉，待 Windows 和 macOS 都能取得代碼、綁定、啟用與到期降級。[桌面版現況](../handoffs/overlay-current-state.md#auth) |
+| 贊助 | `NEXT_PUBLIC_WASFUN_DONATE` 預設開啟，設為 `off` 才隱藏。點擊贊助連結不代表入帳。 |
 
-## 3. AdSense
+## 3. 先驗資料庫，再驗 Paddle 沙盒
 
-1. 廣告 → 依單元 → 為每個版位建一個 Display 單元（至少 `v3-augment-mid`、`v3-home`、`v3-champion`、`rail`），抄下單元 ID。
-2. 隱私權和訊息 → 啟用 Google 認證的 GDPR CMP（歐洲訪客必要）。
-3. Auto ads 建議關閉（記憶 11/26 的建議，仍是你的決定）。
+1. **資料庫。** 在獨立測試環境確認既有 billing migrations 與
+   `supabase/migrations/20261206_vip_tier_and_prepaid_codes.sql` 已套用。
+   核對 `billing_subscriptions.plan_tier`、`vip` 和 `redeem_invite`。
+   核對 Email OTP 的信件範本含 `{{ .Token }}`，確認寄件服務和實際收信。
+   帳戶頁對 CN 或簡體中文優先顯示信箱驗證。英雄池、出裝、增幅裝置英雄清單與
+   Advisor 的部分入口仍直接使用 Google 登入。逐個驗證能否登入並返回原頁。
+2. **設定。** 核對 `NEXT_PUBLIC_SUPABASE_URL`、`NEXT_PUBLIC_SUPABASE_ANON_KEY`、
+   `SUPABASE_SERVICE_ROLE_KEY`、`PADDLE_API_KEY`、`PADDLE_WEBHOOK_SECRET`、
+   `NEXT_PUBLIC_PADDLE_CLIENT_TOKEN`。依 [Paddle 沙盒說明](https://developer.paddle.com/sdks/sandbox/)
+   分開兩套帳號、價目、金鑰與通知目的地。`NEXT_PUBLIC_PADDLE_ENV=sandbox` 用於測試。
+   只有明確設為 `production` 才選正式環境。不要把金鑰、兌換碼或個資貼進 PR。
+3. **價格。** 確認 `WASFUN_PRICE_CURRENCY`。下表每格需對照顯示金額和實際商品，
+   例如 `WASFUN_PRICE_MEMBER_MONTHLY` 對 `PADDLE_PRICE_MEMBER_MONTHLY`。
+   `checkoutEnabled()` 要求 Member 月、年兩組都齊全。其他選項逐項檢查，
+   缺少對應 ID 仍可能顯示價格，送出後才收到 `bad-interval`。
 
-## 4. Mac mini `/etc/wasfun/web.env`
+   | `WASFUN_PRICE_` 和 `PADDLE_PRICE_` 共用的後綴 | Member | VIP |
+   | --- | --- | --- |
+   | 月繳 | `MEMBER_MONTHLY` | `VIP_MONTHLY` |
+   | 年繳 | `MEMBER_YEARLY` | `VIP_YEARLY` |
+   | 單次 30 天，無自動續訂 | `MEMBER_PASS_30D` | `VIP_PASS_30D` |
 
-`NEXT_PUBLIC_*` 是建置時寫進網頁的，改完要重新部署（重跑一次 main 的部署），不是只重啟。
+4. **通知。** 在沙盒將 `subscription.*` 與 `transaction.completed` 送往測試站的
+   `/api/billing/paddle-webhook`。用沙盒測月繳、年繳、升級、到期、取消、重送通知及通行證。
+   核對交易、webhook 的 `result`、權益到期時間、`/api/me/plan` 和實際功能。
+   HTTP 200 也可能是 `ignored` 或 `no-user`。通行證從事件時間起算 30 天，
+   權益另加 `GRACE_HOURS` 的緩衝。退款與拒付後的處理需要另驗。
+5. **市場。** `/plans` 依 `CF-IPCountry` 選擇呈現方式。CN 優先顯示兌換碼及已定價的
+   30 天方案。RU、BY 隱藏購買按鈕。核對實際可用的付款方式、幣別、價格預覽和結帳總額，
+   不以錢包圖示推定可付款。預付碼由 `scripts/mint_prepaid_codes.ts` 離線產生，
+   明碼只印在 stderr，SQL 只存雜湊。發碼和兌換不可重複認列為銷售。
 
-```
-# 資料庫
-SUPABASE_SERVICE_ROLE_KEY=（已有就不用動）
+程式依據為 `src/lib/plans/config.ts`、`src/lib/billing/config.ts`、
+`src/lib/billing/paddle-handlers.ts` 和 `src/components/plans/PlansStorefront.tsx`。
 
-# 顯示價格（數字，不是 Paddle ID）
-WASFUN_PRICE_CURRENCY=USD
-WASFUN_PRICE_MEMBER_MONTHLY=
-WASFUN_PRICE_MEMBER_YEARLY=
-WASFUN_PRICE_VIP_MONTHLY=
-WASFUN_PRICE_VIP_YEARLY=
-WASFUN_PRICE_MEMBER_PASS_30D=
-WASFUN_PRICE_VIP_PASS_30D=
+## 4. 驗收與回復
 
-# Paddle
-WASFUN_BILLING_PROVIDER=paddle
-PADDLE_API_KEY=
-PADDLE_WEBHOOK_SECRET=
-PADDLE_PRICE_MEMBER_MONTHLY=pri_...
-PADDLE_PRICE_MEMBER_YEARLY=pri_...
-PADDLE_PRICE_MEMBER_PASS_30D=pri_...
-PADDLE_PRICE_VIP_MONTHLY=pri_...
-PADDLE_PRICE_VIP_YEARLY=pri_...
-PADDLE_PRICE_VIP_PASS_30D=pri_...
-NEXT_PUBLIC_PADDLE_CLIENT_TOKEN=
-NEXT_PUBLIC_PADDLE_ENV=sandbox   # 只有寫成 production 才會收真錢
+- **廣告。** `.env.production` 已設定廣告開關、發佈商和預設版位。建置需有
+  `NEXT_PUBLIC_ADS_ENABLED=true`、`NEXT_PUBLIC_ADSENSE_CLIENT` 和
+  `NEXT_PUBLIC_ADSENSE_SLOT=預設單元數字ID`。`NEXT_PUBLIC_ADSENSE_SLOTS`
+  只覆寫個別版位，例如 `v3-home:1234567890,rail:2345678901`（示例）。
+  核對 `public/ads.txt` 與[Google 同意管理要求](https://support.google.com/adsense/answer/13554116?hl=en)。
+  EEA、英國、瑞士的個人化廣告需確認 Google 認證的 CMP。
+- **分眾。** 免費訪客在 CN 且廣告設定完整時，先驗首頁 `v3-home` 和英雄頁
+  `v3-champion`。再以 1199、1200 及 1760 CSS 像素寬度查看同一個上線中的增幅裝置頁。
+  `v3-augment-mid` 在 1200 以上會隱藏，兩個側欄都不放站內推廣。
+  沒有曝光的頁面不能拿來算點擊率。方案旗標關閉時連到 `/overlay`，
+  開啟後連到 `/plans`，另驗語系與落地頁。Member、VIP 及權益查詢失敗時不應載入廣告。
+  測試時不要點自己的廣告。
+- **收款。** 只有 Jason 核准且上述條件通過才切換正式設定。若帳已扣、權益未到或金額錯誤，
+  先停新結帳及升級，保留 webhook、訂閱管理和既有權益。重建後確認 `/account` 和
+  `/plans` 都無法新增付款，逐筆對帳後再評估恢復。單獨隱藏 `/plans` 不足以停收。
 
-# AdSense
-NEXT_PUBLIC_ADSENSE_SLOTS=v3-augment-mid:單元ID,v3-home:單元ID,v3-champion:單元ID,rail:單元ID
+## 5. 損益兩平與下一步
 
-# 旗標（只有你能開）
-NEXT_PUBLIC_ADS_ENABLED=true
-NEXT_PUBLIC_WASFUN_PLANS=on
-NEXT_PUBLIC_WASFUN_CHECKOUT=on
-NEXT_PUBLIC_WASFUN_MEMBER_PICK=on
-NEXT_PUBLIC_WASFUN_MEMBER_EXTRAS=on
-NEXT_PUBLIC_WASFUN_DEVICE_LINK=on
-```
+每月用[收益與成本核對表](site-behavior-loop.md#profitability)對一次帳。
+`/admin/vitals` 的 Paddle 數字是完成交易的 `grand_total`，廣告是估算值。
+缺少結算、退款、手續費或營運成本時，損益維持未知。
 
-## 5. 開完之後看哪裡
-
-- `/plans`：三張卡、月 / 年 / 30 天切換、兌換碼框。俄羅斯與白俄羅斯只顯示兌換碼。
-- `/admin/vitals` → Revenue：Paddle 完成交易（只算 production）、廣告填充率、可見率、頁面 RPM、中國站內推廣點擊。
-- 預付碼：`npx jiti scripts/mint_prepaid_codes.ts --kind vip --days 30 --count 20 > codes.sql`，SQL 從 stdout 貼到 Supabase，明碼在 stderr，資料庫只存 SHA-256。
-
-## 6. 尚未做、要你決定的
-
-- overlay 的 VIP 專屬模組（This game 自動紀錄、重抽機率、出裝推送、隊友卡、HUD 位置）目前**沒有鎖**：
-  伺服器已在 `access.kind` 回傳 `vip`，overlay 端有 `overlayTier()` 可判斷，但鎖住會讓現有免費使用者在下一版失去功能，所以等你決定。
-- 已登入免費使用者看到較長英雄清單（你 2026-10-28 的規則）與「最佳選擇回合」一句仍公開。
-- 英雄頁的 ChampionPickStages 與各增幅裝置高分段欄位尚未移到 Member。
+先看 CN 桌面訪客能否從站內推廣到達可用頁面並完成登入。其他市場先比對各版位的
+填充、可見次數和實際收益。每次只改一項，另看搜尋點擊與閱讀深度。
+若付款與權益無法對上，或無法證明新增毛利足以抵銷流失的廣告與服務成本，先不擴大投放。

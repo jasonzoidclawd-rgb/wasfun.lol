@@ -1,87 +1,135 @@
 # Overlay Current State
 
-**Status:** CURRENT OPERATIONAL HANDOFF · **Scope:** overlay focus/consent, auth, entitlement, collector, member coach, packaging · **Verified at:** 2026-10-05 against origin/main 86527dc
+**Status** — CURRENT OPERATIONAL HANDOFF, checked against source 2026-12-13
+through [#684](https://github.com/jasonzoidclawd-rgb/wasfun.lol/pull/684).
+This is a source review. For the installed version check the release and its
+`latest.json`. The Tauri identifier stays `com.mayhem-oracle.overlay` for
+compatibility. See [overlay setup](../../overlay/README.md) and
+[release procedures](../agents/hosting-and-ci.md).
 
-> **Stale since 2026-10-05; superseded facts include** the overlay rewrite and collector notes below, hosting (Mac mini since 2026-11-08, not Vercel), the CI/release workflows (`overlay-builds.yml`, `release-overlay.yml`) and the ARAMGG/ARAMKit/AramHex statistics lanes. Re-derive from code and git before trusting any section.
+## Windows and sharing terms
 
-> **2026-10-11 update (draft PR #124): the overlay is now a lean in-game layer.** The main, popup, consent and collector windows, member sign-in, the coach panel and the 1,000-line `App.tsx` are removed from the running app. What runs: one transparent click-through `overlay` window that follows the League game window (`src-tauri/src/game_window.rs`, Windows), a tray icon with a status line, diagnostics toggle, update check and exit (`src-tauri/src/tray.rs`), and the frontend in `src/overlay/` (scan loop `useAugmentScan.ts`, offer rules `offer.ts`, status text `status.ts`). Grades come from `DEFAULT_MODEL_CONFIG`, no sign-in. Nothing collects or uploads: the collector, member, settings and upload-queue Rust modules and their commands are still compiled and registered but the frontend no longer calls them, so the sections below describe code that is parked, not running. They return as a second step (owner decision "Lean first", 2026-10-11). Last version run on a real PC: v0.2.0 (before this rewrite).
+`overlay/src-tauri/capabilities/default.json` lists `overlay`, `setup`,
+`sharing`, `champselect` and `gamecard`. Keep interactive controls out of
+the transparent overlay. Rust handles click-through in `game_window.rs`.
+The retired consent and collector-control windows predate this layout.
 
-> **2026-10-28 update (draft PR stacked on #154): the collector runs again, opt-in.** It is driven by a Rust loop (`collector::start_collection_loop`), not the frontend; reads only the player's own history (`CLIENT_READS`; the snowball through other players' histories is removed from the overlay, it stays the TW crawler's alt-account lane); parses the client's real game shape (championId, `stats.playerAugmentN`); and records each augment screen with rerolls (`record_offer_screen`). Consent is a page of its own (`sharing` window) opened once after the first game, versioned by `CONSENT_VERSION`. Uploads use an anonymous per-install key (`/api/device/register`, server route in `src/app/api/device/register/`). See `overlay/README.md` "Game sharing". The sections below about collector windows and env-var uploads predate this.
-
-Context only; it grants no permission to change runtime behavior without a task. Re-derive from code before acting. Tauri 2 app in `overlay/`; the Tauri `identifier` stays `com.mayhem-oracle.overlay` (`overlay/src-tauri/tauri.conf.json`). `MAYHEM_*` env names are legacy config names.
-
-Superseded 2026-10-05: earlier versions of this file prohibited public augment win-rate pages; the owner decision of 2026-09-27 reversed that (see Public statistics policy).
-
-## Focus safety (PR #21, merged)
-
-PR #21 merged 2026-07-01 (`3717b1f`, `gh pr view 21`). The old macOS focus trap came from rendering consent and collector controls inside the fullscreen transparent overlay window. Three windows now exist:
-
-- `overlay`: fullscreen transparent visual surface (`overlay/src-tauri/tauri.conf.json`: transparent, no decorations, always-on-top, skip-taskbar).
-- `consent`: normal bounded window, decorated, non-transparent, not always-on-top.
-- `collector-controls`: small bounded always-on-top window.
-
-Current window labels: `overlay` (`overlay/src-tauri/tauri.conf.json`), `setup` and `sharing` (`overlay/src-tauri/src/setup_window.rs`), `champselect` and `gamecard`; the capability file `overlay/src-tauri/capabilities/default.json` lists them. The old `overlay/src/collector/collectorWindows.ts` (with `overlayShouldIgnoreMouseEvents`), the `set_click_through` command and `overlay/src/collector/CollectorStatus.tsx` no longer exist; the overlay window ignores cursor events in Rust (`game_window.rs`), and collector status is polled with `usePolledCommand("get_collector_status", ...)` in `overlay/src/sharing/`. Whether duplicate polling is prevented across windows was not re-verified.
+`RequireTerms` in `overlay/src/main.tsx` gates gameplay views on acceptance
+of the current sharing terms. Declining quits. Changing what is shared
+requires updating the localized terms and `CONSENT_VERSION` together.
 
 ## Auth
 
-Device-code flow, **server half implemented**:
+Three paths must be checked separately.
 
-- `POST /api/device/code` (`src/app/api/device/code/route.ts` → `handleDeviceCode` in `src/lib/api/telemetry.ts`) issues a code.
-- Signed-in `POST /api/device/link` (`src/app/api/device/link/route.ts`) links it; the account UI is `src/components/membership/AccountClient.tsx`. Returns 401 without a session.
-- `POST /api/device/token` (`src/app/api/device/token/route.ts`) answers 202 `pending` until linked, then returns the token. Schema: `supabase/migrations/20260820_device_token_exchange.sql`. Code expiry/hash details: `src/lib/api/telemetry.ts` and its deps (`src/lib/api/telemetry-deps.ts`).
-
-**Overlay client half is NOT wired.** Nothing in `overlay/src` or `overlay/src-tauri/src` calls `/api/device/code` or `/api/device/token`, and no device token is stored. Evidence:
-
-- Telemetry upload reads hand-set env vars `MAYHEM_TELEMETRY_ENDPOINT` and `MAYHEM_DEVICE_TOKEN` (`overlay/src-tauri/src/collector.rs`) and sends `bearer_auth` (`overlay/src-tauri/src/upload_queue.rs`). Without both, upload is silently skipped.
-- The member coach calls `GET /api/overlay/bootstrap` and `POST /api/overlay/game-session` with no `Authorization` header (`overlay/src-tauri/src/member.rs`), so the server's cookie-less request surfaces as unauthenticated. `MAYHEM_API_BASE` only selects the host (default `https://wasfun.lol`).
-- Tauri/Rust `reqwest` shares no browser cookies; do not try to fix this with cookies.
+| Path | Implementation and limit |
+| --- | --- |
+| Installer | `NEXT_PUBLIC_WASFUN_OVERLAY_DOWNLOAD=on` controls links on `/overlay`. `src/lib/api/downloads.ts` permits signed-out requests for Windows and Mac. `src/lib/api/deps.ts` defaults to the latest release assets unless the host pins another URL. A download is neither a sign-in nor a paid activation. |
+| Game sharing | The collector registers an anonymous per-install upload key at `/api/device/register`. Development overrides in `collector.rs` are optional. This key does not prove membership. |
+| Account linking | The server issues a code at `/api/device/code`, links it to a signed-in account at `/api/device/link` and exchanges it at `/api/device/token`. `NEXT_PUBLIC_WASFUN_DEVICE_LINK` controls the form on `/overlay`. The desktop client still lacks the code request and exchange. |
 
 ## Entitlement
 
-Overlay endpoints parse `Authorization: Bearer <deviceToken>` (`src/lib/api/overlay.ts`) and pass it to `requireActiveEntitlement({ bearerToken, resolveDeviceToken })` (`src/lib/entitlements/server.ts`, wired in `src/lib/api/deps.ts`). Bearer tokens are accepted on `/api/overlay/bootstrap`, `/api/overlay/game-session` and `/api/telemetry/upload` (`src/lib/api/telemetry.ts`). Entitlement kinds: `member`, `trial`, `overlay_tester` (`src/lib/entitlements/core.ts`).
+`src/lib/api/overlay.ts` checks the statistics switch and resolves device
+access for bootstrap and game sessions. The kind is in `access.kind` and
+`lease.kind` respectively. Active VIP takes precedence over Member and trial.
+A single-game trial lease does not confer membership. See
+`src/lib/__tests__/vip-overlay-lease.test.ts`.
 
-## Collector purpose
+`overlay/src-tauri/src/member.rs` and `overlay/src/auth/member.ts` contain
+the model and tier helpers. The retired coach panel is absent. The running
+app does not use `overlayTier()` to restrict pro modules. Before advertising
+VIP desktop benefits, demonstrate linking, activation, expiry and the return
+to free access on both platforms. Changing access requires an owner decision.
 
-The collector is an anonymous data pipeline, not the gameplay coach: privacy-bounded ARAM Mayhem match/round facts from consenting users, used for private calibration, patch-drift checks, model validation and data-quality review. Sanitizing lives in `overlay/src-tauri/src/sanitize.rs`; the server rejects identity fields with 422 (`src/lib/api/telemetry.ts`). Must never include PUUIDs, player names / Riot IDs, chat or screenshots.
+## Collector and match store
 
-Path: overlay batches (`overlay/src-tauri/src/upload_queue.rs`) → `/api/telemetry/upload` → R2 storage + Supabase receipts → nightly BigQuery load (`.github/workflows/ingest-telemetry.yml`, 03:23 UTC, `scripts/telemetry/load_bigquery.ts`; it no-ops when Supabase/GCP secrets are absent). Collector UI should stay secondary/diagnostic; never turn collector status into gameplay recommendation UX.
+The Rust collection loop runs after acceptance. Own matches can include
+the card IDs and rerolls recorded at each pick. Teammate and wider history contribute
+de-identified `snowball` games without those contributor rounds. Check
+`DAILY_EXPORT_LIMIT`, `TEAMMATE_DAILY_LIMIT` and `WIDE_DAILY_LIMIT` in
+`overlay/src-tauri/src/collector.rs` against `ANONYMOUS_DAILY_GAMES` in
+`src/lib/api/telemetry.ts`. Keep player names, Riot IDs, PUUIDs, chat and
+screenshots out of exports. See `overlay/src-tauri/src/sanitize.rs`.
 
-## Member coach state
+The collector also reads saved replays for games it already shared.
+`replay_stats.rs` sends per-player healing and shielding on teammates,
+augment damage, champion and team to `/api/telemetry/replay-stats`.
+During upload `src/lib/api/telemetry.ts` can record device version and
+country, region, city and rounded position from Cloudflare. Include this
+when reviewing the sharing terms, [Store listing](../operations/microsoft-store.md)
+and privacy notice.
 
-Code exists end to end: bootstrap + signed model package verification and cache, per-game lease (`overlay/src-tauri/src/member.rs`), the coach panel UI (`overlay/src/components/CoachPanel.tsx`) no longer exists in `overlay/src`, member snapshot helpers `overlay/src/auth/member.ts` (recommendations show only when collector consent is accepted and member access is enabled). In practice it cannot authenticate until the Auth client half above exists. Scoring twins live in `overlay/src/scoring/` and `src/lib/scoring/` and must be edited together (parity: `src/lib/__tests__/cross-parity.test.ts`).
+Match batches go to `/api/telemetry/upload`, R2 and Supabase receipts. The
+`WASFUN_TELEMETRY_DRAIN=1` switch enables the match-store drain. The
+nightly `ingest-telemetry.yml` job loads stored batches separately.
+[Web pool observations](../pipeline/lane-contract.md#champion-pool-observations)
+use the match store. They do not replace the overlay's own offer model.
 
-## Packaging / platform
+## Packaging and statistics
 
-- CI built **Windows only** when verified: `.github/workflows/overlay-builds.yml` (replaced `windows-overlay.yml`; path-filtered; runs overlay tests, `cargo test`, artifact audits, NSIS installer, and now also the macOS build on the Mac runner) and uploads an **unsigned** artifact, retention 7 days.
-- When verified, no macOS CI job, no updater configuration, and no release-publishing workflow were found (since then `release-overlay.yml` was added) (`.github/workflows/` listing; no updater keys in `overlay/src-tauri/tauri.conf.json`). macOS local builds follow the Rust-release rule in `CLAUDE.md`.
-- 2026-11-13: a build without the release key (PR test build, local build) cannot use the signed updater; its tray line names the latest release and "Check for updates" installs that release over it (`overlay/src-tauri/src/release_install.rs`: macOS unpacks into `/Applications/wasfun.lol.app` and reopens, Windows runs the NSIS installer with `/P /R`), only once no game is running. Unsigned path, test builds only; the owner ran a 0.3.0 test build for six days before this.
-- Download gating: the `/overlay` page link shows only with `NEXT_PUBLIC_WASFUN_OVERLAY_DOWNLOAD=on` (`src/lib/plans/flags.ts`, `src/app/[locale]/overlay/page.tsx`). `GET /api/downloads/overlay?platform=windows|mac` (`src/lib/api/downloads.ts`) requires a signed-in user with an active member/trial/overlay_tester entitlement, then redirects to `MAYHEM_OVERLAY_WINDOWS_URL` / `MAYHEM_OVERLAY_MAC_URL` (`src/lib/api/deps.ts`); 503 if unset.
-
-## Public statistics policy
-
-- Owner decision 2026-09-27 (`CLAUDE.md`): augment win/pick rates across all champions may render on public pages, server-side via `src/lib/augments/broadcast-stats.ts`, never in `public/data/`. Kill switch `WASFUN_AUGMENT_STATS=off` (`src/lib/stats/kill-switch.ts`).
-- Provider per-champion augment win rate is a copy of the global rate; never present it as a champion's own. Synergy stays member-gated.
+- `overlay-builds.yml` builds test artifacts for Windows and macOS.
+  `release-overlay.yml` publishes the installer, MSIX, macOS archive and
+  updater metadata. Check [Store submission](../operations/microsoft-store.md)
+  and [macOS signing](../operations/macos-signing.md) separately from packaging.
+- Local and PR builds without the release key use `release_install.rs` to
+  install a release when no game is running. Store builds rely on the Store.
+- Check [statistics semantics](../agents/data-and-contracts.md#data-and-statistics)
+  before attributing a rate to a champion. The provider must explicitly
+  mark the field `champion-specific`. The bundle contains tiers.
+  `overlay/src/overlay/Badge.tsx` can also display augment win and pick
+  rates fetched at runtime. Keep both scoring implementations in
+  sync (`cross-parity.test.ts`). Check [Riot policy and launch conditions](../operations/monetization-launch.zh-TW.md)
+  before any commercial rollout.
 
 ## Compliance boundary
 
-Wide lane (2026-11-18, owner decision "B. 再往外一層", owner-accepted Riot developer-policy risk): `collector.rs` `read_wide_games` reads, while the client is idle, the history of players from the player's own games and one step further, sends only newest-patch Mayhem games as `snowball`, at most 800 a day (server `ANONYMOUS_DAILY_GAMES` 1000); `CONSENT_VERSION` 4 asks every player again. Unverified until a release runs it: how many game pages a day the client really gives.
-
-Teammates (2026-11-07): the champion select panel shows two things for the player's own team. (1) Composition from champions only: 承傷 / 輸出 / 治療護盾 / 控場 against an average team and the damage-type split (`overlay/src/model/teamRoles.ts`), from the provider's per-champion game averages via `/api/overlay/champion-strength` `roles`. (2) A 本隊五人 table (owner decision 2026-11-07, "照抄 alunhex 實力分+馬標籤"; an owner-accepted Riot-policy risk, not an approval): `overlay/src-tauri/src/teammates.rs` reads each own-team player's history list (`/lol-match-history/v1/products/lol/{puuid}/matches`, a second page of 50 only when the first has under 3 Mayhem games; puuid checked by `lcu::is_safe_puuid`), keeps up to 20 Mayhem games of 5+ minutes, then in the background reads the game page (`/lol-match-history/v1/games/{id}`, the client fetches it from Riot) of each player's newest 10, 4 at a time, keeping only that player's side's damage total and their healing/shielding on teammates. `overlay/src/model/teammates.ts` scores 0–100 (owner picked option A of the 2026-11-07 card, after a Fable design pass): 60% share of the side's damage to champions against the champion's average share (an enchanter's healing beside it; damage per minute until the page is read), 20% KDA against the champion's, 20% win rate; an AFK game counts at the floor; shrunk towards 50 with few games. Labels by rank with 4+ scored players, from score bands (65/55/45/35) with fewer, 大哥 / 上等馬 / 中等馬 / 混子 / 下等馬. Each row also shows the share, KDA and a build line (常規 / 偏門 / 亂出: share of finished items in the champion's common builds from `roles.items`), never scored. Never the enemy team, never a player whose name the client hides (streamer mode); tray switch "Show teammates' recent games" (`teammate_scores`, default on). Data collection (owner, 2026-11-07 "照著Ａ做都能順便收集數據"): the game pages read are handed to `collector::queue_teammate_games`, which uploads them de-identified (`sanitize_match`, source `snowball`, no contributor rounds; games the player is in are left to their own sharing) once accepted, at most `TEAMMATE_DAILY_LIMIT` 160 a day on top of the own 40; the server's `ANONYMOUS_DAILY_GAMES` is 200, pinned to the sum by a test. Privacy page and the sharing consent text say so; `collector::CONSENT_VERSION` 3 asks every player again. The risk: Riot's developer policy approves only "(self) player stats" and "Aggregate player stats (no specific players)" and forbids "MMR or ELO calculators" (quotes: team memory `riot-policy-teammates-2026-11-07`); Riot registration may require removing the table. Not verified in a live client: the list's `item0`..`item5` and stats fields, the game page's `totalHealsOnTeammates` / `totalDamageShieldedOnTeammates`, and whether Mayhem item ids are 22xxxx copies (both sides are compared by base id). Since 2026-11-07 (owner card "貼在客戶端原位", after his first 0.3.5 screenshots) the per-player line (label, score, last results, share/KDA/build) is drawn beside the client's own team row (right of its separator lines, label/score/last results over share/KDA/build; inside the row it hid the names once its text was 13px, owner 2026-11-07 「字體太小」), and each bench slot of the client's strip gets the champion's tier and win-rate gap with the best swap ringed (`overlay/src/champselect/ClientMarks.tsx`); the panel keeps the player's champion and a team card (average + composition). Positions are fractions of the client window from `overlay/src/model/clientLayout.ts`, measured from one 1024×576 macOS screenshot with a one-player team; five-row spacing assumes the list stays centred with the same row height (unverified).
+The wide history lane and teammate display carry policy risk. Preserve the
+sharing boundary, the team's own side and hidden-name exclusions. Check
+`teammates.rs`, `ClientMarks.tsx`, `WASFUN_TEAMMATE_SCORES` and the player's
+tray setting. A teammate score, a predicted offer and an observed pick have
+different meanings. Owner preview features remain owner-only targets.
+Review them against [Riot's League rules](https://developer.riotgames.com/docs/lol#game-policy_examples-of-unapproved-use-cases)
+before changing access.
 
 Overlay work is compliance-sensitive: no game automation, hidden-information access or client injection without explicit review. Do not expose game-session information the player could not normally know. This does not prohibit the advisor's logic over public patch data, the player's champion kit, visible augment offers, items, and explainable multiple-choice recommendations.
 
 The overlay finds the League client through files only (2026-10-09): Riot's install metadata names the install folder, the client's `lockfile` gives the local API port and token (its logs only when the lockfile exists but cannot be read or parsed), and credentials count only when that port answers, since a crash leaves a stale lockfile. The OCR language is the `locale` in Riot's product settings or the client's `Config/LeagueClientSettings.yaml`, whichever was written last (`overlay/src-tauri/src/lcu.rs`, `ocr.rs`). It never lists processes or reads another process's memory; the former `sysinfo` lookup asked to open every process with memory-read rights, the game included. On Windows it opens no other process: League's window is matched by title, because xcap names a window's app by opening its process (that is used only on macOS, where it reads the window list), and only monitors are captured. `src/lib/__tests__/overlay-no-process-access.test.ts` guards the first-party code, the manifest and Cargo.lock; dependencies' internals are outside it.
 
-The one write to the client (owner decision 2026-10-24, "Client item set, automatic"; the earlier handoffs' "stay read-only" line is superseded for this single path): in ARAM Mayhem champion select the overlay adds the champion's ARAMKit build paths to the player's item sets, so the game's shop shows them on its 建議 tab. It uses `PUT /lol-item-sets/v1/item-sets/{summonerId}/sets` and nothing else (pinned by `the_only_client_write_is_the_item_set_list` in `lcu.rs`); the summoner id and champion come from the already-read champ-select session, the map from the game session. The client replaces the whole list on a write, so `overlay/src-tauri/src/item_sets.rs` reads it fresh, keeps every set that is not titled `wasfun.lol: …` as the raw JSON, writes nothing when the read fails, reads again afterwards and puts the original list back if any of the player's sets went missing. It never touches runes, picks, bans or the game. Tray item "Add builds to the in-game shop" switches it off (`import_item_sets` in `settings.json`). Verified written (2026-11-07, read-only file check on the Mac mini): `Config/ItemSets.json` held `wasfun.lol: 輔助` and `wasfun.lol: 法術` for Milio (902) on map 12 with 22xxxx ids beside the player's own set, which was kept. First seen in a game 2026-11-07 (0.3.5, owner's screenshots, a custom room with only him on the team): the sets appear under the shop's 道具組合 tab (dropdown `wasfun.lol: 法術` etc.), not 建議, and every 22xxxx id was hidden, so only the base-id starting items showed and the first item of the row rendered as a clipped sliver. Each item was then written under its base id and its 22xxxx copy; since 2026-11-16 (owner's screenshot of the list still cut on the left) only the base id is written (`overlay/src/model/itemSet.ts`), as CommunityDragon marks every 22xxxx copy `displayInItemSets: false` and Mayhem's shop shows base prices. Seen in a Mayhem queue game (2026-11-07, Caitlyn, 1920×1080): no item showed twice, but the shop cuts about 30 px off the left of every block: the first item and the first two characters of its heading (「核心路線 1」 read 「路線 1」, 「開局」 and 「鞋子」 showed nothing). #305 then padded every block with a spare first item and indented headings; the next Mayhem game on that build (same 1920×1080) showed the list whole, so the spare showed twice. The cut is the shop's state at that moment (a horizontal offset, possibly a trackpad swipe or a transition), not its layout, so blocks are written plainly again; the starting block's heading keeps its win rate. Since 2026-11-07 the champion select panel names the sets once written (`shopSets` in `get_champ_select_view`, kept in memory by `item_sets_lcu.rs`), and in game the overlay draws no build card for the champion whose sets went in (owner decision 2026-11-07: the shop's item set is the build UI) (`shopChampionAfter` in `itemSet.ts`), after a player asked for the build in the shop instead of text over the game.
+### Shop item sets
 
-2026-11-27 (draft PR, owner's Fiora game): the overlay was opened 54 s after the game started (Mini logs: champion select 03:00:07-03:00:53, overlay start 03:01:47), so nothing was written, the shop's 建議 tab was empty and the in-game build card showed. Now `import_item_sets` also accepts a Mayhem game in progress: the summoner id comes from one GET of `/lol-summoner/v1/current-summoner` (`lcu.rs` `CURRENT_SUMMONER_PATH`, pinned), the champion from the game's live data (`itemSetTarget` in `engine.ts`), the write and its checks are the same (`import_in_game_with`). Not seen in a live game: whether a shop that is already open re-reads the list (the player may need to close and reopen it). The tray line "Build card in game" cycles at the shop / kept on screen / hidden (`build_card` in `settings.json`).
+The owner authorized one client write on 2026-10-24. The overlay replaces
+the item-set list through `PUT /lol-item-sets/v1/item-sets/{summonerId}/sets`.
+See `the_only_client_write_is_the_item_set_list` in `lcu.rs`. Keep runes,
+picks, bans and gameplay untouched. The tray setting “Add builds to the
+in-game shop” controls `import_item_sets`.
 
-2026-11-13/14 (#350, #355, merged on `main`; players get them with the first overlay release after the merge): besides up to 4 play-style sets the list carries one set per key augment (at most 8 in all, `MAX_SETS` in `item_sets.rs`). In game, when an augment screen closes, the card under the pointer is taken as the pick (`overlay/src/model/takenAugment.ts`; the client has no endpoint for it) and `switch_item_sets` (`item_sets_lcu.rs`) rewrites the list champion select wrote, our sets only, with that augment's set first and marked ★, through the same PUT. Not yet seen in a live game: whether the shop re-reads the list mid-game, and how often the pointer guess is right. Since 2026-11-16 (owner: champion select should show "top builds by play style") the panel lists each play style (5%+ of games) with its most built core and the augments whose own build is that style (the 2 most taken, then the best by win rate, each taken in 1%+ of games; `styleBuilds` in `overlay/src/model/keyAugments.ts`) in place of the key augment list; the shop's augment sets still follow `keyAugments`.
+- **When** — In Mayhem champion select, `itemSetTarget` in
+  `overlay/src/overlay/engine.ts` uses the locked champion. If the player
+  starts the overlay during a Mayhem game, it can use the current champion
+  and the local summoner instead. The November 27 Fiora report predates
+  this late-start path.
+- **What** — `overlay/src/model/itemSet.ts` builds up to eight sets for play
+  styles and augments, using base item IDs. The November 7 owner screenshots
+  (0.3.5) placed sets in the shop's **Item Sets (道具組合)** tab. The shop
+  hid the `22xxxx` variants. Later screenshots showed inconsistent clipping,
+  so avoid duplicate padding items. See `styleBuilds` for the champion
+  select panel and `shopChampionAfter` for in-game build card visibility.
+- **Preservation** — `write_sets` in `overlay/src-tauri/src/item_sets.rs`
+  reads the full list first and skips the write if the list is unreadable.
+  It keeps sets outside the app's title prefix, reads back the result and
+  attempts to restore the original list if a player set is missing.
+  `Unverified` and `RestoreFailed` both need investigation. The Mini's
+  November 7 Milio check found the player's set alongside the app's sets.
+- **Reordering** — `takenAugment.ts` infers a pick from the last pointer
+  position before a three- or four-card screen closes. When a matching
+  build exists, `useItemSetSwitch.ts` can move its starred set to the front
+  through the same write path. Pick accuracy and whether the open shop
+  refreshes after a late import or switch still need live checks.
 
-## Next steps (future, not started)
+## Open checks
 
-1. Overlay device-code client: request a code, show it, poll `/api/device/token`.
-   Prior art: unmerged remote branch `feat/overlay-device-auth-live` (last commit 2026-08-28, far behind `main`, no open PR) has `2c1e497 feat(overlay): device-link authorization for the member path`; evaluate it before re-implementing.
-2. Secure device-token storage in the desktop app (replacing hand-set `MAYHEM_DEVICE_TOKEN`).
-3. Send `Authorization: Bearer <deviceToken>` on bootstrap, game-session and telemetry upload; retire the env-var path.
-4. ~~Signing + release pipeline and macOS CI~~ done: `release-overlay.yml` (signed updater, Windows NSIS + MSIX, macOS archive, `latest.json` in `wasfun.lol-releases`) and `overlay-builds.yml` (both OSes on the Mac runner). Remaining: a Developer ID for notarization (`docs/operations/macos-signing.md`) and Microsoft Store submission (`docs/operations/microsoft-store.md`).
+- The account-link path and client enforcement above remain release gaps.
+  Keep anonymous uploads independent of paid device access.
+- Check the shop and pointer assumptions above in game. A successful
+  build cannot establish either behavior.

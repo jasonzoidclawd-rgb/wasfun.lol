@@ -8,13 +8,22 @@ A tray icon and one transparent, click-through window. The window sits exactly
 on the League game window. In an ARAM: Mayhem game it watches for the blue
 button the game puts under the cards of every pick (augments, Pentakill ability
 upgrades, stat anvils); while that button is up it reads the three cards and
-puts ARAMKit's tier for your champion above each augment (S+ to C, the tier
-the site's champion pages show; `champion-tiers.json`, built by
-`scripts/sync-data.mjs` with letters only and a 400-game floor). Once the button
+shows a champion-specific tier where one is available. The bundled
+`champion-tiers.json` comes from `scripts/sync-data.mjs`. It carries
+tier numbers for the S+ to C badges, with a 400-game floor, when the
+source has champion-specific data and statistics are enabled. The
+running app can also display win and pick rates from
+`/api/overlay/champion-rates` in `src/overlay/Badge.tsx`. Check the
+[release conditions](../docs/operations/monetization-launch.zh-TW.md)
+before distributing or marketing these features. The
+[web pool rules](../docs/agents/data-and-contracts.md#champion-pages)
+do not determine which cards get desktop badges.
+
+Once the button
 is gone it clears and waits for the next one. On Windows
 League must be in Borderless or Windowed (Exclusive Fullscreen cannot be drawn
 over); on macOS the overlay also sits above Fullscreen. In champion select it
-also adds your champion's ARAMKit builds to the game's own shop, as item sets on
+also adds the available builds for your champion to the game's own shop, as item sets on
 its 道具組合 (Item Sets) tab: one `wasfun.lol: …` set per play style and one per
 key augment (at most 8, `item_sets.rs`), written through the League client's
 item-set list. In game, when an augment screen closes, the overlay takes the card
@@ -37,26 +46,30 @@ On macOS (10.15 or later, Apple silicon; published by Release Overlay beside the
 Windows installer) the app asks once for Screen Recording, which it needs to read
 window titles and the cards. macOS applies the permission after the app is
 reopened; until then the tray says so, and its "Screen Recording settings…" item
-opens the right pane. Release and PR test builds are signed with wasfun's own
-self-signed certificate on the Mac mini (`scripts/mac-sign-app.sh`), so one grant
-lasts across updates; it is not notarized, so a fresh download still needs Open
-Anyway (`docs/operations/macos-signing.md`). A local `npx tauri build` stays
+opens the right pane. PR builds use wasfun's certificate. Releases use it when
+Developer ID is unconfigured. With all six Apple settings present the
+release workflow instead requires signed, notarized and stapled output.
+Check [macOS signing](../docs/operations/macos-signing.md) for the
+difference in installation and permission prompts. A local `npx tauri build` stays
 ad-hoc signed (`signingIdentity: "-"`), and macOS ties an ad-hoc grant to that
 exact build, so every local rebuild needs the grant again: `tccutil reset
 ScreenCapture` with the `identifier` from `tauri.conf.json`, reopen the app,
 allow it. The game window is found in the system window list
 by its title (`game_window/macos.rs`); nothing reads the game process.
 
-Member sign-in is parked: its Rust module still compiles, but nothing calls it.
+The installer is available without signing in. The Rust shell registers
+membership commands, but the app still lacks a sign-in flow and does not
+use `overlayTier()` to control desktop features. A game-sharing key
+cannot unlock VIP. See [linking and entitlement](../docs/handoffs/overlay-current-state.md#auth).
 
 **Game sharing** (`src-tauri/src/collector.rs`), a condition of using the free
 app (owner decision 2026-10-29). At launch, until the player accepts, the
 sharing terms open (`src/sharing/`, 13 languages) and the overlay and champion
 select panel stay empty (`RequireTerms`); declining quits. There is no pause:
-the tray's "Game sharing…" only shows the page again. Once accepted, the
-collector looks at the client every minute, never during champion select
-or a game, and reads only the player's own match history and those games'
-details (`CLIENT_READS`, GETs, pinned by a test). In Mayhem champion select
+the tray's "Game sharing…" only shows the page again. After acceptance, the collector reads the player's own
+match history, game details and saved-replay directory via the client's
+local API while idle (`CLIENT_READS`). The wider collection described
+below runs separately. In Mayhem champion select
 the panel reads the recent games of the players on the player's own side for
 their scores (`src-tauri/src/teammates.rs`, tray switch "Show teammates'
 recent games"); the game pages it reads are queued in the same de-identified
@@ -77,7 +90,14 @@ player's own games are sent, the collector also reads the history of the
 players in those games and of the players in the games found there
 (`WIDE_DEPTH` 2), keeps only Mayhem games on the newest patch seen, and sends
 them de-identified as `snowball` games, at most `WIDE_DAILY_LIMIT` (800) a day.
-Player ids stay in memory and are never stored or sent.
+Player ids used to find those games stay in memory.
+
+For saved replays of games already shared, `src-tauri/src/replay_stats.rs`
+reads champion, team, healing and shielding on teammates and augment
+damage per player. Summaries go to `/api/telemetry/replay-stats`. The
+server can record country, region, city and rounded coordinates from
+connection headers on upload. Check the [privacy notice](https://wasfun.lol/privacy)
+against `src/sharing/strings.ts` and `src/lib/api/telemetry.ts` in the web project.
 
 **Microsoft Store** (`scripts/pack-msix.mjs`): every release also carries the
 Windows build as `wasfun.app_<version>_x64.msix` for Partner Center, packed on
@@ -95,8 +115,8 @@ a real environment variable in the shell that starts Tauri — it is *not* a
 `VITE_*` variable and is *not* loaded from any `.env` file.
 
 - Unset → defaults to `https://wasfun.lol`.
-- Set → every request above goes to that origin instead, so a dev build never
-  registers with or uploads to production. `MAYHEM_TELEMETRY_ENDPOINT` still
+- Set → these requests use the configured origin. For an isolated local run
+  point it to the local web server and check overrides first. `MAYHEM_TELEMETRY_ENDPOINT` still
   overrides the upload URL alone.
 
 From the repo root, the deterministic dev launch is:
@@ -113,18 +133,21 @@ Bundled game data under `public/data/` is untracked and regenerated by
 
 ## Local aramhex test (never in a release)
 
-aramhex's public dataset (github.com/czgreat/aramhex-data) is CC BY-NC, so it
-can be tried on your own machine only. Write its numbers next to the app's
-data and build with the test feature; badges then show aramhex's win rates
-(all picks; aramhex has no per-pick split, and its letters are derived
-locally), while builds stay ARAMKit's:
+The `aramhex-test` feature reads a file created locally by
+`overlay/scripts/aramhex_local_rates.py`. Keep the experiment out of
+release builds. [AramHex](https://github.com/czgreat/aramhex-data)
+publishes under CC BY-NC 4.0. The web pipeline also has an independent
+[gap provider](../docs/pipeline/lane-contract.md#statistics-providers).
+Review the actual feed and permission for its use separately.
+
+To run the local test from the repository root, use the current checkout.
 
 ```bash
-python3 overlay/scripts/aramhex_local_rates.py --repo ~/Desktop/wasfun.lol
+python3 overlay/scripts/aramhex_local_rates.py --repo "$PWD"
 cd overlay && npx tauri build --features aramhex-test
 ```
 
-Diagnostics then read `rates: aramhex (local test, CC BY-NC) 26.21 …`. A build
+Look for `rates: aramhex (local test, CC BY-NC)` in diagnostics. A build
 without `--features aramhex-test` never reads the file.
 
 ## Upgrading from a Mayhem Oracle build

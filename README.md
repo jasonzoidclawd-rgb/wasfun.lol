@@ -14,41 +14,44 @@ the spec.
 ```bash
 git clone https://github.com/jasonzoidclawd-rgb/wasfun.lol.git
 cd wasfun.lol
-npm install
+npm ci             # Node 22, as in .github/workflows/ci.yml
+npm --prefix overlay ci
 npm run dev        # http://localhost:3000
 ```
 
 Locale routes: `/` (en) and `/<code>` for every other locale in `src/i18n/locales.json`.
 
-Verification (also the pre-handoff floor): `npm test`, `npx eslint src scripts`,
-`npm run build`, `(cd overlay && npm run build)`.
+Before handoff run `npm test`, `npx eslint src scripts` and `npm run build`.
+For the overlay also run `npm --prefix overlay run build`. See [agent rules](AGENTS.md)
+for the Rust release checks. The production build reads `.env.production`.
+For local tests keep payments in sandbox and override ads with
+`NEXT_PUBLIC_ADS_ENABLED=false`.
 
-## Surfaces
+## What people can use
 
-Pages live under `src/app/[locale]/`:
+Routes live under `src/app/[locale]/`. Code, configuration and a working
+purchase are three separate things.
 
-- Public: home, `tier-list`, `champions/[slug]` (Overview + plan), `augments`,
-  `items`, `headliners`, `patch-notes`, `guides` (with `src/content/guides/`),
-  `pick` (in-game pick screen), `plan` (champion plan picker), `damage-sim`,
-  `tools`, `method`, `about`, `contact`, `feedback`, `overlay`, legal pages.
-- Member: `advisor` (live, server-gated), `account` (invite-code entry, sign-in,
-  device linking; `membership` redirects here).
-- Dark behind flags, off in production: `plans` (Free/Member/VIP; VIP is a
-  placeholder), Stripe checkout/portal, ads (`src/lib/ads/adsense.ts`), the donate
-  button, overlay download, member extras (`src/lib/plans/flags.ts`,
-  `src/lib/billing/config.ts`). Don't treat them as available features.
+| Route | What it does |
+| --- | --- |
+| `/champions/<slug>`, `/augments/<slug>` | Public reference pages. Keep them cacheable. The browser reads country and plan from `/api/me/plan`. |
+| `/plan`, `/champions/<slug>/plan` | Public champion picker and Plan tab. |
+| `/pick/<slug>` | Pick grid. `/companion` redirects to `/pick`. Extra in-game controls depend on the Member Pick flag and plan. |
+| `/champions/<slug>/pool`, `/advisor` | Session-aware routes. The server checks access before returning member content. |
+| `/account`, `/overlay` | Sign-in, invite redemption and billing on Account. `/membership` redirects there. Overlay hosts downloads and the optional device-link form. |
+| `/plans` | Free / Member / VIP storefront. Returns 404 without the Plans flag and both monthly display prices. Checkout has its own gate. |
 
-`/plan` (champion plan picker) is not `/plans` (dark pricing page).
+Other public routes include `/tier-list`, `/items`, `/headliners`, `/patch-notes`,
+`/guides`, `/damage-sim`, `/tools`, `/method`, `/about` and support and legal pages.
 
-## Stack
+## Stack and releases
 
-Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · next-intl ·
-Supabase (auth, entitlements, telemetry receipts) · Stripe (built, flag-off) ·
-self-hosted Mac mini behind a Cloudflare Tunnel (a launchd loop deploys `main`
-within about 5 minutes when a web path changed; `deploy/mac-mini/`,
-`docs/operations/mac-mini-hosting.md`) · GitHub Actions on self-hosted runners on
-the same Mini (`docs/operations/mac-ci-runner.md`) · optional Tauri 2 overlay in
-`overlay/`.
+Next.js 16 App Router, React 19, TypeScript, Tailwind CSS v4, next-intl,
+Supabase and an optional Tauri 2 overlay. A [Mac mini](docs/operations/mac-mini-hosting.md)
+serves the site behind Cloudflare Tunnel and runs [self-hosted CI](docs/operations/mac-ci-runner.md).
+The deploy loop checks every five minutes for a green commit on `main` with
+web changes. Check the [release marker](https://wasfun.lol/.well-known/wasfun-release.txt)
+for the deployed commit. A documentation change alone does not rebuild the site.
 
 ## Generated data pipeline
 
@@ -56,8 +59,8 @@ the same Mini (`docs/operations/mac-ci-runner.md`) · optional Tauri 2 overlay i
 scheduled once a day at 22:00 UTC (06:00 Taipei, plus manual dispatch),
 and `patch-watch.yml` starts it early when Riot's notes, CommunityDragon or
 ARAMKit move; `update-pbe-preview.yml` every 6 h; `freshness-check.yml` reports
-only. Publish workflows run the CI gates themselves before pushing to `main`, so
-a failing test blocks the publish.
+only. Publishers run their own required checks before pushing to `main`.
+See the [lane contract](docs/pipeline/lane-contract.md) for fallback and failure handling.
 
 `public/data/` is generated — never hand-edit. Freshness and the current patch
 are read from `public/data/pipeline-status.json` and `public/data/meta.json`,
@@ -66,7 +69,8 @@ never from this README.
 | Source | Provides | Code |
 |--------|----------|------|
 | ARAMKit | Augment and champion statistics (public files, first in precedence) | `scripts/fetch_aramkit_stats.py` |
-| AramHex | Gap filler, only while ARAMKit has no release for Riot's structural patch | `scripts/fetch_aramhex_stats.py` |
+| wasfun | First gap source while ARAMKit lacks the structural patch, subject to deduplication and coverage checks | `scripts/fetch_own_stats.py` |
+| AramHex | Second gap source if wasfun cannot promote | `scripts/fetch_aramhex_stats.py` |
 | ARAMGG | Augment and champion statistics (developer API; used when ARAMKit does not promote) | `scripts/fetch_aramgg_stats.py` |
 | arammayhem.com | Roster; augment win/pick rates fallback until a provider has promoted (HTML scrape; internal feed) | `scripts/scrape_arammayhem.py` |
 | CommunityDragon | Champion/item/augment structure and icons | `scripts/scrape_community_dragon.py`, `scripts/cdragon_patch_pipeline.py` |
@@ -74,13 +78,12 @@ never from this README.
 | LoL wiki | Augment descriptions, item passives | `scripts/augment_wiki_feed.py`, `scripts/enrich_wiki.py` |
 | Riot patch notes | Patch version and prose metadata | `scripts/scrape_patch_notes.py` |
 
-Statistics providers run in this order (`scripts/update-data.sh`): ARAMKit,
-then the AramHex gap lane only while ARAMKit lacks Riot's structural patch,
-then ARAMGG, with the arammayhem scrape as the fallback until a provider has
-promoted; feeds are never mixed across providers. The live provider is
-`statistics.augment_stats.provider` in `public/data/pipeline-status.json`. The
-offline Model C tooling (`scripts/aramgg_present.py`) is not a provider and has
-no production consumer.
+The live statistics provider is `statistics.augment_stats.provider` in
+`public/data/pipeline-status.json`. Rates move as whole feeds. A separate
+Update Data step builds `data/internal/own-champion-augments.json` from
+end-of-game observations. It supplements which cards appear in a champion's
+pool, without changing the source of the rates. See [champion pages](docs/agents/data-and-contracts.md#champion-pages)
+for differences between the member Overview, Pick and Plan.
 
 ## Disclosure ladder
 
@@ -90,36 +93,36 @@ rates rendered server-side) < member (server-gated via
 telemetry, secrets). Enforced by `scripts/export_public_catalog.py` and
 `src/lib/__tests__/public-data-boundary.test.ts`. Details: `AGENTS.md`.
 
-## Membership and billing
+## Membership, billing and ads
 
-Membership is live via invite code redemption (entitlement kinds `member`,
-`trial`, `overlay_tester`). Stripe checkout, portal, webhook and a 7-day trial
-are built but off (`NEXT_PUBLIC_WASFUN_CHECKOUT`); their routes 404 until
-enabled. Nothing can currently be purchased.
+- Active `member` and `trial` entitlements map to Member, `vip` to VIP.
+  `overlay_tester` alone maps to Free. Access can come from a code, so an
+  entitlement alone cannot establish revenue.
+- New multi-tier billing uses Paddle (`WASFUN_BILLING_PROVIDER=paddle`).
+  The existing Stripe path defaults to single-tier Member. See
+  [checkout conditions](src/lib/billing/config.ts) and [plan flags](src/lib/plans/flags.ts).
+  The storefront can [change a subscription when a pass is selected](docs/plans/2026-12-06-monetization-and-tiered-plans.md#vip-upgrade-blocker).
+  Resolve this before launch. Desktop sign-in and feature enforcement also
+  remain incomplete.
+- The checked-in production build enables ad slots and Donate defaults on.
+  Check [site approval and eligible pages](docs/operations/site-behavior-loop.md#search-eligibility-and-ad-review)
+  separately. Display also depends on host settings, consent, market, plan and fill.
+  A CN house promo leads to `/overlay` or `/plans` according to the Plans flag.
+- Before expanding monetization, review [Riot and provider restrictions, launch checks and break-even](docs/operations/monetization-launch.zh-TW.md).
+  The [measurement guide](docs/operations/site-behavior-loop.md) explains which
+  readings on `/admin/vitals` need reconciliation.
 
 ## Overlay, device auth, telemetry
 
-The optional Tauri 2 overlay (`overlay/`) is compliance-sensitive: no game
-automation, hidden-information access, or client injection without explicit
-review. Every overlay change is built for Windows and macOS on the Mac
-runner (`overlay-builds.yml`; Windows cross-compiled with cargo-xwin, macOS
-signed with wasfun's self-signed certificate, PR test builds copied to
-`/Users/Shared/wasfun-test-builds/pr-<n>/`, nothing published). Actions →
-Release Overlay (`release-overlay.yml`) publishes the Windows installer, the
-Microsoft Store package, the macOS update archive and the updater's
-`latest.json` to `wasfun.lol-releases`; merged overlay code reaches players only
-with the next release.
+The [overlay handoff](docs/handoffs/overlay-current-state.md) covers device
+linking, sharing terms and the Windows/macOS release process. A merge alone
+does not update installed apps. Download links are flag-controlled. The
+download endpoint accepts signed-out requests for configured platforms.
 
-Device auth: the server half is implemented (`/api/device/code|link|token`,
-migration in `supabase/migrations/`); the overlay client is not wired to it
-yet (except `/api/device/register`, an anonymous per-install upload token that the
-collector uses), so the member coach shows unauthenticated.
-
-Telemetry: the overlay collector sends anonymous, de-identified data to
-`/api/telemetry/upload` → R2 + Supabase receipts → drained into the Supabase
-match store (`telemetry_matches`, `telemetry_participants`,
-`telemetry_round_choices`; `src/lib/telemetry/drain.ts`) → nightly BigQuery load
-(`ingest-telemetry.yml`, no-op without its secrets).
+The collector uses an anonymous install key from `/api/device/register`. This
+is separate from the account-link flow. De-identified uploads go to R2 with
+Supabase receipts. The match-store drain requires `WASFUN_TELEMETRY_DRAIN=1`.
+The nightly `ingest-telemetry.yml` job reads stored batches separately.
 
 ## Locales
 
@@ -148,11 +151,11 @@ wasfun.lol/
 
 ## Docs authority
 
-`CLAUDE.md` (owner priorities, contracts, source-of-truth hierarchy),
-`AGENTS.md` (agent rules and Codex handoffs), `docs/README.md` (lifecycle index
-of every doc), and the canonical design baseline above. Handoffs, plans and
-reviews are context to verify, not authority.
+Start with [AGENTS.md](AGENTS.md) for owner priorities and source precedence.
+[CLAUDE.md](CLAUDE.md) imports it. The [docs index](docs/README.md) identifies
+which decisions remain in force, which describe a target and which are historical.
 
 ## License
 
-MIT
+MIT. This checkout has no standalone license file. Check third-party data,
+artwork and reuse terms separately before commercial use.

@@ -1,8 +1,7 @@
 # Hosting, CI and releases
 
-Moved verbatim from the always-on `CLAUDE.md` / `AGENTS.md` on 2026-12-02 so agents read it on demand; `AGENTS.md` keeps the short form. CURRENT STANDING CONTRACT: same authority as before the move.
-
-## Hosting, CI, Releases
+**Status** — CURRENT STANDING CONTRACT. See [AGENTS.md](../../AGENTS.md)
+for the branch and review rules.
 
 - Production runs on the Mac mini behind a Cloudflare Tunnel (`deploy/mac-mini/`,
   runbook `docs/operations/mac-mini-hosting.md`): a launchd loop checks `main`
@@ -12,14 +11,18 @@ Moved verbatim from the always-on `CLAUDE.md` / `AGENTS.md` on 2026-12-02 so age
   (account blocked 2026-11-07). The Cloudflare cache rule text lives in
   `docs/operations/oracle-cloud.md`; RSC payloads are never cached (Cloudflare
   ignores `Vary`).
-- Every workflow runs on self-hosted runners on the same Mini
-  (`[self-hosted, macOS, wasfun-ci]`, user `ci`; `docs/operations/mac-ci-runner.md`).
-  The Actions budget is spent: never move a job to GitHub-hosted runners. Mini
-  off means jobs queue and nothing refreshes or deploys.
+- All jobs use self-hosted macOS runners on the Mini. The standard label is
+  `wasfun-ci` (user `ci`). `ci.yml` routes PRs from `claude/lead-*` to
+  `wasfun-ci-pr` (user `cipr`) with no fallback. `overlay-builds.yml` skips
+  those branches. See the [runner guide](../operations/mac-ci-runner.md).
+  Never move a job to a GitHub-hosted runner.
 - Overlay changes target Windows and macOS together. `overlay-builds.yml` builds
   both on the Mini (Windows cross-compiled with cargo-xwin) and copies PR test
   builds to `/Users/Shared/wasfun-test-builds/pr-<n>/`. Players get merged
   overlay code only from the next Actions → Release Overlay run.
-- `main` has no branch protection and every green push ships to production: change it
-  only by merging a PR with green CI (`docs/agents/data-and-contracts.md` "Update Pipeline
-  Is Product Infrastructure").
+- `main` has no branch protection. Only the owner merges green PRs. Normal
+  CI records a green push after its required jobs. Publishers run their own
+  [pre-push checks](data-and-contracts.md#update-pipeline-is-product-infrastructure).
+  A docs-only merge can leave the deployed SHA unchanged. Compare the
+  [release marker](https://wasfun.lol/.well-known/wasfun-release.txt) with
+  `WEB_PATHS` in `deploy/mac-mini/deploy.sh` before diagnosing a missed release.

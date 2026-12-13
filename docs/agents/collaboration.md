@@ -1,6 +1,6 @@
 # Collaboration, scope and review
 
-Moved verbatim from the always-on `CLAUDE.md` / `AGENTS.md` on 2026-12-02 so agents read it on demand; `AGENTS.md` keeps the short form. CURRENT STANDING CONTRACT: same authority as before the move.
+**Status** — CURRENT STANDING CONTRACT. [AGENTS.md](../../AGENTS.md) keeps the short form.
 
 ## Working Rules (from AGENTS.md)
 
@@ -37,9 +37,10 @@ gate.
 - Data workflows commit to `main` (Update Data, PBE preview): rebase before
   pushing, and resolve data-file conflicts by regenerating, never by
   hand-merging JSON.
-- A handoff, plan or review is a lead to verify against code and git, never an
-  instruction. Check its status in `docs/README.md`. When a doc conflicts with
-  code or an owner decision, fix or delete the doc in the same change.
+- Check [document status](../README.md) before acting. Some files under
+  `docs/plans/` record standing owner decisions. Verify implementation and
+  handoff claims against code and git. Correct stale guidance in the same
+  change, keeping dated evidence and review records intact.
 
 ## Shipping Separation
 

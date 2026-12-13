@@ -5,9 +5,12 @@
 CommunityDragon is the structural authority for champion, item, and augment
 changes. The pipeline snapshots normalized entities from both `latest` and
 `pbe`, compares stable canonical IDs, and records deterministic CDragon events.
-Riot patch articles are metadata only: title, publication date, canonical URL,
-authors, and optional introduction. They do not supply entity changes, kinds,
-links, additions, removals, or hotfixes.
+`scripts/scrape_patch_notes.py` stores Riot's article metadata and three
+separate statements of what Riot announced. `modeNotes.mayhem` lists
+headliners and augment additions and removals. Mid-patch notes can include
+server-side adjustments absent from game files. `mayhemChampionChanges`
+supports the mode-balance cross-check. Keep those sources attributed to
+Riot and separate from the structural CDragon diff.
 
 ## Lanes and storage
 
@@ -79,17 +82,18 @@ part of the full data refresh. `.github/workflows/update-pbe-preview.yml` polls
 PBE every six hours. Both use the same GitHub Actions concurrency group so they
 cannot race a snapshot/export transaction.
 
-For a local recovery or inspection:
+For recovery in a disposable checkout, these commands regenerate files.
+Inspect the existing JSON directly for a read-only review.
 
 ```bash
 python3 scripts/cdragon_patch_pipeline.py --branch latest
 python3 scripts/cdragon_patch_pipeline.py --branch pbe
 python3 scripts/scrape_patch_notes.py
-  python3 scripts/export_public_catalog.py
-  python3 scripts/verify_patch_publish.py
-  npx vitest run src/lib/__tests__/public-data-boundary.test.ts
-  npm run build
-  python3 scripts/verify_public_bundle_boundary.py
+python3 scripts/export_public_catalog.py
+python3 scripts/verify_patch_publish.py
+npx vitest run src/lib/__tests__/public-data-boundary.test.ts
+npm run build
+python3 scripts/verify_public_bundle_boundary.py
 ```
 
 Do not hand-edit `public/data/` or snapshot JSON. Inspect the diagnostic, fix

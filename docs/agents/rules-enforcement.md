@@ -1,8 +1,6 @@
 # Rules and what enforces them
 
-Moved verbatim from the always-on `CLAUDE.md` / `AGENTS.md` on 2026-12-02 so agents read it on demand; `AGENTS.md` keeps the short form. CURRENT STANDING CONTRACT: same authority as before the move.
-
-## Rules and what enforces them
+**Status** — CURRENT STANDING CONTRACT.
 
 pstack's `/correct` table: each rule paired with the check that fails when an
 agent breaks it. "Nothing" means only review catches it; when such a rule is
@@ -14,8 +12,8 @@ docs last) and update the row. Checked 2026-11-22 by reading each named file; th
 | Brand ids; new config is `WASFUN_*`, never new `MAYHEM_*` | `brand-identity.test.ts` |
 | New doc under `docs/` handoffs, plans, design, operations or pipeline gets a `docs/README.md` row | `docs-lifecycle.test.ts` (row exists, not that its status is true) |
 | Deploy only a green commit (the head, else the newest green one on main) | `deploy/mac-mini/mark-ci-green.sh`, `mac-mini-deploy-ci-gate.test.ts` |
-| Workflows that push run all of `ci.yml` first | `update-workflow-ordering.test.ts` |
-| Every job on self-hosted runners, never GitHub-hosted | `agent-guard.test.ts` (every `runs-on` line names self-hosted, macOS, wasfun-ci) |
+| Data publishers run the required web, overlay and Python checks before pushing | `update-workflow-ordering.test.ts` derives the list from the workflows, excluding the paused-pipeline/model job and packaging |
+| Every job on self-hosted runners, never GitHub-hosted | `agent-guard.test.ts` and `workflow-lead-pr-runner.test.ts` (standard `wasfun-ci`, isolated `wasfun-ci-pr` for lead PRs) |
 | Merge only a PR with green CI; PRs open as drafts; stage explicit paths | agents: `scripts/agent-hooks/pre-tool-guard.mjs` (Claude `.claude/settings.json`, agy `.agents/hooks.json`) refuses `gh pr merge`, pushes to `main` and `git add -A`/`.`/`commit -a`, `agent-guard.test.ts`; humans and drafts: nothing (process) |
 | `public/data/` is generated, never hand-edited | nothing |
 | Disclosure ladder: no member or internal field in public data | `public-data-boundary.test.ts`, `scripts/verify_public_bundle_boundary.py` (CI) |
@@ -27,6 +25,7 @@ docs last) and update the row. Checked 2026-11-22 by reading each named file; th
 | Locale links through `@/i18n/navigation`, not `next/link` | ESLint `no-restricted-imports` in `eslint.config.mjs` (`src/app/admin/` exempt: not locale-routed) |
 | No raw `.name`/`.description` render, no hardcoded `en_US` in shared paths | partly: `locale-coverage`, `locale-rescue`, `proxy-locale-cache` tests |
 | `/pick/<champion>` noindexed and out of the sitemap | `pick-champion-noindex.test.ts` |
+| Augment, champion Plan and item search eligibility | `template-pages-noindex.test.ts` and `sitemap.test.ts`. Check [ad placements](../operations/site-behavior-loop.md#which-pages-can-request-ads) separately. |
 | Web and overlay scoring twins change together | `cross-parity.test.ts` (budget 0) |
 | Champion Overview follows the prototype; no ChampionHub | `champion-overview-prototype.test.ts` |
 | Upstream drift under a key point or verified interaction hides that row and is reported (`guide-drift` issue); it never fails the data publish | `recursive-loop.test.ts` and `verified-interactions.test.ts` assert hidden = drifted and run their mechanism checks on frozen or relative inputs. Broken 2026-12-11..12: live-data "zero drift" asserts failed Update Data #483-#487 and kept the site on 26.23 for ~26 h |

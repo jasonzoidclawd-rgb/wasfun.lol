@@ -1,19 +1,19 @@
 # Mac mini CI runner
 
-> Status: **CURRENT OPERATIONAL HANDOFF** (2026-10-14; Windows line updated 2026-11-15). Verify against `.github/workflows/` before acting.
+> **CURRENT OPERATIONAL HANDOFF**. Original setup on 2026-10-14.
+> Routing and runner names checked against `.github/workflows/` and
+> `scripts/setup-mac-runner.sh` on 2026-12-13 UTC. Verify current registrations on the Mini.
 
-Owner decision 2026-10-14: the GitHub Actions budget was spent and the
-repository is private, so every Linux job (CI, Update Data, PBE preview,
-freshness, telemetry, live SEO, diagnostics) runs on Jason's Mac mini as a
-self-hosted runner, at no cost. Jobs ask for the labels
-`[self-hosted, macOS, wasfun-ci]`. The Windows overlay builds
+The owner moved jobs to the Mac mini on 2026-10-14 after the hosted
+Actions budget ran out. Jobs use `[self-hosted, macOS, wasfun-ci]`, except
+for CI on `claude/lead-*` pull requests, which uses `wasfun-ci-pr` under
+`cipr`. See the separate runner setup below. The Windows overlay builds
 run here too: `overlay-builds.yml` and `release-overlay.yml` cross-compile the
 Windows installer with cargo-xwin (one-time runner setup, as `ci`:
 `scripts/setup-overlay-cross-build.sh`). No workflow uses a GitHub-hosted
 machine.
 
-The runner executes every pushed branch and every npm/pip package those jobs
-install, so it runs as a separate standard macOS user, `ci`, that cannot read
+The standard runner executes checked-out code and installed packages, so it runs as a separate standard macOS user, `ci`, that cannot read
 the owner's home (the Tauri signing key in `~/.tauri`, Google Drive). Owner
 chose "Mac, separate user" over running it under his own account.
 
@@ -21,19 +21,23 @@ When the Mac is off or asleep, jobs queue and nothing refreshes.
 
 ## Setup in one paste
 
-From the owner's own account in Terminal (asks for the Mac password, and for a
-GitHub sign-in if `gh` is not signed in):
+On the Mini, in a verified wasfun.lol checkout under the owner's account,
+run the following in Terminal. Setup asks for the Mac password and a GitHub
+sign-in if `gh` is signed out.
 
 ```bash
-cd ~/Desktop/wasfun.lol && git fetch origin main && git show origin/main:scripts/setup-mac-runner.sh > /tmp/setup-mac-runner.sh && bash /tmp/setup-mac-runner.sh
+git fetch origin main && git show origin/main:scripts/setup-mac-runner.sh > /tmp/setup-mac-runner.sh && bash /tmp/setup-mac-runner.sh
 ```
 
-`scripts/setup-mac-runner.sh` does every step below and is safe to re-run.
+The setup script restarts the selected service. Check that runner is idle
+before repeating setup. The Windows toolchain has its own setup step above.
 
 ## A second runner (2026-10-21)
 
-One runner runs one job at a time, so a CI run's two jobs (test-and-lint,
-python-pipeline-tests) and other PRs wait in line. To run two jobs at once on
+One runner runs one job at a time. `ci.yml` sequences `test-and-lint`,
+`python-pipeline-tests` and `paused-pipeline-tests`. The `record-green` job
+on pushes to `main` depends on all three. Other workflows and PRs can
+compete for the runner. To allow two independent jobs at once on
 the same Mac, add runner 2 under the same `ci` user and label:
 
 ```bash
@@ -56,9 +60,10 @@ release or data secrets. So `ci.yml` sends those pull requests to a third
 runner, `mac-mini-ci-pr` (label `wasfun-ci-pr`), which runs as the user `cipr`:
 its own group (not staff), its own tool cache, no secret any workflow uses.
 `overlay-builds.yml` skips lead branches.
-`workflow-lead-pr-runner.test.ts` pins this. Until the runner exists, lead pull
-requests wait in the queue; they never fall back to `ci`. Setup, from the
-owner's account (asks for the Mac password):
+`workflow-lead-pr-runner.test.ts` pins this. If this runner is busy or
+offline, lead PRs wait in the queue with no fallback to `ci`. Check the
+label and status under Settings → Actions → Runners before setup. To install
+it from the owner's account, run the following on the Mini.
 
 ```bash
 RUNNER_POOL=pr bash scripts/setup-mac-runner.sh
@@ -126,12 +131,23 @@ and `ci` is in staff.
    PLIST
    sudo launchctl bootstrap system /Library/LaunchDaemons/lol.wasfun.ci-runner.plist
    ```
-7. Check: the runner shows "Idle" under Settings → Actions → Runners. Then
-   Actions → Update Data → Run workflow.
+7. Check the exact runner name and labels under Settings → Actions →
+   Runners. Verify a normal CI job runs there. Update Data can publish
+   to `main`, so use the CI run for this check.
 
-## Undo
+## Retire a runner
 
-`sudo launchctl bootout system/lol.wasfun.ci-runner`, remove the runner under
-Settings → Actions → Runners, delete the `ci` user, and point the workflows
-back at `ubuntu-latest`. The overlay builds cannot follow: the Windows
-cross-build and the macOS app need a Mac, and GitHub-hosted minutes are spent.
+Confirm the runner is idle and another runner can serve the required
+labels before taking it offline. Without one, affected jobs queue.
+Keep the standard and project-lead queues separate.
+
+| GitHub runner | launchd service | User |
+| --- | --- | --- |
+| `mac-mini-ci` | `lol.wasfun.ci-runner` | `ci` |
+| `mac-mini-ci-2` | `lol.wasfun.ci-runner-2` | `ci` |
+| `mac-mini-ci-pr` | `lol.wasfun.ci-pr-runner` | `cipr` |
+
+For an authorized removal, stop only the matching launchd service and
+retire its plist and GitHub registration. Standard runners share a user
+and tool cache. Keep those while another runner depends on them. The
+[self-hosted runner rule](../agents/hosting-and-ci.md) still applies.
