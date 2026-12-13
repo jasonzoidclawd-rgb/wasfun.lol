@@ -178,6 +178,26 @@ def log_likelihood(screens, weights) -> float:
     return total
 
 
+def fit_rarity_joint_from_initial_offers(games: list[dict], rarity: dict[str, str]) -> tuple[dict, int]:
+    """81-state 4-stage joint counts J[t1][t2][t3][t4] fitted strictly from overlay initial-offer tiers.
+
+    DATA INTEGRITY RULE: Never fit J from post-game Riot/LCU picked tiers (telemetry_participants.augment_slugs),
+    because Golden Reroll and tier-upgrade rerolls contaminate picked tiers. Only clean 4-round games whose four
+    initial screens (`p["init"]`, before any reroll) each have a single readable rarity enter J.
+    """
+    table = {t1: {t2: {t3: {t4: 0 for t4 in RARITIES} for t3 in RARITIES} for t2 in RARITIES} for t1 in RARITIES}
+    counted = 0
+    for g in games:
+        if len(g["rounds"]) != 4:
+            continue
+        labels = [screen_rarity(p["init"], rarity) for p in g["rounds"]]
+        if all(lab in RARITIES for lab in labels):
+            t1, t2, t3, t4 = labels  # type: ignore[misc]
+            table[t1][t2][t3][t4] += 1
+            counted += 1
+    return table, counted
+
+
 def reroll_rarity(rounds: list[dict], rarity: dict[str, str]) -> tuple[dict, dict]:
     """What rarity a reroll brings, counted on single-rarity first screens.
 
@@ -259,6 +279,7 @@ def build(rows: list[dict], patch: str) -> dict:
                 off_stage += x in pools[g["ch"]] and (i + 1) not in stages[(g["ch"], x)]
 
     reroll_counts, reroll_check = reroll_rarity([p for g in clean for p in g["rounds"]], rarity)
+    joint_counts, joint_games = fit_rarity_joint_from_initial_offers(clean, rarity)
 
     # weights with tau chosen by two-fold cross-validation over games
     half_a = [g for g in clean if int(g["g"][:2], 16) % 2 == 0]
@@ -282,6 +303,7 @@ def build(rows: list[dict], patch: str) -> dict:
         "sample": {"source": "telemetry_round_choices (overlay OCR)", "games": len(games), "cleanGames": len(clean),
                    "cleanRounds": sum(len(g["rounds"]) for g in clean), "fittedScreens": len(all_screens)},
         "rarityChain": {"first": dict(first), "next": {k: {r: dict(c) for r, c in v.items()} for k, v in sorted(nxt.items())}},
+        "rarityJointScreens": {"games": joint_games, "table": joint_counts},
         "rerollRarity": reroll_counts,
         "tau": tau,
         "crossValidation": {"logLikelihoodGainVsUniform": cv},
@@ -330,7 +352,8 @@ def pick_chain(sequences: dict[str, int]) -> dict[str, dict[str, dict[str, int]]
 
 
 def apply_picks(model: dict, sequences: dict[str, int]) -> dict:
-    """Later rounds' rarity from the end-of-game pick counts; the screen-counted chain is kept beside it."""
+    """Later rounds' rarity chain from end-of-game pick counts; `rarityJoint` / `rarityJointScreens` stay
+    strictly initial-offer-only (never overwritten from picked tiers, which tier-upgrade rerolls contaminate)."""
     model["rarityChainScreens"] = model["rarityChain"]
     model["rarityChain"] = {"first": model["rarityChain"]["first"], "next": pick_chain(sequences)}
     model["sample"]["picks"] = {

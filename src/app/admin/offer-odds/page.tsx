@@ -70,7 +70,7 @@ export default async function OfferOddsPage({ searchParams }: { searchParams: Pr
         champions={champions}
         cards={cards.map((c) => ({ ...c, name: names.augments.get(c.slug) ?? c.slug }))}
         rows={rows}
-        model={{ patch: model.patch, weights, rarityChain: model.rarityChain }}
+        model={{ patch: model.patch, weights, rarityChain: model.rarityChain, rarityJoint: model.rarityJoint }}
       />
       <details className="mt-6 text-sm text-[var(--color-text-secondary)]">
         <summary className="cursor-pointer font-semibold">{copy.method}</summary>

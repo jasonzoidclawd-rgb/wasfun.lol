@@ -1,5 +1,8 @@
 import type { OfferModelFile } from "./load";
-import type { OfferModelInputs, Rarity } from "./model";
+import { RARITY_JOINT_V16_23, parseRarityJoint, type OfferModelInputs, type Rarity, type RarityJointTable } from "./model";
+
+/** Minimum clean 4-round initial-offer games before swapping our own joint table in place of the v16.23 seed. */
+export const MIN_INITIAL_OFFER_JOINT_GAMES = 500;
 
 /**
  * What the overlay needs to work out one champion's offer odds in game: the
@@ -14,6 +17,7 @@ import type { OfferModelInputs, Rarity } from "./model";
 export interface OverlayOffer {
   patch: string;
   rarityChain: OfferModelInputs["rarityChain"];
+  rarityJoint?: RarityJointTable;
   rerollRarity?: OfferModelInputs["rerollRarity"];
   cards: Record<string, { rarity: Rarity; weight: number; rounds?: number[] }>;
 }
@@ -34,9 +38,15 @@ export function overlayOffer(model: OfferModelFile, champion: string): OverlayOf
       ...(rounds ? { rounds } : {}),
     };
   }
+  const ownJoint =
+    model.rarityJoint ??
+    (model.rarityJointScreens && model.rarityJointScreens.games >= MIN_INITIAL_OFFER_JOINT_GAMES
+      ? parseRarityJoint(model.rarityJointScreens.table)
+      : null);
   return {
     patch: model.patch,
     rarityChain: model.rarityChain,
+    rarityJoint: ownJoint ?? RARITY_JOINT_V16_23.table,
     ...(model.rerollRarity ? { rerollRarity: model.rerollRarity } : {}),
     cards,
   };

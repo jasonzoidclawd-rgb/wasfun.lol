@@ -17,6 +17,28 @@
  * returns is a model output (unverified).
  */
 
+import {
+  RARITY_JOINT_V16_23,
+  expectedRemainingCount,
+  getFutureStagePosterior,
+  nextStageRarityPosterior,
+  parseRarityJoint,
+  probTierAppearsAgain,
+  type FutureStageSequence,
+  type RarityJointTable,
+} from "./rarity-joint";
+
+export {
+  RARITY_JOINT_V16_23,
+  expectedRemainingCount,
+  getFutureStagePosterior,
+  nextStageRarityPosterior,
+  parseRarityJoint,
+  probTierAppearsAgain,
+  type FutureStageSequence,
+  type RarityJointTable,
+};
+
 export const RARITIES = ["silver", "gold", "prismatic"] as const;
 export type Rarity = (typeof RARITIES)[number];
 export type RarityCounts = Partial<Record<Rarity, number>>;
@@ -25,6 +47,8 @@ export interface OfferModelInputs {
   patch: string;
   weights: Record<string, number>;
   rarityChain: { first: RarityCounts; next: Record<string, Partial<Record<Rarity, RarityCounts>>> };
+  /** Full 81-state 4-stage joint table J[t1][t2][t3][t4]; supersedes 1st-order `rarityChain` when present. */
+  rarityJoint?: RarityJointTable;
   /** What rarity a reroll on a screen of each rarity brought, counted; absent on models before 2026-12-12. */
   rerollRarity?: Partial<Record<Rarity, RarityCounts>>;
 }
@@ -48,8 +72,40 @@ export function rng(seed: number): () => number {
   };
 }
 
-/** Rarity odds (shares of 1) for `round`, given the previous round's rarity. */
-export function rarityOdds(model: OfferModelInputs, round: number, previous?: Rarity): Record<Rarity, number> {
+function singleStepJointMarginal(joint: RarityJointTable, round: number, previous: Rarity): Record<Rarity, number> {
+  const out: Record<Rarity, number> = { silver: 0, gold: 0, prismatic: 0 };
+  let total = 0;
+  for (const t1 of RARITIES) {
+    for (const t2 of RARITIES) {
+      for (const t3 of RARITIES) {
+        for (const t4 of RARITIES) {
+          const seq = [t1, t2, t3, t4] as const;
+          if (seq[round - 2] !== previous) continue;
+          const w = joint[t1][t2][t3][t4];
+          out[seq[round - 1]] += w;
+          total += w;
+        }
+      }
+    }
+  }
+  return total > 0 ? { silver: out.silver / total, gold: out.gold / total, prismatic: out.prismatic / total } : out;
+}
+
+/** Rarity odds (shares of 1) for `round`, given observed history (when `rarityJoint` is present) or previous round's rarity. */
+export function rarityOdds(
+  model: OfferModelInputs,
+  round: number,
+  previous?: Rarity,
+  history?: readonly Rarity[],
+): Record<Rarity, number> {
+  if (model.rarityJoint) {
+    if (round === 1) return nextStageRarityPosterior([], model.rarityJoint) ?? { silver: 0, gold: 0, prismatic: 0 };
+    if (history && history.length === round - 1) {
+      return nextStageRarityPosterior(history, model.rarityJoint) ?? { silver: 0, gold: 0, prismatic: 0 };
+    }
+    if (previous) return singleStepJointMarginal(model.rarityJoint, round, previous);
+    return nextStageRarityPosterior([], model.rarityJoint) ?? { silver: 0, gold: 0, prismatic: 0 };
+  }
   const counts = round === 1 || !previous ? model.rarityChain.first : model.rarityChain.next[`${round - 1}-${round}`]?.[previous] ?? {};
   const total = RARITIES.reduce((s, r) => s + (counts[r] ?? 0), 0);
   return Object.fromEntries(RARITIES.map((r) => [r, total ? (counts[r] ?? 0) / total : 0])) as Record<Rarity, number>;
@@ -209,10 +265,10 @@ export function gameOdds(args: { model: OfferModelInputs; cards: DeckCard[]; gam
   for (let g = 0; g < games; g++) {
     for (const [six, perRound, perGame] of [[false, round3, game3], [true, round6, game6]] as const) {
       const dead = new Set<string>();
-      let previous: Rarity | undefined;
+      const history: Rarity[] = [];
       for (let round = 1; round <= 4; round++) {
-        const r = drawRarity(rarityOdds(model, round, previous));
-        previous = r;
+        const r = drawRarity(rarityOdds(model, round, history.at(-1), history));
+        history.push(r);
         const shown = six ? sixCards(model, cards, round, r, dead, rand) : drawCards(model, deck(cards, round, r, dead), 3, rand);
         for (const s of shown) {
           perRound[idx.get(s)!][round - 1] += 1;

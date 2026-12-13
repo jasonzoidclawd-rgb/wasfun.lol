@@ -10,6 +10,7 @@ import type { RerollVerdict } from "../model/rerollEv";
 import {
   gameOffer,
   nextScreenOdds,
+  stageHistoryOf,
   type OfferInputs,
   type OfferMemory,
   type OfferRarity,
@@ -63,9 +64,10 @@ const VERDICT_GAP: Record<Exclude<RerollVerdict, { ok: true }>["reason"], string
 };
 
 /**
- * The open screen's verdict for the panel (owner decision 2026-12-12): keep
- * or reroll with the expected gain, the chance the next reroll and every
- * reroll left beat the best card, and the cards that would.
+ * Compact open-screen verdict scannable in <3 seconds:
+ * 1. Verdict + EV (`直接拿 <Best Card>` or `建議重骰 (+X.X% 期望勝率)`)
+ * 2. Upgrade odds (`下次重骰出更強: X%（剩 k 格共 Y%）`)
+ * 3. Top 2-3 unseen targets (higher-value cards in R, or cross-tier combo partners with forward hit %)
  */
 export function verdictLines(verdict: RerollVerdict, name: (slug: string) => string, shown: readonly string[]): string[] {
   if (!verdict.ok) return [VERDICT_GAP[verdict.reason]];
@@ -75,11 +77,29 @@ export function verdictLines(verdict: RerollVerdict, name: (slug: string) => str
     verdict.delta > 0
       ? `判定：建議重骰（${points(verdict.delta)} 期望勝率）`
       : `判定：直接拿 ${best}（${rate(verdict.bestValue)}；重骰期望 ${points(verdict.delta)}）`,
-    `重骰期望：上檔 ${points(verdict.upside)}，燒掉 ${best} 的搭檔 ${points(-verdict.burn)}`,
     `下次重骰出更強：${percent(verdict.next)}（剩 ${verdict.slotsLeft} 格${verdict.total !== null && verdict.slotsLeft > 1 ? `共 ${percent(verdict.total)}` : ""}）`,
   ];
   if (verdict.targets.length) {
-    lines.push(`更強的：${verdict.targets.map((target) => `${name(target.slug)} ${rate(target.value)}`).join("・")}`);
+    lines.push(
+      `目標：${verdict.targets
+        .slice(0, 3)
+        .map((target) => `${name(target.slug)} ${rate(target.value)}`)
+        .join("・")}`,
+    );
+  } else if (verdict.comboTargets?.length) {
+    lines.push(
+      `搭檔目標：${verdict.comboTargets
+        .slice(0, 3)
+        .map((target) => `${name(target.slug)} ${percent(target.hitPassive)}`)
+        .join("・")}`,
+    );
+  } else if (verdict.topUnseen?.length) {
+    lines.push(
+      `目標：${verdict.topUnseen
+        .slice(0, 3)
+        .map((target) => `${name(target.slug)} ${rate(target.value)}`)
+        .join("・")}`,
+    );
   }
   if (verdict.unvalued >= 0.005) lines.push(`重骰牌池有 ${percent(verdict.unvalued)} 沒有勝率資料，未計入`);
   return lines;
@@ -97,13 +117,6 @@ export function badgeVerdict(verdict: RerollVerdict, slot: number, rerolled: boo
 /** Partners named per card at most. */
 export const PANEL_PICK_PARTNERS = 2;
 
-/**
- * One card's combo odds as its badge shows them on the open screen (Badge.tsx
- * `odds`), as ready-made zh-TW text like the rest of the owner's panel: a
- * label with its figure, the partners it counts, and what rerolling the card
- * brings (left off on a card that already completes a pair, which no reroll
- * beats).
- */
 export interface BadgeOdds {
   /** The card completes a listed pair with a taken augment: the badge shows it first and lights up. */
   strong?: true;
@@ -194,7 +207,8 @@ export function offerPanelLines(input: OfferPanelInput): string[] {
   if (game.extras > 0) lines.push(`額外選擇 ${game.extras} 次：稀有度規則未知，不計入`);
 
   if (pickOpen) {
-    if (reroll) {
+    // Keep open-screen box scannable in <3s: show grade-only reroll line only when EV verdict is absent/unavailable.
+    if (reroll && !input.verdict?.ok) {
       lines.push(
         `重骰換到更好評級：${percent(reroll.up)}（${reroll.poolSize} 張候選，已排除本局出現過的 ${reroll.dead} 張）`,
       );
@@ -223,7 +237,8 @@ export function offerPanelLines(input: OfferPanelInput): string[] {
     );
     return lines;
   }
-  const odds = nextScreenOdds(offer, game.nextRound, game.previous, memory.dead);
+  const history = memory.late ? null : stageHistoryOf(game);
+  const odds = nextScreenOdds(offer, game.nextRound, game.previous, memory.dead, history, memory.seenByTier);
   if (!odds) {
     lines.push(`第 ${game.nextRound} 輪：上一輪的稀有度沒看到，算不出來`);
     return lines;

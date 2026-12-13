@@ -154,3 +154,27 @@ class RerollRarity(unittest.TestCase):
     def test_mixed_first_screens_are_left_out(self):
         rounds = [{"init": ["s1", "g1", "s3"], "screens": [["s1", "g1", "s3"], ["s2", "g1", "s3"]]}]
         self.assertEqual(m.reroll_rarity(rounds, self.rarity)[0], {})
+
+
+class InitialOfferJoint(unittest.TestCase):
+    rarity = {"s1": "silver", "s2": "silver", "s3": "silver", "g1": "gold", "g2": "gold", "g3": "gold",
+              "p1": "prismatic", "p2": "prismatic", "p3": "prismatic"}
+
+    def test_fits_strictly_from_initial_offers_before_rerolls_and_ignores_post_game_picks(self):
+        # Round 1 started silver (s1,s2,s3) and rerolled into gold (g1); J must record silver, not picked gold!
+        games = [{
+            "rounds": [
+                {"init": ["s1", "s2", "s3"], "screens": [["s1", "s2", "s3"], ["g1", "s2", "s3"]]},
+                {"init": ["g1", "g2", "g3"], "screens": [["g1", "g2", "g3"]]},
+                {"init": ["p1", "p2", "p3"], "screens": [["p1", "p2", "p3"]]},
+                {"init": ["g1", "g2", "g3"], "screens": [["g1", "g2", "g3"]]},
+            ]
+        }]
+        table, counted = m.fit_rarity_joint_from_initial_offers(games, self.rarity)
+        self.assertEqual(counted, 1)
+        self.assertEqual(table["silver"]["gold"]["prismatic"]["gold"], 1)
+        self.assertEqual(table["gold"]["gold"]["prismatic"]["gold"], 0)
+        model = {"rarityChain": {"first": {"silver": 1}, "next": {}}, "rarityJointScreens": {"games": counted, "table": table}, "sample": {}}
+        m.apply_picks(model, {"ggpg": 999})
+        self.assertEqual(model["rarityJointScreens"]["table"]["silver"]["gold"]["prismatic"]["gold"], 1)
+        self.assertEqual(model["rarityJointScreens"]["table"]["gold"]["gold"]["prismatic"]["gold"], 0)
