@@ -119,7 +119,17 @@ fn local_port_is_open(port: u16) -> bool {
 /// Install folders to search, most specific first: those Riot's own metadata
 /// names, then the default locations.
 pub(crate) fn league_install_directories() -> Vec<PathBuf> {
+    league_install_directories_with(client_dir_override())
+}
+
+/// `league_install_directories` with the settings folder passed in. The named
+/// folder is searched first, and also in its `LeagueClient` folder, so a
+/// player can name a China client's install folder as it is.
+fn league_install_directories_with(client_dir: Option<PathBuf>) -> Vec<PathBuf> {
     let mut directories = Vec::new();
+    if let Some(client_dir) = client_dir {
+        directories.extend(tencent_install_directories(&[client_dir]));
+    }
     for root in riot_metadata_roots() {
         directories.extend(install_directories_from_metadata(&root));
     }
@@ -585,6 +595,26 @@ fn tencent_registry_install_paths() -> Vec<PathBuf> {
         .collect()
 }
 
+static CLIENT_DIR_OVERRIDE: std::sync::Mutex<Option<PathBuf>> = std::sync::Mutex::new(None);
+
+/// The client folder the player named in settings.json (`league_client_dir`),
+/// for an install none of the usual places finds (owner decision 2026-12-13:
+/// China-server support, whose install folders are unverified). Empty clears it.
+pub(crate) fn set_client_dir_override(directory: &str) {
+    let directory = directory.trim();
+    let value = (!directory.is_empty()).then(|| PathBuf::from(directory));
+    if let Ok(mut current) = CLIENT_DIR_OVERRIDE.lock() {
+        *current = value;
+    }
+}
+
+fn client_dir_override() -> Option<PathBuf> {
+    CLIENT_DIR_OVERRIDE
+        .lock()
+        .ok()
+        .and_then(|current| current.clone())
+}
+
 fn default_lcu_directories() -> Vec<PathBuf> {
     #[cfg(target_os = "macos")]
     {
@@ -875,6 +905,17 @@ mod tests {
         .unwrap();
 
         assert!(discover_credentials_in(&[install.path().to_path_buf()], |_| true).is_none());
+    }
+
+    #[test]
+    fn the_settings_client_folder_is_searched_first() {
+        let named = PathBuf::from("E:").join("Games").join("英雄联盟");
+        let directories = league_install_directories_with(Some(named.clone()));
+        assert_eq!(
+            &directories[..2],
+            &[named.join("LeagueClient"), named.clone()]
+        );
+        assert!(!league_install_directories_with(None).contains(&named));
     }
 
     #[test]

@@ -79,6 +79,11 @@ pub struct Settings {
     /// ready). No tray switch: set `"owner_preview": true` in settings.json by
     /// hand. Off for everyone else.
     pub owner_preview: bool,
+    /// The League client folder, for an install the app cannot find by itself
+    /// (`lcu.rs`; mostly China-server installs, owner decision 2026-12-13).
+    /// No tray switch yet: set `"league_client_dir"` in settings.json by
+    /// hand. Empty means search the usual places only.
+    pub league_client_dir: String,
 }
 
 impl Default for Settings {
@@ -92,6 +97,7 @@ impl Default for Settings {
             build_card: BuildCardMode::Auto,
             hide_key: crate::visibility::SHORTCUT_KEY.to_string(),
             owner_preview: false,
+            league_client_dir: String::new(),
         }
     }
 }
@@ -136,6 +142,7 @@ impl SettingsState {
     pub fn new(app_data_dir: PathBuf) -> Self {
         let path = app_data_dir.join(SETTINGS_FILE_NAME);
         let current = load_settings(&path);
+        crate::lcu::set_client_dir_override(&current.league_client_dir);
         Self {
             path,
             current: Mutex::new(current),
@@ -151,6 +158,7 @@ impl SettingsState {
 
     pub fn set(&self, settings: Settings) -> Result<Settings, String> {
         save_settings(&self.path, &settings)?;
+        crate::lcu::set_client_dir_override(&settings.league_client_dir);
         let mut guard = self.current.lock().map_err(|error| error.to_string())?;
         *guard = settings.clone();
         Ok(settings)
@@ -204,6 +212,7 @@ mod tests {
             build_card: BuildCardMode::Hidden,
             hide_key: "PageDown".to_string(),
             owner_preview: true,
+            league_client_dir: r"D:\Games\英雄联盟".to_string(),
         };
 
         let saved = state.set(wanted.clone()).unwrap();
