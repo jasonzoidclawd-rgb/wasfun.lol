@@ -10,7 +10,8 @@ import { isConfirmedLive } from "@/lib/augments/availability";
 import { computeOracleScore, hasMeasuredWinRate, type ComboTier } from "@/lib/scoring/oracle-score";
 import type { AbilityProfile } from "@/lib/types";
 import { buildPoolProfile } from "@/lib/scoring/augment-tailoring";
-import { getChampionAugmentPool } from "@/lib/scoring/pool-orchestrator";
+import { loadOwnChampionAugments, observedChampionPool, type PoolFeed } from "@/lib/champions/augment-pool";
+import { loadBuildFeed } from "@/lib/data/build-feed";
 import { localizedDescription, localizedName } from "@/lib/i18n/localized-name";
 import { shortMonthDay } from "@/lib/i18n/short-date";
 import { formatUpTo } from "@/lib/i18n/format-decimal";
@@ -227,7 +228,7 @@ export async function ChampionDetail({
 
   const memberData = isMember ? await loadChampionDetailData("member") : null;
   const activeData = memberData ?? publicData;
-  const { augments, combos, poolRules, abilities } = activeData;
+  const { augments, combos, abilities } = activeData;
 
   const activeChamp = activeData.champions.find((c) => c.slug === slug) ?? champ;
   const champName = localizedName(champ, locale);
@@ -256,15 +257,25 @@ export async function ChampionDetail({
     : new Map<string, ComboTier>();
 
   const poolProfile = buildPoolProfile(slug, abilityProfile, activeChamp.baseStats);
-  const pool = isMember
-    ? getChampionAugmentPool({
-        championSlug: slug,
-        augments,
-        abilityProfile,
-        baseStats: activeChamp.baseStats,
-        championKitTags: activeChamp.kit_tags ?? [],
-        poolRules,
+  // The member pool is what games show for this champion (provider rows plus
+  // our own games, augment-pool.ts), not the kit rules (owner decision 2026-12-12).
+  const observed = isMember
+    ? observedChampionPool({
+        champion: slug,
+        catalog: augments,
+        feed: loadBuildFeed<PoolFeed>(),
+        own: loadOwnChampionAugments(),
+        gamePatch: (await readPatchClocks()).structuralPatch,
       })
+    : null;
+  const pool = observed
+    ? {
+        silver: observed.offered.filter((augment) => augment.rarity === "silver"),
+        gold: observed.offered.filter((augment) => augment.rarity === "gold"),
+        prismatic: observed.offered.filter((augment) => augment.rarity === "prismatic"),
+        total: observed.offered.length,
+        excluded: observed.excluded,
+      }
     : null;
   const poolAugments = pool ? [...pool.silver, ...pool.gold, ...pool.prismatic] : [];
 
@@ -298,7 +309,7 @@ export async function ChampionDetail({
   const countExcluded = (...reasons: string[]) =>
     reasons.reduce((total, reason) => total + (excludedByReason[reason] ?? 0), 0);
 
-  let poolLayerRemainder = pool?.total ?? augments.length;
+  let poolLayerRemainder = augments.length;
   const poolLayers: PoolLayer[] = [
     {
       key: "source",
@@ -319,25 +330,13 @@ export async function ChampionDetail({
     "lifecycle",
     t("poolStepLifecycle"),
     t("poolStepLifecycleDetail"),
-    countExcluded("disabled", "removed"),
+    countExcluded("lifecycle"),
   );
   appendPoolLayer(
-    "hard",
-    t("poolStepHard"),
-    t("poolStepHardDetail"),
-    countExcluded("hard-exclusion"),
-  );
-  appendPoolLayer(
-    "tags",
-    t("poolStepTags"),
-    t("poolStepTagsDetail"),
-    countExcluded("tag-mismatch"),
-  );
-  appendPoolLayer(
-    "items",
-    t("poolStepItems"),
-    t("poolStepItemsDetail"),
-    countExcluded("item-exclusion"),
+    "seen",
+    t("poolStepSeen"),
+    t("poolStepSeenDetail", { source: getStatsProvider().name }),
+    countExcluded("unseen"),
   );
 
   // Pre-compute translated damage/attack type labels

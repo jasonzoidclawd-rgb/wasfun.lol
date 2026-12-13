@@ -8,9 +8,9 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { PoolAugmentInput } from "@/lib/scoring/pool-orchestrator";
-import { offerPool } from "./offer-pool";
+import { loadOwnChampionAugments, observedChampionPool } from "@/lib/champions/augment-pool";
 import { augmentStatsEnabled } from "@/lib/stats/kill-switch";
-import type { AbilityProfile, ChampionBaseStats, ChampionTag, PoolRules } from "@/lib/types";
+import type { ChampionBaseStats, ChampionTag } from "@/lib/types";
 import { CARRY_OVER_ENABLED, TAU_ASSUMED } from "./config";
 import {
   augmentPosteriors,
@@ -150,6 +150,16 @@ export function restoreRoundedPickRates<T extends FeedAugmentRow>(rows: T[]): T[
   return rows.map((r) => (r.pickRate === 0 && (r.games ?? 0) > 0 ? { ...r, pickRate: (r.games as number) * perGame } : r));
 }
 
+/** The game's current patch (pipeline-status.json `structural.patch`), or null when unreadable. */
+function structuralPatch(): string | null {
+  try {
+    const status = JSON.parse(readFileSync(path.join(process.cwd(), "public", "data", "pipeline-status.json"), "utf-8"));
+    return typeof status?.structural?.patch === "string" ? status.structural.patch : null;
+  } catch {
+    return null;
+  }
+}
+
 function buildScorePack(): ScorePack | null {
   const statsFeed = read<{ rows: FeedAugmentRow[]; dataDate?: string }>("augment-stats-feed.json");
   const buildFeed = read<{
@@ -176,11 +186,9 @@ function buildScorePack(): ScorePack | null {
   const catalogRows = read<{ augments: CatalogAugment[] }>("augments.json").augments;
   const catalog = new Map<string, CatalogAugment>();
   for (const a of catalogRows) if (a.augmentId && !catalog.has(a.augmentId)) catalog.set(a.augmentId, a);
-  const abilities = read<{ profiles: Record<string, AbilityProfile> }>("abilities.json").profiles;
   const championCatalog = new Map(
     read<{ champions: ChampionCatalogRow[] }>("champions.json").champions.map((c) => [c.slug, c]),
   );
-  const poolRules = read<PoolRules>("pool-rules.json");
 
   const global = Object.fromEntries(
     RARITIES.map((r) => [r, augmentPosteriors(feeds, r, opts)]),
@@ -192,8 +200,8 @@ function buildScorePack(): ScorePack | null {
   const letterOf = new Map(champions.map((c) => [c.id, { letter: c.letter, outlined: c.outlined }]));
 
   // Pool construction works on catalog slugs; posteriors are keyed by augment id.
-  const liveIds = new Set(statsFeed.rows.filter((r) => r.availability === "live" && r.augmentId).map((r) => r.augmentId as string));
-  const observedLive = new Set(catalogRows.filter((a) => a.augmentId && liveIds.has(a.augmentId)).map((a) => a.slug));
+  const ownSeen = loadOwnChampionAugments();
+  const gamePatch = structuralPatch();
   const idBySlug = new Map(catalogRows.filter((a) => a.augmentId).map((a) => [a.slug, a.augmentId as string]));
   const packs = new Map<string, ChampionPack | null>();
 
@@ -201,19 +209,13 @@ function buildScorePack(): ScorePack | null {
     const row = buildFeed.champions[slug];
     const champ = championCatalog.get(slug);
     if (!row || !champ) return null;
-    // every live augment the game can offer this champion (offer-pool.ts)
-    const { offered } = offerPool({
-      championSlug: slug,
-      augments: catalogRows,
-      abilityProfile: abilities[slug],
-      baseStats: champ.baseStats,
-      poolRules,
-      observedLive,
-    });
+    // the champion's pool as games show it: provider rows plus our own games (augment-pool.ts)
+    const offered =
+      observedChampionPool({ champion: slug, catalog: catalogRows, feed: buildFeed, own: ownSeen, gamePatch })?.offered ?? [];
     const sets = {} as Record<Rarity, GradedOption[]>;
     for (const r of RARITIES) {
       const listedRows = row.augments.filter((a) => a.rarity === r);
-      // an augment the provider lists for this champion was offered to it, whatever the rules say
+      // an augment the provider lists for this champion was offered to it, whatever its catalog status
       const ids = new Set(offered.filter((a) => a.rarity === r).map((a) => idBySlug.get(a.slug)).filter((id): id is string => !!id));
       for (const a of listedRows) if (a.augmentId) ids.add(a.augmentId);
       // letters are the tier list's (graded across all champions), not re-graded within the pool
