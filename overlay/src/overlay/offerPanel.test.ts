@@ -174,26 +174,58 @@ describe("verdict", () => {
   const name = (slug: string) => slug.toUpperCase();
   const fit = { base: 50, m: 800, mPair: 400 };
   const keep: RerollVerdict = {
-    ok: true, round: 1, best: 0, bestValue: 63.74, upside: 0.21, burn: 0.62, delta: -0.41, next: 0.04, total: 0.081,
-    slotsLeft: 2, targets: [{ slug: "z", value: 64.2, chance: 0.04 }], unvalued: 0.03, fit,
+    ok: true,
+    round: 1,
+    best: 0,
+    bestValue: 63.74,
+    upside: 0.21,
+    burn: 0.62,
+    delta: -0.41,
+    next: 0.04,
+    total: 0.081,
+    slotsLeft: 2,
+    pUp: 0,
+    targets: [{ slug: "z", value: 64.2, chance: 0.04 }],
+    topUnseen: [{ slug: "z", value: 64.2, chance: 0.04 }],
+    comboTargets: [],
+    unvalued: 0.03,
+    fit,
   };
 
-  it("says keep with the numbers behind it, the reroll odds and the gap", () => {
+  it("renders compact <3s verdict, upgrade odds, targets and gap", () => {
     expect(verdictLines(keep, name, ["a", "b", "c"])).toEqual([
       "判定：直接拿 A（63.7%；重骰期望 −0.4%）",
-      "重骰期望：上檔 +0.2%，燒掉 A 的搭檔 −0.6%",
       "下次重骰出更強：4%（剩 2 格共 8%）",
-      "更強的：Z 64.2%",
+      "目標：Z 64.2%",
       "重骰牌池有 3% 沒有勝率資料，未計入",
     ]);
     expect(badgeVerdict(keep, 0, false)).toEqual({ label: "判定", value: "直接拿" });
     expect(badgeVerdict(keep, 1, false)).toBeNull();
   });
 
+  it("shows cross-tier combo partner targets with forward hit % when locking an anchor with no stronger same-tier card", () => {
+    const lockedAnchor: RerollVerdict = {
+      ...keep,
+      next: 0,
+      total: 0,
+      targets: [],
+      comboTargets: [
+        { slug: "goliath", tier: "prismatic", value: 66.4, hitPassive: 0.24, hitHunting: 0.42 },
+        { slug: "heartsteel", tier: "gold", value: 65.1, hitPassive: 0.19, hitHunting: 0.34 },
+      ],
+      unvalued: 0,
+    };
+    expect(verdictLines(lockedAnchor, name, ["tank-engine", "b", "c"])).toEqual([
+      "判定：直接拿 TANK-ENGINE（63.7%；重骰期望 −0.4%）",
+      "下次重骰出更強：0%（剩 2 格共 0%）",
+      "搭檔目標：GOLIATH 24%・HEARTSTEEL 19%",
+    ]);
+  });
+
   it("says reroll on each slot not rerolled yet, and names a gap instead of a verdict", () => {
     const reroll: RerollVerdict = { ...keep, delta: 2.4, upside: 2.4, burn: 0, slotsLeft: 1, total: 0.3, next: 0.3, unvalued: 0 };
     expect(verdictLines(reroll, name, ["a", "b", "c"])[0]).toBe("判定：建議重骰（+2.4% 期望勝率）");
-    expect(verdictLines(reroll, name, ["a", "b", "c"])[2]).toBe("下次重骰出更強：30%（剩 1 格）");
+    expect(verdictLines(reroll, name, ["a", "b", "c"])[1]).toBe("下次重骰出更強：30%（剩 1 格）");
     expect(badgeVerdict(reroll, 0, false)).toBeNull();
     expect(badgeVerdict(reroll, 1, false)).toEqual({ label: "判定", value: "重骰 +2.4%" });
     expect(badgeVerdict(reroll, 2, true)).toBeNull();

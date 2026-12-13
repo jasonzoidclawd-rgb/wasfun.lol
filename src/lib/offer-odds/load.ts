@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { localizedName } from "@/lib/i18n/localized-name";
-import type { DeckCard, OfferModelInputs, Rarity } from "./model";
+import { RARITY_JOINT_V16_23, parseRarityJoint, type DeckCard, type OfferModelInputs, type Rarity, type RarityJointTable } from "./model";
+
+export const MIN_INITIAL_OFFER_JOINT_GAMES = 500;
 
 /** data/internal/augment-offer-model.json, written by scripts/augment_offer_model.py. */
 export interface OfferModelFile extends OfferModelInputs {
@@ -25,6 +27,8 @@ export interface OfferModelFile extends OfferModelInputs {
     /** Rounds counted for rerollRarity, and those where one slot changed twice (a split or merged row). */
     rerolls?: { rounds: number; slotChangedTwice: number };
   };
+  /** Initial-offer-only 81-state 4-stage joint counts from overlay OCR screens (never from post-game picked tiers). */
+  rarityJointScreens?: { games: number; table: RarityJointTable };
   slugs: string[];
   rarity: Record<string, Rarity>;
   pools: Record<string, number[]>;
@@ -40,7 +44,15 @@ interface NamedRecord {
 let cached: OfferModelFile | null = null;
 
 export function loadOfferModel(root = process.cwd()): OfferModelFile {
-  cached ??= JSON.parse(readFileSync(path.join(root, "data", "internal", "augment-offer-model.json"), "utf-8")) as OfferModelFile;
+  if (!cached) {
+    const raw = JSON.parse(readFileSync(path.join(root, "data", "internal", "augment-offer-model.json"), "utf-8")) as OfferModelFile;
+    const ownJoint =
+      parseRarityJoint(raw.rarityJoint) ??
+      (raw.rarityJointScreens && raw.rarityJointScreens.games >= MIN_INITIAL_OFFER_JOINT_GAMES
+        ? parseRarityJoint(raw.rarityJointScreens.table)
+        : null);
+    cached = { ...raw, rarityJoint: ownJoint ?? RARITY_JOINT_V16_23.table };
+  }
   return cached;
 }
 

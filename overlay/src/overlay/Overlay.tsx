@@ -7,7 +7,7 @@ import { allNames, displayName } from "../model/names";
 import { keyAugments } from "../model/keyAugments";
 import { badgeLocale, cardTier, tierLetter } from "../model/presentation";
 import { poolIsCurrent, rerollBeatsBest, withheldRates } from "../model/reroll";
-import { gameOffer, weightedReroll } from "../model/offerOdds";
+import { gameOffer, screenRarity, weightedReroll } from "../model/offerOdds";
 import { comboOdds, pickCombos } from "../model/comboOdds";
 import { badgeVerdict, offerPanelLines, pickBadgeOdds } from "./offerPanel";
 import { rerollVerdict } from "../model/rerollEv";
@@ -252,12 +252,22 @@ export default function Overlay() {
   // Owner test (settings.rs owner_preview): every card read this game, for
   // the offer odds. Recorded for everyone (it is only memory), shown to the owner alone.
   const ownerPreview = useOwnerPreview();
+  const cardRarityLookup = useMemo(() => {
+    const map = new Map<string, "silver" | "gold" | "prismatic">();
+    for (const aug of data?.augments ?? []) map.set(aug.slug, aug.rarity);
+    for (const aug of fetched?.live ?? []) map.set(aug.slug, aug.rarity);
+    for (const [slug, card] of Object.entries(fetched?.offer?.cards ?? {})) map.set(slug, card.rarity);
+    return (slug: string) => map.get(slug) ?? null;
+  }, [data, fetched]);
+  const alignedOfferSlots = scan.pickOpen && pick ? collectorOffer(scan.cards, scan.unknownRegion) : null;
   const offerMemory = useOfferMemory({
     game: mayhemLive ? championSlug : null,
     gameTime: live?.game_time ?? null,
     screen: scan.pickOpen ? (pick?.screen ?? null) : null,
     round: pick?.stats ?? null,
     slugs: scan.pickOpen ? scan.cards.map((card) => card.augment.slug) : [],
+    slots: alignedOfferSlots ?? undefined,
+    rarityOf: cardRarityLookup,
   });
   // The cards of this game's earlier augment screens: what a card can pair with.
   const earlier = useEarlierCards(
@@ -376,6 +386,7 @@ export default function Overlay() {
           scan.cards.map((card) => fetched.tiers?.[card.augment.slug] ?? null),
           fetched.pool,
           offerMemory.dead,
+          offerMemory.seenByTier,
         )
       : null;
   const reroll =
@@ -388,58 +399,100 @@ export default function Overlay() {
           rarityOf,
         )
       : null);
+  const currentGameOffer = useMemo(
+    () => (ownerOffer ? gameOffer(ownerOffer, offerMemory) : null),
+    [ownerOffer, offerMemory],
+  );
   // The owner's combo outs for the rounds to come (model/comboOdds.ts), worked
-  // out once per game state between screens: a few thousand simulated games.
+  // out once per game state between screens.
   const combos = useMemo(
     () =>
-      ownerOffer && !scan.pickOpen
+      ownerOffer && currentGameOffer && !scan.pickOpen
         ? comboOdds({
             offer: ownerOffer,
-            game: gameOffer(ownerOffer, offerMemory),
+            game: currentGameOffer,
             dead: offerMemory.dead,
+            seenByTier: offerMemory.seenByTier,
             taken: takenSlugs,
             pairs: fetched?.pairs ?? [],
           })
         : null,
-    [ownerOffer, scan.pickOpen, offerMemory, takenSlugs, fetched],
+    [ownerOffer, currentGameOffer, scan.pickOpen, offerMemory, takenSlugs, fetched],
   );
 
   // The open screen card by card for the owner (model/comboOdds.ts): which
   // card starts or completes a pair, and what one reroll can bring.
   const pickShown = scan.pickOpen ? scan.cards.map((card) => card.augment.slug).join(",") : "";
+  const priorHistoryForPick = useMemo(() => {
+    const r = pick?.stats ?? null;
+    if (!currentGameOffer || r === null || r <= 1) return r === 1 ? [] : null;
+    const prefix: ("silver" | "gold" | "prismatic")[] = [];
+    for (let i = 1; i < r; i++) {
+      const tier = currentGameOffer.regular.find((entry) => entry.round === i)?.rarity ?? null;
+      if (!tier) return null;
+      prefix.push(tier);
+    }
+    return prefix;
+  }, [currentGameOffer, pick?.stats]);
   const pickCombo = useMemo(
     () =>
       ownerOffer && pickShown
         ? pickCombos({
             offer: ownerOffer,
             round: pick?.stats ?? null,
+            priorHistory: priorHistoryForPick,
             shown: pickShown.split(","),
             dead: offerMemory.dead,
+            seenByTier: offerMemory.seenByTier,
             taken: takenSlugs,
             pairs: fetched?.pairs ?? [],
           })
         : null,
-    [ownerOffer, pickShown, pick?.stats, offerMemory.dead, takenSlugs, fetched],
+    [ownerOffer, pickShown, pick?.stats, priorHistoryForPick, offerMemory.dead, offerMemory.seenByTier, takenSlugs, fetched],
   );
 
   // The owner's keep-or-reroll verdict in expected win rate (model/rerollEv.ts), once per screen state.
   const rerolledKey = scan.pickOpen
     ? scan.cards.map((card) => (swaps.get(card.regionIndex)?.from ? "1" : "0")).join("")
     : "";
-  const verdict = useMemo(
-    () =>
-      ownerOffer && pickShown
-        ? rerollVerdict({
-            offer: ownerOffer,
-            round: pick?.stats ?? null,
-            shown: pickShown.split(","),
-            rerolled: rerolledKey.split("").map((flag) => flag === "1"),
-            dead: offerMemory.dead,
-            taken: takenSlugs,
-          })
-        : null,
-    [ownerOffer, pickShown, rerolledKey, pick?.stats, offerMemory.dead, takenSlugs],
-  );
+  const verdict = useMemo(() => {
+    if (!ownerOffer || !pickShown) return null;
+    const shownList = pickShown.split(",");
+    const currentRound = pick?.stats ?? null;
+    const screenScreenIdx = pick?.screen ?? null;
+    const initialCards =
+      (screenScreenIdx !== null ? offerMemory.initialScreens[screenScreenIdx] : undefined) ?? shownList;
+    const currentStageTier = screenRarity(ownerOffer, initialCards);
+    const fullHistory =
+      currentRound !== null && currentStageTier && priorHistoryForPick && priorHistoryForPick.length === currentRound - 1
+        ? [...priorHistoryForPick, currentStageTier]
+        : null;
+    return rerollVerdict({
+      offer: ownerOffer,
+      round: currentRound,
+      shown: shownList,
+      rerolled: rerolledKey.split("").map((flag) => flag === "1"),
+      dead: offerMemory.dead,
+      seenByTier: offerMemory.seenByTier,
+      history: fullHistory,
+      taken: takenSlugs,
+      champId: championSlug,
+      builds: fetched?.builds ?? null,
+    });
+  }, [
+    ownerOffer,
+    pickShown,
+    rerolledKey,
+    pick?.stats,
+    pick?.screen,
+    priorHistoryForPick,
+    offerMemory.dead,
+    offerMemory.seenByTier,
+    offerMemory.initialScreens,
+    takenSlugs,
+    championSlug,
+    fetched?.builds,
+  ]);
 
   // An augment's name as the game shows it, for the partner a badge names.
   const augmentName = useMemo(() => {

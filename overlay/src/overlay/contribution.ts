@@ -3,6 +3,7 @@
 // augment screen it read. Pure helpers; Overlay.tsx sends them.
 
 import type { MatchedAugmentCard } from "../augmentSelection";
+import type { InitialOfferEvent, OfferRarity, RerollTransitionEvent } from "../model/offerOdds";
 import type { OverlayData } from "./data";
 
 /** The cards of one pick screen, left to right; null for the one unread card. */
@@ -87,4 +88,59 @@ export function collectorGrades(
     shownTiers: offer.map((slug) => (slug === null ? null : tierOf(slug))),
     tierVersion: tableName,
   };
+}
+
+/**
+ * Extracts structured initial-offer + slot-reroll-transition telemetry from a
+ * contributor round's chronological screen list (`[...rerolledFrom, offeredAugmentSlugs]`).
+ * Initial offer tier is inferred strictly from `screens[0]` (before any reroll).
+ */
+export function extractRoundTelemetry(
+  screen: number,
+  round: number | null,
+  screens: ReadonlyArray<CollectorOffer>,
+  rarityOf: (slug: string) => OfferRarity | null | undefined,
+): {
+  initialOffer: InitialOfferEvent | null;
+  transitions: RerollTransitionEvent[];
+} {
+  if (!screens.length) return { initialOffer: null, transitions: [] };
+  const firstKnown = screens[0].filter((slug): slug is string => slug !== null);
+  const counts = new Map<OfferRarity, number>();
+  for (const slug of firstKnown) {
+    const tier = rarityOf(slug);
+    if (tier) counts.set(tier, (counts.get(tier) ?? 0) + 1);
+  }
+  let stageTier: OfferRarity | null = null;
+  for (const [tier, count] of counts) {
+    if (stageTier === null || count > (counts.get(stageTier) ?? 0)) stageTier = tier;
+  }
+  const initialOffer: InitialOfferEvent | null =
+    firstKnown.length === 3
+      ? { type: "initial-offer", screen, round, cards: firstKnown, stageTier }
+      : null;
+
+  const transitions: RerollTransitionEvent[] = [];
+  for (let i = 1; i < screens.length; i++) {
+    const before = screens[i - 1];
+    const after = screens[i];
+    if (before.length !== after.length) continue;
+    for (let slot = 0; slot < before.length; slot++) {
+      const oldCard = before[slot];
+      const newCard = after[slot];
+      if (oldCard && newCard && oldCard !== newCard) {
+        transitions.push({
+          type: "reroll-transition",
+          screen,
+          round,
+          slot,
+          oldCard,
+          newCard,
+          fromTier: rarityOf(oldCard) ?? null,
+          toTier: rarityOf(newCard) ?? null,
+        });
+      }
+    }
+  }
+  return { initialOffer, transitions };
 }
