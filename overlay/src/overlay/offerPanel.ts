@@ -6,7 +6,7 @@
 
 import type { ComboOdds, PickCombos, TwoWays } from "../model/comboOdds";
 import { formatOneDecimal } from "../model/presentation";
-import type { RerollVerdict } from "../model/rerollEv";
+import { VERDICT_TARGETS, type RerollVerdict } from "../model/rerollEv";
 import {
   gameOffer,
   nextScreenOdds,
@@ -14,7 +14,6 @@ import {
   type OfferInputs,
   type OfferMemory,
   type OfferRarity,
-  type WeightedReroll,
 } from "../model/offerOdds";
 
 const RARITY_WORD: Record<OfferRarity, string> = { prismatic: "稜鏡", gold: "金", silver: "銀" };
@@ -32,8 +31,6 @@ export interface OfferPanelInput {
   gamePatch: string | null;
   memory: OfferMemory;
   pickOpen: boolean;
-  /** The weighted reroll on the open screen, when there is one. */
-  reroll: WeightedReroll | null;
   /** An augment's name in the game's language. */
   name: (slug: string) => string;
   /** Combo outs for the rounds to come (model/comboOdds.ts), worked out by the caller once per game state. */
@@ -42,8 +39,6 @@ export interface OfferPanelInput {
   pickCombos?: PickCombos | null;
   /** The open screen's reroll verdict in expected win rate (model/rerollEv.ts), once per screen. */
   verdict?: RerollVerdict | null;
-  /** The cards on screen the verdict was worked out for, in slot order. */
-  verdictShown?: readonly string[];
 }
 
 /** Combo outs shown at most. */
@@ -63,53 +58,63 @@ const VERDICT_GAP: Record<Exclude<RerollVerdict, { ok: true }>["reason"], string
   "rule-unknown": "期望勝率：之後幾輪的稀有度規則不明，算不出燒牌成本，不判定",
 };
 
-/**
- * Compact open-screen verdict scannable in <3 seconds:
- * 1. Verdict + EV (`直接拿 <Best Card>` or `建議重骰 (+X.X% 期望勝率)`)
- * 2. Upgrade odds (`下次重骰出更強: X%（剩 k 格共 Y%）`)
- * 3. Top 2-3 unseen targets (higher-value cards in R, or cross-tier combo partners with forward hit %)
- */
-export function verdictLines(verdict: RerollVerdict, name: (slug: string) => string, shown: readonly string[]): string[] {
-  if (!verdict.ok) return [VERDICT_GAP[verdict.reason]];
-  const best = name(shown[verdict.best]);
-  if (verdict.slotsLeft === 0) return [`判定：直接拿 ${best}（${rate(verdict.bestValue)}，沒有能重骰的格子了）`];
-  const lines = [
-    verdict.delta > 0
-      ? `判定：建議重骰（${points(verdict.delta)} 期望勝率）`
-      : `判定：直接拿 ${best}（${rate(verdict.bestValue)}；重骰期望 ${points(verdict.delta)}）`,
-    `下次重骰出更強：${percent(verdict.next)}（剩 ${verdict.slotsLeft} 格${verdict.total !== null && verdict.slotsLeft > 1 ? `共 ${percent(verdict.total)}` : ""}）`,
-  ];
-  if (verdict.targets.length) {
-    lines.push(
-      `目標：${verdict.targets
-        .slice(0, 3)
-        .map((target) => `${name(target.slug)} ${rate(target.value)}`)
-        .join("・")}`,
-    );
-  } else if (verdict.comboTargets?.length) {
-    lines.push(
-      `搭檔目標：${verdict.comboTargets
-        .slice(0, 3)
-        .map((target) => `${name(target.slug)} ${percent(target.hitPassive)}`)
-        .join("・")}`,
-    );
-  } else if (verdict.topUnseen?.length) {
-    lines.push(
-      `目標：${verdict.topUnseen
-        .slice(0, 3)
-        .map((target) => `${name(target.slug)} ${rate(target.value)}`)
-        .join("・")}`,
-    );
-  }
-  if (verdict.unvalued >= 0.005) lines.push(`重骰牌池有 ${percent(verdict.unvalued)} 沒有勝率資料，未計入`);
-  return lines;
+export interface BadgeVerdictLine {
+  label: string;
+  value: string;
 }
 
-/** One card's verdict on its badge: "keep" on the best card, "reroll +x%" on each slot worth rerolling. */
-export function badgeVerdict(verdict: RerollVerdict, slot: number, rerolled: boolean): { label: string; value: string } | null {
+/** One card's verdict on its badge (Badge.tsx `verdict`), with the best card's reroll odds and targets under it. */
+export interface BadgeVerdict extends BadgeVerdictLine {
+  /** Best card only: the chance the next reroll, and every reroll left, brings a card worth more. */
+  beat?: BadgeVerdictLine;
+  /** Best card only: the cards that would, or else the partners to hunt or the reroll deck's best. */
+  targets?: BadgeVerdictLine;
+}
+
+/**
+ * The open screen's verdict card by card (owner decision 2026-12-12, moved
+ * from the corner panel onto the badges 2026-12-13): the best card says keep
+ * and carries the chance a reroll beats it and the cards that would; each slot
+ * worth rerolling and not rerolled yet says reroll with the expected gain.
+ */
+export function badgeVerdict(
+  verdict: RerollVerdict,
+  slot: number,
+  rerolled: boolean,
+  name: (slug: string) => string = (slug) => slug,
+): BadgeVerdict | null {
   if (!verdict.ok) return null;
   const keep = verdict.delta <= 0 || verdict.slotsLeft === 0;
-  if (slot === verdict.best) return keep ? { label: "判定", value: "直接拿" } : null;
+  if (slot === verdict.best) {
+    if (verdict.slotsLeft === 0) return { label: "判定", value: "直接拿（沒得重骰）" };
+    const result: BadgeVerdict = {
+      label: "判定",
+      value: keep ? `直接拿（重骰 ${points(verdict.delta)}）` : "保留這張",
+      beat: {
+        label: "重骰勝過它",
+        value:
+          verdict.slotsLeft > 1 && verdict.total !== null
+            ? `下次 ${percent(verdict.next)}｜${verdict.slotsLeft} 格共 ${percent(verdict.total)}`
+            : percent(verdict.next),
+      },
+    };
+    const list = (cards: { slug: string }[], figure: (index: number) => string) =>
+      cards
+        .slice(0, VERDICT_TARGETS)
+        .map((card, index) => `${name(card.slug)} ${figure(index)}`)
+        .join("・");
+    if (verdict.targets.length) {
+      const targets = verdict.targets.slice(0, VERDICT_TARGETS);
+      result.targets = { label: "更強的", value: list(targets, (index) => rate(targets[index].value)) };
+    } else if (verdict.comboTargets?.length) {
+      const combos = verdict.comboTargets.slice(0, VERDICT_TARGETS);
+      result.targets = { label: "搭檔目標", value: list(combos, (index) => percent(combos[index].hitPassive)) };
+    } else if (verdict.topUnseen?.length) {
+      const top = verdict.topUnseen.slice(0, VERDICT_TARGETS);
+      result.targets = { label: "重骰池最高", value: list(top, (index) => rate(top[index].value)) };
+    }
+    return result;
+  }
   if (keep || rerolled) return null;
   return { label: "判定", value: `重骰 ${points(verdict.delta)}` };
 }
@@ -195,34 +200,27 @@ export function comboLines(combos: ComboOdds, name: (slug: string) => string): s
 }
 
 export function offerPanelLines(input: OfferPanelInput): string[] {
-  const { offer, gamePatch, memory, pickOpen, reroll, name } = input;
-  const lines = [`出牌機率（測試版，只有你看得到）· 模型 ${offer.patch}`];
+  const { offer, gamePatch, memory, pickOpen, name } = input;
+  const lines = [
+    pickOpen ? `出牌機率測試版 · 模型 ${offer.patch}` : `出牌機率（測試版，只有你看得到）· 模型 ${offer.patch}`,
+  ];
   if (gamePatch !== offer.patch) {
     lines.push(`本局是 ${gamePatch ?? "未知"} 版，模型是 ${offer.patch} 版：不顯示`);
     return lines;
   }
   const game = gameOffer(offer, memory);
-  lines.push(`本局已出現 ${memory.dead.size} 張，不會再出現`);
+  if (pickOpen) lines[0] += ` · 本局已出現 ${memory.dead.size} 張`;
+  else lines.push(`本局已出現 ${memory.dead.size} 張，不會再出現`);
   if (memory.late) lines.push("overlay 開局後才開：前面的畫面沒看到，機率不完整");
   if (game.extras > 0) lines.push(`額外選擇 ${game.extras} 次：稀有度規則未知，不計入`);
 
   if (pickOpen) {
-    // Keep open-screen box scannable in <3s: show grade-only reroll line only when EV verdict is absent/unavailable.
-    if (reroll && !input.verdict?.ok) {
-      lines.push(
-        `重骰換到更好評級：${percent(reroll.up)}（${reroll.poolSize} 張候選，已排除本局出現過的 ${reroll.dead} 張）`,
-      );
-    }
-    // A strong combo on screen: said first, so it is never missed.
-    if (input.pickCombos?.ok) {
-      for (const card of input.pickCombos.cards) {
-        if (card.completes.length) {
-          lines.push(`強力組合：拿 ${name(card.slug)}，和已拿的 ${card.completes.map(name).join("、")} 直接成組合`);
-        }
-      }
-    }
-    if (input.verdict) lines.push(...verdictLines(input.verdict, name, input.verdictShown ?? []));
-    // The combo odds stand on each card's badge (pickBadgeOdds); only a round the overlay cannot place is said here.
+    // On the open screen this is the note over the badges (Overlay.tsx): the verdict, its reroll odds and targets,
+    // the strong combo and the combo odds stand on the cards' own badges (badgeVerdict, pickBadgeOdds), so only
+    // what holds for the whole screen, and what the model cannot know, is said here.
+    const { verdict } = input;
+    if (verdict && !verdict.ok) lines.push(VERDICT_GAP[verdict.reason]);
+    if (verdict?.ok && verdict.unvalued >= 0.005) lines.push(`重骰牌池有 ${percent(verdict.unvalued)} 沒有勝率資料，未計入`);
     if (input.pickCombos && !input.pickCombos.ok && input.pickCombos.reason === "round-unknown") {
       lines.push("組合：不知道這是第幾輪（額外選擇或 overlay 晚開），徽章上不顯示");
     }

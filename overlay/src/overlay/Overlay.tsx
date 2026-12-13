@@ -583,12 +583,14 @@ export default function Overlay() {
       props: {
         tier,
         rate,
-        reroll: reroll?.best === index ? reroll : null,
+        // The owner's verdict carries its own reroll odds on the best card, worked in win rate: the grade-only
+        // reroll line would be a second, different figure.
+        reroll: reroll?.best === index && !verdict?.ok ? reroll : null,
         pick: pick?.stats ?? null,
         swap,
         combo: comboOf(card.augment.slug),
         odds: badgeOdds?.get(card.augment.slug) ?? null,
-        verdict: verdict ? badgeVerdict(verdict, index, Boolean(swaps.get(card.regionIndex)?.from)) : null,
+        verdict: verdict ? badgeVerdict(verdict, index, Boolean(swaps.get(card.regionIndex)?.from), augmentName) : null,
         items: itemsFor(card.augment.slug),
         direction: directionFor(card.augment.slug),
         fresh: freshSlugs.has(card.augment.slug),
@@ -596,6 +598,21 @@ export default function Overlay() {
       },
     };
   });
+  // The owner's offer-odds note over the badges on the open screen (offerPanel.ts): the model, the cards seen and
+  // the gaps; between screens the same lines (with the next round's odds) stay in the corner panel.
+  const oddsNote =
+    mayhemLive && ownerPreview && fetched?.offer && scan.pickOpen && scan.cards.length > 0
+      ? offerPanelLines({
+          offer: fetched.offer,
+          gamePatch: fetched.gamePatch,
+          memory: offerMemory,
+          pickOpen: true,
+          name: augmentName,
+          pickCombos: pickCombo,
+          verdict,
+        })
+      : null;
+  const ratesDown = ratesState.status === "failed" && scan.cards.length > 0;
   // What decides each badge's height: a change starts fitting the row over (BadgeRow.tsx).
   const fitKey = JSON.stringify([
     uiLocale,
@@ -617,6 +634,7 @@ export default function Overlay() {
     ),
     graded && unknownColumn,
     ratesState.status === "failed",
+    oddsNote,
   ]);
 
   return (
@@ -626,7 +644,18 @@ export default function Overlay() {
 
         {inFront && (
           <BadgeRow row={row} fitKey={fitKey}>
-            {ratesState.status === "failed" && scan.cards.length > 0 && <RatesNote error={ratesState.error} />}
+            {(ratesDown || oddsNote) && (
+              <div className="row-notes">
+                {ratesState.status === "failed" && ratesDown && <RatesNote error={ratesState.error} />}
+                {oddsNote && (
+                  <div className="odds-note">
+                    {oddsNote.map((line) => (
+                      <div key={line}>{line}</div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
             {badges.map((badge) => badge && <Badge key={badge.slug} {...badge.props} />)}
             {graded && unknownColumn !== null && (
               // A card whose name matched no augment: new since the last data refresh.
@@ -639,19 +668,16 @@ export default function Overlay() {
           <BuildCardView card={card} icons={itemIcons} locale={uiLocale} className="build-card-ingame" />
         )}
 
-        {inFront && mayhemLive && ownerPreview && fetched?.offer && (
+        {inFront && mayhemLive && ownerPreview && fetched?.offer && !scan.pickOpen && (
+          // Between screens only: on the open screen it all stands on the badges and the note over them.
           <pre className={showDiagnostics ? "offer-odds offer-odds-low" : "offer-odds"}>
             {offerPanelLines({
               offer: fetched.offer,
               gamePatch: fetched.gamePatch,
               memory: offerMemory,
-              pickOpen: scan.pickOpen,
-              reroll: weighted,
+              pickOpen: false,
               name: augmentName,
               combos,
-              pickCombos: pickCombo,
-              verdict,
-              verdictShown: pickShown ? pickShown.split(",") : [],
             }).join("\n")}
           </pre>
         )}

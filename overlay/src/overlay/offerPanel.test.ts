@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { NO_OFFER_MEMORY, recordOfferLook, type OfferInputs, type OfferLook } from "../model/offerOdds";
-import { badgeVerdict, comboLines, offerPanelLines, percent, pickBadgeOdds, verdictLines } from "./offerPanel";
+import { badgeVerdict, comboLines, offerPanelLines, percent, pickBadgeOdds } from "./offerPanel";
 import type { RerollVerdict } from "../model/rerollEv";
 
 const offer: OfferInputs = {
@@ -23,7 +23,7 @@ const look = (overrides: Partial<OfferLook>): OfferLook => ({
   slugs: [],
   ...overrides,
 });
-const base = { offer, gamePatch: "26.23", pickOpen: false, reroll: null, name: (slug: string) => slug.toUpperCase() };
+const base = { offer, gamePatch: "26.23", pickOpen: false, name: (slug: string) => slug.toUpperCase() };
 
 describe("offerPanelLines", () => {
   it("shows nothing but the reason when the model is for another patch", () => {
@@ -50,13 +50,13 @@ describe("offerPanelLines", () => {
     expect(lines.find((line) => line.startsWith("最可能出現"))).toBe("最可能出現：S-A 50%");
   });
 
-  it("says so when the overlay started late, and on the open screen shows the reroll", () => {
+  it("says so when the overlay started late, and on the open screen keeps only the note over the badges", () => {
     const memory = recordOfferLook(NO_OFFER_MEMORY, look({ gameTime: 500 }));
     const between = offerPanelLines({ ...base, memory });
     expect(between).toContain("overlay 開局後才開：前面的畫面沒看到，機率不完整");
     expect(between).toContain("還沒看到選擇畫面，不知道下一輪是第幾輪");
-    const open = offerPanelLines({ ...base, memory, pickOpen: true, reroll: { up: 0.125, poolSize: 8, best: 0, dead: 2 } });
-    expect(open.at(-1)).toBe("重骰換到更好評級：13%（8 張候選，已排除本局出現過的 2 張）");
+    const open = offerPanelLines({ ...base, memory, pickOpen: true });
+    expect(open).toEqual(["出牌機率測試版 · 模型 26.23 · 本局已出現 0 張", "overlay 開局後才開：前面的畫面沒看到，機率不完整"]);
   });
 
   it("cannot work out a round whose round before it did not see", () => {
@@ -160,11 +160,11 @@ describe("pickBadgeOdds", () => {
     expect(pickBadgeOdds({ ok: false, reason: "round-unknown" }, name, false).size).toBe(0);
   });
 
-  it("leaves the panel only the note for a round it cannot place", () => {
+  it("leaves the note over the badges only the gap for a round it cannot place", () => {
     const memory = recordOfferLook(NO_OFFER_MEMORY, look({}));
     const open = offerPanelLines({ ...base, memory, pickOpen: true, pickCombos: pick });
-    // the cards' combo odds stand on the badges; only a strong combo is also said here
-    expect(open.filter((line) => line.includes("組合"))).toEqual(["強力組合：拿 E，和已拿的 H 直接成組合"]);
+    // the cards' combo odds and the strong combo stand on the badges alone
+    expect(open.filter((line) => line.includes("組合"))).toEqual([]);
     const unknown = offerPanelLines({ ...base, memory, pickOpen: true, pickCombos: { ok: false, reason: "round-unknown" } });
     expect(unknown.at(-1)).toContain("徽章上不顯示");
   });
@@ -192,18 +192,18 @@ describe("verdict", () => {
     fit,
   };
 
-  it("renders compact <3s verdict, upgrade odds, targets and gap", () => {
-    expect(verdictLines(keep, name, ["a", "b", "c"])).toEqual([
-      "判定：直接拿 A（63.7%；重骰期望 −0.4%）",
-      "下次重骰出更強：4%（剩 2 格共 8%）",
-      "目標：Z 64.2%",
-      "重骰牌池有 3% 沒有勝率資料，未計入",
-    ]);
-    expect(badgeVerdict(keep, 0, false)).toEqual({ label: "判定", value: "直接拿" });
-    expect(badgeVerdict(keep, 1, false)).toBeNull();
+  it("puts keep, the odds a reroll beats the best card and the cards that would on the best card's badge", () => {
+    expect(badgeVerdict(keep, 0, false, name)).toEqual({
+      label: "判定",
+      value: "直接拿（重骰 −0.4%）",
+      beat: { label: "重骰勝過它", value: "下次 4%｜2 格共 8%" },
+      targets: { label: "更強的", value: "Z 64.2%" },
+    });
+    expect(badgeVerdict(keep, 1, false, name)).toBeNull();
+    expect(badgeVerdict({ ...keep, slotsLeft: 0 }, 0, false, name)).toEqual({ label: "判定", value: "直接拿（沒得重骰）" });
   });
 
-  it("shows cross-tier combo partner targets with forward hit % when locking an anchor with no stronger same-tier card", () => {
+  it("names the partners to hunt when no card beats the best one", () => {
     const lockedAnchor: RerollVerdict = {
       ...keep,
       next: 0,
@@ -215,20 +215,25 @@ describe("verdict", () => {
       ],
       unvalued: 0,
     };
-    expect(verdictLines(lockedAnchor, name, ["tank-engine", "b", "c"])).toEqual([
-      "判定：直接拿 TANK-ENGINE（63.7%；重骰期望 −0.4%）",
-      "下次重骰出更強：0%（剩 2 格共 0%）",
-      "搭檔目標：GOLIATH 24%・HEARTSTEEL 19%",
-    ]);
+    expect(badgeVerdict(lockedAnchor, 0, false, name)?.targets).toEqual({ label: "搭檔目標", value: "GOLIATH 24%・HEARTSTEEL 19%" });
+    expect(badgeVerdict({ ...lockedAnchor, comboTargets: [] }, 0, false, name)?.targets).toEqual({
+      label: "重骰池最高",
+      value: "Z 64.2%",
+    });
   });
 
-  it("says reroll on each slot not rerolled yet, and names a gap instead of a verdict", () => {
+  it("says reroll on each slot not rerolled yet, keep on the best, and puts gaps in the note over the badges", () => {
     const reroll: RerollVerdict = { ...keep, delta: 2.4, upside: 2.4, burn: 0, slotsLeft: 1, total: 0.3, next: 0.3, unvalued: 0 };
-    expect(verdictLines(reroll, name, ["a", "b", "c"])[0]).toBe("判定：建議重骰（+2.4% 期望勝率）");
-    expect(verdictLines(reroll, name, ["a", "b", "c"])[1]).toBe("下次重骰出更強：30%（剩 1 格）");
-    expect(badgeVerdict(reroll, 0, false)).toBeNull();
+    expect(badgeVerdict(reroll, 0, false, name)).toMatchObject({
+      label: "判定",
+      value: "保留這張",
+      beat: { label: "重骰勝過它", value: "30%" },
+    });
     expect(badgeVerdict(reroll, 1, false)).toEqual({ label: "判定", value: "重骰 +2.4%" });
     expect(badgeVerdict(reroll, 2, true)).toBeNull();
-    expect(verdictLines({ ok: false, reason: "shown-unvalued" }, name, [])[0]).toContain("不判定");
+    const memory = recordOfferLook(NO_OFFER_MEMORY, look({}));
+    const gap = offerPanelLines({ ...base, memory, pickOpen: true, verdict: { ok: false, reason: "shown-unvalued" } });
+    expect(gap.at(-1)).toContain("不判定");
+    expect(offerPanelLines({ ...base, memory, pickOpen: true, verdict: keep }).at(-1)).toBe("重骰牌池有 3% 沒有勝率資料，未計入");
   });
 });

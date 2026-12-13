@@ -29,7 +29,7 @@ import {
   round1OptionBonus,
 } from "./rerollEv";
 import { extractRoundTelemetry } from "../overlay/contribution";
-import { verdictLines } from "../overlay/offerPanel";
+import { badgeVerdict } from "../overlay/offerPanel";
 
 function buildTahmKenchFixture(): { offer: OfferInputs; values: OfferValues } {
   const silverCards: Record<string, [number, number]> = {
@@ -143,13 +143,10 @@ describe("81-state 4-stage rarity joint distribution (RARITY_JOINT_V16_23)", () 
       goliath: "巨像",
       "quest-steel-your-heart": "鋼鐵之心任務",
     };
-    const lines = verdictLines(
-      verdict,
-      (slug) => names[slug] ?? slug,
-      ["tank-engine", "silver-filler-1", "silver-filler-2"],
-    );
-    expect(lines[0]).toContain("判定：直接拿 坦克引擎");
-    expect(lines[2]).toContain("搭檔目標：");
+    // the best card's badge (slot 0, 坦克引擎) says keep and names the partners to hunt
+    const badge = badgeVerdict(verdict, 0, false, (slug) => names[slug] ?? slug);
+    expect(badge?.value).toContain("直接拿");
+    expect(badge?.targets?.label).toBe("搭檔目標");
   });
 
   it("Stage 1 Prismatic gives P(>=1 future P) ≈ 44.8% and strictly lower Prismatic-partner hit rate than Stage 1 Silver -> Prismatic", () => {
