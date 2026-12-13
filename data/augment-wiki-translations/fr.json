@@ -794,8 +794,8 @@
       "text": "Lancer vos compétences coûte désormais 5% de vos PV actuels. En contrepartie, vous gagnez de la puissance selon vos PV manquants, jusqu'à 75 – 150 (selon le niveau) à 70% de PV manquants, 0% – 50% (selon les PV manquants) de vitesse de déplacement bonus et 0% – 20% (selon les PV manquants) d'omnivampirisme."
     },
     "OneHitWonder": {
-      "source": "928b30adb74825c1",
-      "text": "Le délai de récupération d'une des compétences de votre champion n'est plus affecté par l'accélération de compétence. En contrepartie, cette compétence inflige désormais 7,5% de dégâts en plus par tranche de 10 pts d'accélération de compétence que vous possédez. Le délai de récupération de la compétence peut toujours être réduit par l'accélération des compétences de base. Les augments qui confèrent de l'accélération de compétence à cette compétence sont comptés. Cela inclut les augments qui confèrent de l'accélération à la compétence de façon exclusive ou spécifique : Maîtrise du A/Maîtrise du E/Maîtrise du Z, Ruée des braves, Quête de hâte, Pentakill : DOOM/HEAVY/POWER/THRASH et Tourbilol."
+      "source": "a48bbfa42e0c5ab1",
+      "text": "Le délai de récupération d'une des compétences de votre champion n'est plus affecté par l'accélération de compétence ni par l'accélération des compétences de base. En contrepartie, cette compétence inflige désormais 7,5% de dégâts en plus par tranche de 10 pts d'accélération de compétence ou d'accélération des compétences de base que vous possédez. Les augments qui confèrent de l'accélération de compétence à cette compétence sont comptés. Cela inclut les augments qui confèrent de l'accélération à la compétence de façon exclusive ou spécifique : Maîtrise du A/Maîtrise du E/Maîtrise du Z, Ruée des braves, Quête de hâte, Pentakill : DOOM/HEAVY/POWER/THRASH et Tourbilol."
     },
     "Overextender": {
       "source": "4b83dca9b81928e3",

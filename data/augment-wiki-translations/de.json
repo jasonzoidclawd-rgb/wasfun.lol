@@ -794,8 +794,8 @@
       "text": "Der Einsatz deiner Fähigkeiten kostet jetzt Leben in Höhe von 5 % deines aktuellen Lebens. Im Gegenzug erhältst du Fähigkeitsstärke abhängig von deinem fehlenden Leben, bis zu 75 – 150 (abhängig von der Stufe) bei 70 % fehlendem Leben, 0 % – 50 % (abhängig vom fehlenden Leben) zusätzliches Lauftempo und 0 % – 20 % (abhängig vom fehlenden Leben) Omnivampir."
     },
     "OneHitWonder": {
-      "source": "928b30adb74825c1",
-      "text": "Die Abklingzeit einer Fähigkeit deines Champions wird nicht mehr von Fähigkeitstempo beeinflusst. Im Gegenzug verursacht diese Fähigkeit jetzt pro 10 Fähigkeitstempo, das du besitzt, 7,5 % mehr Schaden. Die Abklingzeit der Fähigkeit kann weiterhin durch Fähigkeitstempo für Grundfähigkeiten verringert werden. Augmentierungen, die dieser Fähigkeit Fähigkeitstempo gewähren, zählen mit. Dazu gehören Augmentierungen, die der Fähigkeit exklusiv oder gezielt Tempo gewähren: Das A und Q/Das A und E/Das A und W, Ungestüm, Streben nach Hast, Pentakill: DOOM/HEAVY/POWER/THRASH und Abgedreht."
+      "source": "a48bbfa42e0c5ab1",
+      "text": "Die Abklingzeit einer Fähigkeit deines Champions wird nicht mehr von Fähigkeitstempo und Fähigkeitstempo für Grundfähigkeiten beeinflusst. Im Gegenzug verursacht diese Fähigkeit jetzt pro 10 Fähigkeitstempo oder Fähigkeitstempo für Grundfähigkeiten, das du besitzt, 7,5 % mehr Schaden. Augmentierungen, die dieser Fähigkeit Fähigkeitstempo gewähren, zählen mit. Dazu gehören Augmentierungen, die der Fähigkeit exklusiv oder gezielt Tempo gewähren: Das A und Q/Das A und E/Das A und W, Ungestüm, Streben nach Hast, Pentakill: DOOM/HEAVY/POWER/THRASH und Abgedreht."
     },
     "Overextender": {
       "source": "4b83dca9b81928e3",
