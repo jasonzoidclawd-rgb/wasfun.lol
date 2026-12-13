@@ -1,6 +1,6 @@
 # 版本日 Checklist（每個版本重複使用）
 
-狀態：維運手冊。數字與狀態一律從來源讀，不要抄這份文件裡的快照。
+**狀態**　CURRENT OPERATIONAL HANDOFF。數字與狀態一律從來源讀，不要抄這份文件裡的快照。
 來源：`public/data/pipeline-status.json`、`public/data/augments.json`、
 `data/internal/patch-metadata.json`、`data/internal/augment-riot-releases.json`。
 
@@ -26,7 +26,7 @@
 | 統計資料 | ARAMKit 未提供結構版本時，先查 wasfun 自家對局，未達門檻再查 AramHex | 對照 `statistics.patch`、`statistics.augment_stats.provider` 與資料日期。補位失敗時可能沿用先前快照，見[來源切換規則](../pipeline/lane-contract.md#statistics-providers) |
 | 英雄增幅裝置池 | Update Data 的 **Refresh own champion augment lists** 可獨立失敗 | 核對 `data/internal/own-champion-augments.json` 的主次版號是否符合統計或結構版本。會員頁採用符合條件的觀察紀錄，Pick 還需有評級。這一步不會切換勝率來源。 |
 | 定時刷新 | UTC 22:00（台北 06:00），每天一次 | `generated_at` 往前走、`overall` 為 `ok` |
-| IndexNow | 每天 UTC 23:30（台北 07:30）Verify Live SEO 線上檢查通過後 | 依 `scripts/indexnow_submit.py` 核對。指南和版本頁看更新時間，資料頁按結構版發布日分批送出。僅統計刷新不送資料頁 |
+| IndexNow | 每天 UTC 23:30（台北 07:30）Verify Live SEO 線上檢查通過後 | 依 D 區第 11 項核對。指南和版本頁看更新時間，資料頁按結構版發布日分批送出。單純刷新統計不會重啟批次 |
 | PBE 預覽 | 每 6 小時 | 不影響正式目錄 |
 
 沒有自動發生的情況先看：CDragon 是否已含新增幅裝置（沒有就是外部來源還沒出，等）、
@@ -34,8 +34,8 @@
 
 ## C. 需要 Jason 動手
 
-- [ ] 把版本指南 PR 按 Ready（要在刷新之前，否則解析器修正和文章會晚一輪）。
-- [ ] Mini 上拉 main（`git pull`），讓本機的 TW 爬蟲／重播工具用最新程式。
+- [ ] 先確認解析器與版本指南 PR 的檢查結果，由 Jason 按 Ready 並合併。刷新只會讀到已合併的版本。
+- [ ] 若要使用 Mini 本機的 TW 爬蟲或重播工具，先確認所在分支與工作目錄，再更新工具。網站由獨立的部署流程處理。
 - [ ] 查 Actions → Release Overlay。只有 `OVERLAY_AUTO_RELEASE=on`、
       main 的 Update Data 成功且遊戲版本與上次發行不同時，才走自動發行。
       Mac 與 Windows 都要能建。
@@ -76,7 +76,7 @@
    增幅裝置頁應顯示「X 版新增」。
 4. **新增增幅裝置的分類**：`type` 要人工補（ability / quest / standalone）。新進來的預設
    是 standalone，要對照卡面文字確認。
-5. **多語系名稱**：新增幅裝置在五個主要語系（en / zh-TW / zh-CN / ja / ko）都有名稱；
+5. **多語系名稱**　按 `src/i18n/locales.json` 核對所有語系的顯示名稱。
    命定之武器（Weapon of Destiny）這類有官方譯名的，確認用的是官方 zh-TW。
    wiki 文字翻譯要重新對雜湊，否則會退回 Riot 卡面文字。
 6. **改動表**：Riot 列出的數值改動（削弱／加強）和版本頁、增幅裝置頁、overlay 的
@@ -86,12 +86,20 @@
 8. **指南頁**：zh-TW 與 en 都能打開、連結 token 解析正常、沒有被 GUIDE_RULES
    測試擋住的詞（練習模式／木樁／「Riot 的說明沒有」／「實戰已確認」）。
 9. **舊指南數字**：A 區清單上的舊指南逐一對新數值，不確定就先下架那段，不要留舊數字。
-10. **部署**：Mac mini 已部署最新 `main`：開 https://wasfun.lol/.well-known/wasfun-release.txt，第 1 行是目前上線的 commit（要等於 `main` 的最新 commit），第 3 行是主機 `mac-mini`（建置需要幾分鐘，不要承諾時間）。
-    **Cloudflare 快取**：有語系前綴的頁面由 Cloudflare 邊緣快取，每次部署切換時
-    `deploy/mac-mini/deploy.sh` 會清整個 zone。看 `/opt/wasfun/log/deploy.log` 這次部署有
-    `Cloudflare cache purged`；寫的是 `WARNING ... not purged`／`purge failed` 就代表訪客還會看到舊頁，
-    先修 `/etc/wasfun/deploy.env` 的權杖再強制重建（`sudo touch /opt/wasfun/state/force && sudo launchctl kickstart system/lol.wasfun.deploy`）。
-11. **索引**：新的指南與增幅裝置頁在 sitemap 裡，並出現在版本日隔天 07:30（台北）那次 IndexNow 送出的清單（`scripts/indexnow_submit.py`；Bing 等引擎用，Google 只看 sitemap）。
+10. **部署與快取**　核對[線上版本](https://wasfun.lol/.well-known/wasfun-release.txt)第 1 行的 commit、
+    第 2 行的發行識別碼和第 3 行的主機名稱。比對要驗收的資料發布版本、CI 與
+    `deploy/mac-mini/deploy.sh` 的 `WEB_PATHS`。只有文件改動時，線上 commit 可能落後 `main`。
+    查看 `/opt/wasfun/log/deploy.log`。一般部署預設兩次清除快取至少間隔 6 小時，
+    `Cloudflare cache purge skipped` 可能正常。強制部署或 `pipeline-status.json` 等
+    指定檔案變動時會嘗試立即清除。遇到警告先比對實際頁面和[主機設定](mac-mini-hosting.md)。
+11. **搜尋索引**　依[收錄條件](site-behavior-loop.md#which-pages-should-appear-in-search)
+    核對 sitemap、canonical、語系連結及 robots。新增卡片若缺少仍有效的自撰重點，
+    且未列入 `search-kept.json`，預期是 `noindex, follow`。指南只列實際有文章的語系。
+    `verify-live-seo.yml` 每日 23:30 UTC 排程的線上檢查通過，且 `WASFUN_INDEXNOW`
+    未設為 `off` 時，才執行 IndexNow。指南與版本頁看最近 26 小時，資料頁依
+    `structural.published_at` 每日最多 2,000 個網址。可用
+    `python3 scripts/indexnow_submit.py --all-locales --dry-run` 預覽當天的數量。
+    個別網址未排進第一批可能正常。另至 Search Console 查 Google 實際收錄情形。
 12. **統計開關**：`WASFUN_AUGMENT_STATS` 沒被誤開關；統計還是舊版時，頁面不要宣稱是新版數據。
 
 ## E. 常見卡關對照

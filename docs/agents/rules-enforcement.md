@@ -25,6 +25,7 @@ docs last) and update the row. Checked 2026-11-22 by reading each named file; th
 | Locale links through `@/i18n/navigation`, not `next/link` | ESLint `no-restricted-imports` in `eslint.config.mjs` (`src/app/admin/` exempt: not locale-routed) |
 | No raw `.name`/`.description` render, no hardcoded `en_US` in shared paths | partly: `locale-coverage`, `locale-rescue`, `proxy-locale-cache` tests |
 | `/pick/<champion>` noindexed and out of the sitemap | `pick-champion-noindex.test.ts` |
+| Augment, champion Plan and item search eligibility | `template-pages-noindex.test.ts` and `sitemap.test.ts`. Check [ad placements](../operations/site-behavior-loop.md#which-pages-can-request-ads) separately. |
 | Web and overlay scoring twins change together | `cross-parity.test.ts` (budget 0) |
 | Champion Overview follows the prototype; no ChampionHub | `champion-overview-prototype.test.ts` |
 | Upstream drift under a key point or verified interaction hides that row and is reported (`guide-drift` issue); it never fails the data publish | `recursive-loop.test.ts` and `verified-interactions.test.ts` assert hidden = drifted and run their mechanism checks on frozen or relative inputs. Broken 2026-12-11..12: live-data "zero drift" asserts failed Update Data #483-#487 and kept the site on 26.23 for ~26 h |

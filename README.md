@@ -105,7 +105,8 @@ telemetry, secrets). Enforced by `scripts/export_public_catalog.py` and
   Resolve this before launch. Desktop sign-in and feature enforcement also
   remain incomplete.
 - The checked-in production build enables ad slots and Donate defaults on.
-  Actual display depends on host settings, consent, market, plan and fill.
+  Check [site approval and eligible pages](docs/operations/site-behavior-loop.md#search-eligibility-and-ad-review)
+  separately. Display also depends on host settings, consent, market, plan and fill.
   A CN house promo leads to `/overlay` or `/plans` according to the Plans flag.
 - Before expanding monetization, review [Riot and provider restrictions, launch checks and break-even](docs/operations/monetization-launch.zh-TW.md).
   The [measurement guide](docs/operations/site-behavior-loop.md) explains which

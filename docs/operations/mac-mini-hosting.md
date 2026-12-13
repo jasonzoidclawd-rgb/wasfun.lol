@@ -43,6 +43,19 @@ Mac mini (macOS, Apple silicon)
 | Releases kept | 2 | Disk on the Mini is shared with replays and CI. |
 | Power | `pmset -a sleep 0 disksleep 0 autorestart 1 womp 1` | Never sleep; start again after a power cut. The display may still sleep. |
 
+The loopback address in the diagram is the connection target. For local
+release checks after `npm run build`, mirror `deploy/mac-mini/web-run.sh`
+and the smoke server in `deploy.sh`. Choose a free port.
+
+```bash
+node --dns-result-order=ipv4first ./node_modules/next/dist/bin/next start -H localhost -p 3302
+```
+
+The host argument matters. With `-H 127.0.0.1` the locale rewrite to
+`localhost` produced a 307 back to the same English URL in a local check.
+With the command above, `/champions/ryze` and `/augments/weapon-of-destiny`
+should return 200. A 307 from `/en` to `/` is expected.
+
 The November 2026 migration imported Vercel variables. `setup-mac.sh`
 uses `NEEDED` to prompt for missing values and discards placeholders
 such as `[SENSITIVE]`. That migration list does not cover every feature.

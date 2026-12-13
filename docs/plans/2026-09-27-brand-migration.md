@@ -1,5 +1,15 @@
 # Brand migration: Mayhem Oracle → wasfun.lol
 
+**Status** — CURRENT OPERATIONAL HANDOFF. The first inventory reflects
+September 2026. The October update records the rename. For current values
+check `overlay/src-tauri/tauri.conf.json` (product `wasfun.lol`, legacy
+identifier retained), `overlay/src-tauri/Cargo.toml` (`wasfun-overlay`)
+and `src/lib/site.ts` (fallback `hello@wasfun.lol`). Confirm the sender,
+OAuth name, payment descriptors and mailbox separately. See the
+[overlay handoff](../handoffs/overlay-current-state.md) for release checks.
+
+## September inventory
+
 Inventory-first migration, as required by
 `docs/design/2026-09-27-prototype-baseline-red-team.md` §4 ("Product naming
 delta") and §7.8. Inventory command:
@@ -30,7 +40,7 @@ and the "Oracle" feature vocabulary.
 | Code/module header comments | `src/lib/types.ts`, overlay scoring headers, `scripts/**` | |
 | Top-level doc titles | `README.md`, `CLAUDE.md`, `AGENTS.md` | |
 
-## Intentionally kept (identifiers; renaming breaks things)
+## Identifiers retained in September
 
 | Identifier | Why kept |
 | --- | --- |
@@ -43,7 +53,7 @@ and the "Oracle" feature vocabulary.
 | Historical docs under `docs/` (plans, reviews, handoffs) | Records of what was true at the time. |
 | Icons `public/icons/*` | Carry no brand text. |
 
-## Needs a product-owner decision
+## Decisions pending in September
 
 1. **Overlay `productName`** (`overlay/src-tauri/tauri.conf.json`, still "Mayhem Oracle"): this names the installer, Start-menu entry and install folder. Changing it makes the next release install side by side with the old one on testers' machines unless the installer handles the rename. Recommend changing it together with the next overlay release plus a release note.
 2. **Contact email fallback** `hello@mayhemoracle.com` (`src/lib/site.ts`): production should set `NEXT_PUBLIC_CONTACT_EMAIL`. Pick the new address (e.g. hello@wasfun.lol) once that inbox exists; the fallback then follows.
@@ -77,7 +87,7 @@ and the "Oracle" feature vocabulary.
 
 Not brand, out of scope for the guard: "Mayhem" alone (game mode), "Oracle's Elixir" (game item), `oracleScore` / `oracle-score.ts` identifiers, message keys.
 
-### Owner items
+### Owner items as of October 5
 
 - **Contact fallback** → `hello@wasfun.lol` in `src/lib/site.ts` (owner decision 2026-10-05; the old `hello@mayhemoracle.com` domain has no MX). The owner provisions the inbox/forwarding or sets `NEXT_PUBLIC_CONTACT_EMAIL`.
 - **Out-of-repo labels**: Vercel project name `mayhem-oracle`, Google OAuth consent screen name, Supabase auth email sender and templates, Stripe statement descriptor.

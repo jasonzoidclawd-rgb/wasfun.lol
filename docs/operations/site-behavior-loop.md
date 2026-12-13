@@ -88,6 +88,56 @@ three queries per path. These samples cannot explain all lost clicks.
    Mark the result inconclusive if rank, patch timing or low volume prevents
    a like-for-like comparison. Keep the site-wide metric as context.
 
+## Search eligibility and ad review
+
+[PR #640](https://github.com/jasonzoidclawd-rgb/wasfun.lol/pull/640) records a
+third AdSense rejection on December 9, 2026. Google did not identify a
+specific page in that report. The team restricted indexing and added Wiki
+credit. Before planning for ad income, check the current domain status in
+[AdSense Sites](https://support.google.com/adsense/answer/12170222).
+Record the date, approval status and `ads.txt` status separately. A valid
+publisher ID, a rendered slot and a sitemap change cannot establish approval.
+
+### Which pages should appear in search
+
+Check `src/lib/seo/indexing.ts` and `src/lib/sitemap/entries.ts` together.
+`search-kept.json` preserves individual paths that drew Search Console
+clicks in the recorded window. A hit in any language preserves that path
+across locales. For paths outside that list, apply these rules.
+
+- Augment details require a live card with a surviving original key point.
+- Champion Plan tabs and non-exclusive item details stay out of the index.
+  Public champion detail pages and Mayhem-exclusive items remain eligible.
+- `/pick/<slug>` stays out of the sitemap. Guides appear in the languages
+  in which they were written. Check the download flag for `/overlay`.
+
+An omitted template page can still work normally through an internal link.
+Check `noindex, follow` on the rendered detail page. For eligible pages
+check the canonical, language alternates and the appropriate sitemap
+section. Search Console is the check for actual indexing.
+
+### Which pages can request ads
+
+The ad code uses the route, lifecycle, plan and market. It does not use
+`augmentIndexable`. Review the value of the content on each ad-bearing
+template against [Google's replicated content policy](https://support.google.com/publisherpolicies/answer/11190248?hl=en).
+A search exclusion alone leaves the ad decision unchanged.
+
+At [the December 13 data refresh](https://github.com/jasonzoidclawd-rgb/wasfun.lol/commit/b82f97ef587a88264484fa6b281cda20bb84d307),
+the live augment sitemap had 77 paths × 13 locales. Of the 77, 43 had
+original points and 62 were search exceptions, with 28 in both groups.
+In a local build with the checked-in ad defaults, 1,225 of 1,610 augment
+detail pages across the five prebuilt languages carried `noindex`.
+Of those, 935 still contained `data-ad-placement="v3-augment-mid"`.
+
+To reproduce, run `npm test -- template-pages-noindex sitemap ad-slots ad-market-policy`
+and compare `.next/server/app/<locale>/augments/*.html` with the sitemap
+after `npm run build`. In a local browser, block external requests and
+mock `/api/me/plan`. On `/augments/tank-engine` the US Free case attempted
+to load the AdSense script at 390 and 1760 CSS pixels. The Member, VIP,
+unknown-plan and CN samples did not. No ad was served or clicked in the
+test. Recheck the route after each content or policy change.
+
 ## Profitability
 
 Use the [launch checklist](monetization-launch.zh-TW.md) before testing a

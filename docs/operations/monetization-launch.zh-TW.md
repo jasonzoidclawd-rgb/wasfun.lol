@@ -11,6 +11,7 @@
 
 | 項目 | 判斷依據與通過條件 |
 | --- | --- |
+| AdSense 站點審核 | [PR #640](https://github.com/jasonzoidclawd-rgb/wasfun.lol/pull/640) 記錄 2026-12-09 第三次未通過，當時未指出特定頁面。先到 [AdSense「網站」](https://support.google.com/adsense/answer/12170222) 確認最新狀態與日期，核對是否為 Ready。另查 `ads.txt`。[排除搜尋索引的頁面仍可能請求廣告](site-behavior-loop.md#which-pages-can-request-ads)，送審前須逐類檢查內容與版位。 |
 | Riot | [一般政策](https://developer.riotgames.com/policies/general#_monetization)要求登記且狀態為 Approved 或 Acknowledged，保留免費層，收費內容須提供原創加值。核對登記範圍是否涵蓋目前網站、桌面版和新增功能。 |
 | 增幅裝置勝率 | [League 政策](https://developer.riotgames.com/docs/lol#game-policy_examples-of-unapproved-use-cases)將網站、應用程式與 overlay 顯示增幅裝置勝率列為不予核准的用途。移到會員區或改用自家資料也無法解決。由 Jason 決定移除或調整顯示範圍，取得適用的審核結果。若採用 `WASFUN_AUGMENT_STATS=off`，須重建並用 `scripts/verify_kill_switch.py` 檢查，另驗桌面版。 |
 | 資料來源 | [ARAMKit 條款](https://aramkit.com/en-US/terms)要求轉載署名並限制造成不合理負載的自動存取。[AramHex](https://github.com/czgreat/aramhex-data) 採 CC BY-NC 4.0。逐一核對主來源、補位來源和既有快照。未取得商用許可的來源須先排除。切換流程見[資料合約](../pipeline/lane-contract.md#statistics-providers)。 |

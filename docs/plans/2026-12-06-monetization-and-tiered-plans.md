@@ -95,19 +95,34 @@ Windows can overlap. These are separate marginal shares. Neither their
 product nor the locale tells us how many desktop visitors came from China.
 No estimate of paying users, ad yield or profit follows from these counts.
 
+**Ad approval is unresolved in the repository.** [PR #640](https://github.com/jasonzoidclawd-rgb/wasfun.lol/pull/640)
+records the December 9 rejection. Verify the current site status and
+[review pages that can request ads](../operations/site-behavior-loop.md#search-eligibility-and-ad-review)
+before treating any placement as a source of revenue.
+
 **Acquisition comes first.** The [search comparison](../operations/site-behavior-loop.md#how-to-read-a-search-drop)
 shows where to investigate the fall in clicks. Check the high-impression
 English augment pages before paying for more traffic.
 
 **Test reach before conversion.** In CN start on Home and champion detail.
-Compare the Free visitor’s journey at 390, 1199, 1200 and 1760 CSS pixels.
-On a live augment page, `v3-augment-mid` is hidden from 1200px up.
-Neither `rail-augment` nor `rail` is in `HOUSE_PLACEMENTS`. A wide CN
-augment visit can have **no promo to click**. Check
-`src/app/[locale]/augments/[slug]/page.tsx` and `src/lib/ads/market-policy.ts`.
-A PC session cannot tell us the viewport or whether the promo was seen.
+On December 13 UTC, a local browser check used a simulated Free CN
+response from `/api/me/plan` with external requests blocked. The same
+pattern held in all 13 languages with the Plans flag off. Each localized
+`/overlay` destination returned HTTP 200 in the expected language.
 
-Confirm the destination opens in the same locale and sign-in works.
+| Local route | 390 and 1199 CSS pixels | 1200 and 1760 CSS pixels |
+| --- | --- | --- |
+| Home | Promo links to localized `/overlay` | Promo links to localized `/overlay` |
+| `/augments/weapon-of-destiny` | Promo links to localized `/overlay` | No visible promo |
+| `/champions/ryze` | Promo links to localized `/overlay` | Promo links to localized `/overlay` |
+
+`v3-augment-mid` is hidden from 1200px up. Neither `rail-augment` nor
+`rail` is in `HOUSE_PLACEMENTS`. Check `src/app/[locale]/augments/[slug]/page.tsx`
+and `src/lib/ads/market-policy.ts`. The browser check measured whether
+the link occupied space. It cannot show whether a visitor scrolled to it.
+
+Repeat with the proposed launch settings. If the Plans flag is on, the
+link should lead to a usable `/plans` page. Confirm sign-in works.
 Compare eligible exposures, clicks, sign-ins and first paid accounts as
 [separate measures](../operations/site-behavior-loop.md#monthly-review).
 Keep the Free experience intact. After policy and delivery checks, test

@@ -59,10 +59,12 @@ a checked-in snapshot only drifts.
   `data/internal/intel-ledger.json` (creator claims + knowledge base §8 + those
   changes, one of the four labels each, derived from sources, never by hand).
   `python3 scripts/intel_ledger.py report` prints the counts and the in-game test queue.
-- IndexNow: the 23:30 UTC `verify-live-seo.yml` run, after the live checks pass,
-  sends guides and patch notes whose text changed, and data pages only in the
-  days after a game patch, at most 2,000 a day (`scripts/indexnow_submit.py`;
-  repository variable `WASFUN_INDEXNOW=off` stops it).
+- **IndexNow.** [Search eligibility](../operations/site-behavior-loop.md#which-pages-should-appear-in-search)
+  determines the sitemap inputs. After the live checks pass, the 23:30
+  UTC scheduled run of `verify-live-seo.yml` uses `--all-locales`. It
+  sends recently updated guides and patch notes, plus a daily batch of
+  up to 2,000 data pages after a structural patch. See `scripts/indexnow_submit.py`.
+  The repository variable `WASFUN_INDEXNOW=off` stops submissions.
 - Overlay match telemetry: `/api/telemetry/upload` stores each batch in R2 with
   a Supabase receipt, then drains it into Supabase `telemetry_matches` /
   `telemetry_participants` / `telemetry_round_choices` (`src/lib/telemetry/drain.ts`).
@@ -118,10 +120,11 @@ a checked-in snapshot only drifts.
   links use `@/i18n/navigation`, not `next/link`. Display names resolve through
   `src/lib/i18n/localized-name.ts`; a raw `.name`/`.description` render or a
   hardcoded `en_US` in a shared path is a bug ("Localization" below).
-- Web ↔ overlay scoring parity: the cross-parity suite at budget 0 is the
-  contract (`src/lib/__tests__/cross-parity.test.ts`). The scoring twins in
-  `src/lib/scoring/` and `overlay/src/scoring/` differ only by their types
-  import path: edit both sides together.
+- Keep shared scoring logic in `src/lib/scoring/` and `overlay/src/scoring/`
+  in sync. `src/lib/__tests__/cross-parity.test.ts` compares kit pools by
+  rarity, scores on shared rows and a decision fixture with identical data.
+  The divergence budget is zero. Test the [web candidate pool](#champion-pages)
+  and installed overlay data separately.
 - 26.12 removed augment sets/traits; historical `set` labels never affect
   scoring. Augment `type` = ability / quest / standalone.
 - Website presentation follows `docs/design/2026-09-27-prototype-baseline-red-team.md`;

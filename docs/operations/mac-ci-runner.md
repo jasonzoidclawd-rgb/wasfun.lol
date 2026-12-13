@@ -1,6 +1,8 @@
 # Mac mini CI runner
 
-> Status: **CURRENT OPERATIONAL HANDOFF** (2026-10-14; Windows line updated 2026-11-15). Verify against `.github/workflows/` before acting.
+> **CURRENT OPERATIONAL HANDOFF**. Original setup on 2026-10-14.
+> Routing and runner names checked against `.github/workflows/` and
+> `scripts/setup-mac-runner.sh` on 2026-12-13 UTC. Verify current registrations on the Mini.
 
 The owner moved jobs to the Mac mini on 2026-10-14 after the hosted
 Actions budget ran out. Jobs use `[self-hosted, macOS, wasfun-ci]`, except
@@ -27,7 +29,8 @@ sign-in if `gh` is signed out.
 git fetch origin main && git show origin/main:scripts/setup-mac-runner.sh > /tmp/setup-mac-runner.sh && bash /tmp/setup-mac-runner.sh
 ```
 
-`scripts/setup-mac-runner.sh` does every step below and is safe to re-run.
+The setup script restarts the selected service. Check that runner is idle
+before repeating setup. The Windows toolchain has its own setup step above.
 
 ## A second runner (2026-10-21)
 
@@ -128,12 +131,23 @@ and `ci` is in staff.
    PLIST
    sudo launchctl bootstrap system /Library/LaunchDaemons/lol.wasfun.ci-runner.plist
    ```
-7. Check: the runner shows "Idle" under Settings → Actions → Runners. Then
-   Actions → Update Data → Run workflow.
+7. Check the exact runner name and labels under Settings → Actions →
+   Runners. Verify a normal CI job runs there. Update Data can publish
+   to `main`, so use the CI run for this check.
 
-## Undo
+## Retire a runner
 
-`sudo launchctl bootout system/lol.wasfun.ci-runner`, remove the runner under
-Settings → Actions → Runners, delete the `ci` user, and point the workflows
-back at `ubuntu-latest`. The overlay builds cannot follow: the Windows
-cross-build and the macOS app need a Mac, and GitHub-hosted minutes are spent.
+Confirm the runner is idle and another runner can serve the required
+labels before taking it offline. Without one, affected jobs queue.
+Keep the standard and project-lead queues separate.
+
+| GitHub runner | launchd service | User |
+| --- | --- | --- |
+| `mac-mini-ci` | `lol.wasfun.ci-runner` | `ci` |
+| `mac-mini-ci-2` | `lol.wasfun.ci-runner-2` | `ci` |
+| `mac-mini-ci-pr` | `lol.wasfun.ci-pr-runner` | `cipr` |
+
+For an authorized removal, stop only the matching launchd service and
+retire its plist and GitHub registration. Standard runners share a user
+and tool cache. Keep those while another runner depends on them. The
+[self-hosted runner rule](../agents/hosting-and-ci.md) still applies.
