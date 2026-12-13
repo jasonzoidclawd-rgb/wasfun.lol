@@ -41,11 +41,23 @@ CHAIN_LEAD_S = 3.0
 CHAIN_TAIL_S = 5.0
 # Jason 2026-12-12: "update the skill by not mention timestamps, focus on build augment choice and
 # progression". A game-clock time in voice, captions or titles: 14:30, 12 分 / 12 分鐘 / 四分半,
-# "12 minutes", 12분. Durations in seconds (「31 秒內」, cooldowns) are not clock times.
+# "12 minutes", 12분.
 GAME_CLOCK = re.compile(
     r"\b\d{1,2}:\d{2}\b|\d+\s*分(?:鐘|钟|多|半|\s*\d+\s*秒)?(?![之数數])|[一二三四五六七八九十兩两]+分(?:鐘|钟|半)"
     r"|\b\d+\s*(?:min|mins|minute|minutes)\b|\d+\s*분"
 )
+# Jason 2026-12-13: 「還是一堆秒數根本沒意義」. Elapsed seconds (「五殺 13.2 秒」「31 秒內」) fail too;
+# only an ability cooldown may keep its seconds (「Q 的 CD 短到只有幾秒」 is a number he cares about, 2026-11-22).
+SECONDS = re.compile(r"\d+(?:\.\d+)?\s*秒|[一二三四五六七八九十兩两半]+秒|\b\d+(?:\.\d+)?\s*(?:s|sec|secs|seconds)\b|\d+(?:\.\d+)?\s*초")
+COOLDOWN = re.compile(r"冷卻|冷却|CD|cooldown|쿨", re.IGNORECASE)
+
+
+def elapsed_seconds(text: str) -> str | None:
+    """The first seconds count in text that is not an ability cooldown."""
+    for match in SECONDS.finditer(text):
+        if not COOLDOWN.search(text[max(0, match.start() - 10):match.start()]):
+            return match.group(0).strip()
+    return None
 
 
 def stem(sound: str) -> str:
@@ -162,6 +174,9 @@ def check(board: dict) -> list[tuple[str, str]]:
             if match:
                 found.append(("FAIL", f"scene {i} {field}: game time 「{match.group(0).strip()}」 ('not mention timestamps, "
                                       "focus on build augment choice and progression', 2026-12-12)"))
+            elif seconds := elapsed_seconds(text):
+                found.append(("FAIL", f"scene {i} {field}: seconds 「{seconds}」 (「還是一堆秒數根本沒意義」, 2026-12-13; "
+                                      "only an ability cooldown keeps its seconds)"))
 
     if scenes and is_broll(scenes[0]):
         found.append(("WARN", "scene 0 is a card/build, not game footage ('shock value intro', 2026-11-24)"))
