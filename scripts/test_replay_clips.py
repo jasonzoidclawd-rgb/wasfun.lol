@@ -201,6 +201,53 @@ class ReplayClipTests(unittest.TestCase):
         self.assertEqual(calls, ["/lol-match-history/v1/games/5", "/lol-match-history/v1/game-timelines/5"])
 
 
+class DownloadReplayTests(unittest.TestCase):
+    """Owner decision 2026-12-13: download is part of the replay exception, incl. a never-listed game."""
+
+    DETAIL = {"gameVersion": "16.24.845.1234", "gameType": "MATCHED_GAME", "queueId": 2400}
+
+    def fake(self, states):
+        import urllib.error
+        posts = []
+
+        class FakeLcu:
+            def get(self, path):
+                state = states[0] if len(states) == 1 else states.pop(0)
+                if state == 404:
+                    raise urllib.error.HTTPError(path, 404, "not found", {}, None)
+                return {"state": state}
+
+            def post(self, path, body):
+                posts.append(path)
+
+        return FakeLcu(), posts
+
+    def test_a_never_listed_game_gets_its_entry_created_then_downloaded(self):
+        lcu, posts = self.fake([404, "checking", "download", "download", "downloading", "watch"])
+        self.assertEqual(rc.download_replay(lcu, "470234740", self.DETAIL, sleep=lambda s: None), "watch")
+        self.assertEqual(posts, [
+            "/lol-replays/v1/metadata/470234740/create/gameVersion/16.24.845.1234/gameType/MATCHED_GAME/queueId/2400",
+            "/lol-replays/v1/rofls/470234740/download",
+        ])
+
+    def test_a_ready_replay_is_left_alone(self):
+        lcu, posts = self.fake(["watch"])
+        self.assertEqual(rc.download_replay(lcu, "1", self.DETAIL, sleep=lambda s: None), "watch")
+        self.assertEqual(posts, [])
+
+    def test_an_old_patch_replay_stops_without_downloading(self):
+        lcu, posts = self.fake(["incompatible"])
+        with self.assertRaises(SystemExit):
+            rc.download_replay(lcu, "1", self.DETAIL, sleep=lambda s: None)
+        self.assertEqual(posts, [])
+
+    def test_missing_match_details_stop_before_any_post(self):
+        lcu, posts = self.fake([404])
+        with self.assertRaises(SystemExit):
+            rc.download_replay(lcu, "1", {"gameType": "MATCHED_GAME"}, sleep=lambda s: None)
+        self.assertEqual(posts, [])
+
+
 def rofl(folder, name, version, players, length_ms=1_494_367):
     """A file with a .rofl's two ends: header with the version, metadata with its length."""
     meta = json.dumps({"gameLength": length_ms, "lastGameChunkId": 52, "statsJson": json.dumps(players)}).encode()
