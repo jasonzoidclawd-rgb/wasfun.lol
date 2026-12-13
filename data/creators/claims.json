@@ -7780,5 +7780,269 @@
   ],
   "patch": "26.24",
   "checked_at": "2026-12-12"
+ },
+ {
+  "id": "fytzjy-UtTw63gCh7E-urgot-rite-essence",
+  "creator": "fytzjy",
+  "video_id": "UtTw63gCh7E",
+  "url": "https://www.youtube.com/watch?v=UtTw63gCh7E",
+  "t": "0:20",
+  "claim": "厄薩斯拿昇華儀式時，參與擊殺後留下的精華會直接被他打掉，吃不到精華的跑速、補血和重置冷卻（影片說是舊 bug，厄薩斯絕對不要拿）。",
+  "champion": "urgot",
+  "augment": "rite-of-ascension",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json rite-of-ascension wikiDescription (takedown within 3 s leaves Essence 8 s; basic attack it within 400 units to blink, heal, reset basic cooldowns); public/data/abilities.json urgot passive Echoing Flames (basic attacks and W trigger leg blasts), R Fear Beyond Death",
+    "note": "wiki 寫普攻精華才會吸收，沒寫什麼東西會把精華「打死」；厄薩斯的被動腿砲或 W 連射是不是把精華當成目標打掉，檔案沒寫（缺口）。cdragon 增幅檔沒有這張的數值。待驗 V120"
+   }
+  ],
+  "not_formula": "有或沒有：厄薩斯參與擊殺後，精華出現後有沒有被他吸收（瞬移＋補血＋基礎技能冷卻重置）",
+  "measure": "實戰或回放觀測：V120：拿昇華儀式的厄薩斯參與擊殺後，看精華是被吸收（他瞬移過去、基礎技能冷卻歸零）還是直接消失（沒有瞬移、冷卻不變）",
+  "patch": "26.24",
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "fytzjy-UtTw63gCh7E-garen-vulnerability-zero",
+  "creator": "fytzjy",
+  "video_id": "UtTw63gCh7E",
+  "url": "https://www.youtube.com/watch?v=UtTw63gCh7E",
+  "t": "0:40",
+  "claim": "蓋倫拿見縫插針完全觸發不了，整場增幅的「已造成傷害」都是 0（影片說是避坑卡）。",
+  "champion": "garen",
+  "augment": "vulnerability",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json vulnerability wikiDescription (item and DoT damage can crit, 5 s cooldown per cast instance; no effect if the source can already crit); public/data/abilities.json garen",
+    "note": "wiki 寫本來就能暴擊的來源不受影響，蓋倫 E 本來就能暴擊、Q 和 R 不是持續傷害也不是裝備傷害，所以技能吃不到和檔案一致；但裝備傷害（例如日炎的灼燒）照 wiki 應該能觸發，影片那局是不是沒有裝備傷害看不出（缺口）。影片 0:44 增幅說明顯示已造成傷害 0（從創作者影片讀，未驗證）"
+   }
+  ],
+  "not_formula": "有或沒有：有裝備持續傷害的蓋倫，見縫插針的已造成傷害是否大於 0",
+  "measure": "實戰或回放觀測：拿見縫插針、身上有會造成傷害的裝備（例如日炎）的蓋倫，讀增幅說明的「已造成傷害」：大於 0 = 只有技能吃不到、0 = 蓋倫整個觸發不了",
+  "patch": "26.24",
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "fytzjy-UtTw63gCh7E-shark-bait-pentakill",
+  "creator": "fytzjy",
+  "video_id": "UtTw63gCh7E",
+  "url": "https://www.youtube.com/watch?v=UtTw63gCh7E",
+  "t": "0:52",
+  "claim": "被擊殺的人同時有鯊魚誘餌和自爆類增幅時，殺他一個有機率直接算成五殺（影片說是舊 bug，不一定觸發）。",
+  "augment": "shark-bait",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json shark-bait wikiDescription (fatal damage -> 3.5 s zombie state, then shark chomp), dive-bomber wikiDescription (explode on death for 20% max health true damage)",
+    "note": "兩張都是「死亡時」觸發，鯊魚誘餌還會先進入假死狀態；擊殺數為什麼會多算，檔案完全沒有（缺口）。影片說的「自爆」對應的中文卡名是俯衝轟炸／自爆炸彈客，我們推定是 dive-bomber，未確認。顯示類 bug，不影響數值，不列待驗"
+   }
+  ],
+  "not_formula": "有或沒有：擊殺一個同時有兩張卡的敵人後，擊殺公告是否出現多重擊殺",
+  "measure": "實戰或回放觀測：敵方有人同時拿鯊魚誘餌和俯衝轟炸時，看擊殺他的人在公告與計分板上的多殺紀錄（一次擊殺算成五殺 = 影片說的 bug）",
+  "patch": "26.24",
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "fytzjy-KjianUDDaBM-ambessa-dashing-only-r",
+  "creator": "fytzjy",
+  "video_id": "KjianUDDaBM",
+  "url": "https://www.youtube.com/watch?v=KjianUDDaBM",
+  "t": "0:46",
+  "claim": "安比薩拿全憑身法只有大絕吃得到冷卻縮減，其他位移都是被動觸發的，所以 E 等技能拿不到 175 急速（影片說是安比薩最大的陷阱卡）。",
+  "champion": "ambessa",
+  "augment": "dashing",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_Dashing Haste 175; public/data/abilities.json ambessa passive Drakehound's Step (dash after any ability when a move/attack command is entered), E Lacerate cooldown 13/12/11/10/9 (dash: true), R Public Execution (blink)",
+    "note": "安比薩的衝刺來自被動（每招放完都可能衝），E 在我們的檔案標成有位移，但那是被動帶出來的；全憑身法怎麼判定「有位移的技能」檔案沒寫（缺口）。和 V49（二段位移）同一類。待驗 V121"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "E 也吃到 175 急速",
+    "formula": "E 5 級冷卻 = 9 × 100 ÷ (275 + h)",
+    "expected": 3.27
+   },
+   {
+    "hypothesis": "只有大絕吃到（影片）",
+    "formula": "E 5 級冷卻 = 9 × 100 ÷ (100 + h)",
+    "expected": 9
+   }
+  ],
+  "measure": "實戰或回放觀測：V121：拿全憑身法的安比薩，讀 E 圖示顯示的冷卻 D 與面板急速 h（不含這張）；D ÷ (900 ÷ (100 + h)) = (100 + h) ÷ (275 + h)（h = 0 時 0.36）= 有吃到、1 = 沒吃到。預測值以 h = 0、E 5 級計",
+  "patch": "26.24",
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "xianyanbao-nQ-IgVl5OB4-ezreal-q-130-ad",
+  "creator": "xianyanbao",
+  "video_id": "nQ-IgVl5OB4",
+  "url": "https://www.youtube.com/watch?v=nQ-IgVl5OB4",
+  "t": "0:51",
+  "claim": "伊澤瑞爾的 Q 同時吃物攻和魔攻，物攻加成高達 130%，所以鍛體碎片拿什麼屬性都不浪費、出傲慢也可以。",
+  "champion": "ezreal",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json EzrealQ BaseDamageADRatio 1.3, BaseDamageAPRatio 0.4, BaseDamage 20-145; public/data/abilities.json ezreal Q totalAdRatio 1.3, apRatio 0.4",
+    "note": "兩份檔案都寫 Q 是 130% 總物攻 + 40% 魔攻，相同；「碎片不浪費、可以出傲慢」是意見不檢查。只有我們的檔案這樣寫，未在遊戲內量過"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pobe-P73I2zVRoEI-yi-q-mystic-punch-5s",
+  "creator": "pobe",
+  "video_id": "P73I2zVRoEI",
+  "url": "https://www.youtube.com/watch?v=P73I2zVRoEI",
+  "t": "0:01",
+  "claim": "易大師拿祕術拳擊，Q 的 4 下每下都算一次攻擊特效，一次 Q 就減其他技能 5 秒冷卻；再拿幻影武器，每多打一個目標再多減 1.25 秒。",
+  "champion": "masteryi",
+  "augment": "mystic-punch",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json AlphaStrike AlphaStrikeBounces 4, BaseOnHitMultiplier 0.75; data/internal/cdragon-augment-latest.json ARAM_MysticPunch CooldownRefund 1.25; public/data/augments.json mystic-punch wikiDescription (basic attacks on-hit), ethereal-weapon wikiDescription (1 s per target)",
+    "note": "我們的檔案寫 Q 打 4 下、帶 75% 攻擊特效；祕術拳擊寫的是「普攻」的攻擊特效，Q 帶的攻擊特效算不算、算幾次檔案沒寫（缺口），和 V47（刀妹 Q＋幻影武器）同一類。影片 0:01 卡面字幕寫一次 Q 減 5 秒（從創作者影片讀，未驗證）= 4 × 1.25。韓文由我們讀，無母語校對；留言沒讀（缺口）。待驗 V122"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "Q 每下各算一次",
+    "formula": "4 × 1.25",
+    "expected": 5
+   },
+   {
+    "hypothesis": "整招只算一次",
+    "formula": "1 × 1.25",
+    "expected": 1.25
+   },
+   {
+    "hypothesis": "技能帶的攻擊特效不算",
+    "formula": "0",
+    "expected": 0
+   }
+  ],
+  "measure": "實戰或回放觀測：V122：拿祕術拳擊的易大師，E 或 W 在冷卻中、Q 4 下打在敵人身上時，讀那個技能剩餘冷卻跳掉的秒數 S（扣掉 Q 期間自然經過的時間）：5 = 每下各算、1.25 = 只算一次、0 = 不算",
+  "patch": "26.24",
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "dahan-BV1Zgycz8ERS-azir-soldier-drum",
+  "creator": "dahan",
+  "video_id": "BV1Zgycz8ERS",
+  "url": "https://www.bilibili.com/video/BV1Zgycz8ERS",
+  "t": "0:15",
+  "claim": "阿祈爾拿轟鳴低音，沙兵的每一下攻擊都算放一次技能，所以每一下都有強化攻擊的攻速和跑速，等於一直開著。",
+  "champion": "azir",
+  "augment": "the-boom-and-the-bass",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json TheBoomAndTheBass (tooltip: after casting an Ability, next Attack within 6 s is faster, deals magic damage On-Hit, grants decaying Move Speed; Max_Counters 2); public/data/abilities.json azir W Arise! (soldier attacks replace his basic attack)",
+    "note": "卡面寫「施放技能後」的下一次攻擊才強化；沙兵攻擊是 W 取代普攻，它算施放技能、算攻擊、還是兩者都算，檔案沒寫（缺口）。待驗 V123"
+   }
+  ],
+  "not_formula": "有或沒有：沒放任何技能、連續用沙兵打人時，每一下有沒有轟鳴低音的額外魔法傷害跳字與跑速",
+  "measure": "實戰或回放觀測：V123：拿轟鳴低音的阿祈爾，6 秒內沒按 Q、W、E、R、只用沙兵連打時，看每一下有沒有轟鳴低音的魔法傷害跳字與跑速爆發（每下都有 = 影片說的、只有放技能後第一下有 = 照卡面）",
+  "patch": "26.24",
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "dahan-BV1Zgycz8ERS-jhin-drum-ad",
+  "creator": "dahan",
+  "video_id": "BV1Zgycz8ERS",
+  "url": "https://www.bilibili.com/video/BV1Zgycz8ERS",
+  "t": "0:28",
+  "claim": "燼拿轟鳴低音，強化那一下的攻速會被燼的被動換成大量物攻。",
+  "champion": "jhin",
+  "augment": "the-boom-and-the-bass",
+  "kind": "number",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json JhinPassive TotalADPercent (level 4%-44% + 0.35 × crit chance + 0.3 × bonus attack speed); data/internal/cdragon-augment-latest.json TheBoomAndTheBass Calc_Attack_Speed 2.0",
+    "note": "燼被動每 1% 額外攻速換 0.3% 總物攻；轟鳴低音那一下 +200% 攻速若算額外攻速，會多 +60% 總物攻。缺口：卡面寫的是「攻擊變快」，這 200% 是不是一般的額外攻速屬性、燼的被動讀不讀得到，檔案沒寫。影片「後期破千物攻」沒有算法，不檢查。待驗 V124"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "200% 算額外攻速，被動換成物攻",
+    "formula": "強化那一下的物理跳字 ÷ 同目標一般一下（非第 4 發、沒暴擊）= (1 + L + 0.3 × (b + 2)) ÷ (1 + L + 0.3 × b)",
+    "expected": 1.377
+   },
+   {
+    "hypothesis": "燼的被動讀不到",
+    "formula": "同上 = 1",
+    "expected": 1
+   }
+  ],
+  "measure": "實戰或回放觀測：V124：拿轟鳴低音的燼，讀強化那一下的物理跳字 ÷ 同一目標前後一般一下的物理跳字（都不是第 4 發、沒暴擊；魔法跳字另算不要加）。預測值以 18 級 L = 0.44、裝備額外攻速 b = 0.5 計：2.19 ÷ 1.59 = 1.377",
+  "patch": "26.24",
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "dahan-BV1Zgycz8ERS-jhin-drum-move-r",
+  "creator": "dahan",
+  "video_id": "BV1Zgycz8ERS",
+  "url": "https://www.bilibili.com/video/BV1Zgycz8ERS",
+  "t": "0:32",
+  "claim": "燼拿轟鳴低音後可以邊移動邊放大絕（影片說是 bug）。",
+  "champion": "jhin",
+  "augment": "the-boom-and-the-bass",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json TheBoomAndTheBass; public/data/abilities.json jhin R",
+    "note": "卡面只有攻速、魔法傷害和跑速，沒有任何東西會讓燼的大絕引導時能動；為什麼會這樣檔案沒有（缺口）"
+   }
+  ],
+  "not_formula": "有或沒有：燼大絕引導中角色位置有沒有移動",
+  "measure": "實戰或回放觀測：拿轟鳴低音的燼放大絕時，看引導中角色腳下位置有沒有移動、大絕有沒有因此中斷",
+  "patch": "26.24",
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "dahan-BV1Zgycz8ERS-shaco-clone-inherits-as",
+  "creator": "dahan",
+  "video_id": "BV1Zgycz8ERS",
+  "url": "https://www.bilibili.com/video/BV1Zgycz8ERS",
+  "t": "0:48",
+  "claim": "薩科放技能拿到轟鳴低音的攻速後先不要普攻，這時放大絕，分身會繼承當下的面板，之後一直保持那個高攻速（影片說是很久的舊 bug）。",
+  "champion": "shaco",
+  "augment": "the-boom-and-the-bass",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json TheBoomAndTheBass (next Attack within 6 s faster); public/data/abilities.json shaco R Hallucinate",
+    "note": "卡面的攻速只給下一次攻擊、6 秒內；分身生成時複製本體哪些暫時效果、會不會一直保留，檔案沒寫（缺口）。待驗 V125"
+   }
+  ],
+  "not_formula": "有或沒有：分身生成後超過 6 秒，攻擊間隔是否還是比本體快",
+  "measure": "實戰或回放觀測：V125：拿轟鳴低音的薩科，放技能後不普攻、立刻放大絕，數分身 6 秒之後 3 秒內的攻擊次數，和本體同時段比（分身明顯多 = 繼承且一直保留、相同 = 不保留）",
+  "patch": "26.24",
+  "checked_at": "2026-12-13"
  }
 ]
