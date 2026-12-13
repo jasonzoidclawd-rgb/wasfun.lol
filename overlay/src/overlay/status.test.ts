@@ -180,6 +180,9 @@ describe("statusLine", () => {
     expect(line({ step: "answered", outcome: "disabled", sets: 2 })).toBe(
       "Champion select · builds for the shop are off in the tray",
     );
+    expect(line({ step: "answered", outcome: "chinaClient", sets: 2 })).toBe(
+      "Champion select · builds are not added to the shop on the China client",
+    );
     expect(line({ step: "answered", outcome: "listUnreadable", sets: 2 })).toBe(
       "Champion select · builds not added yet (listUnreadable)",
     );

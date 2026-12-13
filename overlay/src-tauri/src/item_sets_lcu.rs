@@ -102,6 +102,17 @@ pub async fn get_champ_select_view(
     Ok(Some(view))
 }
 
+/// The running client's credentials for the item-set write, or why there are
+/// none: no client, or the China client, where the overlay only reads (owner
+/// decision 2026-12-13, until it has been tried on a China account).
+fn writable_client_credentials() -> Result<LeagueClientCredentials, ImportOutcome> {
+    match lcu::discover_lcu_client() {
+        None => Err(ImportOutcome::ClientUnavailable),
+        Some(found) if found.china => Err(ImportOutcome::ChinaClient),
+        Some(found) => Ok(found.credentials),
+    }
+}
+
 /// Adds `sets` (laid out by the overlay, titled `wasfun.lol: …`) to the local
 /// player's item sets for `champion_id`. Only in ARAM Mayhem and with the tray
 /// switch on: in champion select, or in the game when the overlay was opened
@@ -124,8 +135,9 @@ pub async fn import_item_sets(
     if !latest.is_mayhem || !(in_game || latest.phase == lcu::NormalizedGameflowPhase::ChampSelect) {
         return Ok(ImportOutcome::NotInChampSelect);
     }
-    let Some(credentials) = lcu::discover_lcu_credentials() else {
-        return Ok(ImportOutcome::ClientUnavailable);
+    let credentials = match writable_client_credentials() {
+        Ok(credentials) => credentials,
+        Err(outcome) => return Ok(outcome),
     };
     let _one_at_a_time = IMPORT_LOCK.lock().await;
     let client = LcuItemSets { credentials: &credentials };
@@ -164,8 +176,9 @@ pub async fn switch_item_sets(
     let Some(placement) = PLACEMENT.lock().ok().and_then(|placed| *placed) else {
         return Ok(ImportOutcome::NotPlaced);
     };
-    let Some(credentials) = lcu::discover_lcu_credentials() else {
-        return Ok(ImportOutcome::ClientUnavailable);
+    let credentials = match writable_client_credentials() {
+        Ok(credentials) => credentials,
+        Err(outcome) => return Ok(outcome),
     };
     let _one_at_a_time = IMPORT_LOCK.lock().await;
     Ok(switch_with(&LcuItemSets { credentials: &credentials }, placement, champion_id, &sets).await)

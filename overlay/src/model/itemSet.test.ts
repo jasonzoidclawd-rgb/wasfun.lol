@@ -213,6 +213,7 @@ describe("importFollowUp", () => {
     notPlaced: "stop",
     noChampion: "retry",
     clientUnavailable: "retry",
+    chinaClient: "stop",
     listUnreadable: "retry",
     writeFailed: "retry",
   };
@@ -249,6 +250,7 @@ describe("describeItemSetImport", () => {
     expect(describeItemSetImport({ step: "answered", outcome: "restored", sets: 2 })).toContain("put back");
     expect(describeItemSetImport({ step: "answered", outcome: "restoreFailed", sets: 2 })).toContain("refused");
     expect(describeItemSetImport({ step: "answered", outcome: "disabled", sets: 2 })).toBe("off in the tray");
+    expect(describeItemSetImport({ step: "answered", outcome: "chinaClient", sets: 2 })).toBe("not written on the China client");
     expect(describeItemSetImport({ step: "answered", outcome: "listUnreadable", sets: 2 })).toBe("listUnreadable");
   });
 });
