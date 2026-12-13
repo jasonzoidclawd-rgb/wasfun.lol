@@ -511,9 +511,9 @@ pub(crate) async fn put_item_sets(
 }
 
 /// Where the China client (Tencent, launched from WeGame) keeps its lockfile and
-/// logs: `<install>\LeagueClient`, then the install folder itself. Two
-/// open-source China-server tools look in these two places; not yet checked
-/// against a running China client by us.
+/// logs: `<install>\LeagueClient`, then the install folder itself (one
+/// open-source China-server tool reads the first, another both); not yet
+/// checked against a running China client by us.
 pub(crate) fn tencent_install_directories(roots: &[PathBuf]) -> Vec<PathBuf> {
     roots
         .iter()
@@ -531,6 +531,9 @@ fn tencent_install_roots() -> Vec<PathBuf> {
             for folder in ["英雄联盟", "英雄联盟（含经典模式）"] {
                 roots.push(PathBuf::from(format!(r"{drive}:\WeGameApps\{folder}")));
             }
+            roots.push(PathBuf::from(format!(
+                r"{drive}:\League of Legends\英雄联盟"
+            )));
         }
         roots.push(PathBuf::from(r"C:\Program Files\WeGameApps\英雄联盟"));
         roots.push(PathBuf::from(r"C:\Program Files (x86)\WeGameApps\英雄联盟"));
@@ -624,7 +627,8 @@ fn discover_credentials_from_logs(path: &Path) -> Option<LeagueClientCredentials
                 .and_then(|name| name.to_str())
                 .unwrap_or("")
                 .to_lowercase();
-            if !file_name.contains("leagueclient") && !file_name.ends_with(".log") {
+            // Logs only: the China client keeps LeagueClient*.exe in the same folder.
+            if !file_name.ends_with(".log") {
                 continue;
             }
             let modified = entry
@@ -904,6 +908,30 @@ mod tests {
 
         assert_eq!(credentials.port, 61777);
         assert_eq!(credentials.auth_token, "tencent-token");
+    }
+
+    #[test]
+    fn only_log_files_are_read_for_credentials() {
+        // The China client's LeagueClient folder holds the executables next to
+        // the logs; a newer LeagueClientUx.exe must not be read as a log.
+        let install = tempfile::tempdir().unwrap();
+        std::fs::write(install.path().join("lockfile"), "").unwrap();
+        std::fs::write(
+            install.path().join("LeagueClientUx.log"),
+            "--app-port=61999 --remoting-auth-token=log-token",
+        )
+        .unwrap();
+        std::thread::sleep(std::time::Duration::from_millis(20));
+        std::fs::write(
+            install.path().join("LeagueClientUx.exe"),
+            "--app-port=61998 --remoting-auth-token=binary-token",
+        )
+        .unwrap();
+
+        let credentials =
+            discover_credentials_in(&[install.path().to_path_buf()], |_| true).unwrap();
+
+        assert_eq!(credentials.auth_token, "log-token");
     }
 
     #[test]
