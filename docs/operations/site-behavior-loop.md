@@ -88,6 +88,25 @@ three queries per path. These samples cannot explain all lost clicks.
    Mark the result inconclusive if rank, patch timing or low volume prevents
    a like-for-like comparison. Keep the site-wide metric as context.
 
+### Bing traffic to the China download page
+
+The [December 13, 18:56 UTC reading](https://github.com/jasonzoidclawd-rgb/wasfun.lol/issues/237#issuecomment-7678284705)
+shows 93 Bing clicks from 14,053 impressions for the site and 138 clicks
+from 8,169 impressions for `/zh-CN/overlay`. The two totals cover different
+periods. December 11 is the latest site data date. It cannot date all
+the clicks on that page.
+
+In `scripts/traffic_report.py`, `collect_bing` sums dated site rows in
+the seven days ending on the UTC report date. Missing days can shorten
+coverage. For pages and queries, `top_bing` includes rows dated on or
+after the report date minus 14 days, plus undated rows. The cutoff is
+inclusive. With daily data through today that can mean 15 dates.
+
+Use this page as a reason to check the [Windows download and first launch](../handoffs/overlay-current-state.md#client-discovery).
+For traffic share, obtain page and site totals for the same dates first.
+For activation, measure first use separately. The path identifies a
+language, and a search click cannot establish a download or installation.
+
 ## Search eligibility and ad review
 
 [PR #640](https://github.com/jasonzoidclawd-rgb/wasfun.lol/pull/640) records a
