@@ -636,6 +636,59 @@ def cmd_enable(args) -> int:
     return 0
 
 
+def replay_state(lcu: Client, game_id: str) -> str | None:
+    """The client's replay state for one game; None when it has no replay entry yet (404)."""
+    try:
+        return (lcu.get(f"/lol-replays/v1/metadata/{game_id}") or {}).get("state")
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return None
+        raise
+
+
+def create_entry_path(game_id: str, detail: dict) -> str:
+    """The match-history button's first step for a game the client has never listed (Jason 2026-12-13)."""
+    missing = [key for key in ("gameVersion", "gameType", "queueId") if detail.get(key) in (None, "")]
+    if missing:
+        raise SystemExit(f"match history for {game_id} lacks {', '.join(missing)}; cannot create its replay entry")
+    return (f"/lol-replays/v1/metadata/{game_id}/create/gameVersion/{detail['gameVersion']}"
+            f"/gameType/{detail['gameType']}/queueId/{detail['queueId']}")
+
+
+def download_replay(lcu: Client, game_id: str, detail: dict, timeout: float = 300, sleep=time.sleep) -> str:
+    """Press match history's download button for one game, as a player would.
+
+    Owner decision 2026-12-13 (Jason: 「下載回放也算例外」): downloading a replay is part
+    of the shorts replay exception. A game the client has never listed has no replay
+    entry (metadata 404), so the entry is created first, then downloaded. One game per
+    call; nothing else on the client is touched."""
+    state = replay_state(lcu, game_id)
+    if state is None:
+        lcu.post(create_entry_path(game_id, detail), {})
+        wait_for(lambda: replay_state(lcu, game_id) not in (None, "checking"), 30, sleep=sleep)
+        state = replay_state(lcu, game_id)
+    if state in READY_STATES:
+        return state
+    if state not in WAIT_STATES:
+        raise SystemExit(f"replay state is {state!r}; only current-patch games can be replayed")
+    lcu.post(f"/lol-replays/v1/rofls/{game_id}/download", {"componentType": "replay-button_match-history"})
+    if not wait_for(lambda: replay_state(lcu, game_id) in READY_STATES, timeout, sleep=sleep):
+        raise SystemExit(f"replay download did not finish in {int(timeout)} s")
+    return "watch"
+
+
+def cmd_download(args) -> int:
+    """Download one game's replay only (no window opens), when no lobby or game is open."""
+    lcu = lcu_client(args.lockfile)
+    phase = lcu.get("/lol-gameflow/v1/gameflow-phase")
+    if not client_is_idle(phase):
+        raise SystemExit(f"the client is busy (gameflow phase {phase!r}); try again when no lobby or game is open")
+    detail = lcu.get(f"/lol-match-history/v1/games/{args.game}") or {}
+    download_replay(lcu, args.game, detail)
+    print(f"{args.game}: downloaded into {lcu.get('/lol-replays/v1/rofls/path')}")
+    return 0
+
+
 def cmd_record(args) -> int:
     game_base = Path(args.game_base) if args.game_base else None
     if game_base and not (args.detail and args.timeline):
@@ -697,14 +750,7 @@ def cmd_record(args) -> int:
         subprocess.Popen(direct_launch_command(game_base, rofl_for(args.game), args.locale),
                          cwd=str(game_base / "Game"), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     else:
-        metadata = lambda: lcu.get(f"/lol-replays/v1/metadata/{args.game}")  # noqa: E731
-        state = (metadata() or {}).get("state")
-        if state not in READY_STATES:
-            if state not in WAIT_STATES:
-                raise SystemExit(f"replay state is {state!r}; only current-patch games can be replayed")
-            lcu.post(f"/lol-replays/v1/rofls/{args.game}/download", {"componentType": "replay-button_match-history"})
-            if not wait_for(lambda: (metadata() or {}).get("state") in READY_STATES, 300):
-                raise SystemExit("replay download did not finish in 5 minutes")
+        download_replay(lcu, args.game, detail)
         lcu.post(f"/lol-replays/v1/rofls/{args.game}/watch", {"componentType": "replay-button_match-history"})
 
     if not wait_for(game_open, 180):
@@ -777,6 +823,8 @@ def main(argv: list[str] | None = None) -> int:
     outliers.add_argument("--limit", type=int, default=15)
     enable = sub.add_parser("enable-replay-api", help="set EnableReplayApi=1 in game.cfg (backs it up)")
     enable.add_argument("--game-cfg")
+    download = sub.add_parser("download", help="download one game's replay through match history (no window opens)")
+    download.add_argument("--game", required=True)
     record = sub.add_parser("record", help="download, open and film one game's highlights")
     record.add_argument("--game", required=True)
     record.add_argument("--champion", required=True, help="champion slug, e.g. rumble")
@@ -802,7 +850,7 @@ def main(argv: list[str] | None = None) -> int:
     record.add_argument("--timeline", help="saved /lol-match-history/v1/game-timelines/<id> JSON (with --game-base)")
     record.add_argument("--locale", default="zh_TW", help="game language with --game-base")
     args = parser.parse_args(argv)
-    return {"probe": cmd_probe, "find": cmd_find, "outliers": cmd_outliers, "scan": cmd_scan, "enable-replay-api": cmd_enable, "record": cmd_record}[args.command](args)
+    return {"probe": cmd_probe, "find": cmd_find, "outliers": cmd_outliers, "scan": cmd_scan, "enable-replay-api": cmd_enable, "record": cmd_record, "download": cmd_download}[args.command](args)
 
 
 if __name__ == "__main__":
