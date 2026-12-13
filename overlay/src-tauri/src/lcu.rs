@@ -77,33 +77,36 @@ pub(crate) fn parse_log_credentials(log_contents: &str) -> Option<LeagueClientCr
     parse_command_line_credentials(log_contents).or_else(|| parse_local_auth_url(log_contents))
 }
 
-/// The client writes `lockfile` when it starts and deletes it on a clean
-/// exit, so a folder without one has no running client. When the lockfile is
-/// there but unreadable, the client's logs carry the same port and token.
-pub(crate) fn discover_credentials_from_directory(path: &Path) -> Option<LeagueClientCredentials> {
-    let lockfile = path.join("lockfile");
-    if !lockfile.is_file() {
-        return None;
-    }
-    parse_lockfile(&lockfile).or_else(|| discover_credentials_from_logs(path))
-}
-
-/// The first folder whose credentials answer on their port. A crash leaves a
-/// stale lockfile behind, and with no process check the port is the only
-/// sign that the client is still running.
+/// The first folder whose credentials answer on their port. The client writes
+/// `lockfile` when it starts and deletes it on a clean exit, so a folder
+/// without one has no running client; when the lockfile is there but
+/// unreadable, the client's logs carry the same port and token. A crash leaves
+/// a stale lockfile behind, and with no process check the port is the only
+/// sign that the client is still running. A lockfile whose port does not
+/// answer falls back to the same folder's logs: the China client (WeGame)
+/// can leave a lockfile from an earlier start while the running client's
+/// port and token are only in its log.
 pub(crate) fn discover_credentials_in(
     directories: &[PathBuf],
     is_live: impl Fn(u16) -> bool,
 ) -> Option<LeagueClientCredentials> {
     directories.iter().find_map(|directory| {
-        discover_credentials_from_directory(directory)
+        if !directory.join("lockfile").is_file() {
+            return None;
+        }
+        parse_lockfile(&directory.join("lockfile"))
             .filter(|credentials| is_live(credentials.port))
+            .or_else(|| {
+                discover_credentials_from_logs(directory)
+                    .filter(|credentials| is_live(credentials.port))
+            })
     })
 }
 
 /// The client is found through files only: the lockfile it writes in its
-/// install folder, located from Riot's install metadata. Nothing here lists,
-/// opens or reads another process, so the game process is never touched.
+/// install folder, located from Riot's install metadata (and, for the China
+/// client, Tencent's InstallPath registry value). Nothing here lists, opens
+/// or reads another process, so the game process is never touched.
 pub(crate) fn discover_lcu_credentials() -> Option<LeagueClientCredentials> {
     discover_credentials_in(&league_install_directories(), local_port_is_open)
 }
@@ -121,6 +124,7 @@ pub(crate) fn league_install_directories() -> Vec<PathBuf> {
         directories.extend(install_directories_from_metadata(&root));
     }
     directories.extend(default_lcu_directories());
+    directories.extend(tencent_install_directories(&tencent_install_roots()));
 
     let mut unique: Vec<PathBuf> = Vec::new();
     for directory in directories
@@ -506,6 +510,78 @@ pub(crate) async fn put_item_sets(
     Ok(())
 }
 
+/// Where the China client (Tencent, launched from WeGame) keeps its lockfile and
+/// logs: `<install>\LeagueClient`, then the install folder itself. Two
+/// open-source China-server tools look in these two places; not yet checked
+/// against a running China client by us.
+pub(crate) fn tencent_install_directories(roots: &[PathBuf]) -> Vec<PathBuf> {
+    roots
+        .iter()
+        .flat_map(|root| [root.join("LeagueClient"), root.clone()])
+        .collect()
+}
+
+/// China client install folders: Tencent's InstallPath registry values, then
+/// the usual WeGame folders. Windows only; there is no China client for macOS.
+fn tencent_install_roots() -> Vec<PathBuf> {
+    #[cfg(target_os = "windows")]
+    {
+        let mut roots = tencent_registry_install_paths();
+        for drive in ["C", "D", "E", "F"] {
+            for folder in ["英雄联盟", "英雄联盟（含经典模式）"] {
+                roots.push(PathBuf::from(format!(r"{drive}:\WeGameApps\{folder}")));
+            }
+        }
+        roots.push(PathBuf::from(r"C:\Program Files\WeGameApps\英雄联盟"));
+        roots.push(PathBuf::from(r"C:\Program Files (x86)\WeGameApps\英雄联盟"));
+        roots
+    }
+
+    #[cfg(not(target_os = "windows"))]
+    {
+        Vec::new()
+    }
+}
+
+/// `InstallPath` under `HKCU\SOFTWARE\Tencent\LOL` and
+/// `HKLM\SOFTWARE\WOW6432Node\Tencent\LOL`: read-only registry values.
+#[cfg(target_os = "windows")]
+fn tencent_registry_install_paths() -> Vec<PathBuf> {
+    use windows::core::{w, PCWSTR};
+    use windows::Win32::System::Registry::{
+        RegGetValueW, HKEY, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, RRF_RT_REG_SZ,
+    };
+
+    let keys: [(HKEY, PCWSTR); 2] = [
+        (HKEY_CURRENT_USER, w!(r"SOFTWARE\Tencent\LOL")),
+        (HKEY_LOCAL_MACHINE, w!(r"SOFTWARE\WOW6432Node\Tencent\LOL")),
+    ];
+    keys.iter()
+        .filter_map(|(hive, key)| {
+            let mut buffer = [0u16; 1024];
+            let mut size = (buffer.len() * 2) as u32;
+            let status = unsafe {
+                RegGetValueW(
+                    *hive,
+                    *key,
+                    w!("InstallPath"),
+                    RRF_RT_REG_SZ,
+                    None,
+                    Some(buffer.as_mut_ptr().cast()),
+                    Some(&mut size),
+                )
+            };
+            if status.is_err() {
+                return None;
+            }
+            let length = (size as usize / 2).min(buffer.len());
+            let value = String::from_utf16_lossy(&buffer[..length]);
+            let value = value.trim_end_matches('\0').trim();
+            (!value.is_empty()).then(|| PathBuf::from(value))
+        })
+        .collect()
+}
+
 fn default_lcu_directories() -> Vec<PathBuf> {
     #[cfg(target_os = "macos")]
     {
@@ -560,10 +636,11 @@ fn discover_credentials_from_logs(path: &Path) -> Option<LeagueClientCredentials
     }
 
     candidates.sort_by(|left, right| right.0.cmp(&left.0));
+    // Lossy: the China client's logs can hold GBK-encoded install paths.
     candidates.into_iter().take(8).find_map(|(_, path)| {
-        std::fs::read_to_string(path)
+        std::fs::read(path)
             .ok()
-            .and_then(|contents| parse_log_credentials(&contents))
+            .and_then(|bytes| parse_log_credentials(&String::from_utf8_lossy(&bytes)))
     })
 }
 
@@ -660,7 +737,7 @@ mod tests {
                 .as_nanos()
         ));
 
-        assert!(discover_credentials_from_directory(&missing).is_none());
+        assert!(discover_credentials_in(&[missing], |_| true).is_none());
     }
 
     #[test]
@@ -794,6 +871,60 @@ mod tests {
         .unwrap();
 
         assert!(discover_credentials_in(&[install.path().to_path_buf()], |_| true).is_none());
+    }
+
+    #[test]
+    fn a_tencent_install_is_searched_in_its_league_client_folder_first() {
+        let root = PathBuf::from("WeGameApps").join("英雄联盟");
+
+        assert_eq!(
+            tencent_install_directories(&[root.clone()]),
+            vec![root.join("LeagueClient"), root]
+        );
+    }
+
+    #[test]
+    fn finds_a_tencent_client_with_an_empty_lockfile_and_a_gbk_log() {
+        // The China client (WeGame) leaves a 0-byte lockfile in <install>\LeagueClient
+        // and writes its start arguments to *LeagueClientUx.log in the same folder.
+        let root = tempfile::tempdir().unwrap();
+        let client = root.path().join("LeagueClient");
+        std::fs::create_dir_all(&client).unwrap();
+        std::fs::write(client.join("lockfile"), "").unwrap();
+        let mut log = b"D:\\WeGameApps\\\xd3\xa2\xd0\xdb\xc1\xaa\xc3\xcb ".to_vec(); // GBK, not UTF-8
+        log.extend_from_slice(b"--app-port=61777 --remoting-auth-token=tencent-token");
+        std::fs::write(
+            client.join("2026-12-13T10-00-00_4242_LeagueClientUx.log"),
+            log,
+        )
+        .unwrap();
+
+        let directories = tencent_install_directories(&[root.path().to_path_buf()]);
+        let credentials = discover_credentials_in(&directories, |_| true).unwrap();
+
+        assert_eq!(credentials.port, 61777);
+        assert_eq!(credentials.auth_token, "tencent-token");
+    }
+
+    #[test]
+    fn a_lockfile_left_by_an_old_client_falls_back_to_the_logs() {
+        let install = tempfile::tempdir().unwrap();
+        std::fs::write(
+            install.path().join("lockfile"),
+            "LeagueClient:7:61001:months-old-token:https",
+        )
+        .unwrap();
+        std::fs::write(
+            install.path().join("LeagueClientUx.log"),
+            "--app-port=61888 --remoting-auth-token=running-token",
+        )
+        .unwrap();
+
+        let credentials =
+            discover_credentials_in(&[install.path().to_path_buf()], |port| port == 61888).unwrap();
+
+        assert_eq!(credentials.port, 61888);
+        assert_eq!(credentials.auth_token, "running-token");
     }
 
     #[test]
