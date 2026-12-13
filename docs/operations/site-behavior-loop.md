@@ -1,19 +1,25 @@
 # Site behaviour loop: measure, change, re-measure
 
-**Status:** CURRENT STANDING CONTRACT, 2026-11-24. Verify against
+**Status** — CURRENT STANDING CONTRACT, reviewed 2026-12-13. Verify against
 `src/lib/analytics.ts`, `src/components/analytics/AnalyticsRuntime.tsx` and
 `src/lib/vitals/behavior.ts`.
 
-The loop: visitors' browsers send small, named events to GA4; `/admin/vitals`
-(owner only) turns them into numbers per page template, retention and a list
-of what to try next; a change that should move one of those numbers gets a row
-in `src/lib/vitals/site-changes.json` in its own PR; the page then compares up
-to 14 days before the change shipped with up to 14 days from the day after.
+`/admin/vitals` turns browser events into page and retention measures
+for the owner. When shipping a change intended to affect behaviour, add
+the relevant row to `src/lib/vitals/site-changes.json` in the same PR.
+The live comparison uses up to 14 days before `shipped` and up to 14 days
+from `live`, excluding the day shipped. The row's template scopes GA4
+behaviour. Search uses daily totals for the whole property.
 
 ## Events
 
-All go to GA4 (`gtag("event", …)` through the GTM container's Google tag) and
-to Clarity. Parameters are closed lists: no URLs, text or ids.
+GA4's tag supplies its own page and enhanced-measurement events. The app
+sends allowed events through `track()` to configured collectors. Clarity
+stores parameters as session tags. `GA_SKIPPED_EVENTS` keeps the app's
+`page_view`, `champion_open`, `augment_open`, `augment_internal_link` and
+`augment_plan_click` out of GA4. Use GA4 page views and `internal_link` for
+those breakdowns. A marked `data-track` click returns before the generic
+link handler, so it cannot also count as an `internal_link` there.
 
 | Event | When | Parameters |
 | --- | --- | --- |
@@ -26,7 +32,12 @@ to Clarity. Parameters are closed lists: no URLs, text or ids.
 | `internal_link` | click on a link to another page of the site (not `/api`, not language links) | `from`, `to` = page templates (`src/lib/page-templates.json`); `section` = the block the link sat in, `search` in the search dialog, else `none` |
 | `locale_switch` | language change | `from`, `to` = locales; `section` = `nav` or `footer` |
 | `entity_search` | typing in the search dialog (250 ms debounce) | `result_count` |
-| `overlay_cta_click` | overlay download link | — |
+| `overlay_cta_click` | Click on an installer link. Installation and activation are unobserved by this event. | — |
+| `signup_start`, `signup_complete` | Sign-in start and successful authentication, including returning users. These are not new-account counts. | — |
+| `community_click` | Click on a marked community link | `channel`, `from` |
+| `ad_slot_filled`, `ad_slot_unfilled` | A slot reports a fill decision via `data-ad-status` | `slot` |
+| `ad_slot_viewable` | The slot reaches at least half visibility for one second in `AdSlot.tsx` | `slot` |
+| `house_promo_click` | Click on a CN house promo. Its destination follows the Plans flag. | `from` (placement) |
 | `overlay_promo_click` | link to /overlay | `from` = home, augment, plan, tools |
 | `augment_wiki_text_open`, `augment_wiki_link` | wiki text opened, LoL Wiki link | — |
 
@@ -38,25 +49,114 @@ GA4 custom dimensions (event scope) the page needs for block and link
 breakdowns: `section`, `from`, `to`. GA4 fills them only from the moment they
 are registered.
 
-## What the volume can show
+## How to read a search drop
 
-At 15 to 30 visitors a day, a two-week window holds roughly 150 to 300 augment
-page views. Two such windows can tell apart a rate change of about 16 points
-(150 views) or 11 points (300 views) near 50%; the page prints the figure for
-its range. Click rates of a few percent cannot be compared at this volume.
-Day-1 return pooled over four weeks of daily cohorts is readable; day-7 needs
-cohorts at least a week old; weekly cohorts need whole Sunday weeks (GA4 data
-starts 2026-11-21).
+Use the final days in `google.daily` from the [December 13 traffic report](https://github.com/jasonzoidclawd-rgb/wasfun.lol/issues/237#issuecomment-7667372554)
+as a worked example. `scripts/traffic_report.py` drops incomplete dates.
+The report's December 12 headline was provisional. The final series ends
+December 11. Sum clicks and impressions first, then divide.
 
-Limits: browsers that block Google Analytics are missing (share unknown);
-owner visits are included; EEA, UK and Swiss visitors are cookieless, so they
-never count as returning and retention is a lower bound.
+| Search Console days, Pacific time | Clicks | Impressions | Click-through rate |
+| --- | ---: | ---: | ---: |
+| Nov 28–Dec 4, 2026 | 297 | 19,469 | 1.53% |
+| Dec 5–11, 2026 | 121 | 12,704 | 0.95% |
 
-## Privacy
+Both visibility and click-through fell. This equal-week comparison differs
+from the `gsc_ctr` ledger. `src/lib/vitals/search-loop.ts` compares up to
+14 days per side on the same **site-wide** series for every change.
+The English title and interactions changes have overlapping windows.
+A `down` result cannot attribute the loss to either feature or to ads.
 
-`npa=1`, Google signals off, consent default denied in the EEA, UK and
-Switzerland (`enableGoogleAnalytics`). The new events add no storage and no
-identifiers, so they need no consent step beyond what page views already have.
+**First page to investigate.** In the same report's 14-day page sample
+(Nov 28–Dec 11), [Weapon of Destiny](https://wasfun.lol/augments/weapon-of-destiny)
+had 10 clicks from 4,104 impressions (0.24%, average position 8.6).
+[Tickle Monster](https://wasfun.lol/augments/tickle-monster) had 8 from
+1,659 (0.48%, position 6.9). The report includes at most 25 paths and
+three queries per path. These samples cannot explain all lost clicks.
+
+1. Compare the same English page, queries, device, country and position
+   range across comparable patch periods. Check search appearance, current
+   index status, canonical URL and language alternates. Avoid interpreting
+   a change in query mix as a title effect.
+2. If impressions hold and clicks lag, test a shorter, [descriptive title](https://developers.google.com/search/docs/appearance/title-link)
+   on one eligible group, keeping the answers and ad layout unchanged.
+   For example, compare the existing long title with “Weapon of Destiny
+   in ARAM Mayhem — effect and item upgrades”. Keep a similar group
+   unchanged. Confirm which title appears in search after recrawling.
+3. Compare finalized page-level clicks and click-through against the
+   unchanged group. Check reading depth, onward clicks and contribution.
+   Mark the result inconclusive if rank, patch timing or low volume prevents
+   a like-for-like comparison. Keep the site-wide metric as context.
+
+## Profitability
+
+Use the [launch checklist](monetization-launch.zh-TW.md) before testing a
+commercial offer. For each review record the period, currency, market,
+change, denominator, source and any missing input. Keep the underlying
+statements private.
+
+| Question | Evidence | Limit |
+| --- | --- | --- |
+| Is search bringing readers? | Finalized Search Console clicks and impressions by page and country. Compare like patch windows. | A language path cannot identify a billing country. Rolling Clarity windows in [#237](https://github.com/jasonzoidclawd-rgb/wasfun.lol/issues/237) overlap. Never sum them. |
+| Are ads earning? | `src/lib/vitals/ad-yield.ts` calculates fill as filled / (filled + unfilled) and page RPM as estimated AdSense USD × 1,000 / GA4 template views. | Viewable is an event count. The views include members and ad-ineligible traffic. Use the provider's unit report for placement earnings. |
+| Are visitors buying? | Count first completed production payments separately from renewals, upgrades and passes. Reconcile successful grants and expiry with billing records. | `signup_complete`, a redeem, an entitlement or a return URL cannot establish a sale. No app checkout-start or purchase event exists in `ANALYTICS_EVENTS`. |
+| Did the business cover costs? | Reconcile actual receipts against payments, adjustments and bills for the same closed period. | `/admin/vitals` alone cannot answer. Keep unavailable inputs unknown. |
+
+`src/lib/vitals/revenue.ts` reads AdSense estimates using Los Angeles report
+dates including today. GA4 behaviour uses Taipei days through yesterday.
+Paddle sums completed production transactions by `billed_at` and currency,
+including renewals and passes. Its [`grand_total`](https://developer.paddle.com/changelog/2023/transaction-totals-grand-total/)
+includes tax and precedes settlement. Check that the account contains only
+this product. Stripe reads paid live invoices for configured Member prices
+by invoice creation date. These windows and measures are not interchangeable.
+
+### Monthly review
+
+1. **Cash result.** From [Paddle payout reconciliation](https://developer.paddle.com/build/reports/payout-reconciliation/)
+   and other statements, sum net payouts actually received, including any
+   Stripe, AdSense and donation receipts. Subtract actual operating payments
+   such as hosting, data, email, domain, power and model/API bills. Count
+   fees, tax withheld, refunds and chargebacks once. Convert to one currency
+   at the recorded settlement rate or keep separate subtotals. Report
+   unsettled balances and owner time separately.
+2. **Break-even estimate.** For one consistent month, let `F` be fixed
+   operating cost, `A` the net contribution from other channels and `m`
+   incremental contribution per paid member-month after variable costs and
+   displaced ads. Allocate annual sales over the covered months for this
+   estimate. Count a one-time pass only for its term. For `m > 0`,
+   `ceil(max(0, F − A) / m)` gives the paid member-months needed. If the
+   shortfall is positive and `m ≤ 0`, extra sales at that margin cannot close
+   it. Missing inputs leave the result unknown.
+3. **Decision.** Choose one change per market. In CN check the house promo
+   destination and sign-in path first. Elsewhere use device and placement
+   reports before adding inventory. Keep a change only if incremental
+   contribution improves without harming search clicks, engagement or
+   access. Pause expansion on payment/grant mismatches or unresolved rights.
+   Record inconclusive results when samples are too small.
+
+For a future conversion rate use first-time paying accounts divided by
+eligible accounts exposed to that offer in the same cohort and follow-up
+window. Until both counts exist, report separate totals. `/plans` and
+`/account` fall into `other` in `src/lib/page-templates.json`. Use their
+actual page paths in GA4 for reach. House promos have a click event but
+no dedicated impression event. A click-through rate needs both.
+
+## Sample size and privacy
+
+Read current counts before choosing an experiment. `MIN_SAMPLE` in
+`src/lib/vitals/behavior.ts` suppresses comparisons below 30 observations.
+Passing that floor does not guarantee statistical power. Use the displayed
+intervals, fully aged return cohorts and the first available date of each
+event. The ledger supports behaviour and `gsc_ctr` metrics. Keep monetary
+calculations separate unless the ledger schema and readers change.
+
+Both collectors skip explicit stored denials, WebDriver and browsers marked
+as internal by `MarkInternalVisitor`. Other owner visits can still count.
+GA4 defaults analytics storage to denied in the EEA, UK and Switzerland
+and disables Google signals and ad personalization signals. Blocked and
+cookieless traffic limit attribution. Keep names, email addresses, codes,
+order IDs and free text out of event properties. Review AdSense consent
+separately from analytics.
 
 ## Channels (`/admin/vitals#channels`)
 
@@ -84,7 +184,7 @@ token matches `WASFUN_VITALS_EXPORT_TOKEN` (at least 32 characters, in
 `~/.config/wasfun/vitals-export-token` (mode 600) and saves
 `~/wasfun-vitals/<UTC date>/`: `vitals.json` (the route's JSON),
 `vitals-claude.txt` (every section as text) and `vitals-neon.txt`
-(`audience=neon`: AdSense revenue but not Stripe, no subscriptions or
+(`audience=neon`: AdSense estimates only in revenue, no Stripe, Paddle, subscriptions or
 deployment (owner 2026-12-01), and no ids,
 handles, titles, urls, hosts, error text or lead runs;
 `src/lib/vitals/readable.ts`; its text values are quoted and cut at 56

@@ -28,7 +28,7 @@ This is not permission for a blind rewrite. Prefer surgical convergence:
 
 ### Brand and visual language
 
-The prototype is a dark, restrained, purple-accented product UI rather than the repo's current cyan/blue gaming dashboard.
+The prototype establishes a dark, restrained, purple-accented product UI. See `src/styles/globals.css` for the Broadcast theme.
 
 Canonical cues:
 - near-black base: `#0b0a10`;
@@ -156,24 +156,23 @@ Tools is a first-class destination in the information architecture. Existing/fut
 
 ### Membership / checkout
 
-The prototype establishes the intended UX vocabulary:
-- free allowance/status is visible;
-- membership is a convenience/unlimited/ad-free proposition rather than hiding core factual grades/numbers;
-- yearly/monthly selection;
-- code redemption;
-- clear multi-step checkout;
-- success state returns the player to a useful product action.
+The prototype describes the September experience. Apply the
+[December tier decision](../plans/2026-12-06-monetization-and-tiered-plans.md)
+and [current access rules](../agents/data-and-contracts.md#data-ladder--anti-scraping)
+when writing copy or testing a purchase. The design goals remain useful.
+- Show the remaining free allowance and current status.
+- Distinguish free reference information from paid convenience, ad-free browsing and advanced analysis.
+- Make the billing interval and renewal terms clear before checkout.
+- Keep code redemption accessible.
+- Show the steps in checkout and return the player to a useful action after success.
 
 Production payment/auth logic must not be inferred from the prototype. Existing feature flags, entitlement code, and server gates are the source of truth until explicitly changed.
 
 ### Localization
 
-The prototype carries the same five primary locales as the repo:
-- en
-- zh-TW
-- zh-CN
-- ja
-- ko
+The prototype covered en, zh-TW, zh-CN, ja and ko. Review all 13 locales
+in `src/i18n/locales.json`, including those rendered on first request.
+Check each corresponding file in `messages/`.
 
 Keep canonical IDs language-neutral. Use the repo's locale resolver and message architecture. The prototype's embedded translations are reference copy, not a replacement localization subsystem.
 
@@ -188,7 +187,7 @@ The prototype does **not** override:
 - score confidence/statistical semantics;
 - web/overlay scoring parity;
 - freshness provenance;
-- locale architecture and five-message-file parity;
+- locale architecture and message parity across the registry;
 - overlay no-automation / no-hidden-information / no-client-injection boundaries;
 - reduced-motion behavior;
 - accessibility target sizes and semantic labels;
@@ -196,12 +195,14 @@ The prototype does **not** override:
 
 If a prototype element cannot be implemented without violating one of these, keep the invariant and adapt the UI.
 
-## 4. Current implementation delta
+## 4. Implementation delta at adoption
 
-Deep-scan snapshot on adoption date:
+The following observations describe the 2026-09-27 checkout. Compare new
+work with the design goals above and inspect current components before
+acting on a gap.
 
 ### Shell/theme delta — **large**
-Current `src/styles/globals.css` still defines the older Mayhem Oracle language: *Executed 2026-09-27..10-05: see `docs/plans/2026-09-27-brand-migration.md`; survivors are allowlisted in `src/lib/__tests__/brand-identity.test.ts`.*
+At adoption, `src/styles/globals.css` defined the older Mayhem Oracle theme.
 - `#0a0e17` blue-black background;
 - cyan `#00d4ff` interactive accent;
 - violet secondary accent;
@@ -211,12 +212,12 @@ Current `src/styles/globals.css` still defines the older Mayhem Oracle language:
 The prototype instead uses a neutral/purple system, flatter dark surfaces, Barlow-family typography, and purple active rules/edges. New UI work should converge to the prototype tokens rather than extend the legacy cyan/glass vocabulary.
 
 ### Home delta — **large**
-Current `src/app/[locale]/page.tsx` is a v3 dashboard composed of PatchPulseBanner, HomeSearch, MovedSinceLastPatch, FollowingCard, ad slot, PlanLine, and MoversCarousel.
+At adoption, `src/app/[locale]/page.tsx` was a v3 dashboard composed of PatchPulseBanner, HomeSearch, MovedSinceLastPatch, FollowingCard, ad slot, PlanLine, and MoversCarousel.
 
 Useful data concepts survive, but the composition is not the baseline. Recompose toward the prototype's champion-first search, recent champions, top-of-patch, and changed-augment hierarchy.
 
 ### Search delta — **medium/large**
-Current `HomeSearch` searches champions only.
+The original `HomeSearch` searched champions only.
 
 Prototype baseline requires a global search that can resolve both champions and augments, with keyboard submission and mobile/desktop behavior.
 
@@ -233,8 +234,13 @@ Recent phase-4 work contains careful handling for:
 
 Those are product correctness improvements and should not be simplified away during UI convergence.
 
-### Product naming delta — **intentional migration needed**
-Repository copy and metadata still use "Mayhem Oracle" broadly. The prototype and domain baseline are `wasfun.lol`. Do not do a blind string replacement: metadata, app manifest, structured data, overlay product names, store packaging, and auth/email surfaces need an explicit migration pass. *Executed 2026-09-27..10-05: see `docs/plans/2026-09-27-brand-migration.md`; survivors are allowlisted in `src/lib/__tests__/brand-identity.test.ts`.*
+### Product naming delta — migration completed
+
+Repository copy and metadata used "Mayhem Oracle" broadly. The migration
+to `wasfun.lol` ran from 2026-09-27 through 2026-10-05. Review the
+[brand ledger](../plans/2026-09-27-brand-migration.md) and the surviving
+technical identifiers in `src/lib/__tests__/brand-identity.test.ts`
+before changing app identities, packaging, auth or metadata.
 
 ## 5. PR review / red-team operating protocol
 
@@ -383,7 +389,7 @@ Look for:
 
 #### Localization
 Verify:
-- all five locales;
+- all registry locales;
 - long Japanese/Korean/Chinese strings;
 - localized-name resolver use;
 - canonical IDs remain locale-neutral;
@@ -452,7 +458,7 @@ For any touched baseline surface:
 1. visual tokens converge toward this document;
 2. navigation/IA follows the prototype;
 3. mobile and desktop paths are both tested;
-4. all five locales remain valid;
+4. all registry locales remain valid;
 5. no disclosure/entitlement boundary weakens;
 6. statistical copy matches actual semantics;
 7. reduced-motion and keyboard use remain functional;

@@ -15,7 +15,8 @@ name map. Here names have no `pstack:` prefix (`/poteto-mode`, subagent
 `poteto-agent`), and the model roles are `.claude/rules/pstack-models.md`.
 Where pstack and this file differ, this file wins:
 
-- PRs are drafts and agents never merge: a merge to `main` deploys. Skip the
+- PRs are drafts and agents never merge. A green merge to `main` that
+  changes web paths can deploy automatically. Skip the
   Shipping and Autopilot-full playbooks; Autopilot-stack and Babysit are fine.
 - Claims use the four labels above, not pstack's measured/inferred/guess.
 - Replies to Jason are short zh-TW. Cursor-only steps (Bugbot, Automations,

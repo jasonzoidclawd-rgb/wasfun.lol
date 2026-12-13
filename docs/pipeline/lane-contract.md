@@ -57,7 +57,8 @@ of these blocks publishing.
 | classify (16–17) | assembled catalog | `kit_tags`, breaker gate | catalog | required (already `--allow-partial` internally) | all-or-nothing |
 | pool-rules (17b) | catalog + events | `pool-rules.json` | catalog | required | all-or-nothing |
 | combos (17c) | catalog | `combos.json` | catalog | required | all-or-nothing |
-| **statistics-v3 (18)** | ARAMKit, else AramHex (only while ARAMKit lacks Riot's structural patch), else ARAMGG, else the arammayhem scrape (only before any provider promoted) | `augment-stats-feed.json`, `champion-build-feed.json`, `changed-augments.json`, `augment-kit-tags.json`, `stats-snapshots/` | statistics | **optional** — every file restored on any failure; whole feeds, providers never mixed | all-or-nothing |
+| **statistics-v3 (18)** | ARAMKit, with wasfun then AramHex for a patch gap. See [provider fallback](#statistics-providers) for retry, ARAMGG and legacy cases. | `augment-stats-feed.json`, `champion-build-feed.json`, `changed-augments.json`, `augment-kit-tags.json`, `stats-snapshots/` | statistics | **optional** — every file restored on any failure; whole feeds, providers never mixed | all-or-nothing |
+| aramkit-extras | ARAMKit bracket data | `aramkit-extras.json` | enrichment | optional | separate from statistics promotion |
 | intel (18a) | `patch-events.json`, Riot's Mayhem section (`changed_augments.py`), `patch-metadata.json`, `data/creators/claims.json`, knowledge base §8 | `undocumented-changes.json` (file changes Riot's notes left out), `intel-ledger.json` (every claim with source, first seen, patch, one of the four verification labels) | intel | **optional** — previous files stay; the patch page then shows no "not in Riot's notes" labels | all-or-nothing per file |
 | champion catalog (18b) | the promoted feeds | `champions.json` (WR/PR/tier/rank), augment `win_rate`, `meta.json` | statistics | no-op on arammayhem feeds | follows the provider as a whole |
 | status (18) | lane results | `pipeline-status.json` | — | always runs | — |
@@ -66,10 +67,9 @@ of these blocks publishing.
 
 ### Why `statistics` is optional but `cdragon-live` is required
 
-The statistics lane writes a *parallel* dataset that the catalog does not depend
-on for correctness — `assemble_augments.py` already tolerates a missing win rate
-(coverage is 120/268 even on a good day). Losing a day of statistics leaves the
-site accurate but slightly behind on rates.
+Catalog assembly tolerates missing win rates. An optional statistics failure
+can retain an older snapshot while the structural patch moves ahead. Report
+the actual observation date and any degraded lanes.
 
 `cdragon-live` writes the structural snapshots that the assembled catalog and
 its availability verdicts are derived from. Publishing a catalog without it
@@ -112,13 +112,18 @@ promote a gutted roster.
 `src/lib/data/clocks.ts` to render freshness state, so a degraded run is visible
 to readers instead of only to an unread GitHub issue.
 
-## Statistics providers (moved from CLAUDE.md 2026-11-15)
+## Statistics providers
 
-Order in `statistics-v3` (`scripts/update-data.sh`): ARAMKit, the AramHex gap
-lane, ARAMGG, then the arammayhem.com scrape. Feeds move as a whole; providers
-are never mixed. The live provider is `statistics.augment_stats.provider` in
-`public/data/pipeline-status.json`. Each lane's rights reading
-(`rights.basis` in its contract script) is an owner-accepted risk, not a licence.
+Read `statistics.augment_stats.provider` in `public/data/pipeline-status.json`.
+The two feeds promote together. The separate champion pool observations below
+never replace rates. Review each provider's `rights.basis` before commercial
+use, including providers that serve only during a patch gap.
+
+Follow `run_stats_v3` in `scripts/update-data.sh`. ARAMKit gets the first
+attempt. Exit 4 opens the patch gap. Try wasfun, then AramHex. If neither
+promotes, retry ARAMKit with `WASFUN_ARAMHEX_GAP=off`. A failed refresh of
+an already promoted feed normally retains its snapshot. ARAMGG and the
+legacy scrape are conditional fallbacks, not a cascade on every failure.
 
 - **ARAMKit** (owner decision "Switch now", 2026-10-13;
   `scripts/fetch_aramkit_stats.py`, `WASFUN_ARAMKIT_LANE`,
@@ -129,11 +134,18 @@ are never mixed. The live provider is `statistics.augment_stats.provider` in
   augments, the builds of games that held them (`builds.augmentBuilds`, from
   `champion-details/<id>-single-augments.json`; owner decision 2026-11-13).
   Evidence: `docs/research/2026-10-13-aramkit-lane.md`.
+- **wasfun gap lane** (`scripts/fetch_own_stats.py`, enabled by
+  `WASFUN_OWN_STATS_LANE=on` in Update Data). Count valid games once by
+  content fingerprint. The coverage check in `gate()` requires at least
+  `MIN_GAMES` (400) for each of at least `READY_SHARE` (90%) of roster
+  champions and separately of the current Kiwi augment pool, excluding
+  headliner upgrades. Passing coverage says nothing about sample bias.
+  See `scripts/wasfun_stats_contract.py` for validity and population.
 - **AramHex gap lane** (owner decision "Gap filler, ship now", 2026-11-06; CC
   BY-NC; `scripts/fetch_aramhex_stats.py`, `WASFUN_ARAMHEX_LANE`,
   `scripts/aramhex_contract.py`). Promotes AramHex's whole feeds only while
-  ARAMKit has no release for Riot's structural patch (the ARAMKit lane exits
-  4); ARAMKit takes them back once it publishes that patch. AramHex has no item
+  ARAMKit has no release for Riot's structural patch and wasfun cannot promote.
+  ARAMKit takes them back once it publishes that patch. AramHex has no item
   builds, stages or tiers: tiers are cut from its rank
   (`aramhex_normalize.TIER_SHARES`), and champion pages show no builds
   meanwhile.
@@ -141,7 +153,7 @@ are never mixed. The live provider is `statistics.augment_stats.provider` in
   2026-10-07). No raw or bulk ARAMGG data, no API resale through membership.
   Model C (`scripts/aramgg_present.py`) is offline tooling, not a provider.
 - **arammayhem.com scrape**: the fallback only until a production provider
-  (ARAMKit, AramHex or ARAMGG) has promoted; after that it never replaces their
+  (ARAMKit, wasfun, AramHex or ARAMGG) has promoted; after that it never replaces their
   feeds. It still supplies the roster (step 6). It retires after two clean
   provider patches and the Data Dragon roster/price swap (owner decision 17B).
 
@@ -158,6 +170,26 @@ the champion's own only when the feed's `semantics["augments[].winRate"].status`
 is `"champion-specific"` (the code gates on it); otherwise it is a copy of the
 global rate and is never presented as the champion's own. Results:
 `docs/research/2026-09-24-statistics-feeds-phase0-results.md`.
+
+## Champion pool observations
+
+After the main script, `.github/workflows/update-data.yml` runs
+`scripts/own_champion_augments.py --from-db` for `structural.patch`. This
+workflow step is separate from `npm run update-data` and from the wasfun
+statistics lane. It can run even while ARAMKit supplies both rate feeds.
+
+- The query counts distinct game hashes per champion and end-of-game augment
+  slug in games with ten participant rows and duration at least
+  `MIN_DURATION_SECONDS`. It excludes `roster-317*` upgrades. It does not
+  deduplicate by game content or count all the cards offered on screen.
+- `data/internal/own-champion-augments.json` stays internal. Readers use
+  positive counts as evidence of a pair. They accept the file when its
+  major and minor version match the feed **or** the structural patch.
+- A failed store read leaves the last file intact. The workflow continues
+  on error, so check the **Refresh own champion augment lists** step and
+  file patch separately from `overall`. A green publish alone cannot prove
+  a refresh. See [champion pages](../agents/data-and-contracts.md#champion-pages)
+  for missing-data behavior.
 
 ## Other lanes worth knowing
 

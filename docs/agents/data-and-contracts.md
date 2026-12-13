@@ -1,6 +1,6 @@
 # Data, statistics and contracts
 
-Moved verbatim from the always-on `CLAUDE.md` / `AGENTS.md` on 2026-12-02 so agents read it on demand; `AGENTS.md` keeps the short form. CURRENT STANDING CONTRACT: same authority as before the move.
+**Status** — CURRENT STANDING CONTRACT. [AGENTS.md](../../AGENTS.md) keeps the short form.
 
 ## Live State
 
@@ -23,17 +23,14 @@ a checked-in snapshot only drifts.
 - `npm run update-data` runs `scripts/update-data.sh` (lanes and their failure
   policy: `docs/pipeline/lane-contract.md`). `update-data.yml` runs once a day at
   22:00 UTC (06:00 Taipei); `patch-watch.yml` starts it early when
-  Riot's notes, CommunityDragon latest or ARAMKit move. The workflow runs the
-  full test suite before it pushes, so one failing test silently blocks every
-  publish: when data looks stale, check the latest Update Data run first.
-- Statistics providers, in order: ARAMKit, the gap lanes (only while ARAMKit
-  lacks Riot's structural patch): our own games first (`fetch_own_stats.py`,
-  owner decision 2026-12-11, `WASFUN_OWN_STATS_LANE=on` in update-data.yml, deduplicated
-  by game content, promotes only past its 400-game gate), then AramHex; ARAMGG, then the arammayhem scrape
-  (only before any provider has promoted). Whole feeds, never mixed. Each
-  lane's rights reading (`rights.basis` in its contract script) is an
-  owner-accepted risk, not a licence. Details: lane contract, "Statistics
-  providers".
+  Riot's notes, CommunityDragon latest or ARAMKit move. Check the latest
+  workflow, including the publish step and any open failure issue. A
+  successful freshness check alone does not establish a publish.
+- For provider order and failure handling use the [lane contract](../pipeline/lane-contract.md#statistics-providers).
+  ARAMKit gets first choice. The gap lanes try deduplicated wasfun games
+  before AramHex. Each promoted snapshot has one source of rates. The
+  separate [pool observations](../pipeline/lane-contract.md#champion-pool-observations)
+  can add cards independently of the selected provider.
 - Tencent's 101 data site (101.qq.com) is an internal cross-check only (owner
   decision 2026-12-09; Tencent's terms forbid reuse): Update Data's
   `scripts/tencent_101_crosscheck.py` compares its champion win rates with
@@ -44,10 +41,12 @@ a checked-in snapshot only drifts.
 - A provider's per-champion augment win rate is the champion's own only when
   the feed's `semantics["augments[].winRate"].status` is `"champion-specific"`;
   otherwise it is the global rate and must never be shown as the champion's.
-- Kill switch: `WASFUN_AUGMENT_STATS=off` removes every augment statistic from
-  pages, payloads and APIs after the next deploy (`src/lib/stats/kill-switch.ts`).
-  Every server surface that returns augment statistics must check it; prove it
-  with `scripts/verify_kill_switch.py --expect off` against a build.
+- **Statistics switch.** With `WASFUN_AUGMENT_STATS=off` every page,
+  payload and API must withhold augment statistics. Rebuild with that
+  setting, start the same build with it and check the served result, e.g.
+  `python3 scripts/verify_kill_switch.py --base http://localhost:3000 --expect off`.
+  See `src/lib/stats/kill-switch.ts`. This web check cannot verify installed
+  desktop apps.
   `WASFUN_TEAMMATE_SCORES=off` stops the overlay's teammate score lookup;
   `withheld` in `/api/overlay/data` tells overlays from 0.3.8 on to clear tiers
   and win rates (augment stats off) or skip teammate scores. On the Mini both
@@ -109,14 +108,9 @@ a checked-in snapshot only drifts.
 - Disclosure ladder: public (`public/data/`, `/api/v1`) < member (server-gated
   via `requireActiveEntitlement`) < internal (`data/internal/`, calibration,
   model, telemetry). Enforced by `export_public_catalog.py` +
-  `public-data-boundary.test.ts`. Augment win/pick rates across all champions
-  render on public pages (owner decision 2026-09-27) via
-  `src/lib/augments/broadcast-stats.ts`, never in `public/data/`; synergy stays
-  member-gated. A champion's own augment win rates by pick, its full augment
-  table and the provider's champion profile are public on champion pages
-  (owner decision 2026-10-13; `src/lib/augments/pick-stages.ts`,
-  `src/lib/champions/champion-stats-detail.ts`). Details: "Data
-  Ladder" below.
+  `public-data-boundary.test.ts`. This protects generated public files.
+  Server-rendered pages can also show statistics. Check the rendered route,
+  the API and the bundle separately. See the current split below.
 - Locales: the registry is `src/i18n/locales.json` (read by `src/i18n/locales.ts`
   and `scripts/locale_registry.py`; `routing.locales` must match it,
   `locale-registry.test.ts`). Every user-facing string lives in every
@@ -138,30 +132,30 @@ a checked-in snapshot only drifts.
 
 ## Data Ladder & Anti-Scraping
 
-Three disclosure layers, enforced at generation time
-(`scripts/export_public_catalog.py`) and by
-`src/lib/__tests__/public-data-boundary.test.ts`:
+The [December owner decision](../plans/2026-12-06-monetization-and-tiered-plans.md)
+sets the target. Review the actual surfaces before promising an upgrade.
 
-1. **Public/free:** sanitized catalogs in `public/data/` and `/api/v1/*`,
-   readable summaries, global augment/champion tiers and win rates, top-3
-   champion core builds, and an S-tier combo teaser (at most 3 per champion,
-   name and tier only). Useful and search-friendly, never enough to cheaply
-   rebuild the member product.
-2. **Member & VIP (`docs/plans/2026-12-06-monetization-and-tiered-plans.md`):**
-   - **Member** (`kind in ('member', 'vip', 'trial')`): ad-free site plus
-     server-gated web depth — full combos including `A`/`B`/`C` traps, high-rank
-     bracket splits, pick-round win-rate curves, full champion × augment tables,
-     Pick multi-round logger / reroll odds / Pandora's Box grading, Following,
-     and match history. Gate with `requireActiveEntitlement()` on the server;
-     hiding UI is not a gate. A trial is a bounded lease, never a durable
-     entitlement.
-   - **VIP** (`kind = 'vip'`): everything in Member plus the full `wasfun.app`
-     desktop overlay lease on linked devices (live LCU tracking, reroll odds
-     engine, build-order / item-set sync, teammate contribution, layout
-     controls).
-3. **Internal:** `data/internal/`, calibration, model and telemetry artifacts,
-   signing keys, R2/BigQuery credentials. Never in browsers, static payloads or
-   logs.
+1. **Public / Free.** Sanitized catalogs in `public/data/` and `/api/v1/*`.
+   When statistics are enabled, pages can also render rates, grades and
+   builds from server data. The champion page still renders `ChampionPickStages`
+   and `ChampionAugmentTable` when the feed supports them. See
+   `src/app/[locale]/champions/[slug]/champion-detail.tsx`. A member-only
+   pool does not make these public tables exclusive.
+2. **Member and VIP.** `pickActiveMemberEntitlement` accepts active `member`,
+   `vip` and `trial`. `overlay_tester` alone maps to Free. Use
+   `requireActiveEntitlement()` on the server. The stats switch is checked
+   first on both `private, no-store` depth routes in `src/lib/api/member-depth.ts`.
+   - `/api/member/augment-depth/[id]` returns the high-rank comparison,
+     pick rounds and combo rows. `/api/member/champion-depth/[slug]` returns
+     the high-rank summary and combo rows. These routes overlap facts shown elsewhere.
+   - Ad slots are hidden for Member and VIP. Extra Pick controls and other
+     web extras have separate flags in `src/lib/plans/flags.ts`. A UI flag
+     alone cannot protect member data.
+   - The VIP tier travels in the overlay lease. Device linking and exclusive
+     desktop features remain incomplete. See the [overlay handoff](../handoffs/overlay-current-state.md#auth).
+3. **Internal.** Raw feeds, end-of-game pair counts, model and telemetry
+   artifacts, signing keys and service credentials stay out of public
+   responses and logs. Only approved projections cross the boundary.
 
 Never add internal fields to public exports, loosen a forbidden-key list, serve
 member depth from client-reachable static files, weaken entitlement or consent
@@ -201,10 +195,11 @@ even when app tests are green.
   curated fields flow only through the snapshot/restore steps.
 - Locale enrichment (step 10b) is required; a refresh that drops localized
   fields is a regression even if English pages look fine.
-- A workflow's `GITHUB_TOKEN` push starts no workflows, yet the Mini ships every
-  `main` push. So every workflow that can push runs all of `ci.yml` plus the
-  data-relevant `overlay-builds.yml` checks itself, in the pushing job, before
-  the push (`update-workflow-ordering.test.ts`).
+- Publisher pushes with `GITHUB_TOKEN` do not start another CI run. The
+  publishing job runs the checks pinned by `update-workflow-ordering.test.ts`
+  before pushing. Its check list excludes packaging and the separate
+  paused-pipeline/model job. Ordinary `main` CI has its own `record-green`
+  dependencies in `.github/workflows/ci.yml`.
 - `main` has no branch protection (unavailable on this private repo's plan).
   Change it only by merging a PR with green CI; publishers push fast-forward
   only; keep the default workflow token read-only. Enabling protection is an
@@ -217,3 +212,56 @@ even when app tests are green.
 legacy `ChampionHub`, fold the Overview into a generic drawer, or special-case
 named champions. Champion IA changes need an owner decision and a matching
 contract-test update.
+
+### What counts as a champion's pool
+
+[PR #684](https://github.com/jasonzoidclawd-rgb/wasfun.lol/pull/684)
+changed the member Overview and the Pick grid. `observedChampionPool` in
+`src/lib/champions/augment-pool.ts` starts with `confirmed_live` catalog
+rows. Keep a card if **any** of these holds.
+
+- The provider lists its ID for this champion, regardless of game count.
+- The [own-games file](../pipeline/lane-contract.md#champion-pool-observations)
+  has a positive count for the champion and slug on an accepted patch.
+- A feed exists, the card has an ID and no champion in the feed has that ID.
+  This preserves a possible new card without evidence that it was offered.
+
+Without provider rows or an accepted own record for the champion, the helper
+returns `null`. Without a feed, only own observations can qualify. A missing
+pair is inconclusive. An end-of-game pick gives no offer probability.
+
+| Consumer | What reaches the player |
+| --- | --- |
+| `/champions/<slug>/pool` | The session-aware, noindex Overview checks entitlement before building the pool. Its counts start at the whole catalog, then filter by lifecycle and evidence. With no pool, rarity totals fall back to the live catalog. |
+| `/pick/<slug>` | `src/lib/score/pack.ts` requires a champion in both feed and catalog, adds listed provider IDs to the candidate IDs by rarity, then intersects with graded options. A live card without a grade can appear in Overview and be absent from Pick. No raw observation counts are sent. |
+| `/champions/<slug>/plan` | Shares the Pick payload. In champion scope `src/lib/champion-plans/build.ts` drops a card with global stats but no row for this champion, then orders by public criteria. Test this independently when changing the pool. |
+
+`src/lib/decision/evaluate.ts` still uses kit rules. Overlay offer estimates
+use a separate model. Neither defines membership in the web pool. Check
+`champion-augment-pool.test.ts`, `score-pack.test.ts` and
+`scripts/test_own_champion_augments.py` alongside the Plan output.
+
+To check a pool change, run the old and new code on **the same data**.
+Compare the Overview's slug set and Pick's graded IDs for every champion.
+Compare the ordered Plan IDs separately. Then repeat with the next
+publication. In [#684's snapshot](https://github.com/jasonzoidclawd-rgb/wasfun.lol/commit/3e9434072f1bc6ec509e5e382a2f3ed00fb42089),
+`reload` (`KeepGoing`) illustrates the difference. It qualified through
+the unmeasured fallback but lacked a Pick grade. Calling every retained
+card “seen in games” would overstate the evidence.
+
+### Pool copy and access checks
+
+The current `champion.poolStepSeenDetail` in all 13 message files says
+unseen cards are dropped. The fallback above is an exception. Also
+check `champion.poolConstructionSubtitle`. In the public and gated views
+it uses the **whole live public catalog**. For a member with evidence it
+uses the retained count from the internal catalog. The source totals can
+differ too. `PoolConstructionSection.tsx` shows rarity totals to both
+groups. Only the full view shows kept and removed counts and up to six
+scored highlights. Do not promise a list of all candidate cards.
+
+When reviewing product copy, distinguish “live cards” from “candidates for
+this champion”. Explain the unmeasured fallback and keep the required
+placeholders. Check `poolGateDescription` and `poolGateMemberDescription` for the launch
+timeline and verify the return route for a signed-out visitor. Changing
+the access split requires owner approval.

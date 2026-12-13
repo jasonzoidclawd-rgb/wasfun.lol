@@ -1,21 +1,18 @@
 # ARAM Mayhem — Game Mechanics Reference
-# Source: Player-verified corrections (2026-04-02), cross-referenced with gameplay
 
-**Status:** CURRENT STANDING CONTRACT (durable mechanics) with dated patch-specific sections · **Verified at:** 2026-10-05 (structure only; mechanics claims carry their own evidence dates) · Current patch: read `public/data/pipeline-status.json`
+**Status** — CURRENT STANDING CONTRACT for durable mechanics. Individual
+observations and patch notes are dated. Read `public/data/pipeline-status.json`
+for the current patch and [champion pages](docs/agents/data-and-contracts.md#champion-pages)
+for the implementation of the web pool.
 
-Evidence tags used on section headings:
+The original player corrections date to 2026-04-02. Older `[VERIFIED]`
+headings include player reports and source citations. Retain their dates and
+scope. For new game numbers follow the [evidence rules](AGENTS.md#claims-about-correctness-owner-rule-2026-11-17).
+Only in-game measurements qualify as verified. Code documents the model,
+and a historical observation alone cannot establish current behavior.
 
-- `[VERIFIED <date/source>]` — the doc itself records player/live/official-source verification
-- `[ENCODED IN CODE <path>]` — code or tests in the repo encode the claim
-- `[UNVERIFIED]` — no evidence recorded here or in code; treat as unconfirmed
-- `[HISTORICAL <patch>]` — true for an earlier patch or a closed/obsolete item; not a current claim
-
-> This document captures the player-verified rules of ARAM Mayhem's augment system.
-> Anything marked ⚠️ UNVERIFIED needs official data confirmation before shipping.
-> The per-section evidence tags above supersede any blanket "verified" wording.
-> Vocabulary: the user-facing term for the score is now "fit score"; `oracleScore`
-> (src/lib/scoring/oracle-score.ts) remains the internal identifier. Older
-> "Oracle Score" mentions below refer to that same score.
+Earlier references to "Oracle Score" mean the fit score
+(`oracleScore` in `src/lib/scoring/oracle-score.ts`).
 
 ---
 
@@ -23,19 +20,19 @@ Evidence tags used on section headings:
 
 Four selection rounds, triggered by **level thresholds**:
 
-| Round | Level | Death Required? | Notes |
+| Round | Level | Usually waits for respawn? | Notes |
 |-------|-------|-----------------|-------|
 | 1     | 3     | **No**          | Opens at game start for all players |
 | 2     | 7     | **Yes**         | Queued until next death |
 | 3     | 11    | **Yes**         | Queued until next death |
 | 4     | 15    | **Yes**         | Queued until next death |
 
-**Extra screens (patch 26.21+) [VERIFIED 2026-10-22 player report; ENCODED IN CODE
-src/lib/contracts/decision.ts `AugmentRound`]:** a game holds up to six augments
-(K/DA photocard rewards add extra screens). Each reward is an ordinary 3-card
-screen at no fixed level; a player saw six screens in one game (four level
-rounds plus two extras). Extra picks are rounds 5 and 6 in decisions and
-telemetry.
+**Extra screens** — [Riot's 26.21 notes](https://www.leagueoflegends.com/en-gb/news/game-updates/league-of-legends-patch-26-21-notes/)
+describe a bonus augment for collecting four K/DA cards. A player reported
+six screens on 2026-10-22, four level rounds plus two extra screens.
+`AugmentRound` in `src/lib/contracts/decision.ts` accepts rounds 1–6.
+That limit describes the decision schema. The number of cards **on one
+screen** is a separate observation (see section 3).
 
 **Shop-gate mechanic** (official wiki): Selection screens only appear when
 **the shop is enabled** — which means the player is either:
@@ -48,72 +45,33 @@ the selection is queued and presented as soon as the shop re-enables.
 If multiple selections queue up (e.g., you hit 11 and 15 before dying),
 they are offered **sequentially in order** upon your next shop-enabled state.
 
-This creates **"strategic feeding"** — dying at the right moment to unlock
-queued augments before a key teamfight.
+The level unlock and the time the cards become visible can therefore differ.
 
 ---
 
-## 2. Tier Synchronization (全場同步) [VERIFIED 2026-04-02 player corrections + wiki/Riot support quoted below; probability weights UNVERIFIED]
+## 2. Tier Synchronization (全場同步)
 
-**Core rule** (official wiki): "Every player is offered the same tier of
-augments in each selection screen; the tier itself is random each time."
+**Player account, 2026-04-02, before 26.12.** The original notes describe a
+shared random starting tier for each regular round and say the first two
+rounds could not both be Silver. They give no measured round weights.
+Do not infer the tier of each player's final choices from a single screen.
 
-- If Round 2 rolls Prismatic for you, every other player also sees Prismatic.
-- This is a fairness mechanic — no single player gets a tier advantage.
-
-### Official Tier Constraint
-
-**"The first and second selection screens cannot both offer Silver-tier
-augments in a given game."** (wiki source)
-
-This is the only officially documented constraint on tier distribution.
-It means:
-- Round 1 CAN be any tier (Silver, Gold, or Prismatic)
-- IF Round 1 is Silver, Round 2 is guaranteed Gold or Prismatic
-- IF Round 1 is Gold/Prismatic, Round 2 has no constraint
-- Rounds 3 and 4 have no documented constraints
-
-⚠️ UNVERIFIED: Exact probability weights per round are not published.
-Player experience suggests higher-tier rounds become more common in
-later selections, but the exact distribution needs crowdsource data.
-
-### Exceptions to Tier Sync
-
-1. **Golden Reroll (Tier-Up)**: Unlocked via Mayhem Progression Track.
-   Progression track levels **4, 13, and 31** increase the chances of
-   receiving a Golden Reroll. When used, upgrades one slot's tier by
-   one level (Silver→Gold, Gold→Prismatic). This is the primary way
-   to break tier sync.
-
-2. **Extra Reroll augments**: Certain augments (e.g., from Blitz data)
-   grant "one additional reroll per slot on your next Augment selection."
-   This means a player could potentially see up to **9 augments** in a
-   single round (3 slots × 3 options each).
-
-3. **Qualitative Change Augments (質變增幅)**: Lower-tier augments that
-   function as "system breakers." They don't break tier sync, but they
-   break the assumption that Silver < Gold < Prismatic in impact.
-
-### Progression Track Interaction
-
-From Riot support: "Once you unlock a new augment [via progression track],
-they'll be **guaranteed to appear in your next match** (Silver Augments
-excluded) provided they fit the augment draft."
-
-This means newly unlocked augments temporarily have 100% appearance rate,
-which significantly affects the probability model for players actively
-progressing through the track.
+- The April notes described a Golden Reroll that could upgrade one slot.
+  [Riot's 26.21 notes](https://www.leagueoflegends.com/en-gb/news/game-updates/league-of-legends-patch-26-21-notes/)
+  separately describe Command Line granting a higher-tier reroll at each
+  selection. A changed tier alone cannot identify the cause.
+- The old progression guarantee applied to eligible newly unlocked cards
+  in a matching draft and excluded Silver. The track has changed since
+  April. Current unlock odds, tier weights and exceptions remain unverified.
 
 ---
 
-## 3. Reroll Mechanism (獨立重骰) [VERIFIED 2026-04-02 player corrections, pre-26.12; see §8]
-
-This is the most important mechanic for the Oracle Score (now the "fit score"; internal id `oracleScore`) algorithm.
+## 3. Reroll Mechanism (獨立重骰)
 
 ### Per-Slot Independent Reroll
 
-Each augment selection round presents **3 augment cards**. Each card has its
-own reroll button directly beneath it.
+The 2026-04-02 player report described the following three-card screen
+with an independent reroll button under each card.
 
 ```
 ┌─────────┐  ┌─────────┐  ┌─────────┐
@@ -123,118 +81,88 @@ own reroll button directly beneath it.
   [Reroll]     [Reroll]     [Reroll]
 ```
 
-- Each slot can be rerolled **once** independently
-- Rerolling slot A does NOT affect slots B or C
-- Per round: **minimum 3, maximum 6** unique augments viewable
-- Player selects exactly **1** augment from whatever is currently showing
+One reroll per slot would allow six card presentations, including the
+original three. An extra reroll per slot would allow nine under the same
+assumptions. These counts do not establish how many unique cards appear.
+The player chooses one of the visible cards.
 
-### Reroll Guarantees
+### Four-card screens
 
-- **Same-tier guarantee**: Rerolled augment is the same tier (Silver→Silver, etc.)
-- **No duplicates**: Rerolled result won't match any currently visible card
-- **Exception**: Golden Reroll can upgrade the tier (see Tier Sync exceptions)
+`overlay/src-tauri/src/calibration.rs` records a four-card first pick on
+2026-11-19. Check both `CARD_NAME_REGIONS` and `CARD_NAME_REGIONS_FOUR`
+when changing recognition. `overlay/src/model/takenAugment.ts` also has
+separate pointer regions. How often each layout occurs remains unknown.
 
----
+### Reroll rarity
 
-## 4. Smart Tailoring (智慧篩選) [UNVERIFIED — official pool data is unpublished; rules approximated in code at src/lib/scoring/augment-tailoring.ts]
-
-The augment pool is NOT the full list. The system filters based on:
-
-1. **Champion tags**: Role, damage type, resource type
-   - No-mana champions won't see mana-related augments
-   - Tank champions get weighted toward durability augments
-   - Champions with on-hit mechanics (like Urgot W) see more attack augments
-
-2. **Champion abilities**: Specific ability tags (Attack, Ability, On-Hit, etc.)
-   - Urgot's W carries [Attack] + [On-Hit] tags → opens Marksmage, Tap Dancer
-   - W also counts as [Ability] → opens Phenomenal Evil
-
-3. **⚠️ UNVERIFIED — Item influence**: Gemini claimed buying specific items
-   (e.g., Recurve Bow) can shift the tailoring weights. This would be huge
-   for strategy but needs verification.
-
-### Effective Pool Size (N_tailored)
-
-The filtered pool size varies dramatically by champion archetype:
-
-| Champion Type          | Approx N_tailored | Targeting Ease |
-|------------------------|-------------------|----------------|
-| Pure tank (Malphite)   | ~25-30            | Very easy       |
-| AD fighter (Sett)      | ~35-40            | Easy            |
-| Hybrid (Kayle, Urgot)  | ~50-60            | Medium          |
-| Full mage (Brand)      | ~40-50            | Medium          |
-| Flexible (Ezreal)      | ~60-80            | Hard            |
-
-⚠️ These are estimates. Actual pool sizes need data mining from arammayhem.com
-or game client inspection.
+The April account described same-tier rerolls with a Golden Reroll exception
+and no duplicates on the screen. Treat those as dated observations.
+The owner preview uses `rerollRarity` counts from recorded screens and
+allows a change of rarity (`overlay/src/model/offerOdds.ts`). The counts
+alone do not explain which game mechanic caused a change.
 
 ---
 
-## 5. Probability Model [UNVERIFIED — arithmetic on estimated N_tailored inputs from §4]
+## 4. Champion augment pools (智慧篩選)
 
-### Formula: Targeting a Specific Augment
+A card held at game end is evidence for a champion–card pair. It does not
+reveal the other cards on the screen, their weights or the complete set of
+possible offers. A card missing from one provider's list may be rare.
 
-Given:
-- k = number of augments viewable (3 without rerolls, 6 with all rerolls used)
-- N = N_tailored (effective pool size after smart tailoring)
+- **Member Overview and Pick** use `observedChampionPool` from
+  `src/lib/champions/augment-pool.ts` ([#684](https://github.com/jasonzoidclawd-rgb/wasfun.lol/pull/684)).
+  The live catalog, provider rows and matching end-of-game observations
+  determine the candidate set. A card unmeasured across the feed can remain
+  a candidate. Pick additionally requires a grade. See the
+  [pool contract](docs/agents/data-and-contracts.md#champion-pages).
+- **Kit rules** in `src/lib/scoring/pool-orchestrator.ts` still serve the
+  decision evaluator. Their resource, tag and item filters are model
+  assumptions. They cannot establish Riot's hidden offer rules. Earlier
+  estimates by champion archetype have no measured basis.
 
-```
-P(finding target) = 1 - C(N-1, k) / C(N, k) = k / N
-```
+## 5. Offer probability [UNVERIFIED — model assumptions]
 
-Simplified: **P = k / N**
+For a uniform sample of `k` distinct cards from a fixed pool of `N` with
+one target and `0 ≤ k ≤ N`, the chance of seeing it is `k / N`. This toy
+calculation requires equal weights and sampling without replacement across
+all draws. The Overview count does not satisfy those assumptions by itself.
 
-### Practical Examples
+For two required events the general rule is `P(A and B) = P(A) × P(B | A)`.
+Using the second event's unconditional probability assumes independence.
+Even the old illustrative independent scenario, with probabilities `6/40`
+and `6/35`, gives only `1 − (1 − (6/40 × 6/35))^10 ≈ 23%` over ten independent
+games. It is an arithmetic example with invented inputs, unsuitable for
+player advice.
 
-| Scenario                    | k  | N   | P(target) |
-|-----------------------------|----|-----|-----------|
-| No rerolls, wide pool       | 3  | 60  | 5.0%      |
-| No rerolls, narrow pool     | 3  | 25  | 12.0%     |
-| All rerolls, wide pool      | 6  | 60  | 10.0%     |
-| All rerolls, narrow pool    | 6  | 25  | 24.0%     |
-
-### Combo Probability (needing 2 specific augments across 2 rounds)
-
-```
-P(combo) = P(piece_1 in round_X) × P(piece_2 in round_Y)
-```
-
-Example: Phenomenal Evil (Silver, round 1) + Marksmage (Gold, round 2)
-- P₁ = 6/40 = 15%
-- P₂ = 6/35 = 17%
-- P(combo) = 0.15 × 0.17 = **2.6%**
-
-This is low per game but across 10+ games becomes likely. The Oracle Score
-algorithm should weight combo synergies accordingly.
+The owner preview uses `scripts/augment_offer_model.py`,
+`overlay/src/model/offerOdds.ts`, `overlay/src/model/comboOdds.ts` and
+`overlay/src/model/rerollEv.ts`. Keep estimates, observed picks and actual
+offer screens separate. See [owner preview controls](docs/agents/data-and-contracts.md#data-and-statistics).
 
 ---
 
-## 6. Qualitative Change Augments (質變增幅) [ENCODED IN CODE src/lib/scoring/oracle-score.ts (`isSystemBreaker`); table contents carry no evidence date here]
+## 6. Qualitative Change Augments (質變增幅)
 
-These are augments that **rewrite champion mechanics** regardless of their tier
-color. They exist across all tiers and are the true "S-tier" picks.
+The fit score uses a **model flag**. `scripts/classify_augments.py` lists
+the slugs in `SYSTEM_BREAKERS`. The web and overlay scoring paths pass
+`flags.system_breaker` to `computeOracleScore`, which adds
+`SYSTEM_BREAKER_BONUS` when the input is true. See `oracle-score.ts`
+in both scoring directories and the weights in `src/lib/types.ts` and
+`overlay/src/scoring/types.ts`. A flag alone cannot establish a grade,
+mechanical interaction or performance in a game.
 
-### Known System Breakers
+For the [26.24 snapshot](https://github.com/jasonzoidclawd-rgb/wasfun.lol/commit/b82f97ef587a88264484fa6b281cda20bb84d307),
+filter `public/data/augments.json` by `availability.status == "confirmed_live"`
+and `flags.system_breaker == true`. The resulting seven rows are catalog
+data. In-game effects remain unverified here.
 
-| Augment             | Tier      | Tags            | Qualitative Change |
-|---------------------|-----------|-----------------|-------------------|
-| Marksmage           | Gold      | Attack, Ability | AP→AA damage conversion |
-| Jeweled Gauntlet    | Prismatic | Ability, Crit   | Skills can crit |
-| Vulnerability       | Silver    | Attack, Crit    | On-hit & DoT can crit |
-| Tap Dancer          | Prismatic | Attack, Move    | Attack speed → move speed |
-| Mystic Punch        | Prismatic | Attack, Haste   | AAs reduce ability CD |
-| Earthwake           | Prismatic | Movement, Dmg   | Dashes deal AoE damage |
-| Draw Your Sword     | ?         | Attack          | Ranged→Melee conversion |
-| Master of Duality   | ?         | Attack, Ability | AA↔Ability cross-stacking |
-| Slow and Steady     | ?         | Attack          | Bonus AS → AD conversion |
+| Catalog rarity | Flagged live entries |
+| --- | --- |
+| Gold | Marksmage, Vulnerability |
+| Prismatic | Draw Your Sword, Jeweled Gauntlet, Master of Duality, Mystic Punch, Tap Dancer |
 
-### Impact on Oracle Score
-
-The scoring algorithm should have a **qualitative multiplier** for these:
-- If a champion can access a system breaker (via tag matching), that
-  champion's ceiling is dramatically higher
-- The Oracle Score should factor in: "what's the best thing that COULD happen"
-  not just "what's the average outcome"
+The old list also included Earthwake, which lacks the flag, and Slow And
+Steady, which is flagged but marked removed in this snapshot.
 
 ---
 
@@ -249,9 +177,9 @@ The scoring algorithm should have a **qualitative multiplier** for these:
 | Augment selection    | Between rounds       | On shop-enable (dead or at spawn) |
 | Runes                | Enabled             | **Disabled** (some keystones via augments) |
 | Summoner spells      | Selectable          | Flash mandatory, Exhaust disabled |
-| Tier sync            | Per round            | Per round (all 10 players) |
-| Reroll style         | Different            | 3-slot independent reroll |
-| 5th/6th augment slot | N/A                 | **Yes** (via select special augments; up to six augments with K/DA photocard rewards) |
+| Tier sync            | Per round            | Reported for starting tiers in April, see section 2 |
+| Reroll style         | Different            | Independent slots reported in April, three- and four-card layouts recorded |
+| 5th/6th augment slot | N/A                 | Six screens reported with extra rewards, see section 1 |
 
 ### Augment Sets (9 Named Sets, Patch 26.3–26.11) [HISTORICAL 26.3–26.11]
 
@@ -314,7 +242,7 @@ the original. Transmuted augments state this in their title.
 
 ---
 
-## 8. Patch 26.12 — Structural Changes [HISTORICAL 26.12; as of 2026-06 it was live since 2026-06-09; set removal also pinned by the CLAUDE.md contract]
+## 8. Patch 26.12 — Structural Changes [HISTORICAL 26.12; as of 2026-06 it was live since 2026-06-09; set removal also recorded in docs/agents/data-and-contracts.md]
 
 - **Traits / Augment Sets removed.** No active set bonuses; named set
   progression is gone. Historical set labels remain in scraped data.
@@ -331,9 +259,11 @@ the original. Transmuted augments state this in their title.
 
 ---
 
-## 9. Urgot W Interactions [VERIFIED player-verified (date not recorded; Gemini test-case session)]
+## 9. Urgot W Interactions [HISTORICAL player report, patch and date unknown]
 
-Included as reference since this was the test case in the Gemini session.
+These notes preserve a player test case from the Gemini session.
+Recheck each interaction in game before publishing, particularly ones
+that depend on removed augments such as Slow And Steady.
 
 ### W — Purge Mechanics
 - Locks attack speed at **3.0** (fixed, ignores bonus AS)
@@ -342,7 +272,7 @@ Included as reference since this was the test case in the Gemini session.
 - Grants ghosting through minions/non-epic monsters
 - After level 9: toggleable (no cooldown)
 
-### Key Augment Synergies (Player-Verified)
+### Reported Augment Synergies
 - **Tap Dancer**: 3.0 fixed AS → extreme movement speed
 - **Jeweled Gauntlet**: Bypasses "W can't crit" limitation
 - **Marksmage**: AP stacking via Phenomenal Evil → W bullet damage
@@ -380,7 +310,7 @@ repo shows, not a new mechanics claim.
 - [ ] Map all augment set memberships
   → Status: OBSOLETE — augment sets/traits were removed in 26.12 (§7, §8); set labels are historical metadata and never affect scoring.
 - [ ] Calculate N_tailored per champion archetype from actual pool data
-  → Status: no evidence of completion (§4 table remains estimates).
+  → Status: no evidence of completion (§4 now distinguishes candidate lists from actual offers).
 
 ---
 

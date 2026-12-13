@@ -8,18 +8,20 @@
 > Live since 2026-11-08 16:54Z (first deploy in `/opt/wasfun/log/deploy.log`); DNS, tunnel,
 > secrets and the Cloudflare cache rule are done (2026-11-11), so the owner steps at the
 > end are a record for a rebuild, not a to-do. Is the live site current? Line 1 of
-> <https://wasfun.lol/.well-known/wasfun-release.txt> is the deployed commit (it should
-> equal `main` once a build finishes), line 3 the host.
+> <https://wasfun.lol/.well-known/wasfun-release.txt> identifies the deployed commit.
+> Line 2 names the release and line 3 the host. Docs-only changes and
+> pending CI can leave this commit behind `main`.
 
 ## Why
 
 Vercel blocked the whole account on 2026-11-07 (between 16:47Z and 18:05Z;
-the site and the overlay APIs answer 402). The one-time unblock was spent on
+the site and the overlay APIs returned 402 at the time). The one-time unblock was spent on
 2026-11-02 and the owner will not pay for Pro. The Oracle VM was never
 created (Always Free ARM "Out of capacity", 2026-11-05). The Mac mini is on
-all day already (CI runners, LoL client), so it can serve the site for $0
-until Oracle has capacity. Cost: the site is down whenever the Mini is off,
-asleep or offline.
+all day already for CI and the game. This avoids a separate web server
+rental. Include power, ongoing services and maintenance in the
+[monthly review](site-behavior-loop.md#monthly-review). The site depends
+on the Mini staying awake and online.
 
 ## Shape
 
@@ -41,36 +43,42 @@ Mac mini (macOS, Apple silicon)
 | Releases kept | 2 | Disk on the Mini is shared with replays and CI. |
 | Power | `pmset -a sleep 0 disksleep 0 autorestart 1 womp 1` | Never sleep; start again after a power cut. The display may still sleep. |
 
-Production secrets: 16 of Vercel's production variables are type
-"Sensitive" (checked 2026-11-07). `vercel env pull` writes `"[SENSITIVE]"` for them
-(not empty; seen on the first Mini run) and the dashboard cannot reveal them. Only six are read by the app; `setup-mac.sh`
-prompts for those (`NEEDED`, with where each comes from), copies the public
-Supabase twins from the integration's unmarked `SUPABASE_URL` /
-`SUPABASE_ANON_KEY`, and drops every placeholder or empty value: `[SENSITIVE]`
-would be baked into `NEXT_PUBLIC_*` at build time, and `process.env.X ?? default`
-treats `""` as set (`src/lib/site.ts`; a dropped `NEXT_PUBLIC_SITE_URL` falls back
-to `https://wasfun.lol`).
+The November 2026 migration imported Vercel variables. `setup-mac.sh`
+uses `NEEDED` to prompt for missing values and discards placeholders
+such as `[SENSITIVE]`. That migration list does not cover every feature.
+For a rebuild, compare the current environment template and the
+[launch checklist](monetization-launch.zh-TW.md) before enabling services.
+Keep private values out of logs and documentation.
 
-The deploy contract is `deploy/oracle/deploy.sh`'s, ported: build only when
-a web path changed, build beside the live release, smoke-test 9 pages on
-3301, switch `/opt/wasfun/current`, restart, switch back by itself if the new
-release does not answer, purge Cloudflare, never retry a failed commit.
-`/.well-known/wasfun-release.txt` has a third line `mac-mini`.
+The normal loop in `deploy/mac-mini/deploy.sh` selects the newest green
+commit on the first-parent history of `main` with changes in `WEB_PATHS`
+since the deployed release. A newer unverified head can wait while an
+earlier green commit ships. The script builds beside the live release,
+checks its identity and `SMOKE_PATHS` on port 3301, switches
+`/opt/wasfun/current`, restarts and can roll back a failed health check.
+A forced rebuild bypasses the normal wait for CI.
+
+The script copies hashed static assets less than three days old from the
+previous release. When Cloudflare is configured, `should_purge_cf` normally
+waits six hours between full purges (`WASFUN_CF_PURGE_MIN_INTERVAL_SEC`).
+Forced deploys and changes under `CF_IMMEDIATE_PURGE_PATHS`, including
+`public/data/pipeline-status.json`, can purge immediately. Read the deploy
+log for the actual result.
 
 Logs: `/opt/wasfun/log/deploy.log`, `/opt/wasfun/log/web.log` (rotated by
 newsyslog), `/opt/wasfun/state/last-result`, `/opt/wasfun/state/build.log`.
 
-Did Google read the sitemap? Every fetch of `/robots.txt`, `/sitemap.xml` and
-`/sitemaps/*.xml` leaves a `crawl-file {json}` line in `web.log` (time, file,
-address, user agent; `src/proxy.ts`). Summarise them, with each Googlebot or
-Bingbot claim checked by reverse and forward DNS:
+For crawler requests reaching `src/proxy.ts`, the origin logs fetches of
+`/robots.txt`, `/sitemap.xml` and `/sitemaps/*.xml`. Run this on the Mini
+from the checkout root to get per-file totals with DNS checks.
 
 ```bash
-python3 /Users/jason/Desktop/wasfun.lol/scripts/crawl_file_log.py /opt/wasfun/log/web.log
+python3 scripts/crawl_file_log.py /opt/wasfun/log/web.log
 ```
 
-Search Console's "Couldn't fetch" does not say whether Google tried: a
-verified Googlebot line here does, and no line means it never asked.
+A verified crawler line establishes an origin request. A missing line is
+inconclusive given caching, log rotation and possible logging failures.
+Check Search Console for the indexing outcome.
 
 Force a rebuild of the same commit (after editing `/etc/wasfun/web.env`):
 

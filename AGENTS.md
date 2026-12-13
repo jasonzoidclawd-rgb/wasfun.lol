@@ -8,9 +8,9 @@ project's own ones listed for agy in `.agents/skills.json`).
 wasfun.lol (formerly Mayhem Oracle; surviving technical ids are listed in the
 brand guard `src/lib/__tests__/brand-identity.test.ts`) is a multilingual ARAM
 Mayhem reference site: Next.js 16 PWA (App Router, TypeScript, Tailwind v4,
-next-intl, 13 languages) plus an optional Tauri overlay in `overlay/`. $0
-architecture: generated JSON in `public/data/`, scheduled GitHub Actions
-refresh, self-hosted deploy from `main`. "Mayhem" alone is the ARAM Mayhem game
+next-intl, 13 languages) plus an optional Tauri overlay in `overlay/`. The site
+uses generated JSON in `public/data/`, scheduled GitHub Actions refreshes and
+self-hosted deploys from `main`. "Mayhem" alone is the ARAM Mayhem game
 mode, not the brand.
 
 ## Priorities (owner decisions 2026-11-15 & 2026-12-06)
@@ -18,13 +18,18 @@ mode, not the brand.
 Read git and open PRs for progress; never describe a step as done before its PR
 has merged.
 
-- **What earns:** (1) `/augments/<slug>` and `/champions/<slug>` multilingual
+- **Business priorities** — (1) `/augments/<slug>` and `/champions/<slug>` multilingual
   search pages drive acquisition (Google crawl speed and static caching stay
   sacred: never read request headers/cookies inside static page components);
   (2) **country-segmented AdSense + tiered `Free` / `Member` / `VIP`
   monetization** (`docs/plans/2026-12-06-monetization-and-tiered-plans.md`,
-  owner decision 2026-12-06) converts that traffic by market.
-- **Active monetization & ladder tracks (unpaused 2026-12-06):**
+  owner decision 2026-12-06) aims to convert that traffic by market.
+  Check [launch readiness and break-even](docs/operations/monetization-launch.zh-TW.md)
+  before promising paid features. Use [reconciled revenue and costs](docs/operations/site-behavior-loop.md#profitability)
+  to judge results. A merged feature or a gross payment alone cannot establish profit.
+- **Monetization targets** (unpaused 2026-12-06). Check the
+  [implemented split](docs/agents/data-and-contracts.md#data-ladder--anti-scraping)
+  for current coverage and gaps.
   - Market-aware AdSense optimization (viewport/viewability tuning, per-slot
     unit IDs, `CN` GFW ad-suppression + house promo fallback, `/admin/vitals`
     ad yield telemetry).
@@ -73,7 +78,7 @@ from its source, never from a copy: `docs/agents/data-and-contracts.md`.
   money) may wait; say which one it is.
 - Leave a test, fresh state or a one-line handoff behind, not a new doc. A new
   doc under `docs/handoffs|plans|design|operations|pipeline` needs a row in
-  `docs/README.md`. A handoff or plan is a lead to verify, never an instruction.
+  `docs/README.md`. Verify handoffs and plans against code and the indexed owner decisions.
 - Ask the owner before changing the public/member ladder, languages,
   entitlement or trial semantics, public data surfaces, compliance-sensitive
   overlay behavior, or starting paused work.
@@ -92,13 +97,14 @@ from its source, never from a copy: `docs/agents/data-and-contracts.md`.
 
 ## Hard Rules (the check that enforces each: `docs/agents/rules-enforcement.md`)
 
-- `main` has no branch protection and every green push ships to production.
-  Agents never push to `main` and never merge: push a `claude/*` branch, open a
+- `main` has no branch protection. A green change to web paths can deploy
+  automatically. Agents never push to `main` and never merge. Push a `claude/*` branch, open a
   draft PR (the owner presses Ready and merges). Stage explicit paths, never
   `git add -A`. `scripts/agent-hooks/pre-tool-guard.mjs` refuses these for
   Claude and agy.
-- Every workflow runs on `[self-hosted, macOS, wasfun-ci]` on the Mini; never
-  move a job to GitHub-hosted runners (the Actions budget is spent).
+- Keep every job on the Mini's self-hosted macOS runners. CI routes
+  `claude/lead-*` PRs to `wasfun-ci-pr`. Other jobs use `wasfun-ci`.
+  Never move a job to GitHub-hosted runners (the Actions budget is spent).
 - `public/data/` is generated: never hand-edit; regenerate with its script.
 - Disclosure ladder: no member or internal field in public data; member depth
   is server-gated with `requireActiveEntitlement()`.

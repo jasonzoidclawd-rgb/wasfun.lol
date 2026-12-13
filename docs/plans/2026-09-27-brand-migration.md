@@ -60,7 +60,7 @@ and the "Oracle" feature vocabulary.
 | c. `overlay/README.md` | Title → wasfun.lol (`MAYHEM_API_BASE` kept) |
 | d. `prototype/companion.html`, `prototype/dashboard.html` | Title and header comment → "wasfun.lol (formerly Mayhem Oracle) — … (superseded June 2026 prototype)"; the "formerly" wording was intentional (both files deleted 2026-11-15) |
 | e. `auth-routes.test.ts` | Fixture host → `https://wasfun.lol` |
-| f. `overlay/src/components/CoachPanel.tsx` | Visible heading "Oracle Coach" → "Coach" |
+| f. `CoachPanel.tsx` (former overlay component, since removed) | Visible heading "Oracle Coach" → "Coach" |
 | g. `src/app/api/v1/route.ts` | "oracle scores" → "fit scores" |
 | h. `overlay/graphify-out/.graphify_*` | Untracked (`git rm --cached`; already covered by `.gitignore`) |
 | i. Overlay build identity | `tauri.conf.json` `productName` "Mayhem Oracle" → "wasfun.lol"; Cargo package `mayhem-oracle-overlay` → `wasfun-overlay` and lib `mayhem_oracle_lib` → `wasfun_overlay_lib` (`main.rs`, `tests/*.rs`, `Cargo.lock`); `windows-overlay.yml` artifact → `wasfun-overlay-windows-unsigned`; CLAUDE.md release-binary path → `wasfun-overlay`. Tester note: the installer/install folder is now wasfun.lol, so a new install may sit beside the old one; uninstall "Mayhem Oracle" (app data is kept, see the identifier row below; `overlay/README.md` carries the note) |

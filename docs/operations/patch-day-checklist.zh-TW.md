@@ -9,22 +9,24 @@
 - [ ] Riot 英文版本說明已出？（`patch-watch.yml` 每小時看，會自動帶起資料更新）
 - [ ] 版本說明格式有沒有變？新增增幅裝置的寫法在 26.22 從「New Augments 標題」改成
       「綠色 NEW 標籤」。打開 `data/internal/patch-metadata.json` 的
-      `modeNotes.mayhem.newAugments`，數量要和 Riot 頁面一致；是 0 就是解析器
-      沒讀到，先修解析器，不要等資料刷新。
+      `modeNotes.mayhem.newAugments`，數量要和 Riot 頁面一致。若官方有列但結果為 0，
+      先查解析器與原文。官方沒有列出新卡時，0 可能正確。
 - [ ] 指南文章（`src/content/guides/patch-XX-XX-*.ts`）已合併，`published` 是版本當天。
 - [ ] 概念上會變動的舊指南（例如 Rumble 的小蜜蜂數值）列出清單，版本日後逐一對數字。
-- [ ] 上一個版本的測試全綠：Update Data workflow 裡有測試失敗會**靜默擋住發布**
-      （#263 的教訓），先看最近一次 `update-data.yml` 是不是綠的。
+- [ ] 確認最近一次 Update Data 的發布步驟與 `data-publish-failure` 議題。
+      Freshness Check 成功只代表時效檢查通過，發布失敗需等後續成功發布才會結案。
+      `guide-drift` 另行追蹤隱藏的內容。
 
 ## B. 自動發生的（只確認，不要手動插手）
 
 | 項目 | 何時 | 怎麼確認 |
 |---|---|---|
-| 結構資料換新版（CDragon + Riot 說明） | 版本說明出來後一小時內（patch-watch） | `pipeline-status.json` 的 `structural.patch` 變成新版 |
+| 結構資料換新版（CDragon + Riot 說明） | Patch Watch 每小時檢查，另計排隊、更新與部署時間 | `pipeline-status.json` 的 `structural.patch` 變成新版 |
 | 新增增幅裝置進目錄 | CDragon 上線該增幅裝置之後的下一次刷新 | `augments.json` 出現該 slug，且 `flags.lifecycle_patch` 是新版 |
-| 統計資料（ARAMKit） | ARAMKit 放出新版數據後約 3 小時內 | `statistics.patch` 與 `data_date` 變新；在那之前會是上一版，屬正常。ARAMKit 用客戶端版號：16.23 就是 26.23。ARAMKit 還沒出新版時，AramHex 補位（只在這段期間） |
+| 統計資料 | ARAMKit 未提供結構版本時，先查 wasfun 自家對局，未達門檻再查 AramHex | 對照 `statistics.patch`、`statistics.augment_stats.provider` 與資料日期。補位失敗時可能沿用先前快照，見[來源切換規則](../pipeline/lane-contract.md#statistics-providers) |
+| 英雄增幅裝置池 | Update Data 的 **Refresh own champion augment lists** 可獨立失敗 | 核對 `data/internal/own-champion-augments.json` 的主次版號是否符合統計或結構版本。會員頁採用符合條件的觀察紀錄，Pick 還需有評級。這一步不會切換勝率來源。 |
 | 定時刷新 | UTC 22:00（台北 06:00），每天一次 | `generated_at` 往前走、`overall` 為 `ok` |
-| IndexNow | 每天 UTC 23:30（台北 07:30）Verify Live SEO 線上檢查通過後 | 該次 run 摘要的 `### IndexNow`：只送 sitemap `lastmod` 在 26 小時內變過的網址 |
+| IndexNow | 每天 UTC 23:30（台北 07:30）Verify Live SEO 線上檢查通過後 | 依 `scripts/indexnow_submit.py` 核對。指南和版本頁看更新時間，資料頁按結構版發布日分批送出。僅統計刷新不送資料頁 |
 | PBE 預覽 | 每 6 小時 | 不影響正式目錄 |
 
 沒有自動發生的情況先看：CDragon 是否已含新增幅裝置（沒有就是外部來源還沒出，等）、
@@ -34,7 +36,8 @@
 
 - [ ] 把版本指南 PR 按 Ready（要在刷新之前，否則解析器修正和文章會晚一輪）。
 - [ ] Mini 上拉 main（`git pull`），讓本機的 TW 爬蟲／重播工具用最新程式。
-- [ ] 要不要發新的 overlay 版本（Actions → Release Overlay；補丁變更時會自動發）。
+- [ ] 查 Actions → Release Overlay。只有 `OVERLAY_AUTO_RELEASE=on`、
+      main 的 Update Data 成功且遊戲版本與上次發行不同時，才走自動發行。
       Mac 與 Windows 都要能建。
 - [ ] 舊版重播在換版後打不開：要錄的話在換版**之前**決定。
 - [ ] 金流／廣告旗標只有 Jason 能開，這份清單不碰。
@@ -97,11 +100,11 @@
 |---|---|
 | 資料沒更新 | `update-data.yml` 最近一次是否被測試擋；`overall`；CDragon 是否已更新 |
 | 新增幅裝置沒出現 | CDragon latest 有沒有；有的話看名稱比對（`!`、大小寫、稀有度） |
-| `newAugments` 為空 | 解析器對不上 Riot 新格式 |
+| `newAugments` 為空 | 先確認 Riot 原文是否有新卡，再查格式和解析器 |
 | 標籤顯示舊版本 | `augment-playable-patch.json` 與 `riot_patch_notes` 誰在覆蓋；下一次刷新才生效 |
-| 網頁看不出改動 | 程式已部署但資料還沒重新產生；看 `generated_at` |
+| 網頁看不出改動 | 比對[部署版本](https://wasfun.lol/.well-known/wasfun-release.txt)、CI、`generated_at` 和快取。合併時間與上線時間可能不同 |
 
-## 本次紀錄：26.22（台北 2026-11-05）
+## 歷史紀錄 26.22（台北 2026-11-05）
 
 - 結構資料 `structural.patch` 26.22 自 UTC 11/4 起。
 - 目錄已含 One Hit Wonder（一片歌手）、RISE（崛起），`lifecycle_patch` 26.22、
@@ -111,7 +114,7 @@
 - 待人工：RISE 與 One Hit Wonder 的 `type` 目前都是 standalone，需對照卡面確認；
   Rumble 指南裡小蜜蜂的舊數值需對新版。
 
-## 本次預備：26.23（台北 2026-11-18；PBE 2026-11-11 查）
+## 歷史預備紀錄 26.23（台北 2026-11-18；PBE 2026-11-11 查）
 
 - PBE 池子加 4 張：全面強化 Fortified、祕術衛士 MysticGuard、亦加堅定 SteadfastPresence、史萊姆時間 ARAM_SlimeTime。
   字串都是雜湊鍵 → 靠池子清單進目錄（上面 D-2）。上線後確認四張都在 `augments.json`、`lifecycle_patch` 26.23、`type` 人工確認（四張看起來都是 standalone）。
