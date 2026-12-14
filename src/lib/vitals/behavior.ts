@@ -223,6 +223,7 @@ function metricOf(item: TemplateBehavior | undefined, metric: string, sections: 
   const views = item?.views ?? 0;
   if (metric === "engaged_seconds") return { kind: "mean" as const, value: item?.engagedSeconds ?? null, total: views };
   if (metric === "next_page") return { kind: "rate" as const, count: item?.events.internal_link ?? 0, total: views };
+  if (metric === "overlay_cta_click") return { kind: "rate" as const, count: item?.events.overlay_cta_click ?? 0, total: views };
   if (metric.startsWith("section:")) {
     const section = metric.slice(8);
     return { kind: "share" as const, count: sections.find(({ key }) => key === section)?.count ?? 0, total: views };
@@ -287,10 +288,12 @@ function sectionsFor(rows: Row[], template: string): Breakdown {
   return sum(rows, ([path, section]) => (path && pageTemplate(path) === template && section && section !== "(not set)" ? section : null));
 }
 
-const fmtShare = (count: number, total: number) => total ? `${Math.round((count / total) * 1000) / 10}% (${count}/${total})` : "—";
 const pct1 = (value: number) => Math.round(value * 1000) / 10;
 
 type Reading = ReturnType<typeof metricOf>;
+type EventReading = Exclude<Reading, { kind: "mean" }>;
+const perHundred = (m: EventReading) => `${pct1(m.count / m.total)}${m.kind === "rate" ? " per 100 views" : "%"}`;
+const formatEvents = (m: EventReading) => m.total ? `${perHundred(m)} (${m.count}/${m.total})` : "—";
 
 /**
  * A reading as text with its 95% range: Wilson for a share of views, the
@@ -311,7 +314,7 @@ function cellOf(m: Reading, withRange: boolean): DailyCell {
       : [Math.max(0, m.count - 1.96 * Math.sqrt(m.count)) / m.total, (m.count + 1.96 * Math.sqrt(Math.max(m.count, 1))) / m.total];
     range = ` (${Math.round(low * 100)}–${Math.round(high * 100)})`;
   }
-  return { count: m.count, total: m.total, thin, text: `${pct1(m.count / m.total)}%${range} · ${m.count}/${m.total}${thin ? " · too few" : ""}` };
+  return { count: m.count, total: m.total, thin, text: `${perHundred(m)}${range} · ${m.count}/${m.total}${thin ? " · too few" : ""}` };
 }
 
 function verdictOf(before: Reading, after: Reading, hasBefore: boolean): Verdict | "no-before" {
@@ -416,7 +419,7 @@ export async function checkChange(request: AnalyticsRequest, change: Change, las
         const verdict: Verdict | "no-before" = !hasBefore ? "no-before" : b.total < MIN_SAMPLE || a.total < MIN_SAMPLE ? "thin" : "flat";
         return { metric, before: hasBefore ? show(b) : "—", after: show(a), verdict, tested: false };
       }
-      return { metric, before: hasBefore ? fmtShare(b.count, b.total) : "—", after: fmtShare(a.count, a.total), verdict: verdictOf(b, a, hasBefore), tested: true };
+      return { metric, before: hasBefore ? formatEvents(b) : "—", after: formatEvents(a), verdict: verdictOf(b, a, hasBefore), tested: true };
     }),
     days: daily && dailyDays(daily, scoped, baseline, hasBefore),
   };

@@ -23,8 +23,7 @@ export interface OverlayDownloadButtonsProps {
 
 /**
  * One wide button per platform with an installer, each with its logo and
- * what it runs on. The links go through the download route, which checks the
- * sign-in and redirects to the file.
+ * what it runs on. The public download route redirects to the configured file.
  */
 export function OverlayDownloadButtons({ platforms, preferred, labels }: OverlayDownloadButtonsProps) {
   const first = preferred && platforms.includes(preferred) ? preferred : platforms[0];

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """The rendered-HTML lint catches over-precise or over-certain statistics text and nothing else."""
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -26,6 +27,14 @@ class RenderedLintTests(unittest.TestCase):
 
     def test_allowed_forms(self):
         self.assertEqual(run("<p>win 57.0% · pick 12.4% · lift +3</p>"), [])
+
+    def test_download_promo_after_patch_label_never_reads_as_a_game_count(self):
+        # On an augment with no stats the patch label can sit directly before the download link.
+        for path in (Path(__file__).resolve().parents[1] / "messages").glob("*.json"):
+            with self.subTest(locale=path.stem):
+                promo = json.loads(path.read_text(encoding="utf-8"))["overlay"]["promo"]
+                self.assertEqual(run(f"<span>26.24</span><a>{promo}</a>"), [])
+        self.assertEqual(run("<p>1,234게임</p>"), ["count of games"])
 
     def test_quoted_game_text_scripts_and_styles_are_skipped(self):
         html = '<div data-game-text><p>deals 85.25% AP, a significant amount</p><br><b>x</b></div><p>ok</p><script>9.99%</script>'

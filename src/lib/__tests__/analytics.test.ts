@@ -76,6 +76,23 @@ describe("analytics gate (Microsoft Clarity)", () => {
     expect(sender).toHaveBeenCalledWith("augment_open");
   });
 
+  test("installer clicks only report the declared Windows or Mac button and respect opt-out", () => {
+    const sender = vi.fn();
+    setAnalyticsSenderForTests(sender);
+    for (const installer of ["windows", "mac"]) {
+      expect(track("overlay_cta_click", { installer, href: "ignored", account: "ignored" })).toBe(true);
+      expect(sender).toHaveBeenLastCalledWith("overlay_cta_click", { installer });
+    }
+    track("overlay_cta_click", { installer: "windows?email=ignored" });
+    expect(sender).toHaveBeenLastCalledWith("overlay_cta_click");
+    getItem.mockReturnValue("denied");
+    expect(track("overlay_cta_click", { installer: "windows" })).toBe(false);
+    expect(sender).toHaveBeenCalledTimes(3);
+    const runtime = readFileSync("src/components/analytics/AnalyticsRuntime.tsx", "utf8");
+    expect(runtime).toContain('track("overlay_cta_click", { installer: anchor.dataset.platform })');
+    expect(runtime).toContain('anchor.getAttribute("href")?.startsWith("#")');
+  });
+
   test("keeps only the first path segment of an augment page's internal link", () => {
     const sender = vi.fn();
     setAnalyticsSenderForTests(sender);

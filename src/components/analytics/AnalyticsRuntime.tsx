@@ -178,6 +178,8 @@ export function AnalyticsRuntime({ vercelInsights = false }: { vercelInsights?: 
       }
       const anchor = target.closest("a");
       if (!(anchor instanceof HTMLAnchorElement)) return;
+      // In-page jumps such as the installer and setup anchors aren't onward clicks.
+      if (anchor.getAttribute("href")?.startsWith("#")) return;
 
       const path = isSameOriginPath(anchor.href);
       if (!path) return;
@@ -193,8 +195,8 @@ export function AnalyticsRuntime({ vercelInsights = false }: { vercelInsights?: 
         }
       }
       // /companion now redirects to /pick; the overlay CTA is the overlay download
-      if (path.startsWith("/api/downloads/overlay")) {
-        track("overlay_cta_click");
+      if (path === "/api/downloads/overlay") {
+        track("overlay_cta_click", { installer: anchor.dataset.platform });
       } else if (path === "/api/auth/signin") {
         track("signup_start");
       }
