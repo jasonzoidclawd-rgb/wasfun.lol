@@ -152,7 +152,7 @@ describe("verified augment interactions", () => {
       en: "basic ability haste", "zh-TW": "基礎技能加速", "zh-CN": "基础技能急速", ja: "通常スキルヘイスト",
       ko: "기본 스킬 가속", de: "Fähigkeitstempo für Grundfähigkeiten", es: "aceleración de habilidades básicas",
       fr: "accélération des compétences de base", pl: "przyspieszenia podstawowych umiejętności",
-      "pt-BR": "Aceleração de Habilidade básica", ru: "ускорение обычных умений", tr: "temel yetenek hızı",
+      "pt-BR": "Aceleração de Habilidade básica", ru: "ускорения обычных умений", tr: "temel yetenek hızı",
       vi: "Điểm Hồi Kỹ Năng cơ bản",
     };
     const guides = JSON.parse(read("src/lib/augments/augment-guides.json")) as {
