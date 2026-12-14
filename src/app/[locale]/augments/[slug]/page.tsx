@@ -180,9 +180,13 @@ export async function generateMetadata({
   const route = `/augments/${augment.slug}`;
   const tc = await getTranslations({ locale, namespace: "common" });
   const aliases = aliasesForPage("augments", augment.slug, locale);
-  const title = t("metaDetailTitle", { name: aliases.title ? tc("nameWithAlias", { name, alias: aliases.title }) : name, rarity });
+  const titleName = aliases.title ? tc("nameWithAlias", { name, alias: aliases.title }) : name;
   const keywords = keywordLabels(await getTranslations({ locale, namespace: "gameText" }));
   const guide = augment.availability?.status === "confirmed_live" ? augmentGuide(slug, { wiki: rawWiki, riot: riotAugmentRecord(augment.augmentId) }, locale) : null;
+  // One English URL only. Keep the standard title if the upgrade data or guide disappears.
+  const title = locale === "en" && slug === "weapon-of-destiny" && guide?.length && readWodConstants()?.goldValue
+    ? t("metaItemUpgradesTitle", { name: titleName })
+    : t("metaDetailTitle", { name: titleName, rarity });
   const lead = guide?.[0] ?? augmentEffectLead(augment, locale, keywords);
   const description = withAliases(
     sentences(

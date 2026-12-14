@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """search_segments over a fake Search Console that answers by dimension."""
 
+import json
 import unittest
-from datetime import date
+from datetime import date, timedelta
 
 import search_segments as ss
 
@@ -74,7 +75,10 @@ class SearchSegments(unittest.TestCase):
         def query(body):
             after = body["startDate"] >= "2026-12-04"
             if body["dimensions"] == ["date", "page"]:
-                return [{"date": body["startDate"], "page": "https://wasfun.lol/augments/bees", "clicks": 1, "impressions": 10, "position": 8.0}]
+                return [
+                    {"date": body["startDate"], "page": "https://wasfun.lol/augments/bees", "clicks": 5, "impressions": 200, "position": 8.0},
+                    {"date": body["startDate"], "page": "https://wasfun.lol/ko/augments/bees", "clicks": 8, "impressions": 200, "position": 5.0},
+                ]
             return [
                 {"page": "https://wasfun.lol/augments/bees", "query": "bees", "clicks": 1 if after else 4, "impressions": 100, "position": 6.0},
                 {"page": "https://wasfun.lol/ko/augments/bees", "query": "벌", "clicks": 3, "impressions": 100, "position": 6.0},
@@ -83,9 +87,76 @@ class SearchSegments(unittest.TestCase):
         self.assertEqual(split["windows"]["after"], ["2026-12-04", "2026-12-09"])
         self.assertEqual(split["windows"]["before"], ["2026-11-20", "2026-12-03"])
         text = ss.render_split(split)
+        # Google's page totals include clicks for which it omits the search term.
+        self.assertEqual(text.count("- en: 5 / 200 / 2.50% / 8.0"), 2)
+        self.assertEqual(text.count("- ko: 8 / 200 / 4.00% / 5.0"), 2)
         self.assertIn("- en (1 pairs): 4 / 100 / 4.00% / 6.0 | 1 / 100 / 1.00% / 6.0", text)
         self.assertIn("- ko (1 pairs): 3 / 100 / 3.00% / 6.0 | 3 / 100 / 3.00% / 6.0", text)
         self.assertIn("## Pages that lost or gained the most impressions", text)
+
+
+class TitleComparison(unittest.TestCase):
+    def setUp(self):
+        self.calls = []
+
+    def query(self, body):
+        self.calls.append(body)
+        start = date.fromisoformat(body["startDate"])
+        after = start > date(2026, 12, 10)
+        if body["dimensions"] == ["date"]:
+            return [{"date": (start + timedelta(days=i)).isoformat(), "clicks": int(i == 0),
+                     "impressions": 10, "position": 7 if after else 8} for i in range(7)]
+        return [{"query": "private query", "country": country, "device": device, "position": rank,
+                 "clicks": 1, "impressions": shown} for country, device, rank, shown in [
+                     ("usa", "MOBILE", 7 if after else 8, 20),
+                     ("usa", "DESKTOP", 12 if after else 4, 18),
+                     ("can" if after else "fra", "MOBILE", 7, 8),
+                     ("deu", "MOBILE" if after else "DESKTOP", 7, 6)]]
+
+    def collect(self, fn=None):
+        return ss.collect_title_test(fn or self.query, date(2026, 12, 10), date(2026, 12, 14), 7)
+
+    def test_equal_final_windows_exact_canonicals_and_matched_slices(self):
+        result = self.collect()
+        self.assertTrue(result["complete"])
+        self.assertEqual(len(self.calls), 12)
+        self.assertEqual({(b["startDate"], b["endDate"]) for b in self.calls},
+                         {("2026-12-03", "2026-12-09"), ("2026-12-15", "2026-12-21")})
+        pages = ["weapon-of-destiny", "tickle-monster", "jeweled-gauntlet"]
+        for body in self.calls:
+            self.assertEqual(body["dataState"], "final")
+            self.assertIn(body["dimensions"], (["date"], ["query", "country", "device"]))
+            rule, = body["dimensionFilterGroups"][0]["filters"]
+            self.assertEqual(rule["dimension"], "page")
+            self.assertEqual(rule["operator"], "equals")
+            self.assertIn(rule["expression"], ["https://wasfun.lol/augments/" + p for p in pages])
+        self.assertEqual([row["path"] for row in result["pages"]], ["/augments/" + p for p in pages])
+        for page in result["pages"]:
+            self.assertEqual(page["before"]["impressions"], 70)
+            self.assertEqual(page["after"]["clicks"], 1)
+            self.assertEqual(page["matched"]["before"]["impressions"], 20)
+            self.assertEqual(page["matched"]["pairs"], 1)
+        self.assertNotIn("private query", json.dumps(result))
+        text = ss.render_title_test(result)
+        self.assertIn("1.43%", text)
+        self.assertIn("Control", text)
+        self.assertNotIn("private query", text)
+
+    def test_missing_date_and_suppressed_query_data_are_gaps(self):
+        def incomplete(body):
+            return self.query(body)[:-1] if body["dimensions"] == ["date"] else []
+        report = self.collect(incomplete)
+        self.assertFalse(report["complete"])
+        self.assertIsNone(report["pages"][0]["before"])
+        self.assertIsNone(report["pages"][0]["matched"])
+        self.assertIn("Incomplete", ss.render_title_test(report))
+        self.assertNotIn("0.00%", ss.render_title_test(report))
+
+    def test_noncomparable_or_reversed_windows_do_not_query(self):
+        for observed, days in [(date(2026, 12, 9), 14), (date(2026, 12, 15), 0), (date(2026, 12, 15), 6)]:
+            with self.assertRaises(ValueError):
+                ss.collect_title_test(self.query, date(2026, 12, 10), observed, days)
+        self.assertFalse(self.calls)
 
 
 if __name__ == "__main__":
