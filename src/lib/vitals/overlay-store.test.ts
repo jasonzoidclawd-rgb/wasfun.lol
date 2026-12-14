@@ -22,6 +22,24 @@ test("a fresh copy is read; stale, future, malformed or wrong-shape files count 
   expect(parseOverlayStore(file("2026-12-08T16:41:00Z", { activity: { ...activity, games7d: 1.5 } }), now)).toBeNull();
 });
 
+test("first-week Windows counts accept only complete, nested totals and discard identifiers", async () => {
+  const cn = { registered: 6, shared: 4, graded: 3, repeat: 1 };
+  const other = { registered: 0, shared: 0, graded: 0, repeat: 0 };
+  const unknown = { ...other, registered: 7 };
+  const raw = JSON.parse(file(now.toISOString()));
+  const read = (windowsFirstWeek: unknown) => parseOverlayStore(JSON.stringify({
+    ...raw, overlay: { ...raw.overlay, windowsFirstWeek },
+  }), now);
+  const copy = read({ cn: { ...cn, deviceId: "private" }, other, unknown, extra: "private" });
+  const data = await loadOverlayData(now, async () => copy);
+  expect(data.windowsFirstWeek).toEqual({ cn, other, unknown });
+  for (const bad of [undefined, null, { cn, other }, { cn, other, unknown: null },
+    ...[{ registered: null }, { shared: 7 }, { shared: 1 }, { graded: 1.2 }, { repeat: -1 }, { repeat: 4 },
+      { shared: "4" }, { registered: 2 ** 53 }].map((patch) => ({ cn: { ...cn, ...patch }, other, unknown }))]) {
+    expect(read(bad)?.overlay).toMatchObject({ games: 1234, windowsFirstWeek: null });
+  }
+});
+
 test("a missing file reads as no copy, never as zeros", async () => {
   expect(await readOverlayStore(now, async () => { throw Object.assign(new Error("ENOENT"), { code: "ENOENT" }); })).toBeNull();
 });

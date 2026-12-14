@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import type { Count, OverlayData } from "./overlay-data";
+import type { Count, OverlayData, WindowsFirstWeek, WindowsWeekCounts } from "./overlay-data";
 
 /**
  * /admin/vitals' match-store counts, computed hourly on the BigQuery copy by scripts/bigquery_mirror.py
@@ -23,6 +23,23 @@ export type OverlayStore = {
 
 const isCount = (value: unknown): value is Count => value === null || (typeof value === "number" && Number.isInteger(value) && value >= 0);
 
+function weekCounts(value: unknown): WindowsWeekCounts | null {
+  if (!value || typeof value !== "object") return null;
+  const { registered, shared, graded, repeat } = value as Record<string, unknown>;
+  const valid = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
+  if (!valid(registered) || !valid(shared) || !valid(graded) || !valid(repeat)) return null;
+  if (registered < shared || shared < graded || graded < repeat) return null;
+  return { registered, shared, graded, repeat };
+}
+
+/** A missing or partial breakdown leaves the rest of the hourly copy usable. */
+function windowsFirstWeek(value: unknown): WindowsFirstWeek | null {
+  if (!value || typeof value !== "object") return null;
+  const rows = value as Record<string, unknown>;
+  const cn = weekCounts(rows.cn), other = weekCounts(rows.other), unknown = weekCounts(rows.unknown);
+  return cn && other && unknown ? { cn, other, unknown } : null;
+}
+
 /** The parsed file, or null when it is absent, unreadable, the wrong shape, or older than STORE_MAX_AGE_MS. */
 export function parseOverlayStore(text: string, now: Date): OverlayStore | null {
   let raw: unknown;
@@ -40,7 +57,7 @@ export function parseOverlayStore(text: string, now: Date): OverlayStore | null 
   return {
     at: r.at as string,
     copiedAt: typeof r.copiedAt === "string" ? r.copiedAt : (r.at as string),
-    overlay: overlay as OverlayStore["overlay"],
+    overlay: { ...overlay as OverlayStore["overlay"], windowsFirstWeek: windowsFirstWeek(overlay.windowsFirstWeek) },
     activity: Object.fromEntries(activityKeys.map((key) => [key, activity[key]])) as StoreActivity,
   };
 }

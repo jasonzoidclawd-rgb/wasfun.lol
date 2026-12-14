@@ -133,6 +133,31 @@ separate signals. Test detection, OCR, sharing and preservation of the
 shop list on a real WeGame installation with the intended build. The
 source change alone cannot establish support in the published installer.
 
+**Windows release check, December 14, 2026 (UTC).** The public Windows
+link redirected to the stable x64 installer. GitHub listed
+[0.3.20](https://github.com/jasonzoidclawd-rgb/wasfun.lol-releases/releases/tag/overlay-v0.3.20),
+[published December 10](https://github.com/jasonzoidclawd-rgb/wasfun.lol/actions/runs/48530591798).
+The [December 13 build of #693](https://github.com/jasonzoidclawd-rgb/wasfun.lol/actions/runs/49171525648)
+passed for Windows and macOS. That workflow publishes no installer.
+Both Windows asset names on the December 10 release reported 7,659,051
+bytes and SHA-256 `85dd2528084f164502bfabc61e0b72e05eba212de0adcc06659f2deb0808c80f`.
+These are release metadata. No Windows installation was tested here.
+
+1. Recheck the public redirect, release tag and build commit before a
+   test. Compare the file with the digest for that exact release. If
+   Windows warns about the installer, stop and confirm its source.
+2. The [December 10 source](https://github.com/jasonzoidclawd-rgb/wasfun.lol/blob/bcfebeb0c/overlay/src-tauri/src/settings.rs#L90)
+   enables shop imports by default and predates the China-client check.
+   For WeGame, keep League closed and turn off **Add builds to the
+   in-game shop** in the tray first. Do not promise automatic protection
+   based on a newer source checkout.
+3. With a build containing #693 on a real Windows PC, record the version,
+   detection result, whether the shop list stayed unchanged and whether
+   grades appeared on the first augment offer in a borderless, foreground
+   game. Record sharing separately and only with consent. Keep account
+   identifiers and raw logs out of the result. A [first-week count](../operations/site-behavior-loop.md#windows-downloads-and-first-use)
+   alone cannot certify the client.
+
 ### Shop item sets
 
 The owner authorized one client write on 2026-10-24. On supported clients

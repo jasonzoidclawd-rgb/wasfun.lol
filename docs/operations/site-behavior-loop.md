@@ -29,10 +29,10 @@ link handler, so it cannot also count as an `internal_link` there.
 | `click` (GA4's own) | outbound link | `link_domain` |
 | `scroll_25`, `scroll_50`, `scroll_75` | the reader scrolled that far, once per page view; only scrolling after the reader's own input on that page counts (wheel, touch, key, pointer), so a short page, the router's scroll to the top or a restored position never fires | — |
 | `section_view` | a `data-track-section` block was on screen (30% of it, or half the screen) for 1 s, once per block per page view | `section` |
-| `internal_link` | click on a link to another page of the site (not `/api`, not language links) | `from`, `to` = page templates (`src/lib/page-templates.json`); `section` = the block the link sat in, `search` in the search dialog, else `none` |
+| `internal_link` | Click on a site link. Excludes API paths, language links and jumps beginning with `#`. | `from` and `to` name the page templates in `src/lib/page-templates.json`. `section` identifies the block, `search` for the search dialog or `none`. |
 | `locale_switch` | language change | `from`, `to` = locales; `section` = `nav` or `footer` |
 | `entity_search` | typing in the search dialog (250 ms debounce) | `result_count` |
-| `overlay_cta_click` | Click on an installer link. Installation and activation are unobserved by this event. | — |
+| `overlay_cta_click` | Click on an installer link. Multiple clicks can come from one page view. | `installer` is `windows` or `mac` on the two download buttons. Other values are omitted. |
 | `signup_start`, `signup_complete` | Sign-in start and successful authentication, including returning users. These are not new-account counts. | — |
 | `community_click` | Click on a marked community link | `channel`, `from` |
 | `ad_slot_filled`, `ad_slot_unfilled` | A slot reports a fill decision via `data-ad-status` | `slot` |
@@ -137,6 +137,44 @@ Use this page as a reason to check the [Windows download and first launch](../ha
 For traffic share, obtain page and site totals for the same dates first.
 For activation, measure first use separately. The path identifies a
 language, and a search click cannot establish a download or installation.
+
+### Windows downloads and first use
+
+The [December 14 investigation](https://github.com/jasonzoidclawd-rgb/wasfun.lol/commit/6f22fe5)
+reported zero CN records among 77 devices with a known country. This
+was a historical count for all platforms. The public Windows build at
+that time [predated WeGame discovery](../handoffs/overlay-current-state.md#client-discovery).
+Check these signals separately.
+
+1. **Web interest.** On `/overlay`, `section_view` with
+   `section=overlay-download` measures exposure to available installers.
+   Count `overlay_cta_click` per 100 page views. For the Windows and Mac
+   breakdown, register `installer` as a [GA4 event-scoped dimension](https://support.google.com/analytics/answer/14239696?hl=en).
+   Older clicks lack that field. The selection identifies the button,
+   regardless of the browser's operating system. Retries and updates can
+   also increase release asset counts.
+2. **First week on Windows.** The owner dashboard uses the existing
+   hourly copy. For Windows device records created in the last 28 days,
+   count those with a processed upload containing an accepted
+   `owned-history` match within seven days of registration. Count the
+   subset with at least one recorded card grade and the subset with
+   grades uploaded on two or more distinct Taipei dates. Receipt time
+   (`telemetry_batches.created_at`) keeps older games in one initial upload
+   on one date. New registrations have partial follow-up. An old or
+   incomplete copy leaves this breakdown unavailable.
+3. **Limits.** The country is the last known location of an upload
+   attempt. Keep CN, other known countries and unknown separate.
+   Devices can change groups. A new registration may lack a country
+   until it attempts to share. Sharing is optional, duplicate matches
+   can disappear during ingestion and one person can register more than
+   once. Do not divide these counts by web clicks or use them to infer
+   WeGame support, unique installs or paid conversion.
+
+On deployment, move `overlaySetupTest` in `src/lib/vitals/site-changes.json`
+into `changes` with the actual `shipped` and `live` dates. Use the
+existing click event for the before period. Neither the new block name
+nor the installer breakdown has a baseline. A drop in onward clicks can
+also reflect the exclusion of in-page jumps.
 
 ## Search eligibility and ad review
 

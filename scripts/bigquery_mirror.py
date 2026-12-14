@@ -15,7 +15,8 @@ With SUPABASE_DB_URL (the session pooler URI the backup also uses) every read is
 psql, streamed: a sequential scan reads a table once, where index-order paging over PostgREST touched heap pages
 at random and timed out while the Disk IO budget was throttled (first run, 2026-12-08 20:23Z: 7 s per 1,000 rows).
 
-Only columns the counts need leave Supabase: no user ids, device tokens, labels, R2 keys or device locations.
+The copy includes device ids and the last known upload country. It excludes user ids, device tokens, labels,
+R2 keys, cities and coordinates. The dashboard receives aggregate counts only.
 
 Env: BQ_MIRROR_PROJECT_ID, BQ_MIRROR_SA_JSON (service account key JSON), and SUPABASE_DB_URL (+ psql, or PSQL=path)
 or else SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY.
@@ -370,6 +371,10 @@ def taipei_days(now: datetime, count: int = 14) -> list[dict]:
     return out
 
 
+WINDOWS_MARKETS = ("cn", "other", "unknown")
+WINDOWS_STAGES = {"registered": "TRUE", "shared": "own_games > 0", "graded": "grade_days > 0", "repeat": "grade_days >= 2"}
+
+
 def summary_sql(project: str, now: datetime) -> str:
     """One query, one row: every count the page shows. Counts only; no game, device or player leaves BigQuery."""
     d = f"`{project}.{DATASET}`"
@@ -379,6 +384,10 @@ def summary_sql(project: str, now: datetime) -> str:
                      f"AND collected_at < {ts(w['end'])}) AS day_{i}" for i, w in enumerate(taipei_days(now)))
     fields = ", ".join(f"COUNTIF({test}) AS field_{col}" for col, _, test in PARTICIPANT_FIELDS)
     statuses = ", ".join(f"COUNTIF(status = '{s}') AS batches_{s}" for s in BATCH_STATUSES)
+    # Keep devices with no uploads. Country is the last known upload location and can be missing.
+    # Distinct receipt dates keep many games from one history upload from counting as a return.
+    first_week = ", ".join(f"COUNTIF(market = '{market}' AND {test}) AS win_{market}_{stage}"
+                           for market in WINDOWS_MARKETS for stage, test in WINDOWS_STAGES.items())
     return f"""
 WITH m AS (SELECT COUNT(*) AS games, COUNTIF(source = 'owned-history') AS owned_history,
                   COUNTIF(source = 'snowball') AS snowball, COUNTIF(contributor_slot IS NOT NULL) AS screen_games
@@ -392,16 +401,33 @@ b AS (SELECT {statuses}, COUNT(DISTINCT device_id) AS uploaders_all,
       FROM {d}.telemetry_batches),
 g AS (SELECT COUNTIF(ingested_at >= {day_ago} AND ingested_at < {at}) AS games_24h,
              COUNTIF(ingested_at >= {week_ago} AND ingested_at < {at}) AS games_7d FROM {d}.ingested_games),
+with_grades AS (SELECT DISTINCT rc.game_hash FROM {d}.telemetry_round_choices rc
+                WHERE NOT rc.shown_tiers_is_null
+                  AND EXISTS (SELECT 1 FROM UNNEST(rc.shown_tiers) t WHERE t IS NOT NULL AND t != '')),
 graded AS (SELECT b.device_id, COUNT(DISTINCT rc.game_hash) AS n
-           FROM {d}.telemetry_round_choices rc JOIN {d}.telemetry_matches tm USING (game_hash)
+           FROM with_grades rc JOIN {d}.telemetry_matches tm USING (game_hash)
            JOIN {d}.telemetry_batches b ON b.id = tm.batch_id
-           WHERE tm.ingested_at >= {week_ago} AND tm.ingested_at < {at} AND NOT rc.shown_tiers_is_null
-             AND EXISTS (SELECT 1 FROM UNNEST(rc.shown_tiers) t WHERE t IS NOT NULL AND t != '')
+           WHERE tm.ingested_at >= {week_ago} AND tm.ingested_at < {at}
            GROUP BY b.device_id),
 gr AS (SELECT IFNULL(SUM(n), 0) AS graded_games, COUNT(*) AS graded_devices, COUNTIF(n > 1) AS repeat_devices
-       FROM graded)
-SELECT m.*, p.*, r.*, b.*, g.*, gr.*, {days}
-FROM m, p, r, b, g, gr"""
+       FROM graded),
+win_devices AS (
+    SELECT d.id, CASE WHEN d.country = 'CN' THEN 'cn'
+                      WHEN d.country IS NULL OR d.country IN ('', 'XX', 'T1') THEN 'unknown'
+                      ELSE 'other' END AS market,
+           COUNT(tm.game_hash) AS own_games,
+           COUNT(DISTINCT IF(wg.game_hash IS NOT NULL, DATE(b.created_at, 'Asia/Taipei'), NULL)) AS grade_days
+    FROM {d}.devices d
+    LEFT JOIN {d}.telemetry_batches b ON b.device_id = d.id AND b.status = 'processed'
+        AND b.created_at >= d.linked_at AND b.created_at < TIMESTAMP_ADD(d.linked_at, INTERVAL 7 DAY)
+        AND b.created_at < {at}
+    LEFT JOIN {d}.telemetry_matches tm ON tm.batch_id = b.id AND tm.source = 'owned-history'
+    LEFT JOIN with_grades wg ON wg.game_hash = tm.game_hash
+    WHERE d.platform = 'windows' AND d.linked_at >= {ts(now - timedelta(days=28))} AND d.linked_at < {at}
+    GROUP BY d.id, market),
+win AS (SELECT {first_week} FROM win_devices)
+SELECT m.*, p.*, r.*, b.*, g.*, gr.*, win.*, {days}
+FROM m, p, r, b, g, gr, win"""
 
 
 def patch_sql(project: str) -> str:
@@ -439,6 +465,10 @@ def build_summary(row: dict, patches: list[dict], versions: list[dict], now: dat
             "rounds": {"total": n("rounds"), "selected": n("rounds_selected"), "graded": n("rounds_graded")},
             "batches": {s: n(f"batches_{s}") for s in BATCH_STATUSES},
             "uploaders": n("uploaders_all"),
+            "windowsFirstWeek": {
+                market: {stage: n(f"win_{market}_{stage}") for stage in WINDOWS_STAGES}
+                for market in WINDOWS_MARKETS
+            },
             "versions": sorted(({"version": v["version"], "devices": int(v["devices"])} for v in versions),
                                key=lambda v: (-v["devices"], patch_key(v["version"]))),
         },

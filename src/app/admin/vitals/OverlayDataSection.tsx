@@ -21,6 +21,7 @@ export const OVERLAY_DATA_GAPS = [
 
 export function OverlayDataSection({ data }: { data: OverlayData }) {
   const connected = data.status === "ok";
+  const week = connected && data.source === "bigquery" ? data.windowsFirstWeek : null;
   return <details className={styles.releaseDetails}>
     <summary>What the overlay has collected (match store)</summary>
     <p className={styles.note}>
@@ -40,6 +41,22 @@ export function OverlayDataSection({ data }: { data: OverlayData }) {
       <div><dt>Player rows</dt><dd>{show(data.participants)}</dd></div>
       <div><dt>Devices that uploaded, all time</dt><dd>{show(data.uploaders)}</dd></div>
     </dl>
+
+    <h3 className={styles.subhead} id="windows-first-week">First week on Windows</h3>
+    {week ? <>
+      <p className={styles.note}>Windows device records created in the past 28 days. We count processed uploads of the device&apos;s own match history
+        in its first seven days. Recent registrations have less than seven days of observation. A grade means at least one recorded card tier.
+        Repeat counts devices with grades uploaded on two or more Taipei dates.</p>
+      <div className={`${styles.tableWrap} ${styles.textTable}`}><table aria-labelledby="windows-first-week">
+        <thead><tr><th scope="col">Last known upload country</th><th scope="col">Registered</th><th scope="col">Shared a game</th>
+          <th scope="col">With grades</th><th scope="col">Repeat</th></tr></thead>
+        <tbody>{([["China (CN)", week.cn], ["Other known", week.other], ["Unknown", week.unknown]] as const).map(([label, row]) =>
+          <tr key={label}><th scope="row">{label}</th><td>{show(row.registered)}</td><td>{show(row.shared)}</td>
+            <td>{show(row.graded)}</td><td>{show(row.repeat)}</td></tr>)}</tbody>
+      </table></div>
+      <p className={styles.note}>Country can change and is often unknown until an upload attempt. Device records can include repeat registrations.
+        These counts cannot identify WeGame, unique installs or conversion from web clicks.</p>
+    </> : <p className={styles.note}>First-week counts unavailable. This breakdown needs a fresh hourly copy with all three groups.</p>}
 
     <div className={styles.pair}>
       <section className={styles.panel} aria-labelledby="overlay-patches">
