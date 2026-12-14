@@ -148,19 +148,20 @@ describe("verified augment interactions", () => {
   // Since the 2026-12-12 wiki edit basic ability haste neither shortens the cooldown nor is lost:
   // it counts toward the damage bonus, so key points 1 and 2 say so in every language.
   test("One Hit Wonder key points cover basic ability haste and stay shown on live data", () => {
-    const basicHaste: Record<string, string> = {
-      en: "basic ability haste", "zh-TW": "基礎技能加速", "zh-CN": "基础技能急速", ja: "通常スキルヘイスト",
-      ko: "기본 스킬 가속", de: "Fähigkeitstempo für Grundfähigkeiten", es: "aceleración de habilidades básicas",
-      fr: "accélération des compétences de base", pl: "przyspieszenia podstawowych umiejętności",
-      "pt-BR": "Aceleração de Habilidade básica", ru: "ускорение обычных умений", tr: "temel yetenek hızı",
-      vi: "Điểm Hồi Kỹ Năng cơ bản",
+    // Some languages inflect the term differently in points 1 and 2 (Russian: nominative vs genitive).
+    const basicHaste: Record<string, [string, string]> = {
+      en: ["basic ability haste", "basic ability haste"], "zh-TW": ["基礎技能加速", "基礎技能加速"], "zh-CN": ["基础技能急速", "基础技能急速"], ja: ["通常スキルヘイスト", "通常スキルヘイスト"],
+      ko: ["기본 스킬 가속", "기본 스킬 가속"], de: ["Fähigkeitstempo für Grundfähigkeiten", "Fähigkeitstempo für Grundfähigkeiten"], es: ["aceleración de habilidades básicas", "aceleración de habilidades básicas"],
+      fr: ["accélération des compétences de base", "accélération des compétences de base"], pl: ["przyspieszenia podstawowych umiejętności", "przyspieszenia podstawowych umiejętności"],
+      "pt-BR": ["Aceleração de Habilidade básica", "Aceleração de Habilidade básica"], ru: ["ускорение обычных умений", "ускорения обычных умений"], tr: ["temel yetenek hızı", "temel yetenek hızı"],
+      vi: ["Điểm Hồi Kỹ Năng cơ bản", "Điểm Hồi Kỹ Năng cơ bản"],
     };
     const guides = JSON.parse(read("src/lib/augments/augment-guides.json")) as {
       augments: Record<string, { points: Record<string, string[]> }>;
     };
     const points = guides.augments["one-hit-wonder"].points;
     for (const locale of LOCALES) {
-      for (const i of [0, 1]) expect(points[locale][i], `${locale}[${i}]`).toContain(basicHaste[locale]);
+      for (const i of [0, 1]) expect(points[locale][i], `${locale}[${i}]`).toContain(basicHaste[locale][i]);
     }
     const wiki = augments.find((a) => a.slug === "one-hit-wonder")?.wikiDescription ?? null;
     expect(guideStatus("one-hit-wonder", { wiki, riot: null })?.hidden).toEqual([]);
