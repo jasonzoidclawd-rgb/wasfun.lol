@@ -67,26 +67,57 @@ from the `gsc_ctr` ledger. `src/lib/vitals/search-loop.ts` compares up to
 The English title and interactions changes have overlapping windows.
 A `down` result cannot attribute the loss to either feature or to ads.
 
-**First page to investigate.** In the same report's 14-day page sample
-(Nov 28–Dec 11), [Weapon of Destiny](https://wasfun.lol/augments/weapon-of-destiny)
-had 10 clicks from 4,104 impressions (0.24%, average position 8.6).
-[Tickle Monster](https://wasfun.lol/augments/tickle-monster) had 8 from
-1,659 (0.48%, position 6.9). The report includes at most 25 paths and
-three queries per path. These samples cannot explain all lost clicks.
+### Where the loss occurred
 
-1. Compare the same English page, queries, device, country and position
-   range across comparable patch periods. Check search appearance, current
-   index status, canonical URL and language alternates. Avoid interpreting
-   a change in query mix as a title effect.
-2. If impressions hold and clicks lag, test a shorter, [descriptive title](https://developers.google.com/search/docs/appearance/title-link)
-   on one eligible group, keeping the answers and ad layout unchanged.
-   For example, compare the existing long title with “Weapon of Destiny
-   in ARAM Mayhem — effect and item upgrades”. Keep a similar group
-   unchanged. Confirm which title appears in search after recrawling.
-3. Compare finalized page-level clicks and click-through against the
-   unchanged group. Check reading depth, onward clicks and contribution.
-   Mark the result inconclusive if rank, patch timing or low volume prevents
-   a like-for-like comparison. Keep the site-wide metric as context.
+For the same dates, the [December 14 Search segments run](https://github.com/jasonzoidclawd-rgb/wasfun.lol/actions/runs/49244875556)
+queried augment pages with `dataState=all`. Sum the daily page rows
+(`before_daily`, `after_daily`) by language prefix. These are page totals.
+Search Console can omit queries, so adding query rows will miss traffic.
+
+| Augment URLs | Nov 28–Dec 4 clicks / impressions | Dec 5–11 clicks / impressions |
+| --- | ---: | ---: |
+| Korean | 119 / 6,883 | 10 / 1,049 |
+| Traditional Chinese | 32 / 985 | 3 / 267 |
+| English | 19 / 5,682 | 24 / 6,482 |
+| All languages | 224 / 14,907 | 63 / 8,941 |
+
+Start recovery checks with Korean Tickle Monster (39 → 0 clicks) and
+Weapon of Destiny (27 → 1), then Traditional Chinese One Hit Wonder
+(16 → 0). Korean impressions were already falling before the December 9
+index change. [URL Inspection on December 14](https://github.com/jasonzoidclawd-rgb/wasfun.lol/actions/runs/49245072353)
+reported all three indexed with their own canonical. That snapshot cannot
+reconstruct a past ranking. Check demand, query and device mix, rank and
+patch timing before changing a language template or restoring thin pages.
+
+### English item upgrade title test
+
+English [Weapon of Destiny](https://wasfun.lol/augments/weapon-of-destiny)
+held at five clicks in each week. Impressions rose from 1,605 to 2,499,
+CTR fell from 0.31% to 0.20% and average position moved from 7.6 to 9.3.
+This is an opportunity to improve click-through on a single page. Queries
+about how it works and which items it upgrades match the item table.
+The [test and two comparison pages](https://github.com/jasonzoidclawd-rgb/wasfun.lol/actions/runs/49182289999)
+were indexed with matching canonicals before this test.
+
+1. Use “Weapon of Destiny – ARAM Mayhem Item Upgrades” on the English
+   page while the guide and upgrade data are present. Keep Tickle Monster
+   and Jeweled Gauntlet unchanged. The paths in `pageTitleTest` in
+   `src/lib/vitals/site-changes.json` keep this comparison separate from
+   the property-wide dashboard. The entry records no assumed launch date.
+2. Record the deployment and when the [new title actually appears in Google](https://developers.google.com/search/docs/appearance/title-link).
+   Inspection alone cannot confirm which title Google displays. If it
+   never appears, record no exposure. Leave the effect unknown.
+3. Run the existing manual **Search segments** workflow with `title_window`
+   set to the deployment date and first observed date separated by a comma
+   (`YYYY-MM-DD,YYYY-MM-DD`). Use [Pacific dates and finalized data](https://developers.google.com/webmaster-tools/v1/searchanalytics/query).
+   The default compares 14 complete days before deployment with 14 after
+   observation. The intervening dates are excluded. Incomplete coverage
+   leaves a gap. The matched subset holds query, country and device
+   constant and allows at most one position of movement.
+4. Compare each page's clicks, impressions, CTR and rank with its own
+   baseline. Inspect the two controls separately. Check reading depth,
+   onward clicks and contribution before expanding. Small counts, changed
+   rankings or a different patch can leave this test inconclusive.
 
 ### Bing traffic to the China download page
 

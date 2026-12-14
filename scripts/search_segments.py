@@ -19,6 +19,7 @@ import os
 import sys
 import urllib.parse
 from datetime import date, timedelta
+from pathlib import Path
 from typing import Any, Callable, Iterable
 
 from locale_registry import CODES  # type: ignore[import-not-found]
@@ -232,6 +233,73 @@ def render_split(split: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def collect_title_test(query: Query, shipped: date, observed: date, days: int) -> dict[str, Any]:
+    """Exact English URLs, excluding deployment through first observation of the new title (Pacific dates)."""
+    if observed < shipped or days not in (7, 14, 21, 28):
+        raise ValueError("Use the deployment day followed by the same or a later observation day and 7, 14, 21 or 28 days.")
+    ledger = Path(__file__).resolve().parents[1] / "src/lib/vitals/site-changes.json"
+    test = json.loads(ledger.read_text(encoding="utf-8"))["pageTitleTest"]
+    spans = {"before": (shipped - timedelta(days=days), shipped - timedelta(days=1)),
+             "after": (observed + timedelta(days=1), observed + timedelta(days=days))}
+    pages = []
+    for path in [test["target"], *test["controls"]]:
+        page: dict[str, Any] = {"path": path, "matched": None}
+        segments = {}
+        for name, (start, end) in spans.items():
+            rule = {"dimension": "page", "operator": "equals", "expression": "https://wasfun.lol" + path}
+            body = {"startDate": start.isoformat(), "endDate": end.isoformat(), "dataState": "final",
+                    "type": "web", "rowLimit": 25000, "dimensionFilterGroups": [{"filters": [rule]}]}
+            # The page query includes traffic whose search terms Google withholds.
+            daily = query({**body, "dimensions": ["date"]})
+            expected = {(start + timedelta(days=i)).isoformat() for i in range(days)}
+            covered = len(daily) == days and {r["date"] for r in daily} == expected
+            page[name] = total(daily) if covered else None
+            if covered:
+                rows = query({**body, "dimensions": ["query", "country", "device"]})
+                if len(rows) < body["rowLimit"]:
+                    segments[name] = {(r["query"], r["country"], r["device"]): r for r in rows
+                                      if r["impressions"] > 0 and r["position"] > 0}
+        # Compare like search terms on the same device class and market within one rank.
+        # Keep only the combined counts. Never export search terms or identifying rows.
+        if len(segments) == 2:
+            before, after = segments["before"], segments["after"]
+            matched = [k for k in before.keys() & after.keys()
+                       if abs(before[k]["position"] - after[k]["position"]) <= 1]
+            if matched:
+                page["matched"] = {"pairs": len(matched), "before": total(before[k] for k in matched),
+                                   "after": total(after[k] for k in matched)}
+        pages.append(page)
+    return {"id": test["id"], "windows": {k: [a.isoformat(), b.isoformat()] for k, (a, b) in spans.items()},
+            "complete": all(p["before"] and p["after"] for p in pages), "pages": pages}
+
+
+def render_title_test(report: dict[str, Any]) -> str:
+    def display(row: dict[str, Any] | None) -> str:
+        if not row or not row["impressions"]:
+            return "Unavailable"
+        return (f"{row['clicks']} / {row['impressions']} / {row['clicks'] / row['impressions']:.2%}"
+                f" / {row['position']}")
+
+    lines = ["# English item upgrade title", "", "Final Search Console web data in Pacific time."]
+    for name, (start, end) in report["windows"].items():
+        lines.append(f"- {name.capitalize()} covers {start} through {end}")
+    if not report["complete"]:
+        lines.append("\nIncomplete date coverage. Wait for all page dates before comparing.")
+    lines += ["", "Each cell shows clicks / impressions / CTR / average position.",
+              "", "| Page | Before | After |", "| --- | --- | --- |"]
+    for i, page in enumerate(report["pages"]):
+        label = "Test" if i == 0 else "Control"
+        lines.append(f"| {label} `{page['path']}` | {display(page['before'])} | {display(page['after'])} |")
+        matched = page["matched"]
+        if matched:
+            lines.append(f"| Matched ({matched['pairs']}) | {display(matched['before'])} | {display(matched['after'])} |")
+        else:
+            lines.append("| Matched | Unavailable | Unavailable |")
+    lines += ["", "Matched rows use the same reported query, country and device with a position change of at most one.",
+              "Google can omit queries. Small counts, rank shifts and patch changes can obscure the effect."]
+    return "\n".join(lines) + "\n"
+
+
 def change(current: dict[str, Any] | None, previous: dict[str, Any] | None) -> str:
     cur, prev = current or {}, previous or {}
     return (f"{cur.get('clicks', 0)} / {cur.get('impressions', 0)} / {cur.get('position') or '—'}"
@@ -283,6 +351,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", help="write every row read as JSON here")
     parser.add_argument("--since", default=None, help="first day of the daily series (default: 56 days back)")
     parser.add_argument("--split", default=None, help="compare augment pages before/after this day (YYYY-MM-DD) instead")
+    parser.add_argument("--title-window", help="English title test deployment and first observed title dates in PT, YYYY-MM-DD,YYYY-MM-DD")
     parser.add_argument("--inspect", nargs="*", default=None, help="URL Inspection for these URLs (index state, canonical, last crawl)")
     parser.add_argument("--days", type=int, default=14, help="days on each side of --split")
     args = parser.parse_args(argv)
@@ -291,13 +360,18 @@ def main(argv: list[str] | None = None) -> int:
         for row in inspect_urls(os.environ["GSC_SERVICE_ACCOUNT_JSON"], args.inspect):
             print(json.dumps(row, ensure_ascii=False))
         return 0
-    if args.split:
-        split = collect_split(gsc_query(os.environ["GSC_SERVICE_ACCOUNT_JSON"]), date.fromisoformat(args.split), args.days, today)
+    if args.title_window or args.split:
+        query = gsc_query(os.environ["GSC_SERVICE_ACCOUNT_JSON"])
+        if args.title_window:
+            shipped, observed = (date.fromisoformat(day.strip()) for day in args.title_window.split(","))
+            split = collect_title_test(query, shipped, observed, args.days)
+        else:
+            split = collect_split(query, date.fromisoformat(args.split), args.days, today)
         if args.out:
             os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
             with open(args.out, "w", encoding="utf-8") as handle:
                 json.dump(split, handle, ensure_ascii=False, indent=1)
-        print(render_split(split))
+        print(render_title_test(split) if args.title_window else render_split(split))
         return 0
     since = date.fromisoformat(args.since) if args.since else windows(today)["previous"][0]
     gsc = bing = None

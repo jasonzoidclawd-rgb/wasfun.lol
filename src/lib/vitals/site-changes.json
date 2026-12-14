@@ -1,5 +1,12 @@
 {
   "$comment": "Changes whose effect on site behaviour and search CTR /admin/vitals checks (docs/operations/site-behavior-loop.md). One row per change that went live: shipped = the day it reached production, live = the first full day after (Taipei); the shipped day belongs to neither window, template = the page template it changed (src/lib/page-templates.json), metrics = what it should move: scroll_25 | scroll_50 | scroll_75 | scroll (GA4's 90%) | section:<data-track-section> | next_page | engaged_seconds | gsc_ctr (Search Console 14d CTR). Active GA4 rows compare up to 14 days before shipped with up to 14 days from live (newest 4 active GA4 rows query GA4); once a 14-day window completes, its result may be frozen under `outcome` (`{ window, metrics }`) so all past experiments stay in institutional memory with zero GA4 quota. addresses (optional) = the \"What to try next\" suggestions the change answers. Add the row in the PR that makes the change.",
+  "pageTitleTest": {
+    "id": "weapon-of-destiny-item-upgrades",
+    "what": "Shorten the English title to name the item upgrades shown on the page.",
+    "target": "/augments/weapon-of-destiny",
+    "controls": ["/augments/tickle-monster", "/augments/jeweled-gauntlet"],
+    "metrics": ["clicks", "impressions", "ctr", "position"]
+  },
   "changes": [
     {
       "id": "#449 + #453",

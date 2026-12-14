@@ -15,11 +15,15 @@ on:
         required: false
         default: ""
       inspect:
-        description: "Space-separated URLs for Search Console URL Inspection (overrides split)"
+        description: "Space-separated URLs for Search Console URL Inspection (overrides all comparisons)"
+        required: false
+        default: ""
+      title_window:
+        description: "English title test only. Deployment day and first day seen in Google, both Pacific dates YYYY-MM-DD,YYYY-MM-DD (overrides split)"
         required: false
         default: ""
       days:
-        description: "Days on each side of split"
+        description: "Days on each side of split or title test (7, 14, 21 or 28 for titles)"
         required: false
         default: "14"
 
@@ -53,11 +57,14 @@ jobs:
           SPLIT: ${{ inputs.split }}
           DAYS: ${{ inputs.days }}
           INSPECT: ${{ inputs.inspect }}
+          TITLE_WINDOW: ${{ inputs.title_window }}
         run: |
           cd scripts
           if [ -n "$INSPECT" ]; then
             # shellcheck disable=SC2086
             python3 search_segments.py --inspect $INSPECT | tee ../out-summary.md
+          elif [ -n "$TITLE_WINDOW" ]; then
+            python3 search_segments.py --title-window "$TITLE_WINDOW" --days "${DAYS:-14}" --out ../out/search-segments.json | tee ../out-summary.md
           elif [ -n "$SPLIT" ]; then
             python3 search_segments.py --split "$SPLIT" --days "${DAYS:-14}" --out ../out/search-segments.json | tee ../out-summary.md
           else
