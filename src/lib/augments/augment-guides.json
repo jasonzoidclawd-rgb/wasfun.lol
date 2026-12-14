@@ -2949,12 +2949,12 @@
       "basis": [
         {
           "wiki": [
-            "The cooldown of one of your champion's abilities is no longer affected by ability haste"
+            "is no longer affected by ability haste and basic ability haste"
           ]
         },
         {
           "wiki": [
-            "that ability now deals 7.5% increased damage per 10 ability haste"
+            "that ability now deals 7.5% increased damage per 10 ability haste or basic ability haste"
           ]
         },
         {
@@ -2965,68 +2965,68 @@
       ],
       "points": {
         "en": [
-          "Ability haste no longer shortens one of your abilities' cooldown.",
-          "In return, that ability deals 7.5% more damage per 10 ability haste you have.",
+          "Neither ability haste nor basic ability haste shortens one of your abilities' cooldown anymore.",
+          "In return, that ability deals 7.5% more damage per 10 ability haste or basic ability haste you have.",
           "With 100 ability haste, the ability deals 75% more damage."
         ],
         "zh-TW": [
-          "技能加速不再縮短你其中一個技能的冷卻。",
-          "作為交換，你每有 10 技能加速，這個技能的傷害就提高 7.5%。",
+          "技能加速與基礎技能加速都不再縮短你其中一個技能的冷卻。",
+          "作為交換，你每有 10 技能加速或基礎技能加速，這個技能的傷害就提高 7.5%。",
           "有 100 技能加速時，這個技能多造成 75% 傷害。"
         ],
         "zh-CN": [
-          "技能急速不再缩短你其中一个技能的冷却。",
-          "作为交换，你每有 10 技能急速，这个技能的伤害就提高 7.5%。",
+          "技能急速和基础技能急速都不再缩短你其中一个技能的冷却。",
+          "作为交换，你每有 10 技能急速或基础技能急速，这个技能的伤害就提高 7.5%。",
           "有 100 技能急速时，这个技能多造成 75% 伤害。"
         ],
         "ja": [
-          "スキルヘイストでスキルひとつのクールダウンが短くならなくなる。",
-          "その代わり、スキルヘイスト10につき、そのスキルのダメージが7.5%増える。",
+          "スキルヘイストでも通常スキルヘイストでも、スキルひとつのクールダウンが短くならなくなる。",
+          "その代わり、スキルヘイストまたは通常スキルヘイスト10につき、そのスキルのダメージが7.5%増える。",
           "スキルヘイスト100なら、そのスキルのダメージは75%増える。"
         ],
         "ko": [
-          "스킬 가속이 더 이상 스킬 하나의 재사용 대기시간을 줄이지 않습니다.",
-          "대신 스킬 가속 10당 그 스킬의 피해량이 7.5% 늘어납니다.",
+          "스킬 가속과 기본 스킬 가속이 더 이상 스킬 하나의 재사용 대기시간을 줄이지 않습니다.",
+          "대신 스킬 가속 또는 기본 스킬 가속 10당 그 스킬의 피해량이 7.5% 늘어납니다.",
           "스킬 가속이 100이면 그 스킬은 피해량이 75% 늘어납니다."
         ],
         "de": [
-          "Fähigkeitstempo verkürzt die Abklingzeit einer deiner Fähigkeiten nicht mehr.",
-          "Dafür verursacht diese Fähigkeit pro 10 Fähigkeitstempo 7,5 % mehr Schaden.",
+          "Weder Fähigkeitstempo noch Fähigkeitstempo für Grundfähigkeiten verkürzt die Abklingzeit einer deiner Fähigkeiten noch.",
+          "Dafür verursacht diese Fähigkeit pro 10 Fähigkeitstempo oder Fähigkeitstempo für Grundfähigkeiten 7,5 % mehr Schaden.",
           "Mit 100 Fähigkeitstempo verursacht die Fähigkeit 75 % mehr Schaden."
         ],
         "es": [
-          "La aceleración de habilidad ya no reduce el enfriamiento de una de tus habilidades.",
-          "A cambio, esa habilidad inflige un 7.5% más de daño por cada 10 de aceleración de habilidad que tengas.",
+          "Ni la aceleración de habilidad ni la aceleración de habilidades básicas reducen ya el enfriamiento de una de tus habilidades.",
+          "A cambio, esa habilidad inflige un 7.5% más de daño por cada 10 de aceleración de habilidad o de aceleración de habilidades básicas que tengas.",
           "Con 100 de aceleración de habilidad, la habilidad inflige un 75% más de daño."
         ],
         "fr": [
-          "L'accélération de compétence ne réduit plus le délai de récupération d'une de vos compétences.",
-          "En échange, cette compétence inflige 7,5% de dégâts en plus pour 10 d'accélération de compétence.",
+          "Ni l'accélération de compétence ni l'accélération des compétences de base ne réduisent plus le délai de récupération d'une de vos compétences.",
+          "En échange, cette compétence inflige 7,5% de dégâts en plus pour 10 d'accélération de compétence ou d'accélération des compétences de base.",
           "Avec 100 d'accélération de compétence, la compétence inflige 75% de dégâts en plus."
         ],
         "pl": [
-          "Przyspieszenie umiejętności nie skraca już czasu odnowienia jednej z twoich umiejętności.",
-          "W zamian ta umiejętność zadaje o 7,5% więcej obrażeń za każde 10 pkt. przyspieszenia umiejętności.",
+          "Ani przyspieszenie umiejętności, ani przyspieszenie podstawowych umiejętności nie skraca już czasu odnowienia jednej z twoich umiejętności.",
+          "W zamian ta umiejętność zadaje o 7,5% więcej obrażeń za każde 10 pkt. przyspieszenia umiejętności lub przyspieszenia podstawowych umiejętności.",
           "Przy 100 pkt. przyspieszenia umiejętności umiejętność zadaje o 75% więcej obrażeń."
         ],
         "pt-BR": [
-          "A Aceleração de Habilidade não reduz mais o Tempo de Recarga de uma das suas habilidades.",
-          "Em troca, essa habilidade causa 7,5% a mais de dano a cada 10 de Aceleração de Habilidade que você tiver.",
+          "Nem a Aceleração de Habilidade nem a Aceleração de Habilidade básica reduzem mais o Tempo de Recarga de uma das suas habilidades.",
+          "Em troca, essa habilidade causa 7,5% a mais de dano a cada 10 de Aceleração de Habilidade ou Aceleração de Habilidade básica que você tiver.",
           "Com 100 de Aceleração de Habilidade, a habilidade causa 75% a mais de dano."
         ],
         "ru": [
-          "Ускорение умений больше не сокращает перезарядку одного из ваших умений.",
-          "Взамен это умение наносит на 7,5% больше урона за каждые 10 ускорения умений.",
+          "Ни ускорение умений, ни ускорение обычных умений больше не сокращают перезарядку одного из ваших умений.",
+          "Взамен это умение наносит на 7,5% больше урона за каждые 10 ускорения умений или ускорения обычных умений.",
           "При 100 ускорения умений умение наносит на 75% больше урона."
         ],
         "tr": [
-          "Yetenek hızı artık yeteneklerinden birinin bekleme süresini kısaltmaz.",
-          "Karşılığında bu yetenek, sahip olduğun her 10 yetenek hızı başına %7,5 fazla hasar verir.",
+          "Ne yetenek hızı ne de temel yetenek hızı artık yeteneklerinden birinin bekleme süresini kısaltır.",
+          "Karşılığında bu yetenek, sahip olduğun her 10 yetenek hızı veya temel yetenek hızı başına %7,5 fazla hasar verir.",
           "100 yetenek hızıyla yetenek %75 fazla hasar verir."
         ],
         "vi": [
-          "Điểm Hồi Kỹ Năng không còn giảm thời gian hồi chiêu của một trong các kỹ năng của bạn.",
-          "Đổi lại, cứ mỗi 10 Điểm Hồi Kỹ Năng, kỹ năng đó gây thêm 7,5% sát thương.",
+          "Cả Điểm Hồi Kỹ Năng và Điểm Hồi Kỹ Năng cơ bản đều không còn giảm thời gian hồi chiêu của một trong các kỹ năng của bạn.",
+          "Đổi lại, cứ mỗi 10 Điểm Hồi Kỹ Năng hoặc Điểm Hồi Kỹ Năng cơ bản, kỹ năng đó gây thêm 7,5% sát thương.",
           "Với 100 Điểm Hồi Kỹ Năng, kỹ năng gây thêm 75% sát thương."
         ]
       }

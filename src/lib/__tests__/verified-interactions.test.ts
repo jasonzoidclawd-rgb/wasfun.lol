@@ -145,6 +145,27 @@ describe("verified augment interactions", () => {
     expect(guideStatus("one-hit-wonder", { wiki, riot: null })?.hidden).toEqual([]);
   });
 
+  // Since the 2026-12-12 wiki edit basic ability haste neither shortens the cooldown nor is lost:
+  // it counts toward the damage bonus, so key points 1 and 2 say so in every language.
+  test("One Hit Wonder key points cover basic ability haste and stay shown on live data", () => {
+    const basicHaste: Record<string, string> = {
+      en: "basic ability haste", "zh-TW": "基礎技能加速", "zh-CN": "基础技能急速", ja: "通常スキルヘイスト",
+      ko: "기본 스킬 가속", de: "Fähigkeitstempo für Grundfähigkeiten", es: "aceleración de habilidades básicas",
+      fr: "accélération des compétences de base", pl: "przyspieszenia podstawowych umiejętności",
+      "pt-BR": "Aceleração de Habilidade básica", ru: "ускорения обычных умений", tr: "temel yetenek hızı",
+      vi: "Điểm Hồi Kỹ Năng cơ bản",
+    };
+    const guides = JSON.parse(read("src/lib/augments/augment-guides.json")) as {
+      augments: Record<string, { points: Record<string, string[]> }>;
+    };
+    const points = guides.augments["one-hit-wonder"].points;
+    for (const locale of LOCALES) {
+      for (const i of [0, 1]) expect(points[locale][i], `${locale}[${i}]`).toContain(basicHaste[locale]);
+    }
+    const wiki = augments.find((a) => a.slug === "one-hit-wonder")?.wikiDescription ?? null;
+    expect(guideStatus("one-hit-wonder", { wiki, riot: null })?.hidden).toEqual([]);
+  });
+
   test("hides only the row whose Riot value, wiki sentence or patch note moved", () => {
     // Relative to whatever live data holds today, so drift elsewhere cannot fail it: removing one
     // patch-note line hides exactly the rows resting on it and leaves every other row as it was.
