@@ -5,7 +5,8 @@
 
 Read-only: Google Search Console (GSC_SERVICE_ACCOUNT_JSON, webmasters.readonly)
 and Bing Webmaster (BING_WEBMASTER_API_KEY). Prints a Markdown summary and,
-with --out, writes every row it read. The daily traffic report keeps only the
+with --out, writes the rows it read (aggregates only for --title-window).
+The daily traffic report keeps only the
 top 8 countries and queries of one day and no positions, which cannot answer
 "which country or language is falling, and at what position"; this can.
 Run by .github/workflows/search-segments.yml (manual).
@@ -198,8 +199,8 @@ def render_split(split: dict[str, Any]) -> str:
         return site_language(row["page"])
 
     for name in ("before", "after"):
-        lines.append(f"\n## {name}: by site language\n")
-        for key, numbers in sorted(grouped(split[name], lang).items(), key=lambda kv: -kv[1]["impressions"]):
+        lines.append(f"\n## {name} by site language (daily page totals)\n")
+        for key, numbers in sorted(grouped(split[name + "_daily"], lang).items(), key=lambda kv: -kv[1]["impressions"]):
             lines.append(f"- {key}: {ctr(numbers)}")
     pair = lambda r: f"{r['page']}|{r['query']}"  # noqa: E731
     before = {pair(r): r for r in split["before"]}
@@ -348,12 +349,12 @@ def render(gsc: dict[str, Any] | None, bing: dict[str, Any] | None) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--out", help="write every row read as JSON here")
+    parser.add_argument("--out", help="write JSON here (aggregates only for the title test)")
     parser.add_argument("--since", default=None, help="first day of the daily series (default: 56 days back)")
     parser.add_argument("--split", default=None, help="compare augment pages before/after this day (YYYY-MM-DD) instead")
     parser.add_argument("--title-window", help="English title test deployment and first observed title dates in PT, YYYY-MM-DD,YYYY-MM-DD")
     parser.add_argument("--inspect", nargs="*", default=None, help="URL Inspection for these URLs (index state, canonical, last crawl)")
-    parser.add_argument("--days", type=int, default=14, help="days on each side of --split")
+    parser.add_argument("--days", type=int, default=14, help="days on each side of --split or --title-window")
     args = parser.parse_args(argv)
     today = date.today()
     if args.inspect:

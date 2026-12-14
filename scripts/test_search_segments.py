@@ -75,7 +75,10 @@ class SearchSegments(unittest.TestCase):
         def query(body):
             after = body["startDate"] >= "2026-12-04"
             if body["dimensions"] == ["date", "page"]:
-                return [{"date": body["startDate"], "page": "https://wasfun.lol/augments/bees", "clicks": 1, "impressions": 10, "position": 8.0}]
+                return [
+                    {"date": body["startDate"], "page": "https://wasfun.lol/augments/bees", "clicks": 5, "impressions": 200, "position": 8.0},
+                    {"date": body["startDate"], "page": "https://wasfun.lol/ko/augments/bees", "clicks": 8, "impressions": 200, "position": 5.0},
+                ]
             return [
                 {"page": "https://wasfun.lol/augments/bees", "query": "bees", "clicks": 1 if after else 4, "impressions": 100, "position": 6.0},
                 {"page": "https://wasfun.lol/ko/augments/bees", "query": "벌", "clicks": 3, "impressions": 100, "position": 6.0},
@@ -84,6 +87,9 @@ class SearchSegments(unittest.TestCase):
         self.assertEqual(split["windows"]["after"], ["2026-12-04", "2026-12-09"])
         self.assertEqual(split["windows"]["before"], ["2026-11-20", "2026-12-03"])
         text = ss.render_split(split)
+        # Google's page totals include clicks for which it omits the search term.
+        self.assertEqual(text.count("- en: 5 / 200 / 2.50% / 8.0"), 2)
+        self.assertEqual(text.count("- ko: 8 / 200 / 4.00% / 5.0"), 2)
         self.assertIn("- en (1 pairs): 4 / 100 / 4.00% / 6.0 | 1 / 100 / 1.00% / 6.0", text)
         self.assertIn("- ko (1 pairs): 3 / 100 / 3.00% / 6.0 | 3 / 100 / 3.00% / 6.0", text)
         self.assertIn("## Pages that lost or gained the most impressions", text)
