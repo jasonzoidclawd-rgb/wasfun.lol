@@ -8,7 +8,7 @@
  */
 import { createHmac } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
-import { paddleConfig, paddleTierAndInterval, upgradePaddleSubscription, type PaddleSubscription } from "@/lib/billing/paddle";
+import { paddleConfig, paddleTierAndInterval, previewPaddleUpgrade, upgradePaddleSubscription, type PaddleSubscription } from "@/lib/billing/paddle";
 import { handlePaddleCheckout, handlePaddleUpgrade, handlePaddleWebhook, type PaddleDeps } from "@/lib/billing/paddle-handlers";
 import { checkoutEnabled } from "@/lib/billing/config";
 import { memoryStore } from "./fixtures/billing-memory-store";
@@ -46,17 +46,19 @@ function sub(price: string, over: Partial<PaddleSubscription> = {}): PaddleSubsc
     custom_data: { user_id: "u1" },
     current_billing_period: { starts_at: "2026-12-06T00:00:00Z", ends_at: "2027-01-06T00:00:00Z" },
     scheduled_change: null,
-    items: [{ price: { id: price }, trial_dates: null }],
+    billing_cycle: { interval: price.endsWith("_year") ? "year" : "month", frequency: 1 },
+    items: [{ price: { id: price }, quantity: 1, trial_dates: null }],
     ...over,
   };
 }
 
 function deps(over: Partial<PaddleDeps> = {}, mem = memoryStore(), current = () => sub("pri_m_month")) {
   const upgrade = vi.fn(async () => {});
+  const preview = vi.fn(async () => ({ dueNow: "205", recurring: "699", currency: "USD" }));
   const d: PaddleDeps = {
     enabled: () => checkoutEnabled(ENV),
     config: () => cfg,
-    paddle: () => ({ subscription: async () => current(), portalUrl: async () => null, upgrade }),
+    paddle: () => ({ subscription: async () => current(), portalUrl: async () => null, upgrade, preview }),
     store: () => mem.store,
     currentUser: async () => ({ id: "u1", email: "a@b.c" }),
     memberCheck: async () => "not-member",
@@ -66,7 +68,7 @@ function deps(over: Partial<PaddleDeps> = {}, mem = memoryStore(), current = () 
     log: () => {},
     ...over,
   };
-  return { d, mem, upgrade };
+  return { d, mem, upgrade, preview };
 }
 const hook = (body: string) => new Request("https://wasfun.lol/api/billing/paddle-webhook", { method: "POST", body, headers: { "paddle-signature": sign(body) } });
 const post = (body: unknown) => new Request("https://wasfun.lol/api/billing/checkout", { method: "POST", body: JSON.stringify(body) });
@@ -163,6 +165,14 @@ describe("checkout by tier", () => {
     expect((await res.json()).error).toBe("already-vip");
   });
 
+  it("retains one-time VIP checkout for a Member with no subscription", async () => {
+    const { d, upgrade, preview } = deps({ tierCheck: async () => "member" });
+    const res = await handlePaddleCheckout(post({ tier: "vip", interval: "pass30d" }), d);
+    expect((await res.json()).paddle.priceId).toBe("pri_v_pass");
+    expect(preview).not.toHaveBeenCalled();
+    expect(upgrade).not.toHaveBeenCalled();
+  });
+
   it("a subscribed member asking for VIP is sent to the upgrade, not a second subscription", async () => {
     const mem = memoryStore();
     mem.s.subs.set("sub_1", { status: "active", eventAt: "2026-12-01T00:00:00Z" });
@@ -176,24 +186,120 @@ describe("checkout by tier", () => {
 describe("Member → VIP upgrade", () => {
   const upgradeReq = (body: unknown) => new Request("https://wasfun.lol/api/billing/upgrade", { method: "POST", body: JSON.stringify(body) });
 
-  it("moves the open Member subscription to the VIP price, prorated now", async () => {
+  function subscriber(term: "month" | "year" = "month", changes: Partial<PaddleSubscription> = {}) {
     const mem = memoryStore();
-    mem.s.subs.set("sub_1", { status: "active", eventAt: "2026-12-01T00:00:00Z", priceId: "pri_m_year", userId: "u1" });
-    const { d, upgrade } = deps({ tierCheck: async () => "member" }, mem);
-    const res = await handlePaddleUpgrade(upgradeReq({}), d);
-    expect(res.status).toBe(200);
-    // same interval as the plan being upgraded
-    expect(upgrade).toHaveBeenCalledWith("sub_1", "pri_v_year");
+    const priceId = `pri_m_${term}`;
+    mem.s.subs.set("sub_1", { status: "active", eventAt: "2026-12-01T00:00:00Z", priceId, userId: "u1" });
+    return deps({ tierCheck: async () => "member" }, mem, () => sub(priceId, changes));
+  }
+
+  for (const existing of ["month", "year"] as const) {
+    for (const interval of ["month", "year", "pass30d"] as const) {
+      it(`Member ${existing} choosing VIP ${interval} can only confirm an exact match`, async () => {
+        const { d, upgrade, preview } = subscriber(existing);
+        const checkout = await handlePaddleCheckout(post({ tier: "vip", interval }), d);
+        expect(checkout.status).toBe(409);
+        const error = (await checkout.json()).error;
+        expect(error).toBe(interval === "pass30d" ? "pass-conflict" : "upgrade-available");
+        const res = await handlePaddleUpgrade(upgradeReq({ interval, action: "preview" }), d, "preview");
+        expect(upgrade).not.toHaveBeenCalled();
+        if (existing !== interval) {
+          expect(res.status).toBe(interval === "pass30d" ? 400 : 409);
+          expect(preview).not.toHaveBeenCalled();
+          expect((await handlePaddleUpgrade(upgradeReq({ interval, action: "confirm", confirmation: "stale" }), d)).ok).toBe(false);
+          expect(upgrade).not.toHaveBeenCalled();
+          return;
+        }
+        expect(res.status).toBe(200);
+        const quote = await res.json();
+        expect(quote).toMatchObject({ interval, dueNow: "205", recurring: "699", currency: "USD", confirmation: expect.any(String) });
+        expect(preview).toHaveBeenCalledWith("sub_1", `pri_v_${existing}`, existing);
+        const confirmed = await handlePaddleUpgrade(upgradeReq({ interval, action: "confirm", confirmation: quote.confirmation }), d);
+        expect(confirmed.status).toBe(200);
+        expect(preview).toHaveBeenCalledTimes(2);
+        expect(upgrade).toHaveBeenCalledExactlyOnceWith("sub_1", `pri_v_${existing}`);
+      });
+    }
+  }
+
+  it("rejects old, incomplete and invalid requests without changing the subscription", async () => {
+    const { d, upgrade } = subscriber();
+    for (const body of [{}, null, { interval: "month" }, { action: "confirm", interval: "month" }, { action: "preview", interval: "week" }]) {
+      expect((await handlePaddleUpgrade(upgradeReq(body), d)).status).toBe(400);
+    }
+    expect(upgrade).not.toHaveBeenCalled();
+  });
+
+  it("requires a fresh confirmation after a revised quote or account change", async () => {
+    const { d, upgrade, preview } = subscriber();
+    const interval = "month";
+    const quote = await (await handlePaddleUpgrade(upgradeReq({ interval, action: "preview" }), d, "preview")).json();
+    expect((await handlePaddleUpgrade(upgradeReq({ interval, action: "confirm", confirmation: quote.confirmation }), d, "preview")).status).toBe(400);
+    expect((await handlePaddleUpgrade(upgradeReq({ interval, action: "preview" }), d)).status).toBe(400);
+    preview.mockResolvedValueOnce({ dueNow: "206", recurring: "699", currency: "USD" });
+    const confirm = () => handlePaddleUpgrade(upgradeReq({ interval, action: "confirm", confirmation: quote.confirmation }), d);
+    expect((await confirm()).status).toBe(409);
+    preview.mockRejectedValueOnce(new Error("preview unavailable"));
+    expect((await confirm()).status).toBe(502);
+    d.tierCheck = async () => "not-member";
+    expect((await confirm()).status).toBe(409);
+    expect(upgrade).not.toHaveBeenCalled();
+  });
+
+  it("does not replace stale, scheduled or multi-item subscriptions", async () => {
+    for (const changes of [
+      { status: "past_due" }, { status: "trialing" }, { scheduled_change: { action: "cancel", effective_at: "2027-01-01" } },
+      { billing_cycle: { interval: "year", frequency: 1 } }, { billing_cycle: { interval: "month", frequency: 3 } },
+      { billing_cycle: undefined }, { items: [{ price: { id: "pri_m_month" } }] },
+      { custom_data: { user_id: "someone-else" } },
+      { items: sub("pri_m_year").items }, { items: [...sub("pri_m_month").items!, ...sub("other").items!] },
+    ]) {
+      const { d, upgrade, preview } = subscriber("month", changes);
+      const res = await handlePaddleUpgrade(upgradeReq({ interval: "month", action: "preview" }), d, "preview");
+      expect(res.status).toBe(409);
+      expect(preview).not.toHaveBeenCalled();
+      expect(upgrade).not.toHaveBeenCalled();
+    }
   });
 
   it("refuses signed-out visitors, VIPs, and members without a Member subscription", async () => {
-    expect((await handlePaddleUpgrade(upgradeReq({}), deps({ currentUser: async () => null }).d)).status).toBe(401);
-    const vip = await handlePaddleUpgrade(upgradeReq({}), deps({ tierCheck: async () => "vip" }).d);
+    const request = () => upgradeReq({ interval: "month", action: "preview" });
+    expect((await handlePaddleUpgrade(request(), deps({ currentUser: async () => null }).d, "preview")).status).toBe(401);
+    const vip = await handlePaddleUpgrade(request(), deps({ tierCheck: async () => "vip" }).d, "preview");
     expect(vip.status).toBe(409);
     expect((await vip.json()).error).toBe("already-vip");
-    const none = await handlePaddleUpgrade(upgradeReq({}), deps({ tierCheck: async () => "member" }).d);
+    const none = await handlePaddleUpgrade(request(), deps({ tierCheck: async () => "member" }).d, "preview");
     expect(none.status).toBe(409);
     expect((await none.json()).error).toBe("no-member-subscription");
+  });
+
+  it("previews the same items and billing mode, checking the renewal term and minor units", async () => {
+    const data = {
+      billing_cycle: { interval: "month", frequency: 1 },
+      items: [{ price: { id: "pri_v_month" }, quantity: 1 }],
+      immediate_transaction: { details: { totals: { balance: "205", currency_code: "USD" } } },
+      recurring_transaction_details: { totals: { grand_total: "699", currency_code: "USD" } },
+    };
+    const send = vi.fn<(url: string, options: RequestInit) => Promise<Response>>(async () => Response.json({ data }));
+    vi.stubGlobal("fetch", send);
+    try {
+      const quote = () => previewPaddleUpgrade(cfg, "sub_1", "pri_v_month", "month");
+      expect(await quote()).toEqual({ dueNow: "205", recurring: "699", currency: "USD" });
+      const [url, init] = send.mock.calls[0];
+      expect(url).toBe("https://sandbox-api.paddle.com/subscriptions/sub_1/preview");
+      expect(init.method).toBe("PATCH");
+      expect(JSON.parse(String(init.body))).toEqual({ items: [{ price_id: "pri_v_month", quantity: 1 }], proration_billing_mode: "prorated_immediately" });
+      data.items[0].price.id = "pri_m_month";
+      await expect(quote()).rejects.toThrow();
+      data.items[0].price.id = "pri_v_month";
+      data.billing_cycle.interval = "year";
+      await expect(quote()).rejects.toThrow();
+      data.billing_cycle.interval = "month";
+      data.immediate_transaction.details.totals.balance = "";
+      await expect(quote()).rejects.toThrow();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it("calls Paddle's PATCH /subscriptions with prorated_immediately", async () => {

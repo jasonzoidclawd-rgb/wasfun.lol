@@ -180,33 +180,35 @@ evaluate the result instead of repeating the old setup prompt.
 | M1 · Identity | VIP priority, prepaid codes, country, email OTP. See `vip-entitlements-and-geo.test.ts`. | Applied migrations, OTP delivery, single redemption and expiry in the target environment. |
 | M2 · Ads | `ad-market-policy.test.ts` covers slot choice, overrides, house ads and yield. A valid default unit is still required. | Actual consent, fill, revenue and impact on readers by market and device. |
 | M3 · Member depth | `member-depth-ladder.test.ts` and [data contract](../agents/data-and-contracts.md#data-ladder--anti-scraping). The APIs return `combos` and `highRank`. Only augment depth adds `rounds`. | Champion tables and pick stages still have public projections. Reconcile promises with delivered access. Preserve the public boundary and stats switch. |
-| M4 · Paddle | `paddle-tiered-billing.test.ts` covers purchases, passes and immediate prorated Member-to-VIP upgrades. | Resolve the term mismatch below. Reconcile sandbox payments, renewals, cancellations, refunds, disputes and duplicate deliveries. |
+| M4 · Paddle | `paddle-tiered-billing.test.ts` covers purchases, passes and previewing and confirming same-term upgrades. | Check all six sandbox choices below. Reconcile payments, renewals, cancellations, refunds, disputes and duplicate deliveries. |
 | M5 · Storefront | `plans-market-storefront.test.ts` covers market logic, prices and revenue. `/membership` redirects to `/account`. | Verify prices and copy on Account and Plans in every locale. Keep subscription revenue out of the Neon export. |
 | M6 · Desktop | `vip-overlay-lease.test.ts` checks `access.kind` and `lease.kind`. The client has `overlayTier()`. | The [desktop handoff](../handoffs/overlay-current-state.md#entitlement) tracks missing sign-in and feature enforcement. Keep linking and upsells out of active games. |
 
 ### VIP upgrade blocker
 
-On December 13 an offline check used the actual `PlansStorefront` buy
-handler, `goToStripe`, Paddle handlers and subscription request builder.
-With mocked account state and network calls, it compared the selected VIP
-offer with the requested price for each open Member term. All prices were
-configured. Four of six combinations requested a different term.
+The December 13 offline check found four mismatches in six VIP selections.
+With an open Member subscription, the earlier storefront could turn even a
+pass into an immediate recurring upgrade. Use this matrix for acceptance
+with all prices configured.
 
 | Existing Member | Select VIP monthly | Select VIP yearly | Select VIP 30-day pass |
 | --- | --- | --- | --- |
-| Monthly | Monthly | **Monthly** | **Monthly** |
-| Yearly | **Yearly** | Yearly | **Yearly** |
+| Monthly | Preview monthly | Block | Block |
+| Yearly | Block | Preview yearly | Block |
 
-The recurring buttons post an empty body to `/api/billing/upgrade`. A pass
-first goes to checkout, which returns `409 upgrade-available`. The storefront
-then calls that same upgrade route. It uses the existing interval and
-requests [immediate proration](https://developer.paddle.com/api-reference/subscriptions/update-subscription/).
-No purchase was made. This finding concerns the request the app prepares.
+Checkout rejects a pass on an open Member subscription. A recurring
+selection can request a [Paddle preview](https://developer.paddle.com/api-reference/subscriptions/preview-subscription)
+through `/api/billing/upgrade/preview`. The server requires the current term
+and an active, unchanged subscription with one item. Only confirmation
+posts to `/api/billing/upgrade`. Old empty requests fail.
 
-Repeat all six cases in the sandbox. Block incompatible selections or obtain
-explicit confirmation of the actual price, charge timing and renewal terms
-before changing a subscription. A pass selection must never silently become
-a recurring upgrade. Confirm that declining leaves the subscription intact.
+Repeat all six cases in the sandbox. Verify the estimated amount due now,
+currency and renewal period. Cancel, change the period and change the price
+between preview and confirmation. None should apply an upgrade. A matching
+confirmation fetches a fresh quote and requests [immediate proration](https://developer.paddle.com/api-reference/subscriptions/update-subscription/).
+Compare the resulting transaction with the preview. Paddle calculates the
+final amount at update time. Verify access separately after webhook delivery.
+Also test a Member with no open subscription buying a one-time VIP pass.
 
 ### Regression checks
 
@@ -215,5 +217,5 @@ a payment account. They cover handlers and market logic separately.
 Repeat the storefront checks above even when the tests pass.
 
 ```bash
-npm test -- vip-entitlements-and-geo ad-market-policy member-depth-ladder paddle-tiered-billing plans-market-storefront vip-overlay-lease
+npm test -- vip-entitlements-and-geo ad-market-policy member-depth-ladder paddle-tiered-billing vip-purchase plans-market-storefront vip-overlay-lease
 ```

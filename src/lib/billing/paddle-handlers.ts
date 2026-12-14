@@ -9,8 +9,9 @@
  * instead of a redirect URL, after the same checks (signed in, not already
  * a member, no open subscription).
  */
+import { createHash } from "node:crypto";
 import { isSupportedLocale } from "@/i18n/routing";
-import { GRACE_HOURS } from "./config";
+import { GRACE_HOURS, type Interval } from "./config";
 import type { BillingDeps } from "./handlers";
 import {
   paddleSnapshot,
@@ -24,6 +25,7 @@ import {
   type PaidTier,
   type PaddleSubscription,
   type PaddleTransaction,
+  type UpgradeAmounts,
 } from "./paddle";
 import { syncSubscription } from "./sync";
 
@@ -36,6 +38,7 @@ export interface PaddleDeps extends Omit<BillingDeps, "config" | "stripe" | "sto
   paddle: () => {
     subscription(id: string): Promise<PaddleSubscription>;
     portalUrl(customerId: string): Promise<string | null>;
+    preview?(subscriptionId: string, priceId: string, interval: Interval): Promise<UpgradeAmounts>;
     /** move a subscription to another price, prorated now (Member → VIP) */
     upgrade?(subscriptionId: string, priceId: string): Promise<void>;
   };
@@ -98,8 +101,10 @@ export async function handlePaddleCheckout(request: Request, deps: PaddleDeps): 
   try {
     const store = deps.store();
     if (await store.hasOpenSubscription(user.id)) {
-      // a Member subscriber asking for VIP changes the subscription they have (POST /api/billing/upgrade)
-      return json({ error: held === "member" && tier === "vip" ? "upgrade-available" : "already-subscribed" }, 409);
+      if (held === "member" && tier === "vip") {
+        return json({ error: interval === "pass30d" ? "pass-conflict" : "upgrade-available" }, 409);
+      }
+      return json({ error: "already-subscribed" }, 409);
     }
     // A returning buyer keeps their Paddle customer (and its saved card); a
     // new one is created by Paddle from the email, and the first webhook links it.
@@ -120,30 +125,54 @@ export async function handlePaddleCheckout(request: Request, deps: PaddleDeps): 
   }
 }
 
-/**
- * POST /api/billing/upgrade {} → moves the user's open Member subscription to
- * the VIP price of the same interval, prorated now. Access changes when
- * Paddle's webhooks for the change arrive, not here.
- */
-export async function handlePaddleUpgrade(request: Request, deps: PaddleDeps): Promise<Response> {
+export type UpgradeQuote = UpgradeAmounts & { interval: Interval; confirmation: string };
+
+/** Preview first, then confirm that same subscription, interval and pricing. Only webhooks grant access. */
+export async function handlePaddleUpgrade(request: Request, deps: PaddleDeps, operation: "preview" | "confirm" = "confirm"): Promise<Response> {
   const cfg = deps.config();
-  const upgrade = deps.paddle().upgrade;
-  if (!deps.enabled() || !cfg || !upgrade) return json({ error: "checkout-disabled" }, 404);
-  await request.json().catch(() => ({}));
+  if (!deps.enabled() || !cfg) return json({ error: "checkout-disabled" }, 404);
+  const body = await request.json().catch(() => null);
+  const { interval, action, confirmation } = body ?? {};
+  if (interval !== "month" && interval !== "year") return json({ error: "bad-interval" }, 400);
+  if (action !== operation || (operation === "confirm" && (typeof confirmation !== "string" || !confirmation))) {
+    return json({ error: "bad-upgrade" }, 400);
+  }
   const user = await deps.currentUser();
   if (!user) return json({ error: "unauthenticated" }, 401);
   const held = await tierOf(deps);
   if (held === "unknown") return json({ error: "lookup-failed" }, 503);
   if (held === "vip") return json({ error: "already-vip" }, 409);
+  if (held !== "member") return json({ error: "no-member-subscription" }, 409);
   try {
+    const paddle = deps.paddle();
+    if (!paddle.preview || !paddle.upgrade) return json({ error: "checkout-disabled" }, 404);
     const open = await deps.store().openSubscription?.(user.id);
     const current = open ? paddleTierAndInterval(open.priceId, cfg) : null;
     if (!open || !current || current.tier !== "member" || current.interval === "pass30d") {
       return json({ error: "no-member-subscription" }, 409);
     }
+    if (interval !== current.interval) return json({ error: "interval-mismatch" }, 409);
     const target = cfg.tiers.vip[current.interval];
-    if (!target) return json({ error: "vip-not-priced" }, 400);
-    await upgrade(open.id, target);
+    const mapped = paddleTierAndInterval(target, cfg);
+    if (!target || mapped?.tier !== "vip" || mapped.interval !== interval) return json({ error: "vip-not-priced" }, 400);
+
+    // The local row may lag Paddle. Never replace another item or undo a scheduled change.
+    const live = await paddle.subscription(open.id);
+    if (
+      live.id !== open.id || live.status !== "active" || live.scheduled_change ||
+      (live.custom_data?.user_id != null && live.custom_data.user_id !== user.id) ||
+      live.billing_cycle?.interval !== interval || live.billing_cycle?.frequency !== 1 ||
+      live.items?.length !== 1 || live.items[0].price?.id !== open.priceId || live.items[0].quantity !== 1
+    ) return json({ error: "subscription-changed" }, 409);
+
+    const amounts = await paddle.preview(open.id, target, current.interval);
+    // Compare against a new provider preview. No identifiers or customer details need to leave the server.
+    const fingerprint = createHash("sha256").update(JSON.stringify([
+      user.id, open.id, open.priceId, target, interval, amounts.currency, amounts.dueNow, amounts.recurring,
+    ])).digest("hex");
+    if (operation === "preview") return json({ ...amounts, interval: current.interval, confirmation: fingerprint } satisfies UpgradeQuote);
+    if (confirmation !== fingerprint) return json({ error: "quote-changed" }, 409);
+    await paddle.upgrade(open.id, target);
     return json({ upgraded: true });
   } catch (e) {
     deps.log("paddle upgrade failed", { error: String(e) });

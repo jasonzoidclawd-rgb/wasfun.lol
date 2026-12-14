@@ -16,7 +16,7 @@
 | 增幅裝置勝率 | [League 政策](https://developer.riotgames.com/docs/lol#game-policy_examples-of-unapproved-use-cases)將網站、應用程式與 overlay 顯示增幅裝置勝率列為不予核准的用途。移到會員區或改用自家資料也無法解決。由 Jason 決定移除或調整顯示範圍，取得適用的審核結果。若採用 `WASFUN_AUGMENT_STATS=off`，須重建並用 `scripts/verify_kill_switch.py` 檢查，另驗桌面版。 |
 | 資料來源 | [ARAMKit 條款](https://aramkit.com/en-US/terms)要求轉載署名並限制造成不合理負載的自動存取。[AramHex](https://github.com/czgreat/aramhex-data) 採 CC BY-NC 4.0。逐一核對主來源、補位來源和既有快照。未取得商用許可的來源須先排除。切換流程見[資料合約](../pipeline/lane-contract.md#statistics-providers)。 |
 | 對外承諾 | 對照 `src/i18n/locales.json` 逐檔查 `messages/<locale>.json`。本次掃描的 13 個語系中，`terms.s3Body`、`privacy.s6Body` 及 `memberPage` 下的 `trialFine`、`manageNote`、`successPending`、`faqTrialA`、`billingPastDue`、`noTrialFine` 都仍寫 Stripe。Paddle 流程不提供程式設定的七天試用。另核對 `nav.donateNote` 的免費承諾和 `plans.features.overlayFull`。 |
-| 升級扣款 | [六種升級組合](../plans/2026-12-06-monetization-and-tiered-plans.md#vip-upgrade-blocker)中，離線模擬有四種請求的週期與畫面選擇不同。既有 Member 選 VIP 30 天通行證，結帳回傳 `409 upgrade-available` 後，網頁會改送原週期的訂閱升級並要求[立即按比例計費](https://developer.paddle.com/api-reference/subscriptions/update-subscription/)。通行證不得在未經確認下改為續訂。修正後須在沙盒逐項比對實際金額、續訂週期與取消操作。 |
+| 升級扣款 | 在沙盒驗收[六種升級組合](../plans/2026-12-06-monetization-and-tiered-plans.md#vip-upgrade-blocker)。既有 Member 訂閱只能選相同週期的 VIP。先顯示本期差額與續訂金額，確認時重新查價。跨週期、通行證、取消或金額變動都不應扣款。確認後比對 Paddle [立即按比例計費](https://developer.paddle.com/api-reference/subscriptions/update-subscription/)的實際金額、續訂週期及權益。 |
 | 會員價值 | 英雄頁仍公開部分分次選取資料及完整增幅裝置表。會員池依 [#684 的觀察資料規則](../agents/data-and-contracts.md#champion-pages)產生，無法保證抽到特定卡片。驗收時用未登入、免費、Member、VIP 和到期帳號對照實際差異。 |
 
 ## 2. 分開驗證每個開關

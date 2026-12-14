@@ -115,9 +115,10 @@ export interface PaddleSubscription {
   status: string;
   customer_id: string;
   custom_data?: Record<string, unknown> | null;
+  billing_cycle?: { interval: string; frequency: number };
   current_billing_period?: { starts_at: string; ends_at: string } | null;
   scheduled_change?: { action: string; effective_at: string } | null;
-  items?: { price?: { id?: string } | null; trial_dates?: { starts_at: string; ends_at: string } | null }[];
+  items?: { quantity?: number; price?: { id?: string } | null; trial_dates?: { starts_at: string; ends_at: string } | null }[];
 }
 
 /** The parts of Paddle's transaction entity that membership reads. */
@@ -192,6 +193,34 @@ export async function createPaddlePortalUrl(cfg: PaddleConfig, customerId: strin
   return data.urls?.general?.overview ?? null;
 }
 
+const upgradeRequest = (priceId: string) => ({
+  method: "PATCH",
+  body: JSON.stringify({ items: [{ price_id: priceId, quantity: 1 }], proration_billing_mode: "prorated_immediately" }),
+});
+
+/** Paddle reports currency amounts in minor units, including credits in the balance due. */
+export type UpgradeAmounts = { dueNow: string; recurring: string; currency: string };
+
+type UpgradePreview = Pick<PaddleSubscription, "billing_cycle" | "items"> & {
+  immediate_transaction?: { details?: { totals?: { balance?: string; currency_code?: string } } } | null;
+  recurring_transaction_details?: { totals?: { grand_total?: string; currency_code?: string } };
+};
+
+export async function previewPaddleUpgrade(cfg: PaddleConfig, id: string, price: string, interval: Interval): Promise<UpgradeAmounts> {
+  const data = await paddleApi<UpgradePreview>(cfg, `/subscriptions/${encodeURIComponent(id)}/preview`, upgradeRequest(price));
+  const due = data.immediate_transaction?.details?.totals;
+  const renewal = data.recurring_transaction_details?.totals;
+  const currency = due?.currency_code;
+  const minor = (s: unknown): s is string => typeof s === "string" && /^\d+$/.test(s) && Number.isSafeInteger(Number(s));
+  if (
+    data.billing_cycle?.interval !== interval || data.billing_cycle.frequency !== 1 ||
+    data.items?.length !== 1 || data.items[0].price?.id !== price || data.items[0].quantity !== 1 ||
+    typeof currency !== "string" || !/^[A-Z]{3}$/.test(currency) || renewal?.currency_code !== currency ||
+    !minor(due?.balance) || !minor(renewal.grand_total)
+  ) throw new Error("Incomplete or inconsistent VIP upgrade preview");
+  return { dueNow: due.balance, recurring: renewal.grand_total, currency };
+}
+
 /**
  * PATCH /subscriptions/{id}: move a subscription to another price now, billing
  * the difference immediately (Member → VIP). Paddle then sends
@@ -199,8 +228,5 @@ export async function createPaddlePortalUrl(cfg: PaddleConfig, customerId: strin
  * the entitlement follows those events, never this call.
  */
 export async function upgradePaddleSubscription(cfg: PaddleConfig, subscriptionId: string, newPriceId: string): Promise<void> {
-  await paddleApi<unknown>(cfg, `/subscriptions/${encodeURIComponent(subscriptionId)}`, {
-    method: "PATCH",
-    body: JSON.stringify({ items: [{ price_id: newPriceId, quantity: 1 }], proration_billing_mode: "prorated_immediately" }),
-  });
+  await paddleApi<unknown>(cfg, `/subscriptions/${encodeURIComponent(subscriptionId)}`, upgradeRequest(newPriceId));
 }
