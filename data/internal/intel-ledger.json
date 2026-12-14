@@ -482,6 +482,185 @@
    "related": []
   },
   {
+   "id": "creator:dahan-BV1Zgycz8ERS-azir-soldier-drum",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "阿祈爾拿轟鳴低音，沙兵的每一下攻擊都算放一次技能，所以每一下都有強化攻擊的攻速和跑速，等於一直開著。",
+   "patch": "26.24",
+   "augment": "the-boom-and-the-bass",
+   "champion": "azir",
+   "first_seen_at": "2026-12-13",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.bilibili.com/video/BV1Zgycz8ERS",
+     "at": "0:15"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json TheBoomAndTheBass (tooltip: after casting an Ability, next Attack within 6 s is faster, deals magic damage On-Hit, grants decaying Move Speed; Max_Counters 2); public/data/abilities.json azir W Arise! (soldier attacks replace his basic attack)",
+     "note": "卡面寫「施放技能後」的下一次攻擊才強化；沙兵攻擊是 W 取代普攻，它算施放技能、算攻擊、還是兩者都算，檔案沒寫（缺口）。待驗 V123"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "卡面寫「施放技能後」的下一次攻擊才強化；沙兵攻擊是 W 取代普攻，它算施放技能、算攻擊、還是兩者都算，檔案沒寫（缺口）。待驗 V123",
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:dahan-BV1Zgycz8ERS-jhin-drum-ad",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "燼拿轟鳴低音，強化那一下的攻速會被燼的被動換成大量物攻。",
+   "patch": "26.24",
+   "augment": "the-boom-and-the-bass",
+   "champion": "jhin",
+   "first_seen_at": "2026-12-13",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.bilibili.com/video/BV1Zgycz8ERS",
+     "at": "0:28"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-champion-latest.json JhinPassive TotalADPercent (level 4%-44% + 0.35 × crit chance + 0.3 × bonus attack speed); data/internal/cdragon-augment-latest.json TheBoomAndTheBass Calc_Attack_Speed 2.0",
+     "note": "燼被動每 1% 額外攻速換 0.3% 總物攻；轟鳴低音那一下 +200% 攻速若算額外攻速，會多 +60% 總物攻。缺口：卡面寫的是「攻擊變快」，這 200% 是不是一般的額外攻速屬性、燼的被動讀不讀得到，檔案沒寫。影片「後期破千物攻」沒有算法，不檢查。待驗 V124"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "燼被動每 1% 額外攻速換 0.3% 總物攻；轟鳴低音那一下 +200% 攻速若算額外攻速，會多 +60% 總物攻。缺口：卡面寫的是「攻擊變快」，這 200% 是不是一般的額外攻速屬性、燼的被動讀不讀得到，檔案沒寫。影片「後期破千物攻」沒有算法，不檢查。待驗 V124",
+   "predictions": [
+    {
+     "hypothesis": "200% 算額外攻速，被動換成物攻",
+     "formula": "強化那一下的物理跳字 ÷ 同目標一般一下（非第 4 發、沒暴擊）= (1 + L + 0.3 × (b + 2)) ÷ (1 + L + 0.3 × b)",
+     "expected": 1.377
+    },
+    {
+     "hypothesis": "燼的被動讀不到",
+     "formula": "同上 = 1",
+     "expected": 1
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:dahan-BV1Zgycz8ERS-jhin-drum-move-r",
+   "bucket": "bug",
+   "kind": "interaction",
+   "statement": "燼拿轟鳴低音後可以邊移動邊放大絕（影片說是 bug）。",
+   "patch": "26.24",
+   "augment": "the-boom-and-the-bass",
+   "champion": "jhin",
+   "first_seen_at": "2026-12-13",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.bilibili.com/video/BV1Zgycz8ERS",
+     "at": "0:32"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json TheBoomAndTheBass; public/data/abilities.json jhin R",
+     "note": "卡面只有攻速、魔法傷害和跑速，沒有任何東西會讓燼的大絕引導時能動；為什麼會這樣檔案沒有（缺口）"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "卡面只有攻速、魔法傷害和跑速，沒有任何東西會讓燼的大絕引導時能動；為什麼會這樣檔案沒有（缺口）",
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:dahan-BV1Zgycz8ERS-shaco-clone-inherits-as",
+   "bucket": "bug",
+   "kind": "interaction",
+   "statement": "薩科放技能拿到轟鳴低音的攻速後先不要普攻，這時放大絕，分身會繼承當下的面板，之後一直保持那個高攻速（影片說是很久的舊 bug）。",
+   "patch": "26.24",
+   "augment": "the-boom-and-the-bass",
+   "champion": "shaco",
+   "first_seen_at": "2026-12-13",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.bilibili.com/video/BV1Zgycz8ERS",
+     "at": "0:48"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json TheBoomAndTheBass (next Attack within 6 s faster); public/data/abilities.json shaco R Hallucinate",
+     "note": "卡面的攻速只給下一次攻擊、6 秒內；分身生成時複製本體哪些暫時效果、會不會一直保留，檔案沒寫（缺口）。待驗 V125"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "卡面的攻速只給下一次攻擊、6 秒內；分身生成時複製本體哪些暫時效果、會不會一直保留，檔案沒寫（缺口）。待驗 V125",
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:dahan-BV1ksCDzgET8-karthus-r-portal-dodge",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "卡爾瑟斯的大絕能用傳送門躲掉，和對方有沒有出殘疫無關：等狀態列上的大絕讀條過半再進傳送門就一定躲得掉。",
+   "patch": "26.24",
+   "augment": null,
+   "champion": "karthus",
+   "first_seen_at": "2026-12-14",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.bilibili.com/video/BV1ksCDzgET8",
+     "at": "0:17"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "public/data/abilities.json karthus R Requiem; data/internal/items.json 3118 Malignance",
+     "note": "我們的檔案沒有傳送門的資料：傳送途中算不算可被選取、大絕在讀條結束那一刻結算，都沒寫（缺口）。影片是 AI 字幕，「殘翼」按殘疫讀。待驗 V129"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "我們的檔案沒有傳送門的資料：傳送途中算不算可被選取、大絕在讀條結束那一刻結算，都沒寫（缺口）。影片是 AI 字幕，「殘翼」按殘疫讀。待驗 V129",
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:dahan-BV1ksCDzgET8-portal-click-only",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "傳送門要直接點才會進去，走進範圍不會傳送；有中間傳送門的地圖上，藍方能點到傳送門的範圍比紅方大，所以藍方較容易誤觸。",
+   "patch": "26.24",
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-14",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.bilibili.com/video/BV1ksCDzgET8",
+     "at": "0:49"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "public/data/abilities.json (no portal data)",
+     "note": "我們沒有傳送門判定範圍的資料（缺口）。藍紅方範圍不同的說法來自畫面角度，待驗 V130"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "我們沒有傳送門判定範圍的資料（缺口）。藍紅方範圍不同的說法來自畫面角度，待驗 V130",
+   "predictions": null,
+   "related": []
+  },
+  {
    "id": "creator:dahan-BV1sTsm6gE8V-wod-tear-fixed",
    "bucket": "exploit",
    "kind": "interaction",
@@ -3707,6 +3886,90 @@
    "related": []
   },
   {
+   "id": "creator:erdeng-6b1e4731-bees-hive-liandry",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "小蜜蜂！！！丟出的蜂巢傷害能穩定觸發蘭德里的折磨的灼燒，所以小蜜蜂提摩要出蘭德里。",
+   "patch": "26.24",
+   "augment": "bees",
+   "champion": "teemo",
+   "first_seen_at": "2026-12-14",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b1e4731000000000d0326de",
+     "at": "0:22"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json BEES tooltip (hive on next Ability hit, Bees apply On-Hit at reduced efficacy); data/internal/items.json 6653 (Damaging Abilities burn)",
+     "note": "卡面寫蜜蜂附帶攻擊特效，沒寫蜂群傷害算不算技能傷害；蘭德里只認技能傷害（缺口）。待驗 V128"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "卡面寫蜜蜂附帶攻擊特效，沒寫蜂群傷害算不算技能傷害；蘭德里只認技能傷害（缺口）。待驗 V128",
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6b1e4731-teemo-bees-build",
+   "bucket": "meta",
+   "kind": "build",
+   "statement": "小蜜蜂提摩不要照抄幻影武器那套，改出：斯塔緹克電刃、黑焰火炬、蘭德里的折磨、影焰、放血者的詛咒、滅世者的死亡之帽。",
+   "patch": "26.24",
+   "augment": "bees",
+   "champion": "teemo",
+   "first_seen_at": "2026-12-14",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b1e4731000000000d0326de",
+     "at": "0:30"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/items.json 3087, 2503, 6653, 4645, 8010, 3089 (icons + cost matched to the on-screen build at 0:30)",
+     "note": "畫面上的六件裝備圖示和價格對得上我們的裝備檔；這套好不好沒有我們的證據，只記錄出裝"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6b1e4731-teemo-e-no-liandry",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "提摩 E（毒性射擊）的中毒傷害不會觸發蘭德里的折磨的灼燒。",
+   "patch": "26.24",
+   "augment": null,
+   "champion": "teemo",
+   "first_seen_at": "2026-12-14",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b1e4731000000000d0326de",
+     "at": "0:18"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/items.json 6653 Liandry's Torment (Damaging Abilities burn 2% max HP/s for 3 s); public/data/abilities.json teemo E tags Trait_DamageAbility, Trait_PassiveSlot",
+     "note": "蘭德里寫「造成傷害的技能」會灼燒；提摩 E 在我們的檔案標成傷害技能，但它掛在普攻上（被動欄），算不算「技能傷害」檔案沒寫（缺口）。待驗 V127"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "蘭德里寫「造成傷害的技能」會灼燒；提摩 E 在我們的檔案標成傷害技能，但它掛在普攻上（被動欄），算不算「技能傷害」檔案沒寫（缺口）。待驗 V127",
+   "predictions": null,
+   "related": []
+  },
+  {
    "id": "creator:erdeng-binggan-6b126c03000000000901b420-yasuo-mystic-punch-floor",
    "bucket": "exploit",
    "kind": "interaction",
@@ -5136,6 +5399,34 @@
    "related": []
   },
   {
+   "id": "creator:fytzjy-ChueskE6Z_E-ashe-e2-r2-archmage-234",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "大法師艾希 E 2 級、R 2 級，技能急速剛好 234 時 E 和大絕能一直互刷；急速超出或 E 點高，E 第二層充能會提早回來，打斷連發。",
+   "patch": "26.24",
+   "augment": "archmage",
+   "champion": "ashe",
+   "first_seen_at": "2026-12-14",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=ChueskE6Z_E",
+     "at": "0:21"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "public/data/abilities.json ashe E cooldown [90,80,70,60,50] (Trait_Ammo), R [100,80,60]; cdragon archmage RefundPercent 0.3",
+     "note": "E 2 級和 R 2 級都是 80 秒，每放一招退 24 秒；80×100/(100+急速) ≤ 24 → 233.3，和影片的 234 一致（我們的計算，只用我們的檔案）。前提是退的冷卻都落在對方身上；大法師是隨機抽另一招、艾希還有 W，第二層充能的說法檔案算不出。未實測"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
    "id": "creator:fytzjy-GeCBJZVie2k-katarina-archmage-we-loop",
    "bucket": "exploit",
    "kind": "interaction",
@@ -5645,6 +5936,45 @@
    "related": []
   },
   {
+   "id": "creator:fytzjy-KjianUDDaBM-ambessa-dashing-only-r",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "安比薩拿全憑身法只有大絕吃得到冷卻縮減，其他位移都是被動觸發的，所以 E 等技能拿不到 175 急速（影片說是安比薩最大的陷阱卡）。",
+   "patch": "26.24",
+   "augment": "dashing",
+   "champion": "ambessa",
+   "first_seen_at": "2026-12-13",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=KjianUDDaBM",
+     "at": "0:46"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json ARAM_Dashing Haste 175; public/data/abilities.json ambessa passive Drakehound's Step (dash after any ability when a move/attack command is entered), E Lacerate cooldown 13/12/11/10/9 (dash: true), R Public Execution (blink)",
+     "note": "安比薩的衝刺來自被動（每招放完都可能衝），E 在我們的檔案標成有位移，但那是被動帶出來的；全憑身法怎麼判定「有位移的技能」檔案沒寫（缺口）。和 V49（二段位移）同一類。待驗 V121"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "安比薩的衝刺來自被動（每招放完都可能衝），E 在我們的檔案標成有位移，但那是被動帶出來的；全憑身法怎麼判定「有位移的技能」檔案沒寫（缺口）。和 V49（二段位移）同一類。待驗 V121",
+   "predictions": [
+    {
+     "hypothesis": "E 也吃到 175 急速",
+     "formula": "E 5 級冷卻 = 9 × 100 ÷ (275 + h)",
+     "expected": 3.27
+    },
+    {
+     "hypothesis": "只有大絕吃到（影片）",
+     "formula": "E 5 級冷卻 = 9 × 100 ÷ (100 + h)",
+     "expected": 9
+    }
+   ],
+   "related": []
+  },
+  {
    "id": "creator:fytzjy-KoJNBT1wHkQ-draven-r-damage",
    "bucket": "mechanism",
    "kind": "number",
@@ -5865,6 +6195,90 @@
    "verdict": "partly",
    "gap": null,
    "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-UtTw63gCh7E-garen-vulnerability-zero",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "蓋倫拿見縫插針完全觸發不了，整場增幅的「已造成傷害」都是 0（影片說是避坑卡）。",
+   "patch": "26.24",
+   "augment": "vulnerability",
+   "champion": "garen",
+   "first_seen_at": "2026-12-13",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=UtTw63gCh7E",
+     "at": "0:40"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json vulnerability wikiDescription (item and DoT damage can crit, 5 s cooldown per cast instance; no effect if the source can already crit); public/data/abilities.json garen",
+     "note": "wiki 寫本來就能暴擊的來源不受影響，蓋倫 E 本來就能暴擊、Q 和 R 不是持續傷害也不是裝備傷害，所以技能吃不到和檔案一致；但裝備傷害（例如日炎的灼燒）照 wiki 應該能觸發，影片那局是不是沒有裝備傷害看不出（缺口）。影片 0:44 增幅說明顯示已造成傷害 0（從創作者影片讀，未驗證）"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "wiki 寫本來就能暴擊的來源不受影響，蓋倫 E 本來就能暴擊、Q 和 R 不是持續傷害也不是裝備傷害，所以技能吃不到和檔案一致；但裝備傷害（例如日炎的灼燒）照 wiki 應該能觸發，影片那局是不是沒有裝備傷害看不出（缺口）。影片 0:44 增幅說明顯示已造成傷害 0（從創作者影片讀，未驗證）",
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-UtTw63gCh7E-shark-bait-pentakill",
+   "bucket": "bug",
+   "kind": "interaction",
+   "statement": "被擊殺的人同時有鯊魚誘餌和自爆類增幅時，殺他一個有機率直接算成五殺（影片說是舊 bug，不一定觸發）。",
+   "patch": "26.24",
+   "augment": "shark-bait",
+   "champion": null,
+   "first_seen_at": "2026-12-13",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=UtTw63gCh7E",
+     "at": "0:52"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json shark-bait wikiDescription (fatal damage -> 3.5 s zombie state, then shark chomp), dive-bomber wikiDescription (explode on death for 20% max health true damage)",
+     "note": "兩張都是「死亡時」觸發，鯊魚誘餌還會先進入假死狀態；擊殺數為什麼會多算，檔案完全沒有（缺口）。影片說的「自爆」對應的中文卡名是俯衝轟炸／自爆炸彈客，我們推定是 dive-bomber，未確認。顯示類 bug，不影響數值，不列待驗"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "兩張都是「死亡時」觸發，鯊魚誘餌還會先進入假死狀態；擊殺數為什麼會多算，檔案完全沒有（缺口）。影片說的「自爆」對應的中文卡名是俯衝轟炸／自爆炸彈客，我們推定是 dive-bomber，未確認。顯示類 bug，不影響數值，不列待驗",
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-UtTw63gCh7E-urgot-rite-essence",
+   "bucket": "bug",
+   "kind": "interaction",
+   "statement": "厄薩斯拿昇華儀式時，參與擊殺後留下的精華會直接被他打掉，吃不到精華的跑速、補血和重置冷卻（影片說是舊 bug，厄薩斯絕對不要拿）。",
+   "patch": "26.24",
+   "augment": "rite-of-ascension",
+   "champion": "urgot",
+   "first_seen_at": "2026-12-13",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=UtTw63gCh7E",
+     "at": "0:20"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json rite-of-ascension wikiDescription (takedown within 3 s leaves Essence 8 s; basic attack it within 400 units to blink, heal, reset basic cooldowns); public/data/abilities.json urgot passive Echoing Flames (basic attacks and W trigger leg blasts), R Fear Beyond Death",
+     "note": "wiki 寫普攻精華才會吸收，沒寫什麼東西會把精華「打死」；厄薩斯的被動腿砲或 W 連射是不是把精華當成目標打掉，檔案沒寫（缺口）。cdragon 增幅檔沒有這張的數值。待驗 V120"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "wiki 寫普攻精華才會吸收，沒寫什麼東西會把精華「打死」；厄薩斯的被動腿砲或 W 連射是不是把精華當成目標打掉，檔案沒寫（缺口）。cdragon 增幅檔沒有這張的數值。待驗 V120",
    "predictions": null,
    "related": []
   },
@@ -7141,6 +7555,174 @@
    "related": []
   },
   {
+   "id": "creator:fytzjy-z87KjPpm43Y-archmage-w4-e5-haste",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "特朗德拿大法師配貪婪束縛，W 4 級、E 點滿，單大法師約 180 技能急速就能 W、E 互刷；有純粹 - 法師時 140 就夠。",
+   "patch": "26.24",
+   "augment": "archmage",
+   "champion": "trundle",
+   "first_seen_at": "2026-12-14",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=z87KjPpm43Y",
+     "at": "1:04"
+    },
+    {
+     "kind": "riot_game_data",
+     "ref": "public/data/abilities.json trundle W cooldown [18,17,16,15,14], E [21,19.5,18,16.5,15]; cdragon archmage RefundPercent 0.3; purist-caster wikiDescription (-10% total cooldowns)",
+     "note": "照「每次退的冷卻都落在另一招」的前提：W 4 級 15 秒、E 5 級 15 秒，每放一招退 4.5 秒；要 15×100/(100+急速) ≤ 4.5 → 233 急速；純粹 - 法師再減 10%：13.5×100/(100+急速) ≤ 4.5 → 200（若退的是減後冷卻的 30% 則仍要 233）。我們算不出 180／140；大法師是隨機抽另一招，中間穿插 Q（3.5 秒）會改變結果，影片沒說。未實測"
+    }
+   ],
+   "label": "official",
+   "verdict": "partly",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-z87KjPpm43Y-crimson-cobalt-q-refund",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "血色鈷石綁特朗德 Q：Q 打到英雄掛 4 秒標記，普攻打標記目標會退回 Q 65% 冷卻並附加魔法傷害。",
+   "patch": "26.24",
+   "augment": "crimson-cobalt",
+   "champion": "trundle",
+   "first_seen_at": "2026-12-14",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=z87KjPpm43Y",
+     "at": "1:48"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json CrimsonCobalt Debuff_Duration 4.0, Calc_Cooldown_Refund 0.65, Calc_Damage 100–250 + 70% bonus AD + 35% AP",
+     "note": "檔案一致：標記 4 秒、退「總冷卻」的 65%、魔傷 100–250 + 70% 額外物攻 + 35% 法強；未在遊戲內量過"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-z87KjPpm43Y-purist-bass-130-haste",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "純粹 - 法師配轟鳴低音：低音給的攻速全換成技能急速，約 130 點；配屹立不倒殘血時的攻速也能換到接近 130。",
+   "patch": "26.24",
+   "augment": "purist-caster",
+   "champion": "trundle",
+   "first_seen_at": "2026-12-14",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=z87KjPpm43Y",
+     "at": "2:06"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json purist-caster (0.65 haste per 1% bonus AS); the-boom-and-the-bass (200% bonus AS on the next attack within 6 s); still-here (0–200% bonus AS by missing health)",
+     "note": "200% × 0.65 = 130，兩張都對得上；低音的攻速只到下一次普攻（6 秒內），所以這 130 急速是一閃一閃的。影片說再加 W 110% 攻速「輕鬆 500」：110% × 0.65 = 71.5，合計約 200，算不到 500。只有 wiki 這樣寫，未實測"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-z87KjPpm43Y-ravenous-bind-scaling",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "貪婪束縛的回血吃生命值和法強，所以特朗德要找加治療、加生命、加法強的增幅。",
+   "patch": "26.24",
+   "augment": "ravenous-bind",
+   "champion": "trundle",
+   "first_seen_at": "2026-12-14",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=z87KjPpm43Y",
+     "at": "0:48"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json ravenous-bind wikiDescription (heal 75–300 + 5% AP + 12% bonus health, up to +50% for long cooldowns)",
+     "note": "wiki 寫回血 = 75–300（依等級）+ 5% 法強 + 12% 額外生命，冷卻越長最多多 50%；吃的是「額外」生命不是總生命。只有 wiki 這樣寫"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-z87KjPpm43Y-trundle-e-no-bees",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "特朗德的 E（冰柱）不會觸發小蜜蜂！！！。",
+   "patch": "26.24",
+   "augment": "bees",
+   "champion": "trundle",
+   "first_seen_at": "2026-12-14",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=z87KjPpm43Y",
+     "at": "2:40"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json BEES (next Ability hit against an enemy champion); public/data/abilities.json trundle E tags (Trait_ImmobilizingCCSpell, Trait_KnockBack, no Trait_DamageAbility)",
+     "note": "卡面寫「技能命中敵方英雄」；冰柱只擊退不造成傷害，沒傷害算不算命中檔案沒寫（缺口）。留言也問婕拉的花為何不觸發。待驗 V126"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "卡面寫「技能命中敵方英雄」；冰柱只擊退不造成傷害，沒傷害算不算命中檔案沒寫（缺口）。留言也問婕拉的花為何不觸發。待驗 V126",
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-z87KjPpm43Y-trundle-w-as-heal",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "特朗德 W（極凍領地）滿級給 110% 攻速，範圍內治療效果 +25%。",
+   "patch": "26.24",
+   "augment": null,
+   "champion": "trundle",
+   "first_seen_at": "2026-12-14",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=z87KjPpm43Y",
+     "at": "0:38"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "python3 scripts/cdragon_formulas.py champion trundle --slot W: ASBonus rank 5 = 1.1, HealingBonus 0.25",
+     "note": "我們的檔案一致（5 級 110% 攻速、治療 +25%），未在遊戲內量過"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
    "id": "creator:midu-dzg-BV17T1xzYE6p-hecarim-mayhem-buff",
    "bucket": "mechanism",
    "kind": "number",
@@ -7570,6 +8152,34 @@
    "related": []
   },
   {
+   "id": "creator:pobe-36yE0tzn6Vc-zilean-ravenous-bind-q",
+   "bucket": "meta",
+   "kind": "pool",
+   "statement": "極靈能拿到貪婪束縛，綁的是 Q（定時炸彈），雙炸彈暈人就回血。",
+   "patch": "26.24",
+   "augment": "ravenous-bind",
+   "champion": "zilean",
+   "first_seen_at": "2026-12-14",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=36yE0tzn6Vc",
+     "at": "0:07"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/own-champion-augments.json 26.24 zilean ravenous-bind 159 holders; public/data/abilities.json zilean Q tag Trait_ImmobilizingCCSpell (only Zilean spell with it)",
+     "note": "我們收集的 26.24 對局結束資料裡有 159 位極靈持有貪婪束縛（玩家對局紀錄，不是我們實測）；極靈只有 Q 帶定身標籤，綁 Q 和卡面規則一致。韓文由我們讀，無母語校對"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
    "id": "creator:pobe-7N4EUlI-tjA-wod-endless-hunger-haste",
    "bucket": "mechanism",
    "kind": "number",
@@ -7723,6 +8333,50 @@
    "gap": "需要遊戲內實測",
    "test": "卡面寫技能命中敵方英雄就丟蜂巢，蘑菇是 R 的傷害所以會觸發；死後還觸發沒寫。韓文由我們讀，無母語校對；影片字幕只有短標註。待驗 V86",
    "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:pobe-P73I2zVRoEI-yi-q-mystic-punch-5s",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "易大師拿祕術拳擊，Q 的 4 下每下都算一次攻擊特效，一次 Q 就減其他技能 5 秒冷卻；再拿幻影武器，每多打一個目標再多減 1.25 秒。",
+   "patch": "26.24",
+   "augment": "mystic-punch",
+   "champion": "masteryi",
+   "first_seen_at": "2026-12-13",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=P73I2zVRoEI",
+     "at": "0:01"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-champion-latest.json AlphaStrike AlphaStrikeBounces 4, BaseOnHitMultiplier 0.75; data/internal/cdragon-augment-latest.json ARAM_MysticPunch CooldownRefund 1.25; public/data/augments.json mystic-punch wikiDescription (basic attacks on-hit), ethereal-weapon wikiDescription (1 s per target)",
+     "note": "我們的檔案寫 Q 打 4 下、帶 75% 攻擊特效；祕術拳擊寫的是「普攻」的攻擊特效，Q 帶的攻擊特效算不算、算幾次檔案沒寫（缺口），和 V47（刀妹 Q＋幻影武器）同一類。影片 0:01 卡面字幕寫一次 Q 減 5 秒（從創作者影片讀，未驗證）= 4 × 1.25。韓文由我們讀，無母語校對；留言沒讀（缺口）。待驗 V122"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "我們的檔案寫 Q 打 4 下、帶 75% 攻擊特效；祕術拳擊寫的是「普攻」的攻擊特效，Q 帶的攻擊特效算不算、算幾次檔案沒寫（缺口），和 V47（刀妹 Q＋幻影武器）同一類。影片 0:01 卡面字幕寫一次 Q 減 5 秒（從創作者影片讀，未驗證）= 4 × 1.25。韓文由我們讀，無母語校對；留言沒讀（缺口）。待驗 V122",
+   "predictions": [
+    {
+     "hypothesis": "Q 每下各算一次",
+     "formula": "4 × 1.25",
+     "expected": 5
+    },
+    {
+     "hypothesis": "整招只算一次",
+     "formula": "1 × 1.25",
+     "expected": 1.25
+    },
+    {
+     "hypothesis": "技能帶的攻擊特效不算",
+     "formula": "0",
+     "expected": 0
+    }
+   ],
    "related": []
   },
   {
@@ -7969,6 +8623,34 @@
      "kind": "ours:riot_game_data",
      "ref": "data/internal/cdragon-augment-latest.json TitansPulse AdditionalARMR, ARMR_Inc, SpellIDCD",
      "note": "AdditionalARMR 20（不是第一張才給，護甲魔抗各 20）；每次命中 +2，11 級起 +3；同一目標 5 秒冷卻。疊到幾百的上限沒寫，和 spell_formula 剩下的泰坦脈衝 OutputType 缺口是同一條"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-2R_isy_GCa0-zilean-q1-w5-72-haste",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "大法師極靈 Q 1 級、W 5 級，只要 72 技能急速就能成型。",
+   "patch": "26.24",
+   "augment": "archmage",
+   "champion": "zilean",
+   "first_seen_at": "2026-12-14",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=2R_isy_GCa0",
+     "at": "0:42"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "public/data/abilities.json zilean Q cooldown [10,9.5,9,8.5,8], W [13,11,9,7,5]; cdragon archmage RefundPercent 0.3",
+     "note": "W 本身就會減 Q 10 秒；Q 1 級每放一次退 3 秒，要 W 5 級 5 秒的冷卻 ≤ 3 秒：5×100/(100+急速) ≤ 3 → 67 急速，72 夠（我們的計算）。同樣假設退的冷卻都落在 W；未實測"
     }
    ],
    "label": "unverified",
@@ -9502,6 +10184,34 @@
    "verdict": "open",
    "gap": "需要遊戲內實測",
    "test": "wiki：騎乘期間無敵、無法被指定、不能行動，最長 15 秒，所以伊芙琳被動「4 秒不受傷不放技能」的條件在飛行中可以成立；火箭本體會不會跟著隱身我們的檔案沒寫。待驗 V51",
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-nQ-IgVl5OB4-ezreal-q-130-ad",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "伊澤瑞爾的 Q 同時吃物攻和魔攻，物攻加成高達 130%，所以鍛體碎片拿什麼屬性都不浪費、出傲慢也可以。",
+   "patch": "26.24",
+   "augment": null,
+   "champion": "ezreal",
+   "first_seen_at": "2026-12-13",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=nQ-IgVl5OB4",
+     "at": "0:51"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-champion-latest.json EzrealQ BaseDamageADRatio 1.3, BaseDamageAPRatio 0.4, BaseDamage 20-145; public/data/abilities.json ezreal Q totalAdRatio 1.3, apRatio 0.4",
+     "note": "兩份檔案都寫 Q 是 130% 總物攻 + 40% 魔攻，相同；「碎片不浪費、可以出傲慢」是意見不檢查。只有我們的檔案這樣寫，未在遊戲內量過"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
    "predictions": null,
    "related": []
   },
@@ -11055,6 +11765,246 @@
    "related": []
   },
   {
+   "id": "kb:V120",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "厄薩斯拿昇華儀式，精華會不會被他直接打掉、吃不到（creator lead fytzjy UtTw63gCh7E 0:20）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-14",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V120"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說是舊 bug；wiki 只寫普攻精華才吸收，腿砲或 W 會不會把精華當目標沒寫",
+   "test": "實戰或回放觀測：拿昇華儀式的厄薩斯參與擊殺後，精華被吸收（瞬移、基礎技能冷卻歸零）還是直接消失",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V121",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "安比薩拿全憑身法，E 等被動帶出的衝刺吃不吃 175 急速（creator lead fytzjy KjianUDDaBM 0:46）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-14",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V121"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說只有大絕吃得到；安比薩的衝刺都來自被動，卡片怎麼判定「有位移的技能」沒寫。和 V49 同一類",
+   "test": "實戰或回放觀測：讀 E 顯示冷卻 D 與面板急速 h（不含這張）：D ÷ (900 ÷ (100 + h)) = (100 + h) ÷ (275 + h)（h = 0 時 0.36）有吃到、1 沒吃到（E 5 級）",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V122",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "易大師 Q 的 4 下各算不算祕術拳擊的攻擊特效（creator lead pobe P73I2zVRoEI 0:01）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-14",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V122"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片卡面字幕說一次 Q 減 5 秒（4 × 1.25）；Q 帶 75% 攻擊特效，祕術拳擊寫「普攻」。和 V47 同一類",
+   "test": "實戰或回放觀測：E 或 W 冷卻中、Q 4 下都打在敵人身上時，那招剩餘冷卻跳掉的秒數（扣掉 Q 期間經過的時間）：5 每下各算、1.25 只算一次、0 不算",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V123",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "阿祈爾沙兵攻擊算不算「施放技能」，能不能每下都觸發轟鳴低音（creator lead dahan BV1Zgycz8ERS 0:15）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-14",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V123"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說每下都算、等於常駐；卡面寫施放技能後下一次攻擊",
+   "test": "實戰或回放觀測：6 秒內不按技能、只用沙兵連打時，每一下有沒有轟鳴低音的魔法跳字與跑速爆發",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V124",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "轟鳴低音那一下的 200% 攻速，燼的被動換不換成物攻（creator lead dahan BV1Zgycz8ERS 0:28）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-14",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V124"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "燼被動每 1% 額外攻速 +0.3% 總物攻，200% 算進去是 +60%；卡面只寫「攻擊變快」",
+   "test": "實戰或回放觀測：強化那一下物理跳字 ÷ 前後一般一下（非第 4 發、沒暴擊）：(1 + L + 0.3(b + 2)) ÷ (1 + L + 0.3b)（18 級、b = 0.5 時 1.377）有換、1 沒換",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V125",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "薩科分身會不會繼承轟鳴低音的暫時攻速並一直保留（creator lead dahan BV1Zgycz8ERS 0:48）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-14",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V125"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說放技能後不普攻、立刻放大絕，分身一直高攻速（舊 bug）；卡面的攻速只給 6 秒內下一次攻擊",
+   "test": "實戰或回放觀測：分身生成 6 秒後的 3 秒內，數分身和本體的攻擊次數（分身明顯多 = 繼承且保留）",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V126",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "不造成傷害的技能（特朗德 E 冰柱、婕拉的花）命中會不會觸發小蜜蜂！！！（creator lead fytzjy z87KjPpm43Y 2:40）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-14",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V126"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說冰柱不觸發；卡面寫「技能命中敵方英雄」，沒傷害算不算命中沒寫；留言也問婕拉的花",
+   "test": "實戰或回放觀測：拿小蜜蜂的特朗德只用 E 擊退敵方英雄（期間沒有其他技能命中），看有沒有丟蜂巢",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V127",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "提摩 E 的中毒會不會觸發蘭德里的折磨灼燒（creator lead erdeng-binggan 6b1e4731 0:18）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-14",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V127"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說不會，所以幻影武器提摩不出蘭德里；蘭德里寫「造成傷害的技能」，E 掛在普攻上",
+   "test": "召喚峽谷練習工具：提摩只出蘭德里、不放 Q 和 R，只用普攻打目標，看有沒有每秒 2% 最大生命的灼燒",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V128",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "小蜜蜂！！！的蜂群傷害會不會觸發蘭德里的折磨灼燒（creator lead erdeng-binggan 6b1e4731 0:22）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-14",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V128"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說會而且穩定，所以小蜜蜂提摩改出蘭德里；卡面只寫蜜蜂附帶攻擊特效",
+   "test": "實戰或回放觀測：拿小蜜蜂又有蘭德里的玩家，只被蜂巢打到的敵方英雄身上有沒有灼燒",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V129",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "讀條過半再進傳送門能不能躲掉卡爾瑟斯大絕（creator lead dahan BV1ksCDzgET8 0:17）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-14",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V129"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說和殘疫無關，讀條過半再進一定躲得掉；檔案沒有傳送門資料",
+   "test": "實戰或回放觀測：卡爾瑟斯放大絕時，記錄每個進傳送門的敵人進門時讀條過了幾成、有沒有吃到傷害",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
    "id": "kb:V13",
    "bucket": "question",
    "kind": "open_question",
@@ -11075,6 +12025,30 @@
    "test": "自己的對局進來後（V1）看多場；或 Jason 記下自己的選卡順序對照戰績",
    "who": "J、M",
    "state": "開放，等 V1；對局資料 12/6：1,410 筆 2 輪以上選卡的對局，1,403 筆 Riot 增幅欄順序 = 我們 OCR 的畫面順序（7 筆不一致未查）；非控制實驗",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V130",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "傳送門要點擊才進、藍方可點範圍比紅方大（creator lead dahan BV1ksCDzgET8 0:49）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-14",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V130"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說走進去不會傳送、藍方較易誤觸",
+   "test": "實戰或回放觀測：同一個中間傳送門，藍紅方各記游標變綠點時離中心的距離；走到正中間不點擊會不會傳送",
+   "who": "J",
+   "state": "開放",
    "lead": null,
    "related": []
   },

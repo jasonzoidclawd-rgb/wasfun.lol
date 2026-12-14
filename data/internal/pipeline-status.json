@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T08:26:05.827998Z",
+  "generated_at": "2026-12-14T10:12:57.275115Z",
   "overall": "degraded",
   "degraded_lanes": [
     "tencent-hero-list"
@@ -18,12 +18,12 @@
   },
   "statistics": {
     "patch": "26.24",
-    "observed_at": "2026-12-13T08:15:42.375719+00:00",
+    "observed_at": "2026-12-14T10:02:54.960665+00:00",
     "source": "https://aramkit.com",
     "augment_stats": {
       "provider": "aramkit",
       "patch": "26.24",
-      "data_date": "2026-12-12"
+      "data_date": "2026-12-13"
     }
   }
 }
