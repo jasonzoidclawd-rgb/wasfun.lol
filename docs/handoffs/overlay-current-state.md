@@ -146,7 +146,7 @@ These are release metadata. No Windows installation was tested here.
 1. Recheck the public redirect, release tag and build commit before a
    test. Compare the file with the digest for that exact release. If
    Windows warns about the installer, stop and confirm its source.
-2. The [December 10 source](https://github.com/jasonzoidclawd-rgb/wasfun.lol/blob/bcfebeb0c/overlay/src-tauri/src/settings.rs#L90)
+2. The [December 10 source](https://github.com/jasonzoidclawd-rgb/wasfun.lol/blob/bcfebeb0c9cf36c7bd4a01ff263b2877ecc5d366/overlay/src-tauri/src/settings.rs#L90)
    enables shop imports by default and predates the China-client check.
    For WeGame, keep League closed and turn off **Add builds to the
    in-game shop** in the tray first. Do not promise automatic protection

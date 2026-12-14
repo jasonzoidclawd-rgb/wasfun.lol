@@ -140,7 +140,15 @@ language, and a search click cannot establish a download or installation.
 
 ### Windows downloads and first use
 
-The [December 14 investigation](https://github.com/jasonzoidclawd-rgb/wasfun.lol/commit/6f22fe5)
+On December 14, 2026, [Google URL Inspection](https://github.com/jasonzoidclawd-rgb/wasfun.lol/actions/runs/49301604196)
+reported both `/overlay` and `/zh-CN/overlay` as unknown. Both returned
+HTTP 200 with an indexable page and its own canonical. The live
+[pages sitemap](https://wasfun.lol/sitemaps/pages.xml) listed all 13
+download URLs. The English and Simplified Chinese home and Weapon of
+Destiny pages each had two links to their localized download page.
+Track crawling separately from site navigation and Bing referrals.
+
+The [December 14 investigation](https://github.com/jasonzoidclawd-rgb/wasfun.lol/commit/6f22fe5e7c3f4e6adb6061221a0d344b6c34f5a6)
 reported zero CN records among 77 devices with a known country. This
 was a historical count for all platforms. The public Windows build at
 that time [predated WeGame discovery](../handoffs/overlay-current-state.md#client-discovery).
