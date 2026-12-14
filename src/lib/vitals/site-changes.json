@@ -100,5 +100,13 @@
         "engaged_seconds"
       ]
     }
+  ],
+  "pending": [
+    {
+      "id": "reference page ad eligibility",
+      "what": "Keep AdSense off augment pages without live original key points, standard items and champion Plan and Pool tabs. Keep existing first-party promos in China.",
+      "template": "augment",
+      "metrics": ["next_page", "engaged_seconds"]
+    }
   ]
 }

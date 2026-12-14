@@ -117,6 +117,13 @@ credit. Before planning for ad income, check the current domain status in
 Record the date, approval status and `ads.txt` status separately. A valid
 publisher ID, a rendered slot and a sitemap change cannot establish approval.
 
+The owner dashboard reads the exact `wasfun.lol` [site state](https://developers.google.com/adsense/management/reference/rest/v2/accounts.sites)
+through the existing read-only AdSense reporting connection. The timestamp
+shows when the site was checked. The API omits the decision date and reason.
+If the row says **Needs attention**, copy the reason from Sites before making
+another change. **Unavailable** can mean a missing domain, permission issue
+or failed request. Earnings and review status can succeed independently.
+
 ### Which pages should appear in search
 
 Check `src/lib/seo/indexing.ts` and `src/lib/sitemap/entries.ts` together.
@@ -137,10 +144,21 @@ section. Search Console is the check for actual indexing.
 
 ### Which pages can request ads
 
-The ad code uses the route, lifecycle, plan and market. It does not use
-`augmentIndexable`. Review the value of the content on each ad-bearing
-template against [Google's replicated content policy](https://support.google.com/publisherpolicies/answer/11190248?hl=en).
-A search exclusion alone leaves the ad decision unchanged.
+The site applies one content check to inline units and both side rails.
+Each augment and item page passes its own eligible path to `AdRailFrame`
+or leaves it empty. The browser checks for a match after navigation. Search exceptions
+preserve indexing only. This is our editorial threshold. Google reviews
+the value of the content under its [replicated content policy](https://support.google.com/publisherpolicies/answer/11190248?hl=en).
+
+| Page | AdSense eligibility before plan and country checks |
+| --- | --- |
+| Augment detail | Confirmed live with at least one original key point that still matches the current data. |
+| Item detail | Mayhem-exclusive catalog entries only. |
+| Champion | The list and public overview qualify. Plan and session-specific Pool tabs stay clear. |
+| Other routes | See `railAllowed` in `src/lib/ads/adsense.ts`. |
+
+Mainland China retains the existing first-party promo at the mobile
+augment break where the lifecycle permits it. Members and VIPs see neither.
 
 At [the December 13 data refresh](https://github.com/jasonzoidclawd-rgb/wasfun.lol/commit/b82f97ef587a88264484fa6b281cda20bb84d307),
 the live augment sitemap had 77 paths × 13 locales. Of the 77, 43 had
@@ -149,13 +167,20 @@ In a local build with the checked-in ad defaults, 1,225 of 1,610 augment
 detail pages across the five prebuilt languages carried `noindex`.
 Of those, 935 still contained `data-ad-placement="v3-augment-mid"`.
 
-To reproduce, run `npm test -- template-pages-noindex sitemap ad-slots ad-market-policy`
-and compare `.next/server/app/<locale>/augments/*.html` with the sitemap
-after `npm run build`. In a local browser, block external requests and
-mock `/api/me/plan`. On `/augments/tank-engine` the US Free case attempted
-to load the AdSense script at 390 and 1760 CSS pixels. The Member, VIP,
-unknown-plan and CN samples did not. No ad was served or clicked in the
-test. Recheck the route after each content or policy change.
+Before the change, a US Free visit to `/augments/tank-engine` attempted to
+load the script at 390 and 1760 CSS pixels. For regression checks run
+`npm test -- template-pages-noindex sitemap ad-slots ad-market-policy ads-consent`.
+After `npm run build`, compare the placement markers in the generated HTML
+with the current catalog. Test a live guide, a search exception without
+a guide and a template excluded from search. Block external requests,
+mock `/api/me/plan` and count new AdSense queue entries at 390, 1280 and 1760
+CSS pixels. Include navigation from a guide. Only eligible Free visits
+outside China may request units. Never click an ad during testing.
+
+When deployed, move `reference page ad eligibility` from `pending` into
+`changes` in the ledger with the actual Taipei deployment day and the next
+full day. Check onward clicks and reading time alongside requests, matched
+requests and estimated earnings. Leave the result open while review is pending.
 
 ## Profitability
 
@@ -254,7 +279,7 @@ token matches `WASFUN_VITALS_EXPORT_TOKEN` (at least 32 characters, in
 `~/.config/wasfun/vitals-export-token` (mode 600) and saves
 `~/wasfun-vitals/<UTC date>/`: `vitals.json` (the route's JSON),
 `vitals-claude.txt` (every section as text) and `vitals-neon.txt`
-(`audience=neon`: AdSense estimates only in revenue, no Stripe, Paddle, subscriptions or
+(`audience=neon`: AdSense estimates and delivery counts only in revenue, no site review, Stripe, Paddle, subscriptions or
 deployment (owner 2026-12-01), and no ids,
 handles, titles, urls, hosts, error text or lead runs;
 `src/lib/vitals/readable.ts`; its text values are quoted and cut at 56

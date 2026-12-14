@@ -57,12 +57,16 @@ describe("ad units and the side rail", () => {
   });
 
   test("the rail is allowed on public reference pages only", () => {
-    for (const p of ["/", "/champions", "/champions/yasuo", "/champions/yasuo/plan", "/augments", "/augments/twin-fire", "/tier-list/gold", "/items", "/patch-notes", "/headliners"]) {
+    for (const p of ["/", "/champions", "/champions/yasuo", "/augments", "/tier-list/gold", "/items", "/patch-notes", "/headliners"]) {
       expect(railAllowed(p), p).toBe(true);
     }
-    for (const p of ["/pick", "/pick/yasuo", "/plan", "/advisor", "/account", "/membership", "/plans", "/overlay", "/feedback", "/admin", "/championsx"]) {
+    for (const p of ["/pick", "/pick/yasuo", "/plan", "/advisor", "/account", "/membership", "/plans", "/overlay", "/feedback", "/admin", "/championsx", "/champions/yasuo/plan", "/champions/yasuo/plan/", "/augments/twin-fire", "/items/123"]) {
       expect(railAllowed(p), p).toBe(false);
     }
+    expect(railAllowed("/augments/twin-fire", "/augments/twin-fire")).toBe(true);
+    expect(railAllowed("/items/123", "/items/123")).toBe(true);
+    expect(railAllowed("/items/123", "/items/124")).toBe(false);
+    expect(railAllowed("/champions/yasuo/pool")).toBe(false);
   });
 });
 

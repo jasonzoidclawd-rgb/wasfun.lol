@@ -51,16 +51,18 @@ export function resolveAdUnitSlot(
   return adUnitId(env.NEXT_PUBLIC_ADSENSE_SLOT);
 }
 
+export const adDetailPage = (pathname: string) => /^\/(augments|items)\/[^/]+\/?$/.test(pathname);
+
 /**
- * Pages that may carry the wide-screen side rail (layout B): public reference
- * pages only. Pick, the plan tool, Advisor, account, membership, checkout,
- * overlay, feedback and admin never do. `pathname` has no locale prefix.
+ * Public reference pages eligible for AdSense, including the wide rail.
+ * Detail pages need a matching content decision. Search exceptions never
+ * grant ad eligibility. Pathnames have no locale prefix.
  */
-export function railAllowed(pathname: string): boolean {
-  return (
-    pathname === "/" ||
-    /^\/(champions|augments|tier-list|items|patch-notes|headliners)(\/|$)/.test(pathname)
-  );
+export function railAllowed(pathname: string, detailPath?: string | null): boolean {
+  const path = pathname.replace(/\/$/, "") || "/";
+  if (adDetailPage(pathname)) return detailPath === path;
+  return path === "/" || /^\/(augments|items|champions(\/[^/]+)?)$/.test(path) ||
+    /^\/(tier-list|patch-notes|headliners)(\/|$)/.test(path);
 }
 
 /**
@@ -74,9 +76,8 @@ export function adPreviewOn(nodeEnv: string | undefined, flag: string | undefine
 }
 
 /**
- * Whether an augment's own page carries its in-page ad slot. A removed or
- * legacy augment's page is a short note with no grade and no statistics, so it
- * carries none; live, disabled (back next patch) and unconfirmed pages do.
+ * A short removed or legacy page has no slot at all. Other pages can host
+ * a first-party promo. AdSense also requires railAllowed and a free plan.
  */
 export function augmentPageCarriesAds(status: string | undefined): boolean {
   return status !== "removed" && status !== "unverified_legacy";
@@ -89,7 +90,7 @@ export function augmentPageCarriesAds(status: string | undefined): boolean {
  * positions actually placed in pages.
  */
 export const AD_PLACEMENTS = {
-  rail: "every public page, 1760px and wider: sticky 300x600 beside the content",
+  rail: "eligible reference pages, 1760px and wider: sticky 300x600 beside the content",
   "v3-home": "home: after Top of the patch",
   "home-plans": "home, under 1760px: 300x250 (300x600 beside a long list) under the champion plans card",
   "v3-champions": "champions list: after the top tier",

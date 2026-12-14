@@ -12,7 +12,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 const visitor = vi.hoisted(() => ({ plan: "free" as "free" | "member" | "vip" | null, country: null as string | null }));
 vi.mock("@/lib/plans/usePlan", () => ({ usePlan: () => visitor.plan, useCountry: () => visitor.country }));
 vi.mock("@/i18n/navigation", () => ({
-  usePathname: () => "/augments/tank-engine",
+  usePathname: () => "/",
   Link: ({ href, children, ...rest }: { href: string; children: unknown }) => createElement("a", { href, ...rest }, children as never),
 }));
 vi.mock("next-intl", () => ({ useTranslations: () => (k: string) => k }));

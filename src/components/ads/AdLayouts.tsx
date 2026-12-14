@@ -1,9 +1,7 @@
 "use client";
 
-import { usePathname } from "@/i18n/navigation";
-import { railAllowed } from "@/lib/ads/adsense";
 import { usePlan } from "@/lib/plans/usePlan";
-import { AdSlot, adSlotsOn } from "./AdSlot";
+import { AdSlot, adSlotsOn, useAdPage } from "./AdSlot";
 
 /**
  * Side positions that use space a page leaves empty. Each of these returns
@@ -15,9 +13,9 @@ import { AdSlot, adSlotsOn } from "./AdSlot";
  * side by side.
  */
 function useSlots(): { on: boolean; member: boolean } {
-  const pathname = usePathname();
+  const { allowed } = useAdPage();
   const plan = usePlan();
-  return { on: adSlotsOn && railAllowed(pathname), member: plan === "member" || plan === "vip" };
+  return { on: adSlotsOn && allowed, member: plan === "member" || plan === "vip" };
 }
 
 /**

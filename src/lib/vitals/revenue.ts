@@ -10,32 +10,71 @@ export type RevenueReading =
 type AdsenseReading = RevenueReading | { status: "ok"; value: string; usd?: number; adRequests?: number; matchedAdRequests?: number; impressions?: number };
 const ADSENSE_COUNTS = { AD_REQUESTS: "adRequests", MATCHED_AD_REQUESTS: "matchedAdRequests", IMPRESSIONS: "impressions" } as const;
 
-const notConnected: RevenueReading = { status: "not-connected" };
-const unavailable: RevenueReading = { status: "unavailable" };
+const notConnected = { status: "not-connected" } as const;
+const unavailable = { status: "unavailable" } as const;
+type SiteState = "REQUIRES_REVIEW" | "GETTING_READY" | "READY" | "NEEDS_ATTENTION";
+type SiteReading = typeof unavailable | typeof notConnected | { status: "ok"; state: SiteState; checkedAt: string };
+type AdsenseReport = { adsense: AdsenseReading; adsenseSite: SiteReading };
+const noReport = { adsense: unavailable, adsenseSite: unavailable };
 const dayMs = 86_400_000;
 
 function money(amount: number, currency: string): string {
   return new Intl.NumberFormat("en", { style: "currency", currency, currencyDisplay: "code" }).format(amount);
 }
 
-async function adsenseEarnings(days: Days, now: number): Promise<AdsenseReading> {
+async function adsenseReport(days: Days, now: number): Promise<AdsenseReport> {
   const publisher = adsensePublisherId(process.env.NEXT_PUBLIC_ADSENSE_CLIENT);
   const credentials = process.env.WASFUN_ADSENSE_OAUTH_JSON;
-  if (!publisher || !credentials) return notConnected;
+  if (!publisher || !credentials) return { adsense: notConnected, adsenseSite: notConnected };
 
   // AdSense requires an authorized publisher. A Search Console service account
   // and the public ad tag cannot read an AdSense report.
   const { client_id, client_secret, refresh_token } = JSON.parse(credentials);
-  if (![client_id, client_secret, refresh_token].every((v) => typeof v === "string" && v.length > 0)) return unavailable;
+  if (![client_id, client_secret, refresh_token].every((v) => typeof v === "string" && v.length > 0)) return noReport;
   const signal = AbortSignal.timeout(6_000);
   const token = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST", cache: "no-store", signal,
     body: new URLSearchParams({ grant_type: "refresh_token", client_id, client_secret, refresh_token }),
   });
-  if (!token.ok) return unavailable;
+  if (!token.ok) return noReport;
   const { access_token } = await token.json();
-  if (typeof access_token !== "string" || !access_token) return unavailable;
+  if (typeof access_token !== "string" || !access_token) return noReport;
 
+  const read = (path: string) => fetch(`https://adsense.googleapis.com/v2/accounts/${publisher}/${path}`, {
+    headers: { Authorization: `Bearer ${access_token}` }, cache: "no-store", signal,
+  });
+  const [adsense, adsenseSite] = await Promise.all([
+    adsenseEarnings(days, now, read).catch(() => unavailable),
+    siteState(read).catch(() => unavailable),
+  ]);
+  return { adsense, adsenseSite };
+}
+
+type ReadAdsense = (path: string) => Promise<Response>;
+
+// sites.list has no domain filter. Keep only the exact site's review state.
+// The API does not supply the review reason, decision date or ads.txt status.
+async function siteState(read: ReadAdsense): Promise<SiteReading> {
+  const query = new URLSearchParams({ fields: "sites(domain,state),nextPageToken" });
+  for (let page = 0; page < 4; page++) {
+    const response = await read(`sites?${query}`);
+    if (!response.ok) return unavailable;
+    const { sites, nextPageToken } = await response.json();
+    const match = sites?.find((site: { domain?: string }) => site?.domain === "wasfun.lol");
+    if (match) {
+      const state = match.state;
+      if (state === "READY" || state === "GETTING_READY" || state === "REQUIRES_REVIEW" || state === "NEEDS_ATTENTION") {
+        return { status: "ok", state, checkedAt: new Date().toISOString() };
+      }
+      return unavailable;
+    }
+    if (typeof nextPageToken !== "string" || !nextPageToken) break;
+    query.set("pageToken", nextPageToken);
+  }
+  return unavailable;
+}
+
+async function adsenseEarnings(days: Days, now: number, read: ReadAdsense): Promise<AdsenseReading> {
   // Requests, matched requests and impressions tell zero earnings apart from
   // no ad asked for (a slot never pushed) and from ads asked for but unfilled.
   const query = new URLSearchParams([
@@ -54,9 +93,7 @@ async function adsenseEarnings(days: Days, now: number): Promise<AdsenseReading>
     query.set(prefix + ".month", String(date.getUTCMonth() + 1));
     query.set(prefix + ".day", String(date.getUTCDate()));
   }
-  const result = await fetch(`https://adsense.googleapis.com/v2/accounts/${publisher}/reports:generate?${query}`, {
-    headers: { Authorization: `Bearer ${access_token}` }, cache: "no-store", signal,
-  });
+  const result = await read(`reports:generate?${query}`);
   if (!result.ok) return unavailable;
   const report = await result.json();
   const cells = new Map<string, unknown>(
@@ -163,10 +200,10 @@ export async function paddleRevenue(days: Days, now: number): Promise<RevenueRea
 
 export async function loadRevenue(days: Days = 30) {
   const now = Date.now();
-  const [adsense, stripe, paddle] = await Promise.all([
-    adsenseEarnings(days, now).catch(() => unavailable),
+  const [report, stripe, paddle] = await Promise.all([
+    adsenseReport(days, now).catch(() => noReport),
     paidInvoices(days, now).catch(() => unavailable),
     paddleRevenue(days, now).catch(() => unavailable),
   ]);
-  return { adsense, stripe, paddle };
+  return { ...report, stripe, paddle };
 }

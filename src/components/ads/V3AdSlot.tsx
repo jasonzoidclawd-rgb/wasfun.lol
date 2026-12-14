@@ -1,7 +1,6 @@
 "use client";
 
 import { usePathname } from "@/i18n/navigation";
-import { railAllowed } from "@/lib/ads/adsense";
 import { AdSlot, type AdVariant } from "./AdSlot";
 
 /**
@@ -13,6 +12,6 @@ import { AdSlot, type AdVariant } from "./AdSlot";
  */
 export function V3AdSlot({ slot, variant, className, as }: { slot: string; variant?: AdVariant; className?: string; as?: "div" | "li" }) {
   const pathname = usePathname();
-  if (/^\/pick(\/|$)/.test(pathname) || !railAllowed(pathname)) return null;
+  if (/^\/pick(\/|$)/.test(pathname)) return null;
   return <AdSlot placement={slot} variant={variant} className={className} as={as} />;
 }

@@ -358,6 +358,11 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
           <h2>{copy.revenue}</h2>
           <dl className={styles.rows}>
             <div><dt>{copy.adDelivery}</dt><dd>{adsConfigured ? copy.enabled : copy.disabled}</dd></div>
+            <div><dt>{copy.adSite}</dt><dd>
+              {revenue.adsenseSite.status === "ok"
+                ? <>{copy.adState[revenue.adsenseSite.state]}<br />{copy.adChecked(revenue.adsenseSite.checkedAt)}</>
+                : revenueValue(revenue.adsenseSite)}
+            </dd></div>
             <div><dt>{copy.adRevenue} · {selected}d</dt><dd>{revenueValue(revenue.adsense)}</dd></div>
             <div><dt>{copy.adFill} · {selected}d</dt><dd>{!yieldNow ? copy.unavailable : yieldNow.fillRate === null ? "—" :
               `${formatDecimal(yieldNow.fillRate * 100, 1, "en")}% (${show(yieldNow.filled)} / ${show(yieldNow.filled + yieldNow.unfilled)})`}</dd></div>
