@@ -99,17 +99,25 @@ about how it works and which items it upgrades match the item table.
 The [test and two comparison pages](https://github.com/jasonzoidclawd-rgb/wasfun.lol/actions/runs/49182289999)
 were indexed with matching canonicals before this test.
 
-1. Use “Weapon of Destiny – ARAM Mayhem Item Upgrades” on the English
-   page while the guide and upgrade data are present. Keep Tickle Monster
-   and Jeweled Gauntlet unchanged. The paths in `pageTitleTest` in
-   `src/lib/vitals/site-changes.json` keep this comparison separate from
-   the property-wide dashboard. The entry records no assumed launch date.
-2. Record the deployment and when the [new title actually appears in Google](https://developers.google.com/search/docs/appearance/title-link).
-   Inspection alone cannot confirm which title Google displays. If it
-   never appears, record no exposure. Leave the effect unknown.
+[PR #699](https://github.com/jasonzoidclawd-rgb/wasfun.lol/pull/699)
+reached production on December 14, 2026 (Pacific time). The
+[release checked at 13:50 UTC](https://github.com/jasonzoidclawd-rgb/wasfun.lol/commit/68e653ac1be4949bee4f0a8a9ed6f21c0147d601)
+served “Weapon of Destiny – ARAM Mayhem Item Upgrades” on the English
+page. The other 12 locales kept localized titles. Both controls retained
+their previous titles. All 15 pages had their own canonical and 14 language
+links including the default.
+
+1. Keep the two controls unchanged. `pageTitleTest` in
+   `src/lib/vitals/site-changes.json` records the paths and deployment
+   separately from the property-wide dashboard.
+2. [URL Inspection after deployment](https://github.com/jasonzoidclawd-rgb/wasfun.lol/actions/runs/49301604196)
+   still showed December 11 as the last crawl of the target. Record
+   `firstObservedPacific` only when the [new title appears in Google](https://developers.google.com/search/docs/appearance/title-link).
+   A crawl date cannot establish the displayed title. Leave exposure
+   and the effect unknown while the observation is missing.
 3. Run the existing manual **Search segments** workflow with `title_window`
    set to the deployment date and first observed date separated by a comma
-   (`YYYY-MM-DD,YYYY-MM-DD`). Use [Pacific dates and finalized data](https://developers.google.com/webmaster-tools/v1/searchanalytics/query).
+   (`2026-12-14,YYYY-MM-DD`). Use [Pacific dates and finalized data](https://developers.google.com/webmaster-tools/v1/searchanalytics/query).
    The default compares 14 complete days before deployment with 14 after
    observation. The intervening dates are excluded. Incomplete coverage
    leaves a gap. The matched subset holds query, country and device
@@ -208,10 +216,21 @@ mock `/api/me/plan` and count new AdSense queue entries at 390, 1280 and 1760
 CSS pixels. Include navigation from a guide. Only eligible Free visits
 outside China may request units. Never click an ad during testing.
 
-When deployed, move `reference page ad eligibility` from `pending` into
-`changes` in the ledger with the actual Taipei deployment day and the next
-full day. Check onward clicks and reading time alongside requests, matched
-requests and estimated earnings. Leave the result open while review is pending.
+[PR #698](https://github.com/jasonzoidclawd-rgb/wasfun.lol/pull/698)
+reached production on December 14, 2026 (Taipei). At 13:50 UTC, the
+[deployed release](https://github.com/jasonzoidclawd-rgb/wasfun.lol/commit/68e653ac1be4949bee4f0a8a9ed6f21c0147d601)
+had no placement markers on Archmage, Tank Engine, Reload, Boots or the
+Ryze Plan and Pool tabs. Archmage remained indexable. Weapon of Destiny,
+Heartsteel and the Ryze overview retained placements. These checks used
+HTML only. They cannot confirm approval, delivery or earnings.
+
+The `reference page ad eligibility` row in the ledger excludes December 14
+and starts measuring on December 15, the first full Taipei day. Compare
+augment-page onward clicks and reading time with ad requests, matched
+requests and earnings for the same dates and markets. Record gaps while
+a reading is unavailable. The concurrent title experiment and the
+[One Hit Wonder guide update](https://github.com/jasonzoidclawd-rgb/wasfun.lol/pull/700)
+limit attribution.
 
 ## Profitability
 
