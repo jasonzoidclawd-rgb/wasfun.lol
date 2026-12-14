@@ -152,7 +152,7 @@ describe("verified augment interactions", () => {
     const basicHaste: Record<string, [string, string]> = {
       en: ["basic ability haste", "basic ability haste"], "zh-TW": ["基礎技能加速", "基礎技能加速"], "zh-CN": ["基础技能急速", "基础技能急速"], ja: ["通常スキルヘイスト", "通常スキルヘイスト"],
       ko: ["기본 스킬 가속", "기본 스킬 가속"], de: ["Fähigkeitstempo für Grundfähigkeiten", "Fähigkeitstempo für Grundfähigkeiten"], es: ["aceleración de habilidades básicas", "aceleración de habilidades básicas"],
-      fr: ["accélération des compétences de base", "accélération des compétences de base"], pl: ["przyspieszenia podstawowych umiejętności", "przyspieszenia podstawowych umiejętności"],
+      fr: ["accélération des compétences de base", "accélération des compétences de base"], pl: ["przyspieszenie podstawowych umiejętności", "przyspieszenia podstawowych umiejętności"],
       "pt-BR": ["Aceleração de Habilidade básica", "Aceleração de Habilidade básica"], ru: ["ускорение обычных умений", "ускорения обычных умений"], tr: ["temel yetenek hızı", "temel yetenek hızı"],
       vi: ["Điểm Hồi Kỹ Năng cơ bản", "Điểm Hồi Kỹ Năng cơ bản"],
     };
