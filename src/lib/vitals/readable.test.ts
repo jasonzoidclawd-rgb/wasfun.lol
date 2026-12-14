@@ -35,6 +35,13 @@ const body = toPlain({
 });
 
 describe("renderVitalsText (vitals as text a model can read)", () => {
+  it("keeps first-week Windows counts in the owner copy only", () => {
+    const report = { sections: { overlayData: { games: 6, windowsFirstWeek: { cn: { registered: 24680 } } } } };
+    expect(renderVitalsText(report, "claude")).toContain("24680");
+    expect(renderVitalsText(report, "neon")).not.toContain("24680");
+    expect(renderVitalsText(report, "neon")).toContain("games: 6");
+  });
+
   it("writes a missing reading as a gap, never as 0", () => {
     const text = renderVitalsText(body, "claude");
     expect(text).toMatch(/screenGames: 未讀到 \(gap\)/);

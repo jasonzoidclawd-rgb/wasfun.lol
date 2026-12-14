@@ -121,6 +121,30 @@ class SummaryTests(unittest.TestCase):
         self.assertEqual(out["activity"], {"games24h": 1, "games7d": 9, "uploaders": 2, "uploaders24h": 1,
                                            "gradedGames": 2, "gradedDevices": 1, "repeatDevices": 1})
 
+    def test_windows_first_week_reports_only_aggregate_counts_and_preserves_gaps(self):
+        row = {"win_cn_registered": "7", "win_cn_shared": "5", "win_cn_graded": "4", "win_cn_repeat": "1",
+               "win_unknown_registered": "0", "device_id": "private-device", "country": "US"}
+        out = m.build_summary(row, [], [], self.NOW, "2026-12-08T16:29:00Z")
+        self.assertEqual(out["overlay"]["windowsFirstWeek"], {
+            "cn": {"registered": 7, "shared": 5, "graded": 4, "repeat": 1},
+            "other": {"registered": None, "shared": None, "graded": None, "repeat": None},
+            "unknown": {"registered": 0, "shared": None, "graded": None, "repeat": None},
+        })
+        self.assertNotIn("private-device", json.dumps(out))
+
+    def test_windows_first_week_uses_processed_own_upload_dates_and_explicit_windows(self):
+        sql = m.summary_sql("p", self.NOW)
+        for market in ("cn", "other", "unknown"):
+            for stage in ("registered", "shared", "graded", "repeat"):
+                self.assertIn(f"AS win_{market}_{stage}", sql)
+        for clause in ("d.platform = 'windows'", "d.linked_at >= TIMESTAMP '2026-11-10 16:30:00+00'",
+                       "d.linked_at < TIMESTAMP '2026-12-08 16:30:00+00'", "d.country = 'CN'",
+                       "b.status = 'processed'", "tm.source = 'owned-history'", "b.created_at >= d.linked_at",
+                       "b.created_at < TIMESTAMP_ADD(d.linked_at, INTERVAL 7 DAY)",
+                       "b.created_at < TIMESTAMP '2026-12-08 16:30:00+00'",
+                       "DATE(b.created_at, 'Asia/Taipei')", "grade_days >= 2"):
+            self.assertIn(clause, sql)
+
     def test_versions_and_patches_sort_when_counts_tie_with_text(self):
         out = m.build_summary({}, [{"patch": "26.23", "games": "1"}, {"patch": None, "games": "1"},
                                    {"patch": "26.5", "games": "1"}],

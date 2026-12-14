@@ -191,6 +191,22 @@ describe("a change read day by day since it went live", () => {
   };
   const seen = new Map([["scroll", "2026-11-21"], ["page_view", "2026-11-21"], ["internal_link", "2026-11-21"]]);
 
+  it("reads installer clicks as events per 100 views, including repeat clicks and localized pages", async () => {
+    const read = async <T,>(_method: string, data: object): Promise<T> => {
+      const { dimensions, dateRanges } = (data as { requests: { dimensions: { name: string }[]; dateRanges: { startDate: string }[] }[] }).requests[0];
+      const prefix = dimensions[0].name === "date" ? ["20261211"] : [];
+      return { reports: [
+        { rows: [row([...prefix, "/zh-CN/overlay", "overlay_cta_click"], dateRanges[0].startDate === change.live ? 125 : 50)] },
+        { rows: [row([...prefix, "/zh-CN/overlay"], 100, 1000)] },
+      ] } as T;
+    };
+    const result = await checkChange(read, { ...change, template: "overlay", metrics: ["overlay_cta_click"] },
+      change.live, new Map([["overlay_cta_click", "2026-11-21"]]));
+    expect(result.metrics[0]).toMatchObject({ before: "50 per 100 views (50/100)", after: "125 per 100 views (125/100)", verdict: "up" });
+    expect(result.days![0].metrics[0].since.text).toContain("125 per 100 views");
+    expect(result.days![0].metrics[0].since.text).not.toMatch(/NaN|%/);
+  });
+
   it("gives each day its count and denominator, a running total with its range, and marks thin days", async () => {
     const result = await checkChange(request, change, "2026-12-13", seen);
     expect(result.days?.map((d) => [d.day, d.n, d.views, d.thin])).toEqual([

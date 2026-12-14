@@ -2,7 +2,28 @@ import { expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
 import { OverlayDataSection } from "./OverlayDataSection";
-import { PARTICIPANT_FIELDS, type OverlayData } from "@/lib/vitals/overlay-data";
+import { emptyOverlayData, PARTICIPANT_FIELDS, type OverlayData } from "@/lib/vitals/overlay-data";
+
+it("keeps Windows first-week counts separate from downloads and labels incomplete observation", () => {
+  const base = emptyOverlayData(new Date("2026-12-14T05:10:00Z"), "ok");
+  const render = (data: OverlayData) => renderToStaticMarkup(createElement(OverlayDataSection, { data }));
+  const zero = { registered: 0, shared: 0, graded: 0, repeat: 0 };
+  const html = render({ ...base, source: "bigquery", windowsFirstWeek: {
+    cn: { registered: 14, shared: 11, graded: 5, repeat: 2 }, other: zero, unknown: { ...zero, registered: 42 },
+  } });
+  expect(html).toContain("China (CN)</th><td>14</td><td>11</td><td>5</td><td>2</td>");
+  expect(html).toContain("Other known</th><td>0</td>");
+  expect(html).toContain("Unknown</th><td>42</td>");
+  expect(html).toContain("28 days");
+  expect(html).toContain("less than seven days");
+  expect(html).toContain("WeGame");
+  expect(html).toContain("Taipei");
+  for (const source of ["supabase", "bigquery"] as const) {
+    const missing = render({ ...base, source });
+    expect(missing).toContain("First-week counts unavailable");
+    expect(missing).not.toContain("China (CN)</th>");
+  }
+});
 
 it("shows each count with its denominator, a gap as a dash, and no win rate", () => {
   const data: OverlayData = {

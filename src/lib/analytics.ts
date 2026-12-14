@@ -225,6 +225,11 @@ function normalizeProperties(
     return typeof to === "string" && /^[a-z][a-z-]{0,30}$/.test(to) ? { to } : undefined;
   }
 
+  if (event === "overlay_cta_click") {
+    const installer = properties.installer;
+    return installer === "windows" || installer === "mac" ? { installer } : undefined;
+  }
+
   if (event === "overlay_promo_click") {
     const from = properties.from;
     return typeof from === "string" && (OVERLAY_PROMO_SOURCES as readonly string[]).includes(from) ? { from } : undefined;
@@ -264,7 +269,7 @@ function normalizeProperties(
     return typeof slot === "string" && /^[a-zA-Z0-9_-]+$/.test(slot) ? { slot } : undefined;
   }
 
-  // page_view and CTA/auth events carry no custom properties, so form data,
+  // page_view and remaining CTA/auth events carry no custom properties, so form data,
   // query text and other user-controlled values never reach Clarity from here.
   return undefined;
 }

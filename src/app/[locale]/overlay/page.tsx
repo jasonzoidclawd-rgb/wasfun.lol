@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-/** null: the session lookup failed; the page then offers the download and the route still asks for sign-in. */
+/** A failed session lookup leaves the public download available. */
 async function readSignedIn(): Promise<boolean | null> {
   try {
     const supabase = await createClient();
@@ -142,7 +142,8 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
       </section>
 
       <div className="mt-14 grid items-start gap-4 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <section id="get" className="bc-card scroll-mt-24 p-[clamp(18px,3vw,28px)]" aria-labelledby="overlay-get">
+        <section id="get" data-track-section={open && platforms.length ? "overlay-download" : undefined}
+          className="bc-card scroll-mt-24 p-[clamp(18px,3vw,28px)]" aria-labelledby="overlay-get">
           <h2 id="overlay-get" className="bc-h2">{t("getTitle")}</h2>
           {!open ? (
             <p className="mt-4 text-[15.5px] text-[var(--color-text-secondary)]">{t("notYet")}</p>
@@ -164,6 +165,12 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
                 )}
                 {platforms.includes("mac") && (
                   <p className="text-[13px] leading-normal text-[var(--color-text-muted)]">{t("downloadMacGatekeeper")}</p>
+                )}
+                {platforms.includes("windows") && (
+                  <p className="text-[14px] leading-relaxed text-[var(--color-text-secondary)]">
+                    {t("weGameNote")}{" "}
+                    <a className="bc-link" href="#overlay-setup">{t("setupTitle")}</a>
+                  </p>
                 )}
                 {release && (
                   <p className="text-[13px] leading-normal text-[var(--color-text-muted)]">
@@ -211,7 +218,7 @@ export default async function OverlayPage({ params }: { params: Promise<{ locale
             <p className="mt-3.5 text-[13px] leading-normal text-[var(--color-text-muted)]">{t("rules")}</p>
           </section>
           <section className="bc-card p-[clamp(18px,3vw,28px)]" aria-labelledby="overlay-setup">
-            <h2 id="overlay-setup" className="bc-label">{t("setupTitle")}</h2>
+            <h2 id="overlay-setup" tabIndex={-1} className="bc-label scroll-mt-24">{t("setupTitle")}</h2>
             <ul className="mt-3.5 space-y-2.5 text-[15px] leading-normal text-[var(--color-text-secondary)]" role="list">
               <li>• {t("setupBorderless")}</li>
               <li>• {t("setupFront")}</li>

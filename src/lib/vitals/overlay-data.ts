@@ -3,8 +3,8 @@
  * (telemetry_matches / telemetry_participants / telemetry_round_choices, filled from
  * each upload by src/lib/telemetry/drain.ts). Owner-only; only counts leave this module,
  * never a game, a device or a player, and never a win rate (Riot policy risk).
- * Every count is read from Supabase with PostgREST's exact count; a count that
- * cannot be read is null and shows as a gap, never as zero. Participant fill counts are
+ * Use the hourly mirror when fresh. The live Supabase fallback omits the Windows
+ * first-week breakdown. A missing count stays a gap. Live participant fill counts are
  * one RPC scan (participantCounts), reads run two at a time, and the page shows a
  * cached reading (loadOverlayData) instead of rescanning every refresh.
  */
@@ -29,6 +29,8 @@ export const PARTICIPANT_FIELDS = [
 export const BATCH_STATUSES = ["processed", "stored", "quarantined"] as const;
 
 export type Count = number | null;
+export type WindowsWeekCounts = { registered: number; shared: number; graded: number; repeat: number };
+export type WindowsFirstWeek = Record<"cn" | "other" | "unknown", WindowsWeekCounts>;
 export type OverlayData = {
   status: "ok" | "not-connected" | "counting";
   at: string;
@@ -44,6 +46,8 @@ export type OverlayData = {
   rounds: { total: Count; selected: Count; graded: Count };
   batches: Record<(typeof BATCH_STATUSES)[number], Count>;
   uploaders: Count;
+  /** Windows registrations in the past 28 days, by last known upload country. */
+  windowsFirstWeek?: WindowsFirstWeek | null;
   versions: { version: string; devices: number }[] | null;
 };
 
