@@ -114,7 +114,7 @@ describe("Paddle revenue in /admin/vitals", () => {
     expect(url).toContain("status=completed");
   });
 
-  test("Neon's copy of /admin/vitals leaves out membership revenue from both providers", () => {
-    expect(read("src/lib/vitals/readable.ts")).toMatch(/revenue: \["stripe", "paddle"\]/);
+  test("Neon's copy leaves out both membership providers and the owner's site review", () => {
+    expect(read("src/lib/vitals/readable.ts")).toMatch(/revenue: \["stripe", "paddle", "adsenseSite"\]/);
   });
 });

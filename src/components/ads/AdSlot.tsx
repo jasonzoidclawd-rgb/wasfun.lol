@@ -1,13 +1,22 @@
 "use client";
 
-import { adPreviewOn, adUnitId, resolveAdUnitSlot } from "@/lib/ads/adsense";
+import { adPreviewOn, adUnitId, railAllowed, resolveAdUnitSlot } from "@/lib/ads/adsense";
+import { usePathname } from "@/i18n/navigation";
 import { shouldLoadAds } from "@/lib/ads/consent";
 import { adPolicyForMarket, slotModeFor } from "@/lib/ads/market-policy";
 import { track } from "@/lib/analytics";
 import { useCountry, usePlan } from "@/lib/plans/usePlan";
 import { HousePromoSlot } from "./HousePromoSlot";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
+
+export const AdDetailPath = createContext<string | null>(null);
+
+export function useAdPage() {
+  const pathname = usePathname();
+  const allowed = railAllowed(pathname, useContext(AdDetailPath));
+  return { pathname, allowed };
+}
 
 const ADS_ENABLED = process.env.NEXT_PUBLIC_ADS_ENABLED;
 const AD_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
@@ -157,6 +166,7 @@ export function AdSlot({
   as?: "div" | "li";
 }) {
   const plan = usePlan();
+  const { pathname, allowed } = useAdPage();
   const mode = slotModeFor(adPolicyForMarket(useCountry()), placement);
   const unit = resolveAdUnitSlot(placement, UNITS);
   const pushed = useRef(false);
@@ -172,8 +182,10 @@ export function AdSlot({
   const viewableTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const member = plan === "member" || plan === "vip";
   const free = adsLive && plan === "free";
-  const active = free && mode === "ad";
-  const house = free && mode === "house";
+  const active = free && allowed && mode === "ad";
+  // Keep the existing CN first-party promo on eligible in-flow breaks.
+  const house = free && mode === "house" &&
+    (allowed || (placement === "v3-augment-mid" && /^\/augments\/[^/]+\/?$/.test(pathname)));
 
   useEffect(() => {
     // A unit hidden at this width (the rail below its breakpoint) has no size
@@ -272,6 +284,7 @@ export function AdSlot({
   // Members see nothing, and neither does anyone while ads are switched off
   // for this build: an empty reserved box would only be a gap.
   if (member || !adSlotsOn) return null;
+  if (!allowed && !house) return null;
   // A market that skips this slot: nothing, once the plan says the visitor is free.
   if (free && mode === "none") return null;
   const shown = active || AD_PREVIEW;

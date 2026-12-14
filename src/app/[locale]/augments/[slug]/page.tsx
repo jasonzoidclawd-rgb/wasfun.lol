@@ -2,6 +2,7 @@ import { ClientMessages } from "@/components/i18n/ClientMessages";
 import type { Metadata } from "next";
 import { NOINDEX, augmentIndexable } from "@/lib/seo/indexing";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
+import { AdRailFrame } from "@/components/ads/AdRailFrame";
 import { MemberAugmentDepth } from "@/components/member/MemberAugmentDepth";
 import { augmentPageCarriesAds } from "@/lib/ads/adsense";
 import { OverlayPromo } from "@/components/overlay/OverlayPromo";
@@ -633,7 +634,7 @@ export default async function AugmentDetailPage({
     tl("anyChampion");
 
   return (
-    <ClientMessages scope="augment"><>
+    <ClientMessages scope="augment"><AdRailFrame detailPath={live && guide?.length ? route : null}>
       <JsonLd data={augmentJsonLd} />
       <EntityOpen event="augment_open" slug={augment.slug} />
       <div className="pb-[72px]" data-augment-guide={augment.slug}>
@@ -941,7 +942,7 @@ export default async function AugmentDetailPage({
 
         {/* Under 1200px, where the side rail (rail-augment) is hidden: an ad break after the first-screen answers. */}
         {augmentPageCarriesAds(augment.availability?.status) && (
-          <div className="mt-8 min-[1200px]:hidden">
+          <div className="mt-8 empty:hidden min-[1200px]:hidden">
             <V3AdSlot slot="v3-augment-mid" />
           </div>
         )}
@@ -975,11 +976,11 @@ export default async function AugmentDetailPage({
         </div>
         <ReportLink path={`/augments/${augment.slug}`} locale={locale} className="mt-8" />
         {augmentPageCarriesAds(augment.availability?.status) && (
-          <div className="mt-10">
+          <div className="mt-10 empty:hidden">
             <V3AdSlot slot="v3-augment" />
           </div>
         )}
       </div>
-    </></ClientMessages>
+    </AdRailFrame></ClientMessages>
   );
 }

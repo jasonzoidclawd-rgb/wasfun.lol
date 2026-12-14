@@ -8,9 +8,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 const plan = vi.hoisted(() => ({ current: "free" as "free" | "member" | "vip" | null }));
-const route = vi.hoisted(() => ({ pathname: "/augments/tank-engine" }));
-vi.mock("@/lib/plans/usePlan", () => ({ usePlan: () => plan.current, useCountry: () => null }));
-vi.mock("@/i18n/navigation", () => ({ usePathname: () => route.pathname }));
+const route = vi.hoisted(() => ({ pathname: "/", country: "US" }));
+vi.mock("@/lib/plans/usePlan", () => ({ usePlan: () => plan.current, useCountry: () => route.country }));
+vi.mock("@/i18n/navigation", () => ({ usePathname: () => route.pathname, Link: "a" }));
 vi.mock("next-intl", () => ({ useTranslations: () => (k: string) => k }));
 
 import { AD_PLACEMENTS, adPreviewOn, augmentPageCarriesAds } from "../ads/adsense";
@@ -33,14 +33,16 @@ async function build(env: Record<string, string>) {
     ...(await import("@/components/ads/AdRailFrame")),
   };
 }
-const html = (type: unknown, props: Record<string, unknown> = {}, ...children: unknown[]) =>
-  renderToStaticMarkup(createElement(type as never, props as never, ...(children as never[])));
+const element = (type: unknown, props: Record<string, unknown> = {}, ...children: unknown[]) =>
+  createElement(type as never, props as never, ...(children as never[]));
+const html = (...args: Parameters<typeof element>) => renderToStaticMarkup(element(...args));
 const page = createElement("p", null, "page");
 
 afterEach(() => {
   vi.unstubAllEnvs();
   plan.current = "free";
-  route.pathname = "/augments/tank-engine";
+  route.pathname = "/";
+  route.country = "US";
 });
 
 describe("a build with ads off (today's production)", () => {
@@ -80,6 +82,46 @@ describe("the preview (development only)", () => {
 });
 
 describe("a build with ads on", () => {
+  test("the same content decision governs both rails, inline slots and direct units", async () => {
+    const b = await build(LIVE);
+    const detailPaths = ["/augments/with-guide", "/items/exclusive"];
+    const frame = (detailPath: string | null = detailPaths.includes(route.pathname) ? route.pathname : null) => {
+      const slots = [
+        createElement(b.V3AdSlot, { key: "mid", slot: "v3-augment-mid" }),
+        createElement(b.V3AdSlot, { key: "end", slot: "v3-augment" }),
+        element(b.AdBeside, { key: "side", slot: "rail-augment" }, page),
+        createElement(b.AdSlot, { key: "raw", placement: "rail" }),
+      ];
+      const child = /^\/(augments|items)\//.test(route.pathname)
+        ? element(b.AdRailFrame, { detailPath }, ...slots) : slots;
+      const result = html(b.AdRailFrame, {}, child);
+      expect(result.match(/<main\b/g)).toHaveLength(1);
+      return result;
+    };
+    for (const path of ["/augments/with-guide", "/items/exclusive", "/champions/yasuo", "/augments"]) {
+      route.pathname = path;
+      expect(frame(), path).toContain('data-ad-slot="1234567890"');
+    }
+    for (const path of ["/augments/without-guide", "/items/standard", "/champions/yasuo/plan", "/champions/yasuo/pool", "/pick/yasuo"]) {
+      route.pathname = path;
+      expect(frame(), path).toContain("<p>page</p>");
+      expect(frame(), path).not.toMatch(/data-ad-|<aside|adsbygoogle|<ins|grid-cols/);
+    }
+    route.pathname = "/augments/without-guide";
+    expect(frame("/augments/with-guide")).not.toContain("data-ad-slot");
+    route.country = "CN";
+    expect(frame()).toContain('data-house-promo="v3-augment-mid"');
+    expect(frame()).not.toMatch(/data-ad-client|data-ad-slot|adsbygoogle|<ins|<aside/);
+    for (plan.current of [null, "member", "vip"] as const) expect(frame()).not.toMatch(/data-house-promo|data-ad-slot/);
+  });
+
+  test("only the rendered guide or an exclusive item can enable detail placements", () => {
+    const read = (file: string) => readFileSync(`src/app/[locale]/${file}.tsx`, "utf8");
+    expect(read("layout")).not.toMatch(/adDetailPaths|riotAugmentRecord|lib\/seo\/indexing/);
+    expect(read("augments/[slug]/page")).toContain("detailPath={live && guide?.length ? route : null}");
+    expect(read("items/[identifier]/page")).toContain("detailPath={data.mayhemExclusive.includes(item) ? route : null}");
+  });
+
   test("each slot reserves its size before the ad arrives and carries the one ad unit", async () => {
     const b = await build(LIVE);
     const inline = html(b.V3AdSlot, { slot: "v3-home" });
@@ -182,7 +224,7 @@ describe("placements", () => {
 describe("retired augments", () => {
   // A removed or legacy augment's page is a short note (about 120 words, no
   // grade, no stats): an ad there would sit on a screen with little content.
-  test("only live, disabled and unconfirmed augment pages carry the in-page slot", () => {
+  test("a removed or legacy page cannot offer even the first-party promo", () => {
     expect(augmentPageCarriesAds("confirmed_live")).toBe(true);
     expect(augmentPageCarriesAds("disabled")).toBe(true);
     expect(augmentPageCarriesAds(undefined)).toBe(true);
@@ -192,6 +234,6 @@ describe("retired augments", () => {
 
   test("the augment page asks before placing its slot", () => {
     const src = readFileSync("src/app/[locale]/augments/[slug]/page.tsx", "utf8");
-    expect(src).toMatch(/augmentPageCarriesAds\(augment\.availability\?\.status\)\s*&&\s*\(\s*<div className="mt-10">\s*<V3AdSlot slot="v3-augment"/);
+    expect(src).toMatch(/augmentPageCarriesAds\(augment\.availability\?\.status\)\s*&&\s*\(\s*<div className="mt-10 empty:hidden">\s*<V3AdSlot slot="v3-augment"/);
   });
 });

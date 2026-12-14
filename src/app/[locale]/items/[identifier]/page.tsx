@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { NOINDEX, itemIndexable } from "@/lib/seo/indexing";
+import { AdRailFrame } from "@/components/ads/AdRailFrame";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link, permanentRedirect } from "@/i18n/navigation";
@@ -364,7 +365,7 @@ export default async function ItemDetailPage({
   const showNotes = englishPage && !!item.wikiNotes?.length && (!isModified || effectBlocks.length > 0);
 
   return (
-    <>
+    <AdRailFrame detailPath={data.mayhemExclusive.includes(item) ? route : null}>
       <JsonLd data={itemJsonLd} />
       <div className="pb-[72px]">
         {/* ─── Header (Broadcast): chrome build-rate frame, name, the price box ─── */}
@@ -638,7 +639,7 @@ export default async function ItemDetailPage({
           </aside>
         </div>
       </div>
-    </>
+    </AdRailFrame>
   );
 }
 
