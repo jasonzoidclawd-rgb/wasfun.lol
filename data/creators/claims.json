@@ -8343,5 +8343,151 @@
   "measure": "實戰或回放觀測：V130：同一張地圖的中間傳送門，藍方與紅方各記一次游標變成綠點時離傳送門中心的距離；另看走進傳送門正中間但沒點擊時會不會傳送",
   "patch": "26.24",
   "checked_at": "2026-12-14"
+ },
+ {
+  "id": "erdeng-6b1f97c6-echo-cast-clone-no-cd",
+  "creator": "erdeng-binggan",
+  "video_id": "6b1f97c6000000000d031d81",
+  "url": "https://www.xiaohongshu.com/explore/6b1f97c6000000000d031d81",
+  "t": "0:18",
+  "claim": "逆命拿到共鳴施放時，被強化的技能每放一次就多一個分身重放一次，分身本身沒有另外的冷卻，清兵和打人都吃得到。",
+  "champion": "twistedfate",
+  "augment": "echo-cast",
+  "kind": "mechanic",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json Ability_SelfAOE_DoubleCast values",
+    "note": "數值只有 CloneDamageRatio 1.0、DelayTime 0.25 秒、CloneMoveToDistance 500、CloneDuration 4，沒有任何冷卻欄位，與「分身不另計冷卻」一致。缺口：我們的檔案沒有寫逆命是哪一招被強化（影片暗示 Q 萬用卡牌）；另 wiki 寫分身最長存在 7 秒，CommunityDragon 寫 CloneDuration 4，兩者不一致"
+   },
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json echo-cast wikiDescription",
+    "note": "每次施放被強化的技能都會召喚分身並在 0.25 秒後重放，未提冷卻"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-15"
+ },
+ {
+  "id": "erdeng-6b1f97c6-tf-q-80-haste",
+  "creator": "erdeng-binggan",
+  "video_id": "6b1f97c6000000000d031d81",
+  "url": "https://www.xiaohongshu.com/explore/6b1f97c6000000000d031d81",
+  "t": "0:42",
+  "claim": "逆命有 80 點技能急速時，滿級 Q 的冷卻大約降到 2.8 秒（兩秒多一次）。",
+  "champion": "twistedfate",
+  "augment": null,
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json twistedfate Q cooldown_coefficients",
+    "note": "Q 5 級冷卻 5 秒；5 × 100/(100+80) = 2.78 秒，與「兩秒多」一致。public/data/champion-mode-balance.json 沒有逆命的大混戰修正，所以不加模式加成"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-15"
+ },
+ {
+  "id": "erdeng-6b1f97c6-echo-cast-tf-build",
+  "creator": "erdeng-binggan",
+  "video_id": "6b1f97c6000000000d031d81",
+  "url": "https://www.xiaohongshu.com/explore/6b1f97c6000000000d031d81",
+  "t": "0:35",
+  "claim": "逆命拿共鳴施放：第一件盧登、第二件大天使；有減冷卻增幅時走輸出（暗影烈焰、虛空法杖、死亡帽、中婭沙漏），沒有時走均衡（暗影烈焰、地平線聚焦、腐花、死亡帽），均衡這套六件的技能急速合計 80。",
+  "champion": "twistedfate",
+  "augment": "echo-cast",
+  "kind": "build",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/items.json 6655/3003/4645/4628/3137/3089/3135/3157",
+    "note": "裝備由畫面圖示與價格比對（2750/2900/3200/2700/3000/3500；3000/3500/3250）。均衡套技能急速 10+25+0+25+20+0 = 80，與影片說的 80 一致；輸出套 10+25 = 35"
+   },
+   {
+    "source_kind": "aramkit",
+    "ref": "data/internal/champion-build-feed.json twistedfate builds (all augments)",
+    "note": "ARAMKit 逆命最常見核心是盧登→暗影烈焰→死亡帽，大天使第二件是這支影片的特殊路線；ARAMKit 沒有分共鳴施放的出裝"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-15"
+ },
+ {
+  "id": "fytzjy-duTospMVlgE-zilean-ohw-q-8s-56pct",
+  "creator": "fytzjy",
+  "video_id": "duTospMVlgE",
+  "url": "https://www.youtube.com/watch?v=duTospMVlgE",
+  "t": "1:24",
+  "claim": "極靈把一片歌手綁在 Q（定時炸彈）：滿級 Q 冷卻固定 8 秒不再縮短；面板約 75 技能急速時，Q 多出約 56% 傷害。",
+  "champion": "zilean",
+  "augment": "one-hit-wonder",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/abilities.json zilean Q cooldown",
+    "note": "Q 冷卻 10/9.5/9/8.5/8 秒，滿級 8 秒，與影片一致；champion-mode-balance.json 極靈大混戰沒有技能修正"
+   },
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json one-hit-wonder wikiDescription",
+    "note": "每 10 技能急速 +7.5% 傷害：56% ÷ 7.5% × 10 ≈ 75 急速（75 急速 = 56.25%）。影片沒拍到面板急速，所以 75 是反推，不是讀到的"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-15"
+ },
+ {
+  "id": "fytzjy-duTospMVlgE-mad-scientist-small-ohw",
+  "creator": "fytzjy",
+  "video_id": "duTospMVlgE",
+  "url": "https://www.youtube.com/watch?v=duTospMVlgE",
+  "t": "1:02",
+  "claim": "瘋狂科學家抽到變小時給的技能急速，會被一片歌手換成綁定技能的增傷，所以兩種體型都有用。",
+  "champion": "zilean",
+  "augment": "mad-scientist",
+  "kind": "interaction",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json mad-scientist / one-hit-wonder wikiDescription",
+    "note": "瘋狂科學家變小給 70 技能急速；一片歌手的 wiki 寫增幅給的急速也算，照此 70 急速 = +52.5% 傷害。我們沒有實測，只有 wiki 這樣寫"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-15"
+ },
+ {
+  "id": "pobe-Ifuso_En8RQ-caitlyn-wod-endless-hunger-omnivamp",
+  "creator": "pobe",
+  "video_id": "Ifuso_En8RQ",
+  "url": "https://www.youtube.com/watch?v=Ifuso_En8RQ",
+  "t": "0:43",
+  "claim": "凱特琳把命定武器放在無盡飢渴上，靠擊殺把全能吸血堆到 112.5%，再拿寶石手環讓大絕能暴擊，一發大絕就把自己補滿血。",
+  "champion": "caitlyn",
+  "augment": "weapon-of-destiny",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "src/lib/augments/weapon-of-destiny.ts PANEL_CHECKED 2517 (+3 AD / +2.5% omnivamp per upgrade); data/internal/items.json 2517 Endless Hunger 65 AD / 5% omnivamp",
+    "note": "112.5% = 5% + 2.5% × 43 次升級，整數吻合我們的每次升級表（同時應有 65 + 3 × 43 = 194 物攻，影片沒拍到物攻）。韓文由我們讀，無母語校對；112.5% 是影片畫面上的讀數，未驗證"
+   },
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json jeweled-bracelet / weapon-of-destiny wikiDescription",
+    "note": "寶石手環讓技能可以暴擊；命定武器每次擊殺給 200 金等值屬性、平均分給各項"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-15"
  }
 ]
