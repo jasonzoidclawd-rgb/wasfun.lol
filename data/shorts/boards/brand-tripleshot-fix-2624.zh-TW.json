@@ -1,0 +1,218 @@
+{
+ "header": [
+  "26.24 布蘭德 [[c:tripleshot-fix-2624]]",
+  "R 配三連射修好了"
+ ],
+ "game_audio": true,
+ "voice": "zh-TW-HsiaoChenNeural",
+ "rate": "+15%",
+ "guide": "/zh-TW/augments/tripleshot",
+ "clip_starts": {
+  "plain/brand-t686-720.mp4": 686.0,
+  "plain/brand-t808-823.mp4": 808.0,
+  "plain/brand-t1009-1038.mp4": 1009.0,
+  "plain/brand-t1170-1190.mp4": 1170.0,
+  "plain/brand-t1215-1231.mp4": 1215.0,
+  "plain/brand-t1690-1720.mp4": 1690.0
+ },
+ "kills": {
+  "claim": "br2624-kill-timeline",
+  "times": [
+   251.6,
+   271.3,
+   312.0,
+   390.7,
+   509.4,
+   563.7,
+   603.4,
+   604.1,
+   700.5,
+   700.5,
+   706.1,
+   712.2,
+   762.0,
+   814.6,
+   814.7,
+   815.3,
+   912.1,
+   912.8,
+   934.8,
+   952.4,
+   1015.3,
+   1021.6,
+   1030.8,
+   1078.2,
+   1125.4,
+   1221.5,
+   1223.6,
+   1223.6,
+   1275.9,
+   1358.4,
+   1371.3,
+   1374.6,
+   1399.3,
+   1429.6,
+   1429.8,
+   1490.9,
+   1529.6,
+   1551.1,
+   1606.4
+  ]
+ },
+ "scenes": [
+  {
+   "kind": "clip",
+   "clip": "plain/brand-t686-720.mp4",
+   "from": 11.5,
+   "seconds": 7.0,
+   "say": "二六點二四修好了：布蘭德的 R 配三連射，彈到同一個目標不會再失效 [[c:tripleshot-fix-2624]]",
+   "sub": "*26.24* 修好：大絕配三連射，彈同一目標*不再失效* [[c:tripleshot-fix-2624]]"
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/brand-t686-720.mp4",
+   "from": 18.5,
+   "seconds": 6.0,
+   "say": "這場剛好帶了三連射 [[c:br2624-augments]]",
+   "sub": "這場帶了*三連射* [[c:br2624-augments]]"
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/brand-t686-720.mp4",
+   "from": 24.5,
+   "seconds": 6.8,
+   "say": "四殺！ [[c:br2624-multis]]",
+   "sub": "*四殺*！ [[c:br2624-multis]]",
+   "zoom": {
+    "at": 1.6,
+    "scale": 1.7,
+    "focus": [
+     0.5,
+     0.27
+    ]
+   }
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/brand-t808-823.mp4",
+   "from": 3.6,
+   "seconds": 8.9,
+   "say": "火一點就連成一片，三殺 [[c:br2624-multis]]",
+   "sub": "火一點就*連成一片*，*三殺* [[c:br2624-multis]]",
+   "transition": "whip"
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/brand-t1009-1038.mp4",
+   "from": 3.0,
+   "seconds": 8.0,
+   "say": "再一波",
+   "sub": "再一波"
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/brand-t1009-1038.mp4",
+   "from": 11.0,
+   "seconds": 8.0,
+   "say": "燒著的人一個一個倒",
+   "sub": "燒著的人*一個一個倒*"
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/brand-t1009-1038.mp4",
+   "from": 19.0,
+   "seconds": 8.0,
+   "say": "又是三殺 [[c:br2624-multis]]",
+   "sub": "又是*三殺* [[c:br2624-multis]]"
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/brand-t1170-1190.mp4",
+   "from": 0.0,
+   "seconds": 6.0,
+   "say": "三連射：指定的那一招，會多鎖定前方兩名敵軍 [[c:tripleshot-text]]",
+   "sub": "指定那招*多鎖* *2* 名敵軍 [[c:tripleshot-text]]",
+   "transition": "zoom"
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/brand-t1170-1190.mp4",
+   "from": 6.0,
+   "seconds": 6.0,
+   "say": "雙響炮多射飛彈加暴擊，蜜蜂來襲丟爆炸蜂巢 [[c:br-card-1415]] [[c:br-card-3086]]",
+   "sub": "*雙響炮* 多射飛彈、*蜜蜂* 丟蜂巢 [[c:br-card-1415]] [[c:br-card-3086]]"
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/brand-t1170-1190.mp4",
+   "from": 12.0,
+   "seconds": 6.0,
+   "say": "出裝兩件燒傷，黑焰火炬加黎安卓的折磨 [[c:br2624-burn]]",
+   "sub": "*黑焰火炬* + *黎安卓的折磨* 燒傷 [[c:br2624-burn]]",
+   "transition": "zoom",
+   "build": {
+    "title": "結算身上 [[c:br2624-items]]",
+    "at": 0.3,
+    "items": [
+     {
+      "image": "items/4645_shadowflame.png",
+      "name": "黯影之炎"
+     },
+     {
+      "image": "items/2503_blackfiretorch64.png",
+      "name": "黑焰火炬"
+     },
+     {
+      "image": "items/6676_marksman_t3_thecollector.png",
+      "name": "蒐集者"
+     },
+     {
+      "image": "items/3089_mage_t3_deathcap.png",
+      "name": "死亡之帽"
+     },
+     {
+      "image": "items/3020_class_t2_sorcerersshoes.png",
+      "name": "法師之靴"
+     },
+     {
+      "image": "items/6653_mage_t4_liandrysanguish.png",
+      "name": "黎安卓的折磨"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/brand-t1215-1231.mp4",
+   "from": 3.5,
+   "seconds": 10.5,
+   "say": "又一次三殺 [[c:br2624-multis]]",
+   "sub": "又一次*三殺* [[c:br2624-multis]]",
+   "transition": "whip",
+   "zoom": {
+    "at": 4.0,
+    "scale": 1.6,
+    "focus": [
+     0.5,
+     0.27
+    ]
+   }
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/brand-t1690-1720.mp4",
+   "from": 16.8,
+   "seconds": 6.5,
+   "say": "三十九殺，傷害十個人最高，贏了 [[c:br2624-kda]] [[c:br2624-damage]]",
+   "sub": "*39* 殺、傷害 *10* 人最高、*勝利* [[c:br2624-kda]] [[c:br2624-damage]]"
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/brand-t1690-1720.mp4",
+   "from": 23.3,
+   "seconds": 6.5,
+   "say": "R 配三連射修好了，布蘭德你第一個增幅會拿它嗎？",
+   "sub": "修好之後，布蘭德*第一個增幅*拿它嗎？"
+  }
+ ]
+}

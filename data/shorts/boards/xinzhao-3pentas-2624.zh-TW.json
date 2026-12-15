@@ -1,0 +1,268 @@
+{
+ "header": [
+  "三度傷害趙信",
+  "一場三次五殺 [[c:xz2624-multis]]"
+ ],
+ "game_audio": true,
+ "voice": "zh-TW-HsiaoChenNeural",
+ "rate": "+15%",
+ "guide": "/zh-TW/augments/third-times-the-harm",
+ "clip_starts": {
+  "plain/xinzhao-t926-956.mp4": 926.0,
+  "plain/xinzhao-t1202-1230.mp4": 1202.0,
+  "plain/xinzhao-t1339-1366.mp4": 1339.0,
+  "plain/xinzhao-t1065-1085.mp4": 1065.0,
+  "plain/xinzhao-t1757-1797.mp4": 1757.0
+ },
+ "kills": {
+  "claim": "xz2624-kill-timeline",
+  "times": [
+   95.0,
+   145.8,
+   148.8,
+   199.4,
+   205.8,
+   348.5,
+   400.5,
+   498.6,
+   657.8,
+   663.8,
+   681.7,
+   750.0,
+   755.0,
+   838.5,
+   841.6,
+   932.1,
+   936.2,
+   940.4,
+   943.0,
+   948.1,
+   990.7,
+   996.6,
+   1141.1,
+   1150.4,
+   1208.4,
+   1209.4,
+   1216.5,
+   1219.8,
+   1222.3,
+   1345.7,
+   1349.7,
+   1352.8,
+   1357.5,
+   1358.9,
+   1478.9,
+   1487.0,
+   1490.5,
+   1503.6,
+   1539.8,
+   1546.5,
+   1561.2,
+   1569.2,
+   1612.0,
+   1614.1,
+   1656.0,
+   1662.8,
+   1668.8,
+   1759.3
+  ]
+ },
+ "scenes": [
+  {
+   "kind": "clip",
+   "clip": "plain/xinzhao-t926-956.mp4",
+   "from": 3.0,
+   "seconds": 6.0,
+   "say": "一場三次五殺，這是第一次 [[c:xz2624-multis]]",
+   "sub": "一場*三次五殺*，這是*第一次* [[c:xz2624-multis]]"
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/xinzhao-t926-956.mp4",
+   "from": 9.0,
+   "seconds": 6.0,
+   "say": "槍一甩，直接衝進人堆",
+   "sub": "槍一甩，直接*衝進人堆*"
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/xinzhao-t926-956.mp4",
+   "from": 15.0,
+   "seconds": 6.0,
+   "say": "殘血的一個都跑不掉",
+   "sub": "殘血的*一個都跑不掉*"
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/xinzhao-t926-956.mp4",
+   "from": 21.0,
+   "seconds": 6.2,
+   "say": "五殺！第十六到第二十殺 [[c:xz2624-kill-timeline]]",
+   "sub": "*五殺*！第 *16* 到 *20* 殺 [[c:xz2624-kill-timeline]]",
+   "zoom": {
+    "at": 1.2,
+    "scale": 1.7,
+    "focus": [
+     0.5,
+     0.27
+    ]
+   }
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/xinzhao-t1065-1085.mp4",
+   "from": 0.0,
+   "seconds": 6.5,
+   "say": "三度傷害：每連續第三下普攻打英雄，就是真實傷害，而且永久越打越痛 [[c:xz-card-3016]]",
+   "sub": "每連續*第三下*普攻 → *真實傷害*，永久變痛 [[c:xz-card-3016]]",
+   "overlay": {
+    "image": "cards/zh_tw_3016.png",
+    "at": 0.1,
+    "tag": "依 Riot 遊戲檔 重繪"
+   },
+   "transition": "zoom"
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/xinzhao-t1065-1085.mp4",
+   "from": 6.5,
+   "seconds": 6.5,
+   "say": "全面擊潰：普攻和技能疊層數，滿層炸已損失生命，打多少回多少 [[c:xz-card-3116]]",
+   "sub": "滿層炸*已損失生命*，打多少*回多少* [[c:xz-card-3116]]",
+   "overlay": {
+    "image": "cards/zh_tw_3116.png",
+    "at": 0.1,
+    "tag": "依 Riot 遊戲檔 重繪"
+   }
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/xinzhao-t1065-1085.mp4",
+   "from": 13.0,
+   "seconds": 3.0,
+   "say": "另外兩張：極度邪惡、蜜蜂來襲 [[c:xz2624-augments]]",
+   "sub": "另外：*極度邪惡*、*蜜蜂來襲* [[c:xz2624-augments]]"
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/xinzhao-t1065-1085.mp4",
+   "from": 16.0,
+   "seconds": 3.9,
+   "say": "出裝三件吸血，再用振奮盔甲把治療放大 [[c:xz2624-sustain]]",
+   "sub": "*3* 件吸血 + 振奮盔甲 治療 *+25%* [[c:xz2624-sustain]]",
+   "build": {
+    "title": "結算身上 [[c:xz2624-items]]",
+    "at": 0.3,
+    "items": [
+     {
+      "image": "items/2510_apfightersheen.png",
+      "name": "暮夜與黎明"
+     },
+     {
+      "image": "items/3153_fighter_t3_bladeoftheruinedking.png",
+      "name": "殞落王者之劍"
+     },
+     {
+      "image": "items/2517_adfighteromnivamp.png",
+      "name": "無盡飢渴"
+     },
+     {
+      "image": "items/3065_tank_t3_spiritvisage.png",
+      "name": "振奮盔甲"
+     },
+     {
+      "image": "items/3008_gluttonousgreaves.png",
+      "name": "貪婪護脛"
+     },
+     {
+      "image": "items/7111_overlordsbloodmail.png",
+      "name": "狂霸血甲"
+     }
+    ]
+   },
+   "transition": "zoom"
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/xinzhao-t1202-1230.mp4",
+   "from": 3.0,
+   "seconds": 7.5,
+   "say": "第二次五殺 [[c:xz2624-multis]]",
+   "sub": "*第二次*五殺 [[c:xz2624-multis]]",
+   "transition": "whip"
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/xinzhao-t1202-1230.mp4",
+   "from": 10.5,
+   "seconds": 7.5,
+   "say": "邊打邊吸，治療量十個人最高 [[c:xz2624-heal]]",
+   "sub": "治療量 *108,084*，*10* 人最高 [[c:xz2624-heal]]"
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/xinzhao-t1202-1230.mp4",
+   "from": 18.0,
+   "seconds": 7.5,
+   "say": "又是五殺 [[c:xz2624-multis]]",
+   "sub": "又是*五殺* [[c:xz2624-multis]]",
+   "zoom": {
+    "at": 1.6,
+    "scale": 1.7,
+    "focus": [
+     0.5,
+     0.27
+    ]
+   }
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/xinzhao-t1339-1366.mp4",
+   "from": 3.5,
+   "seconds": 7.0,
+   "say": "中間只倒一次，下一波又來 [[c:xz2624-back2back]]",
+   "sub": "中間*只倒一次*，下一波又來 [[c:xz2624-back2back]]"
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/xinzhao-t1339-1366.mp4",
+   "from": 10.5,
+   "seconds": 7.0,
+   "say": "第二十五到三十四殺，連著兩次五殺 [[c:xz2624-back2back]]",
+   "sub": "第 *25* 到 *34* 殺，*連著兩次*五殺 [[c:xz2624-back2back]]"
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/xinzhao-t1339-1366.mp4",
+   "from": 17.5,
+   "seconds": 8.0,
+   "say": "第三次五殺 [[c:xz2624-multis]]",
+   "sub": "*第三次*五殺 [[c:xz2624-multis]]",
+   "zoom": {
+    "at": 2.0,
+    "scale": 1.7,
+    "focus": [
+     0.5,
+     0.27
+    ]
+   }
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/xinzhao-t1757-1797.mp4",
+   "from": 27.0,
+   "seconds": 6.5,
+   "transition": "whip",
+   "say": "四十八殺、三次五殺，最後還是輸了 [[c:xz2624-kda]] [[c:xz2624-multis]]",
+   "sub": "*48* 殺、*3* 次五殺，還是*輸了* [[c:xz2624-kda]] [[c:xz2624-multis]]"
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/xinzhao-t1757-1797.mp4",
+   "from": 33.5,
+   "seconds": 6.5,
+   "say": "三度傷害跟全面擊潰，換你只能留一張，留哪張？",
+   "sub": "*三度傷害* vs *全面擊潰*，你留哪張？"
+  }
+ ]
+}
