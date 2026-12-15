@@ -127,6 +127,28 @@ links including the default.
    onward clicks and contribution before expanding. Small counts, changed
    rankings or a different patch can leave this test inconclusive.
 
+### Which answers cite the site
+
+The [weekly Gemini API report](https://github.com/jasonzoidclawd-rgb/wasfun.lol/issues/437)
+asks the [same questions](../../data/seo/geo-questions.json) twice.
+For example, on [December 11](https://github.com/jasonzoidclawd-rgb/wasfun.lol/issues/437#issuecomment-7608739696)
+three requests received HTTP 429 and 57 were skipped. That leaves the
+citation rate unknown. A green workflow only establishes that the report ran.
+
+1. Check coverage, model and language first. On a quota warning check
+   [AI Studio](https://ai.dev/rate-limit) before interpreting a trend.
+2. Count a citation only when [Gemini's support metadata](https://ai.google.dev/api/generate-content)
+   connects a claim to a web source. Compare answers with readable citations.
+   Source order follows the answer. The source list and brand mentions use
+   all complete answers. The hidden rows retain `sites`, `wasfun` and `rank`
+   for list order. Use `citedSites` and `wasfunCited` for citations. A missing
+   or null citation field leaves the result unknown, including older runs.
+3. Review IDs that cited only other sites in both rounds. Check the named
+   page in that language for a direct answer, its source, the relevant
+   patch and working links. Compare the next complete run with the same
+   questions. Keep Google positions, referral sessions and API results
+   separate. These results cover one API and say little about other apps.
+
 ### Bing traffic to the China download page
 
 The [December 13, 18:56 UTC reading](https://github.com/jasonzoidclawd-rgb/wasfun.lol/issues/237#issuecomment-7678284705)
