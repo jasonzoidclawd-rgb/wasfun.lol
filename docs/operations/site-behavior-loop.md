@@ -208,11 +208,12 @@ Check these signals separately.
    once. Do not divide these counts by web clicks or use them to infer
    WeGame support, unique installs or paid conversion.
 
-On deployment, move `overlaySetupTest` in `src/lib/vitals/site-changes.json`
-into `changes` with the actual `shipped` and `live` dates. Use the
-existing click event for the before period. Neither the new block name
-nor the installer breakdown has a baseline. A drop in onward clicks can
-also reflect the exclusion of in-page jumps.
+The Windows setup guidance reached production on December 14, 2026 at
+23:16 Taipei time ([#702](https://github.com/jasonzoidclawd-rgb/wasfun.lol/pull/702)).
+The first full day was December 15. Use the existing click event for the
+before period. Neither the new block name nor the installer breakdown has
+a baseline. A drop in onward clicks can also reflect the exclusion of
+in-page jumps. Record any later change to how the page loads separately.
 
 ## Search eligibility and ad review
 
@@ -248,6 +249,23 @@ An omitted template page can still work normally through an internal link.
 Check `noindex, follow` on the rendered detail page. For eligible pages
 check the canonical, language alternates and the appropriate sitemap
 section. Search Console is the check for actual indexing.
+
+### What readers can access without JavaScript
+
+Open `/augments`, `/champions`, `/items`, `/tier-list`, `/patch-notes` and
+`/overlay` (when enabled) with JavaScript off. Check for a heading and
+working links inside `main` in each language. A page can contain all the
+text in a hidden block and still show only a loading screen. The rendered
+HTML lint checks both the heading and an internal link on prebuilt pages.
+Test the served pages too, including the dynamic overlay. With JavaScript
+on, check the same content and the progress indicator on internal navigation.
+[Google describes its rendering steps](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics).
+
+`/llms.txt` is a reading list. Check its internal links against the
+sitemap, including the download flag, eligible Plan tabs and live,
+indexable augments. Guide translations vary. The game patch and the
+statistics patch can differ. Neither a link here nor a successful page
+fetch establishes a search position or a citation.
 
 ### Which pages can request ads
 

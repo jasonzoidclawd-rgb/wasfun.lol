@@ -7,8 +7,9 @@ import { describe, expect, test } from "vitest";
  * and /tier-list/<unknown> answered HTTP 200 with the not-found body (a soft
  * 404), and the CDN cached it. Each section's `loading.tsx` wrapped its
  * detail page in Suspense, so the shell flushed a 200 before `notFound()` ran.
- * The list pages keep their skeletons inside a `(list)` route group, which is
- * not on the detail route's path (the champions fix, 4954c336).
+ * The list routes had a second problem. Their content arrived in a hidden
+ * container with a script to install it in main. Without JS the loading
+ * skeleton stayed forever. NavigationProgress still covers in-app clicks.
  *
  * Rule: a loading file may only wrap pages whose path has no dynamic segment
  * other than `[locale]`.
@@ -31,12 +32,14 @@ const loadingDirs = files
 const isDynamicSegment = (segment: string) => /^\[.+\]$/.test(segment) && segment !== "[locale]";
 
 describe("no streaming boundary wraps a dynamic route", () => {
-  test("the list sections keep their skeletons", () => {
-    const relative = loadingDirs.map((dir) => path.relative(APP, dir));
-    for (const section of ["augments", "champions", "items", "patch-notes", "tier-list"]) {
-      expect(relative).toContain(`[locale]/${section}/(list)`);
-    }
-  });
+  test.each(["augments", "champions", "items", "patch-notes", "tier-list", "overlay"])(
+    "%s serves the public landing page without a JS-dependent loading screen",
+    (section) => {
+      const page = path.join(APP, "[locale]", section, section === "overlay" ? "" : "(list)", "page.tsx");
+      expect(files).toContain(page);
+      expect(loadingDirs.filter((dir) => page.startsWith(dir + path.sep))).toEqual([]);
+    },
+  );
 
   test.each(loadingDirs.map((dir) => [path.relative(APP, dir), dir]))(
     "%s/loading wraps no page with a dynamic segment",

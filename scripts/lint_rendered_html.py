@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Rendered-HTML lint (site-wide gate, v3 spec "Never display").
 
+The public directories also need a heading and an internal link in main without JavaScript.
+A streamed React fallback can leave the real content in a hidden div.
+
 Fails on text a person can see that claims more precision or certainty than
 the data holds:
 
@@ -128,11 +131,54 @@ def visible_text(page: str) -> str:
     return _join(parser.parts)
 
 
+DIRECTORIES = {"augments", "champions", "items", "patch-notes", "tier-list", "overlay"}
+
+
+class _InitialContent(HTMLParser):
+    """Read initial HTML independently of the broader statistics checks."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.stack: list[str] = []
+        self.hidden: list[str] = []
+        self.heading = False
+        self.link = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag in VOID:
+            return
+        self.stack.append(tag)
+        if self.hidden or tag in ("script", "style", "template") or "hidden" in dict(attrs):
+            self.hidden.append(tag)
+        elif tag == "a" and "main" in self.stack:
+            href = dict(attrs).get("href") or ""
+            if (href.startswith("/") and not href.startswith("//")) or href.startswith("https://wasfun.lol/"):
+                self.link = True
+
+    def handle_endtag(self, tag):
+        if tag not in VOID:
+            _pop_to(self.stack, tag)
+            _pop_to(self.hidden, tag)
+
+    def handle_data(self, data):
+        if not self.hidden and "main" in self.stack and "h1" in self.stack and data.strip():
+            self.heading = True
+
+
 def lint(root: Path) -> list[tuple[str, str, str]]:
     problems = []
     for path in sorted(root.rglob("*.html")):
         parser = _Visible()
-        parser.feed(path.read_text(encoding="utf-8", errors="replace"))
+        html = path.read_text(encoding="utf-8", errors="replace")
+        parser.feed(html)
+        relative = path.relative_to(root)
+        if len(relative.parts) == 2 and path.stem in DIRECTORIES:
+            initial = _InitialContent()
+            initial.feed(html)
+            if not initial.heading:
+                problems.append((str(relative), "initial HTML", "missing visible h1 inside main"))
+            elif not initial.link:
+                problems.append((str(relative), "initial HTML", "missing internal link inside main"))
         texts = {True: _join(parser.count_parts), False: _join(parser.parts)}
         for name, pattern in RULES:
             text = texts[name == COUNT_RULE]

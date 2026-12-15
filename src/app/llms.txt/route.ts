@@ -1,37 +1,40 @@
-import { readFile } from "fs/promises";
-import path from "path";
 import { getTranslations } from "next-intl/server";
+import { readPatchClocks } from "@/lib/data/clocks";
+import { readAugmentsFile, readChampionsFile, readMetaFile } from "@/lib/data/read-public-file";
 import { describeCatalogSource } from "@/lib/data/stats-provider-shared";
 import { buildLlmsTxt } from "@/lib/seo/llms-txt";
+import { augmentIndexable, championPlanIndexable } from "@/lib/seo/indexing";
+import { listGuides } from "@/lib/guides/catalog";
+import { overlayDownloadEnabled } from "@/lib/plans/flags";
 
 // Built once per deploy from the public catalog, like the sitemap.
 export const dynamic = "force-static";
 
-async function readPublic<T>(file: string): Promise<T | null> {
-  try {
-    return JSON.parse(await readFile(path.join(process.cwd(), "public", "data", file), "utf-8")) as T;
-  } catch {
-    return null;
-  }
-}
-
 type Named = { slug: string; name: string };
 
 export async function GET() {
-  const [meta, champions, augments, t] = await Promise.all([
-    readPublic<{ patch?: string; scraped_at?: string; source?: string }>("meta.json"),
-    readPublic<{ champions?: Named[] }>("champions.json"),
-    readPublic<{ augments?: (Named & { availability?: { status?: string } })[] }>("augments.json"),
+  const [clocks, meta, champions, augments, t] = await Promise.all([
+    readPatchClocks(),
+    readMetaFile<{ source?: string }>().catch(() => null),
+    readChampionsFile<{ champions?: Named[] }>().catch(() => null),
+    readAugmentsFile<{ augments?: (Named & Parameters<typeof augmentIndexable>[0])[] }>().catch(() => null),
     getTranslations({ locale: "en", namespace: "footer" }),
   ]);
   const provider = describeCatalogSource(meta?.source);
 
   const body = buildLlmsTxt({
-    patch: meta?.patch,
-    refreshedAt: meta?.scraped_at,
+    patch: clocks.structuralPatch ?? undefined,
+    statisticsPatch: clocks.statisticsPatch ?? undefined,
+    refreshedAt: clocks.statisticsObservedAt ?? undefined,
     statsProvider: provider.id === "unknown" ? undefined : `${provider.name} (${provider.url})`,
-    champions: champions?.champions ?? [],
-    augments: (augments?.augments ?? []).filter((augment) => augment.availability?.status === "confirmed_live"),
+    champions: (champions?.champions ?? []).map(({ name, slug }) => ({
+      name, slug, includePlan: championPlanIndexable(slug),
+    })),
+    augments: (augments?.augments ?? []).filter(
+      (augment) => augment.availability?.status === "confirmed_live" && augmentIndexable(augment),
+    ),
+    guides: listGuides("en").map(({ title, slug, patch }) => ({ name: title, slug, patch })),
+    includeOverlay: overlayDownloadEnabled(),
     riotDisclaimer: t("riotDisclaimer"),
   });
 
