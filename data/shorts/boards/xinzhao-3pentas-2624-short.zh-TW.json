@@ -1,0 +1,118 @@
+{
+ "header": [
+  "三度傷害趙信",
+  "一場三次五殺 [[c:xz2624-multis]]"
+ ],
+ "game_audio": true,
+ "voice": "zh-TW-HsiaoChenNeural",
+ "rate": "+15%",
+ "guide": "/zh-TW/augments/third-times-the-harm",
+ "clip_starts": {
+  "plain/xinzhao-t1339-1366.mp4": 1339.0,
+  "plain/xinzhao-t1757-1797.mp4": 1757.0
+ },
+ "kills": {
+  "claim": "xz2624-kill-timeline",
+  "times": [
+   95.0,
+   145.8,
+   148.8,
+   199.4,
+   205.8,
+   348.5,
+   400.5,
+   498.6,
+   657.8,
+   663.8,
+   681.7,
+   750.0,
+   755.0,
+   838.5,
+   841.6,
+   932.1,
+   936.2,
+   940.4,
+   943.0,
+   948.1,
+   990.7,
+   996.6,
+   1141.1,
+   1150.4,
+   1208.4,
+   1209.4,
+   1216.5,
+   1219.8,
+   1222.3,
+   1345.7,
+   1349.7,
+   1352.8,
+   1357.5,
+   1358.9,
+   1478.9,
+   1487.0,
+   1490.5,
+   1503.6,
+   1539.8,
+   1546.5,
+   1561.2,
+   1569.2,
+   1612.0,
+   1614.1,
+   1656.0,
+   1662.8,
+   1668.8,
+   1759.3
+  ]
+ },
+ "scenes": [
+  {
+   "kind": "clip",
+   "clip": "plain/xinzhao-t1339-1366.mp4",
+   "from": 3.5,
+   "seconds": 7.0,
+   "say": "一場三次五殺，這是第三次 [[c:xz2624-multis]]",
+   "sub": "一場*三次五殺*，這是*第三次* [[c:xz2624-multis]]"
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/xinzhao-t1339-1366.mp4",
+   "from": 10.5,
+   "seconds": 7.0,
+   "say": "三度傷害：每連續第三下普攻打英雄都是真實傷害 [[c:xz-card-3016]]",
+   "sub": "*三度傷害*：每連續*第三下*普攻 → *真實傷害* [[c:xz-card-3016]]"
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/xinzhao-t1339-1366.mp4",
+   "from": 17.5,
+   "seconds": 8.0,
+   "say": "五殺！來到第三十四殺 [[c:xz2624-kill-timeline]]",
+   "sub": "*五殺*！來到第 *34* 殺 [[c:xz2624-kill-timeline]]",
+   "zoom": {
+    "at": 2.0,
+    "scale": 1.7,
+    "focus": [
+     0.5,
+     0.27
+    ]
+   }
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/xinzhao-t1757-1797.mp4",
+   "from": 27.0,
+   "seconds": 6.5,
+   "transition": "whip",
+   "say": "四十八殺、三次五殺，最後還是輸了 [[c:xz2624-kda]] [[c:xz2624-multis]]",
+   "sub": "*48* 殺、*3* 次五殺，還是*輸了* [[c:xz2624-kda]] [[c:xz2624-multis]]"
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/xinzhao-t1757-1797.mp4",
+   "from": 33.5,
+   "seconds": 5.0,
+   "say": "換你拿三度傷害趙信，你會怎麼贏？",
+   "sub": "換你拿*三度傷害*趙信，怎麼贏？"
+  }
+ ]
+}
