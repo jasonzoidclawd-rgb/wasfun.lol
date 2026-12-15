@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The rendered-HTML lint catches over-precise or over-certain statistics text and nothing else."""
+"""Check statistical claims and the initial HTML of public directories."""
 
 import json
 import tempfile
@@ -16,6 +16,29 @@ def run(html: str) -> list[str]:
 
 
 class RenderedLintTests(unittest.TestCase):
+    def test_public_directories_need_a_heading_and_link_in_main_before_javascript(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            lang = root / "ko"
+            lang.mkdir()
+            shell = '<main><template><h1>pending</h1></template></main><div hidden id="S:0"><h1>증강</h1></div>'
+            for name in ("augments", "items", "tier-list", "patch-notes", "champions", "overlay"):
+                (lang / f"{name}.html").write_text(shell, encoding="utf-8")
+            (lang / "account.html").write_text(shell, encoding="utf-8")
+            (lang / "champions").mkdir()
+            (lang / "champions" / "items.html").write_text(shell, encoding="utf-8")
+            self.assertEqual(len(lint(root)), 6)
+            page = lang / "augments.html"
+            for heading in ("<h1>  </h1>", "<div hidden><h1>증강</h1></div>", "<h1 hidden>증강</h1>"):
+                page.write_text(f'<main>{heading}<a href="/ko/items">아이템</a></main>', encoding="utf-8")
+                self.assertEqual(len(lint(root)), 6)
+            for link in ('', '<a>test</a>', '<a href="">test</a>', '<a href="#top">up</a>',
+                         '<div hidden><a href="/ko/items">아이템</a></div>'):
+                page.write_text(f'<main><h1>증강</h1>{link}</main><footer><a href="/">home</a></footer>', encoding="utf-8")
+                self.assertEqual(len(lint(root)), 6)
+            page.write_text('<main><h1><span>증강</span></h1><a href="/ko/items">아이템</a></main>', encoding="utf-8")
+            self.assertEqual(len(lint(root)), 5)
+
     def test_each_rule(self):
         self.assertEqual(run("<p>win 56.98%</p>"), ["two-decimal percentage"])
         self.assertEqual(run("<p>lift +1.3 pp</p>"), ["decimal lift"])

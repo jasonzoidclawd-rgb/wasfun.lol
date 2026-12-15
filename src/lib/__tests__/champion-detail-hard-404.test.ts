@@ -113,8 +113,7 @@ describe("no streaming boundary sits above the champion detail route", () => {
    * Every segment directory on the way to the detail page. A `loading.tsx` in
    * any of them wraps the page in Suspense, which flushes a 200 shell before
    * `notFound()` can set the status — the exact soft-404 this suite guards.
-   * The champions list keeps its skeleton via the `(list)` route group, which
-   * is not on this path.
+   * The list page also needs its heading and links without JavaScript.
    */
   const segmentsAboveChampions = ["src/app", "src/app/[locale]"];
 
@@ -130,7 +129,7 @@ describe("no streaming boundary sits above the champion detail route", () => {
    * [slug] — champions/(detail)/loading.tsx, say — would bring the soft 404
    * back while a per-segment check stayed green.
    */
-  test("the only loading file under champions is the list group's", () => {
+  test("the champion list and details have no route loading boundary", () => {
     const root = path.join(ROOT, "src/app/[locale]/champions");
     const found: string[] = [];
 
@@ -143,10 +142,10 @@ describe("no streaming boundary sits above the champion detail route", () => {
     };
     walk(root, "");
 
-    expect(found).toEqual(["(list)/loading.tsx"]);
+    expect(found).toEqual([]);
   });
 
-  test("the champions list keeps its page beside that skeleton", () => {
+  test("the champions list remains in its route group", () => {
     const entries = readdirSync(
       path.join(ROOT, "src/app/[locale]/champions/(list)"),
     );
