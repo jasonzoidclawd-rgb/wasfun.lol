@@ -16,7 +16,7 @@ import {
 import type { CSSProperties } from "react";
 import type { CardDirection } from "../model/direction";
 import type { IconAnswer } from "./clientIcons";
-import type { BadgeOdds, BadgeVerdict } from "./offerPanel";
+import type { BadgeMechanic, BadgeOdds, BadgeVerdict } from "./offerPanel";
 import { useUiLocale } from "./uiLocale";
 import { pickPickRate, pickWinRate, type AugmentRate, type RerollOdds } from "../model/reroll";
 import {
@@ -107,6 +107,7 @@ export function Badge({
   combo = null,
   odds = null,
   verdict = null,
+  mechanic = null,
   items = null,
   direction = null,
   fresh = false,
@@ -126,6 +127,11 @@ export function Badge({
    * chance a reroll beats the best card and the cards that would on that card's badge.
    */
   verdict?: BadgeVerdict | null;
+  /**
+   * The owner's mechanic combo (owner preview only; model/mechanicTags.ts): the taken augments this card's text
+   * works with, and why. A claim from the card text, not a win rate.
+   */
+  mechanic?: BadgeMechanic | null;
   /** The champion's items this augment pays off, best first, in the player's language. */
   items?: readonly string[] | null;
   /** The build family the games holding this augment built, and whether it is the player's (model/direction.ts). */
@@ -166,7 +172,7 @@ export function Badge({
   const prMove = shownPr?.pick === null ? (rate?.prChange ?? null) : null;
   return (
     <div
-      className={`badge ${TIER_CLASS[tier]}${swap ? " swapped" : ""}${strong ? " combo-hit" : ""}`}
+      className={`badge ${TIER_CLASS[tier]}${swap ? " swapped" : ""}${strong ? " combo-hit" : mechanic ? " mechanic-hit" : ""}`}
       style={{ gridColumn: column }}
     >
       <div className="badge-head">
@@ -230,11 +236,11 @@ export function Badge({
           </div>
         )}
       </div>
-      {((shown && reroll) || verdict || odds || combo || direction || (items && items.length > 0)) && (
+      {((shown && reroll) || verdict || odds || combo || mechanic || direction || (items && items.length > 0)) && (
         // The reroll line first and across the whole badge (its label is long in most languages); it never folds,
         // nor do the owner's combo odds and their reroll share (their partners fold first). A strong combo (the card
         // pairs with one taken or offered earlier) comes first, never folds, and lights the badge's frame.
-        <div className={`badge-stats badge-body${(shown && reroll) || odds || verdict || strong ? " has-reroll" : ""}`}>
+        <div className={`badge-stats badge-body${(shown && reroll) || odds || verdict || strong || mechanic ? " has-reroll" : ""}`}>
           {verdict && (
             <span className="stat combo-verdict">
               <span className="stat-label">{verdict.label}</span> <span className="stat-value">{verdict.value}</span>
@@ -271,6 +277,15 @@ export function Badge({
                 )}
               </span>
             )
+          )}
+          {mechanic && (
+            // The card's text works with an augment taken (owner preview): loud like a strong combo, its own colour.
+            <>
+              <span className="stat combo-odds combo-strong combo-mechanic">
+                <span className="stat-label">{mechanic.label}</span> <span className="stat-value">{mechanic.value}</span>
+              </span>
+              <span className="stat combo-mechanic-why">{mechanic.reason}</span>
+            </>
           )}
           {shown && reroll && (
             <span className="stat reroll">
