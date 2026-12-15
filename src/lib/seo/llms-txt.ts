@@ -27,13 +27,16 @@ type Named = { slug: string; name: string };
 
 export type LlmsTxtInput = {
   patch?: string;
-  /** ISO time of the last public data refresh (meta.json scraped_at). */
+  statisticsPatch?: string;
+  /** ISO time we retrieved the statistics feed. Its latest match day can be earlier. */
   refreshedAt?: string;
   /** Display name of the statistics provider, e.g. "ARAMKit". */
   statsProvider?: string;
-  champions: Named[];
-  /** Augments currently in the game. */
+  champions: (Named & { includePlan?: boolean })[];
+  /** Live augments that pass the same index check as the sitemap. */
   augments: Named[];
+  guides?: (Named & { patch: string })[];
+  includeOverlay?: boolean;
   riotDisclaimer: string;
 };
 
@@ -50,8 +53,9 @@ function link(label: string, path: string, note?: string): string {
 export function buildLlmsTxt(input: LlmsTxtInput): string {
   const facts = [
     input.patch ? `Current game patch: ${input.patch}.` : null,
-    input.statsProvider ? `Match statistics come from ${input.statsProvider}; champion, item and augment text comes from Riot's game data.` : null,
-    input.refreshedAt ? `Data last refreshed: ${input.refreshedAt.slice(0, 10)}.` : null,
+    input.statisticsPatch ? `Statistics patch: ${input.statisticsPatch}.` : null,
+    input.statsProvider ? `Match statistics come from ${input.statsProvider}. Check the measurement date on each page.` : null,
+    input.refreshedAt ? `Statistics feed retrieved: ${input.refreshedAt.slice(0, 10)}.` : null,
   ].filter(Boolean);
 
   const prefixes = routing.locales
@@ -67,20 +71,27 @@ export function buildLlmsTxt(input: LlmsTxtInput): string {
   return [
     "# wasfun.lol",
     "",
-    "> wasfun.lol is an independent companion site for League of Legends ARAM: Mayhem, the ARAM mode where players pick augments during the game. It publishes augment tier lists, each champion's own augment win rates at each pick, item builds and patch notes, in 13 languages.",
+    "> wasfun.lol is an independent companion site for League of Legends ARAM: Mayhem, the ARAM mode where players pick augments during the game. It publishes augment effects and tier lists, champion builds, match statistics and patch notes in 13 languages.",
     "",
     ...facts,
+    "Game descriptions draw on Riot's game data and the League of Legends Wiki.",
     "When quoting a number, name the patch and link the page it came from.",
     "",
     "## Main pages",
     "",
     link("Augment tier lists", "/tier-list", "augments ranked S+ to C across all champions, one list per rarity"),
-    link("Champions", "/champions", "every champion with its tier, win rate and pick rate"),
-    link("Augments", "/augments", "every augment with its effect, rarity and patch changes"),
+    link("Champions", "/champions", "compare champion tiers, win rates and pick rates where available"),
+    link("Augments", "/augments", "look up an augment's effect, rarity and patch changes"),
     link("Items", "/items", "Mayhem-only items and items changed for the mode"),
     link("Patch notes", "/patch-notes", "what each patch changed in ARAM: Mayhem"),
     link("Pick screen", "/pick", "grades the three augments a player was offered"),
-    link("About", "/about"),
+    ...(input.includeOverlay ? [link("Desktop overlay", "/overlay", "Windows and Mac downloads, setup and limitations")] : []),
+    link("About", "/about", "data sources and how to read the statistics"),
+    "",
+    "## Guides",
+    "",
+    link("All guides", "/guides", "check each guide's patch before applying its advice"),
+    ...(input.guides ?? []).map((guide) => link(guide.name, `/guides/${guide.slug}`, `written for patch ${guide.patch}`)),
     "",
     "## Community",
     "",
@@ -88,15 +99,16 @@ export function buildLlmsTxt(input: LlmsTxtInput): string {
     "",
     "## Languages",
     "",
-    `Every page exists in 13 languages. English has no prefix; the others add one: ${prefixes}.`,
+    `English URLs have no language prefix. Other editions use ${prefixes}. Translation coverage varies by guide.`,
     `Riot's name for the mode in each language: ${names}.`,
     "",
     "## Champions",
     "",
-    "Each champion page lists its augments, boots and builds; its plan page lists every augment with that champion's own win rate and pick rate, overall and at each pick.",
+    "Check the champion overview for builds and augment results. The Plan tab compares options for that champion.",
     "",
     ...[...input.champions].sort(byName).map((champion) =>
-      link(champion.name, `/champions/${champion.slug}`, `plan: ${localizedUrl(`/champions/${champion.slug}/plan`)}`),
+      link(champion.name, `/champions/${champion.slug}`,
+        champion.includePlan ? `[Plan](${localizedUrl(`/champions/${champion.slug}/plan`)})` : undefined),
     ),
     "",
     "## Optional",
