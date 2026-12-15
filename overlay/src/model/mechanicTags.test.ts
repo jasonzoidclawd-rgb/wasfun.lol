@@ -6,7 +6,7 @@ import { MECHANIC_CARDS, MECHANIC_LINKS, mechanicCombo, mechanicLink } from "./m
 // The site's augment table (Riot's zh-TW card text and the wiki's), the source every tag cites.
 const rows = (
   JSON.parse(readFileSync(fileURLToPath(new URL("../../../public/data/augments.json", import.meta.url)), "utf-8")) as {
-    augments: { slug: string; description_zh_TW?: string; wikiDescription?: string }[];
+    augments: { slug: string; description_zh_TW?: string; wikiDescription?: string; flags?: { lifecycle?: string } }[];
   }
 ).augments;
 const bySlug = new Map(rows.map((row) => [row.slug, row]));
@@ -16,9 +16,12 @@ describe("mechanic tags", () => {
     for (const [slug, card] of Object.entries(MECHANIC_CARDS)) {
       const row = bySlug.get(slug);
       expect(row, slug).toBeDefined();
+      expect(row?.flags?.lifecycle, `${slug} is in the game`).toBe("active");
       for (const { tag, quote } of card.tags) expect(row?.description_zh_TW ?? "", `${slug} ${tag}`).toContain(quote);
       if (card.wiki) expect(row?.wikiDescription ?? "", slug).toContain(card.wiki);
-      if (card.tags.some(({ tag }) => tag.startsWith("ult-"))) expect(card.wiki, `${slug} names the ultimate`).toBeDefined();
+      if (card.tags.some(({ tag }) => tag.startsWith("ult-")) && row?.description_zh_TW?.includes("{{SpellName}}")) {
+        expect(card.wiki, `${slug} names the ultimate`).toBeDefined();
+      }
     }
   });
 
@@ -41,6 +44,14 @@ describe("mechanic tags", () => {
     });
     // Rise and Big Shot alone share nothing: the ultimate only crits with a gauntlet or bracelet.
     expect(mechanicLink("rise", "big-shot")).toBeNull();
+  });
+
+  it("links only tags some card carries, and each link joins two different cards", () => {
+    const carried = new Set(Object.values(MECHANIC_CARDS).flatMap((card) => card.tags.map(({ tag }) => tag)));
+    for (const { tags } of MECHANIC_LINKS) for (const tag of tags) expect(carried, tag).toContain(tag);
+    // every tag takes part in some link, or it could never light
+    const linked = new Set(MECHANIC_LINKS.flatMap(({ tags }) => tags));
+    for (const tag of carried) expect(linked, tag).toContain(tag);
   });
 
   it("says nothing for a card without a tag, or two chance cards", () => {
