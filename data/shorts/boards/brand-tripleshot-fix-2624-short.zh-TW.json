@@ -1,0 +1,108 @@
+{
+ "header": [
+  "26.24 布蘭德 [[c:tripleshot-fix-2624]]",
+  "R 配三連射修好了"
+ ],
+ "game_audio": true,
+ "voice": "zh-TW-HsiaoChenNeural",
+ "rate": "+15%",
+ "guide": "/zh-TW/augments/tripleshot",
+ "clip_starts": {
+  "plain/brand-t686-720.mp4": 686.0,
+  "plain/brand-t1690-1720.mp4": 1690.0
+ },
+ "kills": {
+  "claim": "br2624-kill-timeline",
+  "times": [
+   251.6,
+   271.3,
+   312.0,
+   390.7,
+   509.4,
+   563.7,
+   603.4,
+   604.1,
+   700.5,
+   700.5,
+   706.1,
+   712.2,
+   762.0,
+   814.6,
+   814.7,
+   815.3,
+   912.1,
+   912.8,
+   934.8,
+   952.4,
+   1015.3,
+   1021.6,
+   1030.8,
+   1078.2,
+   1125.4,
+   1221.5,
+   1223.6,
+   1223.6,
+   1275.9,
+   1358.4,
+   1371.3,
+   1374.6,
+   1399.3,
+   1429.6,
+   1429.8,
+   1490.9,
+   1529.6,
+   1551.1,
+   1606.4
+  ]
+ },
+ "scenes": [
+  {
+   "kind": "clip",
+   "clip": "plain/brand-t686-720.mp4",
+   "from": 11.5,
+   "seconds": 7.0,
+   "say": "二六點二四修好了：布蘭德的 R 配三連射，彈到同一個目標不會再失效 [[c:tripleshot-fix-2624]]",
+   "sub": "*26.24* 修好：大絕配三連射，彈同一目標*不再失效* [[c:tripleshot-fix-2624]]"
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/brand-t686-720.mp4",
+   "from": 18.5,
+   "seconds": 6.0,
+   "say": "這場剛好帶了三連射 [[c:br2624-augments]]",
+   "sub": "這場帶了*三連射* [[c:br2624-augments]]"
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/brand-t686-720.mp4",
+   "from": 24.5,
+   "seconds": 6.8,
+   "say": "四殺！ [[c:br2624-multis]]",
+   "sub": "*四殺*！ [[c:br2624-multis]]",
+   "zoom": {
+    "at": 1.6,
+    "scale": 1.7,
+    "focus": [
+     0.5,
+     0.27
+    ]
+   }
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/brand-t1690-1720.mp4",
+   "from": 16.8,
+   "seconds": 6.5,
+   "say": "三十九殺，傷害十個人最高，贏了 [[c:br2624-kda]] [[c:br2624-damage]]",
+   "sub": "*39* 殺、傷害 *10* 人最高、*勝利* [[c:br2624-kda]] [[c:br2624-damage]]"
+  },
+  {
+   "kind": "clip",
+   "clip": "plain/brand-t1690-1720.mp4",
+   "from": 23.3,
+   "seconds": 6.5,
+   "say": "R 配三連射修好了，布蘭德你第一個增幅會拿它嗎？",
+   "sub": "修好之後，布蘭德*第一個增幅*拿它嗎？"
+  }
+ ]
+}
