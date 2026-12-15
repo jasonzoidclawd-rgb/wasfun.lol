@@ -54,6 +54,16 @@ describe("mechanic tags", () => {
     for (const tag of carried) expect(linked, tag).toContain(tag);
   });
 
+  it("lights the gauntlet and Back to Basics of the owner's Urgot set (Short UT6hLHBptIQ)", () => {
+    expect(mechanicCombo("jeweled-gauntlet", ["get-jinxed", "back-to-basics"])).toEqual({
+      partners: ["back-to-basics"],
+      reason: "技能暴擊再吃技能增傷",
+    });
+    // Get Jinxed! is a summoner spell: no card text says it counts as an ability (the video's caption says so,
+    // Back to Basics' wiki says "champion abilities"), so it carries no tag: a gap, not a "no".
+    expect(MECHANIC_CARDS["get-jinxed"]).toBeUndefined();
+  });
+
   it("says nothing for a card without a tag, or two chance cards", () => {
     expect(mechanicCombo("bread-and-butter", ["big-shot"])).toBeNull();
     expect(mechanicLink("its-critical", "zealot")).toBeNull();

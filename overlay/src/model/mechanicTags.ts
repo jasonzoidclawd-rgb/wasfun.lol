@@ -31,6 +31,8 @@ export type MechanicTag =
   | "haste"
   | "haste-convert"
   | "cast-payoff"
+  /** Raises the damage of the champion's abilities. */
+  | "ability-amp"
   // Stats: a flat source, a percent that multiplies it, a converter that turns it into something else.
   | "ap-source"
   | "ap-percent"
@@ -135,7 +137,8 @@ export const MECHANIC_CARDS: Record<string, MechanicCard> = {
   "bread-and-cheese": card(["haste", "獲得100技能加速"]),
   "bread-and-jam": card(["haste", "獲得100技能加速"]),
   "shrink-engine": card(["haste", "技能加速"], ["ms-source", "跑速"]),
-  "back-to-basics": card(["haste", "獲得技能加速"], ["heal-power", "治療、護盾"]),
+  "back-to-basics": card(["haste", "獲得技能加速"], ["heal-power", "治療、護盾"], ["ability-amp", "增加技能傷害"]),
+  "spin-to-win": card(["ability-amp", "並額外造成"], ["haste", "增加30技能加速"]),
   "with-haste": card(["haste-convert", "獲得等同於技能加速70%的跑速"], ["ms-source", "的跑速"]),
   "one-hit-wonder": card(["haste-convert", "但不再受益於技能加速"]),
   archmage: card(["cast-payoff", "施放技能時，會返還"]),
@@ -189,7 +192,11 @@ export const MECHANIC_CARDS: Record<string, MechanicCard> = {
   "empyrean-promise": card(["heal-power", "增加 15%治療量和護盾量"]),
   "all-for-you": card(["heal-power", "治療和護盾效果提升"]),
   "wee-woo-wee-woo": card(["heal-power", "治療和護盾效果越強"]),
-  overflow: card(["heal-power", "技能的治療、護盾以及傷害提升"], ["mana-spend", "你的魔力消耗加倍"]),
+  overflow: card(
+    ["heal-power", "技能的治療、護盾以及傷害提升"],
+    ["mana-spend", "你的魔力消耗加倍"],
+    ["ability-amp", "傷害提升"],
+  ),
   "circle-of-death": card(["heal-payoff", "施展治療和生命回復時"], ["aug-damage", "造成魔法傷害"]),
   "spirit-bomb": card(["heal-payoff", "對友方英雄進行治療和護盾會累積"]),
   "enchanting-butterflies": card(["heal-payoff", "為友方英雄治療或賦予護盾時"], ["aug-damage", "造成魔法傷害"]),
@@ -236,6 +243,7 @@ export const MECHANIC_LINKS: { tags: [MechanicTag, MechanicTag]; reason: string 
   { tags: ["ability-crit", "ult-crit"], reason: "大招可暴擊兩次" },
   { tags: ["ult-crit", "ult-recast"], reason: "會暴擊的大招擊殺重施" },
   { tags: ["ability-crit", "ult-recast"], reason: "會暴擊的大招擊殺重施" },
+  { tags: ["ability-crit", "ability-amp"], reason: "技能暴擊再吃技能增傷" },
   { tags: ["ult-crit", "crit-damage"], reason: "大招暴擊吃暴擊傷害" },
   { tags: ["ability-crit", "crit-damage"], reason: "技能暴擊吃暴擊傷害" },
   { tags: ["other-crit", "crit-damage"], reason: "持續傷害暴擊吃暴擊傷害" },
