@@ -1,0 +1,120 @@
+{
+  "header": [
+    "當索娜拿到",
+    "迷人蝶影"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "guide": "/zh-TW/augments/enchanting-butterflies",
+  "clip_starts": {
+    "sona-922-954.mp4": 922.0,
+    "sona-145-176.mp4": 145.0,
+    "sona-696-724.mp4": 696.0,
+    "sona-1061-1086.mp4": 1061.0,
+    "sona-478-505.mp4": 478.0,
+    "sona-1150-1169.mp4": 1150.0
+  },
+  "kills": {
+    "claim": "so-kill-timeline",
+    "times": [
+      155.3,
+      160.0,
+      276.1,
+      345.9,
+      392.8,
+      575.9,
+      585.7,
+      702.8,
+      706.2,
+      785.3,
+      794.1,
+      845.8,
+      947.3
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "sona-922-954.mp4",
+      "from": 23.6,
+      "seconds": 5.0,
+      "say": "輔助索娜，魔法傷害十個人最高 [[c:so-damage]]",
+      "sub": "輔助索娜，*魔法傷害* *10* 人最高 [[c:so-damage]]",
+      "zoom": {
+        "at": 3.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.24
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-145-176.mp4",
+      "from": 0.0,
+      "seconds": 7.0,
+      "say": "迷人蝶影：治療、護盾隊友就收集蝴蝶，滿七隻打人時放出去 [[c:so-card-text-2623]]",
+      "sub": "治療、護盾隊友收集*蝴蝶*，滿 *7* 隻打人時放出去 [[c:so-card-text-2623]]",
+      "overlay": {
+        "image": "cards/zh_tw_3163.png",
+        "at": 0.1,
+        "tag": "依 Riot 遊戲檔 重繪"
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-478-505.mp4",
+      "from": 0.0,
+      "seconds": 6.5,
+      "say": "靈魂炸彈：治療、護盾累積炸彈，滿了丟給血最少的隊友 [[c:so-card-text-2623]]",
+      "sub": "*靈魂炸彈*：滿了丟給*血最少*的隊友 [[c:so-card-text-2623]]",
+      "overlay": {
+        "image": "cards/zh_tw_2104.png",
+        "at": 0.1,
+        "tag": "依 Riot 遊戲檔 重繪"
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-696-724.mp4",
+      "from": 3.8,
+      "seconds": 6.2,
+      "say": "十一分四十六秒，雙殺 [[c:so-kill-timeline]]",
+      "sub": "*11:46* *雙殺* [[c:so-kill-timeline]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-696-724.mp4",
+      "seconds": 5.2,
+      "say": "拿到雙殺的同一刻，自己也倒了 [[c:so-double-death]]",
+      "sub": "雙殺的*同一刻*，自己也倒了 [[c:so-double-death]]",
+      "zoom": {
+        "at": 0.2,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.24
+        ]
+      },
+      "from": 10.0
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-1061-1086.mp4",
+      "from": 0.5,
+      "seconds": 5.0,
+      "say": "護盾擋下四萬三千九百六十六，其他九個人都是零 [[c:so-shield]]",
+      "sub": "護盾擋下 *43,966*，其他 *9* 人都是 *0* [[c:so-shield]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-1150-1169.mp4",
+      "from": 13.5,
+      "seconds": 5.0,
+      "say": "迷人蝶影跟靈魂炸彈，輔助你先拿哪張？",
+      "sub": "迷人蝶影 vs 靈魂炸彈，輔助先拿*哪張*？"
+    }
+  ]
+}

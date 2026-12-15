@@ -1,0 +1,165 @@
+{
+  "header": [
+    "崔絲塔娜 *四連殺* [[c:tr-quadra]]",
+    "不到四分半 [[c:tr-kills-quadra]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "clip_starts": {
+    "media/tristana-t242-275.webm": 242,
+    "media/tristana-t910-933.webm": 910
+  },
+  "kills": {
+    "claim": "tr-kills-quadra",
+    "times": [
+      248.6,
+      252.25,
+      260.01,
+      267.61
+    ]
+  },
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "media/tristana-t242-275.webm",
+      "from": 3.6,
+      "seconds": 4.0,
+      "say": "二十九殺六死八助攻 [[c:tr-kda]]，看這波四連殺 [[c:tr-quadra]]！",
+      "zoom": {
+        "at": 1.8,
+        "scale": 1.5,
+        "focus": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/tristana-t242-275.webm",
+      "from": 7.6,
+      "seconds": 4.4,
+      "say": "四分八秒開打，連收兩人 [[c:tr-kills-quadra]]！",
+      "zoom": {
+        "at": 1.0,
+        "scale": 1.5,
+        "focus": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/tristana-t242-275.webm",
+      "from": 12.0,
+      "seconds": 5.0,
+      "say": "雙殺還不夠，繼續追 [[c:tr-kills-quadra]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/tristana-t242-275.webm",
+      "from": 17.0,
+      "seconds": 5.0,
+      "say": "四分二十秒，第三殺 [[c:tr-kills-quadra]]！",
+      "zoom": {
+        "at": 1.5,
+        "scale": 1.5,
+        "focus": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/tristana-t242-275.webm",
+      "from": 22.0,
+      "seconds": 3.3,
+      "say": "四分二十七秒，第四殺 [[c:tr-kills-quadra]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/tristana-t242-275.webm",
+      "from": 25.3,
+      "seconds": 3.0,
+      "zoom": {
+        "at": 0,
+        "scale": 2.6,
+        "focus": [
+          0.5,
+          0.222
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/tristana-t242-275.webm",
+      "from": 28.3,
+      "seconds": 2.45,
+      "say": "不到四分半 [[c:tr-kills-quadra]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/tristana-t910-933.webm",
+      "from": 2.3,
+      "seconds": 6.0,
+      "say": "這場還有拔劍吧：變為近戰，增加物攻、生命、攻速、吸血和跑速。 [[c:tr-aug-draw-sword]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/drawyoursword_small.png",
+        "text": "拔劍吧 [[c:tr-aug-draw-sword]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/tristana-t910-933.webm",
+      "from": 8.3,
+      "seconds": 3.2,
+      "say": "最後拿下勝利 [[c:tr-win]]！",
+      "build": {
+        "title": "終局裝備 [[c:tr-items-final]]",
+        "at": 0.1,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3177_aram_t1_guardiansblade.png",
+            "name": "保衛者之刃"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6676_marksman_t3_thecollector.png",
+            "name": "蒐集者"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3006_class_t2_berserkersgreaves.png",
+            "name": "狂戰士護脛"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3032_yuntalwildarrows.png",
+            "name": "雲陶狂箭"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6697_hubris.png",
+            "name": "傲慢"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3033_marksman_t3_mortalreminder.png",
+            "name": "致死宣告"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/tristana-t910-933.webm",
+      "from": 11.5,
+      "seconds": 3.8,
+      "say": "崔絲塔娜拿拔劍吧，你會選嗎？留言 [[c:tr-aug-draw-sword]]！"
+    }
+  ]
+}

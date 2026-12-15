@@ -1,0 +1,27 @@
+{
+ "source": "wasfun.lol/zh-TW/augments/weapon-of-destiny（2026-12-10 抓取；站上表格以 tooltipNumber 格式化），常數 public/data/weapon-of-destiny.json 26.24 / 16.24.8451217（26.23 數值相同，weapon-of-destiny-changes.json）",
+ "rule": "每次升級 = 200 金價值平分給會成長的屬性：每項 200/n × Upgrade/1000（平分是 wiki 規則）",
+ "items": {
+  "2517": {"name": "無盡飢渴", "label": "看到", "seen": "第三方對局畫面 jI7uj-6Isec 0:31（看到，不是我們的對局）",
+           "gains": [["+3", "物理攻擊"], ["+2.5%", "全能吸血"]], "fixed": "韌性 20% 不會成長",
+           "check": [["UpgradeAD", 2, 3], ["UpgradeOmnivamp", 2, 2.5]]},
+  "3153": {"name": "殞落王者之劍", "label": "看到", "seen": "第三方對局畫面 5Qd3jJl9jIc 0:48（看到）",
+           "gains": [["+2", "物理攻擊"], ["+2.7%", "攻擊速度"], ["+1.7%", "普攻吸血"]],
+           "check": [["UpgradeAD", 3, 2], ["UpgradeAS", 3, 2.6666666667], ["UpgradeLifesteal", 3, 1.6666666667]]},
+  "6676": {"name": "蒐集者", "label": "未驗證",
+           "gains": [["+2", "物理攻擊"], ["+1.33", "物理致命"], ["+1.7%", "暴擊率"]],
+           "check": [["UpgradeAD", 3, 2], ["UpgradeArmorPenFlat", 3, 1.3333333333], ["UpgradeCritChance", 3, 1.6666666667]]},
+  "4646": {"name": "雷霆風暴", "label": "未驗證",
+           "gains": [["+3.33", "魔法攻擊"], ["+1", "魔法穿透"], ["+1%", "跑速"]],
+           "check": [["UpgradeAP", 3, 3.3333333333], ["UpgradeMagicPenFlat", 3, 1], ["UpgradeMSPercent", 3, 1]]},
+  "4645": {"name": "黯影之炎", "label": "未驗證",
+           "gains": [["+5", "魔法攻擊"], ["+1.5", "魔法穿透"]],
+           "check": [["UpgradeAP", 2, 5], ["UpgradeMagicPenFlat", 2, 1.5]]},
+  "3084": {"name": "雄心之鋼", "label": "未驗證",
+           "gains": [["+75", "生命"]], "fixed": "基礎生命回復 100% 不會成長",
+           "check": [["UpgradeHealth", 1, 75]]},
+  "6621": {"name": "破曉之核", "label": "看到", "seen": "第三方對局畫面 jI7uj-6Isec 1:14、5Qd3jJl9jIc 1:12（看到）",
+           "gains": [["+5", "魔法攻擊"], ["+2%", "治療及護盾強度"]], "fixed": "基礎魔力回復 100% 不會成長",
+           "check": [["UpgradeAP", 2, 5], ["UpgradeHSPower", 2, 2]]}
+ }
+}

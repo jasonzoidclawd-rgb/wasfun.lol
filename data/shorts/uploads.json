@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-16",
   "note": "Upload and performance log for the 26.23 Shorts batch. Status is one of: board_ready, rendered, uploaded, dropped. Metrics stay null until filled in from YouTube Studio.",
   "entries": [
     {
@@ -610,6 +610,118 @@
         "likes": null
       },
       "notes": "Rendered 2026-12-07 (~/Movies/wasfun待審/claude/); not uploaded: no Korean YouTube channel yet (needs the owner's one-time YouTube verification)."
+    },
+    {
+      "board": "boards/belveth-penta-2623.zh-TW.json",
+      "locale": "zh-TW",
+      "game_id": "467132443",
+      "status": "uploaded",
+      "channel": "WASFUN 海鬥 (@wasfunlol)",
+      "uploaded_at": "2026-12-11",
+      "url": "https://youtube.com/shorts/XLzUhcF0_YU",
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "File ~/Movies/wasfun待審/2026-12-09_四支/belveth.zh-TW.v2.mp4, rendered from this board (job board-belveth.zh-TW.v2.json). Uploaded 2026-12-11 per ~/Movies/wasfun待審/2026-12-11_上傳紀錄.tsv; oEmbed on 2026-12-16 returns author WASFUN 海鬥 and the title (oEmbed does not tell public from unlisted; visibility not re-read in Studio). Board matched to the upload by file name, not by hash. Fill in YouTube Studio metrics."
+    },
+    {
+      "board": "boards/chogath-67-kills-2623.zh-TW.json",
+      "locale": "zh-TW",
+      "game_id": "465048733",
+      "status": "uploaded",
+      "channel": "WASFUN 海鬥 (@wasfunlol)",
+      "uploaded_at": "2026-12-11",
+      "url": "https://youtube.com/shorts/bL1Np2HDe6k",
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "File ~/Movies/wasfun待審/2026-12-09_四支/chogath.zh-TW.v2.mp4, rendered from this board (job board-chogath.zh-TW.v2.json). Uploaded 2026-12-11 per ~/Movies/wasfun待審/2026-12-11_上傳紀錄.tsv; oEmbed on 2026-12-16 returns author WASFUN 海鬥 and the title (oEmbed does not tell public from unlisted; visibility not re-read in Studio). Board matched to the upload by file name, not by hash. Fill in YouTube Studio metrics."
+    },
+    {
+      "board": "boards/tristana-quadra-2623.zh-TW.json",
+      "locale": "zh-TW",
+      "game_id": "468127004",
+      "status": "uploaded",
+      "channel": "WASFUN 海鬥 (@wasfunlol)",
+      "uploaded_at": "2026-12-11",
+      "url": "https://youtube.com/shorts/DUktLWzZNY4",
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "File ~/Movies/wasfun待審/2026-12-09_四支/tristana.zh-TW.v2.mp4, rendered from this board (job board-tristana.zh-TW.v2.json). Uploaded 2026-12-11 per ~/Movies/wasfun待審/2026-12-11_上傳紀錄.tsv; oEmbed on 2026-12-16 returns author WASFUN 海鬥 and the title (oEmbed does not tell public from unlisted; visibility not re-read in Studio). Board matched to the upload by file name, not by hash. Fill in YouTube Studio metrics."
+    },
+    {
+      "board": "data-cards/weapon-of-destiny-first-item-by-role-2623.json",
+      "locale": "zh-TW",
+      "game_id": null,
+      "status": "uploaded",
+      "channel": "WASFUN 海鬥 (@wasfunlol)",
+      "uploaded_at": "2026-12-11",
+      "url": "https://youtube.com/shorts/kZbL9FAFK7Q",
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "Data short, file ~/Movies/wasfun待審/2026-12-09_資料卡_命運之武器/out_v3/命定武器_各定位第一件裝_zh-TW_v3.mp4, rendered by that folder's render_v3.py from this card (job card_v2.json) plus the .stats.json beside it; the narration lines live in render_v3.py, not in the repo, and carry no [[c:]] citations. Uploaded 2026-12-11 per ~/Movies/wasfun待審/2026-12-11_上傳紀錄.tsv; oEmbed on 2026-12-16 returns author WASFUN 海鬥 and the title (oEmbed does not tell public from unlisted; visibility not re-read in Studio). Board matched to the upload by file name, not by hash. Fill in YouTube Studio metrics."
+    },
+    {
+      "board": "boards/drmundo-penta-2623.zh-TW.json",
+      "locale": "zh-TW",
+      "game_id": "466450225",
+      "status": "uploaded",
+      "channel": "WASFUN 海鬥 (@wasfunlol)",
+      "uploaded_at": "2026-12-11",
+      "url": "https://youtube.com/shorts/LaL65yN-qq8",
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "File ~/Movies/wasfun待審/2026-12-09_四支/drmundo.zh-TW.masked.namefix.mp4: the render of this board (job final-masked/board-drmundo.zh-TW.json) plus a 2026-12-11 ffmpeg boxblur patch over one name banner (7.85-8.40 s). Uploaded 2026-12-11 per ~/Movies/wasfun待審/2026-12-11_上傳紀錄.tsv; oEmbed on 2026-12-16 returns author WASFUN 海鬥 and the title (oEmbed does not tell public from unlisted; visibility not re-read in Studio). Board matched to the upload by file name, not by hash. Fill in YouTube Studio metrics."
+    },
+    {
+      "board": "boards/sona-butterflies-2623.zh-TW.json",
+      "locale": "zh-TW",
+      "game_id": "469869239",
+      "status": "uploaded",
+      "channel": "WASFUN 海鬥 (@wasfunlol)",
+      "uploaded_at": "2026-12-11",
+      "url": "https://youtube.com/shorts/ztrhJ5NeMIQ",
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "File ~/Movies/wasfun待審/2026-12-10_索娜/短片_zh-TW.namefix.mp4: the render of this board plus a 2026-12-11 ffmpeg boxblur patch over one name banner (27.25-27.80 s). Card-text citation changed to so-card-text-2623 in the repo copy (26.23 twin); the video is unchanged. Uploaded 2026-12-11 per ~/Movies/wasfun待審/2026-12-11_上傳紀錄.tsv; oEmbed on 2026-12-16 returns author WASFUN 海鬥 and the title (oEmbed does not tell public from unlisted; visibility not re-read in Studio). Board matched to the upload by file name, not by hash. Fill in YouTube Studio metrics."
+    },
+    {
+      "board": "boards/sona-butterflies-2623-long.zh-TW.json",
+      "locale": "zh-TW",
+      "game_id": "469869239",
+      "status": "uploaded",
+      "channel": "WASFUN 海鬥 (@wasfunlol)",
+      "uploaded_at": "2026-12-11",
+      "url": "https://youtu.be/2ZzHaXvgv8M",
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "Long video. File ~/Movies/wasfun待審/2026-12-10_索娜/長片_zh-TW.namefix.mp4: the render of this board plus a 2026-12-11 ffmpeg boxblur patch over two name banners (54.15-54.75 s, 117.25-117.80 s). Card-text citation changed to so-card-text-2623 in the repo copy; the video is unchanged. Uploaded 2026-12-11 per ~/Movies/wasfun待審/2026-12-11_上傳紀錄.tsv; oEmbed on 2026-12-16 returns author WASFUN 海鬥 and the title (oEmbed does not tell public from unlisted; visibility not re-read in Studio). Board matched to the upload by file name, not by hash. Fill in YouTube Studio metrics."
     }
   ]
 }

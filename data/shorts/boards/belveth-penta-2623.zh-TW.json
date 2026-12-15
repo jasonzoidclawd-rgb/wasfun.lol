@@ -1,0 +1,146 @@
+{
+  "header": [
+    "貝爾薇斯 *五連殺* [[c:bv-penta]]",
+    "十五秒內收五人 [[c:bv-penta-span]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "clip_starts": {
+    "media/belveth-t828-858.webm": 828,
+    "media/belveth-t857-876.webm": 857
+  },
+  "kills": {
+    "claim": "bv-kills-penta",
+    "times": [
+      835.68,
+      838.28,
+      842.16,
+      844.0,
+      850.22
+    ]
+  },
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "media/belveth-t828-858.webm",
+      "from": 4.6,
+      "seconds": 3.6,
+      "say": "二十二殺十二死二十三助攻 [[c:bv-kda]]，看這波五連殺 [[c:bv-penta]]！",
+      "zoom": {
+        "at": 1.8,
+        "scale": 1.5,
+        "focus": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/belveth-t828-858.webm",
+      "from": 8.2,
+      "seconds": 3.8,
+      "say": "十三分五十五秒開打，連收兩人 [[c:bv-kills-penta]]！",
+      "zoom": {
+        "at": 1.2,
+        "scale": 1.6,
+        "focus": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/belveth-t828-858.webm",
+      "from": 12.0,
+      "seconds": 5.6,
+      "say": "第三殺、第四殺，接連到手 [[c:bv-kills-penta]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/belveth-t828-858.webm",
+      "from": 17.6,
+      "seconds": 4.6,
+      "say": "還差一個 [[c:bv-kills-penta]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/belveth-t828-858.webm",
+      "from": 22.2,
+      "seconds": 3.0,
+      "say": "第五殺 [[c:bv-kills-penta]]！",
+      "zoom": {
+        "at": 0,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.222
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/belveth-t828-858.webm",
+      "from": 25.2,
+      "seconds": 2.8,
+      "say": "十五秒內收五人，最後拿下勝利 [[c:bv-penta-span]][[c:bv-win]]！",
+      "build": {
+        "title": "終局裝備 [[c:bv-items-final]]",
+        "at": 0.1,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3008_gluttonousgreaves.png",
+            "name": "貪婪護脛"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3153_fighter_t3_bladeoftheruinedking.png",
+            "name": "殞落王者之劍"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6333_fighter_t3_deathsdance.png",
+            "name": "死亡之舞"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3032_yuntalwildarrows.png",
+            "name": "雲陶狂箭"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3031_marksman_t3_infinityedge.png",
+            "name": "無盡之刃"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/belveth-t857-876.webm",
+      "from": 5.3,
+      "seconds": 6.1,
+      "say": "這場帶了雙刀流：普攻會射出一道箭矢，但威力減弱，增加百分之十總攻速。 [[c:bv-aug-dual-wield]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dualwield_small.png",
+        "text": "雙刀流 [[c:bv-aug-dual-wield]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/belveth-t857-876.webm",
+      "from": 11.4,
+      "seconds": 5.7,
+      "say": "還有颱風：普攻會朝額外一名目標射出飛彈，造成較低傷害。你會拿嗎？ [[c:bv-aug-typhoon]][[c:bv-aug-dual-wield]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/typhoon_small.png",
+        "text": "颱風 [[c:bv-aug-typhoon]]",
+        "at": 0.2
+      }
+    }
+  ]
+}
