@@ -4,7 +4,8 @@ import { badgeAnchors } from "../calibration";
 import { BadgeRow } from "../overlay/BadgeRow";
 import { RatesNote } from "../overlay/RatesNote";
 import { badgeRow } from "../overlay/placement";
-import { badgeVerdict, pickBadgeOdds } from "../overlay/offerPanel";
+import { badgeVerdict, mechanicBadge, pickBadgeOdds } from "../overlay/offerPanel";
+import { mechanicCombo } from "../model/mechanicTags";
 import type { TierLetter } from "../model/presentation";
 import type { AugmentRate, RerollOdds } from "../model/reroll";
 import { PanelView } from "../champselect/ChampSelectPanel";
@@ -32,6 +33,8 @@ import "./shots.css";
  * ?scene=odds     the owner's test: each badge with its combo odds and reroll share (sample numbers)
  * ?scene=strong   the owner's test with the first card completing a pair with a taken augment (sample numbers)
  * ?scene=verdict  the same with the keep-or-reroll verdict: reroll the two weaker cards (sample numbers)
+ * ?scene=mechanic the owner's Caitlyn set (Short PTYOC2RqYb4): gauntlet and bracelet taken, Big Shot and RISE
+ *                 offered light up as mechanic combos (model/mechanicTags.ts), the third card has no tag
  * &down=1       any scene above with the note that live rates could not be fetched
  * &cards=4      any scene above with a four-card offer (the first card repeated as the fourth)
  */
@@ -345,6 +348,18 @@ export function Shots() {
         )
       : null;
   const verdictScene = scene === "verdict" || scene === "strong";
+  // The owner's Caitlyn set: two cards taken, the first two on screen working with them.
+  const CAITLYN: Record<string, string> = {
+    "jeweled-gauntlet": "珠光護手",
+    "jeweled-bracelet": "珠光手鐲",
+    "big-shot": "大腕",
+    rise: "登峰造極境",
+  };
+  const mechanicOf = (column: number) => {
+    if (scene !== "mechanic") return null;
+    const found = mechanicCombo(["big-shot", "rise", "bread-and-butter"][column % 3], ["jeweled-bracelet", "jeweled-gauntlet"]);
+    return found ? mechanicBadge(found, (slug) => CAITLYN[slug] ?? slug) : null;
+  };
   // The owner's note over the badges on the open screen (Overlay.tsx, offerPanel.ts offerPanelLines).
   const ownerNote = scene === "odds" || verdictScene ? ["出牌機率測試版 · 模型 26.24 · 本局已出現 15 張"] : null;
   return (
@@ -375,6 +390,7 @@ export function Shots() {
               pick={2}
               swap={c.swap ?? null}
               combo={scene === "combo" ? comboFor(i) : null}
+              mechanic={mechanicOf(i)}
               odds={odds?.get(String(i % 3)) ?? null}
               verdict={
                 scene === "verdict" || scene === "strong"

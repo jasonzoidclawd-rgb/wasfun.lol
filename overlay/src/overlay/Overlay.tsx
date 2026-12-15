@@ -9,7 +9,8 @@ import { badgeLocale, cardTier, tierLetter } from "../model/presentation";
 import { poolIsCurrent, rerollBeatsBest, withheldRates } from "../model/reroll";
 import { gameOffer, screenRarity, weightedReroll } from "../model/offerOdds";
 import { comboOdds, pickCombos } from "../model/comboOdds";
-import { badgeVerdict, offerPanelLines, pickBadgeOdds } from "./offerPanel";
+import { badgeVerdict, mechanicBadge, offerPanelLines, pickBadgeOdds } from "./offerPanel";
+import { mechanicCombo } from "../model/mechanicTags";
 import { rerollVerdict } from "../model/rerollEv";
 import { useOfferMemory } from "./useOfferMemory";
 import { useOwnerPreview } from "./useOwnerPreview";
@@ -509,6 +510,11 @@ export default function Overlay() {
     () => (pickCombo ? pickBadgeOdds(pickCombo, augmentName, takenSlugs.length > 0) : null),
     [pickCombo, augmentName, takenSlugs],
   );
+  const mechanicFor = (slug: string) => {
+    if (!ownerPreview || !mayhemLive) return null;
+    const found = mechanicCombo(slug, takenSlugs);
+    return found ? mechanicBadge(found, augmentName) : null;
+  };
   const comboOf = (slug: string): BadgeCombo | null => {
     const found = comboFor(slug, earlier, fetched?.pairs ?? []);
     return found ? { partner: augmentName(found.partner), vs: found.pair.vs } : null;
@@ -590,6 +596,8 @@ export default function Overlay() {
         swap,
         combo: comboOf(card.augment.slug),
         odds: badgeOdds?.get(card.augment.slug) ?? null,
+        // The owner's mechanic combo (owner decision 2026-12-15): the card's text works with an augment taken.
+        mechanic: mechanicFor(card.augment.slug),
         verdict: verdict ? badgeVerdict(verdict, index, Boolean(swaps.get(card.regionIndex)?.from), augmentName) : null,
         items: itemsFor(card.augment.slug),
         direction: directionFor(card.augment.slug),
@@ -626,6 +634,7 @@ export default function Overlay() {
           badge.props.combo?.partner ?? null,
           badge.props.odds ?? null,
           badge.props.verdict ?? null,
+          badge.props.mechanic ?? null,
           badge.props.items?.join() ?? null,
           badge.props.direction
             ? [badge.props.direction.name, badge.props.direction.partners.length, badge.props.direction.core.length]

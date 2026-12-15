@@ -6,6 +6,7 @@
 
 import type { ComboOdds, PickCombos, TwoWays } from "../model/comboOdds";
 import { formatOneDecimal } from "../model/presentation";
+import type { MechanicCombo } from "../model/mechanicTags";
 import { VERDICT_TARGETS, type RerollVerdict } from "../model/rerollEv";
 import {
   gameOffer,
@@ -117,6 +118,19 @@ export function badgeVerdict(
   }
   if (keep || rerolled) return null;
   return { label: "判定", value: `重骰 ${points(verdict.delta)}` };
+}
+
+/** A mechanic combo on a card's badge (Badge.tsx `mechanic`): the taken augments it works with, and why. */
+export interface BadgeMechanic {
+  label: string;
+  value: string;
+  reason: string;
+}
+
+export function mechanicBadge(combo: MechanicCombo, name: (slug: string) => string): BadgeMechanic {
+  const named = combo.partners.slice(0, PANEL_PICK_PARTNERS).map(name).join("・");
+  const more = combo.partners.length > PANEL_PICK_PARTNERS ? ` 等 ${combo.partners.length} 張` : "";
+  return { label: "機制組合", value: `＋${named}${more}`, reason: combo.reason };
 }
 
 /** Partners named per card at most. */

@@ -304,7 +304,7 @@ html, body, #root {
 .badge-row:is([data-fold="2"], [data-fold="3"], [data-fold="4"]) .direction-core:not(.most),
 .badge-row:is([data-fold="3"], [data-fold="4"]) .direction-why,
 .badge-row[data-fold="4"] .badge-body:not(.has-reroll),
-.badge-row[data-fold="4"] .badge-body > :not(.reroll, .combo-odds, .combo-reroll, .combo-verdict, .combo-verdict-beat, .combo-verdict-targets, .combo-strong) {
+.badge-row[data-fold="4"] .badge-body > :not(.reroll, .combo-odds, .combo-reroll, .combo-verdict, .combo-verdict-beat, .combo-verdict-targets, .combo-strong, .combo-mechanic-why) {
   display: none;
 }
 .badge-stats .pending-note {
@@ -455,6 +455,24 @@ html, body, #root {
 .badge-stats .combo-strong .combo-partner {
   font-size: 15px;
   font-weight: 700;
+}
+/*
+ * A mechanic combo (model/mechanicTags.ts): the card's text works with an augment taken. Loud like a strong
+ * combo but in its own colour, since it comes from the card text, not from win rates.
+ */
+.badge.mechanic-hit {
+  box-shadow:
+    0 0 0 2px #a78bfa,
+    0 0 18px rgba(167, 139, 250, 0.55);
+}
+.badge-stats .combo-strong.combo-mechanic {
+  color: #c4b5fd;
+}
+.badge-stats .combo-mechanic-why {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ddd6fe;
 }
 /* The owner's keep-or-reroll verdict (offerPanel.ts badgeVerdict): first in the body, never folds. */
 .badge-stats .combo-verdict {
