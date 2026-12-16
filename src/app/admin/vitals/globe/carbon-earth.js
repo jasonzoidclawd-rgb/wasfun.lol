@@ -2515,6 +2515,11 @@ function carbonEarth(container, earthData, opts) {
       if (Array.isArray(site.c)) {
         // Every country is listed here (most first, up to 8) because the globe no longer draws them.
         const rows = site.c.filter((row) => row[1] > 0).sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
+        // GA4 counts distinct people per country, so the rows can add up to more than the 30-minute total
+        // (Dec 16: total 9, countries + no-country 12). The total is the number GA4's own Realtime page shows.
+        // Said before the list so a phone's four-line cut keeps it.
+        const listed = rows.reduce((acc, row) => acc + row[1], 0) + (site.un || 0);
+        if (listed > site.a30) parts.push(`國家加總 ${listed} > ${site.a30}（GA4 各國分開數人，以 ${site.a30} 為準）`);
         if (rows.length) parts.push("訪客來自 " + rows.slice(0, 8).map((row) => `${regionZh(row[0])} ${row[1]}`).join("、") + (rows.length > 8 ? ` 等 ${rows.length} 國` : ""));
         if (site.un > 0) parts.push(`${site.un} 人沒有國家位置`);
       } else if (site.a30 > 0) {
