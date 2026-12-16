@@ -173,7 +173,7 @@ export function InstallGlobe() {
     <div className={styles.globeCaption} lang="zh-Hant">
       <p>
         一根光柱 = 一個城市，高度 = 安裝數（devices 一列 = 一個安裝）。線上 = 近 30 分鐘有上傳，是估計：overlay 沒有心跳，
-        只在英雄聯盟主程式開著、不在對戰中時大約每分鐘上傳一次。網站 = GA4 即時近 30 分鐘的人，畫在國家中心。地點來自 Cloudflare，約 10 公里內。每分鐘更新。
+        只在英雄聯盟主程式開著、不在對戰中時大約每分鐘上傳一次。網站 = GA4 即時近 30 分鐘的人，只列在左邊「網站」卡片（依國家），不畫在地球上：地球上的數字都是 overlay 安裝。地點來自 Cloudflare，約 10 公里內。每分鐘更新。
       </p>
       <button type="button" onClick={toggleFull} aria-pressed={full} disabled={!mounted}>{full ? "離開全螢幕" : "全螢幕"}</button>
     </div>
