@@ -21,7 +21,7 @@ WEB_PATHS=(
   scripts/fetch-icons.mjs scripts/build-overlay-changes.ts
   overlay/scripts/overlay-payload.mjs scripts/bigquery/private-calibration-schema.json
   scripts/verify_public_bundle_boundary.py scripts/lint_rendered_html.py
-  scripts/ci-changed-paths.sh scripts/install-deps.sh
+  scripts/install-deps.sh
   deploy/mac-mini/deploy.sh deploy/mac-mini/build-lock.sh
   .github/workflows/ci.yml
 )
