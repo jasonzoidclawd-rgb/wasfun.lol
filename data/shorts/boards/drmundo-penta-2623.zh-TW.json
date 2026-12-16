@@ -1,0 +1,201 @@
+{
+  "header": [
+    "蒙多醫生 *46 殺五連殺* [[c:dm-kda]][[c:dm-penta]]",
+    "坦克引擎配巨人殺手？ [[c:dm-aug-tank-engine]][[c:dm-aug-giant-slayer]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "clip_starts": {
+    "media/drmundo-t872-906.webm": 872,
+    "media/drmundo-t902-918.webm": 902,
+    "media/drmundo-t1437-1459.webm": 1437
+  },
+  "kills": {
+    "claim": "dm-kills-penta",
+    "times": [
+      879.33,
+      882.24,
+      887.88,
+      892.1,
+      909.87
+    ]
+  },
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "media/drmundo-t872-906.webm",
+      "from": 4.3,
+      "seconds": 4.2,
+      "say": "四十六殺、五死、三十七助攻 [[c:dm-kda]]，先看這波五連殺 [[c:dm-penta]]！",
+      "zoom": {
+        "at": 2.8,
+        "scale": 1.65,
+        "focus": [
+          0.46,
+          0.45
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/drmundo-t872-906.webm",
+      "from": 8.5,
+      "seconds": 3.5,
+      "say": "十四分三十九秒進場，直接連收兩人 [[c:dm-kills-penta]]！",
+      "zoom": {
+        "at": 1.5,
+        "scale": 1.7,
+        "focus": [
+          0.47,
+          0.56
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/drmundo-t872-906.webm",
+      "from": 12.0,
+      "seconds": 5.5,
+      "say": "怪的是，蒙多醫生這場同時拿到坦克引擎和巨人殺手 [[c:dm-aug-tank-engine]][[c:dm-aug-giant-slayer]]。",
+      "zoom": {
+        "at": 3.6,
+        "scale": 1.75,
+        "focus": [
+          0.47,
+          0.53
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/drmundo-t872-906.webm",
+      "from": 17.5,
+      "seconds": 4.5,
+      "say": "順手再收第四殺，還差最後一殺 [[c:dm-kills-penta]]！",
+      "zoom": {
+        "at": 2.3,
+        "scale": 1.75,
+        "focus": [
+          0.49,
+          0.5
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/drmundo-t872-906.webm",
+      "from": 22.0,
+      "seconds": 6.85,
+      "say": "坦克引擎：參與擊殺時獲得一層堆層，可增加體型和最大生命。死亡時失去層數。 [[c:dm-aug-tank-engine]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/tank_engine_small.png",
+        "text": "坦克引擎 [[c:dm-aug-tank-engine]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/drmundo-t872-906.webm",
+      "from": 28.85,
+      "seconds": 2.15,
+      "say": "另一張巨人殺手卻反過來 [[c:dm-aug-giant-slayer]]："
+    },
+    {
+      "kind": "clip",
+      "clip": "media/drmundo-t902-918.webm",
+      "from": 1.0,
+      "seconds": 5.8,
+      "say": "體型變小，獲得跑速，並根據目標英雄與自身體型差距造成額外傷害。 [[c:dm-aug-giant-slayer]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/giantslayer_small.png",
+        "text": "巨人殺手 [[c:dm-aug-giant-slayer]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/drmundo-t902-918.webm",
+      "from": 6.8,
+      "seconds": 1.2,
+      "zoom": {
+        "at": 0.6,
+        "scale": 1.85,
+        "focus": [
+          0.5,
+          0.48
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/drmundo-t902-918.webm",
+      "from": 8.0,
+      "seconds": 3.0,
+      "zoom": {
+        "at": 0,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/drmundo-t902-918.webm",
+      "from": 11.0,
+      "seconds": 2.2,
+      "say": "又變大又變小，合理嗎 [[c:dm-aug-tank-engine]][[c:dm-aug-giant-slayer]]？"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/drmundo-t1437-1459.webm",
+      "from": 16.1,
+      "seconds": 2.6,
+      "say": "最後拿下勝利 [[c:dm-win-len]]！",
+      "build": {
+        "title": "終局裝備 [[c:dm-items-final]]",
+        "at": 0.1,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3084_tank_t4_heartsteel.png",
+            "name": "雄心之鋼"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3083_tank_t3_warmogs.png",
+            "name": "好戰者鎧甲"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/7111_overlordsbloodmail.png",
+            "name": "狂霸血甲"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3065_tank_t3_spiritvisage.png",
+            "name": "振奮盔甲"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2502_unendingdespair.png",
+            "name": "無盡絕望"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3075_tank_t3_thornmail.png",
+            "name": "荊棘之甲"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/drmundo-t1437-1459.webm",
+      "from": 18.7,
+      "seconds": 3.2,
+      "say": "坦克引擎配巨人殺手，會選嗎？留言 [[c:dm-aug-tank-engine]][[c:dm-aug-giant-slayer]]！"
+    }
+  ]
+}

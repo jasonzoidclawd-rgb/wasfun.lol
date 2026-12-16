@@ -1,0 +1,140 @@
+{
+  "header": [
+    "科加斯 *67 殺* [[c:cg-kda]]",
+    "傷害破三十二萬 [[c:cg-dmg]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "clip_starts": {
+    "media/chogath-t1530-1557.webm": 1530,
+    "media/chogath-t1850-1876.webm": 1850
+  },
+  "kills": {
+    "claim": "cg-kills-quadra",
+    "times": [
+      1536.75,
+      1538.86,
+      1545.87,
+      1549.58
+    ]
+  },
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "media/chogath-t1530-1557.webm",
+      "from": 3.75,
+      "seconds": 4.4,
+      "say": "六十七殺十一死三十五助攻 [[c:cg-kda]]，看這波四連殺 [[c:cg-quadra]]！",
+      "zoom": {
+        "at": 2.0,
+        "scale": 1.5,
+        "focus": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/chogath-t1530-1557.webm",
+      "from": 8.15,
+      "seconds": 4.6,
+      "say": "二十五分三十六秒開打，連收兩人 [[c:cg-kills-quadra]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/chogath-t1530-1557.webm",
+      "from": 12.75,
+      "seconds": 4.9,
+      "say": "二十五分四十五秒，第三殺 [[c:cg-kills-quadra]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/chogath-t1530-1557.webm",
+      "from": 17.65,
+      "seconds": 1.85,
+      "say": "第四殺 [[c:cg-kills-quadra]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/chogath-t1530-1557.webm",
+      "from": 19.5,
+      "seconds": 3.1,
+      "zoom": {
+        "at": 0,
+        "scale": 2.6,
+        "focus": [
+          0.5,
+          0.222
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/chogath-t1530-1557.webm",
+      "from": 22.6,
+      "seconds": 4.3,
+      "say": "傷害破三十二萬，最後拿下勝利 [[c:cg-dmg]][[c:cg-win]]！",
+      "build": {
+        "title": "終局裝備 [[c:cg-items-final]]",
+        "at": 0.1,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3084_tank_t4_heartsteel.png",
+            "name": "雄心之鋼"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4633_mage_t4_riftmaker.png",
+            "name": "峽谷製造者"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3152_mage_t4_hextechrocketbelt.png",
+            "name": "海克斯科技火箭腰帶"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2502_unendingdespair.png",
+            "name": "無盡絕望"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3075_tank_t3_thornmail.png",
+            "name": "荊棘之甲"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3065_tank_t3_spiritvisage.png",
+            "name": "振奮盔甲"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/chogath-t1850-1876.webm",
+      "from": 15.0,
+      "seconds": 5.6,
+      "say": "這場帶了心鋼起來：任務是三百層以上的雄心之鋼，獎勵是堆層乘三倍。 [[c:cg-aug-steel-heart]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/quest_steelyourheart_small.png",
+        "text": "心鋼起來 [[c:cg-aug-steel-heart]]",
+        "at": 0.2
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/chogath-t1850-1876.webm",
+      "from": 20.6,
+      "seconds": 5.33,
+      "say": "還有無限循環：加六十技能加速，每參與擊殺再加三。你會選嗎？ [[c:cg-aug-infinite]][[c:cg-aug-steel-heart]]",
+      "graphic": {
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/infiniterecursion_small.png",
+        "text": "無限循環 [[c:cg-aug-infinite]]",
+        "at": 0.2
+      }
+    }
+  ]
+}

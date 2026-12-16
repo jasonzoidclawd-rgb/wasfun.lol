@@ -1,0 +1,284 @@
+{
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+10%",
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "sona-922-954.mp4",
+      "from": 23.6,
+      "seconds": 5.8,
+      "say": "輔助索娜，魔法傷害全場第一 [[c:so-damage]]",
+      "zoom": {
+        "at": 3.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.24
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-75-113.mp4",
+      "from": 0.0,
+      "seconds": 6.0,
+      "say": "這場大混戰十三殺八死六十一助攻，贏了 [[c:so-game]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-75-113.mp4",
+      "from": 6.0,
+      "seconds": 9.0,
+      "say": "她拿的增幅，迷人蝶影：治療、護盾隊友就收集蝴蝶，滿七隻，打人時放出去 [[c:so-card-text-2623]]",
+      "overlay": {
+        "image": "cards/long_zh_tw_3163.png",
+        "x": 60,
+        "y": 60,
+        "at": 0.2,
+        "tag": "依 Riot 遊戲檔重繪"
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-75-113.mp4",
+      "from": 15.0,
+      "seconds": 8.0,
+      "say": "治療隊友兩萬三千九百零八，其他九個人最多一千三百四十六 [[c:so-heal]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-145-176.mp4",
+      "from": 7.3,
+      "seconds": 7.0,
+      "say": "兩分三十五秒，第一殺 [[c:so-kill-timeline]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-145-176.mp4",
+      "from": 14.3,
+      "seconds": 5.7,
+      "say": "兩分三十九秒，雙殺 [[c:so-kill-timeline]]",
+      "zoom": {
+        "at": 2.0,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.24
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-267-289.mp4",
+      "from": 5.0,
+      "seconds": 8.0,
+      "say": "四分三十六秒，參與擊殺到第十五次 [[c:so-takedown-timeline]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-330-358.mp4",
+      "from": 12.9,
+      "seconds": 6.0,
+      "say": "五分四十五秒再一殺，第二十一次參與 [[c:so-takedown-timeline]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-382-416.mp4",
+      "from": 7.8,
+      "seconds": 8.0,
+      "say": "六分三十二秒，第二十三次 [[c:so-takedown-timeline]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-478-505.mp4",
+      "from": 0.0,
+      "seconds": 9.0,
+      "say": "無限循環：增加六十技能加速，每次參與擊殺再加三 [[c:so-card-text-2623]]",
+      "overlay": {
+        "image": "cards/long_zh_tw_1388.png",
+        "x": 60,
+        "y": 60,
+        "at": 0.2,
+        "tag": "依 Riot 遊戲檔重繪"
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-539-565.mp4",
+      "from": 0.0,
+      "seconds": 9.0,
+      "say": "命定武器：第一個傳說道具變成命定武器，每次參與擊殺英雄，武器都會獲得能力值加成 [[c:so-card-text-2623]]",
+      "overlay": {
+        "image": "cards/long_zh_tw_3081.png",
+        "x": 60,
+        "y": 60,
+        "at": 0.2,
+        "tag": "依 Riot 遊戲檔重繪"
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-567-601.mp4",
+      "from": 5.9,
+      "seconds": 6.0,
+      "say": "九分三十五秒 [[c:so-kill-timeline]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-567-601.mp4",
+      "from": 11.9,
+      "seconds": 6.0,
+      "say": "九分四十五秒，雙殺 [[c:so-kill-timeline]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-567-601.mp4",
+      "from": 17.9,
+      "seconds": 6.0,
+      "say": "參與擊殺已經三十五次 [[c:so-takedown-timeline]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-605-645.mp4",
+      "from": 0.0,
+      "seconds": 9.0,
+      "say": "靈魂炸彈：治療和護盾會累積炸彈，滿了丟給血最少的隊友 [[c:so-card-text-2623]]",
+      "overlay": {
+        "image": "cards/long_zh_tw_2104.png",
+        "x": 60,
+        "y": 60,
+        "at": 0.2,
+        "tag": "依 Riot 遊戲檔重繪"
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-696-724.mp4",
+      "from": 3.8,
+      "seconds": 6.2,
+      "say": "十一分四十二秒先拿一殺 [[c:so-kill-timeline]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-696-724.mp4",
+      "from": 10.0,
+      "seconds": 5.2,
+      "say": "十一分四十六秒雙殺，同一刻自己也倒了 [[c:so-double-death]]",
+      "zoom": {
+        "at": 0.2,
+        "scale": 1.8,
+        "focus": [
+          0.5,
+          0.24
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-779-804.mp4",
+      "from": 3.3,
+      "seconds": 8.0,
+      "say": "十三分零五秒 [[c:so-kill-timeline]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-779-804.mp4",
+      "from": 11.3,
+      "seconds": 9.0,
+      "say": "十三分十四秒，第四次雙殺 [[c:so-kill-timeline]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-826-853.mp4",
+      "from": 16.0,
+      "seconds": 6.0,
+      "say": "十四分零五秒，第五十二次參與 [[c:so-takedown-timeline]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-922-954.mp4",
+      "from": 18.0,
+      "seconds": 12.0,
+      "say": "十五分四十七秒，開場那一下：索娜這一殺打出團滅 [[c:so-ace]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-1061-1086.mp4",
+      "from": 0.5,
+      "seconds": 7.0,
+      "say": "總治療四萬七千零六十八，全場第二才八千三百九十六 [[c:so-heal]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-1061-1086.mp4",
+      "from": 7.5,
+      "seconds": 7.0,
+      "say": "給隊友的護盾擋下四萬三千九百六十六，其他九個人全是零 [[c:so-shield]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-1098-1131.mp4",
+      "from": 5.0,
+      "seconds": 7.0,
+      "say": "出裝：破曉之核、黑焰火炬、愛歐尼亞之靴、歌謠之冠、月之石再生裝置、流水之杖 [[c:so-items]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-1140-1166.mp4",
+      "from": 0.0,
+      "seconds": 10.0,
+      "say": "十九分零六秒，第七十一次參與擊殺 [[c:so-takedown-timeline]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-1150-1169.mp4",
+      "from": 8.0,
+      "seconds": 6.0,
+      "say": "十九分二十二秒，第七十四次 [[c:so-takedown-timeline]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "sona-1150-1169.mp4",
+      "from": 14.0,
+      "seconds": 5.2,
+      "say": "迷人蝶影加靈魂炸彈，輔助你們先拿哪張？"
+    }
+  ],
+  "clip_starts": {
+    "sona-922-954.mp4": 922.0,
+    "sona-75-113.mp4": 75.0,
+    "sona-145-176.mp4": 145.0,
+    "sona-267-289.mp4": 267.0,
+    "sona-330-358.mp4": 330.0,
+    "sona-382-416.mp4": 382.0,
+    "sona-478-505.mp4": 478.0,
+    "sona-539-565.mp4": 539.0,
+    "sona-567-601.mp4": 567.0,
+    "sona-605-645.mp4": 605.0,
+    "sona-696-724.mp4": 696.0,
+    "sona-779-804.mp4": 779.0,
+    "sona-826-853.mp4": 826.0,
+    "sona-1061-1086.mp4": 1061.0,
+    "sona-1098-1131.mp4": 1098.0,
+    "sona-1140-1166.mp4": 1140.0,
+    "sona-1150-1169.mp4": 1150.0
+  },
+  "kills": {
+    "claim": "so-kill-timeline",
+    "times": [
+      155.3,
+      160.0,
+      276.1,
+      345.9,
+      392.8,
+      575.9,
+      585.7,
+      702.8,
+      706.2,
+      785.3,
+      794.1,
+      845.8,
+      947.3
+    ]
+  }
+}

@@ -3728,6 +3728,14 @@
     "patch": "26.24"
   },
   {
+    "id": "so-card-text-2623",
+    "text": "選卡畫面四張卡（zh_TW）：迷人蝶影「為友方英雄治療或賦予護盾時會收集蝴蝶。收集7隻蝴蝶後，對敵方英雄造成傷害時，會放出所有蝴蝶，造成魔法傷害。」；靈魂炸彈「對友方英雄進行治療和護盾會累積靈魂炸彈。滿層時，將該炸彈丟到生命最低的友軍身上，為其及附近友軍提供治療並護盾。」；無限循環「增加60技能加速，每次參與擊殺則額外增加3技能加速。」；命定武器「你的第一個傳說道具會變成命定武器。每次參與擊殺英雄時，該武器都會獲得能力值加成。」",
+    "source_kind": "riot_game_data",
+    "source_ref": "26.23 copy of so-card-text for the 26.23 Sona game boards. The four DescriptionTra strings were compared in the CommunityDragon 16.23 and 16.24 kiwi.bin AugmentData zh_tw lol.stringtable and are identical in both patches (comparison recorded in so-card-text, 2026-12-10); @StartingHaste@ 60 and @HastePerStack@ 3 from the InfiniteRecursion DataValues. UNVERIFIED for 26.23: @MaxButterfly@ 7 is not in the 16.23 bin's DataValues; it comes from public/data/game-tooltips/zh-TW.json, read at 26.24. Rarity and tags as in so-card-text (v1/cherry-augments.json; patch of that read not recorded).",
+    "checked_at": "2026-12-10",
+    "patch": "26.23"
+  },
+  {
     "id": "so-pentakill-w",
     "text": "力量金屬：強化 W 堅毅詠嘆調，獲得 20 技能加速、造成的傷害提升 10%、治療與護盾量提升 10%。",
     "source_kind": "riot_game_data",
@@ -3933,6 +3941,358 @@
     "source_kind": "riot_game_data",
     "source_ref": "League client /lol-match-history/v1/games/470234740 participant 3 item0-6, read 2026-12-13; item text: CommunityDragon 16.24 plugins/rcp-be-lol-game-data/global/zh_tw/v1/items.json (2503, 6653)",
     "checked_at": "2026-12-13",
+    "patch": "26.24"
+  },
+  {
+    "id": "bv-kda",
+    "text": "貝爾薇斯（participant 9，team 200）本場戰績 22 擊殺、12 死亡、23 助攻。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 467132443: .shorts-review/extreme3/detail-467132443.json and timeline-467132443.json on the Mac mini (file time 2026-12-09; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-467132443.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-467132443.json players[participant=9].champions_killed=22, num_deaths=12, assists=23 Values re-read against the saved detail and timeline files on 2026-12-16: match.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "bv-penta",
+    "text": "貝爾薇斯（participant 9）本場最大多殺為 5（五連殺），penta_kills=1。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 467132443: .shorts-review/extreme3/detail-467132443.json and timeline-467132443.json on the Mac mini (file time 2026-12-09; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-467132443.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-467132443.json players[participant=9].largest_multi_kill=5, penta_kills=1 Values re-read against the saved detail and timeline files on 2026-12-16: match.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "bv-kills-penta",
+    "text": "貝爾薇斯於遊戲 835.68 s（13 分 55 秒）、838.28 s、842.16 s、844.00 s、850.22 s 完成五次擊殺（五連殺；第五殺為 850.22 s）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 467132443: .shorts-review/extreme3/detail-467132443.json and timeline-467132443.json on the Mac mini (file time 2026-12-09; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-467132443.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-467132443.json champion_kills t=[835.68, 838.28, 842.16, 844.0, 850.22] (killer=Bel'Veth) Values re-read against the saved detail and timeline files on 2026-12-16: match. The timestamps are Riot's; which kills make up the multikill is our reading of them (the timeline has no multikill event, the detail only counts it): that grouping is unverified.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "bv-aug-dual-wield",
+    "text": "貝爾薇斯本場持有增幅裝置「雙刀流」（prismatic）。Riot zh_TW 原文：「普攻會射出一道箭矢，施加{{ Item_Keyword_OnHit }}但威力減弱。增加10%總攻速。」配音略去未解析的關鍵字欄位。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 467132443: .shorts-review/extreme3/detail-467132443.json and timeline-467132443.json on the Mac mini (file time 2026-12-09; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-467132443.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-467132443.json players[participant=9].augments[game_id=1225].riot_text_zh_TW Values re-read against the saved detail and timeline files on 2026-12-16: match.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "bv-aug-typhoon",
+    "text": "貝爾薇斯本場持有增幅裝置「颱風」（silver）。Riot zh_TW 原文：「普攻會朝額外一名目標射出飛彈，造成較低傷害，並附加{{ Item_Keyword_OnHit }}。」配音略去未解析的關鍵字欄位。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 467132443: .shorts-review/extreme3/detail-467132443.json and timeline-467132443.json on the Mac mini (file time 2026-12-09; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-467132443.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-467132443.json players[participant=9].augments[game_id=1087].riot_text_zh_TW Values re-read against the saved detail and timeline files on 2026-12-16: match.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "bv-items-final",
+    "text": "貝爾薇斯終局具名裝備：貪婪護脛（3008）、殞落王者之劍（3153）、死亡之舞（6333）、雲陶狂箭（3032）、無盡之刃（3031）；第六格 220013 無名稱，不顯示。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 467132443: .shorts-review/extreme3/detail-467132443.json and timeline-467132443.json on the Mac mini (file time 2026-12-09; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-467132443.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-467132443.json players[participant=9].items[0..5] Values re-read against the saved detail and timeline files on 2026-12-16: match.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "bv-penta-span",
+    "text": "貝爾薇斯五次擊殺從 835.68 s 到 850.22 s，前後相隔 14.54 秒（十五秒內收五人）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 467132443: .shorts-review/extreme3/detail-467132443.json and timeline-467132443.json on the Mac mini (file time 2026-12-09; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-467132443.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-467132443.json champion_kills t[4]-t[0] = 850.22-835.68 = 14.54 (killer=Bel'Veth); the span is our subtraction of two Riot timestamps Unverified (our computation only): the 14.54 s span is our subtraction of two Riot timestamps, not tested in game. Values re-read against the saved detail and timeline files on 2026-12-16: match.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "bv-win",
+    "text": "貝爾薇斯所屬 team 200 獲勝（win=Win），對局長度 879 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 467132443: .shorts-review/extreme3/detail-467132443.json and timeline-467132443.json on the Mac mini (file time 2026-12-09; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-467132443.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-467132443.json game_length_s=879, players[participant=9].win='Win' Values re-read against the saved detail and timeline files on 2026-12-16: match.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "cg-kda",
+    "text": "科加斯（participant 2，team 100）本場戰績 67 擊殺、11 死亡、35 助攻。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 465048733: .shorts-review/extreme3/detail-465048733.json and timeline-465048733.json on the Mac mini (file time 2026-12-09; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-465048733.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-465048733.json players[participant=2].champions_killed=67, num_deaths=11, assists=35 Values re-read against the saved detail and timeline files on 2026-12-16: match.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "cg-quadra",
+    "text": "科加斯（participant 2）本場最大多殺為 4（四連殺），quadra_kills=1，penta_kills=0。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 465048733: .shorts-review/extreme3/detail-465048733.json and timeline-465048733.json on the Mac mini (file time 2026-12-09; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-465048733.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-465048733.json players[participant=2].largest_multi_kill=4, quadra_kills=1 Values re-read against the saved detail and timeline files on 2026-12-16: match.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "cg-kills-quadra",
+    "text": "科加斯於遊戲 1536.75 s（25 分 36 秒）、1538.86 s、1545.87 s、1549.58 s 完成四次擊殺（四連殺）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 465048733: .shorts-review/extreme3/detail-465048733.json and timeline-465048733.json on the Mac mini (file time 2026-12-09; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-465048733.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-465048733.json champion_kills t=[1536.75, 1538.86, 1545.87, 1549.58] (killer=Cho'Gath) Values re-read against the saved detail and timeline files on 2026-12-16: match. The timestamps are Riot's; which kills make up the multikill is our reading of them (the timeline has no multikill event, the detail only counts it): that grouping is unverified.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "cg-aug-steel-heart",
+    "text": "科加斯本場持有增幅裝置「心鋼起來」（gold）。Riot zh_TW 原文：「任務：擁有300層以上的雄心之鋼。 獎勵：雄心之鋼堆層乘以3倍。」任務是否完成，資料裡沒有。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 465048733: .shorts-review/extreme3/detail-465048733.json and timeline-465048733.json on the Mac mini (file time 2026-12-09; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-465048733.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-465048733.json players[participant=2].augments[game_id=1152].riot_text_zh_TW Values re-read against the saved detail and timeline files on 2026-12-16: match.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "cg-aug-infinite",
+    "text": "科加斯本場持有增幅裝置「無限循環」（prismatic）。Riot zh_TW 原文：「增加60技能加速，每次參與擊殺則額外增加3技能加速。」",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 465048733: .shorts-review/extreme3/detail-465048733.json and timeline-465048733.json on the Mac mini (file time 2026-12-09; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-465048733.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-465048733.json players[participant=2].augments[game_id=1388].riot_text_zh_TW Values re-read against the saved detail and timeline files on 2026-12-16: match.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "cg-dmg",
+    "text": "科加斯（participant 2）對英雄總傷害 320,682（超過 32 萬）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 465048733: .shorts-review/extreme3/detail-465048733.json and timeline-465048733.json on the Mac mini (file time 2026-12-09; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-465048733.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-465048733.json players[participant=2].total_damage_dealt_to_champions=320682 Values re-read against the saved detail and timeline files on 2026-12-16: match.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "cg-items-final",
+    "text": "科加斯終局具名裝備：雄心之鋼（3084）、峽谷製造者（4633）、海克斯科技火箭腰帶（3152）、無盡絕望（2502）、荊棘之甲（3075）、振奮盔甲（3065）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 465048733: .shorts-review/extreme3/detail-465048733.json and timeline-465048733.json on the Mac mini (file time 2026-12-09; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-465048733.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-465048733.json players[participant=2].items[0..5] Values re-read against the saved detail and timeline files on 2026-12-16: match.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "cg-win",
+    "text": "科加斯所屬 team 100 獲勝（win=Win），對局長度 1879 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 465048733: .shorts-review/extreme3/detail-465048733.json and timeline-465048733.json on the Mac mini (file time 2026-12-09; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-465048733.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-465048733.json game_length_s=1879, players[participant=2].win='Win' Values re-read against the saved detail and timeline files on 2026-12-16: match.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "tr-kda",
+    "text": "崔絲塔娜（participant 4，team 100）本場戰績 29 擊殺、6 死亡、8 助攻。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 468127004: .shorts-review/extreme3/detail-468127004.json and timeline-468127004.json on the Mac mini (file time 2026-12-09; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-468127004.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-468127004.json players[participant=4].champions_killed=29, num_deaths=6, assists=8 Values re-read against the saved detail and timeline files on 2026-12-16: match.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "tr-quadra",
+    "text": "崔絲塔娜（participant 4）本場最大多殺為 4（四連殺），quadra_kills=1。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 468127004: .shorts-review/extreme3/detail-468127004.json and timeline-468127004.json on the Mac mini (file time 2026-12-09; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-468127004.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-468127004.json players[participant=4].largest_multi_kill=4, quadra_kills=1 Values re-read against the saved detail and timeline files on 2026-12-16: match.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "tr-kills-quadra",
+    "text": "崔絲塔娜於遊戲 248.60 s（4 分 8 秒）、252.25 s、260.01 s（4 分 20 秒）、267.61 s（4 分 27 秒，不到四分半）完成四次擊殺（四連殺）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 468127004: .shorts-review/extreme3/detail-468127004.json and timeline-468127004.json on the Mac mini (file time 2026-12-09; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-468127004.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-468127004.json champion_kills t=[248.6, 252.25, 260.01, 267.61] (killer=Tristana) Values re-read against the saved detail and timeline files on 2026-12-16: match. The timestamps are Riot's; which kills make up the multikill is our reading of them (the timeline has no multikill event, the detail only counts it): that grouping is unverified.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "tr-aug-draw-sword",
+    "text": "崔絲塔娜本場持有增幅裝置「拔劍吧」（prismatic）。Riot zh_TW 原文：「變為近戰並增加物攻、生命、攻速、吸血以及跑速(成長幅度取決於你犧牲的距離)。」何時選到不在資料裡。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 468127004: .shorts-review/extreme3/detail-468127004.json and timeline-468127004.json on the Mac mini (file time 2026-12-09; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-468127004.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-468127004.json players[participant=4].augments[game_id=1134].riot_text_zh_TW Values re-read against the saved detail and timeline files on 2026-12-16: match.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "tr-items-final",
+    "text": "崔絲塔娜終局具名裝備：保衛者之刃（3177）、蒐集者（6676）、狂戰士護脛（3006）、雲陶狂箭（3032）、傲慢（126697）、致死宣告（3033）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 468127004: .shorts-review/extreme3/detail-468127004.json and timeline-468127004.json on the Mac mini (file time 2026-12-09; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-468127004.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-468127004.json players[participant=4].items[0..5] Values re-read against the saved detail and timeline files on 2026-12-16: match.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "tr-win",
+    "text": "崔絲塔娜所屬 team 100 獲勝（win=Win），對局長度 937 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 468127004: .shorts-review/extreme3/detail-468127004.json and timeline-468127004.json on the Mac mini (file time 2026-12-09; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-468127004.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-468127004.json game_length_s=937, players[participant=4].win='Win' Values re-read against the saved detail and timeline files on 2026-12-16: match.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "dm-kda",
+    "text": "蒙多醫生（participant 7，team 200）本場戰績 46 擊殺、5 死亡、37 助攻。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 466450225: .shorts-review/extreme3/detail-466450225.json and timeline-466450225.json on the Mac mini (file time 2026-11-30; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-466450225.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-466450225.json players[participant=7].champions_killed=46, num_deaths=5, assists=37 Values re-read against the saved detail and timeline files on 2026-12-16: match.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "dm-penta",
+    "text": "蒙多醫生（participant 7）本場最大多殺為 5（五連殺），penta_kills=1。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 466450225: .shorts-review/extreme3/detail-466450225.json and timeline-466450225.json on the Mac mini (file time 2026-11-30; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-466450225.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-466450225.json players[participant=7].largest_multi_kill=5, penta_kills=1 Values re-read against the saved detail and timeline files on 2026-12-16: match.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "dm-kills-penta",
+    "text": "蒙多醫生（participant 7）於遊戲 879.33 s（14 分 39 秒）、882.24 s、887.88 s、892.10 s、909.87 s 連續完成五次擊殺（五連殺）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 466450225: .shorts-review/extreme3/detail-466450225.json and timeline-466450225.json on the Mac mini (file time 2026-11-30; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-466450225.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-466450225.json champion_kills t=[879.33, 882.24, 887.88, 892.1, 909.87] (killer=Dr. Mundo) Values re-read against the saved detail and timeline files on 2026-12-16: match. The timestamps are Riot's; which kills make up the multikill is our reading of them (the timeline has no multikill event, the detail only counts it): that grouping is unverified.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "dm-aug-tank-engine",
+    "text": "蒙多醫生（participant 7）本場持有增幅裝置「坦克引擎」（gold）：「參與擊殺時獲得一層堆層，可增加體型和最大生命。死亡時失去層數。」",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 466450225: .shorts-review/extreme3/detail-466450225.json and timeline-466450225.json on the Mac mini (file time 2026-11-30; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-466450225.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-466450225.json players[participant=7].augments[game_id=1353] zh_TW, riot_text_zh_TW Values re-read against the saved detail and timeline files on 2026-12-16: match.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "dm-aug-giant-slayer",
+    "text": "蒙多醫生（participant 7）本場持有增幅裝置「巨人殺手」（prismatic）：「體型變小，獲得跑速，並根據目標英雄與自身體型差距造成額外傷害。」",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 466450225: .shorts-review/extreme3/detail-466450225.json and timeline-466450225.json on the Mac mini (file time 2026-11-30; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-466450225.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-466450225.json players[participant=7].augments[game_id=1195] zh_TW, riot_text_zh_TW Values re-read against the saved detail and timeline files on 2026-12-16: match.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "dm-win-len",
+    "text": "蒙多醫生所屬 team 200 獲勝（win=Win），整場對局長度 1462 秒（24 分 22 秒）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 466450225: .shorts-review/extreme3/detail-466450225.json and timeline-466450225.json on the Mac mini (file time 2026-11-30; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-466450225.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-466450225.json game_length_s=1462, players[participant=7].team='200', win='Win' Values re-read against the saved detail and timeline files on 2026-12-16: match.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "dm-dmg-top",
+    "text": "蒙多醫生（participant 7）對英雄總傷害 245,362 為全場十名英雄最高（第二名為 participant 4 的 147,605；其餘八名介於 32,621 至 136,553）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 466450225: .shorts-review/extreme3/detail-466450225.json and timeline-466450225.json on the Mac mini (file time 2026-11-30; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-466450225.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-466450225.json players[*].total_damage_dealt_to_champions (p7=245362 vs p4=147605, p2=136553, p8=135839, p3=52842, p5=52355, p1=45027, p9=44187, p6=41479, p10=32621) Values re-read against the saved detail and timeline files on 2026-12-16: match.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "dm-items-final",
+    "text": "蒙多醫生（participant 7）終局六件具名裝備為：雄心之鋼（3084）、好戰者鎧甲（3083）、狂霸血甲（2501）、振奮盔甲（3065）、無盡絕望（2502）、荊棘之甲（3075）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Saved League client match-history JSON for game 466450225: .shorts-review/extreme3/detail-466450225.json and timeline-466450225.json on the Mac mini (file time 2026-11-30; same shape as /lol-match-history/v1/games/<id> and /game-timelines/<id>, which scripts/replay_clips.py saves; the run that wrote these two files was not identified). Reduced to a nameless game-466450225.json by /Users/Shared/wasfun-gemini/2026-12-09/four/build_inputs.py (stats.kills/deaths/assists etc., timeline CHAMPION_KILL timestamps; augment and item names/text from public/data, Riot zh-TW). Field: game-466450225.json players[participant=7].items[0..5] Values re-read against the saved detail and timeline files on 2026-12-16: match.",
+    "checked_at": "2026-12-09",
+    "patch": "26.23"
+  },
+  {
+    "id": "wod-first-legendary",
+    "text": "你的第一個傳說道具會變成命定武器（Riot zh_TW 選卡畫面說明 Kiwi_Augment_WeaponOfDestiny_Description）",
+    "source_kind": "riot_game_data",
+    "source_ref": "CDragon 16.24.8451217 kiwi.bin AugmentData 3081 DescriptionTra; zh_tw lol.stringtable kiwi_augment_weaponofdestiny_description Used by the zh-TW data card data-cards/weapon-of-destiny-first-item-by-role-2623.json (v3 render).",
+    "checked_at": "2026-12-10",
+    "patch": "26.24"
+  },
+  {
+    "id": "wod-200-gold",
+    "text": "每次升級增加 200 金價值的能力值（CDragon GoldValue）；觸發：Riot 說明「每次參與擊殺英雄時」",
+    "source_kind": "riot_game_data",
+    "source_ref": "CDragon 16.24.8451217 Weapon of Destiny GoldValue 200; tooltip zh-TW Used by the zh-TW data card data-cards/weapon-of-destiny-first-item-by-role-2623.json (v3 render).",
+    "checked_at": "2026-12-10",
+    "patch": "26.24"
+  },
+  {
+    "id": "ak-fighter",
+    "text": "鬥士：無盡飢渴是 32/49 位英雄的第一件；局數加總也第一",
+    "source_kind": "aramkit",
+    "source_ref": "ARAMKit data/16.23-20261207-757e6e9c9782 champion-details/<id>-single-augments.json, augment 3081 items.slots['1'] (wod_rows.json, card_v2.json) Used by the zh-TW data card data-cards/weapon-of-destiny-first-item-by-role-2623.json (v3 render).",
+    "checked_at": "2026-12-10",
+    "patch": "26.23"
+  },
+  {
+    "id": "ak-assassin",
+    "text": "刺客：17/17 位有資料；英雄數第一是雷霆風暴（7 位），局數加總第一是無盡飢渴，兩種算法不一致 → 沒有共識",
+    "source_kind": "aramkit",
+    "source_ref": "ARAMKit data/16.23-20261207-757e6e9c9782 champion-details/<id>-single-augments.json, augment 3081 items.slots['1'] (wod_rows.json, card_v2.json) Used by the zh-TW data card data-cards/weapon-of-destiny-first-item-by-role-2623.json (v3 render).",
+    "checked_at": "2026-12-10",
+    "patch": "26.23"
+  },
+  {
+    "id": "ak-marksman",
+    "text": "射手：殞落王者之劍 10 位、蒐集者 7 位（共 29 位）；局數加總前二也是這兩件",
+    "source_kind": "aramkit",
+    "source_ref": "ARAMKit data/16.23-20261207-757e6e9c9782 champion-details/<id>-single-augments.json, augment 3081 items.slots['1'] (wod_rows.json, card_v2.json) Used by the zh-TW data card data-cards/weapon-of-destiny-first-item-by-role-2623.json (v3 render).",
+    "checked_at": "2026-12-10",
+    "patch": "26.23"
+  },
+  {
+    "id": "ak-mage",
+    "text": "法師：雷霆風暴 19 位、黯影之炎 8 位（共 35 位）；局數加總前二也是這兩件",
+    "source_kind": "aramkit",
+    "source_ref": "ARAMKit data/16.23-20261207-757e6e9c9782 champion-details/<id>-single-augments.json, augment 3081 items.slots['1'] (wod_rows.json, card_v2.json) Used by the zh-TW data card data-cards/weapon-of-destiny-first-item-by-role-2623.json (v3 render).",
+    "checked_at": "2026-12-10",
+    "patch": "26.23"
+  },
+  {
+    "id": "ak-tank",
+    "text": "坦克：雄心之鋼是 21/24 位英雄的第一件；局數加總也第一",
+    "source_kind": "aramkit",
+    "source_ref": "ARAMKit data/16.23-20261207-757e6e9c9782 champion-details/<id>-single-augments.json, augment 3081 items.slots['1'] (wod_rows.json, card_v2.json) Used by the zh-TW data card data-cards/weapon-of-destiny-first-item-by-role-2623.json (v3 render).",
+    "checked_at": "2026-12-10",
+    "patch": "26.23"
+  },
+  {
+    "id": "ak-support",
+    "text": "輔助：破曉之核是 9/18 位英雄的第一件（剛好半數）；局數加總也第一",
+    "source_kind": "aramkit",
+    "source_ref": "ARAMKit data/16.23-20261207-757e6e9c9782 champion-details/<id>-single-augments.json, augment 3081 items.slots['1'] (wod_rows.json, card_v2.json) Used by the zh-TW data card data-cards/weapon-of-destiny-first-item-by-role-2623.json (v3 render).",
+    "checked_at": "2026-12-10",
+    "patch": "26.23"
+  },
+  {
+    "id": "wod-eh-ad",
+    "text": "無盡飢渴每次升級 +3 物理攻擊（第三方對局畫面看到：第三方對局畫面 jI7uj-6Isec 0:31（看到，不是我們的對局））",
+    "source_kind": "wiki",
+    "source_ref": "wasfun.lol/zh-TW/augments/weapon-of-destiny 2026-12-10; public/data/weapon-of-destiny.json 26.24; stats_v3.json 2517; seen in third-party gameplay footage (YouTube ids in the text), not our own game: not counted as measured in game. Used by the zh-TW data card data-cards/weapon-of-destiny-first-item-by-role-2623.json (v3 render).",
+    "checked_at": "2026-12-10",
+    "patch": "26.24"
+  },
+  {
+    "id": "wod-botrk-ad",
+    "text": "殞落王者之劍每次升級 +2 物理攻擊（第三方對局畫面看到：第三方對局畫面 5Qd3jJl9jIc 0:48（看到））",
+    "source_kind": "wiki",
+    "source_ref": "wasfun.lol/zh-TW/augments/weapon-of-destiny 2026-12-10; public/data/weapon-of-destiny.json 26.24; stats_v3.json 3153; seen in third-party gameplay footage (YouTube ids in the text), not our own game: not counted as measured in game. Used by the zh-TW data card data-cards/weapon-of-destiny-first-item-by-role-2623.json (v3 render).",
+    "checked_at": "2026-12-10",
+    "patch": "26.24"
+  },
+  {
+    "id": "wod-coll-ad",
+    "text": "蒐集者每次升級 +2 物理攻擊（未驗證：Riot 每 1000 金數值換算，屬性平分是 wiki 規則）",
+    "source_kind": "wiki",
+    "source_ref": "wasfun.lol/zh-TW/augments/weapon-of-destiny 2026-12-10; public/data/weapon-of-destiny.json 26.24; stats_v3.json 6676; UNVERIFIED: our conversion of Riot per-1000-gold stat values with the wiki's even-split rule, not seen in game. Used by the zh-TW data card data-cards/weapon-of-destiny-first-item-by-role-2623.json (v3 render).",
+    "checked_at": "2026-12-10",
+    "patch": "26.24"
+  },
+  {
+    "id": "wod-shadowflame-ap",
+    "text": "黯影之炎每次升級 +5 魔法攻擊（未驗證：Riot 每 1000 金數值換算，屬性平分是 wiki 規則）",
+    "source_kind": "wiki",
+    "source_ref": "wasfun.lol/zh-TW/augments/weapon-of-destiny 2026-12-10; public/data/weapon-of-destiny.json 26.24; stats_v3.json 4645; UNVERIFIED: our conversion of Riot per-1000-gold stat values with the wiki's even-split rule, not seen in game. Used by the zh-TW data card data-cards/weapon-of-destiny-first-item-by-role-2623.json (v3 render).",
+    "checked_at": "2026-12-10",
+    "patch": "26.24"
+  },
+  {
+    "id": "wod-heartsteel-hp",
+    "text": "雄心之鋼每次升級 +75 生命（未驗證：Riot 每 1000 金數值換算，屬性平分是 wiki 規則）",
+    "source_kind": "wiki",
+    "source_ref": "wasfun.lol/zh-TW/augments/weapon-of-destiny 2026-12-10; public/data/weapon-of-destiny.json 26.24; stats_v3.json 3084; UNVERIFIED: our conversion of Riot per-1000-gold stat values with the wiki's even-split rule, not seen in game. Used by the zh-TW data card data-cards/weapon-of-destiny-first-item-by-role-2623.json (v3 render).",
+    "checked_at": "2026-12-10",
+    "patch": "26.24"
+  },
+  {
+    "id": "wod-dawncore-ap",
+    "text": "破曉之核每次升級 +5 魔法攻擊（第三方對局畫面看到：第三方對局畫面 jI7uj-6Isec 1:14、5Qd3jJl9jIc 1:12（看到））",
+    "source_kind": "wiki",
+    "source_ref": "wasfun.lol/zh-TW/augments/weapon-of-destiny 2026-12-10; public/data/weapon-of-destiny.json 26.24; stats_v3.json 6621; seen in third-party gameplay footage (YouTube ids in the text), not our own game: not counted as measured in game. Used by the zh-TW data card data-cards/weapon-of-destiny-first-item-by-role-2623.json (v3 render).",
+    "checked_at": "2026-12-10",
     "patch": "26.24"
   }
 ]
