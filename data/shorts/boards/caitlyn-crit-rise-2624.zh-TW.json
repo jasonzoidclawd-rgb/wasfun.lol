@@ -1,0 +1,296 @@
+{
+  "header": [
+    "當凱特琳拿到 *崛起＋狂暴一擊* [[c:cait-aug-rise]] [[c:cait-aug-bigshot]]",
+    "再配寶石手套與寶石手鍊？ [[c:cait-aug-gauntlet]] [[c:cait-aug-bracelet]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "clip_starts": {
+    "media/cait-t0817.webm": 819.5,
+    "media/cait-t0376.webm": 376.5,
+    "media/cait-t0448.webm": 448.9,
+    "media/cait-t0709.webm": 712.5,
+    "media/cait-t1032.webm": 1032.0,
+    "media/cait-t1091.webm": 1091.5
+  },
+  "kills": {
+    "claim": "cait-kills-cut",
+    "times": [
+      386.5,
+      459.5,
+      478.93,
+      827.39,
+      1045.79,
+      1049.77,
+      1055.42
+    ]
+  },
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "media/cait-t0817.webm",
+      "from": 5.5,
+      "seconds": 5.6,
+      "say": "王牌射手一發收頭 [[c:cait-kills-cut]]。四個增幅疊一起，會互乘嗎 [[c:cait-aug-bigshot]][[c:cait-aug-rise]][[c:cait-aug-gauntlet]][[c:cait-aug-bracelet]]？"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/cait-t0376.webm",
+      "from": 7.5,
+      "seconds": 4.5,
+      "zoom": {
+        "at": 2.3,
+        "scale": 1.6,
+        "focus": [
+          0.55,
+          0.25
+        ]
+      },
+      "say": "前期，王牌射手收下終止擊殺 [[c:cait-kills-cut]]。"
+    },
+    {
+      "kind": "cards",
+      "seconds": 6.3,
+      "tag": "依 Riot 遊戲檔重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/bigshot_large.png",
+          "name": "狂暴一擊",
+          "rarity": "prismatic",
+          "text": "獲得35%暴擊傷害、10%額外物攻和40額外物攻。75%攻速轉換為暴擊傷害。(1%攻速轉換為0.67%暴擊傷害) [[c:cait-aug-bigshot]]"
+        }
+      ],
+      "say": "這場帶狂暴一擊，加三十五趴暴傷與物攻，七十五趴攻速轉暴傷 [[c:cait-aug-bigshot]]。",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/cait-t0448.webm",
+      "from": 9.0,
+      "seconds": 3.2,
+      "say": "混戰裡凱特琳再收一殺 [[c:cait-kills-cut]]！",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/cait-t0448.webm",
+      "from": 12.2,
+      "seconds": 4.2,
+      "say": "整場單發暴擊，最高兩千一百三十六 [[c:cait-max-crit]]。"
+    },
+    {
+      "kind": "cards",
+      "seconds": 6.4,
+      "tag": "依 Riot 遊戲檔重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/zerohour_large.png",
+          "name": "崛起",
+          "rarity": "prismatic",
+          "text": "施放「王牌射手」擊殺敵方英雄時，可在5秒內重施技能一次。後續每次重施技能都會造成額外傷害。你最多可以額外重施技能兩次，每次施放都比前次增加25%傷害。讓他們記住你。 [[c:cait-aug-rise]]"
+        }
+      ],
+      "say": "還有崛起，王牌射手擊殺可額外重施兩次，每次多二十五趴傷害 [[c:cait-aug-rise]]。",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/cait-t0448.webm",
+      "from": 28.0,
+      "seconds": 3.2,
+      "zoom": {
+        "at": 1.6,
+        "scale": 1.6,
+        "focus": [
+          0.58,
+          0.28
+        ]
+      },
+      "say": "王牌射手鎖定，直接收頭 [[c:cait-kills-cut]]。",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/cait-t0448.webm",
+      "from": 31.2,
+      "seconds": 3.5,
+      "say": "再鎖下一個，這次隊友收掉。"
+    },
+    {
+      "kind": "cards",
+      "seconds": 6.0,
+      "tag": "依 Riot 遊戲檔重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/jeweledgauntlet_large.png",
+          "name": "寶石手套",
+          "rarity": "prismatic",
+          "text": "你的技能可以造成暴擊，造成45%額外傷害。增加 25% (每 100 魔攻 +4.5%)暴擊率。 [[c:cait-aug-gauntlet]]"
+        }
+      ],
+      "say": "再看寶石手套，技能可暴擊多四十五趴傷，加二十五趴暴擊率 [[c:cait-aug-gauntlet]]。",
+      "transition": "zoom"
+    },
+    {
+      "kind": "cards",
+      "seconds": 6.0,
+      "tag": "依 Riot 遊戲檔重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_gold.png",
+          "name": "寶石手鍊",
+          "rarity": "gold",
+          "text": "王牌射手可以造成暴擊，造成45%額外傷害。提升25%暴擊率。 [[c:cait-aug-bracelet]]"
+        }
+      ],
+      "say": "寶石手鍊讓王牌射手暴擊多四十五趴傷，再加二十五趴暴擊率 [[c:cait-aug-bracelet]]。",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/cait-t0709.webm",
+      "from": 27.0,
+      "seconds": 6.0,
+      "build": {
+        "title": "凱特琳結算裝備",
+        "at": 0.3,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6676_marksman_t3_thecollector.png",
+            "name": "蒐集者"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3031_marksman_t3_infinityedge.png",
+            "name": "無盡之刃"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3508_marksman_t3_essencereaver.png",
+            "name": "奪魄之鐮"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6697_hubris.png",
+            "name": "傲慢"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3036_marksman_t3_dominikregards.png",
+            "name": "多明尼克的問候"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3008_gluttonousgreaves.png",
+            "name": "貪婪護脛"
+          }
+        ]
+      },
+      "say": "看一下凱特琳的結算裝備 [[c:cait-items]]。",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/cait-t0709.webm",
+      "from": 33.0,
+      "seconds": 4.0,
+      "say": "四個增幅會互乘嗎 [[c:cait-aug-bigshot]][[c:cait-aug-rise]][[c:cait-aug-gauntlet]][[c:cait-aug-bracelet]]？看這波！",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/cait-t1032.webm",
+      "from": 9.5,
+      "seconds": 4.8,
+      "zoom": {
+        "at": 3.9,
+        "scale": 1.7,
+        "focus": [
+          0.56,
+          0.4
+        ]
+      },
+      "say": "王牌射手鎖定，一發帶走 [[c:cait-kills-cut]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/cait-t1032.webm",
+      "from": 14.3,
+      "seconds": 4.0,
+      "zoom": {
+        "at": 3.0,
+        "scale": 1.7,
+        "focus": [
+          0.62,
+          0.35
+        ]
+      },
+      "say": "緊接著重施，擋路的坦克也倒地 [[c:cait-kills-cut]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/cait-t1032.webm",
+      "from": 18.3,
+      "seconds": 2.7,
+      "say": "藍線再度鎖定！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/cait-t1032.webm",
+      "from": 21.0,
+      "seconds": 2.6,
+      "zoom": {
+        "at": 2.0,
+        "scale": 1.7,
+        "focus": [
+          0.59,
+          0.48
+        ]
+      },
+      "say": "再重施，蒸發 [[c:cait-kills-cut]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/cait-t1032.webm",
+      "from": 23.6,
+      "seconds": 2.2,
+      "say": "三發三殺 [[c:cait-kills-cut]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/cait-t1032.webm",
+      "from": 25.8,
+      "seconds": 2.4,
+      "zoom": {
+        "at": 0,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/cait-t1032.webm",
+      "from": 28.2,
+      "seconds": 4.2,
+      "say": "對英雄傷害七萬六千多，全場最高 [[c:cait-dmg-top]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/cait-t1091.webm",
+      "from": 20.5,
+      "seconds": 4.5,
+      "say": "隊友推進拿下勝利，凱特琳十八殺全場最高 [[c:cait-win-kills]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/cait-t1091.webm",
+      "from": 25.0,
+      "seconds": 5.5,
+      "say": "手套加手鍊再配崛起，你會全拿嗎？留言告訴大家！"
+    }
+  ]
+}

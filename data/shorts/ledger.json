@@ -4294,5 +4294,101 @@
     "source_ref": "wasfun.lol/zh-TW/augments/weapon-of-destiny 2026-12-10; public/data/weapon-of-destiny.json 26.24; stats_v3.json 6621; seen in third-party gameplay footage (YouTube ids in the text), not our own game: not counted as measured in game. Used by the zh-TW data card data-cards/weapon-of-destiny-first-item-by-role-2623.json (v3 render).",
     "checked_at": "2026-12-10",
     "patch": "26.24"
+  },
+  {
+    "id": "cait-aug-bigshot",
+    "text": "凱特琳增幅「狂暴一擊」：獲得35%暴擊傷害、10%額外物攻和40額外物攻。75%攻速轉換為暴擊傷害。(1%攻速轉換為0.67%暴擊傷害)",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json (Riot game data, patch 26.24) with base values filled in; Caitlyn's augments are PLAYER_AUGMENT slots of match TW2-471430156 (LCU match detail, read 2026-12-16). Spell name 王牌射手 from public/data/abilities.json caitlyn.",
+    "checked_at": "2026-12-16",
+    "patch": "26.24"
+  },
+  {
+    "id": "cait-aug-rise",
+    "text": "凱特琳增幅「崛起」：施放「王牌射手」擊殺敵方英雄時，可在5秒內重施技能一次。後續每次重施技能都會造成額外傷害。你最多可以額外重施技能兩次，每次施放都比前次增加25%傷害。讓他們記住你。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json (Riot game data, patch 26.24) with base values filled in; Caitlyn's augments are PLAYER_AUGMENT slots of match TW2-471430156 (LCU match detail, read 2026-12-16). Spell name 王牌射手 from public/data/abilities.json caitlyn.",
+    "checked_at": "2026-12-16",
+    "patch": "26.24"
+  },
+  {
+    "id": "cait-aug-sheen",
+    "text": "凱特琳增幅「升級閃耀劍」：魔法彎刀的效果會造成等同於目標4%生命的額外傷害，並依目標生命的3.5%比例治療你。此外，可獲得250金錢。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json (Riot game data, patch 26.24) with base values filled in; Caitlyn's augments are PLAYER_AUGMENT slots of match TW2-471430156 (LCU match detail, read 2026-12-16). Spell name 王牌射手 from public/data/abilities.json caitlyn.",
+    "checked_at": "2026-12-16",
+    "patch": "26.24"
+  },
+  {
+    "id": "cait-aug-gauntlet",
+    "text": "凱特琳增幅「寶石手套」：你的技能可以造成暴擊，造成45%額外傷害。增加 25% (每 100 魔攻 +4.5%)暴擊率。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json (Riot game data, patch 26.24) with base values filled in; Caitlyn's augments are PLAYER_AUGMENT slots of match TW2-471430156 (LCU match detail, read 2026-12-16). Spell name 王牌射手 from public/data/abilities.json caitlyn.",
+    "checked_at": "2026-12-16",
+    "patch": "26.24"
+  },
+  {
+    "id": "cait-aug-bracelet",
+    "text": "凱特琳增幅「寶石手鍊」：王牌射手可以造成暴擊，造成45%額外傷害。提升25%暴擊率。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json (Riot game data, patch 26.24) with base values filled in; Caitlyn's augments are PLAYER_AUGMENT slots of match TW2-471430156 (LCU match detail, read 2026-12-16). Spell name 王牌射手 from public/data/abilities.json caitlyn.",
+    "checked_at": "2026-12-16",
+    "patch": "26.24"
+  },
+  {
+    "id": "cait-items",
+    "text": "凱特琳結算六件裝備：蒐集者、無盡之刃、奪魄之鐮、貪婪護脛、傲慢、多明尼克的問候。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of TW2-471430156 (game version 16.24, ARAM Mayhem), read 2026-12-16; ranks compared over all ten participant rows. The footage in the short is recorded from the same replay.",
+    "checked_at": "2026-12-16",
+    "patch": "26.24"
+  },
+  {
+    "id": "cait-kda",
+    "text": "凱特琳（隊伍 100，勝方）結算戰績 18 殺 11 死 19 助，全場最高擊殺（第二名為參與者 10 的 17 殺）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of TW2-471430156 (game version 16.24, ARAM Mayhem), read 2026-12-16; ranks compared over all ten participant rows. The footage in the short is recorded from the same replay.",
+    "checked_at": "2026-12-16",
+    "patch": "26.24"
+  },
+  {
+    "id": "cait-dmg-top",
+    "text": "凱特琳對英雄總傷害 76,642（其中物理傷害 73,284），全場最高（第二名為參與者 7 的 67,742）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of TW2-471430156 (game version 16.24, ARAM Mayhem), read 2026-12-16; ranks compared over all ten participant rows. The footage in the short is recorded from the same replay.",
+    "checked_at": "2026-12-16",
+    "patch": "26.24"
+  },
+  {
+    "id": "cait-max-crit",
+    "text": "凱特琳結算單次最大暴擊傷害 2,136，全場最高（第二名為參與者 6 的 1,424）；資料未記載是哪一發命中。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of TW2-471430156 (game version 16.24, ARAM Mayhem), read 2026-12-16; ranks compared over all ten participant rows. The footage in the short is recorded from the same replay.",
+    "checked_at": "2026-12-16",
+    "patch": "26.24"
+  },
+  {
+    "id": "cait-largest-multikill",
+    "text": "凱特琳結算最大多殺為 3（三連殺），非累計次數。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of TW2-471430156 (game version 16.24, ARAM Mayhem), read 2026-12-16; ranks compared over all ten participant rows. The footage in the short is recorded from the same replay.",
+    "checked_at": "2026-12-16",
+    "patch": "26.24"
+  },
+  {
+    "id": "cait-win-kills",
+    "text": "凱特琳所屬隊伍 100 獲勝，凱特琳 18 殺為全場最高（第二名 17 殺）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of TW2-471430156 (game version 16.24, ARAM Mayhem), read 2026-12-16; ranks compared over all ten participant rows. The footage in the short is recorded from the same replay.",
+    "checked_at": "2026-12-16",
+    "patch": "26.24"
+  },
+  {
+    "id": "cait-kills-cut",
+    "text": "凱特琳在剪輯畫面裡的擊殺（時間軸秒數）：386.5、459.5、478.93、827.39、1045.79、1049.77、1055.42；最後三殺間隔不到 10 秒，結算最大多殺為 3。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of TW2-471430156 (game version 16.24, ARAM Mayhem), read 2026-12-16; ranks compared over all ten participant rows. The footage in the short is recorded from the same replay.",
+    "checked_at": "2026-12-16",
+    "patch": "26.24"
   }
 ]
