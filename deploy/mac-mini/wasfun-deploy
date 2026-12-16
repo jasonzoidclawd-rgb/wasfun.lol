@@ -5,6 +5,8 @@
 set -euo pipefail
 export GIT_DIR=/opt/wasfun/repo.git
 export PATH="/opt/wasfun/node/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+# A dead connection hung this fetch for 22 h on 2026-12-14; give up instead.
+export GIT_SSH_COMMAND="ssh -o ConnectTimeout=30 -o ServerAliveInterval=15 -o ServerAliveCountMax=4"
 git fetch --quiet origin +refs/heads/main:refs/heads/main
 script=/opt/wasfun/state/deploy.sh
 git show refs/heads/main:deploy/mac-mini/deploy.sh > "$script.tmp"

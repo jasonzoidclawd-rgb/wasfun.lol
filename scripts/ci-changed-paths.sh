@@ -21,7 +21,7 @@ WEB_PATHS=(
   scripts/fetch-icons.mjs scripts/build-overlay-changes.ts
   overlay/scripts/overlay-payload.mjs scripts/bigquery/private-calibration-schema.json
   scripts/verify_public_bundle_boundary.py scripts/lint_rendered_html.py
-  scripts/ci-changed-paths.sh scripts/install-deps.sh
+  scripts/install-deps.sh
   deploy/mac-mini/deploy.sh deploy/mac-mini/build-lock.sh
   .github/workflows/ci.yml
 )
@@ -62,12 +62,19 @@ if ! changed=$(git diff --name-only "$base" HEAD 2>/dev/null); then
   emit true true
 fi
 
+# Test-only edits still run the full test suite and lint, but cannot change the
+# production bundle. Exclude them from the web-build decision: on the persistent
+# Mac mini a Next.js build writes several GB and the test runner needs no build.
+web_changed=$(printf '%s\n' "$changed" | grep -Ev '(^|/)__tests__/|(^|/)[^/]+\.(test|spec)\.[^/]+$' || true)
+
 touches() {
+  local paths=$1
+  shift
   local path
   for path in "$@"; do
     # exact file, or anything under a directory
-    if printf '%s\n' "$changed" | grep -qxF -- "$path" \
-      || printf '%s\n' "$changed" | grep -q -- "^${path%/}/"; then
+    if printf '%s\n' "$paths" | grep -qxF -- "$path" \
+      || printf '%s\n' "$paths" | grep -q -- "^${path%/}/"; then
       return 0
     fi
   done
@@ -76,6 +83,6 @@ touches() {
 
 web=false
 overlay=false
-touches "${WEB_PATHS[@]}" && web=true
-touches "${OVERLAY_PATHS[@]}" && overlay=true
+touches "$web_changed" "${WEB_PATHS[@]}" && web=true
+touches "$changed" "${OVERLAY_PATHS[@]}" && overlay=true
 emit "$web" "$overlay"
