@@ -1,10 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T10:12:57.275115Z",
-  "overall": "degraded",
-  "degraded_lanes": [
-    "tencent-hero-list"
-  ],
+  "generated_at": "2026-12-16T10:08:31.344909Z",
+  "overall": "ok",
+  "degraded_lanes": [],
   "structural_lane": {
     "status": "ok",
     "carriedForward": 0,
@@ -18,12 +16,12 @@
   },
   "statistics": {
     "patch": "26.24",
-    "observed_at": "2026-12-14T10:02:54.960665+00:00",
+    "observed_at": "2026-12-16T09:57:58.090554+00:00",
     "source": "https://aramkit.com",
     "augment_stats": {
       "provider": "aramkit",
       "patch": "26.24",
-      "data_date": "2026-12-13"
+      "data_date": "2026-12-15"
     }
   }
 }

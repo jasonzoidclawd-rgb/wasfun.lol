@@ -3,9 +3,9 @@
   "entity_type": "augment",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "17.1.8474928+branch.main.content.beta",
-  "source_patch_label": "pbe-cycle-17.1.8474928+branch.main.content.beta",
-  "observed_at": "2026-12-14T10:01:06.598139Z",
+  "source_version": "17.1.8483856+branch.main.content.beta",
+  "source_patch_label": "pbe-cycle-17.1.8483856+branch.main.content.beta",
+  "observed_at": "2026-12-16T09:56:08.529382Z",
   "source_url": "",
   "entities": [
     {
@@ -9735,13 +9735,13 @@
           "UpgradeCritDamage": 0.06,
           "UpgradeHSPower": 0.2,
           "UpgradeHealth": 375.0,
-          "UpgradeLifesteal": 0.25,
+          "UpgradeLifesteal": 0.15,
           "UpgradeMR": 50.0,
           "UpgradeMSPercent": 0.15,
           "UpgradeMagicPenFlat": 15.0,
           "UpgradeMagicPenPercent": 0.09,
           "UpgradeMana": 1000.0,
-          "UpgradeOmnivamp": 0.25
+          "UpgradeOmnivamp": 0.1
         }
       },
       "id": "WeaponOfDestiny",

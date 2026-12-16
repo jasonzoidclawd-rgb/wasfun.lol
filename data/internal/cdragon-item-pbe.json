@@ -3,9 +3,9 @@
   "entity_type": "item",
   "branch": "pbe",
   "lane": "preview",
-  "source_version": "17.1.8474928+branch.main.content.beta",
-  "source_patch_label": "pbe-cycle-17.1.8474928+branch.main.content.beta",
-  "observed_at": "2026-12-14T10:01:06.598139Z",
+  "source_version": "17.1.8483856+branch.main.content.beta",
+  "source_patch_label": "pbe-cycle-17.1.8483856+branch.main.content.beta",
+  "observed_at": "2026-12-16T09:56:08.529382Z",
   "source_url": "",
   "entities": [
     {
@@ -3310,7 +3310,7 @@
           "Tenacity"
         ],
         "cost": 2500,
-        "description": "<mainText><stats><attention> 35%</attention> Attack Speed<br><attention> 50</attention> Magic Resist<br><attention> 0%</attention> Tenacity</stats><br><br><passive>Pact of Mania</passive><br> <OnHit>On-Hit</OnHit> deal <magicDamage>magic damage</magicDamage> and grant <speed>bonus Move Speed</speed> based on<scaleHealth> your missing Health</scaleHealth>.</mainText>"
+        "description": "<mainText><stats><attention> 35%</attention> Attack Speed<br><attention> 50</attention> Magic Resist<br><attention> 200</attention> Health</stats><br><br><passive>Pact of Mania</passive><br> <OnHit>On-Hit</OnHit> deal <magicDamage>magic damage</magicDamage> and grant <speed>bonus Move Speed</speed> based on<scaleHealth> your missing Health</scaleHealth>.</mainText>"
       },
       "id": "223091",
       "names": {
@@ -3709,6 +3709,24 @@
     },
     {
       "fields": {
+        "active_effects": false,
+        "categories": [
+          "LifeSteal",
+          "SpellDamage",
+          "SpellVamp",
+          "AbilityHaste"
+        ],
+        "cost": 2500,
+        "description": "<mainText><stats><attention> 80</attention> Ability Power<br><attention> 20</attention> Ability Haste<br><attention> 10%</attention> Omnivamp</stats><br><br><passive>Boundless Vitality</passive><br>While above 70% Health, gain an additional <scaleAP>10 to 40 Ability Power</scaleAP>.<br><br><passive>The Spring Court</passive><br>Overhealing from drain effects spawn <passive>Spring Faeries</passive> that shield you.<br><br>You may have up to 1 to 4 faeries, each providing up to 100 shielding.</mainText>"
+      },
+      "id": "223150",
+      "names": {
+        "en": "Lifebloom Crown"
+      },
+      "slug": "lifebloom-crown"
+    },
+    {
+      "fields": {
         "active_effects": true,
         "categories": [
           "Health",
@@ -3738,7 +3756,7 @@
           "OnHit"
         ],
         "cost": 2500,
-        "description": "<mainText><stats><attention> 30</attention> Attack Damage<br><attention> 20%</attention> Attack Speed<br><attention> 10%</attention> Life Steal</stats><br><br><passive>Mist's Edge</passive><br>Attacks apply an additional enemy current Health physical damage  <OnHit>On-Hit</OnHit>.<br><br><passive>Clawing Shadows</passive>  (0s)<br>Attacking a champion 3 times Slows them.</mainText>"
+        "description": "<mainText><stats><attention> 30</attention> Attack Damage<br><attention> 20%</attention> Attack Speed<br><attention> 10%</attention> Life Steal</stats><br><br><passive>Mist's Edge</passive><br>Attacks deal <physicalDamage>a percentage</physicalDamage> of enemy's current Health as <physicalDamage>bonus physical damage</physicalDamage>  <OnHit>On-Hit</OnHit>.</mainText>"
       },
       "id": "223153",
       "names": {
@@ -3993,7 +4011,7 @@
           "ArmorPenetration"
         ],
         "cost": 2500,
-        "description": "<mainText><stats><attention> 30</attention> Attack Damage<br><attention> 40%</attention> Attack Speed</stats><br><br><passive>Juxtaposition</passive><br>Alternate between <keywordMajor>Light</keywordMajor> and <keywordMajor>Dark</keywordMajor> Attacks: <li><keywordMajor>Light</keywordMajor> Attacks deal <physicalDamage> Physical Damage</physicalDamage>   <OnHit>On-Hit</OnHit> and grant <scaleArmor>Armor Penetration</scaleArmor> per hit.<li><keywordMajor>Dark</keywordMajor> Attacks deal <magicDamage> Magic Damage</magicDamage>  <OnHit>On-Hit</OnHit> and grant <scaleMR>Magic Penetration</scaleMR> per hit.</mainText>"
+        "description": "<mainText><stats><attention> 40</attention> Attack Damage<br><attention> 40%</attention> Attack Speed</stats><br><br><passive>Juxtaposition</passive><br>Alternate between <keywordMajor>Light</keywordMajor> and <keywordMajor>Dark</keywordMajor> Attacks: <li><keywordMajor>Light</keywordMajor> Attacks deal <physicalDamage> Physical Damage</physicalDamage>   <OnHit>On-Hit</OnHit> and grant <scaleArmor>Armor Penetration</scaleArmor> per hit.<li><keywordMajor>Dark</keywordMajor> Attacks deal <magicDamage> Magic Damage</magicDamage>  <OnHit>On-Hit</OnHit> and grant <scaleMR>Magic Penetration</scaleMR> per hit.</mainText>"
       },
       "id": "223302",
       "names": {
@@ -4178,7 +4196,7 @@
           "AbilityHaste"
         ],
         "cost": 2500,
-        "description": "<mainText><stats><attention> 90</attention> Ability Power<br><attention> 25</attention> Ability Haste</stats><br><br><passive>Hypershot</passive><br>Dealing Ability damage to champions at 600 range or greater <keywordStealth>Reveals</keywordStealth> them for 6 seconds. <br><br><passive>Focus</passive><br>When <passive>Hypershot</passive> is triggered, <keywordStealth>Reveal</keywordStealth> all other enemy champions within 1400 range of them for 3 seconds.</mainText>"
+        "description": "<mainText><stats><attention> 100</attention> Ability Power<br><attention> 25</attention> Ability Haste</stats><br><br><passive>Hypershot</passive><br>Dealing Ability damage to champions at 600 range or greater <keywordStealth>Reveals</keywordStealth> them for 6 seconds. <br><br><passive>Focus</passive><br>When <passive>Hypershot</passive> is triggered, <keywordStealth>Reveal</keywordStealth> all other enemy champions within 1000 range of them for 3 seconds.</mainText>"
       },
       "id": "224628",
       "names": {
@@ -4210,11 +4228,10 @@
         "categories": [
           "Health",
           "SpellDamage",
-          "CooldownReduction",
           "SpellVamp"
         ],
         "cost": 2500,
-        "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 350</attention> Health<br><attention> 15</attention> Ability Haste</stats><br><br><passive>Void Corruption</passive><br>For each second in combat with enemy champions, deal 2% bonus damage, up to 8%. At maximum strength, gain <omnivamp>Omnivamp</omnivamp>.<br><br><passive>Void Infusion</passive><br>Gain 2% of your <scaleHealth>bonus Health</scaleHealth> as <scaleAP>Ability Power</scaleAP>.</mainText>"
+        "description": "<mainText><stats><attention> 60</attention> Ability Power<br><attention> 300</attention> Health<br><attention> 10%</attention> Omnivamp</stats><br><br><passive>Infinity</passive><br>Damaging an enemy champion grants you <passive>Infinity</passive> for 5 seconds (3s for Damage over Time effects). Each second you have <passive>Infinity</passive>, deal an additional +0.7% damage as <trueDamage>true damage</trueDamage>.<br><br><passive>Void Infusion</passive><br>Gain 2.5% of your <scaleHealth>bonus Health</scaleHealth> as <scaleAP>Ability Power</scaleAP>.</mainText>"
       },
       "id": "224633",
       "names": {
@@ -4864,7 +4881,7 @@
           "ArmorPenetration"
         ],
         "cost": 2500,
-        "description": "<mainText><stats><attention> 55</attention> Attack Damage<br><attention> 19</attention> Lethality</stats><br><br><passive>Shield Reaver</passive><br>Dealing damage to an enemy champion reduces any shields they gain. When you damage an enemy who is unaffected by Shield Reaver, reduce all shields on them.<br><br>Item performance differs for  melee and  ranged users.</mainText>"
+        "description": "<mainText><stats><attention> 60</attention> Attack Damage<br><attention> 20</attention> Lethality</stats><br><br><passive>Crack the Shell</passive><br>Deal  increased damage to shields. You heal for the extra damage dealt.</mainText>"
       },
       "id": "226695",
       "names": {
@@ -5127,6 +5144,24 @@
         "en": "Abyssal Mask"
       },
       "slug": "abyssal-mask"
+    },
+    {
+      "fields": {
+        "active_effects": false,
+        "categories": [
+          "Armor",
+          "AttackSpeed",
+          "Slow",
+          "OnHit"
+        ],
+        "cost": 2500,
+        "description": "<mainText><stats><attention> 40%</attention> Attack Speed<br><attention> 50</attention> Armor</stats><br><br><passive>Spectral Severance</passive><br>Every three <OnHit>On-Hits</OnHit> against the same target strikes at the target's soul, <keyword>slowing</keyword> them, dealing <magicDamage>magic damage</magicDamage>, and <healing>healing you</healing>.</mainText>"
+      },
+      "id": "229503",
+      "names": {
+        "en": "Fatetaker"
+      },
+      "slug": "fatetaker"
     },
     {
       "fields": {

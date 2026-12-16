@@ -3970,6 +3970,233 @@
    "related": []
   },
   {
+   "id": "creator:erdeng-6b1f97c6-echo-cast-clone-no-cd",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "逆命拿到共鳴施放時，被強化的技能每放一次就多一個分身重放一次，分身本身沒有另外的冷卻，清兵和打人都吃得到。",
+   "patch": "26.24",
+   "augment": "echo-cast",
+   "champion": "twistedfate",
+   "first_seen_at": "2026-12-15",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b1f97c6000000000d031d81",
+     "at": "0:18"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json Ability_SelfAOE_DoubleCast values",
+     "note": "數值只有 CloneDamageRatio 1.0、DelayTime 0.25 秒、CloneMoveToDistance 500、CloneDuration 4，沒有任何冷卻欄位，與「分身不另計冷卻」一致。缺口：我們的檔案沒有寫逆命是哪一招被強化（影片暗示 Q 萬用卡牌）；另 wiki 寫分身最長存在 7 秒，CommunityDragon 寫 CloneDuration 4，兩者不一致"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json echo-cast wikiDescription",
+     "note": "每次施放被強化的技能都會召喚分身並在 0.25 秒後重放，未提冷卻"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6b1f97c6-echo-cast-tf-build",
+   "bucket": "meta",
+   "kind": "build",
+   "statement": "逆命拿共鳴施放：第一件盧登、第二件大天使；有減冷卻增幅時走輸出（暗影烈焰、虛空法杖、死亡帽、中婭沙漏），沒有時走均衡（暗影烈焰、地平線聚焦、腐花、死亡帽），均衡這套六件的技能急速合計 80。",
+   "patch": "26.24",
+   "augment": "echo-cast",
+   "champion": "twistedfate",
+   "first_seen_at": "2026-12-15",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b1f97c6000000000d031d81",
+     "at": "0:35"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/items.json 6655/3003/4645/4628/3137/3089/3135/3157",
+     "note": "裝備由畫面圖示與價格比對（2750/2900/3200/2700/3000/3500；3000/3500/3250）。均衡套技能急速 10+25+0+25+20+0 = 80，與影片說的 80 一致；輸出套 10+25 = 35"
+    },
+    {
+     "kind": "ours:aramkit",
+     "ref": "data/internal/champion-build-feed.json twistedfate builds (all augments)",
+     "note": "ARAMKit 逆命最常見核心是盧登→暗影烈焰→死亡帽，大天使第二件是這支影片的特殊路線；ARAMKit 沒有分共鳴施放的出裝"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6b1f97c6-tf-q-80-haste",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "逆命有 80 點技能急速時，滿級 Q 的冷卻大約降到 2.8 秒（兩秒多一次）。",
+   "patch": "26.24",
+   "augment": null,
+   "champion": "twistedfate",
+   "first_seen_at": "2026-12-15",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b1f97c6000000000d031d81",
+     "at": "0:42"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-champion-latest.json twistedfate Q cooldown_coefficients",
+     "note": "Q 5 級冷卻 5 秒；5 × 100/(100+80) = 2.78 秒，與「兩秒多」一致。public/data/champion-mode-balance.json 沒有逆命的大混戰修正，所以不加模式加成"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6b20e8fc-gangplank-no-archmage",
+   "bucket": "meta",
+   "kind": "pool",
+   "statement": "剛普朗克的增幅池沒有大法師，所以他的「居家辦公」只能靠尤里卡、無限循環和純粹 - 法師湊冷卻。",
+   "patch": "26.24",
+   "augment": "archmage",
+   "champion": "gangplank",
+   "first_seen_at": "2026-12-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b20e8fc000000000901885d",
+     "at": "0:09"
+    },
+    {
+     "kind": "ours:aramkit",
+     "ref": "data/internal/champion-build-feed.json gangplank augments (26.24, data 2026-12-13: 1,961,818 champion games, 120 augment rows, no ARAM_Archmage; ARAM_Eureka 64,516, InfiniteRecursion 97,485, ARAM_Purist_Caster 129,747); stats-snapshots 26.23 (8,182,343 games) also no ARAM_Archmage",
+     "note": "第三方統計兩個版本都沒有剛普朗克拿大法師的紀錄，和影片一致；ARAMKit 計數不算驗證"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/own-champion-augments.json gangplank (26.24 wasfun match store, 11,252 augment holdings, archmage 0)",
+     "note": "我們自己收集的對局也是 0 筆，同樣只是計數（未驗證）"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6b20e8fc-homeoffice-eureka-archmage",
+   "bucket": "meta",
+   "kind": "build",
+   "statement": "提摩、伊澤瑞爾、艾希的居家辦公都是拿尤里卡 + 大法師（伊澤瑞爾再加純粹 - 法師），靠冷卻刷大招。",
+   "patch": "26.24",
+   "augment": "eureka",
+   "champion": null,
+   "first_seen_at": "2026-12-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b20e8fc000000000901885d",
+     "at": "1:14"
+    },
+    {
+     "kind": "ours:aramkit",
+     "ref": "data/internal/champion-build-feed.json 26.24 (data 2026-12-13): teemo ARAM_Eureka 297,259 / ARAM_Archmage 315,366; ezreal 75,782 / 146,710 / ARAM_Purist_Caster 176,571; ashe 142,963 / 146,152",
+     "note": "三隻英雄的池子都有這些卡（第三方統計，未驗證）。「接近無冷卻」要看大法師退的是基礎還是急速後冷卻（V31）和純粹怎麼疊（V38），這裡不另算"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6b20e8fc-karthus-archmage",
+   "bucket": "meta",
+   "kind": "pool",
+   "statement": "卡爾瑟斯的居家辦公組合是尤里卡 + 大法師（影片畫面標示這兩張）。",
+   "patch": "26.24",
+   "augment": "archmage",
+   "champion": "karthus",
+   "first_seen_at": "2026-12-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b20e8fc000000000901885d",
+     "at": "0:25"
+    },
+    {
+     "kind": "aramkit",
+     "ref": "data/internal/champion-build-feed.json karthus augments (26.24, data 2026-12-13: 2,427,750 champion games, 109 rows, no ARAM_Archmage; ARAM_Eureka 396,465); stats-snapshots 26.23 (9,035,423 games) also no ARAM_Archmage",
+     "note": "第三方統計 26.23、26.24 都沒有卡爾瑟斯拿大法師的紀錄，影片的組合在現行版本拿不到；片段可能是舊版本錄的（影片沒標版本）。依據只是計數，未在遊戲內實測"
+    },
+    {
+     "kind": "riot_game_data",
+     "ref": "data/internal/own-champion-augments.json karthus (26.24 wasfun match store, 14,084 augment holdings, archmage 0, eureka 570)",
+     "note": "我們自己收集的對局也是 0 筆。影片另說卡爾瑟斯大絕基礎冷卻長（abilities.json R 200/180/160 秒），10 秒一次要約 1,500 急速（160 × 100 ÷ (100 + h) = 10），影片沒給面板急速，算不出它那局的數字"
+    }
+   ],
+   "label": "official",
+   "verdict": "contradicted",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6b20e8fc-teemo-mushroom-no-stack",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "提摩的毒性陷阱傷害不會疊加：同一個敵人連踩兩顆蘑菇，持續傷害不會變兩倍。",
+   "patch": "26.24",
+   "augment": null,
+   "champion": "teemo",
+   "first_seen_at": "2026-12-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b20e8fc000000000901885d",
+     "at": "0:44"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-champion-latest.json TeemoR (BaseDamage 75/200/325/450, APRatioPerTick 0.5, DebuffDuration 4, MaxTraps 25000); public/data/abilities.json teemo R description",
+     "note": "資料只有單顆蘑菇的傷害與 4 秒持續，沒寫第二顆是疊加還是刷新時間（缺口）。待驗 V131"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "資料只有單顆蘑菇的傷害與 4 秒持續，沒寫第二顆是疊加還是刷新時間（缺口）。待驗 V131",
+   "predictions": [
+    {
+     "hypothesis": "不疊加，第二顆只刷新 4 秒（影片）",
+     "formula": "兩顆 2 秒內先後踩到的總傷害 ÷ 一顆的總傷害 = (2 + 4) ÷ 4",
+     "expected": 1.5
+    },
+    {
+     "hypothesis": "兩層各自計算",
+     "formula": "兩顆的總傷害 ÷ 一顆的總傷害 = 2",
+     "expected": 2
+    }
+   ],
+   "related": []
+  },
+  {
    "id": "creator:erdeng-binggan-6b126c03000000000901b420-yasuo-mystic-punch-floor",
    "bucket": "exploit",
    "kind": "interaction",
@@ -6199,6 +6426,78 @@
    "related": []
   },
   {
+   "id": "creator:fytzjy-UT6hLHBptIQ-urgot-legs-back-to-basics",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "厄加特被動（腿的最大生命物理傷害）也吃回歸基本功的技能傷害 +35%，所以這套是質變。",
+   "patch": "26.24",
+   "augment": "back-to-basics",
+   "champion": "urgot",
+   "first_seen_at": "2026-12-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=UT6hLHBptIQ",
+     "at": "0:29"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json back-to-basics wikiDescription（技能傷害 +35%）; public/data/abilities.json urgot passive Echoing Flames",
+     "note": "卡面只寫「技能」傷害，被動腿擊算不算檔案沒寫，和 V94（回歸基本功放大哪些傷害）同一類；腿傷公式我們的檔案也沒有（缺口）"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "卡面只寫「技能」傷害，被動腿擊算不算檔案沒寫，和 V94（回歸基本功放大哪些傷害）同一類；腿傷公式我們的檔案也沒有（缺口）",
+   "predictions": [
+    {
+     "hypothesis": "腿的傷害吃 +35%（影片）",
+     "formula": "同一目標、同等級同裝備下，有基本功的腿傷 ÷ 沒基本功的腿傷 = 1.35",
+     "expected": 1.35
+    },
+    {
+     "hypothesis": "被動不算技能傷害",
+     "formula": "有基本功的腿傷 ÷ 沒基本功的腿傷 = 1",
+     "expected": 1
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-UT6hLHBptIQ-urgot-w-while-rocket",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "厄加特先開 W 再騎大鬧一場的火箭，火箭還沒撞到人之前，W 範圍內的敵人也會一路被 W 掃射（連帶觸發腿的百分比傷害）。",
+   "patch": "26.24",
+   "augment": "get-jinxed",
+   "champion": "urgot",
+   "first_seen_at": "2026-12-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=UT6hLHBptIQ",
+     "at": "0:53"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json get-jinxed wikiDescription",
+     "note": "wiki 寫騎火箭期間「無法行動」，但沒寫已經開著的持續技能（厄加特 W，abilities.json 標為可再施放的持續技能）會不會繼續作用（缺口）。待驗 V133"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "public/data/abilities.json urgot W Purge (range 490, recast) / passive Echoing Flames",
+     "note": "W 會觸發腿的火焰；腿的傷害公式我們的檔案沒有"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "wiki 寫騎火箭期間「無法行動」，但沒寫已經開著的持續技能（厄加特 W，abilities.json 標為可再施放的持續技能）會不會繼續作用（缺口）。待驗 V133",
+   "predictions": null,
+   "related": []
+  },
+  {
    "id": "creator:fytzjy-UtTw63gCh7E-garen-vulnerability-zero",
    "bucket": "exploit",
    "kind": "interaction",
@@ -6500,6 +6799,67 @@
    "related": []
   },
   {
+   "id": "creator:fytzjy-XCLTU9ksOAQ-bonk-aoe-bug",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "當頭棒喝有時會出錯：納瑟斯 Q 的額外傷害有打出來，但旁邊的敵人沒吃到範圍傷害（影片說原因不明）。",
+   "patch": "26.24",
+   "augment": "bonk",
+   "champion": "nasus",
+   "first_seen_at": "2026-12-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=XCLTU9ksOAQ",
+     "at": "1:09"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json Bonk (AoERange 300)",
+     "note": "卡面沒有範圍傷害不觸發的條件，檔案看不出為什麼會漏（缺口）。待驗 V132"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "卡面沒有範圍傷害不觸發的條件，檔案看不出為什麼會漏（缺口）。待驗 V132",
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-XCLTU9ksOAQ-nasus-bonk",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "納瑟斯拿當頭棒喝，Q 強化的那一下對目標多 30% 傷害，並對旁邊的敵人造成同一下 30% 的範圍傷害。",
+   "patch": "26.24",
+   "augment": "bonk",
+   "champion": "nasus",
+   "first_seen_at": "2026-12-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=XCLTU9ksOAQ",
+     "at": "0:02"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json Bonk (DamageMultiplier 0.3, AoERange 300)",
+     "note": "卡面數字是 30%、範圍 300，和影片說法一致；只是我們的檔案這樣寫（未驗證）"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json bonk wikiDescription",
+     "note": "wiki：強化普攻對目標 +30% 傷害、對附近敵人造成該傷害的 30%"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
    "id": "creator:fytzjy-aNp864-XV9U-ashe-r-ap-ratio",
    "bucket": "mechanism",
    "kind": "number",
@@ -6724,6 +7084,67 @@
      "kind": "ours:wiki",
      "ref": "public/data/augments.json tooth-fairy wikiDescription (3 lethality + 3 flat magic pen per stack); weapon-of-destiny wikiDescription gold values (50 per lethality, 66.6 per flat magic pen)",
      "note": "只算 3 穿甲 = 3 × 50 = 150 金，數字對得上；3 法穿另值 3 × 66.6 ≈ 200 金，對法師才有用。換算金價取自 wiki 的命運之武器表，未在遊戲內量過"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-duTospMVlgE-mad-scientist-small-ohw",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "瘋狂科學家抽到變小時給的技能急速，會被一片歌手換成綁定技能的增傷，所以兩種體型都有用。",
+   "patch": "26.24",
+   "augment": "mad-scientist",
+   "champion": "zilean",
+   "first_seen_at": "2026-12-15",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=duTospMVlgE",
+     "at": "1:02"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json mad-scientist / one-hit-wonder wikiDescription",
+     "note": "瘋狂科學家變小給 70 技能急速；一片歌手的 wiki 寫增幅給的急速也算，照此 70 急速 = +52.5% 傷害。我們沒有實測，只有 wiki 這樣寫"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-duTospMVlgE-zilean-ohw-q-8s-56pct",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "極靈把一片歌手綁在 Q（定時炸彈）：滿級 Q 冷卻固定 8 秒不再縮短；面板約 75 技能急速時，Q 多出約 56% 傷害。",
+   "patch": "26.24",
+   "augment": "one-hit-wonder",
+   "champion": "zilean",
+   "first_seen_at": "2026-12-15",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=duTospMVlgE",
+     "at": "1:24"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "public/data/abilities.json zilean Q cooldown",
+     "note": "Q 冷卻 10/9.5/9/8.5/8 秒，滿級 8 秒，與影片一致；champion-mode-balance.json 極靈大混戰沒有技能修正"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json one-hit-wonder wikiDescription",
+     "note": "每 10 技能急速 +7.5% 傷害：56% ÷ 7.5% × 10 ≈ 75 急速（75 急速 = 56.25%）。影片沒拍到面板急速，所以 75 是反推，不是讀到的"
     }
    ],
    "label": "unverified",
@@ -8308,6 +8729,39 @@
    "related": []
   },
   {
+   "id": "creator:pobe-Ifuso_En8RQ-caitlyn-wod-endless-hunger-omnivamp",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "凱特琳把命定武器放在無盡飢渴上，靠擊殺把全能吸血堆到 112.5%，再拿寶石手環讓大絕能暴擊，一發大絕就把自己補滿血。",
+   "patch": "26.24",
+   "augment": "weapon-of-destiny",
+   "champion": "caitlyn",
+   "first_seen_at": "2026-12-15",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=Ifuso_En8RQ",
+     "at": "0:43"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "src/lib/augments/weapon-of-destiny.ts PANEL_CHECKED 2517 (+3 AD / +2.5% omnivamp per upgrade); data/internal/items.json 2517 Endless Hunger 65 AD / 5% omnivamp",
+     "note": "112.5% = 5% + 2.5% × 43 次升級，整數吻合我們的每次升級表（同時應有 65 + 3 × 43 = 194 物攻，影片沒拍到物攻）。韓文由我們讀，無母語校對；112.5% 是影片畫面上的讀數，未驗證"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json jeweled-bracelet / weapon-of-destiny wikiDescription",
+     "note": "寶石手環讓技能可以暴擊；命定武器每次擊殺給 200 金等值屬性、平均分給各項"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
    "id": "creator:pobe-L_wsp9CeYmw-teemo-bees-dead",
    "bucket": "exploit",
    "kind": "interaction",
@@ -8851,6 +9305,112 @@
      "hypothesis": "蜜蜂不會觸發鞭笞",
      "formula": "0",
      "expected": 0
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-8PdNULcggos-bees-quest-30ad",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "彈跳蜜蜂每完成一階任務給 30 物攻，並讓強化普攻多彈一次。",
+   "patch": "26.24",
+   "augment": "bouncing-bees",
+   "champion": null,
+   "first_seen_at": "2026-12-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=8PdNULcggos",
+     "at": "0:38"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json bouncing-bees wikiDescription",
+     "note": "wiki 只寫每階給「額外物攻」和多一次彈跳，沒寫物攻數字；data/internal/cdragon-augment-latest.json 26.24 沒有 BouncingBees，數字查不到（缺口）。多彈一次的部分和 erdeng-6af41f51-bouncing-bees-quest 同。待驗 V135"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "wiki 只寫每階給「額外物攻」和多一次彈跳，沒寫物攻數字；data/internal/cdragon-augment-latest.json 26.24 沒有 BouncingBees，數字查不到（缺口）。多彈一次的部分和 erdeng-6af41f51-bouncing-bees-quest 同。待驗 V135",
+   "predictions": [
+    {
+     "hypothesis": "每階 +30 物攻（影片）",
+     "formula": "完成一階瞬間面板物攻的跳幅 = 30",
+     "expected": 30
+    },
+    {
+     "hypothesis": "三階合計 +30（每階 +10）",
+     "formula": "完成一階瞬間面板物攻的跳幅 = 10",
+     "expected": 10
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-8PdNULcggos-riven-bees-pickrate",
+   "bucket": "meta",
+   "kind": "winrate",
+   "statement": "銳兒拿彈跳蜜蜂的選取率只有 4.2%。",
+   "patch": "26.24",
+   "augment": "bouncing-bees",
+   "champion": "riven",
+   "first_seen_at": "2026-12-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=8PdNULcggos",
+     "at": "0:09"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "dropped",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-8PdNULcggos-riven-q-bees",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "銳兒 Q 每一段都算放了一次技能，所以三段 Q 每段後的普攻都會彈蜜蜂，幾乎可以一直觸發彈跳蜜蜂。",
+   "patch": "26.24",
+   "augment": "bouncing-bees",
+   "champion": "riven",
+   "first_seen_at": "2026-12-16",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=8PdNULcggos",
+     "at": "0:20"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json bouncing-bees wikiDescription（放技能後下一次普攻強化）; public/data/abilities.json riven Q Broken Wings (recast)",
+     "note": "卡面只寫「放技能後」，銳兒 Q 的第二、三段算不算再放一次技能檔案沒寫（缺口）。待驗 V134。另外 data/internal/cdragon-augment-latest.json 26.24 沒有 BouncingBees 這一筆，卡面數值無法從我們的 CDragon 檔案對"
+    },
+    {
+     "kind": "ours:aramkit",
+     "ref": "data/internal/champion-build-feed.json riven BouncingBees (26.24, data 2026-12-13: 6,951 筆, appearance 1.37%)",
+     "note": "銳兒池子有這張（第三方統計，未驗證）"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "卡面只寫「放技能後」，銳兒 Q 的第二、三段算不算再放一次技能檔案沒寫（缺口）。待驗 V134。另外 data/internal/cdragon-augment-latest.json 26.24 沒有 BouncingBees 這一筆，卡面數值無法從我們的 CDragon 檔案對",
+   "predictions": [
+    {
+     "hypothesis": "每段 Q 都算一次施放（影片）",
+     "formula": "一輪三段 Q、每段後接一下普攻，彈出的蜜蜂次數 = 3",
+     "expected": 3
+    },
+    {
+     "hypothesis": "只有第一段算施放",
+     "formula": "同一輪彈出的蜜蜂次數 = 1",
+     "expected": 1
     }
    ],
    "related": []
@@ -12047,6 +12607,126 @@
    "verdict": "open",
    "gap": "影片說走進去不會傳送、藍方較易誤觸",
    "test": "實戰或回放觀測：同一個中間傳送門，藍紅方各記游標變綠點時離中心的距離；走到正中間不點擊會不會傳送",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V131",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "提摩的毒性陷阱連踩兩顆會不會疊傷害（creator lead erdeng-binggan 6b20e8fc 0:44）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-16",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V131"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說蘑菇傷害不能疊加，資料只有單顆 4 秒持續；結論決定蘑菇陣地的實際傷害",
+   "test": "召喚峽谷練習工具：提摩不出裝，訓練假人先踩一顆、2 秒後再踩第二顆，第二顆起到毒消失的總傷害 ÷ 只踩一顆的總傷害：1.5 = 只刷新時間、2 = 疊加",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V132",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "當頭棒喝的範圍傷害會不會漏觸發（creator lead fytzjy XCLTU9ksOAQ 1:09）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-16",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V132"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片拍到納瑟斯 Q 額外傷害有出、旁人沒吃到範圍傷害；卡面沒寫例外",
+   "test": "實戰或回放觀測：拿當頭棒喝的納瑟斯，Q 打中英雄且 300 碼內有另一個敵方英雄的每一下，數旁人有沒有跳傷害；有漏就記下共同點",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V133",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "騎大鬧一場火箭時，已開著的持續技能（厄加特 W）會不會繼續打人（creator lead fytzjy UT6hLHBptIQ 0:53）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-16",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V133"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "wiki 只寫騎乘時無法行動；結論適用所有開著的持續型技能",
+   "test": "實戰或回放觀測：開著 W 起飛的厄加特，飛行中 490 碼內有敵方英雄時看有沒有持續跳 W 傷害",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V134",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "銳兒 Q 的第二、三段算不算再放一次技能（觸發彈跳蜜蜂，creator lead xianyanbao 8PdNULcggos 0:20）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-16",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V134"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說三段 Q 幾乎無限觸發；結論適用所有多段施放的技能",
+   "test": "實戰或回放觀測：拿彈跳蜜蜂的銳兒一輪三段 Q 各接一下普攻，數彈出的蜜蜂：3 = 每段都算、1 = 只有第一段",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V135",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "彈跳蜜蜂每階任務給多少物攻（creator lead xianyanbao 8PdNULcggos 0:38）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-16",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V135"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說每階 30；wiki 沒數字，我們的 CDragon 26.24 檔沒有這張卡",
+   "test": "實戰或回放觀測：任務剛跳階的前後讀面板物攻差：30 = 每階 30、10 = 三階合計 30",
    "who": "J",
    "state": "開放",
    "lead": null,
