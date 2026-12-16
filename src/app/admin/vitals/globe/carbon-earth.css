@@ -1046,3 +1046,33 @@
 @media (min-width: 960px) and (max-height: 720px) {
   .zoom-controls { flex-direction: row; }
 }
+
+/* ---- phone (Jason, Dec 16: the summary card covered most of the globe, the zoom buttons covered the unlocated chips) ----
+   The two live counts sit side by side without their long definitions (the caption under the globe has them), the
+   website country list is cut to four lines, the unlocated chips shrink, and the zoom buttons shrink and lie in a row
+   above the city list, clear of the card. */
+@media (max-width: 599px) {
+  .hud-header { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 6px 6px; padding: 8px 10px; }
+  .hud-header > .snapshot-bar, .hud-header > .kpi-grid, .hud-header > .unk-section { grid-column: 1 / -1; }
+  .snapshot-bar { font-size: 11px; gap: 5px; }
+  .live-strip, .site-strip { margin-top: 0; padding: 5px 8px; column-gap: 6px; align-items: start; }
+  .live-main { flex-direction: column; gap: 1px; }
+  .live-label { font-size: 11px; }
+  .live-num { font-size: 26px; }
+  .site-num { font-size: 26px; }
+  .live-def, .site-def { display: none; }
+  .live-side { font-size: 10px; line-height: 1.3; }
+  .live-sub { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+  .kpi-grid { padding-bottom: 4px; }
+  .kpi-value { font-size: 22px; }
+  .kpi-value.is-sub { font-size: 20px; }
+  .unk-section { gap: 4px; }
+  .unk-title-btn { font-size: 12px; }
+  .cohort-btn { min-height: 36px; padding: 3px 5px; }
+  .cohort-left { font-size: 9px; }
+  .cohort-num { font-size: 14px; }
+  .hud-dock { height: 26%; min-height: 150px; }
+  .hud-bottom-row { bottom: calc(max(26%, 150px) + 16px); }
+  .zoom-controls { flex-direction: row; gap: 4px; padding: 3px; border-radius: 10px; }
+  .ctrl-btn { width: 34px; height: 34px; font-size: 16px; }
+}
