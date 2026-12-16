@@ -14,7 +14,9 @@ For titles, length, descriptions and closing questions per language (zh-TW, KR, 
 `markets.md`. It is market data read on video pages on 2026-11-26, not Jason's words, and `taste.md` wins
 where the two disagree. For how the top KR, CN and EN Mayhem creators cut (shot beats, cut rhythm, caption
 wording, hooks, endings), read `creators.md` (watched frame by frame 2026-12-09); it is also market data, and
-`taste.md` and the hard rules below win where it disagrees.
+`taste.md` and the hard rules below win where it disagrees. The three reference videos Jason himself named
+(xj1LEmfitxI, 9MsG5OGeCGI, NTfzFEUdfW8) are broken down in taste.md §7–§9, each with what was seen, what we infer,
+and where it conflicts with the current rules; the current rules hold until he settles each conflict.
 
 A cut in one language reads that language's profile after `taste.md`: zh-TW → `profile-zh-TW.md` (YouTube),
 Korean → `profile-kr.md`, English → `profile-en.md` (YouTube Shorts and TikTok), Simplified Chinese for Bilibili →
