@@ -1,0 +1,342 @@
+{
+  "header": [
+    "菲艾大混戰 *82萬傷害* [[c:vi-dmg-total]]",
+    "超過第二名兩倍怎麼打的 [[c:vi-dmg-vs-2nd]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "clip_starts": {
+    "media/vi-t0115.webm": 115,
+    "media/vi-t0575.webm": 575,
+    "media/vi-t0940.webm": 940,
+    "media/vi-t1257.webm": 1257,
+    "media/vi-t1522.webm": 1522,
+    "media/vi-t1602.webm": 1602,
+    "media/vi-t1774.webm": 1774,
+    "media/vi-t1814.webm": 1814,
+    "media/vi-t1745.webm": 1745
+  },
+  "kills": {
+    "claim": "vi-kills-all",
+    "times": [
+      128.98,
+      590.71,
+      952.0,
+      974.07,
+      1272.68,
+      1537.13,
+      1609.18,
+      1748.98,
+      1760.55,
+      1769.39,
+      1799.08
+    ]
+  },
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "media/vi-t1602.webm",
+      "from": 3.0,
+      "seconds": 3.1,
+      "say": "菲艾傷害破八十二萬，全場最高 [[c:vi-dmg-total]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/vi-t1602.webm",
+      "from": 6.1,
+      "seconds": 3.1,
+      "zoom": {
+        "at": 0.3,
+        "scale": 1.5,
+        "focus": [
+          0.46,
+          0.72
+        ]
+      },
+      "say": "是第二名的兩倍多，幾乎全是物理 [[c:vi-dmg-vs-2nd]][[c:vi-phys-share]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/vi-t0115.webm",
+      "from": 11.5,
+      "seconds": 3.5,
+      "say": "從頭看！第一波碰撞先收掉敵方前排 [[c:vi-kills-all]]。"
+    },
+    {
+      "kind": "cards",
+      "seconds": 6.6,
+      "tag": "依 Riot 遊戲檔重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/stuckinherewithme_small.png",
+          "name": "隨我同困",
+          "rarity": "prismatic",
+          "text": "施放大絕後，獲得持續2秒的50%傷害減免，隨後嘲諷光環內的敵軍，持續2秒。 獲得30大絕技能加速。 [[c:vi-aug-stuck]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/steadfastpresence_small.png",
+          "name": "亦加堅定",
+          "rarity": "gold",
+          "text": "獲得 20%韌性。額外物防與魔防增加16%。 生命低於40%最大生命時，加成提升為32%物防、魔防和 40%韌性。 [[c:vi-aug-steadfast]]"
+        }
+      ],
+      "say": "這場帶了隨我同困，開大減傷一半再嘲諷周圍 [[c:vi-aug-stuck]]；亦加堅定給雙防韌性，低血再翻倍 [[c:vi-aug-steadfast]]。",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/vi-t0575.webm",
+      "from": 13.0,
+      "seconds": 3.2,
+      "say": "火瀑連擊鎖後排，紅圈嘲諷周圍 [[c:vi-r-name]][[c:vi-aug-stuck]]！",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/vi-t0575.webm",
+      "from": 16.2,
+      "seconds": 2.8,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.5,
+        "focus": [
+          0.16,
+          0.84
+        ]
+      },
+      "say": "硬扛集火，再收掉後排 [[c:vi-kills-all]]！"
+    },
+    {
+      "kind": "cards",
+      "seconds": 5.0,
+      "tag": "依 Riot 遊戲檔重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/typhoon_small.png",
+          "name": "颱風",
+          "rarity": "silver",
+          "text": "普攻會朝額外一名目標射出飛彈，造成30%傷害，並附加命中效果。 [[c:vi-aug-typhoon]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_silver.png",
+          "name": "虹吸",
+          "rarity": "silver"
+        }
+      ],
+      "say": "另外兩個增幅是颱風，普攻射飛彈附帶命中效果 [[c:vi-aug-typhoon]]，加上虹吸 [[c:vi-aug-siphon]]。",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/vi-t0940.webm",
+      "from": 9.0,
+      "seconds": 3.5,
+      "say": "對面前排疊成巨無霸，先打倒頭號目標 [[c:vi-kills-all]]！",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/vi-t0940.webm",
+      "from": 31.5,
+      "seconds": 3.5,
+      "zoom": {
+        "at": 0.3,
+        "scale": 1.4,
+        "focus": [
+          0.45,
+          0.38
+        ]
+      },
+      "say": "對面前排回血破一百一十五萬，照樣打穿 [[c:vi-enemy-front]][[c:vi-kills-all]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/vi-t1257.webm",
+      "from": 12.5,
+      "seconds": 4.3,
+      "zoom": {
+        "at": 1.6,
+        "scale": 1.45,
+        "focus": [
+          0.43,
+          0.62
+        ]
+      },
+      "say": "塔下大絕鎖後排，紅圈嘲諷貼臉擊殺 [[c:vi-aug-stuck]][[c:vi-kills-all]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/vi-t1522.webm",
+      "from": 9.6,
+      "seconds": 4.9,
+      "build": {
+        "at": 0.2,
+        "title": "菲艾結算裝備",
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3084_tank_t4_heartsteel.png",
+            "name": "雄心之鋼"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3153_fighter_t3_bladeoftheruinedking.png",
+            "name": "殞落王者之劍"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6675_navoriflickerblade.png",
+            "name": "那歐閃刃"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6676_marksman_t3_thecollector.png",
+            "name": "蒐集者"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3073_hexaegis.png",
+            "name": "實驗型海克斯板甲"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3036_marksman_t3_dominikregards.png",
+            "name": "多明尼克的問候"
+          }
+        ]
+      },
+      "say": "六件裝：雄心之鋼、殞落王者之劍、那歐閃刃、蒐集者 [[c:vi-items]]。",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/vi-t1522.webm",
+      "from": 14.5,
+      "seconds": 5.2,
+      "say": "配實驗型海克斯板甲、多明尼克的問候，颱風是關鍵嗎 [[c:vi-items]][[c:vi-aug-typhoon]]？",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/vi-t1745.webm",
+      "from": 0.5,
+      "seconds": 4.5,
+      "say": "終局決戰！大絕鎖後排，紅圈連前排一起嘲諷 [[c:vi-aug-stuck]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/vi-t1745.webm",
+      "from": 5.0,
+      "seconds": 3.5,
+      "say": "血量依舊健康，整場治癒破十一萬五千 [[c:vi-heal]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/vi-t1745.webm",
+      "from": 8.5,
+      "seconds": 3.5,
+      "say": "追進塔前，往巨型前排臉上硬灌傷害！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/vi-t1745.webm",
+      "from": 12.0,
+      "seconds": 4.2,
+      "zoom": {
+        "at": 2.4,
+        "scale": 1.45,
+        "focus": [
+          0.47,
+          0.62
+        ]
+      },
+      "say": "前排血條見底，率先收下人頭 [[c:vi-kills-all]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/vi-t1745.webm",
+      "from": 16.2,
+      "seconds": 4.0,
+      "say": "不退場繼續追，貼臉連拳完全不停手！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/vi-t1745.webm",
+      "from": 20.2,
+      "seconds": 4.2,
+      "zoom": {
+        "at": 2.5,
+        "scale": 1.5,
+        "focus": [
+          0.44,
+          0.6
+        ]
+      },
+      "say": "硬扛反打，再把下一名對手直接打穿 [[c:vi-kills-all]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/vi-t1745.webm",
+      "from": 24.4,
+      "seconds": 2.6,
+      "zoom": {
+        "at": 0.2,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/vi-t1745.webm",
+      "from": 27.0,
+      "seconds": 2.5,
+      "say": "這場她最大的連殺是雙殺 [[c:vi-largest-multi]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/vi-t1745.webm",
+      "from": 29.5,
+      "seconds": 3.4,
+      "say": "戰火燒進高地，圍住最後的巨型前排！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/vi-t1774.webm",
+      "from": 22.5,
+      "seconds": 4.0,
+      "zoom": {
+        "at": 1.8,
+        "scale": 1.45,
+        "focus": [
+          0.5,
+          0.5
+        ]
+      },
+      "say": "最後一名敵方前排倒下，拿下第二十一殺 [[c:vi-kda]][[c:vi-kills-all]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/vi-t1814.webm",
+      "from": 2.3,
+      "seconds": 3.6,
+      "say": "直衝主堡，二十一殺十七死三十五助攻奪勝 [[c:vi-kda]][[c:vi-win]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/vi-t1814.webm",
+      "from": 5.9,
+      "seconds": 3.3,
+      "say": "總傷八十二萬一千四百六十七 [[c:vi-dmg-total]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/vi-t1814.webm",
+      "from": 9.2,
+      "seconds": 3.7,
+      "say": "八十二萬，是颱風把命中效果帶到第二個目標嗎 [[c:vi-dmg-total]][[c:vi-aug-typhoon]]？"
+    }
+  ]
+}
