@@ -18,6 +18,7 @@ const TABS = [
 
 // Routes that don't fit the five-slot tab bar; reachable via the More sheet.
 const MORE_LINKS = [
+  { href: "/guides", key: "guides" },
   { href: "/patch-notes", key: "patchNotes" },
   { href: "/tools", key: "tools" },
   { href: "/overlay", key: "overlay" },

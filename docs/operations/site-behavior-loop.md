@@ -239,7 +239,8 @@ Check `src/lib/seo/indexing.ts` and `src/lib/sitemap/entries.ts` together.
 clicks in the recorded window. A hit in any language preserves that path
 across locales. For paths outside that list, apply these rules.
 
-- Augment details require a live card with a surviving original key point.
+- Augment details require a confirmed-live card with a surviving original key point;
+  retired/disabled entries and `/feedback` stay `noindex, follow` and out of the sitemap.
 - Champion Plan tabs and non-exclusive item details stay out of the index.
   Public champion detail pages and Mayhem-exclusive items remain eligible.
 - `/pick/<slug>` stays out of the sitemap. Guides appear in the languages
@@ -270,17 +271,19 @@ fetch establishes a search position or a citation.
 ### Which pages can request ads
 
 The site applies one content check to inline units and both side rails.
-Each augment and item page passes its own eligible path to `AdRailFrame`
-or leaves it empty. The browser checks for a match after navigation. Search exceptions
+Each detail page passes its own eligible path to `AdRailFrame` or leaves
+it null. The browser checks for a match after navigation. Search exceptions
 preserve indexing only. This is our editorial threshold. Google reviews
 the value of the content under its [replicated content policy](https://support.google.com/publisherpolicies/answer/11190248?hl=en).
 
 | Page | AdSense eligibility before plan and country checks |
 | --- | --- |
 | Augment detail | Confirmed live with at least one original key point that still matches the current data. |
-| Item detail | Mayhem-exclusive catalog entries only. |
+| Item detail | No AdSense (catalog entries only carry short game tooltips). |
+| Guide detail & index | All published editorial guides (`v3-guide` + wide rail). |
 | Champion | The list and public overview qualify. Plan and session-specific Pool tabs stay clear. |
-| Other routes | See `railAllowed` in `src/lib/ads/adsense.ts`. |
+| Patch notes detail | Qualifying patches when change data is available. |
+| Other routes | Strict allowlist in `railAllowed` (`src/lib/ads/adsense.ts`); 404s, `/items`, `/headliners`, `/feedback`, and account/billing/overlay routes stay clear. |
 
 Mainland China retains the existing first-party promo at the mobile
 augment break where the lifecycle permits it. Members and VIPs see neither.

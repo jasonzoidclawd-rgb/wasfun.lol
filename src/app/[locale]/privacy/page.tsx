@@ -12,13 +12,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "privacy" });
-  return pageMetadata({ locale, path: "/privacy", title: t("title") });
+  return pageMetadata({ locale, path: "/privacy", title: t("title"), description: t("intro") });
 }
 
 // 9 (reports you send) comes before 8 (contact).
 const SECTIONS = [1, 2, 3, 4, 5, 6, 7, 9, 8] as const;
 
 const GOOGLE_AD_SETTINGS_URL = "https://adssettings.google.com";
+const ABOUTADS_OPTOUT_URL = "https://www.aboutads.info/choices/";
+const GOOGLE_PARTNER_SITES_URL = "https://policies.google.com/technologies/partner-sites";
 
 export default async function PrivacyPage({
   params,
@@ -46,21 +48,47 @@ export default async function PrivacyPage({
           {n === 9 && feedbackPublicEnabled() ? <p className="mt-2">{t("s9Public")}</p> : null}
           {n === 9 && feedbackEmailEnabled() ? <p className="mt-2">{t("s9Email")}</p> : null}
           {n === 4 ? (
-            // AdSense policy: third-party cookie disclosure + ad settings opt-out.
-            <p className="mt-2">
-              {t.rich("s4Optout", {
-                link: (chunks) => (
-                  <a
-                    href={GOOGLE_AD_SETTINGS_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline underline-offset-2 hover:text-[var(--color-text-primary)]"
-                  >
-                    {chunks}
-                  </a>
-                ),
-              })}
-            </p>
+            // AdSense policy: third-party cookie disclosure + ad settings & vendor opt-outs.
+            <>
+              <p className="mt-2">
+                {t.rich("s4Optout", {
+                  link: (chunks) => (
+                    <a
+                      href={GOOGLE_AD_SETTINGS_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-2 hover:text-[var(--color-text-primary)]"
+                    >
+                      {chunks}
+                    </a>
+                  ),
+                })}
+              </p>
+              <p className="mt-2">
+                {t.rich("s4ThirdParty", {
+                  aboutads: (chunks) => (
+                    <a
+                      href={ABOUTADS_OPTOUT_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-2 hover:text-[var(--color-text-primary)]"
+                    >
+                      {chunks}
+                    </a>
+                  ),
+                  partner: (chunks) => (
+                    <a
+                      href={GOOGLE_PARTNER_SITES_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-2 hover:text-[var(--color-text-primary)]"
+                    >
+                      {chunks}
+                    </a>
+                  ),
+                })}
+              </p>
+            </>
           ) : null}
         </LegalSection>
       ))}

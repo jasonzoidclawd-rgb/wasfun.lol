@@ -56,17 +56,23 @@ describe("ad units and the side rail", () => {
     expect(adUnitId(undefined)).toBeNull();
   });
 
-  test("the rail is allowed on public reference pages only", () => {
-    for (const p of ["/", "/champions", "/champions/yasuo", "/augments", "/tier-list/gold", "/items", "/patch-notes", "/headliners"]) {
+  test("the rail is allowed on eligible public reference and guide pages only", () => {
+    for (const p of ["/", "/champions", "/augments", "/tier-list", "/tier-list/prismatic", "/tier-list/gold", "/tier-list/silver", "/patch-notes", "/guides"]) {
       expect(railAllowed(p), p).toBe(true);
     }
-    for (const p of ["/pick", "/pick/yasuo", "/plan", "/advisor", "/account", "/membership", "/plans", "/overlay", "/feedback", "/admin", "/championsx", "/champions/yasuo/plan", "/champions/yasuo/plan/", "/augments/twin-fire", "/items/123"]) {
+    for (const p of [
+      "/pick", "/pick/yasuo", "/plan", "/advisor", "/account", "/membership", "/plans", "/overlay", "/feedback", "/admin",
+      "/items", "/items/123", "/headliners", "/headliners/missing", "/tier-list/missing",
+      "/championsx", "/champions/yasuo", "/champions/missing", "/champions/yasuo/plan", "/champions/yasuo/plan/", "/champions/yasuo/pool",
+      "/augments/twin-fire", "/guides/missing", "/patch-notes/99.99", "/missing-page",
+    ]) {
       expect(railAllowed(p), p).toBe(false);
     }
     expect(railAllowed("/augments/twin-fire", "/augments/twin-fire")).toBe(true);
-    expect(railAllowed("/items/123", "/items/123")).toBe(true);
+    expect(railAllowed("/champions/yasuo", "/champions/yasuo")).toBe(true);
+    expect(railAllowed("/guides/best-augments-for-mages", "/guides/best-augments-for-mages")).toBe(true);
+    expect(railAllowed("/patch-notes/26.24", "/patch-notes/26.24")).toBe(true);
     expect(railAllowed("/items/123", "/items/124")).toBe(false);
-    expect(railAllowed("/champions/yasuo/pool")).toBe(false);
   });
 });
 

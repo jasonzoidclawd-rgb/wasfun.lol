@@ -64,13 +64,14 @@ describe("sitemap freshness", () => {
     }
   });
 
-  test("pages that do not move with the data refresh carry no lastmod", async () => {
+  test("pages that do not move with the data refresh carry no lastmod, and feedback form stays out", async () => {
     const entries = await sitemap();
-    for (const route of ["/about", "/privacy", "/terms", "/contact", "/feedback"]) {
+    for (const route of ["/about", "/privacy", "/terms", "/contact"]) {
       const own = entries.filter((entry) => routeUrls(route).includes(entry.url));
       expect(own).toHaveLength(routing.locales.length);
       for (const entry of own) expect(entry.lastModified, entry.url).toBeUndefined();
     }
+    expect(entries.filter((entry) => new URL(entry.url).pathname.endsWith("/feedback"))).toEqual([]);
     const champions = entries.find((entry) => entry.url === localizedUrl("/champions", "en"));
     expect(champions?.lastModified).toBeDefined();
   });

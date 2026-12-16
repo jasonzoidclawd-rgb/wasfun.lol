@@ -29,7 +29,24 @@ export default async function AboutPage({
   return (
     <LegalArticle title={t("title")} intro={t("intro")}>
       <LegalSection heading={t("whatTitle")}>{t("whatBody")}</LegalSection>
+      <LegalSection heading={t("editorialTitle")}>
+        <p>{t("editorialBody")}</p>
+        <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+          <Link href="/guides" className="font-medium text-[var(--color-neon-primary)] hover:underline">
+            {t("editorialGuidesLink")}
+          </Link>
+          <Link href="/augments" className="font-medium text-[var(--color-neon-primary)] hover:underline">
+            {t("editorialAugmentsLink")}
+          </Link>
+          <Link href="/patch-notes" className="font-medium text-[var(--color-neon-primary)] hover:underline">
+            {t("editorialPatchNotesLink")}
+          </Link>
+        </p>
+      </LegalSection>
       <LegalSection heading={t("dataTitle")}>{t(providerMessageKey("dataBody", getStatsProvider()))}</LegalSection>
+      <LegalSection heading={t("fundingTitle")}>
+        <p>{t("fundingBody")}</p>
+      </LegalSection>
       <LegalSection heading={t("disclaimerTitle")}>
         <p>{tf("riotDisclaimer")}</p>
       </LegalSection>

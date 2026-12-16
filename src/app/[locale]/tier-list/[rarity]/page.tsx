@@ -69,7 +69,6 @@ export default async function RarityTierList({ params }: { params: Promise<{ loc
             breaks={{
               // under 1200px only: wider screens carry the side rail instead
               25: <V3AdSlot slot="v3-tier-list-mid-1" as="li" className="py-4 min-[1200px]:hidden" />,
-              70: <V3AdSlot slot="v3-tier-list-mid-2" as="li" className="py-4 min-[1200px]:hidden" />,
             }}
           />
           {noData.length > 0 && (

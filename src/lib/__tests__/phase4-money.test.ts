@@ -10,7 +10,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 const plan = vi.hoisted(() => ({ current: "free" as "free" | "member" | "vip" | null }));
-const route = vi.hoisted(() => ({ pathname: "/champions/yasuo" }));
+const route = vi.hoisted(() => ({ pathname: "/augments" }));
 vi.mock("@/lib/plans/usePlan", () => ({ usePlan: () => plan.current, useCountry: () => null, useSignedIn: () => null, refreshPlan: () => {} }));
 vi.mock("@/components/i18n/ClientMessages", () => ({ ClientMessages: ({ children }: { children: unknown }) => children }));
 vi.mock("@/i18n/navigation", () => ({
@@ -39,7 +39,7 @@ const params = Promise.resolve({ locale: "en" });
 afterEach(() => {
   vi.unstubAllEnvs();
   plan.current = "free";
-  route.pathname = "/champions/yasuo";
+  route.pathname = "/augments";
 });
 
 function files(dir: string): string[] {
@@ -152,7 +152,7 @@ describe("ads", () => {
     }
     route.pathname = "/champions/yasuo";
     plan.current = "member";
-    expect(renderToStaticMarkup(createElement(Frame, null, page))).not.toMatch(/1760px|width:300px/);
+    expect(renderToStaticMarkup(createElement(Frame, { detailPath: "/champions/yasuo" }, page))).not.toMatch(/1760px|width:300px/);
   });
 
   test("nothing on the Pick route or in the Pick components imports an ad or a plan prompt", () => {
@@ -199,6 +199,7 @@ describe("the visitor's plan", () => {
     const res = await planApi();
     expect(await res.json()).toEqual({ plan: "member", signedIn: true, country: null });
     expect(res.headers.get("Cache-Control")).toBe("private, no-store");
+    expect(res.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
     guard.mockResolvedValueOnce({ ok: false, status: 401, reason: "unauthenticated" });
     expect(await (await planApi()).json()).toEqual({ plan: "free", signedIn: false, country: null });
     guard.mockResolvedValueOnce({ ok: false, status: 403, reason: "none" });

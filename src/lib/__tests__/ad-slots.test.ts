@@ -84,7 +84,7 @@ describe("the preview (development only)", () => {
 describe("a build with ads on", () => {
   test("the same content decision governs both rails, inline slots and direct units", async () => {
     const b = await build(LIVE);
-    const detailPaths = ["/augments/with-guide", "/items/exclusive"];
+    const detailPaths = ["/augments/with-guide", "/champions/yasuo", "/guides/sample", "/patch-notes/26.24"];
     const frame = (detailPath: string | null = detailPaths.includes(route.pathname) ? route.pathname : null) => {
       const slots = [
         createElement(b.V3AdSlot, { key: "mid", slot: "v3-augment-mid" }),
@@ -92,17 +92,21 @@ describe("a build with ads on", () => {
         element(b.AdBeside, { key: "side", slot: "rail-augment" }, page),
         createElement(b.AdSlot, { key: "raw", placement: "rail" }),
       ];
-      const child = /^\/(augments|items)\//.test(route.pathname)
+      const child = /^\/(augments|items|champions|guides|patch-notes)\//.test(route.pathname)
         ? element(b.AdRailFrame, { detailPath }, ...slots) : slots;
       const result = html(b.AdRailFrame, {}, child);
       expect(result.match(/<main\b/g)).toHaveLength(1);
       return result;
     };
-    for (const path of ["/augments/with-guide", "/items/exclusive", "/champions/yasuo", "/augments"]) {
+    for (const path of ["/augments/with-guide", "/champions/yasuo", "/guides/sample", "/patch-notes/26.24", "/augments", "/guides"]) {
       route.pathname = path;
       expect(frame(), path).toContain('data-ad-slot="1234567890"');
     }
-    for (const path of ["/augments/without-guide", "/items/standard", "/champions/yasuo/plan", "/champions/yasuo/pool", "/pick/yasuo"]) {
+    for (const path of [
+      "/augments/without-guide", "/items", "/items/exclusive", "/items/standard", "/headliners",
+      "/tier-list/missing", "/champions/missing", "/guides/missing", "/patch-notes/99.99",
+      "/champions/yasuo/plan", "/champions/yasuo/pool", "/pick/yasuo", "/missing-page",
+    ]) {
       route.pathname = path;
       expect(frame(), path).toContain("<p>page</p>");
       expect(frame(), path).not.toMatch(/data-ad-|<aside|adsbygoogle|<ins|grid-cols/);
@@ -115,11 +119,14 @@ describe("a build with ads on", () => {
     for (plan.current of [null, "member", "vip"] as const) expect(frame()).not.toMatch(/data-house-promo|data-ad-slot/);
   });
 
-  test("only the rendered guide or an exclusive item can enable detail placements", () => {
+  test("only verified detail pages enable detail placements, keeping 404s and items ad-free", () => {
     const read = (file: string) => readFileSync(`src/app/[locale]/${file}.tsx`, "utf8");
     expect(read("layout")).not.toMatch(/adDetailPaths|riotAugmentRecord|lib\/seo\/indexing/);
     expect(read("augments/[slug]/page")).toContain("detailPath={live && guide?.length ? route : null}");
-    expect(read("items/[identifier]/page")).toContain("detailPath={data.mayhemExclusive.includes(item) ? route : null}");
+    expect(read("items/[identifier]/page")).toContain("detailPath={null}");
+    expect(read("champions/[slug]/champion-detail")).toContain("detailPath={session ? null : championRoute}");
+    expect(read("guides/[slug]/page")).toContain("detailPath={route}");
+    expect(read("patch-notes/[patch]/page")).toContain('detailPath={patchChangeState(found) !== "unavailable" ? route : null}');
   });
 
   test("each slot reserves its size before the ad arrives and carries the one ad unit", async () => {
@@ -182,6 +189,21 @@ describe("a build with ads on", () => {
       expect(html(b.AdBeside, { slot: "x" }, page), p).toBe("<p>page</p>");
       expect(html(b.AdStack, { slot: "x" }, page), p).toBe("<p>page</p>");
     }
+  });
+
+  test("AdRailFrame loads adsbygoogle.js eagerly only for eligible free non-CN views", async () => {
+    const b = await build(LIVE);
+    expect(typeof b.ensureAdSenseScript).toBe("function");
+    expect(b.shouldLoadAdSenseScript({ live: true, eligible: true, plan: "free", country: "DE" })).toBe(true);
+    expect(b.shouldLoadAdSenseScript({ live: true, eligible: true, plan: "free", country: null })).toBe(true);
+    expect(b.shouldLoadAdSenseScript({ live: true, eligible: true, plan: "free", country: "CN" })).toBe(false);
+    expect(b.shouldLoadAdSenseScript({ live: true, eligible: true, plan: "member", country: "US" })).toBe(false);
+    expect(b.shouldLoadAdSenseScript({ live: true, eligible: true, plan: "vip", country: "US" })).toBe(false);
+    expect(b.shouldLoadAdSenseScript({ live: true, eligible: true, plan: null, country: "US" })).toBe(false);
+    expect(b.shouldLoadAdSenseScript({ live: true, eligible: false, plan: "free", country: "US" })).toBe(false);
+    expect(b.shouldLoadAdSenseScript({ live: false, eligible: true, plan: "free", country: "US" })).toBe(false);
+    const frameSrc = readFileSync("src/components/ads/AdRailFrame.tsx", "utf8");
+    expect(frameSrc).toContain("ensureAdSenseScript()");
   });
 });
 

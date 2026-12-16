@@ -167,7 +167,6 @@ export default async function AugmentsPage({
       ad={<V3AdSlot slot="v3-augments" />}
       moreAds={[
         <V3AdSlot key="mid" slot="v3-augments-mid" className="mx-auto max-w-[970px] py-4" />,
-        <V3AdSlot key="low" slot="v3-augments-low" className="mx-auto max-w-[970px] py-4" />,
       ]}
     /></ClientMessages>
   );

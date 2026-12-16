@@ -55,13 +55,14 @@ describe("market policy", () => {
   test("every placement is classed, and the primary and house lists only name real placements", () => {
     for (const p of [...PRIMARY_PLACEMENTS, ...HOUSE_PLACEMENTS]) expect(Object.keys(AD_PLACEMENTS)).toContain(p);
     expect(slotModeFor("primary-only", "v3-augment-mid")).toBe("ad");
-    expect(slotModeFor("primary-only", "v3-augments-low")).toBe("none");
+    expect(slotModeFor("primary-only", "v3-guide")).toBe("ad");
+    expect(slotModeFor("primary-only", "v3-augments-mid")).toBe("none");
     expect(slotModeFor("primary-only", "v3-augment")).toBe("none");
     expect(slotModeFor("house-only", "v3-augment-mid")).toBe("house");
     expect(slotModeFor("house-only", "v3-champion")).toBe("house");
     expect(slotModeFor("house-only", "v3-home")).toBe("house");
     expect(slotModeFor("house-only", "rail")).toBe("none");
-    expect(slotModeFor("full", "v3-augments-low")).toBe("ad");
+    expect(slotModeFor("full", "v3-augments-mid")).toBe("ad");
   });
 });
 
@@ -84,7 +85,7 @@ describe("AdSlot by market", () => {
     expect(primary).toContain("data-house-promo");
     expect(primary).toContain('data-track="house_promo_click"');
     expect(primary).not.toMatch(/data-ad-client|adsbygoogle|googlesyndication/);
-    expect(html(b.AdSlot, { placement: "v3-augments-low" })).toBe("");
+    expect(html(b.AdSlot, { placement: "v3-augments-mid" })).toBe("");
     expect(html(b.AdSlot, { placement: "rail", variant: "rail" })).toBe("");
     expect(readFileSync("src/components/ads/HousePromoSlot.tsx", "utf8")).not.toContain("googlesyndication");
   });
@@ -93,7 +94,7 @@ describe("AdSlot by market", () => {
     const b = await build(LIVE);
     visitor.country = "TR";
     expect(html(b.AdSlot, { placement: "v3-augment-mid" })).toContain('data-ad-slot="1234567890"');
-    expect(html(b.AdSlot, { placement: "v3-augments-low" })).toBe("");
+    expect(html(b.AdSlot, { placement: "v3-augments-mid" })).toBe("");
   });
 
   test("a per-placement unit reaches data-ad-slot", async () => {

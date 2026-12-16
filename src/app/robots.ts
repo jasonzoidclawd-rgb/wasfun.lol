@@ -56,8 +56,13 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        allow: ["/", "/api/me/plan"],
         disallow: [...PRIVATE_PATHS, "/api/", "/auth/", "/*?_rsc=", "/*&_rsc="],
+      },
+      {
+        userAgent: ["Mediapartners-Google", "Google-Display-Ads-Bot"],
+        allow: "/",
+        disallow: [...PRIVATE_PATHS, "/auth/"],
       },
       { userAgent: [...AI_TRAINING_CRAWLERS], disallow: "/" },
     ],

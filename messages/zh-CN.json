@@ -105,7 +105,12 @@
     "communityTitle": "加入 WASFUN.LOL Discord",
     "communityBody": "问强化符文怎么运作、交流出装、聊每次版本更新。有繁體中文、English、한국어、简体中文频道。",
     "communityDiscord": "加入 Discord",
-    "communityYoutube": "去 YouTube 看视频"
+    "communityYoutube": "去 YouTube 看视频",
+    "guidesTitle": "攻略与深度解析",
+    "allGuides": "全部攻略 →",
+    "editorialTitle": "独立的海克斯大乱斗数据与攻略站",
+    "editorialBody": "wasfun.lol 将当前版本的英雄梯队榜、强化符文配合分析与围绕回合节奏、重骰技巧及避坑建议撰写的原创攻略结合在一起。",
+    "editorialAboutLink": "关于本站与数据说明 →"
   },
   "dashboard": {
     "patchLive": "版本 {patch} 已上线",
@@ -1225,11 +1230,11 @@
     "s2Title": "服务内容",
     "s2Body": "wasfun.lol 提供海克斯大乱斗的信息型分析 — 强度排名、强化符文评分与决策顾问。我们可能随时新增、变更或移除功能。",
     "s3Title": "账号与会员",
-    "s3Body": "部分功能需使用 Google 登录并拥有有效会员资格。会员资格可通过邀请码、试用码或付费订阅取得。订阅由 Stripe 按月或按年计费，取消前会自动续订，可随时在“管理账单”取消，已付费期间结束前仍可使用。首次订阅可能含免费试用，若未在结束前取消，将于结束时收费。若有滥用或违反本条款之情形，我们可暂停或撤销权限。",
+    "s3Body": "部分功能需使用 Google 或电子邮件登录并拥有有效会员资格。会员资格可通过邀请码、试用码、预付兑换码，或通过 Paddle 或 Stripe 购买的付费订阅或通行证获得。连续订阅会在取消前自动续费，可随时在“管理账单”中取消，已付费周期结束前仍可正常使用。如存在滥用或违反本条款的行为，我们可暂停或撤销访问权限。",
     "s4Title": "使用规范",
     "s4Body": "请勿抓取、过度访问、逆向工程、转售或重新发布本服务或其数据，也不得使用自动化工具访问本服务，除非经我们明确允许。",
     "s5Title": "游戏数据与商标",
-    "s5Body": "《英雄联盟》相关内容归 Riot Games 所有。wasfun.lol 为独立的玩家项目，与 Riot Games 无任何隶属、认可或赞助关系。",
+    "s5Body": "《英雄联盟》相关内容归 Riot Games 所有。wasfun.lol 为独立的玩家项目，与 Riot Games 无任何隶属、认可或赞助关系。本站英雄、装备与强化符文参考数据及说明综合自 Riot Data Dragon、CommunityDragon 以及遵循 CC BY-SA 4.0 许可的 League of Legends Wiki 内容。",
     "s6Title": "免责声明",
     "s6Body": "排名与建议仅供参考，按\"现状\"提供，不保证其准确性、可用性或游戏内结果。",
     "s7Title": "责任限制",
@@ -1256,14 +1261,17 @@
     "dataBody_aramhex": "游戏资料来源为 AramHex 与 Riot 的 Data Dragon。发现错误？告诉我们，我们会修正。",
     "dataBody_wasfun": "游戏资料来源为 wasfun.lol 自家统计的对局与 Riot 的 Data Dragon。发现错误？告诉我们，我们会修正。",
     "formIntro": "联系我们最快的方式是反馈表单：",
-    "formLink": "帮助我们改进"
+    "formLink": "帮助我们改进",
+    "discordIntro": "希望直接交流？欢迎加入我们的",
+    "discordLink": "Discord 社区",
+    "relatedTitle": "政策与站点说明"
   },
   "privacy": {
     "title": "隐私与数据使用",
     "lastUpdated": "最后更新于 {date}",
     "intro": "本政策说明 wasfun.lol 收集哪些数据、原因，以及你拥有的选择。我们尽可能减少收集。",
     "s1Title": "我们收集的数据",
-    "s1Body": "若你登录，我们会存储你的账号电子邮件（通过 Google 登录）与你保存的决策记录。我们使用 Microsoft Clarity 了解访客如何使用本站，包括使用统计、热图与会话录制（输入的文字会被遮蔽）。Clarity 会设置 Cookie；在欧洲经济区、英国与瑞士，未经你同意不会设置。我们也使用 Google Analytics 统计访问次数，并了解哪些页面被阅读、被往下滚动到哪里、以及站内哪些链接被点击。Google Analytics 会设置 Cookie；在欧洲经济区、英国与瑞士，未经你同意不会设置，只会向 Google 发送不含 Cookie 的统计数据。",
+    "s1Body": "若你登录，我们会存储你的账号电子邮件（通过 Google 或电子邮件登录）与你保存的决策记录。我们使用 Microsoft Clarity 了解访客如何使用本站，包括使用统计、热图与会话录制（输入的文字会被遮蔽）。Clarity 会设置 Cookie；在欧洲经济区、英国与瑞士，未经你同意不会设置。我们也使用 Google Analytics 统计访问次数，并了解哪些页面被阅读、被往下滚动到哪里、以及站内哪些链接被点击。Google Analytics 会设置 Cookie；在欧洲经济区、英国与瑞士，未经你同意不会设置，只会向 Google 发送不含 Cookie 的统计数据。",
     "s2Title": "wasfun.app 对局分享",
     "s2Body": "使用我们的免费桌面悬浮窗 wasfun.app，必须同意对局分享。每局结束后，它会从英雄联盟客户端读取你自己最近的海克斯大乱斗对局，并以匿名安装密钥上传：一组打乱的对局代码、版本、对局时长与获胜队伍、对局所在的服务器（例如 TW2、NA1）、每位玩家的英雄、召唤师技能、强化符文、装备、击杀、死亡、助攻与伤害，以及悬浮窗在你屏幕上读到的强化符文卡片与每个画面出现时你的等级。它绝不发送任何人的 Riot ID、名称、账号 ID 或聊天内容，每天最多上传 1000 局。在海克斯大乱斗选人时，它也会读取你自己队伍玩家最近的海克斯大乱斗对局（不读对方队伍，也不读隐藏名称的玩家），在你的屏幕上显示他们的实力分与队内排名，并以同样的匿名形式上传这些对局（不含强化符文卡片）。托盘的“Show teammates' recent games”开关可以关闭。要停止分享，请卸载本程序。客户端空闲时，也会读取与你同局的玩家、以及这些对局里其他玩家在当前版本的对局，并以同样的匿名形式发送。如果你保存了自己某局的回放文件，它也会从回放读出每位玩家的三个数字：对队友的治疗量、对队友的护盾量，以及强化符文造成的伤害，只连同英雄与队伍发送，不发送回放里的其他任何数据。每次上传时，我们也会记下 Cloudflare 判断的连接所在国家、省／州、城市与大约位置（四舍五入到约 10 公里），不保存你的 IP 地址。",
     "s3Title": "广告",
@@ -1274,7 +1282,7 @@
     "s5Title": "数据保留",
     "s5Body": "原始收集器上传数据在 30 天后删除；仅长期保留去标识化的汇总数据。你可随时要求删除账号数据。",
     "s6Title": "数据共享对象",
-    "s6Body": "我们使用 Google（登录、广告与 Google Analytics 使用分析）、Microsoft（Clarity 使用分析）、Supabase（验证与存储）与 Stripe（付款，仅限订阅会员）作为服务供应商。卡片信息直接交由 Stripe，不会经过我们的服务器；我们仅存储 Stripe 客户与订阅编号及其状态。我们不会出售你的个人数据。我们也将 overlay 上传的匿名对局数据复制一份存放于 Google Cloud（BigQuery），并将数据库的加密备份存放于 Google Drive。",
+    "s6Body": "我们使用 Google（登录、广告与 Google Analytics 使用分析）、Microsoft（Clarity 使用分析）、Supabase（验证与存储）与 Paddle 或 Stripe（付款，仅限购买会员方案或通行证的用户）作为服务供应商。付款与卡片信息直接交由支付服务商处理，不会经过我们的服务器；我们仅存储客户、交易与订阅编号及其状态。我们不会出售你的个人数据。我们也将 overlay 上传的匿名对局数据复制一份存放于 Google Cloud（BigQuery），并将数据库的加密备份存放于 Google Drive。",
     "s7Title": "你的选择",
     "s7Body": "可在 Google 的同意消息（欧洲经济区、英国和瑞士）或 Google“我的广告中心”（myadcenter.google.com）中更改广告选择，或联系我们以访问或删除你的数据。",
     "s8Title": "联系方式",
@@ -1283,7 +1291,8 @@
     "s9Status": "感谢页会链接到这条反馈的专属页面，我们的回复会显示在那里。页面只显示我们的回复，不显示你写的内容，并在反馈 180 天后删除。",
     "s9Public": "如果你保留勾选“同时把我的反馈公开发布到 GitHub”，你写的文字，连同页面、语言、overlay 版本和版本号，也会作为公开 issue 发布在 GitHub，任何人都能看到。截图、浏览器名称和邮箱永远不会公开。",
     "s9Email": "如果你留下邮箱，我们只会用它通过邮件发送服务商给你发送这条反馈的回复，并在你提交反馈 90 天后删除。",
-    "s9Body": "当你通过「帮助我们改进」表单发送反馈（包括从 overlay 菜单打开），我们会保存你写的内容、截图、页面与语言、overlay 版本、网站当时的版本，以及你的浏览器名称，用来重现并修复问题。我们不保存你的 IP 地址，也不把反馈关联到任何账号。只有 wasfun.lol 团队能看到反馈；截图在 14 天后删除。"
+    "s9Body": "当你通过「帮助我们改进」表单发送反馈（包括从 overlay 菜单打开），我们会保存你写的内容、截图、页面与语言、overlay 版本、网站当时的版本，以及你的浏览器名称，用来重现并修复问题。我们不保存你的 IP 地址，也不把反馈关联到任何账号。只有 wasfun.lol 团队能看到反馈；截图在 14 天后删除。",
+    "s4ThirdParty": "你也可以访问 <aboutads>aboutads.info</aboutads> 停用部分第三方供应商用于个性化广告的 Cookie，并阅读 <partner>Google 如何使用来自使用我们服务的网站或应用的信息</partner> 了解更多内容。"
   },
   "members": {
     "eyebrow": "会员",
@@ -1370,7 +1379,14 @@
     "gearDisclosure": "部分为联盟推广链接：通过链接购买时，wasfun.lol 会获得少量佣金，你无需多付费用。作为 Amazon 联盟成员，wasfun.lol 会从符合条件的购买中获得收入。",
     "contactTitle": "联系我们",
     "contactBody": "有问题、发现数据错误，或想提供意见吗？欢迎联系我们。",
-    "contactLink": "前往联系页面"
+    "contactLink": "前往联系页面",
+    "editorialTitle": "原创攻略与机制分析",
+    "editorialBody": "除当前版本的实时榜单外，本站攻略栏目还系统梳理了海克斯大乱斗的回合机制、分职业符文选择思路、常见陷阱以及版本变动要点。",
+    "editorialGuidesLink": "阅读攻略栏目 →",
+    "editorialAugmentsLink": "浏览所有强化符文 →",
+    "editorialPatchNotesLink": "查看版本说明 →",
+    "fundingTitle": "本站如何维持免费开放",
+    "fundingBody": "核心百科页面、梯队榜单、文字攻略与版本追踪面向所有玩家免费开放。服务器与每日数据采集成本由合规页面的展示广告、可选会员及 VIP 方案以及读者自愿打赏共同支持。"
   },
   "auth": {
     "signIn": {
@@ -2334,5 +2350,13 @@
     "loading": "正在加载 Member 数据…",
     "failed": "Member 数据加载失败。",
     "none": "此页面暂无 Member 数据。"
+  },
+  "notFound": {
+    "title": "找不到此页面",
+    "body": "该页面不存在，或可能在海克斯大乱斗版本更新后已调整地址。",
+    "homeLink": "返回首页",
+    "guidesLink": "浏览攻略",
+    "championsLink": "所有英雄",
+    "augmentsLink": "所有强化符文"
   }
 }

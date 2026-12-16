@@ -4,12 +4,13 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FeedbackForm } from "@/components/feedback/FeedbackForm";
 import { feedbackEmailEnabled, feedbackEnabled, feedbackPublicEnabled } from "@/lib/feedback/store";
 import { communityLinks } from "@/lib/community/channels";
+import { NOINDEX } from "@/lib/seo/indexing";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "feedback" });
-  return pageMetadata({ locale, path: "/feedback", title: t("title"), description: t("lead") });
+  return { ...pageMetadata({ locale, path: "/feedback", title: t("title"), description: t("lead") }), robots: NOINDEX };
 }
 
 /**
