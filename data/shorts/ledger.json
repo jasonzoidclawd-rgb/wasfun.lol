@@ -4510,5 +4510,21 @@
     "source_ref": "LCU match detail of match TW2-471703785 (ARAM Mayhem, 26.24, read 2026-12-16 UTC): end-of-game stats and timeline; augment text from public/data/game-tooltips/zh-TW.json (Riot game data, 26.24); R name from public/data/abilities.json vi. Field: players[1].total_damage_taken (696242) + players[2].total_damage_taken (989009) = 1685251; total_heal: 349829 + 801052 = 1150881",
     "checked_at": "2026-12-17",
     "patch": "26.24"
+  },
+  {
+    "id": "vi-riot-en",
+    "text": "Stuck In Here With Me: After using your Ultimate, gain 50% damage reduction for 2 seconds, after which you Taunt enemies inside for 2 seconds. Gain 30 Ultimate Ability Haste. | Steadfaster Presence: Gain 20% Tenacity. Increase your bonus Armor and Magic Resist by 16%. Increased to 32% Armor, Magic Resist, and 40% Tenacity while below 40% maximum Health. | Typhoon: Your Attacks shoot a missile at an additional target, dealing 30% damage and applying On-Hit effects. | Siphon | R: Cease and Desist | items: Heartsteel, Blade of The Ruined King, Navori Flickerblade, The Collector, Experimental Hexplate, Lord Dominik's Regards",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot game data, patch 26.24: augment names data/internal/augment-base-catalog.json names.en; card text public/data/game-tooltips/en.json (ARAM_StuckInHereWithMe, SteadfastPresence, ARAM_Typhoon; ARAM_SustainingStrike fills an ability name at game time, so name only); R name public/data/abilities.json vi abilities[4]; item names public/data/items.json (name) for ids 3084, 3153, 6675, 6676, 3073, 3036.",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "vi-riot-ko",
+    "text": "도망갈 수 없어: 궁극기를 사용한 후 2초 동안 피해량 감소를 50% 획득합니다. 이후 안에 있는 적을 2초 동안 도발합니다. 궁극기 스킬 가속이 30 증가합니다. | 더욱 굳건한 태세: 20%의 강인함을 얻습니다. 추가 방어력 및 마법 저항력이 16% 증가합니다. 체력이 최대 체력의 40% 아래일 때 32%의 방어력 및 마법 저항력과 40%의 강인함으로 증가합니다. | 태풍: 기본 공격 시 추가 대상에게 투사체를 발사해 30%의 피해를 입히고 적중 시 효과를 적용합니다. | 흡수 | R: 정지 명령 | items: 강철심장, 몰락한 왕의 검, 나보리 명멸검, 징수의 총, 실험적 마공학판, 도미닉 경의 인사",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot game data, patch 26.24: augment names data/internal/augment-base-catalog.json names.ko; card text public/data/game-tooltips/ko.json (ARAM_StuckInHereWithMe, SteadfastPresence, ARAM_Typhoon; ARAM_SustainingStrike fills an ability name at game time, so name only); R name public/data/abilities.json vi abilities[4]; item names public/data/items.json (name_ko) for ids 3084, 3153, 6675, 6676, 3073, 3036.",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
   }
 ]
