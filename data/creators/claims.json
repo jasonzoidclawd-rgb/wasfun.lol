@@ -8489,5 +8489,308 @@
   ],
   "patch": "26.24",
   "checked_at": "2026-12-15"
+ },
+ {
+  "id": "erdeng-6b20e8fc-gangplank-no-archmage",
+  "creator": "erdeng-binggan",
+  "video_id": "6b20e8fc000000000901885d",
+  "url": "https://www.xiaohongshu.com/explore/6b20e8fc000000000901885d",
+  "patch": "26.24",
+  "checked_at": "2026-12-16",
+  "t": "0:09",
+  "claim": "剛普朗克的增幅池沒有大法師，所以他的「居家辦公」只能靠尤里卡、無限循環和純粹 - 法師湊冷卻。",
+  "champion": "gangplank",
+  "augment": "archmage",
+  "kind": "pool",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "aramkit",
+    "ref": "data/internal/champion-build-feed.json gangplank augments (26.24, data 2026-12-13: 1,961,818 champion games, 120 augment rows, no ARAM_Archmage; ARAM_Eureka 64,516, InfiniteRecursion 97,485, ARAM_Purist_Caster 129,747); stats-snapshots 26.23 (8,182,343 games) also no ARAM_Archmage",
+    "note": "第三方統計兩個版本都沒有剛普朗克拿大法師的紀錄，和影片一致；ARAMKit 計數不算驗證"
+   },
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/own-champion-augments.json gangplank (26.24 wasfun match store, 11,252 augment holdings, archmage 0)",
+    "note": "我們自己收集的對局也是 0 筆，同樣只是計數（未驗證）"
+   }
+  ]
+ },
+ {
+  "id": "erdeng-6b20e8fc-karthus-archmage",
+  "creator": "erdeng-binggan",
+  "video_id": "6b20e8fc000000000901885d",
+  "url": "https://www.xiaohongshu.com/explore/6b20e8fc000000000901885d",
+  "patch": "26.24",
+  "checked_at": "2026-12-16",
+  "t": "0:25",
+  "claim": "卡爾瑟斯的居家辦公組合是尤里卡 + 大法師（影片畫面標示這兩張）。",
+  "champion": "karthus",
+  "augment": "archmage",
+  "kind": "pool",
+  "status": "wrong",
+  "evidence": [
+   {
+    "source_kind": "aramkit",
+    "ref": "data/internal/champion-build-feed.json karthus augments (26.24, data 2026-12-13: 2,427,750 champion games, 109 rows, no ARAM_Archmage; ARAM_Eureka 396,465); stats-snapshots 26.23 (9,035,423 games) also no ARAM_Archmage",
+    "note": "第三方統計 26.23、26.24 都沒有卡爾瑟斯拿大法師的紀錄，影片的組合在現行版本拿不到；片段可能是舊版本錄的（影片沒標版本）。依據只是計數，未在遊戲內實測"
+   },
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/own-champion-augments.json karthus (26.24 wasfun match store, 14,084 augment holdings, archmage 0, eureka 570)",
+    "note": "我們自己收集的對局也是 0 筆。影片另說卡爾瑟斯大絕基礎冷卻長（abilities.json R 200/180/160 秒），10 秒一次要約 1,500 急速（160 × 100 ÷ (100 + h) = 10），影片沒給面板急速，算不出它那局的數字"
+   }
+  ]
+ },
+ {
+  "id": "erdeng-6b20e8fc-teemo-mushroom-no-stack",
+  "creator": "erdeng-binggan",
+  "video_id": "6b20e8fc000000000901885d",
+  "url": "https://www.xiaohongshu.com/explore/6b20e8fc000000000901885d",
+  "patch": "26.24",
+  "checked_at": "2026-12-16",
+  "t": "0:44",
+  "claim": "提摩的毒性陷阱傷害不會疊加：同一個敵人連踩兩顆蘑菇，持續傷害不會變兩倍。",
+  "champion": "teemo",
+  "kind": "mechanic",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json TeemoR (BaseDamage 75/200/325/450, APRatioPerTick 0.5, DebuffDuration 4, MaxTraps 25000); public/data/abilities.json teemo R description",
+    "note": "資料只有單顆蘑菇的傷害與 4 秒持續，沒寫第二顆是疊加還是刷新時間（缺口）。待驗 V131"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "不疊加，第二顆只刷新 4 秒（影片）",
+    "formula": "兩顆 2 秒內先後踩到的總傷害 ÷ 一顆的總傷害 = (2 + 4) ÷ 4",
+    "expected": 1.5
+   },
+   {
+    "hypothesis": "兩層各自計算",
+    "formula": "兩顆的總傷害 ÷ 一顆的總傷害 = 2",
+    "expected": 2
+   }
+  ],
+  "measure": "召喚峽谷練習工具：V131：提摩不出裝，同一個訓練假人先踩一顆蘑菇，2 秒後再踩第二顆，讀第二顆起跳到毒消失的總傷害 ÷ 只踩一顆的總傷害：1.5 = 只刷新時間、2 = 疊加"
+ },
+ {
+  "id": "erdeng-6b20e8fc-homeoffice-eureka-archmage",
+  "creator": "erdeng-binggan",
+  "video_id": "6b20e8fc000000000901885d",
+  "url": "https://www.xiaohongshu.com/explore/6b20e8fc000000000901885d",
+  "patch": "26.24",
+  "checked_at": "2026-12-16",
+  "t": "1:14",
+  "claim": "提摩、伊澤瑞爾、艾希的居家辦公都是拿尤里卡 + 大法師（伊澤瑞爾再加純粹 - 法師），靠冷卻刷大招。",
+  "augment": "eureka",
+  "kind": "build",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "aramkit",
+    "ref": "data/internal/champion-build-feed.json 26.24 (data 2026-12-13): teemo ARAM_Eureka 297,259 / ARAM_Archmage 315,366; ezreal 75,782 / 146,710 / ARAM_Purist_Caster 176,571; ashe 142,963 / 146,152",
+    "note": "三隻英雄的池子都有這些卡（第三方統計，未驗證）。「接近無冷卻」要看大法師退的是基礎還是急速後冷卻（V31）和純粹怎麼疊（V38），這裡不另算"
+   }
+  ]
+ },
+ {
+  "creator": "fytzjy",
+  "video_id": "XCLTU9ksOAQ",
+  "url": "https://www.youtube.com/watch?v=XCLTU9ksOAQ",
+  "patch": "26.24",
+  "checked_at": "2026-12-16",
+  "id": "fytzjy-XCLTU9ksOAQ-nasus-bonk",
+  "t": "0:02",
+  "claim": "納瑟斯拿當頭棒喝，Q 強化的那一下對目標多 30% 傷害，並對旁邊的敵人造成同一下 30% 的範圍傷害。",
+  "champion": "nasus",
+  "augment": "bonk",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json Bonk (DamageMultiplier 0.3, AoERange 300)",
+    "note": "卡面數字是 30%、範圍 300，和影片說法一致；只是我們的檔案這樣寫（未驗證）"
+   },
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json bonk wikiDescription",
+    "note": "wiki：強化普攻對目標 +30% 傷害、對附近敵人造成該傷害的 30%"
+   }
+  ]
+ },
+ {
+  "creator": "fytzjy",
+  "video_id": "XCLTU9ksOAQ",
+  "url": "https://www.youtube.com/watch?v=XCLTU9ksOAQ",
+  "patch": "26.24",
+  "checked_at": "2026-12-16",
+  "id": "fytzjy-XCLTU9ksOAQ-bonk-aoe-bug",
+  "t": "1:09",
+  "claim": "當頭棒喝有時會出錯：納瑟斯 Q 的額外傷害有打出來，但旁邊的敵人沒吃到範圍傷害（影片說原因不明）。",
+  "champion": "nasus",
+  "augment": "bonk",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json Bonk (AoERange 300)",
+    "note": "卡面沒有範圍傷害不觸發的條件，檔案看不出為什麼會漏（缺口）。待驗 V132"
+   }
+  ],
+  "not_formula": "範圍傷害有或沒有，數的是次數",
+  "measure": "實戰或回放觀測：V132：拿當頭棒喝的納瑟斯，Q 打中英雄且 300 碼內還有另一個敵方英雄的每一下，數旁邊那人有沒有跳傷害：每次都有 = 沒有 bug，有時沒有 = 記下那幾下的共同點（目標是否小兵、是否同時死亡）"
+ },
+ {
+  "creator": "fytzjy",
+  "video_id": "UT6hLHBptIQ",
+  "url": "https://www.youtube.com/watch?v=UT6hLHBptIQ",
+  "patch": "26.24",
+  "checked_at": "2026-12-16",
+  "id": "fytzjy-UT6hLHBptIQ-urgot-w-while-rocket",
+  "t": "0:53",
+  "claim": "厄加特先開 W 再騎大鬧一場的火箭，火箭還沒撞到人之前，W 範圍內的敵人也會一路被 W 掃射（連帶觸發腿的百分比傷害）。",
+  "champion": "urgot",
+  "augment": "get-jinxed",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json get-jinxed wikiDescription",
+    "note": "wiki 寫騎火箭期間「無法行動」，但沒寫已經開著的持續技能（厄加特 W，abilities.json 標為可再施放的持續技能）會不會繼續作用（缺口）。待驗 V133"
+   },
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/abilities.json urgot W Purge (range 490, recast) / passive Echoing Flames",
+    "note": "W 會觸發腿的火焰；腿的傷害公式我們的檔案沒有"
+   }
+  ],
+  "not_formula": "W 有或沒有在騎火箭時繼續打人",
+  "measure": "實戰或回放觀測：V133：拿大鬧一場的厄加特開著 W 起飛，飛行中 490 碼內有敵方英雄時，看那人頭上有沒有持續跳 W 的物理傷害：有 = 騎乘不中斷 W、沒有 = 中斷"
+ },
+ {
+  "creator": "fytzjy",
+  "video_id": "UT6hLHBptIQ",
+  "url": "https://www.youtube.com/watch?v=UT6hLHBptIQ",
+  "patch": "26.24",
+  "checked_at": "2026-12-16",
+  "id": "fytzjy-UT6hLHBptIQ-urgot-legs-back-to-basics",
+  "t": "0:29",
+  "claim": "厄加特被動（腿的最大生命物理傷害）也吃回歸基本功的技能傷害 +35%，所以這套是質變。",
+  "champion": "urgot",
+  "augment": "back-to-basics",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json back-to-basics wikiDescription（技能傷害 +35%）; public/data/abilities.json urgot passive Echoing Flames",
+    "note": "卡面只寫「技能」傷害，被動腿擊算不算檔案沒寫，和 V94（回歸基本功放大哪些傷害）同一類；腿傷公式我們的檔案也沒有（缺口）"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "腿的傷害吃 +35%（影片）",
+    "formula": "同一目標、同等級同裝備下，有基本功的腿傷 ÷ 沒基本功的腿傷 = 1.35",
+    "expected": 1.35
+   },
+   {
+    "hypothesis": "被動不算技能傷害",
+    "formula": "有基本功的腿傷 ÷ 沒基本功的腿傷 = 1",
+    "expected": 1
+   }
+  ],
+  "measure": "實戰或回放觀測：V94 同類：拿回歸基本功的厄加特，回放讀一次腿擊中英雄的物理傷害 D、目標最大生命與護甲；和沒拿基本功的厄加特同等級、同額外物攻打同類目標的腿傷相比：1.35 = 吃、1 = 不吃"
+ },
+ {
+  "creator": "xianyanbao",
+  "video_id": "8PdNULcggos",
+  "url": "https://www.youtube.com/watch?v=8PdNULcggos",
+  "patch": "26.24",
+  "checked_at": "2026-12-16",
+  "id": "xianyanbao-8PdNULcggos-riven-bees-pickrate",
+  "t": "0:09",
+  "claim": "銳兒拿彈跳蜜蜂的選取率只有 4.2%。",
+  "champion": "riven",
+  "augment": "bouncing-bees",
+  "kind": "winrate",
+  "status": "dropped",
+  "evidence": []
+ },
+ {
+  "creator": "xianyanbao",
+  "video_id": "8PdNULcggos",
+  "url": "https://www.youtube.com/watch?v=8PdNULcggos",
+  "patch": "26.24",
+  "checked_at": "2026-12-16",
+  "id": "xianyanbao-8PdNULcggos-riven-q-bees",
+  "t": "0:20",
+  "claim": "銳兒 Q 每一段都算放了一次技能，所以三段 Q 每段後的普攻都會彈蜜蜂，幾乎可以一直觸發彈跳蜜蜂。",
+  "champion": "riven",
+  "augment": "bouncing-bees",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json bouncing-bees wikiDescription（放技能後下一次普攻強化）; public/data/abilities.json riven Q Broken Wings (recast)",
+    "note": "卡面只寫「放技能後」，銳兒 Q 的第二、三段算不算再放一次技能檔案沒寫（缺口）。待驗 V134。另外 data/internal/cdragon-augment-latest.json 26.24 沒有 BouncingBees 這一筆，卡面數值無法從我們的 CDragon 檔案對"
+   },
+   {
+    "source_kind": "aramkit",
+    "ref": "data/internal/champion-build-feed.json riven BouncingBees (26.24, data 2026-12-13: 6,951 筆, appearance 1.37%)",
+    "note": "銳兒池子有這張（第三方統計，未驗證）"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "每段 Q 都算一次施放（影片）",
+    "formula": "一輪三段 Q、每段後接一下普攻，彈出的蜜蜂次數 = 3",
+    "expected": 3
+   },
+   {
+    "hypothesis": "只有第一段算施放",
+    "formula": "同一輪彈出的蜜蜂次數 = 1",
+    "expected": 1
+   }
+  ],
+  "measure": "實戰或回放觀測：V134：拿彈跳蜜蜂的銳兒，一輪三段 Q 中間各接一下普攻打英雄（旁邊 700 碼內還有敵方英雄），數彈出的蜜蜂：3 = 每段都算、1 = 只有第一段算"
+ },
+ {
+  "creator": "xianyanbao",
+  "video_id": "8PdNULcggos",
+  "url": "https://www.youtube.com/watch?v=8PdNULcggos",
+  "patch": "26.24",
+  "checked_at": "2026-12-16",
+  "id": "xianyanbao-8PdNULcggos-bees-quest-30ad",
+  "t": "0:38",
+  "claim": "彈跳蜜蜂每完成一階任務給 30 物攻，並讓強化普攻多彈一次。",
+  "augment": "bouncing-bees",
+  "kind": "number",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json bouncing-bees wikiDescription",
+    "note": "wiki 只寫每階給「額外物攻」和多一次彈跳，沒寫物攻數字；data/internal/cdragon-augment-latest.json 26.24 沒有 BouncingBees，數字查不到（缺口）。多彈一次的部分和 erdeng-6af41f51-bouncing-bees-quest 同。待驗 V135"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "每階 +30 物攻（影片）",
+    "formula": "完成一階瞬間面板物攻的跳幅 = 30",
+    "expected": 30
+   },
+   {
+    "hypothesis": "三階合計 +30（每階 +10）",
+    "formula": "完成一階瞬間面板物攻的跳幅 = 10",
+    "expected": 10
+   }
+  ],
+  "measure": "實戰或回放觀測：V135：拿彈跳蜜蜂的玩家，任務進度剛跳階（10 / 30 次彈跳）的前後各讀一次屬性面板物攻，差值：30 = 每階 30、10 = 合計 30"
  }
 ]
