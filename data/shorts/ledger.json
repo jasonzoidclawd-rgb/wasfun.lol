@@ -4390,5 +4390,125 @@
     "source_ref": "LCU match detail and timeline of TW2-471430156 (game version 16.24, ARAM Mayhem), read 2026-12-16; ranks compared over all ten participant rows. The footage in the short is recorded from the same replay.",
     "checked_at": "2026-12-16",
     "patch": "26.24"
+  },
+  {
+    "id": "vi-dmg-total",
+    "text": "菲艾全場對英雄總傷害 821,467，為全場十名英雄最高（821,467 > 384,824 > 252,736 > 219,040 > 193,576 > 187,881 > 187,809 > 128,705 > 126,323 > 37,382）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail of match TW2-471703785 (ARAM Mayhem, 26.24, read 2026-12-16 UTC): end-of-game stats and timeline; augment text from public/data/game-tooltips/zh-TW.json (Riot game data, 26.24); R name from public/data/abilities.json vi. Field: players[*].total_damage_dealt_to_champions (participant 7 = 821467, max of all 10)",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "vi-dmg-vs-2nd",
+    "text": "菲艾對英雄總傷害 821,467 為全場第二名（384,824）的 2.1347 倍（超過兩倍），領先 436,643。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail of match TW2-471703785 (ARAM Mayhem, 26.24, read 2026-12-16 UTC): end-of-game stats and timeline; augment text from public/data/game-tooltips/zh-TW.json (Riot game data, 26.24); R name from public/data/abilities.json vi. Field: players[6].total_damage_dealt_to_champions (821467) / players[5].total_damage_dealt_to_champions (384824) = 2.1347; diff = 436643",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "vi-phys-share",
+    "text": "菲艾物理傷害 812,923 佔對英雄總傷害 821,467 的 98.96%。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail of match TW2-471703785 (ARAM Mayhem, 26.24, read 2026-12-16 UTC): end-of-game stats and timeline; augment text from public/data/game-tooltips/zh-TW.json (Riot game data, 26.24); R name from public/data/abilities.json vi. Field: players[6].physical_damage_dealt_to_champions (812923) / players[6].total_damage_dealt_to_champions (821467) = 0.9896 (98.96%)",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "vi-kda",
+    "text": "菲艾結算戰績為 21 擊殺、17 死亡、35 助攻。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail of match TW2-471703785 (ARAM Mayhem, 26.24, read 2026-12-16 UTC): end-of-game stats and timeline; augment text from public/data/game-tooltips/zh-TW.json (Riot game data, 26.24); R name from public/data/abilities.json vi. Field: players[6].kills (21), deaths (17), assists (35)",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "vi-win",
+    "text": "菲艾所屬隊伍（Team 200）獲勝。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail of match TW2-471703785 (ARAM Mayhem, 26.24, read 2026-12-16 UTC): end-of-game stats and timeline; augment text from public/data/game-tooltips/zh-TW.json (Riot game data, 26.24); R name from public/data/abilities.json vi. Field: players[6].win (\"Win\"), team (\"200\")",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "vi-heal",
+    "text": "菲艾結算總治癒量為 115,284（承受傷害 194,888）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail of match TW2-471703785 (ARAM Mayhem, 26.24, read 2026-12-16 UTC): end-of-game stats and timeline; augment text from public/data/game-tooltips/zh-TW.json (Riot game data, 26.24); R name from public/data/abilities.json vi. Field: players[6].total_heal (115284), total_damage_taken (194888)",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "vi-largest-multi",
+    "text": "菲艾單場最高連殺（largest_multi_kill）為 2（雙殺）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail of match TW2-471703785 (ARAM Mayhem, 26.24, read 2026-12-16 UTC): end-of-game stats and timeline; augment text from public/data/game-tooltips/zh-TW.json (Riot game data, 26.24); R name from public/data/abilities.json vi. Field: players[6].largest_multi_kill (2)",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "vi-kills-all",
+    "text": "菲艾全場 21 次擊殺時間點（秒）：128.98, 143.13, 185.84, 375.11, 590.71, 658.52, 693.2, 952.0, 974.07, 1181.18, 1214.53, 1272.68, 1341.55, 1357.39, 1537.13, 1556.72, 1609.18, 1748.98, 1760.55, 1769.39, 1799.08（本片出現其中 11 殺：128.98, 590.71, 952.0, 974.07, 1272.68, 1537.13, 1609.18, 1748.98, 1760.55, 1769.39, 1799.08）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail of match TW2-471703785 (ARAM Mayhem, 26.24, read 2026-12-16 UTC): end-of-game stats and timeline; augment text from public/data/game-tooltips/zh-TW.json (Riot game data, 26.24); R name from public/data/abilities.json vi. Field: featured.kill_seconds",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "vi-r-name",
+    "text": "菲艾的大絕（R）名稱為「火瀑連擊」。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail of match TW2-471703785 (ARAM Mayhem, 26.24, read 2026-12-16 UTC): end-of-game stats and timeline; augment text from public/data/game-tooltips/zh-TW.json (Riot game data, 26.24); R name from public/data/abilities.json vi. Field: note (Her R is 「火瀑連擊」)",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "vi-aug-steadfast",
+    "text": "增幅「亦加堅定」（gold）：獲得 20%韌性。額外物防與魔防增加16%。 生命低於40%最大生命時，加成提升為32%物防、魔防和 40%韌性。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail of match TW2-471703785 (ARAM Mayhem, 26.24, read 2026-12-16 UTC): end-of-game stats and timeline; augment text from public/data/game-tooltips/zh-TW.json (Riot game data, 26.24); R name from public/data/abilities.json vi. Field: players[6].augments[0] (zh_TW, rarity, riot_text_zh_TW)",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "vi-aug-typhoon",
+    "text": "增幅「颱風」（silver）：普攻會朝額外一名目標射出飛彈，造成30%傷害，並附加命中效果。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail of match TW2-471703785 (ARAM Mayhem, 26.24, read 2026-12-16 UTC): end-of-game stats and timeline; augment text from public/data/game-tooltips/zh-TW.json (Riot game data, 26.24); R name from public/data/abilities.json vi. Field: players[6].augments[1] (zh_TW, rarity, riot_text_zh_TW)",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "vi-aug-stuck",
+    "text": "增幅「隨我同困」（prismatic）：施放大絕後，獲得持續2秒的50%傷害減免，隨後嘲諷光環內的敵軍，持續2秒。 獲得30大絕技能加速。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail of match TW2-471703785 (ARAM Mayhem, 26.24, read 2026-12-16 UTC): end-of-game stats and timeline; augment text from public/data/game-tooltips/zh-TW.json (Riot game data, 26.24); R name from public/data/abilities.json vi. Field: players[6].augments[2] (zh_TW, rarity, riot_text_zh_TW)",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "vi-aug-siphon",
+    "text": "增幅「虹吸」（silver）：Riot 說明文字在遊戲中填入技能名，我們沒有這個值，所以只顯示名稱。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail of match TW2-471703785 (ARAM Mayhem, 26.24, read 2026-12-16 UTC): end-of-game stats and timeline; augment text from public/data/game-tooltips/zh-TW.json (Riot game data, 26.24); R name from public/data/abilities.json vi. Field: players[6].augments[3] (zh_TW, rarity, riot_text_zh_TW=null)",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "vi-items",
+    "text": "菲艾結算六件裝備：雄心之鋼、蒐集者、殞落王者之劍、那歐閃刃、實驗型海克斯板甲、多明尼克的問候。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail of match TW2-471703785 (ARAM Mayhem, 26.24, read 2026-12-16 UTC): end-of-game stats and timeline; augment text from public/data/game-tooltips/zh-TW.json (Riot game data, 26.24); R name from public/data/abilities.json vi. Field: players[6].items[*].zh_TW",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "vi-enemy-front",
+    "text": "敵方兩名前排（努努和威朗普、斯溫）合計承受 1,685,251 傷害（696,242 + 989,009），合計治癒 1,150,881（349,829 + 801,052）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail of match TW2-471703785 (ARAM Mayhem, 26.24, read 2026-12-16 UTC): end-of-game stats and timeline; augment text from public/data/game-tooltips/zh-TW.json (Riot game data, 26.24); R name from public/data/abilities.json vi. Field: players[1].total_damage_taken (696242) + players[2].total_damage_taken (989009) = 1685251; total_heal: 349829 + 801052 = 1150881",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
   }
 ]
