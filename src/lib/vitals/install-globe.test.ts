@@ -49,6 +49,32 @@ describe("aggregateGlobe (the globe artifact's live.sql, computed from rows)", (
   });
 });
 
+describe("aggregateGlobe: one place per city", () => {
+  it("merges a city whose installs got different 0.1-degree points, at their mean point (Dec 16: Seoul 3 + Seoul 2 + Seoul 1)", () => {
+    const seoul = (id: string, lat: number, lon: number) => device(id, { country: "KR", region_code: "KR-11", city: "Seoul", lat, lon });
+    const last = new Map([["s1", NOW - 10 * MIN]]);
+    const { c } = aggregateGlobe([
+      seoul("s1", 37.5, 126.9), seoul("s2", 37.5, 127.0), seoul("s3", 37.5, 127.0),
+      seoul("s4", 37.6, 127.0), seoul("s5", 37.6, 127.0), seoul("s6", 37.6, 127.0),
+      device("w1", { country: "US", region_code: "US-WA", city: "Seattle", lat: 47.5, lon: -122.3 }),
+      device("w2", { country: "US", region_code: "US-WA", city: "Seattle", lat: "47.6", lon: "-122.3" }),
+      device("x", { country: "KR", region_code: "KR-11", city: "Seoul", lat: null, lon: null }),
+    ], last, NOW);
+    expect(c).toEqual([
+      ["KR", "KR-11", "Seoul", 37.6, 127, 7, 1, 0, 1, 0],
+      ["US", "US-WA", "Seattle", 47.6, -122.3, 2, 0, 0, 0, 0],
+    ]);
+  });
+
+  it("keeps the same city name in different regions or countries apart", () => {
+    const { c } = aggregateGlobe([
+      device("a", { country: "US", region_code: "US-OR", city: "Portland", lat: 45.5, lon: -122.7 }),
+      device("b", { country: "US", region_code: "US-ME", city: "Portland", lat: 43.7, lon: -70.3 }),
+    ], new Map(), NOW);
+    expect(c.map((p) => p[1])).toEqual(["US-ME", "US-OR"]);
+  });
+});
+
 describe("readSiteRow", () => {
   it("reads the site_live row and leaves unanswered parts null", () => {
     expect(readSiteRow({ updated_at: "2026-12-08T11:47:42.75+00:00", active_30m: 5, active_5m: null, countries: [["CN", 2], ["xx", 1], ["KR", -1]], unlocated: 0 }))

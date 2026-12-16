@@ -2375,6 +2375,7 @@ function carbonEarth(container, earthData, opts) {
 
   // Clean teardown method
   const prevSite = !!opts.siteSeen;
+  const siteOnGlobe = !!opts.siteOnGlobe;
   // ---- website visitors online: Google Analytics realtime, copied into Supabase by the site server once a minute ----
   // Counts per country only. A country is drawn at its centre; one without a centre in our table is counted in the header, never placed.
   const SITE_STALE_MS = 5 * 60000;
@@ -2475,7 +2476,9 @@ function carbonEarth(container, earthData, opts) {
     siteMarks.delete(mark.cc);
   }
   function applySite(quiet) {
-    const ok = siteState() === "ok" && Array.isArray(site.c);
+    // Website visitors stay off the globe unless opts.siteOnGlobe (Jason, Dec 16): a pink "美國 1" beside eight US install cities
+    // read as the US total, and "中國 1" sat alone in empty land. The 網站 card lists them by country instead.
+    const ok = siteOnGlobe && siteState() === "ok" && Array.isArray(site.c);
     const want = new Map(ok ? site.c.filter((row) => row[1] > 0 && CENTROIDS[row[0]]) : []);
     for (const mark of Array.from(siteMarks.values())) if (!want.has(mark.cc)) dropSiteMark(mark);
     const elapsedNow = (performance.now() - mountClock) * 0.001;
@@ -2510,10 +2513,10 @@ function carbonEarth(container, earthData, opts) {
       const parts = [];
       if (site.a5 !== null) parts.push(`近 5 分鐘 ${site.a5}`);
       if (Array.isArray(site.c)) {
-        const drawn = site.c.filter((row) => row[1] > 0 && CENTROIDS[row[0]]);
-        const lost = site.c.filter((row) => row[1] > 0 && !CENTROIDS[row[0]]).reduce((acc, row) => acc + row[1], 0) + (site.un || 0);
-        if (drawn.length) parts.push(drawn.slice(0, 3).map((row) => `${regionZh(row[0])} ${row[1]}`).join("、") + (drawn.length > 3 ? ` 等 ${drawn.length} 國` : ""));
-        if (lost > 0) parts.push(`${lost} 人沒有國家位置`);
+        // Every country is listed here (most first, up to 8) because the globe no longer draws them.
+        const rows = site.c.filter((row) => row[1] > 0).sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
+        if (rows.length) parts.push("訪客來自 " + rows.slice(0, 8).map((row) => `${regionZh(row[0])} ${row[1]}`).join("、") + (rows.length > 8 ? ` 等 ${rows.length} 國` : ""));
+        if (site.un > 0) parts.push(`${site.un} 人沒有國家位置`);
       } else if (site.a30 > 0) {
         parts.push("國家分布沒拿到");
       }

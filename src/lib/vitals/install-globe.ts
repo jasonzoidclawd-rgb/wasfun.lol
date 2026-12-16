@@ -1,7 +1,7 @@
 /**
  * /admin/vitals #live: the installs globe's numbers (owner request 2026-12-08). Only aggregates
- * leave this module: places (country, Cloudflare region and city, lat/lon rounded to 0.1° by the
- * upload route) with install counts, never a device id, token or batch.
+ * leave this module: places (country, Cloudflare region and city at its installs' mean point on the
+ * 0.1° grid the upload route rounds to) with install counts, never a device id, token or batch.
  *
  * Same definitions as the globe artifact's live query (project files
  * overlay-installs-3d-2026-12-07/carbon/live.sql), computed here from rows because PostgREST
@@ -51,6 +51,7 @@ const coordinate = (value: number | string | null, limit: number) => {
 export function aggregateGlobe(devices: GlobeDevice[], lastUpload: ReadonlyMap<string, number>, now: number): Omit<GlobeData, "site"> {
   const unk: GlobeUnlocated = { n: 0, never: 0, d1: 0, wk: 0, on: 0, on5: 0 };
   const places = new Map<string, GlobePlace>();
+  const points = new Map<string, { lat: number; lon: number; n: number }>();
   for (const device of devices) {
     const last = lastUpload.get(device.id);
     const age = last === undefined ? Infinity : now - last;
@@ -66,8 +67,19 @@ export function aggregateGlobe(devices: GlobeDevice[], lastUpload: ReadonlyMap<s
       continue;
     }
     const lat = coordinate(device.lat, 90), lon = coordinate(device.lon, 180);
-    const key = JSON.stringify([country, device.region_code, device.city, lat, lon]);
-    const place = places.get(key) ?? [country, device.region_code, device.city, lat, lon, 0, 0, 0, 0, 0];
+    // One place per named city: Cloudflare gives installs in one city points up to ~0.1 degree apart
+    // (Dec 16: Seoul came out as three places, 3 + 2 + 1). The city sits at its installs' mean point,
+    // still on the 0.1-degree grid. A row without a city stays keyed by its own point.
+    const city = device.city?.trim() || null;
+    const key = JSON.stringify(city ? [country, device.region_code, city] : [country, device.region_code, null, lat, lon]);
+    const place = places.get(key) ?? [country, device.region_code, city, lat, lon, 0, 0, 0, 0, 0];
+    if (city && lat !== null && lon !== null) {
+      const sum = points.get(key) ?? { lat: 0, lon: 0, n: 0 };
+      sum.lat += Math.round(lat * 10); sum.lon += Math.round(lon * 10); sum.n++;
+      points.set(key, sum);
+      place[3] = Math.round(sum.lat / sum.n) / 10;
+      place[4] = Math.round(sum.lon / sum.n) / 10;
+    }
     place[5]++;
     if (d1) place[6]++;
     if (wk) place[7]++;
