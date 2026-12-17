@@ -1,3 +1,4 @@
+import { supabaseServiceHeaders } from "@/lib/supabase/service-auth";
 import { readPatchClocks } from "../data/clocks";
 import type { FeedbackDeps, FeedbackImage } from "./report";
 
@@ -91,7 +92,7 @@ async function supabase(path: string, init: RequestInit & { headers?: Record<str
   const response = await fetch(`${settings.base}${path}`, {
     ...init,
     cache: "no-store",
-    headers: { apikey: settings.key, Authorization: `Bearer ${settings.key}`, ...init.headers },
+    headers: { ...supabaseServiceHeaders(settings.key), ...init.headers },
     signal: AbortSignal.timeout(10_000),
   });
   if (!response.ok) throw new Error(`feedback store ${path.split("?")[0]}: Supabase answered ${response.status}`);

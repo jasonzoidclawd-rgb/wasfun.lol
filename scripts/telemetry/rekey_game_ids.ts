@@ -9,6 +9,7 @@
  * TELEMETRY_GAME_ID_KEY from the environment (on the Mini: /etc/wasfun/web.env);
  * the key travels as an RPC parameter, never as SQL text. Safe to run again.
  */
+import { supabaseServiceFetch } from "../../src/lib/supabase/service-auth";
 import { createClient } from "@supabase/supabase-js";
 import { gameIdKey } from "../../src/lib/telemetry/game-id";
 
@@ -23,7 +24,7 @@ async function main() {
   const service = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !service) throw new Error("missing Supabase URL or service role key");
 
-  const client = createClient(url, service, { auth: { persistSession: false } });
+  const client = createClient(url, service, { auth: { persistSession: false }, global: { fetch: supabaseServiceFetch(service) } });
   const { data, error } = await client.rpc("rekey_telemetry_game_hashes", {
     p_key: key,
     p_cutoff: new Date(cutoff).toISOString(),

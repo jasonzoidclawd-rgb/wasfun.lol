@@ -59,7 +59,7 @@ PLACEHOLDER='^[A-Za-z0-9_]+=("\[SENSITIVE\]"|\[SENSITIVE\]|"")?$'
 
 # KEY|where to find it
 NEEDED=(
-  "SUPABASE_SERVICE_ROLE_KEY|Supabase -> project krmyzbcoifdpgrszcfun -> Project Settings -> API Keys -> service_role (Reveal)"
+  "SUPABASE_SERVICE_ROLE_KEY|Supabase -> project krmyzbcoifdpgrszcfun -> Project Settings -> API Keys -> server-only secret key (or legacy service_role)"
   "NEXT_PUBLIC_GOOGLE_CLIENT_ID|Google Cloud Console -> APIs & Services -> Credentials -> OAuth 2.0 Client IDs (ends in .apps.googleusercontent.com); also in Supabase -> Authentication -> Providers -> Google"
   "R2_ACCOUNT_ID|Cloudflare -> R2 -> Overview, right side: Account ID"
   "R2_BUCKET|Cloudflare -> R2 -> the bucket's name"

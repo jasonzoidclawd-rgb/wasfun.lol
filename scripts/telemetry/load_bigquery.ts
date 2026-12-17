@@ -12,6 +12,7 @@
  * CURRENT_PATCH is an optional override; otherwise public/data/meta.json is
  * the source of truth.
  */
+import { supabaseServiceFetch } from "../../src/lib/supabase/service-auth";
 import { readFile } from "fs/promises";
 import path from "path";
 import { createClient } from "@supabase/supabase-js";
@@ -90,7 +91,9 @@ async function insertRows(
 }
 
 async function main(): Promise<void> {
-  const supabase = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), {
+  const serviceKey = env("SUPABASE_SERVICE_ROLE_KEY");
+  const supabase = createClient(env("SUPABASE_URL"), serviceKey, {
+    global: { fetch: supabaseServiceFetch(serviceKey) },
     auth: { persistSession: false },
   });
   const auth = new GoogleAuth({ scopes: ["https://www.googleapis.com/auth/bigquery.insertdata"] });

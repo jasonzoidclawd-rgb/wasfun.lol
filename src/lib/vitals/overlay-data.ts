@@ -1,3 +1,4 @@
+import { supabaseServiceHeaders } from "@/lib/supabase/service-auth";
 /**
  * /admin/vitals #overlay-data: what the overlay has collected into the match store
  * (telemetry_matches / telemetry_participants / telemetry_round_choices, filled from
@@ -126,7 +127,7 @@ export async function readOverlayData(now = new Date(), request?: Request): Prom
     url.search = params.toString();
     const response = await fetch(url, {
       method, signal: AbortSignal.timeout(20_000), cache: "no-store",
-      headers: { apikey: key!, Authorization: `Bearer ${key}`, ...(method === "HEAD" ? { Prefer: "count=exact" } : {}) },
+      headers: { ...supabaseServiceHeaders(key!), ...(method === "HEAD" ? { Prefer: "count=exact" } : {}) },
     });
     if (!response.ok) throw new Error("Overlay data source unavailable");
     return response;

@@ -1,3 +1,4 @@
+import { supabaseServiceHeaders } from "@/lib/supabase/service-auth";
 import { analyticsConfigured, analyticsRequester, type AnalyticsRequest } from "./google-analytics";
 
 /**
@@ -98,8 +99,7 @@ export async function writeSiteLive(row: SiteLive, now = new Date()) {
     cache: "no-store",
     signal: AbortSignal.timeout(8_000),
     headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
+      ...supabaseServiceHeaders(key),
       "Content-Type": "application/json",
       Prefer: "resolution=merge-duplicates,return=minimal",
     },

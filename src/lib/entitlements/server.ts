@@ -1,3 +1,4 @@
+import { supabaseServiceFetch } from "../supabase/service-auth";
 import { createClient as createSupabaseJsClient, isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { createClient } from "../supabase/server";
 import {
@@ -103,6 +104,7 @@ export function createServiceClient() {
     throw new Error("Service client requires NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY");
   }
   return createSupabaseJsClient(url, serviceKey, {
+    global: { fetch: supabaseServiceFetch(serviceKey) },
     auth: { persistSession: false, autoRefreshToken: false },
   });
 }
