@@ -382,9 +382,21 @@ def checked_label(patch: str) -> str:
     return patch
 
 
-def rounds_sql(patches: list[str]) -> str:
-    """Read-only query: every overlay round row of these patches as one JSON array (module docstring's columns)."""
+def rounds_sql(patches: list[str], project: str | None = None) -> str:
+    """Read-only query: every overlay round row of these patches as one JSON array (module docstring's columns).
+    `project`: the BigQuery copy's project (match_store.py), else Postgres; both answer the same JSON."""
     labels = ",".join(f"'{checked_label(p)}'" for p in patches)
+    if project is not None:
+        from match_store import table
+        return (
+            "SELECT TO_JSON_STRING(ARRAY(SELECT JSON_OBJECT('g', LEFT(r.game_hash, 12), 'k', r.round, "
+            "'c', r.ocr_confidence, 'f', r.offered_augment_slugs, 'rf', r.rerolled_from, "
+            "'s', r.selected_augment_slug, 'ch', p.champion_slug, 't', r.offset_seconds) "
+            f"FROM {table(project, 'telemetry_round_choices')} r JOIN {table(project, 'telemetry_matches')} m "
+            f"USING (game_hash) LEFT JOIN {table(project, 'telemetry_participants')} p "
+            f"ON p.game_hash = m.game_hash AND p.slot = m.contributor_slot WHERE m.patch IN ({labels}) "
+            "ORDER BY LEFT(r.game_hash, 12), r.round))"
+        )
     return (
         "select coalesce(json_agg(rr order by g, k), '[]'::json)::text from (select left(r.game_hash,12) g, r.round k, "
         "r.ocr_confidence c, r.offered_augment_slugs f, r.rerolled_from rf, r.selected_augment_slug s, "
@@ -394,15 +406,43 @@ def rounds_sql(patches: list[str]) -> str:
     )
 
 
-def picks_json_sql(patch: str) -> str:
+def picks_json_sql(patch: str, project: str | None = None) -> str:
     """picks_sql folded into one JSON object {"gsps": n, ...}."""
+    if project is not None:
+        from match_store import table
+        rarity = load_catalog()[0]
+        values = ", ".join(f"STRUCT('{slug}' AS slug, '{RARITY_LETTER[r]}' AS rar)"
+                           for slug, r in sorted(rarity.items()) if r in RARITY_LETTER)
+        return (
+            f"WITH r AS (SELECT * FROM UNNEST([{values}])), p AS (SELECT tp.augment_slugs a "
+            f"FROM {table(project, 'telemetry_participants')} tp JOIN {table(project, 'telemetry_matches')} m "
+            f"ON m.game_hash = tp.game_hash WHERE m.patch = '{checked_label(patch)}' AND ARRAY_LENGTH(tp.augment_slugs) = 4), "
+            "s AS (SELECT CONCAT(r1.rar, r2.rar, r3.rar, r4.rar) seq, COUNT(*) n FROM p "
+            "JOIN r r1 ON r1.slug = p.a[OFFSET(0)] JOIN r r2 ON r2.slug = p.a[OFFSET(1)] "
+            "JOIN r r3 ON r3.slug = p.a[OFFSET(2)] JOIN r r4 ON r4.slug = p.a[OFFSET(3)] GROUP BY 1) "
+            "SELECT TO_JSON_STRING(JSON_OBJECT(IFNULL(ARRAY_AGG(seq ORDER BY seq), ARRAY<STRING>[]), "
+            "IFNULL(ARRAY_AGG(n ORDER BY seq), ARRAY<INT64>[]))) FROM s"
+        )
     inner = picks_sql(checked_label(patch)).rstrip().rstrip(";")
     return f"select coalesce(json_object_agg(seq, n), '{{}}'::json)::text from ({inner}) s;"
 
 
-def augment_counts_sql(patches: list[str]) -> str:
+def augment_counts_sql(patches: list[str], project: str | None = None) -> str:
     """End-of-game picks per augment per patch: {"26.24": {"slug": n}}."""
     labels = ",".join(f"'{checked_label(p)}'" for p in patches)
+    if project is not None:
+        from match_store import table
+        return (
+            "WITH c AS (SELECT m.patch, slug, COUNT(*) n "
+            f"FROM {table(project, 'telemetry_participants')} tp "
+            f"JOIN {table(project, 'telemetry_matches')} m ON m.game_hash = tp.game_hash "
+            "CROSS JOIN UNNEST(tp.augment_slugs) slug "
+            f"WHERE m.patch IN ({labels}) GROUP BY 1, 2), "
+            "x AS (SELECT patch, JSON_OBJECT(ARRAY_AGG(slug ORDER BY slug), ARRAY_AGG(n ORDER BY slug)) slugs "
+            "FROM c GROUP BY patch) "
+            "SELECT TO_JSON_STRING(JSON_OBJECT(IFNULL(ARRAY_AGG(patch ORDER BY patch), ARRAY<STRING>[]), "
+            "IFNULL(ARRAY_AGG(slugs ORDER BY patch), ARRAY<JSON>[]))) FROM x"
+        )
     return (
         "select coalesce(json_object_agg(patch, slugs), '{}'::json)::text from (select patch, json_object_agg(slug, n) "
         "slugs from (select m.patch, unnest(tp.augment_slugs) slug, count(*) n from public.telemetry_participants tp "
@@ -415,31 +455,32 @@ class ModelGap(Exception):
     """The new patch's model cannot be built yet; the reason is printed and the old model is kept."""
 
 
-def rebuild_from_store(patch: str, previous: str | None, run) -> dict:
-    """The new patch's model straight from the match store; `run` executes one read-only statement."""
+def rebuild_from_store(patch: str, previous: str | None, run, project: str | None = None) -> dict:
+    """The new patch's model straight from the match store; `run` executes one read-only statement (`project`: the
+    BigQuery copy's project, else Postgres)."""
     patch = checked_label(patch)
-    picks = json.loads(run(picks_json_sql(patch)) or "{}")
+    picks = json.loads(run(picks_json_sql(patch, project)) or "{}")
     players = sum(int(n) for n in picks.values())
     if players < MIN_PICK_PLAYERS:
         raise ModelGap(f"{patch}: {players} four-augment players, the rarity chain needs {MIN_PICK_PLAYERS}")
     patches = [patch]
     counts: dict = {}
     if previous and previous != patch:
-        counts = json.loads(run(augment_counts_sql([checked_label(previous), patch])) or "{}")
+        counts = json.loads(run(augment_counts_sql([checked_label(previous), patch], project)) or "{}")
         old, new = offered_counts(counts.get(previous, {})), offered_counts(counts.get(patch, {}))
         vanished = sorted(s for s, n in old.items() if n >= VANISHED_MIN_PICKS and not new.get(s))
         if vanished:
             print(f"not pooling {previous} screens: gone on {patch}: {', '.join(vanished)}")
         else:
             patches = [previous, patch]
-    model = build(json.loads(run(rounds_sql(patches)) or "[]"), patch)
+    model = build(json.loads(run(rounds_sql(patches, project)) or "[]"), patch)
     if model["sample"]["cleanGames"] < MIN_CLEAN_GAMES:
         raise ModelGap(f"{patch}: {model['sample']['cleanGames']} clean games of screens ({'+'.join(patches)}), "
                        f"the weights need {MIN_CLEAN_GAMES}")
     model["sample"]["patches"] = patches
     model = apply_picks(model, picks)
     pooled = set(model["slugs"])
-    new = offered_counts(counts.get(patch) or json.loads(run(augment_counts_sql([patch])) or "{}").get(patch, {}))
+    new = offered_counts(counts.get(patch) or json.loads(run(augment_counts_sql([patch], project)) or "{}").get(patch, {}))
     model["unpooled"] = sorted(s for s, n in new.items()
                                if n >= UNPOOLED_MIN_PICKS and s not in pooled and s not in UNMODELLED)
     return model
@@ -454,7 +495,7 @@ def main() -> None:
     ap.add_argument("--rounds-patches", help="patches the --rounds rows come from, comma-separated, recorded in "
                     "sample (screens of earlier patches can be pooled while the augment set is unchanged)")
     ap.add_argument("--from-db", action="store_true",
-                    help="rebuild for --patch from the match store (SUPABASE_DB_URL + psql) when --out is another "
+                    help="rebuild for --patch from the match store's BigQuery copy (match_store.py) when --out is another "
                          "patch's; exit 3 with the reason when the data is not there yet")
     ap.add_argument("--out", default=str(ROOT / "data/internal/augment-offer-model.json"))
     args = ap.parse_args()
@@ -462,7 +503,7 @@ def main() -> None:
         print(picks_sql(args.patch))
         return
     if args.from_db:
-        from wasfun_stats_client import find_psql, psql_runner
+        from match_store import store_reader
 
         out = Path(args.out)
         existing = json.loads(out.read_text()) if out.exists() else {}
@@ -475,11 +516,12 @@ def main() -> None:
             print(f"offer model already {args.patch} (pools {feed_patch})")
             return
         previous = existing.get("sample", {}).get("patches", [current])[0] if current == args.patch else current
-        url, psql = os.environ.get("SUPABASE_DB_URL"), find_psql()
-        if not url or not psql:
-            raise SystemExit("--from-db needs SUPABASE_DB_URL and psql")
         try:
-            model = rebuild_from_store(args.patch, previous, psql_runner(url, psql))
+            project, run = store_reader()  # the BigQuery copy: Supabase keeps only recent days
+        except RuntimeError as gap:
+            raise SystemExit(f"--from-db: {gap}")
+        try:
+            model = rebuild_from_store(args.patch, previous, run, project)
         except ModelGap as gap:
             print(f"offer model stays {current}: {gap}")
             raise SystemExit(3)

@@ -91,7 +91,8 @@ TABLES: dict[str, tuple[list[str], list[tuple[str, str, str]]]] = {
     "telemetry_participants": (["game_hash", "slot"], [
         ("game_hash", S, "REQUIRED"), ("slot", S, "REQUIRED"), ("team", I, "NULLABLE"),
         ("champion_slug", S, "NULLABLE"), ("augment_slugs", S, "REPEATED"), ("item_ids", I, "REPEATED"),
-        ("won", B, "NULLABLE"), *[(c, I, "NULLABLE") for c in INT_PARTICIPANT]]),
+        ("won", B, "NULLABLE"), *[(c, I, "NULLABLE") for c in INT_PARTICIPANT],
+        ("summoner_spell_ids", I, "REPEATED")]),
     "telemetry_round_choices": (["game_hash", "round"], [
         ("game_hash", S, "REQUIRED"), ("round", I, "REQUIRED"), ("offered_augment_slugs", S, "REPEATED"),
         ("rerolled_from", "JSON", "NULLABLE"), ("selected_augment_slug", S, "NULLABLE"),
@@ -282,6 +283,8 @@ class BigQuery:
                 self._ok(self.session.post(f"{self.api}/datasets/{DATASET}/tables", json={
                     "tableReference": {"projectId": self.project, "datasetId": DATASET, "tableId": table},
                     "schema": schema(table)}), f"create {table}")
+            else:
+                self.query(add_columns_sql(self.project, table))  # columns added to TABLES after the table was made
 
     def load(self, table: str, rows: list[dict], truncate: bool, fields: dict | None = None) -> None:
         """A load job (free, unlike streaming inserts) of NDJSON rows into `table` (schema: `fields`, else the
@@ -338,6 +341,14 @@ class BigQuery:
                 return
             time.sleep(1)
         raise TimeoutError("BigQuery job did not finish in 10 minutes")
+
+
+def add_columns_sql(project: str, table: str) -> str:
+    """Adds any non-key column of TABLES[table] the copy lacks (a no-op when it has them all)."""
+    def bq_type(kind: str, mode: str) -> str:
+        return f"ARRAY<{kind}>" if mode == "REPEATED" else kind
+    cols = [f"ADD COLUMN IF NOT EXISTS {n} {bq_type(t, mode)}" for n, t, mode in TABLES[table][1] if mode != "REQUIRED"]
+    return f"ALTER TABLE `{project}.{DATASET}.{table}` " + ", ".join(cols)
 
 
 def schema(table: str) -> dict:

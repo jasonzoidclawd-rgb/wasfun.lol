@@ -234,7 +234,7 @@ def _aramhex_release_patch() -> str:
 
 def _wasfun_release_patch() -> str:
     """Our own store's newest patch: the one the valid-game count of Riot's patch belongs to. Needs
-    SUPABASE_DB_URL + psql; without them the check is a gap (raises), never another provider's answer."""
+    the BigQuery copy (match_store.py); without it the check is a gap (raises), never another provider's answer."""
     from fetch_aramgg_stats import structural_patch_now
     from wasfun_stats_client import WasfunStoreClient
 

@@ -50,12 +50,15 @@ def store_patch(patch: str) -> str:
     return f"{major}.{minor}"
 
 
-def build_sql(patch: str) -> str:
-    """One read-only query; the patch is checked before it reaches the text."""
+def build_sql(patch: str, project: str | None = None) -> str:
+    """One read-only query; the patch is checked before it reaches the text. `project`: the BigQuery copy's project
+    (match_store.py), else Postgres. Both answer the same JSON."""
     label = store_patch(patch)
     if not re.fullmatch(r"\d{2}\.\d{1,2}", label):
         raise ValueError(f"patch {patch!r}")
     shape = "n = 10 AND dc = 10 AND w = 5 AND wt = 1 AND t = 2"
+    if project is not None:
+        return _build_bq_sql(label, project, shape)
     return f"""-- wasfun_stats_client.build_sql('{label}') (read-only)
 WITH g AS (
   SELECT m.game_hash, m.duration_seconds AS d, m.collected_at,
@@ -99,6 +102,57 @@ SELECT json_build_object(
              FROM (SELECT c, s1, s2, count(*) AS games, sum(w::int) AS wins FROM sp GROUP BY c, s1, s2) z)
 )::text AS own;
 """
+
+
+def _build_bq_sql(label: str, project: str, shape: str) -> str:
+    """build_sql in BigQuery: the same counting rules and the same JSON (arrays of [values]). The copy keeps array
+    order and drops null elements (bigquery_mirror.to_row); none were stored on 2026-12-17."""
+    from match_store import table
+    m, pa = table(project, "telemetry_matches"), table(project, "telemetry_participants")
+    piece = "CAST(COALESCE(pa.{0}, -1) AS STRING)"
+    fields = ", ':', ".join(piece.format(c) for c in ("kills", "deaths", "assists", "gold_earned",
+                                                       "damage_to_champions"))
+    return f"""-- wasfun_stats_client.build_sql('{label}', BigQuery) (read-only)
+WITH g AS (
+  SELECT m.game_hash, m.duration_seconds AS d, m.collected_at,
+    COUNT(*) AS n, COUNT(DISTINCT pa.champion_slug) AS dc, COUNTIF(pa.won) AS w,
+    COUNT(DISTINCT IF(pa.won, pa.team, NULL)) AS wt, COUNT(DISTINCT pa.team) AS t,
+    TO_HEX(MD5(CONCAT(CAST(COALESCE(m.duration_seconds, -1) AS STRING), '|', STRING_AGG(
+      CONCAT(pa.champion_slug, ':', {fields}), ',' ORDER BY pa.champion_slug)))) AS fp
+  FROM {m} m JOIN {pa} pa USING (game_hash)
+  WHERE m.patch = '{label}'
+  GROUP BY m.game_hash, m.duration_seconds, m.collected_at
+),
+ok AS (SELECT * FROM g WHERE {shape} AND d >= {MIN_DURATION_SECONDS}),
+v AS (SELECT game_hash, collected_at FROM ok WHERE TRUE
+      QUALIFY ROW_NUMBER() OVER (PARTITION BY fp ORDER BY collected_at ASC NULLS LAST, game_hash) = 1),
+p AS (
+  SELECT pa.champion_slug AS c, pa.augment_slugs AS a, pa.won AS w, pa.summoner_spell_ids AS s
+  FROM {pa} pa JOIN v USING (game_hash)
+),
+u AS (
+  SELECT p.c, x, p.w FROM p, UNNEST(ARRAY(SELECT DISTINCT y FROM UNNEST(p.a) AS y)) AS x
+  WHERE x IS NOT NULL AND x NOT LIKE '{EXCLUDED_AUGMENT_PREFIX}%'
+),
+sp AS (
+  SELECT c, LEAST(s[OFFSET(0)], s[OFFSET(1)]) AS s1, GREATEST(s[OFFSET(0)], s[OFFSET(1)]) AS s2, w FROM p
+  WHERE ARRAY_LENGTH(s) = 2
+)
+SELECT TO_JSON_STRING(JSON_OBJECT(
+  'patch', '{label}',
+  'stored', (SELECT COUNT(*) FROM g),
+  'wrongShape', (SELECT COUNT(*) FROM g WHERE NOT ({shape})),
+  'short', (SELECT COUNT(*) FROM g WHERE {shape} AND (d IS NULL OR d < {MIN_DURATION_SECONDS})),
+  'duplicates', (SELECT COUNT(*) FROM ok) - (SELECT COUNT(*) FROM v),
+  'matches', (SELECT COUNT(*) FROM v),
+  'observedAt', (SELECT MAX(collected_at) FROM v),
+  'champions', ARRAY(SELECT JSON_ARRAY(c, games, wins)
+                     FROM (SELECT c, COUNT(*) AS games, COUNTIF(w) AS wins FROM p GROUP BY c)),
+  'pairs', ARRAY(SELECT JSON_ARRAY(c, x, games, wins)
+                 FROM (SELECT c, x, COUNT(*) AS games, COUNTIF(w) AS wins FROM u GROUP BY c, x)),
+  'spells', ARRAY(SELECT JSON_ARRAY(c, s1, s2, games, wins)
+                  FROM (SELECT c, s1, s2, COUNT(*) AS games, COUNTIF(w) AS wins FROM sp GROUP BY c, s1, s2))
+)) AS own"""
 
 
 def find_psql() -> str | None:
@@ -182,13 +236,14 @@ class WasfunStoreClient:
     """`AramggRawClient` over our own match store, for one patch."""
 
     def __init__(self, patch: str, run_sql: Callable[[str], str] | None = None, *,
-                 roster: list[dict] | None = None, base_catalog: dict | None = None) -> None:
+                 roster: list[dict] | None = None, base_catalog: dict | None = None,
+                 project: str | None = None) -> None:
         self.patch = store_patch(patch)
+        self._project = project
         if run_sql is None:
-            url, psql = os.environ.get("SUPABASE_DB_URL"), find_psql()
-            if not url or not psql:
-                raise RuntimeError("the own-data lane needs SUPABASE_DB_URL and psql")
-            run_sql = psql_runner(url, psql)
+            # the BigQuery copy: Supabase keeps only recent days (match_store.py, owner card 2026-12-17)
+            from match_store import store_reader
+            self._project, run_sql = store_reader()
         self._run = run_sql
         self._roster = roster
         self._catalog = base_catalog
@@ -199,7 +254,7 @@ class WasfunStoreClient:
     def _load(self) -> dict:
         if self.payloads is None:
             self.requests_made += 1
-            text = self._run(build_sql(self.patch))
+            text = self._run(build_sql(self.patch, self._project))
             try:
                 self.result = json.loads(text)
             except ValueError:
