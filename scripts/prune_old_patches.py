@@ -4,8 +4,11 @@ Owner request 2026-12-17 (Jason, 「舊版資料就不存了」): the free Supab
 match store was 1,060 MB (telemetry_participants 929 MB), with temp files of big reads failing on "No space left
 on device". BigQuery (scripts/bigquery_mirror.py, which merges and never truncates game tables) keeps every game.
 
+Owner card 2026-12-17 (「Supabase 只留最近 7 天」): with --keep-days 7, games stored more than 7 days ago go too, even
+of the current patch. Whole-patch statistics read the BigQuery copy instead (scripts/match_store.py).
+
 Kept in Supabase:
-- the current patch (public/data/pipeline-status.json structural.patch), any newer label, and with
+- games stored in the last --keep-days days (when set), and the current patch (public/data/pipeline-status.json structural.patch), any newer label, and with
   --keep-patches 2 the release before it;
 - every game with augment-screen reads (telemetry_round_choices): the offer-odds model pools the previous patch's
   screens (scripts/augment_offer_model.py), they are rare and small;
@@ -21,7 +24,7 @@ files only shrink with --vacuum-full, which locks each table while it rewrites i
 the rows kept (never run by the workflow).
 
 Env: SUPABASE_DB_URL (+ psql, or PSQL=path), BQ_MIRROR_PROJECT_ID, BQ_MIRROR_SA_JSON.
-usage: prune_old_patches.py [--apply] [--keep-patches 1|2] [--current 26.24] [--vacuum-full]
+usage: prune_old_patches.py [--apply] [--keep-patches 1|2] [--keep-days N] [--current 26.24] [--vacuum-full]
 """
 from __future__ import annotations
 
@@ -45,7 +48,8 @@ WAL_WAITS = 30                       # minutes of waiting for the WAL to drop be
 MAX_UNVERIFIED = 10_000              # more than this means the copy is behind: stop instead of listing them
 CHECK_FIELDS = {"fields": [{"name": "game_hash", "type": "STRING", "mode": "REQUIRED"},
                            {"name": "n", "type": "INT64", "mode": "REQUIRED"},
-                           {"name": "dmg", "type": "INT64", "mode": "REQUIRED"}]}
+                           {"name": "dmg", "type": "INT64", "mode": "REQUIRED"},
+                           {"name": "fill", "type": "INT64", "mode": "REQUIRED"}]}
 
 
 def release(patch: str) -> tuple[int, int]:
@@ -84,37 +88,55 @@ def quoted(labels: Iterable[str]) -> str:
     return ", ".join(f"'{label}'" for label in labels)
 
 
-def candidates_sql(labels: list[str]) -> str:
-    """Old-patch games without screen reads, with the participant count and damage sum BigQuery must match."""
+def prune_predicate(labels: list[str], keep_days: int = 0) -> str:
+    """Which games are old: a release before the kept ones, or (keep_days > 0) stored more than keep_days ago."""
+    parts = []
+    if labels:
+        parts.append(f"m.patch in ({quoted(labels)})")
+    if keep_days:
+        if not isinstance(keep_days, int) or keep_days < 1:
+            raise ValueError("keep_days must be a positive whole number")
+        parts.append(f"m.ingested_at < now() - interval '{keep_days} days'")
+    if not parts:
+        raise ValueError("nothing to prune: no old patches and no keep_days")
+    return "(" + " or ".join(parts) + ")"
+
+
+def candidates_sql(predicate: str) -> str:
+    """Old games without screen reads, with the numbers BigQuery must match: participant count, damage sum and how
+    many rows carry replay stats (the replay route fills them in later, after the hourly copy)."""
     return (
-        "select coalesce(json_agg(json_build_array(game_hash, n, dmg)), '[]'::json)::text from ("
-        "select m.game_hash, count(p.slot)::int as n, coalesce(sum(p.damage_to_champions), 0)::bigint as dmg "
+        "select coalesce(json_agg(json_build_array(game_hash, n, dmg, fill)), '[]'::json)::text from ("
+        "select m.game_hash, count(p.slot)::int as n, coalesce(sum(p.damage_to_champions), 0)::bigint as dmg, "
+        "count(p.heals_on_teammates)::int as fill "
         "from public.telemetry_matches m left join public.telemetry_participants p using (game_hash) "
-        f"where m.patch in ({quoted(labels)}) and not exists "
+        f"where {predicate} and not exists "
         "(select 1 from public.telemetry_round_choices r where r.game_hash = m.game_hash) "
         "group by m.game_hash) t")
 
 
 def check_sql(project: str) -> str:
-    """Staged games whose BigQuery copy is missing or differs (participant count, damage sum)."""
+    """Staged games whose BigQuery copy is missing or differs (participant count, damage sum, replay fills)."""
     d = f"`{project}.{DATASET}`"
     return (f"SELECT c.game_hash FROM {d}._stage_prune_check c "
             f"LEFT JOIN {d}.telemetry_matches m ON m.game_hash = c.game_hash "
-            f"LEFT JOIN (SELECT game_hash, COUNT(*) AS n, COALESCE(SUM(damage_to_champions), 0) AS dmg "
+            f"LEFT JOIN (SELECT game_hash, COUNT(*) AS n, COALESCE(SUM(damage_to_champions), 0) AS dmg, "
+            f"COUNT(heals_on_teammates) AS fill "
             f"FROM {d}.telemetry_participants WHERE game_hash IN (SELECT game_hash FROM {d}._stage_prune_check) "
             f"GROUP BY game_hash) p ON p.game_hash = c.game_hash "
             f"WHERE m.game_hash IS NULL OR COALESCE(p.n, 0) != c.n OR COALESCE(p.dmg, 0) != c.dmg "
+            f"OR COALESCE(p.fill, 0) != c.fill "
             f"LIMIT {MAX_UNVERIFIED + 1}")
 
 
-def delete_sql(hashes: list[str], labels: list[str]) -> str:
+def delete_sql(hashes: list[str], predicate: str) -> str:
     for h in hashes:
         if not h.isalnum():
             raise ValueError(f"unexpected game hash {h!r}")
     listed = ", ".join(f"'{h}'" for h in hashes)
-    # the patch and screen-read guards are checked again at delete time
+    # the age and screen-read guards are checked again at delete time
     return (f"delete from public.telemetry_matches m where m.game_hash in ({listed}) "
-            f"and m.patch in ({quoted(labels)}) and not exists "
+            f"and {predicate} and not exists "
             "(select 1 from public.telemetry_round_choices r where r.game_hash = m.game_hash)")
 
 
@@ -156,26 +178,28 @@ def wait_for_wal(db: Callable[[str], str], sleep: Callable[[float], None]) -> No
 
 
 def prune(db: Callable[[str], str], bq: BigQuery, current: str, keep_patches: int, apply: bool,
-          vacuum_full: bool = False, sleep: Callable[[float], None] = time.sleep) -> dict:
+          vacuum_full: bool = False, sleep: Callable[[float], None] = time.sleep, keep_days: int = 0) -> dict:
     labels = json.loads(db("select coalesce(json_agg(distinct patch), '[]'::json)::text "
                            "from public.telemetry_matches where patch is not null") or "[]")
     old = old_labels(labels, current, keep_patches)
-    report: dict = {"current": current, "keepPatches": keep_patches, "oldPatches": old, "apply": apply}
-    if not old:
+    report: dict = {"current": current, "keepPatches": keep_patches, "keepDays": keep_days, "oldPatches": old,
+                    "apply": apply}
+    if not old and not keep_days:
         return {**report, "candidates": 0, "deleted": 0}
-    rows = json.loads(db(candidates_sql(old)) or "[]")
+    predicate = prune_predicate(old, keep_days)
+    rows = json.loads(db(candidates_sql(predicate)) or "[]")
     report["candidates"] = len(rows)
-    report["participants"] = sum(n for _, n, _ in rows)
+    report["participants"] = sum(row[1] for row in rows)
     if not rows:
         return {**report, "deleted": 0}
-    bq.load("_stage_prune_check", [{"game_hash": h, "n": n, "dmg": d} for h, n, d in rows], truncate=True,
+    bq.load("_stage_prune_check", [{"game_hash": h, "n": n, "dmg": d, "fill": f} for h, n, d, f in rows], truncate=True,
             fields=CHECK_FIELDS)
     unverified = {r["game_hash"] for r in bq.query(check_sql(bq.project))}
     if len(unverified) > MAX_UNVERIFIED:
         raise RuntimeError(f"over {MAX_UNVERIFIED} old games are not in BigQuery yet: run the mirror first")
     report["notInBigQuery"] = len(unverified)
     report["notInBigQuerySample"] = sorted(unverified)[:5]
-    verified = [h for h, _, _ in rows if h not in unverified]
+    verified = [row[0] for row in rows if row[0] not in unverified]
     report["verified"] = len(verified)
     if not apply:
         return {**report, "deleted": 0}
@@ -183,7 +207,7 @@ def prune(db: Callable[[str], str], bq: BigQuery, current: str, keep_patches: in
     deleted = 0
     for start in range(0, len(verified), CHUNK):
         wait_for_wal(db, sleep)
-        db(delete_sql(verified[start:start + CHUNK], old))
+        db(delete_sql(verified[start:start + CHUNK], predicate))
         deleted += len(verified[start:start + CHUNK])
         sleep(PAUSE_SECONDS)
     report["deleted"] = deleted
@@ -198,6 +222,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--apply", action="store_true", help="delete; without it only count and check")
     ap.add_argument("--keep-patches", type=int, default=1, choices=(1, 2))
+    ap.add_argument("--keep-days", type=int, default=0,
+                    help="also drop games stored more than N days ago (0 = off; owner card 2026-12-17: 7)")
     ap.add_argument("--current", help="current patch (default: public/data/pipeline-status.json)")
     ap.add_argument("--vacuum-full", action="store_true",
                     help="rewrite the tables to give the space back (locks each table; needs free disk)")
@@ -209,7 +235,7 @@ def main() -> int:
         return 2
     current = args.current or current_patch()
     report = prune(Psql(url, psql), BigQuery.from_key(project, key), current, args.keep_patches, args.apply,
-                   args.vacuum_full)
+                   args.vacuum_full, keep_days=args.keep_days)
     print(json.dumps(report, indent=1))
     return 0
 

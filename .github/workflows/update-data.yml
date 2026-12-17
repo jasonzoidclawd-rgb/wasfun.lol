@@ -53,9 +53,10 @@ jobs:
         run: bash "$GITHUB_WORKSPACE/scripts/install-deps.sh"
 
       # opencc converts names between simplified and traditional Chinese for
-      # the entity alias matrix (scripts/build_entity_aliases.py).
+      # the entity alias matrix (scripts/build_entity_aliases.py). google-auth
+      # and requests read the match store's BigQuery copy (scripts/match_store.py).
       - name: Install pipeline Python dependencies
-        run: python3 -m pip install opencc-python-reimplemented
+        run: python3 -m pip install opencc-python-reimplemented google-auth requests
 
       - name: Regenerate internal data and export public catalogs
         env:
@@ -84,9 +85,11 @@ jobs:
           # promotes Riot's patch only once 90% of champions and of the augment
           # pool have 400+ valid games. Switched on by the owner (2026-12-11,
           # "直接打開"); anything but "on" turns it off. It reads the match
-          # store through psql with SUPABASE_DB_URL.
+          # store's BigQuery copy: Supabase keeps only the last 7 days (owner
+          # card 2026-12-17; scripts/match_store.py).
           WASFUN_OWN_STATS_LANE: "on"
-          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BQ_MIRROR_PROJECT_ID: ${{ secrets.BQ_MIRROR_PROJECT_ID }}
+          BQ_MIRROR_SA_JSON: ${{ secrets.BQ_MIRROR_SA_JSON }}
           ARAMGG_DATA_API_KEY: ${{ secrets.ARAMGG_DATA_API_KEY }}
         run: ./scripts/update-data.sh
 
@@ -113,7 +116,8 @@ jobs:
       - name: Rebuild offer odds model on a new patch
         continue-on-error: true
         env:
-          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BQ_MIRROR_PROJECT_ID: ${{ secrets.BQ_MIRROR_PROJECT_ID }}
+          BQ_MIRROR_SA_JSON: ${{ secrets.BQ_MIRROR_SA_JSON }}
         run: |
           patch=$(python3 -c "import json; print(json.load(open('public/data/pipeline-status.json'))['structural']['patch'])")
           python3 scripts/augment_offer_model.py --from-db --patch "$patch"
@@ -125,7 +129,8 @@ jobs:
       - name: Refresh own champion augment lists
         continue-on-error: true
         env:
-          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BQ_MIRROR_PROJECT_ID: ${{ secrets.BQ_MIRROR_PROJECT_ID }}
+          BQ_MIRROR_SA_JSON: ${{ secrets.BQ_MIRROR_SA_JSON }}
         run: |
           patch=$(python3 -c "import json; print(json.load(open('public/data/pipeline-status.json'))['structural']['patch'])")
           python3 scripts/own_champion_augments.py --from-db --patch "$patch"
@@ -317,7 +322,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           # only read while our own data holds the feeds (check_data_freshness._wasfun_release_patch)
-          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BQ_MIRROR_PROJECT_ID: ${{ secrets.BQ_MIRROR_PROJECT_ID }}
+          BQ_MIRROR_SA_JSON: ${{ secrets.BQ_MIRROR_SA_JSON }}
         run: |
           set +e
           python3 scripts/check_data_freshness.py --json > freshness.json

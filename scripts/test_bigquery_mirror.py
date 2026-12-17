@@ -56,6 +56,19 @@ class RowTests(unittest.TestCase):
         self.assertNotIn("game_hash = s.game_hash,", sql.split("UPDATE SET")[1])
 
 
+class SchemaTests(unittest.TestCase):
+    def test_participants_carry_summoner_spells_for_the_own_stats_lane(self):
+        # 2026-12-17: whole-patch reads moved to this copy (Supabase keeps 7 days); the own-data lane counts spells
+        cols = {n: (t, mode) for n, t, mode in m.TABLES["telemetry_participants"][1]}
+        self.assertEqual(cols["summoner_spell_ids"], ("INT64", "REPEATED"))
+
+    def test_existing_tables_gain_new_columns(self):
+        sql = m.add_columns_sql("p", "telemetry_participants")
+        self.assertIn("ALTER TABLE `p.wasfun_mirror.telemetry_participants`", sql)
+        self.assertIn("ADD COLUMN IF NOT EXISTS summoner_spell_ids ARRAY<INT64>", sql)
+        self.assertIn("ADD COLUMN IF NOT EXISTS won BOOL", sql)
+
+
 class ReadTests(unittest.TestCase):
     def setUp(self):
         self.fake = FakeSupabase({

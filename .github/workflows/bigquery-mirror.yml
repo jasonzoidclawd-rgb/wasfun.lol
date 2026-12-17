@@ -7,8 +7,12 @@ name: BigQuery mirror
 # keeps reading Supabase (cached 10 minutes).
 # Old patches (owner request 2026-12-17, 「舊版資料就不存了」): after the copy, scripts/prune_old_patches.py
 # deletes Supabase games of patches before the current one that BigQuery holds unchanged (screen-read games stay).
-# Daily at 04:xx Taipei in the mode of repo variable WASFUN_PRUNE_OLD_PATCHES (off | check | apply; unset = off),
+# Daily at 04:xx Taipei in the mode of repo variable WASFUN_PRUNE_OLD_PATCHES (off | check | apply; unset = apply,
+# owner card 2026-12-17 「打開」),
 # keeping WASFUN_PRUNE_KEEP_PATCHES releases (1 or 2; unset = 1); a manual run can pick check or apply.
+# Recent days only (owner card 2026-12-17, 「Supabase 只留最近 7 天」): the same step also drops games stored more than
+# WASFUN_PRUNE_KEEP_DAYS days ago (unset = 7, 0 = off); whole-patch reads run on BigQuery (scripts/match_store.py).
+# The parity input compares those reads on both stores (scripts/match_store_parity.py), read-only.
 
 on:
   schedule:
@@ -24,6 +28,10 @@ on:
         type: choice
         options: ['auto', 'off', 'check', 'apply']
         default: 'auto'
+      parity:
+        description: Compare whole-patch reads on Supabase and BigQuery after the copy (read-only)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -69,7 +77,16 @@ jobs:
           if [ "$FULL_INPUT" = "true" ] || [ "$(TZ=Asia/Taipei date +%u%H)" = "703" ]; then full="--full"; fi
           "$venv/bin/python" scripts/bigquery_mirror.py $full
 
-      - name: Drop old patches' games from Supabase
+      - name: Compare whole-patch reads on both stores
+        if: ${{ inputs.parity }}
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BQ_MIRROR_PROJECT_ID: ${{ secrets.BQ_MIRROR_PROJECT_ID }}
+          BQ_MIRROR_SA_JSON: ${{ secrets.BQ_MIRROR_SA_JSON }}
+        run: |
+          "$HOME/.wasfun-venvs/bigquery-mirror/bin/python" scripts/match_store_parity.py
+
+      - name: Drop old games from Supabase
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           BQ_MIRROR_PROJECT_ID: ${{ secrets.BQ_MIRROR_PROJECT_ID }}
@@ -77,12 +94,13 @@ jobs:
           PRUNE_INPUT: ${{ inputs.prune }}
           PRUNE_DAILY: ${{ vars.WASFUN_PRUNE_OLD_PATCHES }}
           KEEP_PATCHES: ${{ vars.WASFUN_PRUNE_KEEP_PATCHES }}
+          KEEP_DAYS: ${{ vars.WASFUN_PRUNE_KEEP_DAYS }}
         run: |
           # The Mini's launchd trigger dispatches this hourly with the defaults, so "auto" (or a cron run) = daily rule.
           mode="${PRUNE_INPUT:-auto}"
           if [ "$mode" = "auto" ]; then
             mode=off
-            if [ "$(TZ=Asia/Taipei date +%H)" = "04" ]; then mode="${PRUNE_DAILY:-off}"; fi
+            if [ "$(TZ=Asia/Taipei date +%H)" = "04" ]; then mode="${PRUNE_DAILY:-apply}"; fi
           fi
           case "$mode" in
             check) apply="" ;;
@@ -99,4 +117,4 @@ jobs:
             echo "Old-patch prune needs the BigQuery mirror and SUPABASE_DB_URL - skipping."; exit 0
           fi
           "$HOME/.wasfun-venvs/bigquery-mirror/bin/python" scripts/prune_old_patches.py $apply \
-            --keep-patches "${KEEP_PATCHES:-1}"
+            --keep-patches "${KEEP_PATCHES:-1}" --keep-days "${KEEP_DAYS:-7}"

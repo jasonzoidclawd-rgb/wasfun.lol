@@ -13,7 +13,7 @@ the 2026-12-09 key cutoff), kept so a pair can be audited; no page shows them.
 Headliner upgrade slugs (roster-317x) are not augment cards and are left out.
 
   --sql             print the read-only query for --patch
-  --from-db         run it on the match store (SUPABASE_DB_URL + psql)
+  --from-db         run it on the match store's BigQuery copy (match_store.py: Supabase keeps only recent days)
   --input FILE      the JSON the query returned, saved to a file
 The result goes to data/internal/own-champion-augments.json. A failed read
 leaves the existing file as it is.
@@ -25,7 +25,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 import sys
 from pathlib import Path
@@ -38,9 +37,31 @@ EXCLUDED_PREFIX = "roster-317"
 SLUG = re.compile(r"[a-z0-9-]+")
 
 
-def build_sql(patch: str) -> str:
+def build_sql(patch: str, project: str | None = None) -> str:
+    """`project`: the BigQuery copy's project (match_store.py), else Postgres. Both answer the same JSON."""
     if not re.fullmatch(r"\d{2}\.\d{1,2}", patch):
         raise ValueError(f"patch must look like 26.24, got {patch!r}")
+    if project is not None:
+        from match_store import table
+        return f"""-- own_champion_augments.py --patch {patch} (BigQuery, read-only)
+WITH p AS (
+  SELECT pa.game_hash, pa.champion_slug, pa.augment_slugs,
+    COUNT(*) OVER (PARTITION BY pa.game_hash) AS players
+  FROM {table(project, "telemetry_matches")} m JOIN {table(project, "telemetry_participants")} pa USING (game_hash)
+  WHERE m.patch = '{patch}' AND m.duration_seconds >= {MIN_DURATION_SECONDS}
+),
+v AS (SELECT * FROM p WHERE players = 10),
+pairs AS (
+  SELECT v.champion_slug AS c, x AS s, COUNT(DISTINCT v.game_hash) AS n
+  FROM v, UNNEST(v.augment_slugs) AS x
+  WHERE x IS NOT NULL AND x <> '' AND x NOT LIKE '{EXCLUDED_PREFIX}%'
+  GROUP BY 1, 2
+)
+SELECT TO_JSON_STRING(JSON_OBJECT(
+  'patch', '{patch}',
+  'games', (SELECT COUNT(DISTINCT game_hash) FROM v),
+  'pairs', ARRAY(SELECT JSON_ARRAY(c, s, n) FROM pairs ORDER BY c, s)
+))"""
     return f"""-- own_champion_augments.py --sql --patch {patch} (read-only)
 WITH p AS (
   SELECT pa.game_hash, pa.champion_slug, pa.augment_slugs,
@@ -96,20 +117,20 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, default=INTERNAL_DATA_DIR / OUT_NAME)
     args = ap.parse_args(argv)
     patch = ".".join(args.patch.split(".")[:2])
-    sql = build_sql(patch)
     if args.sql:
-        print(sql)
+        print(build_sql(patch))
         return 0
     if args.input:
         text = args.input.read_text()
     else:
-        from wasfun_stats_client import find_psql, psql_runner
+        from match_store import store_reader
 
-        url, psql = os.environ.get("SUPABASE_DB_URL"), find_psql()
-        if not url or not psql:
-            print("--from-db needs SUPABASE_DB_URL and psql; the existing file stays", file=sys.stderr)
+        try:
+            project, run = store_reader()
+        except RuntimeError as gap:
+            print(f"--from-db: {gap}; the existing file stays", file=sys.stderr)
             return 2
-        text = psql_runner(url, psql)(sql)
+        text = run(build_sql(patch, project))
     payload = json.loads(text)
     if isinstance(payload, list) and len(payload) == 1 and isinstance(payload[0], dict):
         payload = next(iter(payload[0].values()))  # a saved result row: [{"json_build_object": {...}}]

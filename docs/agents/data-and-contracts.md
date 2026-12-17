@@ -71,6 +71,13 @@ a checked-in snapshot only drifts.
   The drain is paused unless `WASFUN_TELEMETRY_DRAIN=1` in `/etc/wasfun/web.env`
   (2026-12-09, Supabase disk IO budget); paused receipts stay
   "stored" and are drained once it is switched back on.
+  Supabase keeps only games stored in the last 7 days (owner card
+  2026-12-17; `scripts/prune_old_patches.py --keep-days`, daily in
+  `bigquery-mirror.yml`); the BigQuery copy keeps every game, and whole-patch
+  reads (own-data lane, offer model, champion augment lists, freshness) run
+  there through `scripts/match_store.py`. Tools that still read Supabase see
+  only those 7 days: `own_stats_readiness.py --sql`, `routes.sql`,
+  `augment_builds_snapshot.py`, the member-stats views.
   `scripts/own_stats_readiness.py` says per patch whether these games are
   enough to stand in for ARAMKit (champion and augment gates, pair coverage,
   cross-source check against the promoted ARAMKit feeds); internal only.

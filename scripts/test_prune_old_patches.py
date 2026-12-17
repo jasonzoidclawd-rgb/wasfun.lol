@@ -5,29 +5,36 @@ import prune_old_patches as p
 
 
 class FakeDb:
-    """Answers the prune's statements from a tiny store: matches {hash: patch}, participants {hash: [damage]}."""
+    """Answers the prune's statements from a tiny store: matches {hash: patch}, participants {hash: [damage]},
+    ages {hash: days since stored}, fills {hash: rows with replay stats}."""
 
-    def __init__(self, matches, participants, screens=(), wal=0):
+    def __init__(self, matches, participants, screens=(), wal=0, ages=None, fills=None):
         self.matches, self.participants, self.screens = dict(matches), dict(participants), set(screens)
+        self.ages, self.fills = dict(ages or {}), dict(fills or {})
         self.wal, self.seen = wal, []
+
+    def _old(self, sql, h):
+        labels = ([l.strip(" '") for l in sql.split("m.patch in (")[1].split(")")[0].split(",")]
+                  if "m.patch in (" in sql else [])
+        days = int(sql.split("interval '")[1].split(" ")[0]) if "interval '" in sql else None
+        return (self.matches.get(h) in labels or (days is not None and self.ages.get(h, 0) > days)) \
+            and h not in self.screens
 
     def __call__(self, sql):
         self.seen.append(sql)
         if sql.startswith("select coalesce(json_agg(distinct patch)"):
             return json.dumps(sorted(set(self.matches.values())))
         if sql.startswith("select coalesce(json_agg(json_build_array("):
-            labels = [l.strip(" '") for l in sql.split("m.patch in (")[1].split(")")[0].split(",")]
-            return json.dumps([[h, len(self.participants.get(h, [])), sum(self.participants.get(h, []))]
-                               for h, patch in self.matches.items() if patch in labels and h not in self.screens])
+            return json.dumps([[h, len(self.participants.get(h, [])), sum(self.participants.get(h, [])),
+                                self.fills.get(h, 0)] for h in self.matches if self._old(sql, h)])
         if sql == p.WAL_SQL:
             return str(self.wal)
         if sql == p.SIZES_SQL:
             return "{}"
         if sql.startswith("delete from public.telemetry_matches"):
             listed = [h.strip(" '") for h in sql.split("m.game_hash in (")[1].split(")")[0].split(",")]
-            labels = [l.strip(" '") for l in sql.split("m.patch in (")[1].split(")")[0].split(",")]
             for h in listed:
-                if self.matches.get(h) in labels and h not in self.screens:
+                if self._old(sql, h):
                     del self.matches[h]
                     self.participants.pop(h, None)
             return ""
@@ -48,8 +55,10 @@ class FakeBigQuery:
 
     def query(self, sql):
         assert "_stage_prune_check" in sql
+        # copied {hash: (n, dmg) or (n, dmg, fill)}; a missing fill is 0
+        held = {h: (tuple(c) + (0,))[:3] for h, c in self.copied.items()}
         return [{"game_hash": r["game_hash"]} for r in self.staged
-                if self.copied.get(r["game_hash"]) != (r["n"], r["dmg"])]
+                if held.get(r["game_hash"]) != (r["n"], r["dmg"], r["fill"])]
 
 
 def store():
@@ -69,7 +78,13 @@ class LabelTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             p.quoted(["26.23'; drop table x; --"])
         with self.assertRaises(ValueError):
-            p.delete_sql(["abc'"], ["26.23"])
+            p.delete_sql(["abc'"], p.prune_predicate(["26.23"]))
+        with self.assertRaises(ValueError):
+            p.prune_predicate([], 0)
+        with self.assertRaises(ValueError):
+            p.prune_predicate([], -3)
+        self.assertEqual(p.prune_predicate(["26.23"], 7),
+                         "(m.patch in ('26.23') or m.ingested_at < now() - interval '7 days')")
 
 
 class PruneTests(unittest.TestCase):
@@ -122,6 +137,28 @@ class PruneTests(unittest.TestCase):
                 p.prune(FakeDb(matches, parts), FakeBigQuery({}), "26.24", 1, apply=True, sleep=lambda s: None)
         finally:
             p.MAX_UNVERIFIED = old
+
+    def test_keep_days_drops_games_stored_before_the_window_even_of_the_current_patch(self):
+        matches = {"new": "26.24", "week": "26.24", "old": "26.24", "oldscreen": "26.24"}
+        parts = {h: [100, 200] for h in matches}
+        db = FakeDb(matches, parts, screens={"oldscreen"}, ages={"new": 0, "week": 7, "old": 8, "oldscreen": 30})
+        report = p.prune(db, FakeBigQuery({h: (2, 300) for h in matches}), "26.24", 1, apply=True,
+                         sleep=lambda s: None, keep_days=7)
+        self.assertEqual(report["oldPatches"], [])
+        self.assertEqual(report["keepDays"], 7)
+        self.assertEqual(report["deleted"], 1)
+        self.assertEqual(sorted(db.matches), ["new", "oldscreen", "week"])
+        deletes = [s for s in db.seen if s.startswith("delete")]
+        self.assertTrue(deletes and all("interval '7 days'" in s for s in deletes))
+
+    def test_a_game_given_replay_stats_after_the_copy_is_kept(self):
+        matches = {"g1": "26.23", "g2": "26.23"}
+        parts = {h: [100, 200] for h in matches}
+        db = FakeDb(matches, parts, fills={"g1": 2})
+        report = p.prune(db, FakeBigQuery({"g1": (2, 300, 0), "g2": (2, 300, 0)}), "26.24", 1, apply=True,
+                         sleep=lambda s: None)
+        self.assertEqual(report["notInBigQuery"], 1)
+        self.assertEqual(sorted(db.matches), ["g1"])
 
     def test_psql_sets_work_mem_so_sorts_stay_off_disk(self):
         argv = []
