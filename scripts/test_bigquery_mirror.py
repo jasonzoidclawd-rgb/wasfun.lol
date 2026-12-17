@@ -240,12 +240,26 @@ class PostgresTests(unittest.TestCase):
         finally:
             m.LOAD_CHUNK = old
         self.assertEqual(report["rows"]["telemetry_participants"], 5)
-        self.assertEqual([l for l in bq.loads if l[0] == "telemetry_participants"],
-                         [("telemetry_participants", 2, True), ("telemetry_participants", 2, False),
-                          ("telemetry_participants", 1, False)])
+        self.assertEqual([l for l in bq.loads if l[0] == "_stage_telemetry_participants"],
+                         [("_stage_telemetry_participants", 2, True), ("_stage_telemetry_participants", 2, False),
+                          ("_stage_telemetry_participants", 1, False)])
         self.assertTrue(all(" where " not in sql for sql in seen))
         self.assertEqual(bq.loads[-1][0], "telemetry_batches")  # the cursor table goes last
-        self.assertTrue(any(q.startswith("TRUNCATE TABLE `p.wasfun_mirror.telemetry_matches`") for q in bq.queries))
+        self.assertTrue(any(q.startswith("MERGE `p.wasfun_mirror.telemetry_participants`") for q in bq.queries))
+
+    def test_full_copy_keeps_games_pruned_from_supabase(self):
+        # Owner request 2026-12-17 (old patches are no longer kept in Supabase): BigQuery is the archive, so a
+        # full copy merges into the game tables and never replaces them with what Supabase still holds.
+        for copier, source in ((m.copy_pg, fake_pg({"telemetry_matches": [{"game_hash": "g"}]}, [])),
+                               (m.copy, m.Supabase("https://x", "k", get=FakeSupabase(
+                                   {t: [] for t in m.TABLES} |
+                                   {"telemetry_matches": [{"game_hash": "g", "batch_id": "b"}]})))):
+            bq = FakeBigQuery()
+            copier(source, bq, full=True)
+            for table in m.GAME_TABLES:
+                self.assertNotIn((table, True), [(t, trunc) for t, _, trunc in bq.loads], copier.__name__)
+                self.assertFalse(any(q.startswith(f"TRUNCATE TABLE `p.wasfun_mirror.{table}`") for q in bq.queries))
+            self.assertTrue(any(q.startswith("MERGE `p.wasfun_mirror.telemetry_matches`") for q in bq.queries))
 
     def test_incremental_selects_only_games_of_batches_since_the_cursor_minus_overlap(self):
         seen = []
