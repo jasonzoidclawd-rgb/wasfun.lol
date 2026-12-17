@@ -390,7 +390,9 @@ def rounds_sql(patches: list[str], project: str | None = None) -> str:
         from match_store import table
         return (
             "SELECT TO_JSON_STRING(ARRAY(SELECT JSON_OBJECT('g', LEFT(r.game_hash, 12), 'k', r.round, "
-            "'c', r.ocr_confidence, 'f', r.offered_augment_slugs, 'rf', r.rerolled_from, "
+            "'c', r.ocr_confidence, 'f', r.offered_augment_slugs, "
+            # the copy stores this JSON column as JSON text (bigquery_mirror.to_row): unwrap it
+            "'rf', COALESCE(SAFE.PARSE_JSON(JSON_VALUE(r.rerolled_from)), r.rerolled_from), "
             "'s', r.selected_augment_slug, 'ch', p.champion_slug, 't', r.offset_seconds) "
             f"FROM {table(project, 'telemetry_round_choices')} r JOIN {table(project, 'telemetry_matches')} m "
             f"USING (game_hash) LEFT JOIN {table(project, 'telemetry_participants')} p "

@@ -3,7 +3,8 @@
 Owner card 2026-12-17 (「Supabase 只留最近 7 天」): before Supabase drops games older than seven days, the readers that
 moved to BigQuery (scripts/match_store.py) must agree with their Postgres twins on a patch Supabase still holds in
 full. Each read runs once per store; the JSON answers are compared after normalising what the two engines print
-differently (timestamp spelling, float digits, the order of rows that are sets). Exit 1 on any difference.
+differently (timestamp spelling, float digits, the order of rows that are sets), on games stored by the copy's
+newest game. Exit 1 on any difference.
 
 Env: SUPABASE_DB_URL (+ psql), BQ_MIRROR_PROJECT_ID, BQ_MIRROR_SA_JSON.
 usage: match_store_parity.py [--patch 26.24] [--previous 26.23]
@@ -13,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from datetime import datetime
 from typing import Callable
@@ -49,14 +51,14 @@ def _timestamp(text: str) -> str | None:
         return None
 
 
-def normal(value):
-    """The same value whichever engine printed it. A list of rows (all lists or objects) is a set: sorted. A list of
-    plain values (augment slugs, item ids) keeps its order."""
+def normal(value, depth: int = 0):
+    """The same value whichever engine printed it. A list of rows (all lists or objects) at the top two levels is a
+    set: sorted. Deeper lists (reroll screens, augment slugs) keep their order."""
     if isinstance(value, dict):
-        return {k: normal(v) for k, v in sorted(value.items())}
+        return {k: normal(v, depth + 1) for k, v in sorted(value.items())}
     if isinstance(value, list):
-        items = [normal(v) for v in value]
-        if items and all(isinstance(v, (list, dict)) for v in items):
+        items = [normal(v, depth + 1) for v in value]
+        if depth <= 1 and items and all(isinstance(v, (list, dict)) for v in items):
             items.sort(key=lambda v: json.dumps(v, sort_keys=True))
         return items
     if isinstance(value, float):
@@ -88,11 +90,38 @@ def differences(pg, bq, path: str = "$") -> list[str]:
     return []
 
 
+CUTOFF = re.compile(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}(\.\d{1,6})?\+00")
+
+
+def cutoff_sql(project: str) -> str:
+    return (f"SELECT FORMAT_TIMESTAMP('%Y-%m-%d %H:%M:%E6S+00', MAX(ingested_at)) "
+            f"FROM `{project}.wasfun_mirror.telemetry_matches`")
+
+
+def as_of(sql: str, project: str | None, cutoff: str) -> str:
+    """The read limited to games stored by `cutoff` (the copy's newest game), so games that arrived in Supabase
+    after the copy are not counted as differences. Only the parity check does this; the readers are unchanged."""
+    if not CUTOFF.fullmatch(cutoff):
+        raise ValueError(f"cutoff {cutoff!r}")
+    if project is None:
+        pattern = r"(?<![\w.`])(?:public\.)?telemetry_matches(?= m\b)"
+        limited = f"(select * from public.telemetry_matches where ingested_at <= '{cutoff}'::timestamptz)"
+    else:
+        pattern = re.escape(f"`{project}.wasfun_mirror.telemetry_matches`") + r"(?= m\b)"
+        limited = (f"(SELECT * FROM `{project}.wasfun_mirror.telemetry_matches` "
+                   f"WHERE ingested_at <= TIMESTAMP '{cutoff}')")
+    out, n = re.subn(pattern, lambda _m: limited, sql)
+    if n != 1:
+        raise ValueError(f"expected one matches table in the read, found {n}")
+    return out
+
+
 def compare(patch: str, previous: str | None, pg: Runner, bq: Runner, project: str) -> dict:
-    report: dict = {"patch": patch, "previous": previous, "reads": {}}
+    cutoff = bq(cutoff_sql(project))
+    report: dict = {"patch": patch, "previous": previous, "cutoff": cutoff, "reads": {}}
     for name, build in reads(patch, previous).items():
-        a = normal(json.loads(pg(build(None)) or "null"))
-        b = normal(json.loads(bq(build(project)) or "null"))
+        a = normal(json.loads(pg(as_of(build(None), None, cutoff)) or "null"))
+        b = normal(json.loads(bq(as_of(build(project), project, cutoff)) or "null"))
         diffs = differences(a, b)
         entry: dict = {"same": not diffs}
         if isinstance(a, dict) and "matches" in a:
