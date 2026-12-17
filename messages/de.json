@@ -168,7 +168,12 @@
     "communityTitle": "Tritt dem WASFUN.LOL-Discord bei",
     "communityBody": "Frag, wie eine Augmentierung funktioniert, tausch Builds aus und sprich mit anderen über die Patches. Kanäle auf 繁體中文, English, 한국어, 简体中文.",
     "communityDiscord": "Discord beitreten",
-    "communityYoutube": "Auf YouTube ansehen"
+    "communityYoutube": "Auf YouTube ansehen",
+    "guidesTitle": "Strategie-Guides",
+    "allGuides": "Alle Guides →",
+    "editorialTitle": "Unabhängige ARAM-Mayhem-Analysen & Guides",
+    "editorialBody": "wasfun.lol verbindet aktuelle Patch-Tier-Listen und Augment-Auswertungen mit eigenen Guides zu Runden-Mechaniken, Reroll-Entscheidungen und typischen Fehlkäufen in ARAM Mayhem.",
+    "editorialAboutLink": "Über uns & Methodik →"
   },
   "dashboard": {
     "patchLive": "Patch {patch} ist live",
@@ -1293,11 +1298,11 @@
     "s2Title": "Der Dienst",
     "s2Body": "wasfun.lol bietet informative Analysen zu ARAM: Chaos – Tier-Listen, Augmentierungsbewertungen und einen Entscheidungsberater. Wir können Funktionen jederzeit hinzufügen, ändern oder entfernen.",
     "s3Title": "Konten und Mitgliedschaft",
-    "s3Body": "Einige Funktionen erfordern eine Anmeldung mit Google und eine aktive Mitgliedschaft. Die Mitgliedschaft wird über Einladungs- oder Testcodes oder ein kostenpflichtiges Abonnement gewährt. Abonnements werden von Stripe monatlich oder jährlich abgerechnet, verlängern sich automatisch bis zur Kündigung und können jederzeit unter „Abrechnung verwalten“ gekündigt werden; der Zugang bleibt bis zum Ende des bezahlten Zeitraums bestehen. Ein erstes Abonnement kann eine kostenlose Testphase enthalten, die bei ihrem Ende berechnet wird, sofern du nicht vorher kündigst. Bei Missbrauch oder Verstößen gegen diese Bedingungen können wir den Zugang sperren oder entziehen.",
+    "s3Body": "Einige Funktionen erfordern eine Anmeldung über Google oder E-Mail und eine aktive Mitgliedschaft. Die Mitgliedschaft wird über Einladungs-, Test- oder Prepaid-Codes oder über kostenpflichtige Abonnements bzw. Pässe über Paddle oder Stripe gewährt. Wiederkehrende Abonnements verlängern sich automatisch bis zur Kündigung unter „Abrechnung verwalten“, wobei der Zugang bis zum Ende des bezahlten Zeitraums bestehen bleibt. Bei Missbrauch oder Verstößen gegen diese Bedingungen können wir den Zugang sperren oder entziehen.",
     "s4Title": "Zulässige Nutzung",
     "s4Body": "Scrape, überlaste, analysiere durch Reverse Engineering, verkaufe weiter oder veröffentliche den Dienst oder seine Daten nicht erneut, und greife nicht mit automatisierten Tools auf ihn zu, außer wir erlauben es ausdrücklich.",
     "s5Title": "Spieldaten und Marken",
-    "s5Body": "Inhalte von League of Legends sind Eigentum von Riot Games. wasfun.lol ist ein unabhängiges Fanprojekt und steht weder in Verbindung mit Riot Games noch wird es von Riot Games unterstützt oder gesponsert.",
+    "s5Body": "Inhalte von League of Legends sind Eigentum von Riot Games. wasfun.lol ist ein unabhängiges Fanprojekt und steht weder in Verbindung mit Riot Games noch wird es von Riot Games unterstützt oder gesponsert. Daten und Beschreibungen zu Champions, Gegenständen und Augments nutzen Material von Riot Data Dragon, CommunityDragon und dem League of Legends Wiki gemäß CC BY-SA 4.0.",
     "s6Title": "Keine Gewährleistung",
     "s6Body": "Rankings und Empfehlungen dienen nur der Information und werden „wie besehen“ bereitgestellt, ohne jede Garantie für Richtigkeit, Verfügbarkeit oder Ergebnisse im Spiel.",
     "s7Title": "Haftungsbeschränkung",
@@ -1324,14 +1329,17 @@
     "dataBody_aramhex": "Die Spieldaten stammen von AramHex und Riots Data Dragon. Etwas falsch? Sag uns Bescheid, wir korrigieren es.",
     "dataBody_wasfun": "Spieldaten stammen aus wasfun.lols eigener Spielzählung und Riots Data Dragon. Etwas Falsches entdeckt? Sag uns Bescheid, wir beheben es.",
     "formIntro": "Am schnellsten erreichst du uns über das Meldeformular:",
-    "formLink": "Hilf uns, besser zu werden"
+    "formLink": "Hilf uns, besser zu werden",
+    "discordIntro": "Lieber im Community-Chat? Komm auf unseren",
+    "discordLink": "Discord",
+    "relatedTitle": "Richtlinien & Seiteninfos"
   },
   "privacy": {
     "title": "Datenschutz & Datennutzung",
     "lastUpdated": "Zuletzt aktualisiert am {date}",
     "intro": "Diese Richtlinie erklärt, was wasfun.lol erhebt, warum, und welche Wahlmöglichkeiten du hast. Wir erheben so wenig wie möglich.",
     "s1Title": "Was wir erheben",
-    "s1Body": "Wenn du dich anmeldest, speichern wir die E-Mail-Adresse deines Kontos (über die Google-Anmeldung) und deinen gespeicherten Entscheidungsverlauf. Wir nutzen Microsoft Clarity, um zu sehen, wie die Seite genutzt wird: Nutzungsstatistiken, Heatmaps und Sitzungsaufzeichnungen, in denen eingegebener Text verdeckt ist. Clarity setzt Cookies, außer im EWR, im Vereinigten Königreich und in der Schweiz, wo es ohne deine Einwilligung keine setzt. Außerdem nutzen wir Google Analytics, um Besuche zu zählen und zu sehen, welche Seiten gelesen werden, wie weit nach unten gescrollt wird und welchen Links auf der Website gefolgt wird. Google Analytics setzt Cookies, außer im EWR, im Vereinigten Königreich und in der Schweiz, wo es ohne deine Einwilligung keine setzt und Google nur cookielose Messdaten sendet.",
+    "s1Body": "Wenn du dich anmeldest, speichern wir die E-Mail-Adresse deines Kontos (über Google oder E-Mail-Anmeldung) und deinen gespeicherten Entscheidungsverlauf. Wir nutzen Microsoft Clarity, um zu sehen, wie die Seite genutzt wird: Nutzungsstatistiken, Heatmaps und Sitzungsaufzeichnungen, in denen eingegebener Text verdeckt ist. Clarity setzt Cookies, außer im EWR, im Vereinigten Königreich und in der Schweiz, wo es ohne deine Einwilligung keine setzt. Außerdem nutzen wir Google Analytics, um Besuche zu zählen und zu sehen, welche Seiten gelesen werden, wie weit nach unten gescrollt wird und welchen Links auf der Website gefolgt wird. Google Analytics setzt Cookies, außer im EWR, im Vereinigten Königreich und in der Schweiz, wo es ohne deine Einwilligung keine setzt und Google nur cookielose Messdaten sendet.",
     "s2Title": "Spiele teilen mit wasfun.app",
     "s2Body": "Die Nutzung von wasfun.app, unserem kostenlosen Desktop-Overlay, setzt voraus, dass du dem Teilen deiner Spiele zustimmst. Nach jedem Spiel liest es deine eigenen letzten ARAM: Chaos-Spiele aus dem League-Client und lädt sie mit einem anonymen Installationsschlüssel hoch: einen verschlüsselten Code pro Spiel, den Patch, Spieldauer und Siegerteam, den Server, auf dem es gespielt wurde (etwa TW2 oder NA1), für jeden Spieler Champion, Beschwörerzauber, Augmentierungen, Gegenstände, Kills, Tode, Assists und Schaden sowie die Augment-Karten, die das Overlay auf deinem Bildschirm gelesen hat, mit deinem Level beim jeweiligen Bildschirm. Es sendet nie die Riot ID, den Namen, die Konto-ID oder Chats von irgendwem und lädt höchstens 1000 pro Tag hoch. In der Championauswahl von ARAM: Chaos liest es außerdem die letzten Chaos-Spiele der Spieler in deinem eigenen Team (nie des gegnerischen Teams und nie von Spielern, die ihren Namen verbergen), um ihre Wertung und ihren Rang im Team auf deinem Bildschirm zu zeigen, und lädt diese Spiele in derselben anonymen Form hoch, ohne Augment-Karten. Der Tray-Schalter „Show teammates' recent games“ schaltet es ab. Um das Teilen zu beenden, deinstalliere die App. Ist der Client im Leerlauf, liest es außerdem die Spiele des aktuellen Patches von Spielern aus deinen Spielen und von Spielern aus den dort gefundenen Spielen und sendet sie in derselben anonymen Form. Wenn du ein Replay eines deiner Spiele gespeichert hast, liest es aus dieser Datei außerdem drei Zahlen pro Spieler, Heilung auf Verbündete, Schilde auf Verbündete und den Schaden seiner Augments, und sendet sie nur mit Champion und Team, sonst nichts aus der Datei. Bei jedem Upload speichern wir außerdem das Land, das Bundesland bzw. die Provinz, die Stadt und den ungefähren Standort (auf etwa 10 km gerundet), die Cloudflare für die Verbindung meldet; deine IP-Adresse speichern wir nie.",
     "s3Title": "Werbung",
@@ -1342,7 +1350,7 @@
     "s5Title": "Speicherdauer",
     "s5Body": "Rohe Collector-Uploads werden nach 30 Tagen gelöscht; langfristig bleiben nur anonymisierte Aggregate gespeichert. Du kannst jederzeit die Löschung deiner Kontodaten beantragen.",
     "s6Title": "Mit wem wir Daten teilen",
-    "s6Body": "Wir nutzen Google (Anmeldung, Werbung und Nutzungsanalyse mit Google Analytics), Microsoft (Nutzungsanalyse mit Clarity), Supabase (Authentifizierung und Speicherung) und Stripe (Zahlungen, für Mitglieder mit Abonnement) als Dienstleister. Kartendaten gehen an Stripe und erreichen nie unsere Server; wir speichern nur die Kunden- und Abonnement-IDs von Stripe und deren Status. Wir verkaufen deine personenbezogenen Daten nicht. Außerdem speichern wir eine Kopie der anonymen Matchdaten, die das Overlay hochlädt, in Google Cloud (BigQuery) und eine verschlüsselte Sicherung unserer Datenbank in Google Drive.",
+    "s6Body": "Wir nutzen Google (Anmeldung, Werbung und Nutzungsanalyse mit Google Analytics), Microsoft (Nutzungsanalyse mit Clarity), Supabase (Authentifizierung und Speicherung) sowie Paddle oder Stripe (Zahlungen, für Abonnements oder Pässe) als Dienstleister. Zahlungsdaten gehen direkt an den Zahlungsanbieter und erreichen nie unsere Server; wir speichern nur Kunden-, Transaktions- oder Abonnement-IDs sowie deren Status. Wir verkaufen deine personenbezogenen Daten nicht. Außerdem speichern wir eine Kopie der anonymen Matchdaten, die das Overlay hochlädt, in Google Cloud (BigQuery) und eine verschlüsselte Sicherung unserer Datenbank in Google Drive.",
     "s7Title": "Deine Wahlmöglichkeiten",
     "s7Body": "Ändere deine Anzeigeneinstellungen in Googles Einwilligungsmeldung (EWR, Vereinigtes Königreich und Schweiz) oder in Googles „Mein Werbecenter“ (myadcenter.google.com), oder kontaktiere uns, um deine Daten einzusehen oder zu löschen.",
     "s8Title": "Kontakt",
@@ -1351,7 +1359,8 @@
     "s9Status": "Die Dankesseite verlinkt die eigene Seite deiner Meldung, auf der unsere Antworten erscheinen. Sie zeigt nur unsere Antworten, nie deinen Text, und wird 180 Tage nach der Meldung gelöscht.",
     "s9Public": "Wenn du „Meine Meldung auch öffentlich auf GitHub posten“ angehakt lässt, wird dein Text mit Seite, Sprache, Overlay-Version und Patch zusätzlich als öffentliches Issue auf GitHub gepostet, wo ihn jeder lesen kann. Screenshots, der Name deines Browsers und deine E-Mail werden nie veröffentlicht.",
     "s9Email": "Wenn du eine E-Mail-Adresse angibst, nutzen wir sie nur, um dir über unseren E-Mail-Versanddienst unsere Antworten auf diese Meldung zu schicken, und löschen sie 90 Tage nach dem Senden der Meldung.",
-    "s9Body": "Wenn du über das Formular „Hilf uns, besser zu werden“ eine Meldung sendest, auch über das Menü des Overlays, speichern wir deinen Text, Screenshots, Seite und Sprache, die Overlay-Version, den Patch der Website zu diesem Zeitpunkt und den Namen deines Browsers, um das Problem nachzustellen und zu beheben. Deine IP-Adresse speichern wir nicht, und wir verknüpfen die Meldung mit keinem Konto. Nur das wasfun.lol-Team sieht Meldungen; Screenshots werden nach 14 Tagen gelöscht."
+    "s9Body": "Wenn du über das Formular „Hilf uns, besser zu werden“ eine Meldung sendest, auch über das Menü des Overlays, speichern wir deinen Text, Screenshots, Seite und Sprache, die Overlay-Version, den Patch der Website zu diesem Zeitpunkt und den Namen deines Browsers, um das Problem nachzustellen und zu beheben. Deine IP-Adresse speichern wir nicht, und wir verknüpfen die Meldung mit keinem Konto. Nur das wasfun.lol-Team sieht Meldungen; Screenshots werden nach 14 Tagen gelöscht.",
+    "s4ThirdParty": "Du kannst Cookies bestimmter Drittanbieter für personalisierte Werbung auch über <aboutads>aboutads.info</aboutads> deaktivieren und unter <partner>Wie Google Daten von Websites oder Apps verwendet, auf bzw. in denen unsere Dienste genutzt werden</partner> mehr erfahren."
   },
   "about": {
     "title": "Über wasfun.lol",
@@ -1370,7 +1379,14 @@
     "gearDisclosure": "Einige davon sind Affiliate-Links: Kaufst du über einen davon, erhält wasfun.lol eine kleine Provision, ohne Mehrkosten für dich. Als Amazon-Partner verdient wasfun.lol an qualifizierten Verkäufen.",
     "contactTitle": "Kontakt",
     "contactBody": "Du hast eine Frage, einen Datenfehler gefunden oder möchtest Feedback geben? Melde dich gerne bei uns.",
-    "contactLink": "Zur Kontaktseite"
+    "contactLink": "Zur Kontaktseite",
+    "editorialTitle": "Guides & redaktionelle Analysen",
+    "editorialBody": "Neben den aktuellen Patch-Tabellen erklärt unser redaktioneller Bereich die Rundenmechanik von ARAM Mayhem, Klassensynergien, schwache Fallen und wichtige Patch-Änderungen.",
+    "editorialGuidesLink": "Guides lesen →",
+    "editorialAugmentsLink": "Alle Augments durchsuchen →",
+    "editorialPatchNotesLink": "Aktuelle Patch-Notizen →",
+    "fundingTitle": "Wie sich wasfun.lol finanziert",
+    "fundingBody": "Nachschlagewerke, Tier-Listen, Guides und Patch-Übersichten bleiben für alle kostenlos. Hosting und laufende Datenerfassung werden über Werbung auf geeigneten freien Seiten, optionale Member- und VIP-Pakete sowie freiwillige Unterstützung gedeckt."
   },
   "auth": {
     "signIn": {
@@ -2334,5 +2350,13 @@
     "loading": "Member-Statistiken werden geladen…",
     "failed": "Member-Statistiken konnten nicht geladen werden.",
     "none": "Für diese Seite gibt es noch keine Member-Statistiken."
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "body": "Diese Seite existiert nicht oder wurde nach einem ARAM-Mayhem-Patch verschoben.",
+    "homeLink": "Zur Startseite",
+    "guidesLink": "Guides ansehen",
+    "championsLink": "Alle Champions",
+    "augmentsLink": "Alle Augments"
   }
 }

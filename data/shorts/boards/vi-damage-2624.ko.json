@@ -1,0 +1,343 @@
+{
+  "header": [
+    "바이 *82만 피해* [[c:vi-dmg-total]]",
+    "2등의 두 배 넘게, 어떻게? [[c:vi-dmg-vs-2nd]]"
+  ],
+  "game_audio": true,
+  "voice": "ko-KR-InJoonNeural",
+  "rate": "+15%",
+  "clip_starts": {
+    "media-ko/vi-t0115.webm": 115.0,
+    "media-ko/vi-t0575.webm": 575.05,
+    "media-ko/vi-t0940.webm": 939.9,
+    "media-ko/vi-t1257.webm": 1257.0,
+    "media-ko/vi-t1522.webm": 1521.8,
+    "media-ko/vi-t1602.webm": 1602.0,
+    "media-ko/vi-t1774.webm": 1774.0,
+    "media-ko/vi-t1814.webm": 1814.0,
+    "media-ko/vi-t1745.webm": 1745.0
+  },
+  "kills": {
+    "claim": "vi-kills-all",
+    "times": [
+      128.98,
+      590.71,
+      952.0,
+      974.07,
+      1272.68,
+      1537.13,
+      1609.18,
+      1748.98,
+      1760.55,
+      1769.39,
+      1799.08
+    ]
+  },
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "media-ko/vi-t1602.webm",
+      "from": 3.0,
+      "seconds": 3.1,
+      "say": "바이 피해량 82만 돌파, 게임 최고! [[c:vi-dmg-total]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/vi-t1602.webm",
+      "from": 6.1,
+      "seconds": 3.1,
+      "zoom": {
+        "at": 0.3,
+        "scale": 1.5,
+        "focus": [
+          0.46,
+          0.72
+        ]
+      },
+      "say": "2등의 두 배 넘게, 거의 다 물리 피해! [[c:vi-dmg-vs-2nd]][[c:vi-phys-share]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/vi-t0115.webm",
+      "from": 11.5,
+      "seconds": 3.5,
+      "say": "처음부터! 첫 싸움에서 적 앞라인부터 잡는다. [[c:vi-kills-all]]"
+    },
+    {
+      "kind": "cards",
+      "seconds": 6.6,
+      "tag": "Riot 게임 파일로 재구성",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/stuckinherewithme_small.png",
+          "name": "도망갈 수 없어",
+          "rarity": "prismatic",
+          "text": "궁극기를 사용한 후 2초 동안 피해량 감소를 50% 획득합니다. 이후 안에 있는 적을 2초 동안 도발합니다. 궁극기 스킬 가속이 30 증가합니다. [[c:vi-riot-ko]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/steadfastpresence_small.png",
+          "name": "더욱 굳건한 태세",
+          "rarity": "gold",
+          "text": "20%의 강인함을 얻습니다. 추가 방어력 및 마법 저항력이 16% 증가합니다. 체력이 최대 체력의 40% 아래일 때 32%의 방어력 및 마법 저항력과 40%의 강인함으로 증가합니다. [[c:vi-riot-ko]]"
+        }
+      ],
+      "say": "도망갈 수 없어: 궁 후 피해 절반, 도발. 더욱 굳건한 태세: 체력 낮으면 저항 두 배. [[c:vi-aug-stuck]][[c:vi-aug-steadfast]][[c:vi-riot-ko]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/vi-t0575.webm",
+      "from": 12.95,
+      "seconds": 3.2,
+      "say": "정지 명령으로 뒷라인 고정, 빨간 원이 도발! [[c:vi-r-name]][[c:vi-riot-ko]][[c:vi-aug-stuck]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/vi-t0575.webm",
+      "from": 16.15,
+      "seconds": 2.8,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.5,
+        "focus": [
+          0.16,
+          0.84
+        ]
+      },
+      "say": "집중 공격 버티고 뒷라인 처치! [[c:vi-kills-all]]"
+    },
+    {
+      "kind": "cards",
+      "seconds": 5.0,
+      "tag": "Riot 게임 파일로 재구성",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/typhoon_small.png",
+          "name": "태풍",
+          "rarity": "silver",
+          "text": "기본 공격 시 추가 대상에게 투사체를 발사해 30%의 피해를 입히고 적중 시 효과를 적용합니다. [[c:vi-riot-ko]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_silver.png",
+          "name": "흡수",
+          "rarity": "silver"
+        }
+      ],
+      "say": "나머지는 태풍, 투사체에 적중 시 효과, [[c:vi-aug-typhoon]][[c:vi-riot-ko]] 그리고 흡수. [[c:vi-aug-siphon]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/vi-t0940.webm",
+      "from": 9.1,
+      "seconds": 3.5,
+      "say": "적 앞라인이 거대해도 첫 목표부터 쓰러뜨린다! [[c:vi-kills-all]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/vi-t0940.webm",
+      "from": 31.6,
+      "seconds": 3.5,
+      "zoom": {
+        "at": 0.3,
+        "scale": 1.4,
+        "focus": [
+          0.45,
+          0.38
+        ]
+      },
+      "say": "적 앞라인이 115만 넘게 회복해도 뚫어버린다! [[c:vi-enemy-front]][[c:vi-kills-all]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/vi-t1257.webm",
+      "from": 12.5,
+      "seconds": 4.3,
+      "zoom": {
+        "at": 1.6,
+        "scale": 1.45,
+        "focus": [
+          0.43,
+          0.62
+        ]
+      },
+      "say": "포탑 밑 궁으로 고정, 도발하고 바로 처치! [[c:vi-aug-stuck]][[c:vi-kills-all]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/vi-t1522.webm",
+      "from": 9.8,
+      "seconds": 4.9,
+      "build": {
+        "at": 0.2,
+        "title": "바이 최종 아이템",
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3084_tank_t4_heartsteel.png",
+            "name": "강철심장"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3153_fighter_t3_bladeoftheruinedking.png",
+            "name": "몰락한 왕의 검"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6675_navoriflickerblade.png",
+            "name": "나보리 명멸검"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6676_marksman_t3_thecollector.png",
+            "name": "징수의 총"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3073_hexaegis.png",
+            "name": "실험적 마공학판"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3036_marksman_t3_dominikregards.png",
+            "name": "도미닉 경의 인사"
+          }
+        ]
+      },
+      "say": "강철심장, 몰락한 왕의 검, 나보리, 징수의 총. [[c:vi-items]][[c:vi-riot-ko]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/vi-t1522.webm",
+      "from": 14.7,
+      "seconds": 5.2,
+      "say": "마공학판, 도미닉 경의 인사까지. 태풍이 핵심일까? [[c:vi-items]][[c:vi-riot-ko]][[c:vi-aug-typhoon]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/vi-t1745.webm",
+      "from": 0.5,
+      "seconds": 4.5,
+      "say": "마지막 한타! 궁으로 뒷라인 고정, 앞라인까지 도발! [[c:vi-aug-stuck]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/vi-t1745.webm",
+      "from": 5.0,
+      "seconds": 3.5,
+      "say": "체력 여유, 이번 게임 회복량 11만 5천 이상! [[c:vi-heal]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/vi-t1745.webm",
+      "from": 8.5,
+      "seconds": 3.5,
+      "say": "포탑까지 쫓아가 거대한 앞라인을 두드린다!"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/vi-t1745.webm",
+      "from": 12.0,
+      "seconds": 4.2,
+      "zoom": {
+        "at": 2.4,
+        "scale": 1.45,
+        "focus": [
+          0.47,
+          0.62
+        ]
+      },
+      "say": "앞라인 체력 바닥, 먼저 처치! [[c:vi-kills-all]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/vi-t1745.webm",
+      "from": 16.2,
+      "seconds": 4.0,
+      "say": "물러서지 않고 계속, 주먹이 멈추지 않는다!"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/vi-t1745.webm",
+      "from": 20.2,
+      "seconds": 4.2,
+      "zoom": {
+        "at": 2.5,
+        "scale": 1.5,
+        "focus": [
+          0.44,
+          0.6
+        ]
+      },
+      "say": "버티고 반격, 다음 상대도 뚫어버린다! [[c:vi-kills-all]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/vi-t1745.webm",
+      "from": 24.4,
+      "seconds": 2.6,
+      "zoom": {
+        "at": 0.2,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/vi-t1745.webm",
+      "from": 27.0,
+      "seconds": 2.5,
+      "say": "최대 연속 처치는 더블 킬. [[c:vi-largest-multi]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/vi-t1745.webm",
+      "from": 29.5,
+      "seconds": 3.4,
+      "say": "적 본진으로, 마지막 거대 앞라인을 포위!"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/vi-t1774.webm",
+      "from": 22.5,
+      "seconds": 4.0,
+      "zoom": {
+        "at": 1.8,
+        "scale": 1.45,
+        "focus": [
+          0.5,
+          0.5
+        ]
+      },
+      "say": "마지막 앞라인 쓰러짐, 21번째 킬! [[c:vi-kda]][[c:vi-kills-all]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/vi-t1814.webm",
+      "from": 2.3,
+      "seconds": 4.1,
+      "say": "넥서스로 직행, 21킬 17데스 35어시스트 승리! [[c:vi-kda]][[c:vi-win]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/vi-t1814.webm",
+      "from": 6.4,
+      "seconds": 2.8,
+      "say": "총 피해량 821,467! [[c:vi-dmg-total]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/vi-t1814.webm",
+      "from": 9.2,
+      "seconds": 3.7,
+      "say": "82만, 태풍의 두 번째 대상 적중 효과 덕분일까? [[c:vi-dmg-total]][[c:vi-aug-typhoon]]"
+    }
+  ],
+  "caption_width": 16
+}

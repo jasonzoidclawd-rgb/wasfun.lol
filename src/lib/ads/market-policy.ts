@@ -19,7 +19,7 @@ const PRIMARY_ONLY = new Set(["TR", "VN", "BR", "MX", "AR", "CO", "CL", "PE", "P
 /** Slots that sit where readers look: the side rails and each page's first break. */
 export const PRIMARY_PLACEMENTS = [
   "rail", "rail-augment", "rail-tier-list", "v3-augment-mid", "v3-home", "home-plans",
-  "v3-champion", "v3-champions", "v3-augments", "v3-tier-list", "v3-patch-notes",
+  "v3-champion", "v3-champions", "v3-augments", "v3-tier-list", "v3-patch-notes", "v3-guide",
 ] as const;
 
 /** Mainland China: the primary in-flow slots that carry our own promo. */

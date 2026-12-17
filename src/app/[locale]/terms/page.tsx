@@ -15,7 +15,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "terms" });
-  return pageMetadata({ locale, path: "/terms", title: t("title") });
+  return pageMetadata({ locale, path: "/terms", title: t("title"), description: t("intro") });
 }
 
 // s10 (wasfun.app game sharing) sits before the contact section.

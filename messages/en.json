@@ -168,7 +168,12 @@
     "communityTitle": "Join the WASFUN.LOL Discord",
     "communityBody": "Ask how an augment works, trade builds and talk patches with other players. Channels in 繁體中文, English, 한국어, 简体中文.",
     "communityDiscord": "Join Discord",
-    "communityYoutube": "Watch on YouTube"
+    "communityYoutube": "Watch on YouTube",
+    "guidesTitle": "Strategy guides",
+    "allGuides": "All guides →",
+    "editorialTitle": "Independent ARAM Mayhem analytics & guides",
+    "editorialBody": "wasfun.lol pairs current-patch champion tier lists and augment breakdowns with original strategy guides written around real ARAM Mayhem mechanics, round timing, and trap picks.",
+    "editorialAboutLink": "About & methodology →"
   },
   "dashboard": {
     "patchLive": "Patch {patch} is live",
@@ -1293,11 +1298,11 @@
     "s2Title": "The Service",
     "s2Body": "wasfun.lol provides informational ARAM Mayhem analytics — tier lists, augment scoring, and a decision Advisor. We may add, change, or remove features at any time.",
     "s3Title": "Accounts and membership",
-    "s3Body": "Some features require signing in with Google and an active membership. Membership is granted through invite or trial codes, or a paid subscription. Subscriptions are billed by Stripe monthly or yearly, renew automatically until cancelled, and can be cancelled anytime from Manage billing; access continues to the end of the paid period. A first subscription may include a free trial, charged when it ends unless cancelled before. We may suspend or revoke access for abuse or violation of these terms.",
+    "s3Body": "Some features require signing in (with Google or email) and an active membership. Membership is granted through invite, trial, or prepaid redeem codes, or through paid subscriptions or passes. Paid plans are billed by Paddle or Stripe; recurring subscriptions renew automatically until cancelled and can be cancelled anytime from Manage billing, with access continuing to the end of the paid period. We may suspend or revoke access for abuse or violation of these terms.",
     "s4Title": "Acceptable use",
     "s4Body": "Don't scrape, overload, reverse-engineer, resell, or republish the Service or its data, and don't use automated tools to access it except as we explicitly allow.",
     "s5Title": "Game data and trademarks",
-    "s5Body": "League of Legends content is the property of Riot Games. wasfun.lol is an independent fan project and is not affiliated with, endorsed, or sponsored by Riot Games.",
+    "s5Body": "League of Legends content is the property of Riot Games. wasfun.lol is an independent fan project and is not affiliated with, endorsed, or sponsored by Riot Games. Reference champion, item, and augment data and descriptions incorporate Riot Data Dragon, CommunityDragon, and League of Legends Wiki material available under CC BY-SA 4.0.",
     "s6Title": "No warranty",
     "s6Body": "Rankings and recommendations are informational and provided \"as is,\" without any guarantee of accuracy, availability, or in-game results.",
     "s7Title": "Limitation of liability",
@@ -1324,14 +1329,17 @@
     "dataBody_aramhex": "Game data is sourced from AramHex and Riot's Data Dragon. Spotted something wrong? Let us know and we'll fix it.",
     "dataBody_wasfun": "Game data is sourced from wasfun.lol's own game counts and Riot's Data Dragon. Spotted something wrong? Let us know and we'll fix it.",
     "formIntro": "The fastest way to reach us is the report form:",
-    "formLink": "Help us improve"
+    "formLink": "Help us improve",
+    "discordIntro": "Prefer chat? Join the community on",
+    "discordLink": "Discord",
+    "relatedTitle": "Policies & site info"
   },
   "privacy": {
     "title": "Privacy & data use",
     "lastUpdated": "Last updated {date}",
     "intro": "This policy explains what wasfun.lol collects, why, and the choices you have. We collect as little as possible.",
     "s1Title": "What we collect",
-    "s1Body": "If you sign in, we store your account email (via Google sign-in) and your saved decision history. We use Microsoft Clarity to see how visitors use the site, through usage statistics, heatmaps and session recordings with typed text masked. Clarity sets cookies, except in the EEA, the UK and Switzerland, where it sets none without your consent. We also use Google Analytics to count visits and see which pages are read, how far down they are scrolled and which links on the site are followed. Google Analytics sets cookies, except in the EEA, the UK and Switzerland, where it sets none without your consent and sends Google only cookieless measurements.",
+    "s1Body": "If you sign in, we store your account email (via Google or email sign-in) and your saved decision history. We use Microsoft Clarity to see how visitors use the site, through usage statistics, heatmaps and session recordings with typed text masked. Clarity sets cookies, except in the EEA, the UK and Switzerland, where it sets none without your consent. We also use Google Analytics to count visits and see which pages are read, how far down they are scrolled and which links on the site are followed. Google Analytics sets cookies, except in the EEA, the UK and Switzerland, where it sets none without your consent and sends Google only cookieless measurements.",
     "s2Title": "wasfun.app game sharing",
     "s2Body": "Using wasfun.app, our free desktop overlay, requires accepting game sharing. After each game it reads your own recent ARAM Mayhem games from the League client and uploads them with an anonymous install key: a scrambled game code, the patch, the game's length and winning team, the server it was played on (such as TW2 or NA1), each player's champion, summoner spells, augments, items, kills, deaths, assists and damage, and the augment cards the overlay read on your screen, with your level when each screen appeared. It never sends anyone's Riot ID, name, account ID or chat, and uploads at most 1000 a day. In ARAM Mayhem champion select it also reads the recent Mayhem games of the players on your own team (never the other team, and never a player who hides their name) to show their score and in-team rank on your screen, and uploads those games in the same anonymous form, without augment cards. The tray switch \"Show teammates' recent games\" turns it off. To stop sharing, uninstall the app. While the client is idle, it also reads current-patch games of the players in your games and of the players in the games it finds there, and sends them in the same anonymous form. If you saved a replay of one of your games, it also reads three numbers per player from that file, healing on teammates, shielding on teammates and the damage their augments dealt, and sends them with the champion and team, nothing else from the file. With each upload we also keep the country, state or province, city and approximate location (rounded to about 10 km) that Cloudflare reports for the connection; we never store your IP address.",
     "s3Title": "Advertising",
@@ -1342,7 +1350,7 @@
     "s5Title": "Data retention",
     "s5Body": "Raw collector uploads are deleted after 30 days; only de-identified aggregates are kept long-term. You can request deletion of your account data at any time.",
     "s6Title": "Who we share with",
-    "s6Body": "We use Google (sign-in, ads and Google Analytics usage analytics), Microsoft (Clarity usage analytics), Supabase (authentication and storage) and Stripe (payments, for members who subscribe) as service providers. Card details go to Stripe and never reach our servers; we store only Stripe customer and subscription ids and their status. We don't sell your personal data. We also keep a copy of the anonymous match data the overlay uploads in Google Cloud (BigQuery), and an encrypted backup of our database in Google Drive.",
+    "s6Body": "We use Google (sign-in, ads and Google Analytics usage analytics), Microsoft (Clarity usage analytics), Supabase (authentication and storage) and Paddle or Stripe (payments, for members who subscribe or buy passes) as service providers. Payment details go directly to the payment processor and never reach our servers; we store only customer, transaction, or subscription ids and their status. We don't sell your personal data. We also keep a copy of the anonymous match data the overlay uploads in Google Cloud (BigQuery), and an encrypted backup of our database in Google Drive.",
     "s7Title": "Your choices",
     "s7Body": "Change your ad choices in Google's consent message (EEA, UK and Switzerland) or in Google's My Ad Center (myadcenter.google.com), or contact us to access or delete your data.",
     "s8Title": "Contact",
@@ -1351,7 +1359,8 @@
     "s9Status": "The thank-you page links to your report's own page, where our replies appear. It shows only our replies, never what you wrote, and is deleted 180 days after the report.",
     "s9Public": "If you leave \"Also post my report publicly on GitHub\" ticked, the text you wrote, with the page, language, overlay version and patch, is also posted as a public issue on GitHub, where anyone can read it. Screenshots, your browser's name and your email are never posted.",
     "s9Email": "If you give an email address, we use it only to send you our replies to that report, through our email delivery provider, and delete it 90 days after you sent the report.",
-    "s9Body": "When you send a report through the \"Help us improve\" form, including from the overlay's menu, we keep what you wrote, any screenshots, the page and language, the overlay version, the patch the site was on and your browser's name, so we can reproduce and fix the problem. We do not store your IP address or link the report to an account. Only the wasfun.lol team sees reports; screenshots are deleted after 14 days."
+    "s9Body": "When you send a report through the \"Help us improve\" form, including from the overlay's menu, we keep what you wrote, any screenshots, the page and language, the overlay version, the patch the site was on and your browser's name, so we can reproduce and fix the problem. We do not store your IP address or link the report to an account. Only the wasfun.lol team sees reports; screenshots are deleted after 14 days.",
+    "s4ThirdParty": "You can also opt out of some third-party vendors' use of cookies for personalized advertising by visiting <aboutads>aboutads.info</aboutads>, and learn more in <partner>How Google uses information from sites or apps that use our services</partner>."
   },
   "about": {
     "title": "About wasfun.lol",
@@ -1370,7 +1379,14 @@
     "gearDisclosure": "Some of these are affiliate links: if you buy through one, wasfun.lol earns a small commission at no extra cost to you. As an Amazon Associate, wasfun.lol earns from qualifying purchases.",
     "contactTitle": "Contact",
     "contactBody": "Have a question, found a data issue, or want to share feedback? Please get in touch.",
-    "contactLink": "Visit the contact page"
+    "contactLink": "Visit the contact page",
+    "editorialTitle": "Guides & original research",
+    "editorialBody": "Alongside live patch data tables, our editorial section covers core ARAM Mayhem mechanics, class-wide augment synergies, trap picks to avoid, and detailed patch breakdowns.",
+    "editorialGuidesLink": "Read strategy guides →",
+    "editorialAugmentsLink": "Browse all augments →",
+    "editorialPatchNotesLink": "Latest patch notes →",
+    "fundingTitle": "How wasfun.lol stays free",
+    "fundingBody": "Core encyclopedia pages, tier lists, guides, and patch tracking remain free for every visitor. Site hosting and continuous data collection are funded by display advertising on eligible free pages, optional Member and VIP upgrades, and voluntary reader support."
   },
   "auth": {
     "signIn": {
@@ -2334,5 +2350,13 @@
     "loading": "Loading member stats…",
     "failed": "Member stats could not be loaded.",
     "none": "No member stats for this page yet."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "That page doesn't exist or may have moved after an ARAM Mayhem patch update.",
+    "homeLink": "Back to Home",
+    "guidesLink": "Browse guides",
+    "championsLink": "All champions",
+    "augmentsLink": "All augments"
   }
 }

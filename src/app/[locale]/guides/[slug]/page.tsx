@@ -6,6 +6,8 @@ import type { Locale } from "@/i18n/routing";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { GuideBody } from "@/components/guides/GuideBody";
 import { GuideList } from "@/components/guides/GuideList";
+import { AdRailFrame } from "@/components/ads/AdRailFrame";
+import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { StatsFreshLine } from "@/components/ui/StatsFreshLine";
 import { getGuide, guideParams, listGuides } from "@/lib/guides/catalog";
 import { longDate } from "@/lib/guides/dates";
@@ -65,42 +67,46 @@ export default async function GuidePage({ params }: { params: Promise<{ locale: 
   const others = listGuides(locale).filter((g) => g.slug !== slug).slice(0, 3);
 
   return (
-    <article className="pb-16 pt-10">
-      <JsonLd data={jsonLd} />
-      <header className="mb-8 max-w-[72ch]">
-        <Link href="/guides" className="bc-kicker hover:text-[var(--color-text-primary)]">
-          ← {t("title")}
-        </Link>
-        <h1 className="mt-3 font-display text-[clamp(36px,5.5vw,60px)] font-extrabold uppercase leading-[.95] text-[var(--color-text-primary)]">
-          {guide.title}
-        </h1>
-        <p className="bc-lead mt-4">{guide.description}</p>
-        <p className="bc-label mt-4 flex flex-wrap gap-x-2 leading-normal">
-          <time dateTime={guide.published}>{t("published", { date: longDate(guide.published, locale) })}</time>
-          {guide.updated !== guide.published && (
-            <>
-              <span aria-hidden="true">·</span>
-              <time dateTime={guide.updated}>{t("updated", { date: longDate(guide.updated, locale) })}</time>
-            </>
+    <AdRailFrame detailPath={route}>
+      <article className="pb-16 pt-10">
+        <JsonLd data={jsonLd} />
+        <header className="mb-8 max-w-[72ch]">
+          <Link href="/guides" className="bc-kicker hover:text-[var(--color-text-primary)]">
+            ← {t("title")}
+          </Link>
+          <h1 className="mt-3 font-display text-[clamp(36px,5.5vw,60px)] font-extrabold uppercase leading-[.95] text-[var(--color-text-primary)]">
+            {guide.title}
+          </h1>
+          <p className="bc-lead mt-4">{guide.description}</p>
+          <p className="bc-label mt-4 flex flex-wrap gap-x-2 leading-normal">
+            <time dateTime={guide.published}>{t("published", { date: longDate(guide.published, locale) })}</time>
+            {guide.updated !== guide.published && (
+              <>
+                <span aria-hidden="true">·</span>
+                <time dateTime={guide.updated}>{t("updated", { date: longDate(guide.updated, locale) })}</time>
+              </>
+            )}
+            <span aria-hidden="true">·</span>
+            <span>{tc("patchLabel", { patch: guide.patch })}</span>
+          </p>
+          {stats?.dataDate && (
+            <div className="mt-3">
+              <StatsFreshLine measuredOn={stats.dataDate}>{tb("statsUpdated", { date: shortMonthDay(stats.dataDate, locale) })}</StatsFreshLine>
+            </div>
           )}
-          <span aria-hidden="true">·</span>
-          <span>{tc("patchLabel", { patch: guide.patch })}</span>
-        </p>
-        {stats?.dataDate && (
-          <div className="mt-3">
-            <StatsFreshLine measuredOn={stats.dataDate}>{tb("statsUpdated", { date: shortMonthDay(stats.dataDate, locale) })}</StatsFreshLine>
-          </div>
+        </header>
+
+        <GuideBody blocks={guide.blocks} locale={locale} />
+
+        <V3AdSlot slot="v3-guide" className="my-10 max-w-[720px]" />
+
+        {others.length > 0 && (
+          <section aria-labelledby="more-guides" className="mt-14 max-w-[72ch]">
+            <h2 id="more-guides" className="bc-h2 mb-4">{t("more")}</h2>
+            <GuideList guides={others} locale={locale} compact />
+          </section>
         )}
-      </header>
-
-      <GuideBody blocks={guide.blocks} locale={locale} />
-
-      {others.length > 0 && (
-        <section aria-labelledby="more-guides" className="mt-14 max-w-[72ch]">
-          <h2 id="more-guides" className="bc-h2 mb-4">{t("more")}</h2>
-          <GuideList guides={others} locale={locale} compact />
-        </section>
-      )}
-    </article>
+      </article>
+    </AdRailFrame>
   );
 }

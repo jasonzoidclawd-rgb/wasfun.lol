@@ -37,7 +37,6 @@ const STATIC_PATHS = [
   "/privacy",
   "/terms",
   "/contact",
-  "/feedback",
 ] as const;
 
 async function championSlugs(): Promise<string[]> {
@@ -132,7 +131,7 @@ async function patchNotesLastModified(): Promise<Date | null> {
  * Pages whose text does not move with the data refresh: they carry no lastmod
  * rather than the statistics clock, which would claim a change twice a day.
  */
-const UNDATED_PATHS: ReadonlySet<string> = new Set(["/about", "/privacy", "/terms", "/contact", "/feedback"]);
+const UNDATED_PATHS: ReadonlySet<string> = new Set(["/about", "/privacy", "/terms", "/contact"]);
 
 /**
  * Each patch page with its own publish date: an older patch never claims the newest one's.

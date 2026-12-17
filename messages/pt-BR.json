@@ -168,7 +168,12 @@
     "communityTitle": "Entre no Discord do WASFUN.LOL",
     "communityBody": "Pergunte como um aprimoramento funciona, troque builds e converse sobre os patches com outros jogadores. Canais em 繁體中文, English, 한국어, 简体中文.",
     "communityDiscord": "Entrar no Discord",
-    "communityYoutube": "Assistir no YouTube"
+    "communityYoutube": "Assistir no YouTube",
+    "guidesTitle": "Guias de estratégia",
+    "allGuides": "Todos os guias →",
+    "editorialTitle": "Análises e guias independentes de ARAM: Desordem",
+    "editorialBody": "O wasfun.lol reúne tier lists do patch atual e análises de aprimoramentos com guias originais sobre mecânicas de rodada, rerolls e armadilhas comuns no ARAM: Desordem.",
+    "editorialAboutLink": "Sobre e metodologia →"
   },
   "dashboard": {
     "patchLive": "A atualização {patch} está no ar",
@@ -1293,11 +1298,11 @@
     "s2Title": "O Serviço",
     "s2Body": "O wasfun.lol oferece análises informativas do ARAM: Desordem — tier lists, avaliação de Aprimoramentos e um Conselheiro de decisões. Podemos adicionar, alterar ou remover recursos a qualquer momento.",
     "s3Title": "Contas e assinatura",
-    "s3Body": "Alguns recursos exigem login com o Google e uma assinatura ativa. A assinatura é concedida por códigos de convite ou de teste, ou por uma assinatura paga. As assinaturas são cobradas pela Stripe mensal ou anualmente, renovam-se automaticamente até serem canceladas e podem ser canceladas a qualquer momento em Gerenciar cobrança; o acesso continua até o fim do período pago. A primeira assinatura pode incluir um teste gratuito, cobrado ao terminar, a menos que seja cancelado antes. Podemos suspender ou revogar o acesso em caso de abuso ou violação destes termos.",
+    "s3Body": "Alguns recursos exigem login com Google ou e-mail e uma assinatura ativa. A assinatura é concedida por códigos de convite, teste ou resgate pré-pago, ou por assinaturas e passes pagos cobrados pela Paddle ou pela Stripe. Assinaturas recorrentes renovam-se automaticamente até o cancelamento em Gerenciar cobrança, com acesso até o fim do período pago. Podemos suspender ou revogar o acesso em caso de abuso ou violação destes termos.",
     "s4Title": "Uso aceitável",
     "s4Body": "Não faça scraping, não sobrecarregue, não faça engenharia reversa, não revenda nem republique o Serviço ou seus dados, e não use ferramentas automatizadas para acessá-lo, exceto quando permitirmos explicitamente.",
     "s5Title": "Dados do jogo e marcas comerciais",
-    "s5Body": "O conteúdo de League of Legends é propriedade da Riot Games. O wasfun.lol é um projeto independente de fãs e não é afiliado, endossado nem patrocinado pela Riot Games.",
+    "s5Body": "O conteúdo de League of Legends é propriedade da Riot Games. O wasfun.lol é um projeto independente de fãs e não é afiliado, endossado nem patrocinado pela Riot Games. Os dados e descrições de campeões, itens e aprimoramentos utilizam material de Riot Data Dragon, CommunityDragon e League of Legends Wiki sob licença CC BY-SA 4.0.",
     "s6Title": "Sem garantia",
     "s6Body": "As classificações e recomendações são informativas e fornecidas \"no estado em que se encontram\", sem qualquer garantia de precisão, disponibilidade ou resultados no jogo.",
     "s7Title": "Limitação de responsabilidade",
@@ -1324,14 +1329,17 @@
     "dataBody_aramhex": "Os dados do jogo vêm do AramHex e do Data Dragon da Riot. Viu algo errado? Avise e nós corrigimos.",
     "dataBody_wasfun": "Os dados do jogo vêm da contagem própria de partidas do wasfun.lol e do Data Dragon da Riot. Viu algo errado? Avise e nós corrigimos.",
     "formIntro": "O jeito mais rápido de falar com a gente é o formulário:",
-    "formLink": "Ajude a melhorar"
+    "formLink": "Ajude a melhorar",
+    "discordIntro": "Prefere conversar direto? Entre no nosso",
+    "discordLink": "Discord",
+    "relatedTitle": "Políticas e informações do site"
   },
   "privacy": {
     "title": "Privacidade e uso de dados",
     "lastUpdated": "Última atualização: {date}",
     "intro": "Esta política explica o que o wasfun.lol coleta, por que coleta e quais escolhas você tem. Coletamos o mínimo possível.",
     "s1Title": "O que coletamos",
-    "s1Body": "Se você entrar, armazenamos o e-mail da sua conta (pelo login do Google) e o seu histórico de decisões salvas. Usamos o Microsoft Clarity para entender como o site é usado, por meio de estatísticas de uso, mapas de calor e gravações de sessão com o texto digitado ocultado. O Clarity define cookies, exceto no EEE, no Reino Unido e na Suíça, onde não define nenhum sem o seu consentimento. Também usamos o Google Analytics para contar visitas e ver quais páginas são lidas, até onde são roladas e quais links do site são seguidos. O Google Analytics define cookies, exceto no EEE, no Reino Unido e na Suíça, onde não define nenhum sem o seu consentimento e envia ao Google apenas medições sem cookies.",
+    "s1Body": "Se você entrar, armazenamos o e-mail da sua conta (por login do Google ou e-mail) e o seu histórico de decisões salvas. Usamos o Microsoft Clarity para entender como o site é usado, por meio de estatísticas de uso, mapas de calor e gravações de sessão com o texto digitado ocultado. O Clarity define cookies, exceto no EEE, no Reino Unido e na Suíça, onde não define nenhum sem o seu consentimento. Também usamos o Google Analytics para contar visitas e ver quais páginas são lidas, até onde são roladas e quais links do site são seguidos. O Google Analytics define cookies, exceto no EEE, no Reino Unido e na Suíça, onde não define nenhum sem o seu consentimento e envia ao Google apenas medições sem cookies.",
     "s2Title": "Compartilhamento de partidas no wasfun.app",
     "s2Body": "Usar o wasfun.app, nossa sobreposição gratuita para desktop, exige aceitar o compartilhamento de partidas. Depois de cada partida, ele lê suas próprias partidas recentes de ARAM: Desordem no cliente do League e as envia com uma chave de instalação anônima: um código embaralhado por partida, o patch, a duração e o time vencedor, o servidor em que foi jogada (como TW2 ou NA1), e de cada jogador o campeão, feitiços de invocador, aprimoramentos, itens, abates, mortes, assistências e dano, além das cartas de aprimoramento que a sobreposição leu na sua tela, com o seu nível quando cada tela apareceu. Ele nunca envia o Riot ID, nome, ID de conta ou chat de ninguém e envia no máximo 1000 por dia. Na seleção de campeões de ARAM: Desordem, ele também lê as partidas recentes de Desordem dos jogadores do seu próprio time (nunca do time adversário nem de quem oculta o nome) para mostrar na sua tela a pontuação e a posição de cada um no time, e envia essas partidas da mesma forma anônima, sem cartas de aprimoramento. A opção da bandeja \"Show teammates' recent games\" desliga isso. Para parar de compartilhar, desinstale o app. Com o cliente ocioso, ele também lê as partidas do patch atual dos jogadores das suas partidas e dos jogadores das partidas que encontra ali, e as envia da mesma forma anônima. Se você salvou o replay de uma das suas partidas, ele também lê desse arquivo três números por jogador, cura em aliados, escudos em aliados e o dano causado pelos aprimoramentos, e os envia só com o campeão e o time, nada mais do arquivo. A cada envio, também guardamos o país, o estado ou província, a cidade e a localização aproximada (arredondada para cerca de 10 km) que a Cloudflare informa para a conexão; nunca guardamos seu endereço IP.",
     "s3Title": "Publicidade",
@@ -1342,7 +1350,7 @@
     "s5Title": "Retenção de dados",
     "s5Body": "Os envios brutos do coletor são excluídos após 30 dias; só agregados sem identificação são mantidos a longo prazo. Você pode pedir a exclusão dos dados da sua conta a qualquer momento.",
     "s6Title": "Com quem compartilhamos",
-    "s6Body": "Usamos o Google (login, anúncios e análise de uso com o Google Analytics), a Microsoft (análise de uso com o Clarity), o Supabase (autenticação e armazenamento) e a Stripe (pagamentos, para assinantes pagos) como prestadores de serviço. Os dados do cartão vão para a Stripe e nunca chegam aos nossos servidores; armazenamos só os IDs de cliente e de assinatura da Stripe e o status deles. Não vendemos seus dados pessoais. Também mantemos uma cópia dos dados anônimos de partidas enviados pelo overlay no Google Cloud (BigQuery) e um backup criptografado do nosso banco de dados no Google Drive.",
+    "s6Body": "Usamos o Google (login, anúncios e análise de uso com o Google Analytics), a Microsoft (análise de uso com o Clarity), o Supabase (autenticação e armazenamento) e a Paddle ou a Stripe (pagamentos, para membros com assinatura ou passe) como prestadores de serviço. Os dados de pagamento vão direto ao processador e nunca chegam aos nossos servidores; armazenamos apenas IDs de cliente, transação ou assinatura e seu status. Não vendemos seus dados pessoais. Também mantemos uma cópia dos dados anônimos de partidas enviados pelo overlay no Google Cloud (BigQuery) e um backup criptografado do nosso banco de dados no Google Drive.",
     "s7Title": "Suas escolhas",
     "s7Body": "Altere suas escolhas de anúncios na mensagem de consentimento do Google (EEE, Reino Unido e Suíça) ou na Minha Central de Anúncios do Google (myadcenter.google.com), ou fale conosco para acessar ou excluir seus dados.",
     "s8Title": "Contato",
@@ -1351,7 +1359,8 @@
     "s9Status": "A página de agradecimento leva à página própria do seu relato, onde nossas respostas aparecem. Ela mostra só nossas respostas, nunca o que você escreveu, e é apagada 180 dias depois do relato.",
     "s9Public": "Se você deixar marcada a opção \"Publicar meu relato também no GitHub\", o texto que você escreveu, com a página, o idioma, a versão do overlay e o patch, também é publicado como uma issue pública no GitHub, onde qualquer pessoa pode lê-lo. Capturas, o nome do seu navegador e seu e-mail nunca são publicados.",
     "s9Email": "Se você informar um e-mail, nós o usamos só para enviar nossas respostas a esse relato, por meio do nosso provedor de envio de e-mail, e o apagamos 90 dias depois do envio do relato.",
-    "s9Body": "Quando você envia um relato pelo formulário \"Ajude a melhorar\", inclusive pelo menu do overlay, guardamos o que você escreveu, as capturas de tela, a página e o idioma, a versão do overlay, o patch em que o site estava e o nome do seu navegador, para reproduzir e corrigir o problema. Não guardamos seu endereço IP nem ligamos o relato a uma conta. Só a equipe do wasfun.lol vê os relatos; as capturas são apagadas após 14 dias."
+    "s9Body": "Quando você envia um relato pelo formulário \"Ajude a melhorar\", inclusive pelo menu do overlay, guardamos o que você escreveu, as capturas de tela, a página e o idioma, a versão do overlay, o patch em que o site estava e o nome do seu navegador, para reproduzir e corrigir o problema. Não guardamos seu endereço IP nem ligamos o relato a uma conta. Só a equipe do wasfun.lol vê os relatos; as capturas são apagadas após 14 dias.",
+    "s4ThirdParty": "Você também pode desativar o uso de cookies para anúncios personalizados de certos fornecedores terceiros em <aboutads>aboutads.info</aboutads> e saber mais em <partner>Como o Google utiliza informações de sites ou apps que usam nossos serviços</partner>."
   },
   "about": {
     "title": "Sobre o wasfun.lol",
@@ -1370,7 +1379,14 @@
     "gearDisclosure": "Alguns são links de afiliado: se você comprar por um deles, o wasfun.lol recebe uma pequena comissão sem custo extra para você. Como Associado da Amazon, o wasfun.lol ganha com compras qualificadas.",
     "contactTitle": "Contato",
     "contactBody": "Tem uma dúvida, encontrou um problema nos dados ou quer dar um feedback? Entre em contato.",
-    "contactLink": "Ir para a página de contato"
+    "contactLink": "Ir para a página de contato",
+    "editorialTitle": "Guias e análise editorial",
+    "editorialBody": "Além das tabelas do patch atual, nossa seção editorial aborda as regras das rodadas de ARAM: Desordem, sinergias por classe, escolhas armadilha e mudanças importantes de cada atualização.",
+    "editorialGuidesLink": "Ler guias →",
+    "editorialAugmentsLink": "Ver todos os aprimoramentos →",
+    "editorialPatchNotesLink": "Notas do patch mais recente →",
+    "fundingTitle": "Como o wasfun.lol continua gratuito",
+    "fundingBody": "As páginas de referência, tier lists, guias e notas de patch continuam gratuitos para todos. A hospedagem e a coleta contínua de dados são mantidas por anúncios em páginas elegíveis, planos opcionais Member e VIP e apoio voluntário da comunidade."
   },
   "auth": {
     "signIn": {
@@ -2334,5 +2350,13 @@
     "loading": "Carregando estatísticas Member…",
     "failed": "Não foi possível carregar as estatísticas Member.",
     "none": "Ainda não há estatísticas Member para esta página."
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "body": "Esta página não existe ou pode ter mudado após uma atualização de patch do ARAM: Desordem.",
+    "homeLink": "Voltar ao início",
+    "guidesLink": "Ver guias",
+    "championsLink": "Todos os campeões",
+    "augmentsLink": "Todos os aprimoramentos"
   }
 }
