@@ -73,6 +73,19 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(confirmed["label"], "official")
         self.assertEqual(L.validate(self.doc), [])
 
+    def test_a_confirmed_row_is_in_game_only_with_an_explicit_tag(self):
+        # the word 實測 appears in "尚未實測" too; only a tag naming direct game evidence counts
+        def label(how):
+            kb = KB.replace("[RIOT] 26.22 公告，2026-11-03", how)
+            row = next(r for r in L.build([], kb, {"patches": {}}, None, "2026-12-17")["rows"]
+                       if r["id"].startswith("kb:confirmed-"))
+            return row["label"]
+        self.assertEqual(label("wiki 說的，尚未實測"), "unverified")
+        self.assertEqual(label("自訂房間的說法，沒有實測"), "unverified")
+        self.assertEqual(label("[RIOT] 26.22 公告，尚未實測"), "official")
+        for tag in ("[JASON]", "[實戰]", "[回放]", "[練習工具]"):
+            self.assertEqual(label(f"{tag} 2026-12-17 看到"), "in_game", tag)
+
     def test_a_file_change_riot_left_out_is_official_but_untested_in_game(self):
         row = self.by_id["files:26.23:GroupHug:numeric:values.MinRange"]
         self.assertEqual((row["label"], row["bucket"], row["first_seen_at"]), ("official", "mechanism", "2026-11-18T10:31:54Z"))

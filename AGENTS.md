@@ -88,12 +88,27 @@ from its source, never from a copy: `docs/agents/data-and-contracts.md`.
 1. Every percentage, count or "done" says what was counted and how it was
    checked. Output coverage (a number came out) is not correctness.
 2. Label each computed game number as one of: measured in game, two
-   independent implementations agree, matched an official source (Riot notes),
-   unverified (ours only). Only "measured in game" is "verified".
+   independent implementations agree, matched an official source (Riot's notes,
+   or a value or whole formula Riot's live game files state for that patch),
+   unverified (ours only). A game-file value is Riot's own number, not ours
+   (owner 2026-12-17). What the files do not state stays unverified or a named
+   gap: how values stack or combine, what triggers or crits, what counts as a
+   damage type, our names for unnamed `{hash}` fields or stat codes, wiki mode
+   overrides, PBE values before they ship, and whether the game uses the file
+   value. Only "measured in
+   game" is "verified".
 3. Tests written on the same assumptions as the code are not verification.
 4. When a piece is unknown, report a gap; never fill a default.
 5. Every number the site or overlay shows traces to its source. When one error
    is found, sweep its whole class before calling it fixed.
+6. Controlled Mayhem testing does not exist (owner 2026-12-17): no custom
+   Mayhem lobby, no Howling Abyss practice tool, dummies or bots, no way to
+   force a champion or augment, and no client or game automation (only
+   replay download and recording are allowed). Answer from existing game
+   files, telemetry and replays first; when none can settle a claim, keep it
+   an open gap naming the reading that would. Never assign the owner to hit a
+   specific roll. The Rift Practice Tool covers only pure champion or item
+   mechanics with no augment and no Mayhem-only item.
 
 ## Hard Rules (the check that enforces each: `docs/agents/rules-enforcement.md`)
 

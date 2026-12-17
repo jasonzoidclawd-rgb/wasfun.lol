@@ -20,7 +20,7 @@ owner rule 2026-11-17 (AGENTS.md "Claims about correctness"):
     two_implementations  two independent implementations agree (e.g. an Astra blind
                          recompute); no source produces it yet
     official             matched Riot's notes or Riot's raw game files
-    unverified           ours only (our files, the wiki, or nothing yet)
+    unverified           ours only (our inference on top of the files, the wiki, PBE, or nothing yet)
 
 The label says how a claim was checked; `verdict` says what the check found
 (holds / partly / contradicted / open / answered / dropped). A row is published
@@ -73,6 +73,7 @@ VERDICT_OF_STATUS = {
     "wrong": "contradicted", "needs_test": "open", "dropped": "dropped",
 }
 IN_GAME_TEST = r"練習工具|實戰|回放|截圖|場|拿到"
+IN_GAME_TAG = r"\[(JASON|實戰|回放|練習工具)\]"
 IN_GAME_GAP = "遊戲內實際效果未實測（檔案裡的數字不一定是遊戲用的那個，例如只改了提示文字）"
 
 
@@ -179,8 +180,9 @@ def kb_rows(markdown: str) -> list[dict]:
         sources = [{"kind": "knowledge_base", "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 已確認"}]
         if "[RIOT]" in how or "[CDRAGON]" in how:
             sources.append({"kind": "riot_notes" if "[RIOT]" in how else "riot_game_data", "ref": how})
-        if re.search(r"自訂|實測|\[JASON\]|custom game", how):
-            sources.append({"kind": "custom_game", "ref": how})
+        # only a tag naming direct game evidence counts: the bare word 實測 also matches "尚未實測"
+        if re.search(IN_GAME_TAG, how):
+            sources.append({"kind": "owner_in_game", "ref": how})
         digest = hashlib.sha1(conclusion.encode("utf-8")).hexdigest()[:10]
         rows.append({
             "id": f"kb:confirmed-{digest}",

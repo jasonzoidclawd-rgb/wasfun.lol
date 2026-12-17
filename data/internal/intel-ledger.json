@@ -56,12 +56,12 @@
      "at": "0:00"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/cdragon-champion-latest.json teemo TeemoQ BlindDuration [_,2.0,2.25,2.5,2.75,3.0]",
-     "note": "5 級 3.0 秒，和標題一致。韓文由我們讀，無母語校對"
+     "note": "5 級 3.0 秒，和標題一致。韓文由我們讀，無母語校對。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -601,6 +601,96 @@
    "verdict": "open",
    "gap": "需要遊戲內實測",
    "test": "卡面的攻速只給下一次攻擊、6 秒內；分身生成時複製本體哪些暫時效果、會不會一直保留，檔案沒寫（缺口）。待驗 V125",
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:dahan-BV1bGmRzzEbo-salvation-knockback-ults",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "拯救的震波擊退優先度很高，能把石頭人和腕豪放大絕途中推開。",
+   "patch": "26.24",
+   "augment": "salvation",
+   "champion": null,
+   "first_seen_at": "2026-12-17",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.bilibili.com/video/BV1bGmRzzEbo",
+     "at": "0:59"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json salvation wikiDescription (knock back 450-100 units within the first 600 units); public/data/abilities.json malphite R Unstoppable Force, sett R The Show Stopper",
+     "note": "拯救寫 600 碼內的敵方英雄會被擊退，沒寫對大絕位移中的英雄有沒有效；我們的技能檔也沒寫石頭人 R、腕豪 R 途中能不能被擊退（缺口）。待驗 V139"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "拯救寫 600 碼內的敵方英雄會被擊退，沒寫對大絕位移中的英雄有沒有效；我們的技能檔也沒寫石頭人 R、腕豪 R 途中能不能被擊退（缺口）。待驗 V139",
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:dahan-BV1bGmRzzEbo-surge-field-bugs-fixed",
+   "bucket": "bug",
+   "kind": "interaction",
+   "statement": "高能量場域回歸後的兩個 bug（飛彈實際打 4 倍、翱銳龍獸可以一直放）都已經修掉了。",
+   "patch": "26.24",
+   "augment": "surge-field",
+   "champion": null,
+   "first_seen_at": "2026-12-17",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.bilibili.com/video/BV1bGmRzzEbo",
+     "at": "0:44"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json SurgeField formulas {2a606923} 0.3 (unchanged); data/internal/patch-metadata.json midPatchUpdates (no 26.24 entry)",
+     "note": "修沒修在我們的檔案看不出來：cdragon 數字沒變（bug 本來就不在數字），我們抓到的 Riot 中途更新沒有 26.24 這條（缺口）。測法同待驗 V117（飛彈）與 V119（翱銳龍獸），不另開"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "修沒修在我們的檔案看不出來：cdragon 數字沒變（bug 本來就不在數字），我們抓到的 Riot 中途更新沒有 26.24 這條（缺口）。測法同待驗 V117（飛彈）與 V119（翱銳龍獸），不另開",
+   "predictions": [
+    {
+     "hypothesis": "已修好（影片）",
+     "formula": "同一下觸發後飛彈跳字總和 ÷ 觸發那下跳字 = 卡面 30%",
+     "expected": 0.3
+    },
+    {
+     "hypothesis": "還沒修",
+     "formula": "4 顆各 30%",
+     "expected": 1.2
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:dahan-BV1bGmRzzEbo-surge-field-winrate",
+   "bucket": "meta",
+   "kind": "winrate",
+   "statement": "高能量場域回歸後勝率排在所有增幅的倒數幾名，最適合的英雄也都是負勝率。",
+   "patch": "26.24",
+   "augment": "surge-field",
+   "champion": null,
+   "first_seen_at": "2026-12-17",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.bilibili.com/video/BV1bGmRzzEbo",
+     "at": "0:07"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "dropped",
+   "gap": null,
+   "test": null,
    "predictions": null,
    "related": []
   },
@@ -1712,7 +1802,7 @@
     {
      "kind": "ours:riot_game_data",
      "ref": "data/internal/cdragon-augment-latest.json LichBrain Calc_AP (30 + 0.04 × stat 12, StatFormula 2)",
-     "note": "對過 Riot 遊戲資料：stat 12 = 生命、StatFormula 2 = 額外；wiki 寫法相同（30 + 4% bonus health）。影片只說「再拿巫妖大腦」，轉換比例是我們算的"
+     "note": "對過 Riot 遊戲資料：stat 12 = 生命、StatFormula 2 = 額外；wiki 寫法相同（30 + 4% bonus health）。影片只說「再拿巫妖大腦」，轉換比例是我們算的。（2026-12-17：額外／總屬性是用我們的 stat 代碼對照表讀出來的，對照表不是 Riot 寫的，所以留未驗證）"
     }
    ],
    "label": "unverified",
@@ -1771,12 +1861,12 @@
      "at": "0:23"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/cdragon-item-latest.json 4633 Riftmaker description (Void Infusion)",
-     "note": "對過 Riot 遊戲資料：Gain 2% of your bonus Health as Ability Power；3100 金，和影片裝備欄第 6 件價格一致"
+     "note": "對過 Riot 遊戲資料：Gain 2% of your bonus Health as Ability Power；3100 金，和影片裝備欄第 6 件價格一致。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -2159,17 +2249,17 @@
      "at": "0:07"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/cdragon-augment-latest.json NoManaNoProblem (scripts/cdragon_formulas.py augment no-mana-no-problem)",
-     "note": "26.23：Calc_ManaToAP 10、Calc_APPerMana 1.0，另把總 AP 再提高 APAmp 15%（影片沒提這 15%）"
+     "note": "26.23：Calc_ManaToAP 10、Calc_APPerMana 1.0，另把總 AP 再提高 APAmp 15%（影片沒提這 15%）。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/undocumented-changes.json NoManaNoProblem numeric 2026-11-18",
-     "note": "26.22 是每 10 點換 0.8 AP，26.23 改成 1.0；Riot 26.23 公告沒寫這項（riot: not-listed），所以只能標 unverified，不是 official。舊的 fytzjy Ryze 那列寫 0.8 是 26.22 的值"
+     "note": "26.22 是每 10 點換 0.8 AP，26.23 改成 1.0；Riot 26.23 公告沒寫這項（riot: not-listed），只有遊戲檔。舊的 fytzjy Ryze 那列寫 0.8 是 26.22 的值"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -2340,7 +2430,7 @@
     {
      "kind": "ours:wiki",
      "ref": "public/data/augments.json bouncing-bees wikiDescription",
-     "note": "現行 wiki：蜜蜂造成「觸發那次普攻傷害的 60%」，沒說暴擊和第 4 發的已損生命加傷算不算在「那次普攻的傷害」裡；CDragon 沒有這張卡（cdragon-augment-latest.json 無此項）"
+     "note": "現行 wiki：蜜蜂造成「觸發那次普攻傷害的 60%」，沒說暴擊和第 4 發的已損生命加傷算不算在「那次普攻的傷害」裡；cdragon-augment-latest.json 沒有這張，augment-spell-calculations.json（kiwi.bin 26.24）的 BouncingBees 也沒有暴擊或第 4 發相關欄位"
     },
     {
      "kind": "ours:riot_game_data",
@@ -2351,7 +2441,7 @@
    "label": "unverified",
    "verdict": "open",
    "gap": "需要遊戲內實測",
-   "test": "現行 wiki：蜜蜂造成「觸發那次普攻傷害的 60%」，沒說暴擊和第 4 發的已損生命加傷算不算在「那次普攻的傷害」裡；CDragon 沒有這張卡（cdragon-augment-latest.json 無此項）",
+   "test": "現行 wiki：蜜蜂造成「觸發那次普攻傷害的 60%」，沒說暴擊和第 4 發的已損生命加傷算不算在「那次普攻的傷害」裡；cdragon-augment-latest.json 沒有這張，augment-spell-calculations.json（kiwi.bin 26.24）的 BouncingBees 也沒有暴擊或第 4 發相關欄位",
    "predictions": [
     {
      "hypothesis": "蜜蜂複製整發傷害（含第 4 發暴擊）",
@@ -2509,12 +2599,12 @@
      "at": "0:06"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/cdragon-augment-latest.json ARAM_CircleofDeath HealToDamageConversion 0.7, DamageRange 1000",
-     "note": "CDragon 26.23 tooltip：治療與生命回復量的 70% 轉成魔法傷害，打 1000 碼內最近的敵方英雄；wikiDescription 相同。我們的檔案說法一致，未在遊戲內量過"
+     "note": "CDragon 26.23 tooltip：治療與生命回復量的 70% 轉成魔法傷害，打 1000 碼內最近的敵方英雄；wikiDescription 相同。我們的檔案說法一致。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -4197,6 +4287,73 @@
    "related": []
   },
   {
+   "id": "creator:erdeng-6b223b5d-brass-blast-forged-by-the-master",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "大師鑄就會讓銅管爆破的傷害 +45%，因為銅管爆破算增幅本身的傷害。",
+   "patch": "26.24",
+   "augment": "forged-by-the-master",
+   "champion": null,
+   "first_seen_at": "2026-12-17",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b223b5d000000001100ceb7",
+     "at": "0:47"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json forged-by-the-master wikiDescription (item effects and augments +45%); brass-blast wikiDescription; data/internal/cdragon-augment-latest.json BrassBlast formulas",
+     "note": "wiki 寫大師鑄就加的是「裝備效果和增幅」的傷害，銅管爆破是增幅給的技能，照字面會吃到；例：18 級、300 額外物攻、0 魔攻的滿蓄 = 700 + 1.25 × 300 = 1075，×1.45 = 1558.75（魔抗前，未驗證）。換掉召喚師技能的增幅算不算「增幅傷害」只有 wiki 字面，沒有實測"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:erdeng-6b223b5d-brass-blast-jeweled-gauntlet",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "珠光護手能讓銅管爆破暴擊（影片列為可聯動的增幅，留言也問到）。",
+   "patch": "26.24",
+   "augment": "jeweled-gauntlet",
+   "champion": null,
+   "first_seen_at": "2026-12-17",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b223b5d000000001100ceb7",
+     "at": "0:44"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json jeweled-gauntlet wikiDescription (your abilities can critically strike); brass-blast wikiDescription (replaces a summoner spell)",
+     "note": "珠光護手寫「技能」能暴擊，銅管爆破在召喚師技能欄，算不算技能沒寫（缺口）；和 V52（罪惡快感火箭）、V108（銅管爆破觸發小蜜蜂）同一條規則，V52 測出來的結果直接適用這裡，不另開待驗"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "珠光護手寫「技能」能暴擊，銅管爆破在召喚師技能欄，算不算技能沒寫（缺口）；和 V52（罪惡快感火箭）、V108（銅管爆破觸發小蜜蜂）同一條規則，V52 測出來的結果直接適用這裡，不另開待驗",
+   "predictions": [
+    {
+     "hypothesis": "算技能，能暴擊",
+     "formula": "暴擊樣式的銅管爆破跳字次數 ÷ 命中次數 ≈ 面板暴擊率（只有珠光護手時 25% + 每 100 魔攻 4.5%）",
+     "expected": 0.25
+    },
+    {
+     "hypothesis": "不算技能，不會暴擊",
+     "formula": "暴擊樣式次數 = 0",
+     "expected": 0
+    }
+   ],
+   "related": []
+  },
+  {
    "id": "creator:erdeng-binggan-6b126c03000000000901b420-yasuo-mystic-punch-floor",
    "bucket": "exploit",
    "kind": "interaction",
@@ -4474,12 +4631,12 @@
      "at": "0:42"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "python3 scripts/cdragon_formulas.py champion renekton --slot Q (RenektonCleave Range 400, UltimateRangeMod 1.2)",
-     "note": "檔案：大招期間 Q 範圍 ×1.2，400 → 480。我們的檔案和影片一致，未在遊戲內量過"
+     "note": "檔案：大招期間 Q 範圍 ×1.2，400 → 480。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -4502,12 +4659,12 @@
      "at": "2:35"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "public/data/abilities.json caitlyn Q/W",
-     "note": "Q 冷卻 10/9/8/7/6（每級 −1），W 冷卻 26/22/18/14/10（每級 −4）。數字一致；主 W 是加點建議，不檢查"
+     "note": "Q 冷卻 10/9/8/7/6（每級 −1），W 冷卻 26/22/18/14/10（每級 −4）。數字一致；主 W 是加點建議，不檢查。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -4532,7 +4689,7 @@
     {
      "kind": "ours:riot_game_data",
      "ref": "public/data/abilities.json corki W/Q; python3 scripts/cdragon_formulas.py champion corki --slot W",
-     "note": "W 基礎傷害 150/225/300/375/450（每級 +75）、冷卻 20/18/16/14/12（每級 −2）；Q 冷卻 9/8.5/8/7.5/7（每級 −0.5）、傷害每級 +45。和影片一致，只有我們的檔案"
+     "note": "W 基礎傷害 150/225/300/375/450（每級 +75）、冷卻 20/18/16/14/12（每級 −2）；Q 冷卻 9/8.5/8/7.5/7（每級 −0.5）、傷害每級 +45。和影片一致，只有我們的檔案；wiki 的大混戰修正寫庫奇 −20 技能急速（public/data/champion-mode-balance.json），模式裡實際冷卻約是檔案的 1.25 倍、每級少約 2.5 秒，所以留未驗證"
     }
    ],
    "label": "unverified",
@@ -4878,12 +5035,12 @@
      "at": "0:03"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/cdragon-augment-latest.json BrassBlast formulas; public/data/patch-notes.json 26.24 Brass Blast (riotNotes not-listed)",
-     "note": "CommunityDragon 正式服 26.24：短蓄 90-160 (+60% 魔攻 +80% 額外物攻)、滿蓄 200-700 (+90% 魔攻 +125% 額外物攻)，比 26.23 的 120-140/50%/70%、上限 600/80%/115% 高；Riot 公告沒列這條，所以不是 official。和 ningjing-kitty GcJRclmfNO0 的 PBE 數字一致"
+     "note": "CommunityDragon 正式服 26.24：短蓄 90-160 (+60% 魔攻 +80% 額外物攻)、滿蓄 200-700 (+90% 魔攻 +125% 額外物攻)，比 26.23 的 120-140/50%/70%、上限 600/80%/115% 高；Riot 公告沒列這條，只有遊戲檔。和 ningjing-kitty GcJRclmfNO0 的 PBE 數字一致。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -5040,12 +5197,12 @@
      "at": "0:27"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "public/data/abilities.json smolder W range 1500, cooldown 14/13/12/11/10; data/internal/cdragon-champion-latest.json SmolderW SlowAmount 0.35 SlowDuration 1.5",
-     "note": "我們的檔案一致：射程 1500，緩速 35% 持續 1.5 秒；只有我們的檔案，沒實測"
+     "note": "我們的檔案一致：射程 1500，緩速 35% 持續 1.5 秒；大混戰取消一般 ARAM 的 −10 技能急速是 wiki 的模式修正表寫的（public/data/champion-mode-balance.json），不是 Riot 檔。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -5966,12 +6123,12 @@
      "at": "2:32"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/cdragon-item-latest.json 3036 description",
-     "note": "道具說明寫依對方額外生命最多加 15%，1500 額外生命達上限，和影片一致；未在遊戲內量過"
+     "note": "道具說明寫依對方額外生命最多加 15%，1500 額外生命達上限，和影片一致。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -6364,6 +6521,62 @@
    ],
    "label": "official",
    "verdict": "partly",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-Qv-xx7-VFvs-volibear-bees-ap-build",
+   "bucket": "meta",
+   "kind": "build",
+   "statement": "拿小蜜蜂的弗力貝爾走法師出裝：第一件斯塔緹克電刃，接影焰、虛空之杖、死亡之帽，不出黃昏與黎明。",
+   "patch": "26.24",
+   "augment": "bees",
+   "champion": "volibear",
+   "first_seen_at": "2026-12-17",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=Qv-xx7-VFvs",
+     "at": "0:14"
+    },
+    {
+     "kind": "ours:aramkit",
+     "ref": "data/internal/champion-build-feed.json champions.volibear.builds.augmentBuilds.BEES families ap (26.24)",
+     "note": "ARAMKit 小蜜蜂弗力貝爾的法師核心：電刃 + 黃昏與黎明 + 影焰 26,014 場（ap 族 67.06%）最多；影片那條電刃 + 影焰 + 死亡之帽 2,801 場（7.22%）。法師方向對得上，但多數人仍帶黃昏與黎明；出場數只說明有人這樣出，不代表比較好（未驗證）"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-Qv-xx7-VFvs-volibear-bees-augments",
+   "bucket": "meta",
+   "kind": "build",
+   "statement": "小蜜蜂弗力貝爾搭配的增幅：基本功夫、低音轟鳴、秘術衝拳。",
+   "patch": "26.24",
+   "augment": "bees",
+   "champion": "volibear",
+   "first_seen_at": "2026-12-17",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=Qv-xx7-VFvs",
+     "at": "0:21"
+    },
+    {
+     "kind": "ours:aramkit",
+     "ref": "data/internal/champion-build-feed.json champions.volibear.augments (26.24, 175 rows)",
+     "note": "弗力貝爾的增幅出場排行：秘術衝拳第 1（出現率 9.35%）、基本功夫第 2（2.52%）、小蜜蜂第 3（8.3%）、低音轟鳴第 9（6.74%），四張都是他常拿的卡；出場數不代表搭配效果（未驗證）"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
    "gap": null,
    "test": null,
    "predictions": null,
@@ -6860,6 +7073,73 @@
    "related": []
   },
   {
+   "id": "creator:fytzjy-ZsmcGqIDJYk-veigar-ohw-pursuit-additive",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "維迦 Q 綁一片歌手、500 技能急速時多 375% 傷害，再加威能之追求的 30% 是直接相加，合計 +405%。",
+   "patch": "26.24",
+   "augment": "one-hit-wonder",
+   "champion": "veigar",
+   "first_seen_at": "2026-12-17",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=ZsmcGqIDJYk",
+     "at": "1:30"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json one-hit-wonder wikiDescription (7.5% per 10 ability haste); pursuit-of-power wikiDescription (+30% damage on quest completion)",
+     "note": "一片歌手每 10 急速 +7.5%，500 急速 = +375% 對上 wiki；兩張增傷是相加（1 + 3.75 + 0.3 = 5.05 倍）還是相乘（4.75 × 1.3 = 6.175 倍）wiki 沒寫（缺口）。待驗 V136"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "一片歌手每 10 急速 +7.5%，500 急速 = +375% 對上 wiki；兩張增傷是相加（1 + 3.75 + 0.3 = 5.05 倍）還是相乘（4.75 × 1.3 = 6.175 倍）wiki 沒寫（缺口）。待驗 V136",
+   "predictions": [
+    {
+     "hypothesis": "相加（影片）",
+     "formula": "任務完成後 ÷ 完成前 = (1 + 0.0075h + 0.3) ÷ (1 + 0.0075h)，例 h = 200 → 2.8 ÷ 2.5",
+     "expected": 1.12
+    },
+    {
+     "hypothesis": "相乘",
+     "formula": "任務完成後 ÷ 完成前 = 1.3（與急速無關）",
+     "expected": 1.3
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:fytzjy-ZsmcGqIDJYk-veigar-q-1s-305-haste",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "維迦靠尤里卡堆到約 305 技能急速時，Q 冷卻只剩約 1 秒。",
+   "patch": "26.24",
+   "augment": "eureka",
+   "champion": "veigar",
+   "first_seen_at": "2026-12-17",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=ZsmcGqIDJYk",
+     "at": "0:52"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "public/data/abilities.json veigar Q cooldown [6, 5.5, 5, 4.5, 4]",
+     "note": "滿級 Q 4 秒 × 100 ÷ (100 + 305) = 0.99 秒，對上。影片同一句說 W 也約 1 秒，照 cdragon W BaseCooldown 8 算是 1.98 秒；W 有沒有別的減冷卻（例如被動）我們的檔案沒寫（缺口），W 這半句不下結論"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
    "id": "creator:fytzjy-aNp864-XV9U-ashe-r-ap-ratio",
    "bucket": "mechanism",
    "kind": "number",
@@ -6875,12 +7155,12 @@
      "at": "0:35"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "public/data/abilities.json ashe R baseDamage [200,400,600], apRatio 1.2, cooldown [100,80,60]",
-     "note": "我們的檔案一致：200/400/600 + 120% 法強；只有我們的檔案"
+     "note": "我們的檔案一致：200/400/600 + 120% 法強。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -7669,7 +7949,7 @@
     {
      "kind": "ours:riot_game_data",
      "ref": "data/internal/champion-spell-numbers.json annie AnnieR calculations.TibbersTotalHP",
-     "note": "26.23 的公式：等級分段基礎值（1275 起）× TibbersModeSpecificHPMod 1.0 + 0.5 × 法強 + 1.5 × 額外生命（mStat 12、mStatFormula 2），和影片一致。影片說這是版本更新後新加的：我們的檔案只有 26.23 這一版，看不出是哪一版加的（缺口）"
+     "note": "26.23 的公式：等級分段基礎值（1275 起）× TibbersModeSpecificHPMod 1.0 + 0.5 × 法強 + 1.5 × 額外生命（mStat 12、mStatFormula 2），和影片一致。影片說這是版本更新後新加的：我們的檔案只有 26.23 這一版，看不出是哪一版加的（缺口）。（2026-12-17：額外／總屬性是用我們的 stat 代碼對照表讀出來的，對照表不是 Riot 寫的，所以留未驗證）"
     }
    ],
    "label": "unverified",
@@ -7695,12 +7975,12 @@
      "at": "1:06"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/champion-spell-numbers.json annie AnnieR values.TibbersLifetime",
-     "note": "TibbersLifetime = 45.0，相同；冷卻壓到多少要看出裝急速，影片沒給數字"
+     "note": "TibbersLifetime = 45.0，相同；冷卻壓到多少要看出裝急速，影片沒給數字。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -8019,12 +8299,12 @@
      "at": "1:48"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/cdragon-augment-latest.json CrimsonCobalt Debuff_Duration 4.0, Calc_Cooldown_Refund 0.65, Calc_Damage 100–250 + 70% bonus AD + 35% AP",
-     "note": "檔案一致：標記 4 秒、退「總冷卻」的 65%、魔傷 100–250 + 70% 額外物攻 + 35% 法強；未在遊戲內量過"
+     "note": "檔案一致：標記 4 秒、退「總冷卻」的 65%、魔傷 100–250 + 70% 額外物攻 + 35% 法強。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -8131,12 +8411,12 @@
      "at": "0:38"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "python3 scripts/cdragon_formulas.py champion trundle --slot W: ASBonus rank 5 = 1.1, HealingBonus 0.25",
-     "note": "我們的檔案一致（5 級 110% 攻速、治療 +25%），未在遊戲內量過"
+     "note": "我們的檔案一致（5 級 110% 攻速、治療 +25%）。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -8674,7 +8954,7 @@
     {
      "kind": "ours:wiki",
      "ref": "public/data/augments.json purist-caster wikiDescription",
-     "note": "wiki 只寫 abilities' total cooldowns are reduced by 10%，沒寫和急速相加還是相乘；cdragon-augment-latest.json 沒有 purist-caster 的數值（缺口）。500 急速 = 1 - 100/600 = 83.3%、93.3% ≈ 1400 急速（1 - 100/1500）兩個換算本身成立。待驗 V65"
+     "note": "wiki 只寫 abilities' total cooldowns are reduced by 10%，沒寫和急速相加還是相乘；cdragon-augment-latest.json 有 ARAM_Purist_Caster Calc_CDR 0.1（-10% 對得上），但沒寫和急速怎麼疊（缺口）。500 急速 = 1 - 100/600 = 83.3%、93.3% ≈ 1400 急速（1 - 100/1500）兩個換算本身成立。待驗 V65"
     },
     {
      "kind": "ours:riot_game_data",
@@ -8685,7 +8965,7 @@
    "label": "unverified",
    "verdict": "open",
    "gap": "需要遊戲內實測",
-   "test": "wiki 只寫 abilities' total cooldowns are reduced by 10%，沒寫和急速相加還是相乘；cdragon-augment-latest.json 沒有 purist-caster 的數值（缺口）。500 急速 = 1 - 100/600 = 83.3%、93.3% ≈ 1400 急速（1 - 100/1500）兩個換算本身成立。待驗 V65",
+   "test": "wiki 只寫 abilities' total cooldowns are reduced by 10%，沒寫和急速相加還是相乘；cdragon-augment-latest.json 有 ARAM_Purist_Caster Calc_CDR 0.1（-10% 對得上），但沒寫和急速怎麼疊（缺口）。500 急速 = 1 - 100/600 = 83.3%、93.3% ≈ 1400 急速（1 - 100/1500）兩個換算本身成立。待驗 V65",
    "predictions": [
     {
      "hypothesis": "影片：10% 和急速的冷卻縮減相加",
@@ -8868,6 +9148,45 @@
      "hypothesis": "只有真普攻能用掉 W 強化",
      "formula": "同上",
      "expected": 1
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:pobe-VMohsGusnAk-bees-juiced-onhit",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "伊澤瑞爾拿小蜜蜂＋強化攻擊時，蜂群 4 跳攻擊特效（各 40%）也會帶出強化攻擊的最大魔力魔法傷害。",
+   "patch": "26.24",
+   "augment": "juiced",
+   "champion": "ezreal",
+   "first_seen_at": "2026-12-17",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=VMohsGusnAk",
+     "at": "0:03"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "public/data/augments.json bees wikiDescription (on-hit effects at 40% every 0.5 s, 4 times); juiced wikiDescription (basic attacks deal 7% / 5.6% max mana magic on-hit)",
+     "note": "韓文由我們讀，無母語校對。影片字幕把小蜜蜂寫成「攻擊特效 4 次」，強化攻擊卡面在影片裡是 111（遠程 5.6% → 約 1982 最大魔力，讀自創作者影片，未驗證）。強化攻擊寫「普攻」的命中效果，蜂群套用攻擊特效時算不算沒寫（缺口）；置頂留言沒讀到。待驗 V138"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "韓文由我們讀，無母語校對。影片字幕把小蜜蜂寫成「攻擊特效 4 次」，強化攻擊卡面在影片裡是 111（遠程 5.6% → 約 1982 最大魔力，讀自創作者影片，未驗證）。強化攻擊寫「普攻」的命中效果，蜂群套用攻擊特效時算不算沒寫（缺口）；置頂留言沒讀到。待驗 V138",
+   "predictions": [
+    {
+     "hypothesis": "算，蜂群每跳都帶",
+     "formula": "(蜂群一跳跳字 − 蜜蜂本身一跳) ÷ (0.4 × 0.056 × 最大魔力) ，例 1982 魔力 → 多 44.4",
+     "expected": 1
+    },
+    {
+     "hypothesis": "不算，只有普攻帶",
+     "formula": "蜂群一跳跳字 = 蜜蜂本身一跳",
+     "expected": 0
     }
    ],
    "related": []
@@ -9255,7 +9574,7 @@
     {
      "kind": "ours:riot_game_data",
      "ref": "data/internal/cdragon-augment-latest.json BEES Calc_Damage",
-     "note": "75-140（依等級）+ 1.5 × 額外攻擊力 + 0.7 × 法強，2 秒內打完的魔法傷害，和影片一致；只是我們的檔案"
+     "note": "75-140（依等級）+ 1.5 × 額外攻擊力 + 0.7 × 法強，2 秒內打完的魔法傷害，和影片一致。（2026-12-17：額外／總屬性是用我們的 stat 代碼對照表讀出來的，對照表不是 Riot 寫的，所以留未驗證）"
     }
    ],
    "label": "unverified",
@@ -9325,27 +9644,16 @@
      "at": "0:38"
     },
     {
-     "kind": "ours:wiki",
-     "ref": "public/data/augments.json bouncing-bees wikiDescription",
-     "note": "wiki 只寫每階給「額外物攻」和多一次彈跳，沒寫物攻數字；data/internal/cdragon-augment-latest.json 26.24 沒有 BouncingBees，數字查不到（缺口）。多彈一次的部分和 erdeng-6af41f51-bouncing-bees-quest 同。待驗 V135"
+     "kind": "riot_game_data",
+     "ref": "data/internal/augment-spell-calculations.json BouncingBees values.ADPerMilestone 30.0 (kiwi.bin 16.24 = 26.24); public/data/game-tooltips/zh-TW.json augments.BouncingBees",
+     "note": "遊戲檔：ADPerMilestone = 30；提示文字「每達成一個任務等級，獲得 +30 物攻和一次額外彈跳」，和影片一致：每階 30、每階多彈一次。cdragon-augment-latest.json 沒有這張，之前因此誤記成查不到。V135。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
-   "verdict": "open",
-   "gap": "需要遊戲內實測",
-   "test": "wiki 只寫每階給「額外物攻」和多一次彈跳，沒寫物攻數字；data/internal/cdragon-augment-latest.json 26.24 沒有 BouncingBees，數字查不到（缺口）。多彈一次的部分和 erdeng-6af41f51-bouncing-bees-quest 同。待驗 V135",
-   "predictions": [
-    {
-     "hypothesis": "每階 +30 物攻（影片）",
-     "formula": "完成一階瞬間面板物攻的跳幅 = 30",
-     "expected": 30
-    },
-    {
-     "hypothesis": "三階合計 +30（每階 +10）",
-     "formula": "完成一階瞬間面板物攻的跳幅 = 10",
-     "expected": 10
-    }
-   ],
+   "label": "official",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
    "related": []
   },
   {
@@ -9431,12 +9739,12 @@
      "at": "0:18"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/abilities.json Jinx Flame Chompers! cooldown [24, 20.5, 17, 13.5, 10]; Super Mega Death Rocket! cooldown [85, 65, 45]; data/internal/champion-mode-balance.json jinx (no haste override)",
-     "note": "兩個數字和我們的檔案一致，大混戰沒改吉茵珂絲的急速。影片說約 240 急速就能無限大招：大法師是隨機退另一招，結果不固定，我們沒算"
+     "note": "兩個數字和我們的檔案一致，大混戰沒改吉茵珂絲的急速。影片說約 240 急速就能無限大招：大法師是隨機退另一招，結果不固定，我們沒算。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -9905,12 +10213,12 @@
      "at": "0:22"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "python3 scripts/cdragon_formulas.py champion shyvana --slot E: Calc_Multihit_Efficacy 0.4、RepeatExplosionDelay 0.25、DamageDragonMod 1.25",
-     "note": "檔案有 0.25 秒後的重複爆炸、效率 40%，另外龍形態 E 傷害 ×1.25；只有我們的檔案這樣寫"
+     "note": "檔案有 0.25 秒後的重複爆炸、效率 40%，另外龍形態 E 傷害 ×1.25。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -10372,12 +10680,12 @@
      "at": "0:24"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/cdragon-champion-latest.json poppy W 20/18/16/14/12, E 14/13/12/11/10; public/data/abilities.json poppy (same)",
-     "note": "我們的兩份檔案都寫 W 5 級 12 秒、E 3 級 12 秒，相同；冷卻相同時大法師互退的秒數也相同（0.3×12 = 3.6 秒）"
+     "note": "我們的兩份檔案都寫 W 5 級 12 秒、E 3 級 12 秒，相同；冷卻相同時大法師互退的秒數也相同（0.3×12 = 3.6 秒）。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -10763,12 +11071,12 @@
      "at": "0:51"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/cdragon-champion-latest.json EzrealQ BaseDamageADRatio 1.3, BaseDamageAPRatio 0.4, BaseDamage 20-145; public/data/abilities.json ezreal Q totalAdRatio 1.3, apRatio 0.4",
-     "note": "兩份檔案都寫 Q 是 130% 總物攻 + 40% 魔攻，相同；「碎片不浪費、可以出傲慢」是意見不檢查。只有我們的檔案這樣寫，未在遊戲內量過"
+     "note": "兩份檔案都寫 Q 是 130% 總物攻 + 40% 魔攻，相同；「碎片不浪費、可以出傲慢」是意見不檢查。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -10925,12 +11233,12 @@
      "at": "0:23"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "public/data/abilities.json elise",
-     "note": "W 每一級都是 12 秒（不只滿級），E 12/11.5/11/10.5/10，1 級 12 秒、暈眩 1.6 秒（CDragon BaseStunDuration），和影片一致；只是我們的檔案"
+     "note": "W 每一級都是 12 秒（不只滿級），E 12/11.5/11/10.5/10，1 級 12 秒、暈眩 1.6 秒（CDragon BaseStunDuration），和影片一致。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -11020,13 +11328,131 @@
      "at": "0:21"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "public/data/abilities.json smolder W cooldown [14,13,12,11,10], E [24,22,20,18,16], R [120,110,100]",
-     "note": "我們的檔案一致，只有我們的檔案"
+     "note": "我們的檔案一致；大混戰取消一般 ARAM 的 −10 技能急速是 wiki 的模式修正表寫的（public/data/champion-mode-balance.json），不是 Riot 檔。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
+    }
+   ],
+   "label": "official",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-yIciEIoIjVQ-sylas-mayhem-5pct",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "海克斯大亂鬥裡塞拉斯自帶 +5% 造成傷害的模式平衡。",
+   "patch": "26.24",
+   "augment": null,
+   "champion": "sylas",
+   "first_seen_at": "2026-12-17",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=yIciEIoIjVQ",
+     "at": "1:07"
+    },
+    {
+     "kind": "ours:wiki",
+     "ref": "data/internal/champion-mode-balance.json champions.sylas mayhem.dmg_dealt 1.05 (wiki ARAM: Mayhem rev 4101768)",
+     "note": "wiki 的大混戰模式覆寫表寫塞拉斯造成傷害 ×1.05，對上（未驗證）"
     }
    ],
    "label": "unverified",
    "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-yIciEIoIjVQ-sylas-passive-130-ad",
+   "bucket": "mechanism",
+   "kind": "number",
+   "statement": "塞拉斯被動的強化普攻額外打 130% 攻擊力的魔法傷害，所以可以走物理暴擊流。",
+   "patch": "26.24",
+   "augment": null,
+   "champion": "sylas",
+   "first_seen_at": "2026-12-17",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=yIciEIoIjVQ",
+     "at": "0:12"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-champion-latest.json sylas SylasPassive calculations.PassiveDamage (1.3 × stat 2 + 0.3 AP); public/data/abilities.json sylas passive (bonus magic damage)",
+     "note": "CommunityDragon 26.24：主目標 130% 攻擊力 + 30% 魔攻，周圍 40% 攻擊力 + 20% 魔攻，魔法傷害；數字對上（未驗證）"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-yIciEIoIjVQ-sylas-passive-crit",
+   "bucket": "mechanism",
+   "kind": "mechanic",
+   "statement": "塞拉斯被動強化普攻的那段魔法傷害也能暴擊。",
+   "patch": "26.24",
+   "augment": null,
+   "champion": "sylas",
+   "first_seen_at": "2026-12-17",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=yIciEIoIjVQ",
+     "at": "0:17"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-champion-latest.json sylas SylasPassive; public/data/abilities.json sylas passive",
+     "note": "我們的檔案只寫額外魔法傷害，沒寫這段能不能暴擊（缺口）。待驗 V137"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "我們的檔案只寫額外魔法傷害，沒寫這段能不能暴擊（缺口）。待驗 V137",
+   "predictions": [
+    {
+     "hypothesis": "魔法那段也暴擊",
+     "formula": "暴擊那下的魔法跳字 ÷ 沒暴擊那下的魔法跳字 = 暴擊傷害 175%",
+     "expected": 1.75
+    },
+    {
+     "hypothesis": "只有普攻本體暴擊，魔法那段不變",
+     "formula": "兩下魔法跳字相同",
+     "expected": 1
+    }
+   ],
+   "related": []
+  },
+  {
+   "id": "creator:xianyanbao-yIciEIoIjVQ-sylas-winrates",
+   "bucket": "meta",
+   "kind": "winrate",
+   "statement": "塞拉斯物理流勝率最高、法師流較低（影片給了百分比）。",
+   "patch": "26.24",
+   "augment": null,
+   "champion": "sylas",
+   "first_seen_at": "2026-12-17",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.youtube.com/watch?v=yIciEIoIjVQ",
+     "at": "1:42"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "dropped",
    "gap": null,
    "test": null,
    "predictions": null,
@@ -12724,9 +13150,105 @@
     }
    ],
    "label": "unverified",
+   "verdict": "answered",
+   "gap": null,
+   "test": "遊戲檔 BouncingBees ADPerMilestone + 提示文字",
+   "who": "M",
+   "state": "已解（12/17）：ADPerMilestone = 30，提示寫「每達成一個任務等級 +30 物攻和一次額外彈跳」→ 每階 30（遊戲原始檔；遊戲內跳幅沒觀測過）",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V136",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "一片歌手和威能之追求綁同一招時，增傷相加還是相乘（creator lead fytzjy ZsmcGqIDJYk 1:30）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-17",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V136"
+    }
+   ],
+   "label": "unverified",
    "verdict": "open",
-   "gap": "影片說每階 30；wiki 沒數字，我們的 CDragon 26.24 檔沒有這張卡",
-   "test": "實戰或回放觀測：任務剛跳階的前後讀面板物攻差：30 = 每階 30、10 = 三階合計 30",
+   "gap": "影片（維迦 Q）說相加：500 急速 375% + 30% = 405%；wiki 兩張都沒寫怎麼疊；結論適用所有「技能增傷 %」互疊",
+   "test": "實戰或回放觀測：同一招打同一目標、面板急速 h 不變，任務完成前後跳字相除：h = 200 時約 1.12 = 相加、1.3 = 相乘",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V137",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "塞拉斯被動強化普攻那段魔法傷害能不能暴擊（creator lead xianyanbao yIciEIoIjVQ 0:17）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-17",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V137"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說能，所以走物理暴擊流；我們的檔案只寫額外魔法傷害",
+   "test": "召喚峽谷練習工具：塞拉斯出有暴擊率的裝備（不出無盡），放技能後普攻假人，暴擊與沒暴擊兩下的魔法跳字相除：1.75 = 能、1 = 不能",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V138",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "小蜜蜂的蜂群攻擊特效會不會帶出強化攻擊（最大魔力魔傷）（creator lead pobe VMohsGusnAk 0:03）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-17",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V138"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "強化攻擊寫「普攻」命中，蜂群是以 40% 套用攻擊特效 4 次；算的話每個蜂巢多 4 × 0.4 × 5.6% 最大魔力",
+   "test": "實戰或回放觀測：拿小蜜蜂 + 強化攻擊的遠程玩家，蜂群每跳跳字減掉蜜蜂本身那跳，除以 0.4 × 0.056 × 最大魔力（魔抗後）：約 1 = 算、0 = 不算",
+   "who": "J",
+   "state": "開放",
+   "lead": null,
+   "related": []
+  },
+  {
+   "id": "kb:V139",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "拯救的震波能不能推開放大絕途中的石頭人、腕豪（creator lead dahan BV1bGmRzzEbo 0:59）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-17",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V139"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說能；拯救只寫 600 碼內擊退，技能檔沒寫兩招途中能否被擊退",
+   "test": "實戰或回放觀測：石頭人 R 衝刺或腕豪 R 抓人途中碰到 600 碼內觸發的拯救震波，看有沒有被推開、大絕有沒有中斷",
    "who": "J",
    "state": "開放",
    "lead": null,
@@ -14203,7 +14725,7 @@
    ],
    "label": "unverified",
    "verdict": "open",
-   "gap": "影片說 500 急速 83.3% + 10% = 93.3%（相加）；wiki 只寫總冷卻 -10%，cdragon 沒有這個增幅的數值",
+   "gap": "影片說 500 急速 83.3% + 10% = 93.3%（相加）；wiki 只寫總冷卻 -10%；cdragon 26.24 有 Calc_CDR 0.1，但沒寫和急速怎麼疊",
    "test": "實戰或回放觀測：同 V38：遇到拿純粹 - 法師的玩家，實際冷卻 C ÷ 基礎冷卻 B：100/(100+H) − 0.1 相加、0.9 × 100/(100+H) 相乘（拉克絲 W 1 級、H 100 時 4.8 / 5.4 秒）",
    "who": "J",
    "state": "開放",

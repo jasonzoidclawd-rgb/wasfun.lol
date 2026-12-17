@@ -75,7 +75,7 @@ export default async function OfferOddsPage({ searchParams }: { searchParams: Pr
       <details className="mt-6 text-sm text-[var(--color-text-secondary)]">
         <summary className="cursor-pointer font-semibold">{copy.method}</summary>
         <ul className="mt-2 list-disc space-y-1 pl-5">
-          {copy.methodLines.map((line) => <li key={line}>{line}</li>)}
+          {copy.methodLines(model.rarityJointSource).map((line) => <li key={line}>{line}</li>)}
         </ul>
       </details>
       <section className="mt-4 text-sm">
