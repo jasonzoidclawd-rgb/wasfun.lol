@@ -5,6 +5,8 @@ import path from "node:path";
 import { patchStartOf } from "@/lib/data/patch-start";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { GuideList } from "@/components/guides/GuideList";
+import { listGuides } from "@/lib/guides/catalog";
 import { PlanLine } from "@/components/plans/PlanLine";
 import { memberExtrasEnabled, overlayDownloadEnabled, plansEnabled } from "@/lib/plans/flags";
 import { OVERLAY_SHOT_SIZE, overlayShot } from "@/lib/overlay/shots";
@@ -178,6 +180,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       )
     : null;
 
+  const guides = listGuides(locale).slice(0, 4);
+
   return (
     <ClientMessages scope="home"><>
       <section className="flex flex-wrap items-end justify-between gap-x-12 gap-y-8 pt-[clamp(36px,6vw,76px)]">
@@ -270,6 +274,18 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       <NewAugments groups={newGroups} perGroup={6} allHref className="pt-14" />
 
+      {guides.length > 0 && (
+        <section className="pt-14">
+          <div className="mb-3 flex items-baseline justify-between gap-3">
+            <h2 className="bc-h2">{t("guidesTitle")}</h2>
+            <Link href="/guides" className="bc-link">
+              {t("allGuides")}
+            </Link>
+          </div>
+          <GuideList guides={guides} locale={locale} />
+        </section>
+      )}
+
       <div className="mx-auto max-w-[970px] pt-12">
         <V3AdSlot slot="v3-home" />
       </div>
@@ -347,6 +363,26 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           {plansEnabled() && <PlanLine />}
         </div>
         </AdStack>
+      </section>
+
+      <section className="border-t border-[var(--color-border-default)] pb-[72px] pt-10">
+        <div className="max-w-[72ch]">
+          <h2 className="bc-h2">{t("editorialTitle")}</h2>
+          <p className="mt-3 text-[15.5px] leading-relaxed text-[var(--color-text-secondary)]">
+            {t("editorialBody")}
+          </p>
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+            <Link href="/guides" className="bc-link">
+              {t("allGuides")}
+            </Link>
+            <Link href="/augments" className="bc-link">
+              {t("linkAugments")}
+            </Link>
+            <Link href="/about" className="bc-link">
+              {t("editorialAboutLink")}
+            </Link>
+          </div>
+        </div>
       </section>
     </></ClientMessages>
   );

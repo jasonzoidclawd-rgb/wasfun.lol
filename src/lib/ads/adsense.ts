@@ -51,18 +51,23 @@ export function resolveAdUnitSlot(
   return adUnitId(env.NEXT_PUBLIC_ADSENSE_SLOT);
 }
 
-export const adDetailPage = (pathname: string) => /^\/(augments|items)\/[^/]+\/?$/.test(pathname);
+export const adDetailPage = (pathname: string) =>
+  /^\/(augments|items|champions|guides|patch-notes)\/[^/]+\/?$/.test(pathname);
 
 /**
- * Public reference pages eligible for AdSense, including the wide rail.
- * Detail pages need a matching content decision. Search exceptions never
- * grant ad eligibility. Pathnames have no locale prefix.
+ * Public reference pages and editorial guides eligible for AdSense, including
+ * the wide rail. Detail pages need a matching content decision (`detailPath`),
+ * so 404s, items, and ineligible augments never load ads. Search exceptions
+ * never grant ad eligibility. Pathnames have no locale prefix.
  */
 export function railAllowed(pathname: string, detailPath?: string | null): boolean {
   const path = pathname.replace(/\/$/, "") || "/";
   if (adDetailPage(pathname)) return detailPath === path;
-  return path === "/" || /^\/(augments|items|champions(\/[^/]+)?)$/.test(path) ||
-    /^\/(tier-list|patch-notes|headliners)(\/|$)/.test(path);
+  return (
+    path === "/" ||
+    /^\/(augments|champions|patch-notes|guides)$/.test(path) ||
+    /^\/tier-list(\/(prismatic|gold|silver))?$/.test(path)
+  );
 }
 
 /**
@@ -97,17 +102,15 @@ export const AD_PLACEMENTS = {
   "v3-champions-mid": "champions list, unfiltered: before the fourth tier",
   "v3-champion": "champion: after the augment table",
   "v3-champion-stats": "champion: after How it plays",
-  "v3-champion-pool": "champion: after the pool, before the FAQ",
   "v3-augments": "augments list: after the first rows",
   "v3-augments-mid": "augments list: after row 104",
-  "v3-augments-low": "augments list: after row 184",
   "v3-augment-mid": "augment under 1200px: after the first-screen answers, before Who should take it",
   "v3-augment": "augment: end of the page",
   "rail-augment": "augment, 1200px to 1759px: sticky 300x600 (300x250 on a short page) beside By role, builds and picks",
   "v3-tier-list": "tier list: end of the list",
   "v3-tier-list-mid-1": "tier list under 1200px: after row 25",
-  "v3-tier-list-mid-2": "tier list under 1200px: after row 70",
   "rail-tier-list": "tier list, 1200px to 1759px: sticky 160x600 (300x600 from 1472px) in the right gutter",
   "v3-patch-notes": "patch notes: after the Mayhem notes",
   "patch-notes-end": "patch notes under 1024px: 300x250 at the end of the page",
+  "v3-guide": "guide: end of the article body, before More guides",
 } as const;

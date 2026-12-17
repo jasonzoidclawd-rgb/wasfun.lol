@@ -22,5 +22,8 @@ export async function GET(request?: Request): Promise<Response> {
   } catch {
     plan = null;
   }
-  return Response.json({ plan, signedIn, country }, { headers: { "Cache-Control": "private, no-store" } });
+  return Response.json(
+    { plan, signedIn, country },
+    { headers: { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow" } },
+  );
 }

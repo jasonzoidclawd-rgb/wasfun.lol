@@ -22,9 +22,9 @@ export const CONTACT_EMAIL =
  * "Last updated" stamp shown on Terms. Bump when the operator
  * reviews and revises the legal copy. ISO date, rendered per-locale.
  */
-export const LEGAL_LAST_UPDATED = "2026-11-10";
-/** The privacy page changed after the terms did (Google Analytics added; 2026-12-08 Google Cloud copy and Drive backup). */
-export const PRIVACY_LAST_UPDATED = "2026-12-08";
+export const LEGAL_LAST_UPDATED = "2026-12-16";
+/** The privacy page changed after the terms did (Google Analytics added; 2026-12-16 third-party ads and billing disclosures). */
+export const PRIVACY_LAST_UPDATED = "2026-12-16";
 
 import { routing, type Locale } from "@/i18n/routing";
 

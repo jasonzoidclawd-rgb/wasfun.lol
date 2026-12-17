@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link, permanentRedirect } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { PRERENDERED_LOCALES } from "@/i18n/locales";
+import { AdRailFrame } from "@/components/ads/AdRailFrame";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PatchCard } from "@/components/patch-notes/PatchCard";
 import { formatPatchDate } from "@/lib/patch-notes/chrome";
@@ -121,26 +122,28 @@ export default async function PatchDetailPage({
   const released = formatPatchDate(note.publishedAt || note.released, locale);
 
   return (
-    <div className="pb-16 pt-10">
-      <JsonLd data={jsonLd} />
-      <header className="mb-9 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-        <div className="min-w-0">
-          <Link href="/patch-notes" className="bc-kicker hover:text-[var(--color-text-primary)]">
-            ← {t("title")}
-          </Link>
-          <h1 className="bc-h1">{t("patchLabel", { patch: note.version })}</h1>
-          <p className="bc-lead mt-4 max-w-[620px]">
-            {released ? t("releasedOn", { date: released }) : note.title || t("subtitle")}
-            {note.version === data.patch ? ` · ${t("currentBadge")}` : ""}
-          </p>
-        </div>
-        {note.sourceUrl ? (
-          <a href={note.sourceUrl} target="_blank" rel="noreferrer" className="bc-btn bc-btn-ghost">
-            {t("viewRiotSource")} ↗
-          </a>
-        ) : null}
-      </header>
-      <PatchCard patch={note} locale={locale} entities={entities} linkTitle={false} />
-    </div>
+    <AdRailFrame detailPath={patchChangeState(found) !== "unavailable" ? route : null}>
+      <div className="pb-16 pt-10">
+        <JsonLd data={jsonLd} />
+        <header className="mb-9 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+          <div className="min-w-0">
+            <Link href="/patch-notes" className="bc-kicker hover:text-[var(--color-text-primary)]">
+              ← {t("title")}
+            </Link>
+            <h1 className="bc-h1">{t("patchLabel", { patch: note.version })}</h1>
+            <p className="bc-lead mt-4 max-w-[620px]">
+              {released ? t("releasedOn", { date: released }) : note.title || t("subtitle")}
+              {note.version === data.patch ? ` · ${t("currentBadge")}` : ""}
+            </p>
+          </div>
+          {note.sourceUrl ? (
+            <a href={note.sourceUrl} target="_blank" rel="noreferrer" className="bc-btn bc-btn-ghost">
+              {t("viewRiotSource")} ↗
+            </a>
+          ) : null}
+        </header>
+        <PatchCard patch={note} locale={locale} entities={entities} linkTitle={false} />
+      </div>
+    </AdRailFrame>
   );
 }

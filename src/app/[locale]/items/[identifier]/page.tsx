@@ -365,7 +365,7 @@ export default async function ItemDetailPage({
   const showNotes = englishPage && !!item.wikiNotes?.length && (!isModified || effectBlocks.length > 0);
 
   return (
-    <AdRailFrame detailPath={data.mayhemExclusive.includes(item) ? route : null}>
+    <AdRailFrame detailPath={null}>
       <JsonLd data={itemJsonLd} />
       <div className="pb-[72px]">
         {/* ─── Header (Broadcast): chrome build-rate frame, name, the price box ─── */}

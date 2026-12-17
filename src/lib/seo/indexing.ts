@@ -39,6 +39,7 @@ export function augmentHasOwnText(augment: AugmentLike): boolean {
 }
 
 export function augmentIndexable(augment: AugmentLike): boolean {
+  if (augment.availability?.status !== "confirmed_live") return false;
   return augmentHasOwnText(augment) || KEPT_BY_SEARCH.has(`/augments/${augment.slug}`);
 }
 

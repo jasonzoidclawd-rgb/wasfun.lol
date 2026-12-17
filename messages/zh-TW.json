@@ -105,7 +105,12 @@
     "communityTitle": "加入 WASFUN.LOL Discord",
     "communityBody": "問增幅裝置怎麼運作、交流出裝、聊每次改版。有繁體中文、English、한국어、简体中文頻道。",
     "communityDiscord": "加入 Discord",
-    "communityYoutube": "到 YouTube 看影片"
+    "communityYoutube": "到 YouTube 看影片",
+    "guidesTitle": "攻略與解析",
+    "allGuides": "所有攻略 →",
+    "editorialTitle": "獨立的隨機單中：大混戰數據與攻略站",
+    "editorialBody": "wasfun.lol 結合當前版本的英雄強度榜、增幅裝置表現分析，以及圍繞海鬥回合節奏、重骰技巧與常見陷阱編寫的原創文字攻略。",
+    "editorialAboutLink": "關於我們與資料來源 →"
   },
   "dashboard": {
     "patchLive": "版本 {patch} 已上線",
@@ -1225,11 +1230,11 @@
     "s2Title": "服務內容",
     "s2Body": "wasfun.lol 提供隨機單中：大混戰的資訊型分析 — 強度排名、增幅裝置評分與決策顧問。我們可能隨時新增、變更或移除功能。",
     "s3Title": "帳號與會員",
-    "s3Body": "部分功能需使用 Google 登入並擁有有效會員資格。會員資格可透過邀請碼、試用碼或付費訂閱取得。訂閱由 Stripe 按月或按年計費，取消前會自動續訂，可隨時在「管理帳單」取消，已付費期間結束前仍可使用。首次訂閱可能含免費試用，若未在結束前取消，將於結束時收費。若有濫用或違反本條款之情形，我們可暫停或撤銷權限。",
+    "s3Body": "部分功能需使用 Google 或電子郵件登入並擁有有效會員資格。會員資格可透過邀請碼、試用碼、儲值兌換碼，或透過 Paddle 或 Stripe 購買的付費訂閱或通行證取得。定期訂閱會在取消前自動續訂，並可隨時於「管理帳單」取消，已付費期間結束前仍可使用。若有濫用或違反本條款之情形，我們可暫停或撤銷權限。",
     "s4Title": "使用規範",
     "s4Body": "請勿擷取、過度存取、逆向工程、轉售或重新發布本服務或其資料，亦不得使用自動化工具存取本服務，除非經我們明確允許。",
     "s5Title": "遊戲資料與商標",
-    "s5Body": "《英雄聯盟》相關內容為 Riot Games 所有。wasfun.lol 為獨立的玩家專案，與 Riot Games 無任何隸屬、認可或贊助關係。",
+    "s5Body": "《英雄聯盟》相關內容為 Riot Games 所有。wasfun.lol 為獨立的玩家專案，與 Riot Games 無任何隸屬、認可或贊助關係。站內英雄、道具與增幅裝置參考資料及說明整合自 Riot Data Dragon、CommunityDragon，以及依 CC BY-SA 4.0 授權提供之 League of Legends Wiki 內容。",
     "s6Title": "免責聲明",
     "s6Body": "排名與建議僅供參考，依「現狀」提供，不保證其準確性、可用性或遊戲內結果。",
     "s7Title": "責任限制",
@@ -1256,14 +1261,17 @@
     "dataBody_aramhex": "遊戲資料來源為 AramHex 與 Riot 的 Data Dragon。發現錯誤嗎？告訴我們，我們會修正。",
     "dataBody_wasfun": "遊戲資料來源為 wasfun.lol 自家統計的對局與 Riot 的 Data Dragon。發現錯誤嗎？告訴我們，我們會修正。",
     "formIntro": "最快聯絡我們的方式是回報表單：",
-    "formLink": "協助我們改善"
+    "formLink": "協助我們改善",
+    "discordIntro": "想直接交流嗎？歡迎加入我們的",
+    "discordLink": "Discord 社群",
+    "relatedTitle": "政策與網站資訊"
   },
   "privacy": {
     "title": "隱私權與資料使用",
     "lastUpdated": "最後更新於 {date}",
     "intro": "本政策說明 wasfun.lol 蒐集哪些資料、原因，以及你擁有的選擇。我們盡可能減少蒐集。",
     "s1Title": "我們蒐集的資料",
-    "s1Body": "若你登入，我們會儲存你的帳號電子郵件（透過 Google 登入）與你儲存的決策紀錄。我們使用 Microsoft Clarity 了解訪客如何使用本站，包括使用統計、熱點圖與工作階段錄影（輸入的文字會被遮蔽）。Clarity 會設定 Cookie；在歐洲經濟區、英國與瑞士，未經你同意不會設定。我們也使用 Google Analytics 計算造訪次數，並了解哪些頁面被閱讀、被往下捲到哪裡、以及站內哪些連結被點擊。Google Analytics 會設定 Cookie；在歐洲經濟區、英國與瑞士，未經你同意不會設定，只會向 Google 傳送不含 Cookie 的統計資料。",
+    "s1Body": "若你登入，我們會儲存你的帳號電子郵件（透過 Google 或電子郵件登入）與你儲存的決策紀錄。我們使用 Microsoft Clarity 了解訪客如何使用本站，包括使用統計、熱點圖與工作階段錄影（輸入的文字會被遮蔽）。Clarity 會設定 Cookie；在歐洲經濟區、英國與瑞士，未經你同意不會設定。我們也使用 Google Analytics 計算造訪次數，並了解哪些頁面被閱讀、被往下捲到哪裡、以及站內哪些連結被點擊。Google Analytics 會設定 Cookie；在歐洲經濟區、英國與瑞士，未經你同意不會設定，只會向 Google 傳送不含 Cookie 的統計資料。",
     "s2Title": "wasfun.app 對戰分享",
     "s2Body": "使用我們的免費桌面覆蓋層 wasfun.app，必須同意對戰分享。每場對戰結束後，它會從英雄聯盟用戶端讀取你自己最近的大混戰對戰，並以匿名安裝金鑰上傳：一組打亂的對戰代碼、版本、對戰時間長度與獲勝隊伍、對戰所在的伺服器（例如 TW2、NA1）、每位玩家的英雄、召喚師技能、增幅裝置、裝備、擊殺、死亡、助攻與傷害，以及覆蓋層在你畫面上讀到的增幅裝置卡片與每個畫面出現時你的等級。它絕不傳送任何人的 Riot ID、名稱、帳號 ID 或聊天內容，每天最多上傳 1000 場。在大混戰選角時，它也會讀取你自己隊伍玩家最近的大混戰對戰（不讀對方隊伍，也不讀隱藏名稱的玩家），在你的畫面上顯示他們的實力分與隊內排名，並以同樣的匿名形式上傳這些對戰（不含增幅裝置卡片）。托盤的「Show teammates' recent games」開關可以關掉。要停止分享，請解除安裝本程式。用戶端閒置時，也會讀取與你同場的玩家、以及這些對戰裡其他玩家在目前版本的對戰，並以同樣的匿名形式送出。如果你存了自己某場對戰的錄影檔，它也會從錄影檔讀出每位玩家的三個數字：對隊友的治療量、對隊友的護盾量，以及增幅裝置造成的傷害，只連同英雄與隊伍送出，不送錄影檔裡的其他任何資料。每次上傳時，我們也會記下 Cloudflare 判斷的連線所在國家、省／州、城市與大約位置（四捨五入到約 10 公里），不保存你的 IP 位址。",
     "s3Title": "廣告",
@@ -1274,7 +1282,7 @@
     "s5Title": "資料保留",
     "s5Body": "原始收集器上傳資料於 30 天後刪除；僅長期保留去識別化的彙整資料。你可隨時要求刪除帳號資料。",
     "s6Title": "資料分享對象",
-    "s6Body": "我們使用 Google（登入、廣告與 Google Analytics 使用分析）、Microsoft（Clarity 使用分析）、Supabase（驗證與儲存）與 Stripe（付款，僅限訂閱會員）作為服務供應商。卡片資料直接交由 Stripe，不會經過我們的伺服器；我們僅儲存 Stripe 客戶與訂閱編號及其狀態。我們不會販售你的個人資料。我們也將 overlay 上傳的匿名對局資料複製一份存放於 Google Cloud（BigQuery），並將資料庫的加密備份存放於 Google Drive。",
+    "s6Body": "我們使用 Google（登入、廣告與 Google Analytics 使用分析）、Microsoft（Clarity 使用分析）、Supabase（驗證與儲存）與 Paddle 或 Stripe（付款，僅限購買會員方案或通行證的使用者）作為服務供應商。付款與卡片資訊直接交由金流服務商處理，不會經過我們的伺服器；我們僅儲存客戶、交易與訂閱編號及其狀態。我們不會販售你的個人資料。我們也將 overlay 上傳的匿名對局資料複製一份存放於 Google Cloud（BigQuery），並將資料庫的加密備份存放於 Google Drive。",
     "s7Title": "你的選擇",
     "s7Body": "可在 Google 的同意訊息（歐洲經濟區、英國與瑞士）或 Google「我的廣告中心」（myadcenter.google.com）變更廣告選擇，或聯絡我們以存取或刪除你的資料。",
     "s8Title": "聯絡方式",
@@ -1283,7 +1291,8 @@
     "s9Status": "感謝頁會連到你這則回報的專屬頁面，我們的回覆會顯示在那裡。頁面只顯示我們的回覆，不顯示你寫的內容，並在回報 180 天後刪除。",
     "s9Public": "如果你保留勾選「同時把我的回報公開在 GitHub 上」，你寫的文字，連同頁面、語言、overlay 版本和版本號，也會以公開 issue 的形式發布在 GitHub，任何人都看得到。截圖、瀏覽器名稱和 Email 永遠不會公開。",
     "s9Email": "如果你留下 Email，我們只會用它透過寄信服務商寄給你這則回報的回覆，並在你送出回報 90 天後刪除。",
-    "s9Body": "當你透過「協助我們改善」表單送出回報（包括從 overlay 選單開啟），我們會保存你寫的內容、截圖、頁面與語言、overlay 版本、網站當時的版本，以及你的瀏覽器名稱，用來重現並修正問題。我們不保存你的 IP 位址，也不把回報連到任何帳號。只有 wasfun.lol 團隊看得到回報；截圖在 14 天後刪除。"
+    "s9Body": "當你透過「協助我們改善」表單送出回報（包括從 overlay 選單開啟），我們會保存你寫的內容、截圖、頁面與語言、overlay 版本、網站當時的版本，以及你的瀏覽器名稱，用來重現並修正問題。我們不保存你的 IP 位址，也不把回報連到任何帳號。只有 wasfun.lol 團隊看得到回報；截圖在 14 天後刪除。",
+    "s4ThirdParty": "你也可以前往 <aboutads>aboutads.info</aboutads> 停用部分第三方供應商用於個人化廣告的 Cookie，或閱讀 <partner>Google 如何使用來自使用我們服務的網站或應用程式的資訊</partner> 了解更多細節。"
   },
   "members": {
     "eyebrow": "會員",
@@ -1370,7 +1379,14 @@
     "gearDisclosure": "部分為聯盟行銷連結：透過連結購買時，wasfun.lol 會獲得少量佣金，你不需多付費用。作為 Amazon 合作夥伴，wasfun.lol 會從符合資格的購買中賺取收入。",
     "contactTitle": "聯絡我們",
     "contactBody": "有問題、發現資料錯誤，或想提供意見嗎？歡迎聯絡我們。",
-    "contactLink": "前往聯絡頁面"
+    "contactLink": "前往聯絡頁面",
+    "editorialTitle": "原創攻略與機制解析",
+    "editorialBody": "除了即時版本的數據榜單外，我們的攻略專欄也深入整理隨機單中：大混戰核心回合機制、各職業增幅裝置搭配、低勝率陷阱解析與版本改動重點。",
+    "editorialGuidesLink": "閱讀攻略專欄 →",
+    "editorialAugmentsLink": "瀏覽所有增幅裝置 →",
+    "editorialPatchNotesLink": "查看版本說明 →",
+    "fundingTitle": "網站如何維持免費運作",
+    "fundingBody": "基礎百科頁面、強度榜、攻略與版本追蹤對所有玩家免費開放。伺服器維運與每日對局資料整理仰賴合規頁面的廣告收益、選購的會員與 VIP 方案，以及玩家自願贊助支持。"
   },
   "auth": {
     "signIn": {
@@ -2334,5 +2350,13 @@
     "loading": "正在載入 Member 數據…",
     "failed": "Member 數據載入失敗。",
     "none": "這頁還沒有 Member 數據。"
+  },
+  "notFound": {
+    "title": "找不到此頁面",
+    "body": "此頁面不存在，或可能在隨機單中：大混戰版本更新後已經移動。",
+    "homeLink": "回到首頁",
+    "guidesLink": "瀏覽攻略",
+    "championsLink": "所有英雄",
+    "augmentsLink": "所有增幅裝置"
   }
 }

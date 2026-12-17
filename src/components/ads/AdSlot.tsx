@@ -40,6 +40,22 @@ export const adSlotsOn = adsLive || AD_PREVIEW;
 
 // Without IntersectionObserver (very old browsers) a slot asks for its ad at once.
 const LAZY = typeof IntersectionObserver !== "undefined";
+const ADSENSE_SCRIPT_ID = "adsbygoogle-js";
+
+/**
+ * Loads Google's AdSense tag (and certified European regulations CMP) once
+ * per page when ads are live on an eligible free non-CN page.
+ */
+export function ensureAdSenseScript(): void {
+  if (typeof document === "undefined" || !AD_CLIENT) return;
+  if (document.getElementById(ADSENSE_SCRIPT_ID)) return;
+  const script = document.createElement("script");
+  script.id = ADSENSE_SCRIPT_ID;
+  script.async = true;
+  script.crossOrigin = "anonymous";
+  script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${AD_CLIENT}`;
+  document.head.appendChild(script);
+}
 
 export type AdVariant = "inline" | "rail" | "gutter" | "box" | "side";
 
@@ -126,12 +142,13 @@ declare global {
 /**
  * A single AdSense unit for PUBLIC reference pages only. Never rendered on
  * Advisor, account, admin, auth, or member surfaces. The ad script loads
- * lazily after hydration, never on first paint, and brings Google's certified
- * consent message with it, which asks visitors in the EEA, UK and Switzerland
- * before personalized ads (the owner publishes that message in AdSense's
- * Privacy & messaging). While ads are on, the slot's size is reserved so the
- * unit causes no layout shift, and a slot AdSense leaves unfilled collapses
- * (`.ad-slot` in globals.css); while ads are off, nothing renders.
+ * after /api/me/plan confirms a free non-CN visitor on an eligible page
+ * (via AdRailFrame) and brings Google's certified consent message with it,
+ * which asks visitors in the EEA, UK and Switzerland before personalized ads
+ * (the owner publishes that message in AdSense's Privacy & messaging). While
+ * ads are on, the slot's size is reserved so the unit causes no layout shift,
+ * and a slot AdSense leaves unfilled collapses (`.ad-slot` in globals.css);
+ * while ads are off, nothing renders.
  *
  * Members see no ads anywhere: for them the slot renders nothing. An ad loads
  * only once the plan is known to be free.
@@ -230,15 +247,7 @@ export function AdSlot({
   useEffect(() => {
     if (!active || !sized || !(near || !LAZY) || pushed.current) return;
     pushed.current = true;
-    const scriptId = "adsbygoogle-js";
-    if (!document.getElementById(scriptId)) {
-      const script = document.createElement("script");
-      script.id = scriptId;
-      script.async = true;
-      script.crossOrigin = "anonymous";
-      script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${AD_CLIENT}`;
-      document.head.appendChild(script);
-    }
+    ensureAdSenseScript();
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     } catch {

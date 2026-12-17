@@ -14,19 +14,19 @@ export const NAV_ITEMS = [
   { href: "/champions", key: "champions", match: ["/champions"] },
   // the tier lists rank augments, so they sit under Augments
   { href: "/augments", key: "augments", match: ["/augments", "/tier-list"] },
+  { href: "/guides", key: "guides", match: ["/guides"] },
   { href: "/plan", key: "plan", match: ["/plan", "/pick", "/plans", PLAN_TAB] },
   { href: "/patch-notes", key: "patch", match: ["/patch-notes"] },
   { href: "/tools", key: "tools", match: ["/tools", "/items", "/damage-sim", "/overlay", "/feedback"] },
 ] as const;
 
 /**
- * Footer "Explore" links after the nav's five. The tier-list index sits under
+ * Footer "Explore" links after the nav's sections. The tier-list index sits under
  * Augments in the nav and so had no link from any page: only its own rarity
  * pages were linked (from each augment), never the index itself.
  */
 export const FOOTER_EXPLORE_EXTRA = [
   { href: "/tier-list", key: "tierList" },
-  { href: "/guides", key: "guides" },
 ] as const;
 
 export function isNavActive(pathname: string, match: readonly (string | RegExp)[]): boolean {

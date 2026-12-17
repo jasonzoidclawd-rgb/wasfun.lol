@@ -19,6 +19,19 @@ describe("robots.txt", () => {
   test("never blocks the static assets pages need to render", () => {
     expect(disallow.some((path) => path.startsWith("/_next"))).toBe(false);
   });
+
+  test("lets crawlers fetch /api/me/plan while keeping other /api/ routes disallowed, and allows AdSense crawlers", () => {
+    const rules = [robots().rules].flat();
+    const star = rules.find((r) => r.userAgent === "*");
+    expect([star?.allow ?? []].flat()).toContain("/api/me/plan");
+    expect([star?.disallow ?? []].flat()).toContain("/api/");
+
+    const adsenseRule = rules.find((r) => [r.userAgent ?? []].flat().includes("Mediapartners-Google"));
+    expect(adsenseRule).toBeDefined();
+    expect([adsenseRule?.userAgent ?? []].flat()).toEqual(expect.arrayContaining(["Mediapartners-Google", "Google-Display-Ads-Bot"]));
+    expect([adsenseRule?.allow ?? []].flat()).toContain("/");
+    expect([adsenseRule?.disallow ?? []].flat()).not.toContain("/api/");
+  });
 });
 
 describe("robots.txt AI crawlers", () => {

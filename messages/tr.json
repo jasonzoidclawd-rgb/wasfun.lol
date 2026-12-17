@@ -168,7 +168,12 @@
     "communityTitle": "WASFUN.LOL Discord'una katıl",
     "communityBody": "Bir eklentinin nasıl çalıştığını sor, buildlerini paylaş ve diğer oyuncularla yamaları konuş. Kanallar: 繁體中文, English, 한국어, 简体中文.",
     "communityDiscord": "Discord'a katıl",
-    "communityYoutube": "YouTube'da izle"
+    "communityYoutube": "YouTube'da izle",
+    "guidesTitle": "Strateji rehberleri",
+    "allGuides": "Tüm rehberler →",
+    "editorialTitle": "Bağımsız ARAM: Şamata analizleri ve rehberleri",
+    "editorialBody": "wasfun.lol, güncel yama şampiyon aşamalarını ve eklenti istatistiklerini ARAM: Şamata tur mekanikleri, yeniden zar kararları ve tuzak seçimler üzerine özgün rehberlerle birleştirir.",
+    "editorialAboutLink": "Hakkımızda ve yöntem →"
   },
   "dashboard": {
     "patchLive": "{patch} yaması yayında",
@@ -1293,11 +1298,11 @@
     "s2Title": "Hizmet",
     "s2Body": "wasfun.lol, bilgilendirme amaçlı ARAM: Şamata analizleri sunar: kademe listeleri, eklenti puanlaması ve bir karar Danışmanı. Özellikleri istediğimiz zaman ekleyebilir, değiştirebilir veya kaldırabiliriz.",
     "s3Title": "Hesaplar ve üyelik",
-    "s3Body": "Bazı özellikler Google ile giriş yapmayı ve etkin bir üyeliği gerektirir. Üyelik, davet veya deneme kodlarıyla ya da ücretli bir abonelikle verilir. Abonelikler Stripe tarafından aylık veya yıllık olarak faturalandırılır, iptal edilene kadar otomatik olarak yenilenir ve Faturalandırmayı yönet bölümünden istenildiği zaman iptal edilebilir; erişim, ödenen dönemin sonuna kadar devam eder. İlk abonelik ücretsiz bir deneme süresi içerebilir; bu süre bitmeden iptal edilmezse süre sonunda ücret alınır. Kötüye kullanım veya bu koşulların ihlali durumunda erişimi askıya alabilir ya da iptal edebiliriz.",
+    "s3Body": "Bazı özellikler Google veya e-posta ile giriş yapmayı ve etkin bir üyeliği gerektirir. Üyelik davet, deneme veya ön ödemeli kullanım kodlarıyla ya da Paddle veya Stripe üzerinden faturalandırılan ücretli abonelikler ve geçiş paketleriyle sağlanır. Yinelenen abonelikler Faturalandırmayı yönet bölümünden iptal edilene kadar otomatik yenilenir ve erişim ödenen dönemin sonuna kadar sürer. Kötüye kullanım veya bu koşulların ihlali durumunda erişimi askıya alabilir veya iptal edebiliriz.",
     "s4Title": "Kabul edilebilir kullanım",
     "s4Body": "Hizmet'i veya verilerini kazıma, aşırı yükleme, tersine mühendislik, yeniden satış veya yeniden yayımlama yoluyla kullanma; açıkça izin verdiğimiz durumlar dışında Hizmet'e erişmek için otomatik araçlar kullanma.",
     "s5Title": "Oyun verileri ve ticari markalar",
-    "s5Body": "League of Legends içeriği Riot Games'in mülkiyetindedir. wasfun.lol bağımsız bir hayran projesidir ve Riot Games ile bağlantılı değildir, Riot Games tarafından onaylanmamış veya desteklenmemiştir.",
+    "s5Body": "League of Legends içeriği Riot Games'in mülkiyetindedir. wasfun.lol bağımsız bir hayran projesidir ve Riot Games ile bağlantılı değildir, Riot Games tarafından onaylanmamış veya desteklenmemiştir. Şampiyon, eşya ve eklenti referans verileri ile açıklamaları Riot Data Dragon, CommunityDragon ve CC BY-SA 4.0 kapsamında sunulan League of Legends Wiki materyallerini içerir.",
     "s6Title": "Garanti yoktur",
     "s6Body": "Sıralamalar ve öneriler bilgilendirme amaçlıdır ve doğruluk, erişilebilirlik veya oyun içi sonuçlar konusunda herhangi bir garanti olmaksızın \"olduğu gibi\" sunulur.",
     "s7Title": "Sorumluluğun sınırlandırılması",
@@ -1324,14 +1329,17 @@
     "dataBody_aramhex": "Oyun verileri AramHex ve Riot'un Data Dragon kaynağından alınır. Bir hata mı gördün? Bize bildir, düzeltelim.",
     "dataBody_wasfun": "Oyun verileri wasfun.lol'ün kendi maç sayımından ve Riot'un Data Dragon kaynağından gelir. Yanlış bir şey mi gördün? Bize bildir, düzeltelim.",
     "formIntro": "Bize ulaşmanın en hızlı yolu bildirim formu:",
-    "formLink": "Gelişmemize yardım edin"
+    "formLink": "Gelişmemize yardım edin",
+    "discordIntro": "Toplulukla sohbet etmeyi mi tercih edersin? Bize katıl:",
+    "discordLink": "Discord",
+    "relatedTitle": "Politikalar ve site bilgileri"
   },
   "privacy": {
     "title": "Gizlilik ve veri kullanımı",
     "lastUpdated": "Son güncelleme: {date}",
     "intro": "Bu politika, wasfun.lol'un neleri, neden topladığını ve sahip olduğun seçenekleri açıklar. Mümkün olduğunca az veri toplarız.",
     "s1Title": "Neleri topluyoruz",
-    "s1Body": "Giriş yaparsan hesap e-posta adresini (Google ile giriş üzerinden) ve kayıtlı karar geçmişini saklarız. Ziyaretçilerin siteyi nasıl kullandığını görmek için Microsoft Clarity kullanırız: kullanım istatistikleri, ısı haritaları ve yazılan metnin gizlendiği oturum kayıtları. Clarity çerez kullanır; AEA, Birleşik Krallık ve İsviçre'de ise onayın olmadan çerez kullanmaz. Ziyaretleri saymak, hangi sayfaların okunduğunu, ne kadar aşağı kaydırıldığını ve sitedeki hangi bağlantıların izlendiğini görmek için Google Analytics de kullanırız. Google Analytics çerez kullanır; AEA, Birleşik Krallık ve İsviçre'de ise onayın olmadan çerez kullanmaz ve Google'a yalnızca çerezsiz ölçümler gönderir.",
+    "s1Body": "Giriş yaparsan hesap e-posta adresini (Google veya e-posta girişi üzerinden) ve kayıtlı karar geçmişini saklarız. Ziyaretçilerin siteyi nasıl kullandığını görmek için Microsoft Clarity kullanırız: kullanım istatistikleri, ısı haritaları ve yazılan metnin gizlendiği oturum kayıtları. Clarity çerez kullanır; AEA, Birleşik Krallık ve İsviçre'de ise onayın olmadan çerez kullanmaz. Ziyaretleri saymak, hangi sayfaların okunduğunu, ne kadar aşağı kaydırıldığını ve sitedeki hangi bağlantıların izlendiğini görmek için Google Analytics de kullanırız. Google Analytics çerez kullanır; AEA, Birleşik Krallık ve İsviçre'de ise onayın olmadan çerez kullanmaz ve Google'a yalnızca çerezsiz ölçümler gönderir.",
     "s2Title": "wasfun.app oyun paylaşımı",
     "s2Body": "Ücretsiz masaüstü katmanımız wasfun.app'i kullanmak için oyun paylaşımını kabul etmen gerekir. Her oyundan sonra League istemcisinden kendi son ARAM: Şamata oyunlarını okur ve anonim bir kurulum anahtarıyla yükler: oyun başına karıştırılmış bir kod, yama, oyun süresi ve kazanan takım, oyunun oynandığı sunucu (TW2 veya NA1 gibi), her oyuncunun şampiyonu, sihirdar büyüleri, eklentileri, eşyaları, öldürme, ölüm, asist ve hasarı, ayrıca katmanın ekranında okuduğu eklenti kartları ve her ekran çıktığındaki seviyen. Kimsenin Riot ID'sini, adını, hesap kimliğini veya sohbetini asla göndermez ve günde en fazla 1000 oyun yükler. ARAM: Şamata şampiyon seçiminde, ekranında puanlarını ve takım içi sıralarını göstermek için kendi takımındaki oyuncuların (asla rakip takımın ve adını gizleyen oyuncuların değil) son Şamata oyunlarını da okur ve bu oyunları aynı anonim biçimde, eklenti kartları olmadan yükler. Tepsideki \"Show teammates' recent games\" anahtarı bunu kapatır. Paylaşımı durdurmak için uygulamayı kaldır. İstemci boştayken, maçlarındaki oyuncuların ve orada bulduğu maçlardaki oyuncuların güncel yamadaki maçlarını da okur ve aynı anonim biçimde gönderir. Bir maçının tekrarını kaydettiysen, o dosyadan her oyuncu için üç sayı da okur, takım arkadaşlarına iyileştirme, takım arkadaşlarına kalkan ve eklentilerinin verdiği hasar, ve bunları yalnızca şampiyon ve takımla gönderir; dosyadan başka hiçbir şey göndermez. Her yüklemede Cloudflare'in bağlantı için bildirdiği ülkeyi, eyaleti veya ili, şehri ve yaklaşık konumu (yaklaşık 10 km'ye yuvarlanmış) de saklarız; IP adresini asla saklamayız.",
     "s3Title": "Reklamlar",
@@ -1342,7 +1350,7 @@
     "s5Title": "Veri saklama",
     "s5Body": "Toplayıcıdan gelen ham yüklemeler 30 gün sonra silinir; uzun vadede yalnızca kimliksizleştirilmiş toplu veriler saklanır. Hesap verilerinin silinmesini istediğin zaman talep edebilirsin.",
     "s6Title": "Kimlerle paylaşıyoruz",
-    "s6Body": "Hizmet sağlayıcı olarak Google'ı (giriş, reklamlar ve Google Analytics ile kullanım analizi), Microsoft'u (Clarity ile kullanım analizi), Supabase'i (kimlik doğrulama ve depolama) ve Stripe'ı (abone olan üyeler için ödemeler) kullanırız. Kart bilgileri Stripe'a gider ve asla sunucularımıza ulaşmaz; yalnızca Stripe müşteri ve abonelik kimliklerini ve bunların durumunu saklarız. Kişisel verilerini satmayız. Ayrıca overlay'in yüklediği anonim maç verilerinin bir kopyasını Google Cloud'da (BigQuery), veritabanımızın şifreli bir yedeğini ise Google Drive'da saklıyoruz.",
+    "s6Body": "Hizmet sağlayıcı olarak Google'ı (giriş, reklamlar ve Google Analytics ile kullanım analizi), Microsoft'u (Clarity ile kullanım analizi), Supabase'i (kimlik doğrulama ve depolama) ve Paddle ya da Stripe'ı (abonelik veya geçiş paketi satın alan üyeler için ödemeler) kullanırız. Ödeme bilgileri doğrudan ilgili ödeme sağlayıcısına gider ve asla sunucularımıza ulaşmaz; yalnızca müşteri, işlem veya abonelik kimliklerini ve durumlarını saklarız. Kişisel verilerini satmayız. Ayrıca overlay'in yüklediği anonim maç verilerinin bir kopyasını Google Cloud'da (BigQuery), veritabanımızın şifreli bir yedeğini ise Google Drive'da saklıyoruz.",
     "s7Title": "Seçeneklerin",
     "s7Body": "Reklam tercihlerinizi Google'ın izin mesajında (AEA, Birleşik Krallık ve İsviçre) veya Google Reklam Merkezim'de (myadcenter.google.com) değiştirebilir ya da verilerinize erişmek veya silmek için bize ulaşabilirsiniz.",
     "s8Title": "İletişim",
@@ -1351,7 +1359,8 @@
     "s9Status": "Teşekkür sayfası, bildiriminin kendi sayfasına bağlantı verir; yanıtlarımız orada görünür. Sayfa yalnızca yanıtlarımızı gösterir, yazdıklarını asla göstermez ve bildirimden 180 gün sonra silinir.",
     "s9Public": "\"Bildirimimi GitHub'da da herkese açık paylaş\" işaretli kalırsa, yazdığın metin sayfa, dil, overlay sürümü ve yamayla birlikte GitHub'da herkese açık bir issue olarak da paylaşılır ve herkes okuyabilir. Ekran görüntüleri, tarayıcının adı ve e-postan asla paylaşılmaz.",
     "s9Email": "Bir e-posta adresi verirsen, onu yalnızca o bildirime yanıtlarımızı e-posta gönderim hizmetimiz aracılığıyla göndermek için kullanır ve bildirimi gönderdikten 90 gün sonra sileriz.",
-    "s9Body": "\"Gelişmemize yardım edin\" formuyla, overlay menüsünden açtığınızda da dahil, bir bildirim gönderdiğinizde sorunu yeniden oluşturup düzeltmek için yazdıklarınızı, ekran görüntülerini, sayfayı ve dili, overlay sürümünü, sitenin o andaki yamasını ve tarayıcınızın adını saklarız. IP adresinizi saklamayız ve bildirimi bir hesaba bağlamayız. Bildirimleri yalnızca wasfun.lol ekibi görür; ekran görüntüleri 14 gün sonra silinir."
+    "s9Body": "\"Gelişmemize yardım edin\" formuyla, overlay menüsünden açtığınızda da dahil, bir bildirim gönderdiğinizde sorunu yeniden oluşturup düzeltmek için yazdıklarınızı, ekran görüntülerini, sayfayı ve dili, overlay sürümünü, sitenin o andaki yamasını ve tarayıcınızın adını saklarız. IP adresinizi saklamayız ve bildirimi bir hesaba bağlamayız. Bildirimleri yalnızca wasfun.lol ekibi görür; ekran görüntüleri 14 gün sonra silinir.",
+    "s4ThirdParty": "Bazı üçüncü taraf tedarikçilerin kişiselleştirilmiş reklam çerezlerini kullanmasını <aboutads>aboutads.info</aboutads> üzerinden de kapatabilir ve <partner>Google'ın hizmetlerimizi kullanan sitelerden veya uygulamalardan gelen bilgileri nasıl kullandığını</partner> inceleyebilirsin."
   },
   "about": {
     "title": "wasfun.lol hakkında",
@@ -1370,7 +1379,14 @@
     "gearDisclosure": "Bunların bazıları ortaklık bağlantılarıdır: biri üzerinden satın alırsanız wasfun.lol, size ek maliyet olmadan küçük bir komisyon kazanır. Bir Amazon Ortağı olarak wasfun.lol uygun satın alımlardan kazanç elde eder.",
     "contactTitle": "İletişim",
     "contactBody": "Bir sorun mu var, veri hatası mı buldun ya da geri bildirim mi vermek istiyorsun? Lütfen bize ulaş.",
-    "contactLink": "İletişim sayfasını ziyaret et"
+    "contactLink": "İletişim sayfasını ziyaret et",
+    "editorialTitle": "Rehberler ve özgün incelemeler",
+    "editorialBody": "Güncel yama tablolarının yanında editöryal bölümümüz ARAM: Şamata tur kurallarını, rol bazlı eklenti sinerjilerini, kaçınılması gereken tuzak seçimleri ve yama notlarını inceler.",
+    "editorialGuidesLink": "Rehberleri oku →",
+    "editorialAugmentsLink": "Tüm eklentileri gör →",
+    "editorialPatchNotesLink": "Son yama notları →",
+    "fundingTitle": "wasfun.lol nasıl ücretsiz kalır",
+    "fundingBody": "Temel başvuru sayfaları, aşama listeleri, rehberler ve yama takibi herkes için ücretsiz kalır. Sunucu ve günlük veri toplama giderleri uygun ücretsiz sayfalardaki reklamlar, isteğe bağlı Member ve VIP planları ile gönüllü desteklerle karşılanır."
   },
   "auth": {
     "signIn": {
@@ -2334,5 +2350,13 @@
     "loading": "Member istatistikleri yükleniyor…",
     "failed": "Member istatistikleri yüklenemedi.",
     "none": "Bu sayfa için henüz Member istatistiği yok."
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "body": "Bu sayfa mevcut değil veya bir ARAM: Şamata yama güncellemesinin ardından taşınmış olabilir.",
+    "homeLink": "Ana sayfaya dön",
+    "guidesLink": "Rehberlere göz at",
+    "championsLink": "Tüm şampiyonlar",
+    "augmentsLink": "Tüm eklentiler"
   }
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ReportLink } from "@/components/feedback/ReportLink";
 import { ChampionHeader } from "@/components/champions/ChampionHeader";
 import { ChampionOverview, type ChampionOverviewAugment, type ChampionOverviewStat } from "@/components/champions/ChampionOverview";
+import { AdRailFrame } from "@/components/ads/AdRailFrame";
 import { V3AdSlot } from "@/components/ads/V3AdSlot";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { requireActiveEntitlement } from "@/lib/entitlements/server";
@@ -521,129 +522,129 @@ export async function ChampionDetail({
   });
 
   return (
-    <div>
-      <JsonLd data={championJsonLd} />
-      <EntityOpen event="champion_open" slug={champ.slug} />
-      <ChampionHeader champ={champ} champions={champions} patch={patch} locale={locale} tab="overview" />
-
-      <ChampionModeBalance
-        championName={champName}
-        balance={modeBalance}
-        profile={abilityProfile ?? null}
-        locale={locale}
-      />
-
-      <EntityHotfixes englishName={champ.name} locale={locale} className="mt-8" />
-
+    <AdRailFrame detailPath={session ? null : championRoute}>
       <div>
-      <RememberChampion slug={slug} />
-      <ChampionOverview
-        championName={champName}
-        championSlug={slug}
-        kit={champ.kit_tags ?? []}
-        stats={overviewStats}
-        augments={overviewAugments}
-        statsOn={!!augmentStats}
-        ownStats={!!ownAugmentRows}
-        deltaTitle={augmentStats?.previousDate ? tb("deltaSince", { date: shortMonthDay(augmentStats.previousDate, locale) }) : null}
-      />
+        <JsonLd data={championJsonLd} />
+        <EntityOpen event="champion_open" slug={champ.slug} />
+        <ChampionHeader champ={champ} champions={champions} patch={patch} locale={locale} tab="overview" />
 
-      {playstyles &&
-        (playstyleAccess({ session: !!session, isAuthenticated }) === "full" ? (
-          <ChampionPlaystyles championName={champName} view={playstyles} augments={playstyleAugments} locale={locale} />
-        ) : (
-          <ChampionPlaystylesGate championName={champName} labels={playstyles.labels} signInNextPath={`/champions/${slug}/pool`} />
-        ))}
-
-      {statsDetail.performance && (
-        <ChampionPerformance
+        <ChampionModeBalance
           championName={champName}
-          // the high-rank bracket is Member depth (MemberChampionDepth, monetization plan M3)
-          performance={{ ...statsDetail.performance, high: null }}
-          source={getStatsProvider().name}
+          balance={modeBalance}
+          profile={abilityProfile ?? null}
           locale={locale}
         />
-      )}
-      <MemberChampionDepth slug={slug} name={champName} />
 
-      {statsDetail.performance && <V3AdSlot slot="v3-champion-stats" className="mx-auto my-10 max-w-[970px]" />}
+        <EntityHotfixes englishName={champ.name} locale={locale} className="mt-8" />
 
-      {pickStages.available && (
-        <ChampionPickStages
+        <div>
+        <RememberChampion slug={slug} />
+        <ChampionOverview
           championName={champName}
-          picks={pickStages.picks}
-          augments={pickStageAugments}
-          source={getStatsProvider().name}
-        />
-      )}
-
-      {statsDetail.augments && (
-        <ChampionAugmentTable
-          championName={champName}
-          championWr={statsDetail.augments.championWr}
-          rows={statsDetail.augments.rows}
-          augments={tableAugments}
-          minGames={PICK_MIN_GAMES}
-          source={getStatsProvider().name}
-        />
-      )}
-
-      <FollowButton slug={slug} champion={champName} />
-      <V3AdSlot slot="v3-champion" className="mx-auto my-10 max-w-[970px]" />
-
-      {abilityProfile && (
-        <ChampionAbilities
           championSlug={slug}
-          profile={abilityProfile}
-          locale={locale}
-          mayhemChanges={abilityChangesByKey(modeBalance, abilityProfile.abilities)}
+          kit={champ.kit_tags ?? []}
+          stats={overviewStats}
+          augments={overviewAugments}
+          statsOn={!!augmentStats}
+          ownStats={!!ownAugmentRows}
+          deltaTitle={augmentStats?.previousDate ? tb("deltaSince", { date: shortMonthDay(augmentStats.previousDate, locale) }) : null}
         />
-      )}
 
-      <PoolConstructionSection
-        title={t("poolConstruction")}
-        subtitle={t("poolConstructionSubtitle", {
-          name: champName,
-          kept: pool?.total ?? offerable.length,
-          total: augments.length,
-        })}
-        rarityTitle={t("poolRarityMix")}
-        filterTitle={t("poolFilterStack")}
-        highlightsTitle={t("poolTopTailored")}
-        keptLabel={(count: number) => t("poolKept", { count })}
-        removedLabel={(count: number) => t("poolRemoved", { count })}
-        profileChips={poolProfileChips}
-        raritySummary={poolRaritySummary}
-        layers={poolLayers}
-        highlights={tailoredHighlights}
-        totalAugments={augments.length}
-        gated={!isMember}
-        signInUrl="/account#plans"
-        signInNextPath={!isAuthenticated ? `/champions/${slug}/pool` : undefined}
-        gateCopy={!isMember ? (isAuthenticated ? {
-          title: t("poolGateMemberTitle"),
-          description: t("poolGateMemberDescription"),
-          signIn: t("poolGateMemberCta"),
-        } : {
-          title: t("poolGateTitle"),
-          description: t("poolGateDescription"),
-          signIn: t("poolGateSignIn"),
-        }) : undefined}
-      />
+        {playstyles &&
+          (playstyleAccess({ session: !!session, isAuthenticated }) === "full" ? (
+            <ChampionPlaystyles championName={champName} view={playstyles} augments={playstyleAugments} locale={locale} />
+          ) : (
+            <ChampionPlaystylesGate championName={champName} labels={playstyles.labels} signInNextPath={`/champions/${slug}/pool`} />
+          ))}
 
-      <V3AdSlot slot="v3-champion-pool" className="mx-auto my-12 max-w-[970px]" />
+        {statsDetail.performance && (
+          <ChampionPerformance
+            championName={champName}
+            // the high-rank bracket is Member depth (MemberChampionDepth, monetization plan M3)
+            performance={{ ...statsDetail.performance, high: null }}
+            source={getStatsProvider().name}
+            locale={locale}
+          />
+        )}
+        <MemberChampionDepth slug={slug} name={champName} />
 
-      <EntityFaq
-        items={championFaq(t, await getTranslations("faq"), champ, champName, publicData, locale, statisticsObservedAt)}
-        url={localizedUrl(championRoute, locale as Locale)}
-        locale={locale}
-        className="mt-12 max-w-[720px]"
-      />
+        {statsDetail.performance && <V3AdSlot slot="v3-champion-stats" className="mx-auto my-10 max-w-[970px]" />}
 
-      <RelatedGuides about="champion" slug={slug} locale={locale} className="mt-12 max-w-[720px]" />
-      <ReportLink path={`/champions/${slug}`} locale={locale} className="mt-8" />
+        {pickStages.available && (
+          <ChampionPickStages
+            championName={champName}
+            picks={pickStages.picks}
+            augments={pickStageAugments}
+            source={getStatsProvider().name}
+          />
+        )}
+
+        {statsDetail.augments && (
+          <ChampionAugmentTable
+            championName={champName}
+            championWr={statsDetail.augments.championWr}
+            rows={statsDetail.augments.rows}
+            augments={tableAugments}
+            minGames={PICK_MIN_GAMES}
+            source={getStatsProvider().name}
+          />
+        )}
+
+        <FollowButton slug={slug} champion={champName} />
+        <V3AdSlot slot="v3-champion" className="mx-auto my-10 max-w-[970px]" />
+
+        {abilityProfile && (
+          <ChampionAbilities
+            championSlug={slug}
+            profile={abilityProfile}
+            locale={locale}
+            mayhemChanges={abilityChangesByKey(modeBalance, abilityProfile.abilities)}
+          />
+        )}
+
+        <PoolConstructionSection
+          title={t("poolConstruction")}
+          subtitle={t("poolConstructionSubtitle", {
+            name: champName,
+            kept: pool?.total ?? offerable.length,
+            total: augments.length,
+          })}
+          rarityTitle={t("poolRarityMix")}
+          filterTitle={t("poolFilterStack")}
+          highlightsTitle={t("poolTopTailored")}
+          keptLabel={(count: number) => t("poolKept", { count })}
+          removedLabel={(count: number) => t("poolRemoved", { count })}
+          profileChips={poolProfileChips}
+          raritySummary={poolRaritySummary}
+          layers={poolLayers}
+          highlights={tailoredHighlights}
+          totalAugments={augments.length}
+          gated={!isMember}
+          signInUrl="/account#plans"
+          signInNextPath={!isAuthenticated ? `/champions/${slug}/pool` : undefined}
+          gateCopy={!isMember ? (isAuthenticated ? {
+            title: t("poolGateMemberTitle"),
+            description: t("poolGateMemberDescription"),
+            signIn: t("poolGateMemberCta"),
+          } : {
+            title: t("poolGateTitle"),
+            description: t("poolGateDescription"),
+            signIn: t("poolGateSignIn"),
+          }) : undefined}
+        />
+
+        <EntityFaq
+          items={championFaq(t, await getTranslations("faq"), champ, champName, publicData, locale, statisticsObservedAt)}
+          url={localizedUrl(championRoute, locale as Locale)}
+          locale={locale}
+          className="mt-12 max-w-[720px]"
+        />
+
+        <RelatedGuides about="champion" slug={slug} locale={locale} className="mt-12 max-w-[720px]" />
+        <ReportLink path={`/champions/${slug}`} locale={locale} className="mt-8" />
+        </div>
       </div>
-    </div>
+    </AdRailFrame>
   );
 }
 

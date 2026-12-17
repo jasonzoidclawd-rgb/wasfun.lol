@@ -52,8 +52,16 @@ describe("data-template pages stay out of Google's index", () => {
     expect((await augmentMetadata(params({ slug: liveTemplate.slug }))).robots).toMatchObject({ index: false, follow: true });
   });
 
-  test("a removed or disabled augment's page is noindex", async () => {
+  test("a removed or disabled augment's page is noindex, even if it once received search clicks", async () => {
     expect((await augmentMetadata(params({ slug: notLive.slug }))).robots).toMatchObject({ index: false, follow: true });
+    const retiredKept = augments.filter(
+      (a) => a.availability?.status !== "confirmed_live" && KEPT_BY_SEARCH.has(`/augments/${a.slug}`),
+    );
+    expect(retiredKept.length).toBeGreaterThan(0);
+    for (const aug of retiredKept) {
+      expect(augmentIndexable(aug), aug.slug).toBe(false);
+      expect((await augmentMetadata(params({ slug: aug.slug }))).robots).toMatchObject({ index: false, follow: true });
+    }
   });
 
   test("a champion Plan tab is noindex", async () => {

@@ -168,7 +168,12 @@
     "communityTitle": "Tham gia Discord WASFUN.LOL",
     "communityBody": "Hỏi một Lõi Nâng Cấp hoạt động thế nào, chia sẻ lối lên đồ và bàn về các bản cập nhật cùng người chơi khác. Kênh bằng 繁體中文, English, 한국어, 简体中文.",
     "communityDiscord": "Vào Discord",
-    "communityYoutube": "Xem trên YouTube"
+    "communityYoutube": "Xem trên YouTube",
+    "guidesTitle": "Cẩm nang & phân tích",
+    "allGuides": "Tất cả hướng dẫn →",
+    "editorialTitle": "Phân tích và hướng dẫn ARAM Mayhem độc lập",
+    "editorialBody": "wasfun.lol kết hợp bảng xếp hạng tướng theo phiên bản hiện tại với các bài hướng dẫn gốc về nhịp vòng chọn lõi, mẹo đổi lại và cách tránh những lựa chọn bẫy trong ARAM Mayhem.",
+    "editorialAboutLink": "Giới thiệu & phương pháp →"
   },
   "dashboard": {
     "patchLive": "Phiên bản {patch} đã ra mắt",
@@ -1293,11 +1298,11 @@
     "s2Title": "Dịch vụ",
     "s2Body": "wasfun.lol cung cấp phân tích ARAM Mayhem mang tính thông tin — bảng xếp hạng, chấm điểm Lõi Nâng Cấp và Cố vấn ra quyết định. Chúng tôi có thể thêm, thay đổi hoặc gỡ bỏ tính năng bất cứ lúc nào.",
     "s3Title": "Tài khoản và gói thành viên",
-    "s3Body": "Một số tính năng yêu cầu đăng nhập bằng Google và có gói thành viên đang hoạt động. Gói thành viên được cấp qua mã mời hoặc mã dùng thử, hoặc qua gói đăng ký trả phí. Gói đăng ký được Stripe thanh toán hằng tháng hoặc hằng năm, tự động gia hạn cho đến khi bị hủy, và có thể hủy bất cứ lúc nào tại mục Quản lý thanh toán; quyền truy cập vẫn tiếp tục đến hết kỳ đã thanh toán. Lần đăng ký đầu tiên có thể kèm thời gian dùng thử miễn phí, sẽ bị tính phí khi kết thúc trừ khi được hủy trước đó. Chúng tôi có thể tạm ngưng hoặc thu hồi quyền truy cập nếu có hành vi lạm dụng hoặc vi phạm các điều khoản này.",
+    "s3Body": "Một số tính năng yêu cầu đăng nhập bằng Google hoặc email và có gói thành viên đang hoạt động. Gói thành viên được cấp qua mã mời, mã dùng thử hoặc mã đổi trả trước, hoặc qua gói đăng ký và vé trả phí do Paddle hoặc Stripe xử lý. Gói đăng ký định kỳ tự động gia hạn cho đến khi bạn hủy bất cứ lúc nào tại mục Quản lý thanh toán; quyền truy cập tiếp tục đến hết kỳ đã thanh toán. Chúng tôi có thể tạm ngưng hoặc thu hồi quyền truy cập nếu có hành vi lạm dụng hoặc vi phạm các điều khoản này.",
     "s4Title": "Sử dụng được chấp nhận",
     "s4Body": "Không thu thập dữ liệu tự động (scrape), gây quá tải, dịch ngược, bán lại hoặc đăng tải lại Dịch vụ hay dữ liệu của Dịch vụ, và không dùng công cụ tự động để truy cập Dịch vụ trừ khi chúng tôi cho phép rõ ràng.",
     "s5Title": "Dữ liệu game và thương hiệu",
-    "s5Body": "Nội dung Liên Minh Huyền Thoại là tài sản của Riot Games. wasfun.lol là dự án độc lập của người hâm mộ và không liên kết, không được xác nhận hay tài trợ bởi Riot Games.",
+    "s5Body": "Nội dung Liên Minh Huyền Thoại là tài sản của Riot Games. wasfun.lol là dự án độc lập của người hâm mộ và không liên kết, không được xác nhận hay tài trợ bởi Riot Games. Dữ liệu và mô tả tham khảo về tướng, trang bị và lõi nâng cấp có sử dụng tài nguyên từ Riot Data Dragon, CommunityDragon và League of Legends Wiki theo giấy phép CC BY-SA 4.0.",
     "s6Title": "Không bảo đảm",
     "s6Body": "Xếp hạng và gợi ý chỉ mang tính thông tin và được cung cấp \"nguyên trạng\", không có bất kỳ bảo đảm nào về độ chính xác, tính sẵn sàng hay kết quả trong game.",
     "s7Title": "Giới hạn trách nhiệm",
@@ -1324,14 +1329,17 @@
     "dataBody_aramhex": "Dữ liệu game lấy từ AramHex và Data Dragon của Riot. Thấy sai sót? Hãy báo cho chúng tôi để sửa.",
     "dataBody_wasfun": "Dữ liệu trò chơi lấy từ thống kê trận đấu riêng của wasfun.lol và Data Dragon của Riot. Thấy điều gì sai? Hãy báo cho chúng tôi, chúng tôi sẽ sửa.",
     "formIntro": "Cách nhanh nhất để liên hệ là biểu mẫu báo cáo:",
-    "formLink": "Giúp chúng tôi cải thiện"
+    "formLink": "Giúp chúng tôi cải thiện",
+    "discordIntro": "Muốn trao đổi trực tiếp? Tham gia cộng đồng trên",
+    "discordLink": "Discord",
+    "relatedTitle": "Chính sách & thông tin trang"
   },
   "privacy": {
     "title": "Quyền riêng tư & sử dụng dữ liệu",
     "lastUpdated": "Cập nhật lần cuối {date}",
     "intro": "Chính sách này giải thích wasfun.lol thu thập những gì, vì sao, và các lựa chọn của bạn. Chúng tôi thu thập ít nhất có thể.",
     "s1Title": "Chúng tôi thu thập gì",
-    "s1Body": "Nếu bạn đăng nhập, chúng tôi lưu email tài khoản của bạn (qua đăng nhập Google) và lịch sử lựa chọn bạn đã lưu. Chúng tôi dùng Microsoft Clarity để hiểu cách khách truy cập sử dụng trang, qua số liệu sử dụng, bản đồ nhiệt và bản ghi phiên (văn bản bạn nhập được che). Clarity đặt cookie, trừ ở EEA, Vương quốc Anh và Thụy Sĩ, nơi nó không đặt cookie nếu bạn chưa đồng ý. Chúng tôi cũng dùng Google Analytics để đếm lượt truy cập và xem trang nào được đọc, được cuộn xuống bao xa và những liên kết nào trên trang được nhấp. Google Analytics đặt cookie, trừ ở EEA, Vương quốc Anh và Thụy Sĩ, nơi nó không đặt cookie nếu bạn chưa đồng ý và chỉ gửi cho Google số liệu đo lường không dùng cookie.",
+    "s1Body": "Nếu bạn đăng nhập, chúng tôi lưu email tài khoản của bạn (qua đăng nhập Google hoặc email) và lịch sử lựa chọn bạn đã lưu. Chúng tôi dùng Microsoft Clarity để hiểu cách khách truy cập sử dụng trang, qua số liệu sử dụng, bản đồ nhiệt và bản ghi phiên (văn bản bạn nhập được che). Clarity đặt cookie, trừ ở EEA, Vương quốc Anh và Thụy Sĩ, nơi nó không đặt cookie nếu bạn chưa đồng ý. Chúng tôi cũng dùng Google Analytics để đếm lượt truy cập và xem trang nào được đọc, được cuộn xuống bao xa và những liên kết nào trên trang được nhấp. Google Analytics đặt cookie, trừ ở EEA, Vương quốc Anh và Thụy Sĩ, nơi nó không đặt cookie nếu bạn chưa đồng ý và chỉ gửi cho Google số liệu đo lường không dùng cookie.",
     "s2Title": "Chia sẻ trận đấu trên wasfun.app",
     "s2Body": "Để dùng wasfun.app, lớp phủ máy tính miễn phí của chúng tôi, bạn cần đồng ý chia sẻ trận đấu. Sau mỗi trận, ứng dụng đọc các trận ARAM Mayhem gần đây của chính bạn từ client League và tải lên bằng một khóa cài đặt ẩn danh: một mã trận đã xáo trộn, phiên bản, thời lượng và đội thắng, máy chủ nơi trận diễn ra (như TW2 hoặc NA1), của mỗi người chơi gồm tướng, phép bổ trợ, Lõi Nâng Cấp, trang bị, hạ gục, chết, hỗ trợ và sát thương, cùng các thẻ Lõi Nâng Cấp mà lớp phủ đọc được trên màn hình của bạn, kèm cấp độ của bạn khi mỗi màn hình xuất hiện. Ứng dụng không bao giờ gửi Riot ID, tên, ID tài khoản hay trò chuyện của bất kỳ ai và tải lên tối đa 1000 mỗi ngày. Khi chọn tướng ARAM Mayhem, ứng dụng cũng đọc các trận Mayhem gần đây của người chơi trong đội bạn (không đọc đội đối phương và người ẩn tên) để hiện điểm và thứ hạng trong đội của họ trên màn hình của bạn, và tải các trận đó lên theo cùng dạng ẩn danh, không có thẻ Lõi Nâng Cấp. Công tắc \"Show teammates' recent games\" ở khay hệ thống dùng để tắt. Muốn dừng chia sẻ, hãy gỡ cài đặt ứng dụng. Khi client rảnh, nó cũng đọc các trận ở bản cập nhật hiện tại của những người chơi trong trận của bạn và của những người chơi trong các trận tìm thấy ở đó, rồi gửi theo cùng dạng ẩn danh. Nếu bạn đã lưu bản ghi lại một trận của mình, nó cũng đọc từ tệp đó ba con số của mỗi người chơi, lượng hồi máu cho đồng đội, lượng lá chắn cho đồng đội và sát thương augment của họ, rồi chỉ gửi kèm tướng và đội, không gửi gì khác từ tệp. Mỗi lần tải lên, chúng tôi cũng lưu quốc gia, tỉnh/bang, thành phố và vị trí gần đúng (làm tròn khoảng 10 km) mà Cloudflare xác định cho kết nối; chúng tôi không bao giờ lưu địa chỉ IP của bạn.",
     "s3Title": "Quảng cáo",
@@ -1342,7 +1350,7 @@
     "s5Title": "Lưu giữ dữ liệu",
     "s5Body": "Dữ liệu thô do trình thu thập tải lên bị xóa sau 30 ngày; chỉ dữ liệu tổng hợp đã ẩn danh được lưu lâu dài. Bạn có thể yêu cầu xóa dữ liệu tài khoản bất cứ lúc nào.",
     "s6Title": "Chúng tôi chia sẻ với ai",
-    "s6Body": "Chúng tôi sử dụng Google (đăng nhập, quảng cáo và phân tích sử dụng bằng Google Analytics), Microsoft (phân tích sử dụng bằng Clarity), Supabase (xác thực và lưu trữ) và Stripe (thanh toán, cho thành viên đăng ký trả phí) làm nhà cung cấp dịch vụ. Thông tin thẻ được gửi đến Stripe và không bao giờ đến máy chủ của chúng tôi; chúng tôi chỉ lưu mã khách hàng và mã gói đăng ký Stripe cùng trạng thái của chúng. Chúng tôi không bán dữ liệu cá nhân của bạn. Chúng tôi cũng lưu một bản sao dữ liệu trận đấu ẩn danh do overlay tải lên trên Google Cloud (BigQuery) và một bản sao lưu đã mã hóa của cơ sở dữ liệu trên Google Drive.",
+    "s6Body": "Chúng tôi sử dụng Google (đăng nhập, quảng cáo và phân tích sử dụng bằng Google Analytics), Microsoft (phân tích sử dụng bằng Clarity), Supabase (xác thực và lưu trữ) và Paddle hoặc Stripe (thanh toán, cho thành viên mua gói đăng ký hoặc vé trả phí) làm nhà cung cấp dịch vụ. Thông tin thanh toán được gửi trực tiếp tới đơn vị xử lý thanh toán và không bao giờ đến máy chủ của chúng tôi; chúng tôi chỉ lưu mã khách hàng, giao dịch hoặc gói đăng ký cùng trạng thái của chúng. Chúng tôi không bán dữ liệu cá nhân của bạn. Chúng tôi cũng lưu một bản sao dữ liệu trận đấu ẩn danh do overlay tải lên trên Google Cloud (BigQuery) và một bản sao lưu đã mã hóa của cơ sở dữ liệu trên Google Drive.",
     "s7Title": "Lựa chọn của bạn",
     "s7Body": "Đổi lựa chọn quảng cáo trong thông báo đồng ý của Google (EEA, Vương quốc Anh và Thụy Sĩ) hoặc trong Trung tâm quảng cáo của tôi của Google (myadcenter.google.com), hoặc liên hệ với chúng tôi để xem hay xóa dữ liệu của bạn.",
     "s8Title": "Liên hệ",
@@ -1351,7 +1359,8 @@
     "s9Status": "Trang cảm ơn dẫn tới trang riêng của báo cáo, nơi hiện câu trả lời của chúng tôi. Trang chỉ hiện câu trả lời, không hiện nội dung bạn viết, và bị xóa sau 180 ngày kể từ khi báo cáo.",
     "s9Public": "Nếu bạn để chọn \"Đăng công khai báo cáo của tôi lên GitHub\", nội dung bạn viết, cùng trang, ngôn ngữ, phiên bản overlay và bản cập nhật, cũng được đăng thành một issue công khai trên GitHub, ai cũng đọc được. Ảnh chụp, tên trình duyệt và email không bao giờ được đăng.",
     "s9Email": "Nếu bạn để lại email, chúng tôi chỉ dùng nó để gửi câu trả lời cho báo cáo đó qua nhà cung cấp dịch vụ gửi email, và xóa nó sau 90 ngày kể từ khi bạn gửi báo cáo.",
-    "s9Body": "Khi bạn gửi báo cáo qua biểu mẫu “Giúp chúng tôi cải thiện”, kể cả khi mở từ menu của overlay, chúng tôi lưu nội dung bạn viết, ảnh chụp màn hình, trang và ngôn ngữ, phiên bản overlay, phiên bản của trang lúc đó và tên trình duyệt của bạn để tái hiện và sửa lỗi. Chúng tôi không lưu địa chỉ IP và không gắn báo cáo với tài khoản nào. Chỉ đội ngũ wasfun.lol xem được báo cáo; ảnh chụp bị xóa sau 14 ngày."
+    "s9Body": "Khi bạn gửi báo cáo qua biểu mẫu “Giúp chúng tôi cải thiện”, kể cả khi mở từ menu của overlay, chúng tôi lưu nội dung bạn viết, ảnh chụp màn hình, trang và ngôn ngữ, phiên bản overlay, phiên bản của trang lúc đó và tên trình duyệt của bạn để tái hiện và sửa lỗi. Chúng tôi không lưu địa chỉ IP và không gắn báo cáo với tài khoản nào. Chỉ đội ngũ wasfun.lol xem được báo cáo; ảnh chụp bị xóa sau 14 ngày.",
+    "s4ThirdParty": "Bạn cũng có thể từ chối việc một số bên cung cấp thứ ba sử dụng cookie cho quảng cáo cá nhân hóa tại <aboutads>aboutads.info</aboutads> và tìm hiểu thêm tại <partner>Cách Google sử dụng thông tin từ các trang web hoặc ứng dụng sử dụng dịch vụ của chúng tôi</partner>."
   },
   "about": {
     "title": "Giới thiệu wasfun.lol",
@@ -1370,7 +1379,14 @@
     "gearDisclosure": "Một số là liên kết tiếp thị liên kết: nếu bạn mua qua liên kết, wasfun.lol nhận một khoản hoa hồng nhỏ mà bạn không phải trả thêm. Là Đối tác Amazon, wasfun.lol kiếm tiền từ các giao dịch mua đủ điều kiện.",
     "contactTitle": "Liên hệ",
     "contactBody": "Có câu hỏi, phát hiện lỗi dữ liệu hoặc muốn góp ý? Hãy liên hệ với chúng tôi.",
-    "contactLink": "Đến trang liên hệ"
+    "contactLink": "Đến trang liên hệ",
+    "editorialTitle": "Hướng dẫn & phân tích chuyên sâu",
+    "editorialBody": "Bên cạnh bảng số liệu theo phiên bản mới nhất, chuyên mục hướng dẫn của chúng tôi giải thích cơ chế các vòng chọn lõi ARAM Mayhem, phối hợp theo nhóm tướng, các lựa chọn bẫy và thay đổi nổi bật của bản cập nhật.",
+    "editorialGuidesLink": "Đọc hướng dẫn →",
+    "editorialAugmentsLink": "Xem tất cả lõi →",
+    "editorialPatchNotesLink": "Chi tiết bản cập nhật →",
+    "fundingTitle": "Cách wasfun.lol duy trì miễn phí",
+    "fundingBody": "Các trang tra cứu, bảng xếp hạng, bài hướng dẫn và theo dõi bản vá luôn miễn phí cho mọi người chơi. Chi phí máy chủ và thu thập dữ liệu hằng ngày được trang trải từ quảng cáo trên các trang miễn phí đủ điều kiện, gói Member và VIP tùy chọn cùng sự ủng hộ tự nguyện."
   },
   "auth": {
     "signIn": {
@@ -2334,5 +2350,13 @@
     "loading": "Đang tải thống kê Member…",
     "failed": "Không tải được thống kê Member.",
     "none": "Trang này chưa có thống kê Member."
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "body": "Trang này không tồn tại hoặc có thể đã được chuyển sau một bản cập nhật ARAM Mayhem.",
+    "homeLink": "Về trang chủ",
+    "guidesLink": "Xem hướng dẫn",
+    "championsLink": "Tất cả tướng",
+    "augmentsLink": "Tất cả lõi nâng cấp"
   }
 }
