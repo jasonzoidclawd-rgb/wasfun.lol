@@ -1,3 +1,4 @@
+import { supabaseServiceHeaders } from "@/lib/supabase/service-auth";
 import type { ChampionBandRow, DamageShareRow, OfferRow, RecordRow } from "./build";
 
 /**
@@ -47,7 +48,7 @@ export async function readView<T>(view: string, deps: { fetch?: Fetcher; now?: n
       const response = await send(url.toString(), {
         cache: "no-store",
         signal: AbortSignal.timeout(20_000),
-        headers: { apikey: key, Authorization: `Bearer ${key}` },
+        headers: { ...supabaseServiceHeaders(key) },
       });
       if (!response.ok) return null;
       const page: unknown = await response.json();

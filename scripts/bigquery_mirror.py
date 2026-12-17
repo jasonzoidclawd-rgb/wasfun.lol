@@ -27,6 +27,8 @@ scripts/telemetry/load_bigquery.ts, which would compete with the upload route fo
 """
 from __future__ import annotations
 
+from supabase_service_auth import supabase_service_headers
+
 import argparse
 import json
 import os
@@ -144,7 +146,7 @@ class Supabase:
         import requests  # imported here so the pure helpers stay testable without it
         url = f"{self.base}/rest/v1/{path}?" + urllib.parse.urlencode(params, safe='(),."*:')
         for attempt in range(4):
-            response = requests.get(url, headers={"apikey": self.key, "Authorization": f"Bearer {self.key}"},
+            response = requests.get(url, headers=supabase_service_headers(self.key),
                                     timeout=60)
             if response.status_code < 500:
                 break

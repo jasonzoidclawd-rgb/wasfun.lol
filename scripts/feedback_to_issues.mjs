@@ -103,7 +103,11 @@ export function createClients({
   async function supabase(path, init = {}) {
     const response = await fetchImpl(`${base}${path}`, {
       ...init,
-      headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}`, ...(init.headers ?? {}) },
+      headers: {
+        apikey: serviceKey,
+        ...(serviceKey.startsWith("sb_secret_") ? {} : { Authorization: `Bearer ${serviceKey}` }),
+        ...(init.headers ?? {}),
+      },
     });
     if (!response.ok) throw new Error(`Supabase ${init.method ?? "GET"} ${path.split("?")[0]}: ${response.status}`);
     return response;

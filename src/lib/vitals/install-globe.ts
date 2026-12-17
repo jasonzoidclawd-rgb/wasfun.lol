@@ -1,3 +1,4 @@
+import { supabaseServiceHeaders } from "@/lib/supabase/service-auth";
 /**
  * /admin/vitals #live: the installs globe's numbers (owner request 2026-12-08). Only aggregates
  * leave this module: places (country, Cloudflare region and city at its installs' mean point on the
@@ -120,7 +121,7 @@ function supabaseRequest(): Request | null {
     url.search = params.toString();
     const response = await fetch(url, {
       cache: "no-store", signal: AbortSignal.timeout(15_000),
-      headers: { apikey: key, Authorization: `Bearer ${key}` },
+      headers: { ...supabaseServiceHeaders(key) },
     });
     if (!response.ok) throw new Error(`Supabase ${path} answered ${response.status}`);
     const body = await response.json();

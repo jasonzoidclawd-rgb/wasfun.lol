@@ -1,3 +1,4 @@
+import { supabaseServiceHeaders } from "@/lib/supabase/service-auth";
 import { readOverlayStore, type OverlayStore, type StoreActivity } from "./overlay-store";
 
 /**
@@ -20,7 +21,7 @@ export async function readLiveActivity(now = new Date(), heavy: StoreActivity | 
     url.search = params.toString();
     const response = await fetch(url, {
       method, signal, cache: "no-store",
-      headers: { apikey: key, Authorization: `Bearer ${key}`, ...(method === "HEAD" ? { Prefer: "count=exact" } : {}) },
+      headers: { ...supabaseServiceHeaders(key), ...(method === "HEAD" ? { Prefer: "count=exact" } : {}) },
     });
     if (!response.ok) throw new Error("Activity source unavailable");
     return response;

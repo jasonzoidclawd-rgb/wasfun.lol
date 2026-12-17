@@ -25,6 +25,8 @@ show day-over-day changes without committing anything to the repository
 
 from __future__ import annotations
 
+from supabase_service_auth import supabase_service_headers
+
 import argparse
 import json
 import os
@@ -387,7 +389,7 @@ def collect_accounts(url: str | None, key: str | None, now: datetime, fetch: Fet
     if not url or not key:
         return {"status": "missing_secret"}
     base = url.rstrip("/")
-    headers = {"apikey": key, "Authorization": f"Bearer {key}"}
+    headers = supabase_service_headers(key)
     since = now - timedelta(hours=24)
     try:
         payload = fetch(f"{base}/auth/v1/admin/users?page=1&per_page=1000", headers)
