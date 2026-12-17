@@ -865,7 +865,9 @@ async fn tick(state: &CollectorState) -> Result<(), String> {
             Ok(endpoint) => endpoint,
             Err(_) => api_endpoint_from_env(UPLOAD_PATH)?,
         };
+        if !crate::version_gate::allowed() { return Ok(()); }
         let token = device_token(state).await?;
+        if !crate::version_gate::allowed() { return Ok(()); }
         let report = state
             .queue
             .upload_due(&endpoint, &token, &state.app_version, chrono::Utc::now().timestamp())
@@ -1215,6 +1217,10 @@ pub fn start_collection_loop(app: AppHandle) {
     }
     tauri::async_runtime::spawn(async move {
         loop {
+            if !crate::version_gate::allowed() {
+                tokio::time::sleep(TICK_INTERVAL).await;
+                continue;
+            }
             let state = app.state::<CollectorState>();
             let result = tick(&state).await;
             state.set_error(result.err());

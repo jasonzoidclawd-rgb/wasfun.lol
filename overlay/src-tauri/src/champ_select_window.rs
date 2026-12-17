@@ -122,6 +122,12 @@ fn follow_loop(app: tauri::AppHandle) {
     let mut retry_at = Instant::now();
     let mut placement = Placement::default();
     loop {
+        if !crate::version_gate::allowed() {
+            if let Some(window) = app.get_webview_window(PANEL_WINDOW) { let _ = window.hide(); }
+            placement = Placement::default();
+            std::thread::sleep(Duration::from_millis(500));
+            continue;
+        }
         let latest = app.state::<DetectionState>().latest();
         let wanted = latest.is_mayhem && latest.phase == NormalizedGameflowPhase::ChampSelect;
         if wanted {
