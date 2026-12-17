@@ -18,7 +18,7 @@ from aramgg_adapter_contract import BatchValidationError, validate_contract_for_
 from aramkit_normalize import load_catalog
 from augment_stats_identity import load_identity_context
 from fetch_aramkit_stats import gap_reason
-from wasfun_stats_client import WasfunStoreClient, build_sql, shape, store_patch
+from wasfun_stats_client import WasfunStoreClient, build_sql, psql_runner, shape, store_patch
 from wasfun_stats_contract import WASFUN_CONTRACT
 from wasfun_stats_normalize import WasfunNormalizer, release
 
@@ -84,6 +84,26 @@ class Sql(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 build_sql(bad)
         self.assertEqual(store_patch("27.1"), "27.1")
+
+
+class PsqlSession(unittest.TestCase):
+    def test_reads_sort_in_memory_not_in_temp_files(self):
+        # 2026-12-17: the 26.24 champion-augment read failed writing a temp file ("No space left on device")
+        seen = []
+
+        class Done:
+            returncode, stdout = 0, "{}"
+
+        import subprocess
+        real = subprocess.run
+        subprocess.run = lambda argv, **kw: seen.append(argv) or Done()
+        try:
+            psql_runner("postgres://x", "psql")("select 1")
+        finally:
+            subprocess.run = real
+        self.assertIn("set work_mem = '64MB'", seen[0])
+        self.assertIn("set default_transaction_read_only = on", seen[0])
+        self.assertEqual(seen[0][-1], "select 1")
 
 
 class Mapping(unittest.TestCase):

@@ -9,7 +9,9 @@ Runs in .github/workflows/bigquery-mirror.yml on the Mac mini, hourly. Every Sup
 - new games: matches of the batches created since the last copy (minus an overlap), by telemetry_matches_batch_idx;
   then their participants, round choices and ingested_games rows by primary key (game_hash).
 - --full (Sundays): every table again, keyset by primary key, so rows changed after their first copy (e.g. a
-  participant's augment damage added later by the replay crawler) are refreshed at least weekly.
+  participant's augment damage added later by the replay crawler) are refreshed at least weekly. Game tables are
+  merged, never replaced: since 2026-12-17 (owner: 「舊版資料就不存了」) Supabase drops old patches'
+  games (scripts/prune_old_patches.py) and this copy is where they are kept.
 
 With SUPABASE_DB_URL (the session pooler URI the backup also uses) every read is instead one plain SELECT through
 psql, streamed: a sequential scan reads a table once, where index-order paging over PostgREST touched heap pages
@@ -63,6 +65,8 @@ PARTICIPANT_FIELDS = [
     ("augment_damage", "Damage dealt by augments", "augment_damage IS NOT NULL"),
 ]
 BATCH_STATUSES = ["processed", "stored", "quarantined"]
+# Tables whose rows Supabase may drop (old patches) while BigQuery keeps them: always merged, never truncated.
+GAME_TABLES = ("telemetry_matches", "telemetry_participants", "telemetry_round_choices", "ingested_games")
 
 S, I, B, T, F = "STRING", "INT64", "BOOL", "TIMESTAMP", "FLOAT64"
 INT_PARTICIPANT = ["kills", "deaths", "assists", "damage_to_champions", "damage_taken", "damage_self_mitigated",
@@ -279,11 +283,12 @@ class BigQuery:
                     "tableReference": {"projectId": self.project, "datasetId": DATASET, "tableId": table},
                     "schema": schema(table)}), f"create {table}")
 
-    def load(self, table: str, rows: list[dict], truncate: bool) -> None:
-        """A load job (free, unlike streaming inserts) of NDJSON rows into `table`."""
+    def load(self, table: str, rows: list[dict], truncate: bool, fields: dict | None = None) -> None:
+        """A load job (free, unlike streaming inserts) of NDJSON rows into `table` (schema: `fields`, else the
+        mirrored table's)."""
         config = {"configuration": {"load": {
             "destinationTable": {"projectId": self.project, "datasetId": DATASET, "tableId": table},
-            "sourceFormat": "NEWLINE_DELIMITED_JSON", "schema": schema(table.removeprefix("_stage_")),
+            "sourceFormat": "NEWLINE_DELIMITED_JSON", "schema": fields or schema(table.removeprefix("_stage_")),
             "writeDisposition": "WRITE_TRUNCATE" if truncate else "WRITE_APPEND",
             "createDisposition": "CREATE_IF_NEEDED"}}}
         body = "\n".join(json.dumps(r, separators=(",", ":")) for r in rows) + "\n"
@@ -500,9 +505,7 @@ def copy(db: Supabase, bq: BigQuery, full: bool) -> dict:
     for table, rows in games.items():
         counts[table] = len(rows)
         converted = [to_row(table, r) for r in rows]
-        if full:
-            bq.load(table, converted, truncate=True)
-        elif converted:
+        if converted:  # merged in full runs too: games pruned from Supabase stay here
             bq.load(f"_stage_{table}", converted, truncate=True)
             bq.query(merge_sql(bq.project, table))
     # Batches last: their newest created_at is the next run's cursor, so it only moves once these games are in.
@@ -524,14 +527,12 @@ def copy_pg(pg: Postgres, bq: BigQuery, full: bool) -> dict:
         else:
             since = datetime.fromtimestamp(float(value), tz=timezone.utc) - OVERLAP
     counts = {}
-    for table in ("telemetry_matches", "telemetry_participants", "telemetry_round_choices", "ingested_games"):
+    for table in GAME_TABLES:
         rows = (to_row(table, r) for r in pg.stream(table, "" if full else new_games_where(table, since)))
-        if full:
-            counts[table] = bq.load_stream(table, rows, truncate=True)
-        else:
-            counts[table] = bq.load_stream(f"_stage_{table}", rows, truncate=True)
-            if counts[table]:
-                bq.query(merge_sql(bq.project, table))
+        # merged in full runs too: games pruned from Supabase stay here
+        counts[table] = bq.load_stream(f"_stage_{table}", rows, truncate=True)
+        if counts[table]:
+            bq.query(merge_sql(bq.project, table))
     # Batches last: their newest created_at is the next run's cursor, so it only moves once these games are in.
     for table in ("devices", "telemetry_batches"):
         counts[table] = bq.load_stream(table, (to_row(table, r) for r in pg.stream(table)), truncate=True)

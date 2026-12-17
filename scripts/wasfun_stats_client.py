@@ -114,7 +114,9 @@ def psql_runner(url: str, psql: str) -> Callable[[str], str]:
     def run(sql: str) -> str:
         argv = [psql, url, "-X", "-q", "-A", "-t", "-v", "ON_ERROR_STOP=1",
                 "-c", "set default_transaction_read_only = on",
-                "-c", f"set statement_timeout = '{STATEMENT_TIMEOUT}'", "-c", sql]
+                "-c", f"set statement_timeout = '{STATEMENT_TIMEOUT}'",
+                # sorts and hashes in memory: temp files failed on the full Supabase disk (2026-12-17)
+                "-c", "set work_mem = '64MB'", "-c", sql]
         proc = subprocess.run(argv, capture_output=True, text=True)
         if proc.returncode:
             # psql's stderr can echo the connection string on some errors: never print it whole
