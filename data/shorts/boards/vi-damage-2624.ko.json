@@ -7,15 +7,15 @@
   "voice": "ko-KR-InJoonNeural",
   "rate": "+15%",
   "clip_starts": {
-    "media/vi-t0115.webm": 115,
-    "media/vi-t0575.webm": 575,
-    "media/vi-t0940.webm": 940,
-    "media/vi-t1257.webm": 1257,
-    "media/vi-t1522.webm": 1522,
-    "media/vi-t1602.webm": 1602,
-    "media/vi-t1774.webm": 1774,
-    "media/vi-t1814.webm": 1814,
-    "media/vi-t1745.webm": 1745
+    "media-ko/vi-t0115.webm": 115.0,
+    "media-ko/vi-t0575.webm": 575.05,
+    "media-ko/vi-t0940.webm": 939.9,
+    "media-ko/vi-t1257.webm": 1257.0,
+    "media-ko/vi-t1522.webm": 1521.8,
+    "media-ko/vi-t1602.webm": 1602.0,
+    "media-ko/vi-t1774.webm": 1774.0,
+    "media-ko/vi-t1814.webm": 1814.0,
+    "media-ko/vi-t1745.webm": 1745.0
   },
   "kills": {
     "claim": "vi-kills-all",
@@ -41,14 +41,14 @@
   "scenes": [
     {
       "kind": "clip",
-      "clip": "media/vi-t1602.webm",
+      "clip": "media-ko/vi-t1602.webm",
       "from": 3.0,
       "seconds": 3.1,
       "say": "바이 피해량 82만 돌파, 게임 최고! [[c:vi-dmg-total]]"
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1602.webm",
+      "clip": "media-ko/vi-t1602.webm",
       "from": 6.1,
       "seconds": 3.1,
       "zoom": {
@@ -63,7 +63,7 @@
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t0115.webm",
+      "clip": "media-ko/vi-t0115.webm",
       "from": 11.5,
       "seconds": 3.5,
       "say": "처음부터! 첫 싸움에서 적 앞라인부터 잡는다. [[c:vi-kills-all]]"
@@ -91,16 +91,16 @@
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t0575.webm",
-      "from": 13.0,
+      "clip": "media-ko/vi-t0575.webm",
+      "from": 12.95,
       "seconds": 3.2,
       "say": "정지 명령으로 뒷라인 고정, 빨간 원이 도발! [[c:vi-r-name]][[c:vi-riot-ko]][[c:vi-aug-stuck]]",
       "transition": "zoom"
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t0575.webm",
-      "from": 16.2,
+      "clip": "media-ko/vi-t0575.webm",
+      "from": 16.15,
       "seconds": 2.8,
       "zoom": {
         "at": 0.1,
@@ -134,16 +134,16 @@
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t0940.webm",
-      "from": 9.0,
+      "clip": "media-ko/vi-t0940.webm",
+      "from": 9.1,
       "seconds": 3.5,
       "say": "적 앞라인이 거대해도 첫 목표부터 쓰러뜨린다! [[c:vi-kills-all]]",
       "transition": "zoom"
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t0940.webm",
-      "from": 31.5,
+      "clip": "media-ko/vi-t0940.webm",
+      "from": 31.6,
       "seconds": 3.5,
       "zoom": {
         "at": 0.3,
@@ -157,7 +157,7 @@
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1257.webm",
+      "clip": "media-ko/vi-t1257.webm",
       "from": 12.5,
       "seconds": 4.3,
       "zoom": {
@@ -172,8 +172,8 @@
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1522.webm",
-      "from": 9.6,
+      "clip": "media-ko/vi-t1522.webm",
+      "from": 9.8,
       "seconds": 4.9,
       "build": {
         "at": 0.2,
@@ -210,36 +210,36 @@
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1522.webm",
-      "from": 14.5,
+      "clip": "media-ko/vi-t1522.webm",
+      "from": 14.7,
       "seconds": 5.2,
       "say": "마공학판, 도미닉 경의 인사까지. 태풍이 핵심일까? [[c:vi-items]][[c:vi-riot-ko]][[c:vi-aug-typhoon]]",
       "transition": "zoom"
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1745.webm",
+      "clip": "media-ko/vi-t1745.webm",
       "from": 0.5,
       "seconds": 4.5,
       "say": "마지막 한타! 궁으로 뒷라인 고정, 앞라인까지 도발! [[c:vi-aug-stuck]]"
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1745.webm",
+      "clip": "media-ko/vi-t1745.webm",
       "from": 5.0,
       "seconds": 3.5,
       "say": "체력 여유, 이번 게임 회복량 11만 5천 이상! [[c:vi-heal]]"
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1745.webm",
+      "clip": "media-ko/vi-t1745.webm",
       "from": 8.5,
       "seconds": 3.5,
       "say": "포탑까지 쫓아가 거대한 앞라인을 두드린다!"
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1745.webm",
+      "clip": "media-ko/vi-t1745.webm",
       "from": 12.0,
       "seconds": 4.2,
       "zoom": {
@@ -254,14 +254,14 @@
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1745.webm",
+      "clip": "media-ko/vi-t1745.webm",
       "from": 16.2,
       "seconds": 4.0,
       "say": "물러서지 않고 계속, 주먹이 멈추지 않는다!"
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1745.webm",
+      "clip": "media-ko/vi-t1745.webm",
       "from": 20.2,
       "seconds": 4.2,
       "zoom": {
@@ -276,7 +276,7 @@
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1745.webm",
+      "clip": "media-ko/vi-t1745.webm",
       "from": 24.4,
       "seconds": 2.6,
       "zoom": {
@@ -290,21 +290,21 @@
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1745.webm",
+      "clip": "media-ko/vi-t1745.webm",
       "from": 27.0,
       "seconds": 2.5,
       "say": "최대 연속 처치는 더블 킬. [[c:vi-largest-multi]]"
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1745.webm",
+      "clip": "media-ko/vi-t1745.webm",
       "from": 29.5,
       "seconds": 3.4,
       "say": "적 본진으로, 마지막 거대 앞라인을 포위!"
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1774.webm",
+      "clip": "media-ko/vi-t1774.webm",
       "from": 22.5,
       "seconds": 4.0,
       "zoom": {
@@ -319,21 +319,21 @@
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1814.webm",
+      "clip": "media-ko/vi-t1814.webm",
       "from": 2.3,
       "seconds": 4.1,
       "say": "넥서스로 직행, 21킬 17데스 35어시스트 승리! [[c:vi-kda]][[c:vi-win]]"
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1814.webm",
+      "clip": "media-ko/vi-t1814.webm",
       "from": 6.4,
       "seconds": 2.8,
       "say": "총 피해량 821,467! [[c:vi-dmg-total]]"
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1814.webm",
+      "clip": "media-ko/vi-t1814.webm",
       "from": 9.2,
       "seconds": 3.7,
       "say": "82만, 태풍의 두 번째 대상 적중 효과 덕분일까? [[c:vi-dmg-total]][[c:vi-aug-typhoon]]"

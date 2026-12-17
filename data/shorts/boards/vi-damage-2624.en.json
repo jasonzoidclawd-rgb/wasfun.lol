@@ -7,15 +7,15 @@
   "voice": "kokoro:af_heart",
   "rate": "+10%",
   "clip_starts": {
-    "media/vi-t0115.webm": 115,
-    "media/vi-t0575.webm": 575,
-    "media/vi-t0940.webm": 940,
-    "media/vi-t1257.webm": 1257,
-    "media/vi-t1522.webm": 1522,
-    "media/vi-t1602.webm": 1602,
-    "media/vi-t1774.webm": 1774,
-    "media/vi-t1814.webm": 1814,
-    "media/vi-t1745.webm": 1745
+    "media-en/vi-t0115.webm": 115.05,
+    "media-en/vi-t0575.webm": 575.0,
+    "media-en/vi-t0940.webm": 939.9,
+    "media-en/vi-t1257.webm": 1257.0,
+    "media-en/vi-t1522.webm": 1521.8,
+    "media-en/vi-t1602.webm": 1602.1,
+    "media-en/vi-t1774.webm": 1774.05,
+    "media-en/vi-t1814.webm": 1814.05,
+    "media-en/vi-t1745.webm": 1745.0
   },
   "kills": {
     "claim": "vi-kills-all",
@@ -41,15 +41,15 @@
   "scenes": [
     {
       "kind": "clip",
-      "clip": "media/vi-t1602.webm",
-      "from": 3.0,
+      "clip": "media-en/vi-t1602.webm",
+      "from": 2.9,
       "seconds": 3.1,
       "say": "Vi: 820K damage, the most in the game! [[c:vi-dmg-total]]"
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1602.webm",
-      "from": 6.1,
+      "clip": "media-en/vi-t1602.webm",
+      "from": 6.0,
       "seconds": 3.1,
       "zoom": {
         "at": 0.3,
@@ -63,8 +63,8 @@
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t0115.webm",
-      "from": 11.5,
+      "clip": "media-en/vi-t0115.webm",
+      "from": 11.45,
       "seconds": 3.5,
       "say": "From the start: she takes out their frontline first. [[c:vi-kills-all]]"
     },
@@ -91,7 +91,7 @@
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t0575.webm",
+      "clip": "media-en/vi-t0575.webm",
       "from": 13.0,
       "seconds": 3.2,
       "say": "Cease and Desist locks the backline, the red ring taunts! [[c:vi-r-name]][[c:vi-riot-en]][[c:vi-aug-stuck]]",
@@ -99,7 +99,7 @@
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t0575.webm",
+      "clip": "media-en/vi-t0575.webm",
       "from": 16.2,
       "seconds": 2.8,
       "zoom": {
@@ -134,16 +134,16 @@
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t0940.webm",
-      "from": 9.0,
+      "clip": "media-en/vi-t0940.webm",
+      "from": 9.1,
       "seconds": 3.5,
       "say": "Their frontline is huge. She drops the first target! [[c:vi-kills-all]]",
       "transition": "zoom"
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t0940.webm",
-      "from": 31.5,
+      "clip": "media-en/vi-t0940.webm",
+      "from": 31.6,
       "seconds": 3.5,
       "zoom": {
         "at": 0.3,
@@ -157,7 +157,7 @@
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1257.webm",
+      "clip": "media-en/vi-t1257.webm",
       "from": 12.5,
       "seconds": 4.3,
       "zoom": {
@@ -172,8 +172,8 @@
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1522.webm",
-      "from": 9.6,
+      "clip": "media-en/vi-t1522.webm",
+      "from": 9.8,
       "seconds": 4.9,
       "build": {
         "at": 0.2,
@@ -210,36 +210,36 @@
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1522.webm",
-      "from": 14.5,
+      "clip": "media-en/vi-t1522.webm",
+      "from": 14.7,
       "seconds": 5.2,
       "say": "Plus Hexplate and Lord Dominik's. Is Typhoon the key? [[c:vi-items]][[c:vi-riot-en]][[c:vi-aug-typhoon]]",
       "transition": "zoom"
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1745.webm",
+      "clip": "media-en/vi-t1745.webm",
       "from": 0.5,
       "seconds": 4.5,
       "say": "Final fight! Ult the backline, the ring taunts the frontline too! [[c:vi-aug-stuck]]"
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1745.webm",
+      "clip": "media-en/vi-t1745.webm",
       "from": 5.0,
       "seconds": 3.5,
       "say": "Still healthy, over 115K healing this game! [[c:vi-heal]]"
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1745.webm",
+      "clip": "media-en/vi-t1745.webm",
       "from": 8.5,
       "seconds": 3.5,
       "say": "She chases to the tower and keeps punching the giant frontline!"
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1745.webm",
+      "clip": "media-en/vi-t1745.webm",
       "from": 12.0,
       "seconds": 4.2,
       "zoom": {
@@ -254,14 +254,14 @@
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1745.webm",
+      "clip": "media-en/vi-t1745.webm",
       "from": 16.2,
       "seconds": 4.0,
       "say": "She doesn't back off. The punches never stop!"
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1745.webm",
+      "clip": "media-en/vi-t1745.webm",
       "from": 20.2,
       "seconds": 4.2,
       "zoom": {
@@ -276,12 +276,12 @@
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1745.webm",
+      "clip": "media-en/vi-t1745.webm",
       "from": 24.4,
       "seconds": 2.6,
       "zoom": {
         "at": 0.2,
-        "scale": 3.0,
+        "scale": 2.5,
         "focus": [
           0.5,
           0.219
@@ -290,22 +290,22 @@
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1745.webm",
+      "clip": "media-en/vi-t1745.webm",
       "from": 27.0,
       "seconds": 2.5,
       "say": "Her biggest multikill: a double. [[c:vi-largest-multi]]"
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1745.webm",
+      "clip": "media-en/vi-t1745.webm",
       "from": 29.5,
       "seconds": 3.4,
       "say": "Into their base, surrounding the last giant frontliner!"
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1774.webm",
-      "from": 22.5,
+      "clip": "media-en/vi-t1774.webm",
+      "from": 22.45,
       "seconds": 4.0,
       "zoom": {
         "at": 1.8,
@@ -319,22 +319,22 @@
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1814.webm",
-      "from": 2.3,
+      "clip": "media-en/vi-t1814.webm",
+      "from": 2.25,
       "seconds": 3.0,
       "say": "Straight to the Nexus for the win! [[c:vi-win]]"
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1814.webm",
-      "from": 5.3,
+      "clip": "media-en/vi-t1814.webm",
+      "from": 5.25,
       "seconds": 3.95,
       "say": "Total damage: 821,467! [[c:vi-dmg-total]]"
     },
     {
       "kind": "clip",
-      "clip": "media/vi-t1814.webm",
-      "from": 9.25,
+      "clip": "media-en/vi-t1814.webm",
+      "from": 9.2,
       "seconds": 3.65,
       "say": "820K. Was it Typhoon's on-hit on a second target? [[c:vi-dmg-total]][[c:vi-aug-typhoon]]"
     }
