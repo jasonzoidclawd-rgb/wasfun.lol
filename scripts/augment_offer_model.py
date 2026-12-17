@@ -16,16 +16,17 @@ Output: data/internal/augment-offer-model.json (internal: never copied to public
 What the model is, and what each part rests on (labels from CLAUDE.md "Claims about correctness"):
 - deck = the champion's ARAMKit augment list (champion-build-feed.json) of the round's rarity,
   limited to ARAMKit availableStages, minus every card already shown this game ("dead cards").
-  Pool membership and stage limits are checked against our OCR screens (two independent sources);
-  dead cards are measured on our screens.
-- round 1's rarity is counted on our first screens (measured in game). Later rounds follow the
+  Pool membership and stage limits are checked against our OCR screens (two independent sources).
+  Dead cards rarely reappear on our screens (checks.deadCards), but merge_split_rounds already assumes
+  a card never comes back, so that count is not independent proof: unverified, our data only.
+- round 1's rarity is counted on our first screens (our OCR of real games). Later rounds follow the
   rarity of the round before: counted on our first screens, or, with --picks, on the end-of-game
   augment lists of every player with exactly four augments in our uploaded games (pick order =
   list order, checked 799/803 against the overlay's screens). The pick counts cover ~800k players
   on 26.23 against ~1k games of screens; `python3 scripts/augment_offer_model.py --picks-sql
   --patch <patch>` prints their read-only query (one row per rarity sequence like "gsps").
 - cards are drawn without replacement with one weight per augment, fitted here with shrinkage
-  toward 1 (tau chosen by two-fold cross-validation on games) - measured in game, our data only.
+  toward 1 (tau chosen by two-fold cross-validation on games) - a fit, unverified, our data only.
 Everything the model then predicts per champion is unverified.
 
 A new patch: pools come from the ARAMKit feed, which can still be the previous patch's (poolSource

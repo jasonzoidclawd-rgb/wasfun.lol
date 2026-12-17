@@ -13,8 +13,9 @@
  *   overlay screens).
  *
  * Inputs come from data/internal/augment-offer-model.json (scripts/augment_offer_model.py).
- * The rules above are measured on our overlay screens; every number this module
- * returns is a model output (unverified).
+ * The rules above are observed on our overlay screens (our OCR, unverified); the rarity
+ * table falls back to ARAMKit's public 16.23 release when ours is missing (load.ts).
+ * Every number this module returns is a model output (unverified).
  */
 
 import {

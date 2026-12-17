@@ -29,6 +29,8 @@ export interface OfferModelFile extends OfferModelInputs {
   };
   /** Initial-offer-only 81-state 4-stage joint counts from overlay OCR screens (never from post-game picked tiers). */
   rarityJointScreens?: { games: number; table: RarityJointTable };
+  /** Set on load: whose rarity table the odds use (ours, or ARAMKit's public 16.23 release when ours is missing). */
+  rarityJointSource: "overlay-screens" | "aramkit-16.23";
   slugs: string[];
   rarity: Record<string, Rarity>;
   pools: Record<string, number[]>;
@@ -51,7 +53,11 @@ export function loadOfferModel(root = process.cwd()): OfferModelFile {
       (raw.rarityJointScreens && raw.rarityJointScreens.games >= MIN_INITIAL_OFFER_JOINT_GAMES
         ? parseRarityJoint(raw.rarityJointScreens.table)
         : null);
-    cached = { ...raw, rarityJoint: ownJoint ?? RARITY_JOINT_V16_23.table };
+    cached = {
+      ...raw,
+      rarityJoint: ownJoint ?? RARITY_JOINT_V16_23.table,
+      rarityJointSource: ownJoint ? "overlay-screens" : "aramkit-16.23",
+    };
   }
   return cached;
 }

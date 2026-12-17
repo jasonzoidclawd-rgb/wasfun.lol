@@ -2340,7 +2340,7 @@
     {
      "kind": "ours:wiki",
      "ref": "public/data/augments.json bouncing-bees wikiDescription",
-     "note": "現行 wiki：蜜蜂造成「觸發那次普攻傷害的 60%」，沒說暴擊和第 4 發的已損生命加傷算不算在「那次普攻的傷害」裡；CDragon 沒有這張卡（cdragon-augment-latest.json 無此項）"
+     "note": "現行 wiki：蜜蜂造成「觸發那次普攻傷害的 60%」，沒說暴擊和第 4 發的已損生命加傷算不算在「那次普攻的傷害」裡；cdragon-augment-latest.json 沒有這張，augment-spell-calculations.json（kiwi.bin 26.24）的 BouncingBees 也沒有暴擊或第 4 發相關欄位"
     },
     {
      "kind": "ours:riot_game_data",
@@ -2351,7 +2351,7 @@
    "label": "unverified",
    "verdict": "open",
    "gap": "需要遊戲內實測",
-   "test": "現行 wiki：蜜蜂造成「觸發那次普攻傷害的 60%」，沒說暴擊和第 4 發的已損生命加傷算不算在「那次普攻的傷害」裡；CDragon 沒有這張卡（cdragon-augment-latest.json 無此項）",
+   "test": "現行 wiki：蜜蜂造成「觸發那次普攻傷害的 60%」，沒說暴擊和第 4 發的已損生命加傷算不算在「那次普攻的傷害」裡；cdragon-augment-latest.json 沒有這張，augment-spell-calculations.json（kiwi.bin 26.24）的 BouncingBees 也沒有暴擊或第 4 發相關欄位",
    "predictions": [
     {
      "hypothesis": "蜜蜂複製整發傷害（含第 4 發暴擊）",
@@ -8674,7 +8674,7 @@
     {
      "kind": "ours:wiki",
      "ref": "public/data/augments.json purist-caster wikiDescription",
-     "note": "wiki 只寫 abilities' total cooldowns are reduced by 10%，沒寫和急速相加還是相乘；cdragon-augment-latest.json 沒有 purist-caster 的數值（缺口）。500 急速 = 1 - 100/600 = 83.3%、93.3% ≈ 1400 急速（1 - 100/1500）兩個換算本身成立。待驗 V65"
+     "note": "wiki 只寫 abilities' total cooldowns are reduced by 10%，沒寫和急速相加還是相乘；cdragon-augment-latest.json 有 ARAM_Purist_Caster Calc_CDR 0.1（-10% 對得上），但沒寫和急速怎麼疊（缺口）。500 急速 = 1 - 100/600 = 83.3%、93.3% ≈ 1400 急速（1 - 100/1500）兩個換算本身成立。待驗 V65"
     },
     {
      "kind": "ours:riot_game_data",
@@ -8685,7 +8685,7 @@
    "label": "unverified",
    "verdict": "open",
    "gap": "需要遊戲內實測",
-   "test": "wiki 只寫 abilities' total cooldowns are reduced by 10%，沒寫和急速相加還是相乘；cdragon-augment-latest.json 沒有 purist-caster 的數值（缺口）。500 急速 = 1 - 100/600 = 83.3%、93.3% ≈ 1400 急速（1 - 100/1500）兩個換算本身成立。待驗 V65",
+   "test": "wiki 只寫 abilities' total cooldowns are reduced by 10%，沒寫和急速相加還是相乘；cdragon-augment-latest.json 有 ARAM_Purist_Caster Calc_CDR 0.1（-10% 對得上），但沒寫和急速怎麼疊（缺口）。500 急速 = 1 - 100/600 = 83.3%、93.3% ≈ 1400 急速（1 - 100/1500）兩個換算本身成立。待驗 V65",
    "predictions": [
     {
      "hypothesis": "影片：10% 和急速的冷卻縮減相加",
@@ -9325,27 +9325,16 @@
      "at": "0:38"
     },
     {
-     "kind": "ours:wiki",
-     "ref": "public/data/augments.json bouncing-bees wikiDescription",
-     "note": "wiki 只寫每階給「額外物攻」和多一次彈跳，沒寫物攻數字；data/internal/cdragon-augment-latest.json 26.24 沒有 BouncingBees，數字查不到（缺口）。多彈一次的部分和 erdeng-6af41f51-bouncing-bees-quest 同。待驗 V135"
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/augment-spell-calculations.json BouncingBees values.ADPerMilestone 30.0 (kiwi.bin 16.24 = 26.24); public/data/game-tooltips/zh-TW.json augments.BouncingBees",
+     "note": "遊戲檔：ADPerMilestone = 30；提示文字「每達成一個任務等級，獲得 +30 物攻和一次額外彈跳」，和影片一致：每階 30、每階多彈一次。cdragon-augment-latest.json 沒有這張，之前因此誤記成查不到。只有我們的檔案這樣寫，遊戲內實際跳幅沒觀測過。V135"
     }
    ],
    "label": "unverified",
-   "verdict": "open",
-   "gap": "需要遊戲內實測",
-   "test": "wiki 只寫每階給「額外物攻」和多一次彈跳，沒寫物攻數字；data/internal/cdragon-augment-latest.json 26.24 沒有 BouncingBees，數字查不到（缺口）。多彈一次的部分和 erdeng-6af41f51-bouncing-bees-quest 同。待驗 V135",
-   "predictions": [
-    {
-     "hypothesis": "每階 +30 物攻（影片）",
-     "formula": "完成一階瞬間面板物攻的跳幅 = 30",
-     "expected": 30
-    },
-    {
-     "hypothesis": "三階合計 +30（每階 +10）",
-     "formula": "完成一階瞬間面板物攻的跳幅 = 10",
-     "expected": 10
-    }
-   ],
+   "verdict": "holds",
+   "gap": null,
+   "test": null,
+   "predictions": null,
    "related": []
   },
   {
@@ -12724,11 +12713,11 @@
     }
    ],
    "label": "unverified",
-   "verdict": "open",
-   "gap": "影片說每階 30；wiki 沒數字，我們的 CDragon 26.24 檔沒有這張卡",
-   "test": "實戰或回放觀測：任務剛跳階的前後讀面板物攻差：30 = 每階 30、10 = 三階合計 30",
-   "who": "J",
-   "state": "開放",
+   "verdict": "answered",
+   "gap": null,
+   "test": "遊戲檔 BouncingBees ADPerMilestone + 提示文字",
+   "who": "M",
+   "state": "已解（12/17）：ADPerMilestone = 30，提示寫「每達成一個任務等級 +30 物攻和一次額外彈跳」→ 每階 30（遊戲原始檔；遊戲內跳幅沒觀測過）",
    "lead": null,
    "related": []
   },
@@ -14203,7 +14192,7 @@
    ],
    "label": "unverified",
    "verdict": "open",
-   "gap": "影片說 500 急速 83.3% + 10% = 93.3%（相加）；wiki 只寫總冷卻 -10%，cdragon 沒有這個增幅的數值",
+   "gap": "影片說 500 急速 83.3% + 10% = 93.3%（相加）；wiki 只寫總冷卻 -10%；cdragon 26.24 有 Calc_CDR 0.1，但沒寫和急速怎麼疊",
    "test": "實戰或回放觀測：同 V38：遇到拿純粹 - 法師的玩家，實際冷卻 C ÷ 基礎冷卻 B：100/(100+H) − 0.1 相加、0.9 × 100/(100+H) 相乘（拉克絲 W 1 級、H 100 時 4.8 / 5.4 秒）",
    "who": "J",
    "state": "開放",
