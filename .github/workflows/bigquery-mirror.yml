@@ -7,7 +7,8 @@ name: BigQuery mirror
 # keeps reading Supabase (cached 10 minutes).
 # Old patches (owner request 2026-12-17, 「舊版資料就不存了」): after the copy, scripts/prune_old_patches.py
 # deletes Supabase games of patches before the current one that BigQuery holds unchanged (screen-read games stay).
-# Daily at 04:xx Taipei in the mode of repo variable WASFUN_PRUNE_OLD_PATCHES (off | check | apply; unset = off),
+# Daily at 04:xx Taipei in the mode of repo variable WASFUN_PRUNE_OLD_PATCHES (off | check | apply; unset = apply,
+# owner card 2026-12-17 「打開」),
 # keeping WASFUN_PRUNE_KEEP_PATCHES releases (1 or 2; unset = 1); a manual run can pick check or apply.
 
 on:
@@ -82,7 +83,7 @@ jobs:
           mode="${PRUNE_INPUT:-auto}"
           if [ "$mode" = "auto" ]; then
             mode=off
-            if [ "$(TZ=Asia/Taipei date +%H)" = "04" ]; then mode="${PRUNE_DAILY:-off}"; fi
+            if [ "$(TZ=Asia/Taipei date +%H)" = "04" ]; then mode="${PRUNE_DAILY:-apply}"; fi
           fi
           case "$mode" in
             check) apply="" ;;
