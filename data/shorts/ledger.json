@@ -4526,5 +4526,117 @@
     "source_ref": "Riot game data, patch 26.24: augment names data/internal/augment-base-catalog.json names.ko; card text public/data/game-tooltips/ko.json (ARAM_StuckInHereWithMe, SteadfastPresence, ARAM_Typhoon; ARAM_SustainingStrike fills an ability name at game time, so name only); R name public/data/abilities.json vi abilities[4]; item names public/data/items.json (name_ko) for ids 3084, 3153, 6675, 6676, 3073, 3036.",
     "checked_at": "2026-12-17",
     "patch": "26.24"
+  },
+  {
+    "id": "irelia84-kda",
+    "text": "伊瑞莉雅結算戰績 84 擊殺、8 死亡、39 助攻。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of a TW2 ARAM Mayhem game (26.24, telemetry stored-hash prefix bde33305, read 2026-12-17 UTC); no game id or player name kept. Field: participants[1].stats kills/deaths/assists (84/8/39)",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "irelia84-win",
+    "text": "伊瑞莉雅所屬隊伍（Team 100）獲勝。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of a TW2 ARAM Mayhem game (26.24, telemetry stored-hash prefix bde33305, read 2026-12-17 UTC); no game id or player name kept. Field: participants[1].stats.win (true), teamId 100",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "irelia84-team-share",
+    "text": "伊瑞莉雅 84 殺佔全隊 164 殺的 51.2%（超過一半）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of a TW2 ARAM Mayhem game (26.24, telemetry stored-hash prefix bde33305, read 2026-12-17 UTC); no game id or player name kept. Field: sum of stats.kills over teamId 100 (29+84+10+24+17 = 164); 84/164 = 0.512",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "irelia84-kills-all",
+    "text": "伊瑞莉雅全場 84 次擊殺時間點（秒）：154.64, 205.41, 319.08, 322.82, 376.6, 385.12, 392.04, 439.39, 518.32, 520.49, 531.87, 592.44, 633.25, 652.23, 713.23, 719.09, 720.69, 758.92, 900.92, 904.87, 988.52, 993.7, 1088.65, 1095.87, 1224.62, 1228.76, 1334.44, 1334.81, 1342.38, 1405.03, 1428.23, 1500.11, 1558.77, 1584.73, 1630.23, 1633.51, 1677.89, 1684.08, 1689.69, 1748.18, 1754.48, 1818.8, 1899.5, 1902.87, 1912.05, 1913.65, 1915.8, 2033.7, 2040.7, 2043.51, 2052.9, 2125.19, 2126.7, 2140.49, 2145.87, 2270.26, 2275.14, 2276.01, 2362.4, 2367.3, 2451.03, 2463.96, 2536.29, 2540.5, 2565.28, 2616.55, 2616.55, 2680.31, 2690.06, 2751.31, 2765.55, 2834.79, 2836.36, 2844.73, 2883.51, 2916, 2923.63, 2939.83, 3118.3, 3120.49, 3126.5, 3176.1, 3180.79, 3180.89（本片出現其中 12 殺：1334.44, 1334.81, 1342.38, 1899.5, 1902.87, 1912.05, 1913.65, 1915.8, 2033.7, 2040.7, 2043.51, 2052.9）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of a TW2 ARAM Mayhem game (26.24, telemetry stored-hash prefix bde33305, read 2026-12-17 UTC); no game id or player name kept. Field: timeline CHAMPION_KILL events with killerId 2",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "irelia84-multis",
+    "text": "伊瑞莉雅結算 pentaKills = 1（整場一次五殺）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of a TW2 ARAM Mayhem game (26.24, telemetry stored-hash prefix bde33305, read 2026-12-17 UTC); no game id or player name kept. Field: participants[1].stats.pentaKills (1)",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "irelia84-penta",
+    "text": "五殺的五次擊殺時間點（秒）：1899.5, 1902.87, 1912.05, 1913.65, 1915.8。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of a TW2 ARAM Mayhem game (26.24, telemetry stored-hash prefix bde33305, read 2026-12-17 UTC); no game id or player name kept. Field: timeline kills, grouped by replay_clips.multikill_windows",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "irelia84-quadra",
+    "text": "四殺的四次擊殺時間點（秒）：2033.7, 2040.7, 2043.51, 2052.9。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of a TW2 ARAM Mayhem game (26.24, telemetry stored-hash prefix bde33305, read 2026-12-17 UTC); no game id or player name kept. Field: timeline kills, grouped by replay_clips.multikill_windows",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "irelia84-triple",
+    "text": "三殺的三次擊殺時間點（秒）：1334.44, 1334.81, 1342.38。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of a TW2 ARAM Mayhem game (26.24, telemetry stored-hash prefix bde33305, read 2026-12-17 UTC); no game id or player name kept. Field: timeline kills, grouped by replay_clips.multikill_windows",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "irelia84-items",
+    "text": "伊瑞莉雅結算六件裝備：突破天際、雄心之鋼、無盡飢渴、狂霸血甲、峽谷製造者、好戰者鎧甲。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of a TW2 ARAM Mayhem game (26.24, telemetry stored-hash prefix bde33305, read 2026-12-17 UTC); no game id or player name kept. Field: participants[1].stats.item0-5; names from the zh_TW client's items.json",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "irelia84-item-heartsteel",
+    "text": "雄心之鋼（Riot 道具說明）：900 生命 100% 基礎生命回復 龐然巨噬 每個目標的冷卻時間為(0秒) 若有敵方英雄位於附近數秒，對其進行的下一次普攻可造成 70加上最大生命6% 的 額外物理傷害 ，並增加 最大生命 ，增加量為傷害量的 10% 。 巨人 每有 1000最大生命 ，體型變大3%，上限為30%。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of a TW2 ARAM Mayhem game (26.24, telemetry stored-hash prefix bde33305, read 2026-12-17 UTC); no game id or player name kept. Field: zh_TW client /lol-game-data/assets/v1/items.json id 3084 description",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "irelia84-aug-inferno",
+    "text": "增幅「觸發地獄火狂襲」（prismatic）：使用跟上次不同的普攻或技能對敵方英雄造成傷害時，獲得煞氣(有F級到S級)。 每有1級煞氣，增加…跑速。 煞氣達S級時，消耗煞氣，在2秒內對所有鄰近敵軍發射10波彈幕。每發射擊造成…物理傷害。生命低於30%的敵軍會受到…物理傷害暴擊。此效果有5秒冷卻時間。 射擊會附加普攻吸血，並對士兵造成25%傷害。（「…」是隨等級或屬性變動、我們未算出的數值）",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of a TW2 ARAM Mayhem game (26.24, telemetry stored-hash prefix bde33305, read 2026-12-17 UTC); no game id or player name kept. Field: participants[1].stats.playerAugment (2005); text from public/data/game-tooltips/zh-TW.json (Riot game data, 26.24)",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "irelia84-aug-sky",
+    "text": "增幅「升級突破天際」（gold）：突破天際對每個目標的冷卻時間縮短至5秒，並治療自身15%已損失生命。 獲得500金錢。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of a TW2 ARAM Mayhem game (26.24, telemetry stored-hash prefix bde33305, read 2026-12-17 UTC); no game id or player name kept. Field: participants[1].stats.playerAugment (2143); text from public/data/game-tooltips/zh-TW.json (Riot game data, 26.24)",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "irelia84-aug-tank",
+    "text": "增幅「坦克引擎」（gold）：參與擊殺時獲得一層堆層，可增加5%體型和5%最大生命。死亡時會失去65%堆層。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of a TW2 ARAM Mayhem game (26.24, telemetry stored-hash prefix bde33305, read 2026-12-17 UTC); no game id or player name kept. Field: participants[1].stats.playerAugment (1353); text from public/data/game-tooltips/zh-TW.json (Riot game data, 26.24)",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
+  },
+  {
+    "id": "irelia84-aug-steady",
+    "text": "增幅「亦加堅定」（gold）：獲得 20%韌性。額外物防與魔防增加16%。 生命低於40%最大生命時，加成提升為32%物防、魔防和 40%韌性。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of a TW2 ARAM Mayhem game (26.24, telemetry stored-hash prefix bde33305, read 2026-12-17 UTC); no game id or player name kept. Field: participants[1].stats.playerAugment (3263); text from public/data/game-tooltips/zh-TW.json (Riot game data, 26.24)",
+    "checked_at": "2026-12-17",
+    "patch": "26.24"
   }
 ]

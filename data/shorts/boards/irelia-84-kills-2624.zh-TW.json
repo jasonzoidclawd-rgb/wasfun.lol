@@ -1,0 +1,284 @@
+{
+ "header": [
+  "伊瑞莉雅大混戰 *84殺* [[c:irelia84-kda]]",
+  "只死8次 唯一一次五殺 [[c:irelia84-multis]]"
+ ],
+ "game_audio": true,
+ "voice": "zh-TW-HsiaoChenNeural",
+ "rate": "+15%",
+ "kills": {
+  "claim": "irelia84-kills-all",
+  "times": [
+   1899.5,
+   1902.87,
+   1912.05,
+   1913.65,
+   1915.8,
+   1334.44,
+   1334.81,
+   1342.38,
+   2033.7,
+   2040.7,
+   2043.51,
+   2052.9
+  ]
+ },
+ "clip_starts": {
+  "media/irelia-t1890.webm": 1890,
+  "media/irelia-t1326.webm": 1326,
+  "media/irelia-t2025.webm": 2025,
+  "media/irelia-t3166.webm": 3166
+ },
+ "music": {
+  "file": "sounds/riot_music.wav",
+  "volume": 0.3,
+  "under_voice": 0.55
+ },
+ "scenes": [
+  {
+   "kind": "clip",
+   "clip": "media/irelia-t1890.webm",
+   "from": 6.3,
+   "seconds": 3.2,
+   "say": "伊瑞莉雅大混戰，一場拿下八十四殺 [[c:irelia84-kda]]！"
+  },
+  {
+   "kind": "clip",
+   "clip": "media/irelia-t1890.webm",
+   "from": 9.5,
+   "seconds": 3.3,
+   "say": "只死八次，全隊一半以上擊殺都在這 [[c:irelia84-kda]][[c:irelia84-team-share]]！"
+  },
+  {
+   "kind": "clip",
+   "clip": "media/irelia-t1890.webm",
+   "from": 12.8,
+   "seconds": 3.4,
+   "say": "先收兩殺，刀鋒繼續往人群追 [[c:irelia84-penta]]！"
+  },
+  {
+   "kind": "clip",
+   "clip": "media/irelia-t1890.webm",
+   "from": 16.2,
+   "seconds": 3.4,
+   "say": "這是整場唯一的一次五殺 [[c:irelia84-multis]]。"
+  },
+  {
+   "kind": "clip",
+   "clip": "media/irelia-t1890.webm",
+   "from": 19.6,
+   "seconds": 3.2,
+   "say": "第三殺倒下，第四殺緊接著來 [[c:irelia84-penta]]！"
+  },
+  {
+   "kind": "clip",
+   "clip": "media/irelia-t1890.webm",
+   "from": 22.8,
+   "seconds": 3.2,
+   "say": "最後一個也跑不掉 [[c:irelia84-penta]]！"
+  },
+  {
+   "kind": "clip",
+   "clip": "media/irelia-t1890.webm",
+   "from": 26.0,
+   "seconds": 3.2,
+   "zoom": {
+    "at": 0.6,
+    "scale": 3.0,
+    "focus": [
+     0.5,
+     0.219
+    ]
+   }
+  },
+  {
+   "kind": "clip",
+   "clip": "media/irelia-t1890.webm",
+   "from": 29.2,
+   "seconds": 3.0,
+   "say": "八十四殺怎麼滾出來的？倒帶 [[c:irelia84-kda]]。"
+  },
+  {
+   "kind": "cards",
+   "seconds": 7.0,
+   "tag": "依 Riot 遊戲檔重繪",
+   "transition": "zoom",
+   "cards": [
+    {
+     "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/madscientist_small.png",
+     "name": "觸發地獄火狂襲",
+     "rarity": "prismatic",
+     "text": "使用跟上次不同的普攻或技能對敵方英雄造成傷害時，獲得煞氣(有F級到S級)。 每有1級煞氣，增加…跑速。 煞氣達S級時，消耗煞氣，在2秒內對所有鄰近敵軍發射10波彈幕。每發射擊造成…物理傷害。生命低於30%的敵軍會受到…物理傷害暴擊。 [[c:irelia84-aug-inferno]]"
+    },
+    {
+     "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/upgradeie_small.png",
+     "name": "升級突破天際",
+     "rarity": "gold",
+     "text": "突破天際對每個目標的冷卻時間縮短至5秒，並治療自身15%已損失生命。 獲得500金錢。 [[c:irelia84-aug-sky]]"
+    },
+    {
+     "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/tank_engine_small.png",
+     "name": "坦克引擎",
+     "rarity": "gold",
+     "text": "參與擊殺時獲得一層堆層，可增加5%體型和5%最大生命。死亡時會失去65%堆層。 [[c:irelia84-aug-tank]]"
+    },
+    {
+     "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/steadfastpresence_small.png",
+     "name": "亦加堅定",
+     "rarity": "gold",
+     "text": "獲得 20%韌性。額外物防與魔防增加16%。 生命低於40%最大生命時，加成提升為32%物防、魔防和 40%韌性。 [[c:irelia84-aug-steady]]"
+    }
+   ],
+   "say": "四個增幅：地獄火狂襲、升級突破天際、坦克引擎、亦加堅定 [[c:irelia84-aug-inferno]][[c:irelia84-aug-sky]][[c:irelia84-aug-tank]][[c:irelia84-aug-steady]]。"
+  },
+  {
+   "kind": "clip",
+   "clip": "media/irelia-t1326.webm",
+   "from": 5.2,
+   "seconds": 3.6,
+   "say": "團戰一開，又是一波三殺 [[c:irelia84-triple]]！",
+   "transition": "zoom"
+  },
+  {
+   "kind": "clip",
+   "clip": "media/irelia-t1326.webm",
+   "from": 8.8,
+   "seconds": 3.4,
+   "say": "前兩殺幾乎同時倒地 [[c:irelia84-triple]]！"
+  },
+  {
+   "kind": "clip",
+   "clip": "media/irelia-t1326.webm",
+   "from": 12.2,
+   "seconds": 3.8,
+   "say": "升級突破天際，對每個目標的冷卻縮短到五秒 [[c:irelia84-aug-sky]]。"
+  },
+  {
+   "kind": "clip",
+   "clip": "media/irelia-t1326.webm",
+   "from": 16.0,
+   "seconds": 3.2,
+   "say": "第三殺到手 [[c:irelia84-triple]]！"
+  },
+  {
+   "kind": "clip",
+   "clip": "media/irelia-t1326.webm",
+   "from": 19.2,
+   "seconds": 3.4,
+   "say": "坦克引擎讓每次參與擊殺都加最大生命 [[c:irelia84-aug-tank]]。"
+  },
+  {
+   "kind": "clip",
+   "clip": "media/irelia-t2025.webm",
+   "from": 0.5,
+   "seconds": 5.5,
+   "say": "結算裝備在這：突破天際、雄心之鋼、無盡飢渴，還有三件 [[c:irelia84-items]]。",
+   "build": {
+    "at": 0.2,
+    "title": "伊瑞莉雅結算裝備",
+    "items": [
+     {
+      "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6610_sunderedsky.png",
+      "name": "突破天際"
+     },
+     {
+      "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3084_tank_t4_heartsteel.png",
+      "name": "雄心之鋼"
+     },
+     {
+      "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2517_adfighteromnivamp.png",
+      "name": "無盡飢渴"
+     },
+     {
+      "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/7111_overlordsbloodmail.png",
+      "name": "狂霸血甲"
+     },
+     {
+      "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4633_mage_t4_riftmaker.png",
+      "name": "峽谷製造者"
+     },
+     {
+      "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3083_tank_t3_warmogs.png",
+      "name": "好戰者鎧甲"
+     }
+    ]
+   },
+   "transition": "zoom"
+  },
+  {
+   "kind": "clip",
+   "clip": "media/irelia-t2025.webm",
+   "from": 6.0,
+   "seconds": 3.5,
+   "say": "再開一波團戰，先切進去 [[c:irelia84-quadra]]！",
+   "transition": "flash"
+  },
+  {
+   "kind": "clip",
+   "clip": "media/irelia-t2025.webm",
+   "from": 9.5,
+   "seconds": 3.5,
+   "say": "第一殺拿下，繼續往後排追 [[c:irelia84-quadra]]！"
+  },
+  {
+   "kind": "clip",
+   "clip": "media/irelia-t2025.webm",
+   "from": 13.0,
+   "seconds": 3.5,
+   "say": "雄心之鋼的普攻還會增加最大生命 [[c:irelia84-item-heartsteel]]。"
+  },
+  {
+   "kind": "clip",
+   "clip": "media/irelia-t2025.webm",
+   "from": 16.5,
+   "seconds": 3.0,
+   "say": "又一殺接上，這波已經三殺 [[c:irelia84-quadra]]！"
+  },
+  {
+   "kind": "clip",
+   "clip": "media/irelia-t2025.webm",
+   "from": 19.5,
+   "seconds": 4.0,
+   "say": "地獄火狂襲：換招打中英雄，就累積煞氣 [[c:irelia84-aug-inferno]]。"
+  },
+  {
+   "kind": "clip",
+   "clip": "media/irelia-t2025.webm",
+   "from": 23.5,
+   "seconds": 3.5,
+   "say": "最後一個還在逃 [[c:irelia84-quadra]]！"
+  },
+  {
+   "kind": "clip",
+   "clip": "media/irelia-t2025.webm",
+   "from": 27.0,
+   "seconds": 2.8,
+   "zoom": {
+    "at": 0.9,
+    "scale": 3.0,
+    "focus": [
+     0.5,
+     0.219
+    ]
+   }
+  },
+  {
+   "kind": "clip",
+   "clip": "media/irelia-t2025.webm",
+   "from": 29.8,
+   "seconds": 3.4,
+   "say": "四殺！一路砍穿 [[c:irelia84-quadra]]！"
+  },
+  {
+   "kind": "clip",
+   "clip": "media/irelia-t3166.webm",
+   "from": 35.0,
+   "seconds": 3.7,
+   "say": "主堡爆了，八十四殺八死拿下勝利 [[c:irelia84-kda]][[c:irelia84-win]]！",
+   "transition": "whip"
+  }
+ ],
+ "end": {
+  "say": "八十四殺，你覺得是升級突破天際還是坦克引擎撐起來的？留言告訴我 [[c:irelia84-aug-sky]][[c:irelia84-aug-tank]]"
+ }
+}
