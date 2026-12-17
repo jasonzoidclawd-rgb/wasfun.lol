@@ -8,8 +8,11 @@ for the implementation of the web pool.
 The original player corrections date to 2026-04-02. Older `[VERIFIED]`
 headings include player reports and source citations. Retain their dates and
 scope. For new game numbers follow the [evidence rules](AGENTS.md#claims-about-correctness-owner-rule-2026-11-17).
-Only in-game measurements qualify as verified. Code documents the model,
-and a historical observation alone cannot establish current behavior.
+Only in-game measurements qualify as verified. Controlled Mayhem testing
+is unavailable (AGENTS.md rule 6): use real-game or replay evidence when it
+exists, and record unresolved questions as gaps without requiring a specific
+match. Code documents the model, and a historical observation alone cannot
+establish current behavior.
 
 Earlier references to "Oracle Score" mean the fit score
 (`oracleScore` in `src/lib/scoring/oracle-score.ts`).
@@ -266,8 +269,10 @@ the original. Transmuted augments state this in their title.
 ## 9. Urgot W Interactions [HISTORICAL player report, patch and date unknown]
 
 These notes preserve a player test case from the Gemini session.
-Recheck each interaction in game before publishing, particularly ones
-that depend on removed augments such as Slow And Steady.
+Before publishing any of them as current behavior, find direct game
+evidence for that interaction in existing matches or replays; leave the
+unsupported ones unpublished, particularly ones that depend on removed
+augments such as Slow And Steady.
 
 ### W — Purge Mechanics
 - Locks attack speed at **3.0** (fixed, ignores bonus AS)

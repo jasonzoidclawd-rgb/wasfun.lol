@@ -122,6 +122,14 @@ gate without fixing it or documenting the deferral.
 4. When a piece is unknown, report a gap; never fill a default.
 5. Every number the site or overlay shows traces to its source. When one error
    is found, sweep its whole class before calling it fixed.
+6. Controlled Mayhem testing does not exist (owner 2026-12-17): no custom
+   Mayhem lobby, no Howling Abyss practice tool, dummies or bots, no way to
+   force a champion or augment, and no client or game automation (only
+   replay download and recording are allowed). Answer from existing game
+   files, telemetry and replays first; when none can settle a claim, keep it
+   an open gap naming the reading that would. Never assign the owner to hit a
+   specific roll. The Rift Practice Tool covers only pure champion or item
+   mechanics with no augment and no Mayhem-only item.
 
 ## Pointers
 
