@@ -1,0 +1,343 @@
+{
+  "header": [
+    "Vi in Mayhem: *820K damage* [[c:vi-dmg-total]]",
+    "Over 2x the next best. How? [[c:vi-dmg-vs-2nd]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:af_heart",
+  "rate": "+10%",
+  "clip_starts": {
+    "media-en/vi-t0115.webm": 115.05,
+    "media-en/vi-t0575.webm": 575.0,
+    "media-en/vi-t0940.webm": 939.9,
+    "media-en/vi-t1257.webm": 1257.0,
+    "media-en/vi-t1522.webm": 1521.8,
+    "media-en/vi-t1602.webm": 1602.1,
+    "media-en/vi-t1774.webm": 1774.05,
+    "media-en/vi-t1814.webm": 1814.05,
+    "media-en/vi-t1745.webm": 1745.0
+  },
+  "kills": {
+    "claim": "vi-kills-all",
+    "times": [
+      128.98,
+      590.71,
+      952.0,
+      974.07,
+      1272.68,
+      1537.13,
+      1609.18,
+      1748.98,
+      1760.55,
+      1769.39,
+      1799.08
+    ]
+  },
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "media-en/vi-t1602.webm",
+      "from": 2.9,
+      "seconds": 3.1,
+      "say": "Vi: 820K damage, the most in the game! [[c:vi-dmg-total]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/vi-t1602.webm",
+      "from": 6.0,
+      "seconds": 3.1,
+      "zoom": {
+        "at": 0.3,
+        "scale": 1.5,
+        "focus": [
+          0.46,
+          0.72
+        ]
+      },
+      "say": "Over double second place, almost all physical! [[c:vi-dmg-vs-2nd]][[c:vi-phys-share]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/vi-t0115.webm",
+      "from": 11.45,
+      "seconds": 3.5,
+      "say": "From the start: she takes out their frontline first. [[c:vi-kills-all]]"
+    },
+    {
+      "kind": "cards",
+      "seconds": 6.6,
+      "tag": "Redrawn from Riot game files",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/stuckinherewithme_small.png",
+          "name": "Stuck In Here With Me",
+          "rarity": "prismatic",
+          "text": "After using your Ultimate, gain 50% damage reduction for 2 seconds, after which you Taunt enemies inside for 2 seconds. Gain 30 Ultimate Ability Haste. [[c:vi-riot-en]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/steadfastpresence_small.png",
+          "name": "Steadfaster Presence",
+          "rarity": "gold",
+          "text": "Gain 20% Tenacity. Increase your bonus Armor and Magic Resist by 16%. Increased to 32% Armor, Magic Resist, and 40% Tenacity while below 40% maximum Health. [[c:vi-riot-en]]"
+        }
+      ],
+      "say": "Stuck In Here With Me: ult, halve damage, taunt. Steadfaster Presence: resists, doubled at low health. [[c:vi-aug-stuck]][[c:vi-aug-steadfast]][[c:vi-riot-en]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/vi-t0575.webm",
+      "from": 13.0,
+      "seconds": 3.2,
+      "say": "Cease and Desist locks the backline, the red ring taunts! [[c:vi-r-name]][[c:vi-riot-en]][[c:vi-aug-stuck]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/vi-t0575.webm",
+      "from": 16.2,
+      "seconds": 2.8,
+      "zoom": {
+        "at": 0.1,
+        "scale": 1.5,
+        "focus": [
+          0.16,
+          0.84
+        ]
+      },
+      "say": "She tanks the focus and takes the backline! [[c:vi-kills-all]]"
+    },
+    {
+      "kind": "cards",
+      "seconds": 5.0,
+      "tag": "Redrawn from Riot game files",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/typhoon_small.png",
+          "name": "Typhoon",
+          "rarity": "silver",
+          "text": "Your Attacks shoot a missile at an additional target, dealing 30% damage and applying On-Hit effects. [[c:vi-riot-en]]"
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_silver.png",
+          "name": "Siphon",
+          "rarity": "silver"
+        }
+      ],
+      "say": "Plus Typhoon, a missile that applies on-hit, [[c:vi-aug-typhoon]][[c:vi-riot-en]] and Siphon. [[c:vi-aug-siphon]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/vi-t0940.webm",
+      "from": 9.1,
+      "seconds": 3.5,
+      "say": "Their frontline is huge. She drops the first target! [[c:vi-kills-all]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/vi-t0940.webm",
+      "from": 31.6,
+      "seconds": 3.5,
+      "zoom": {
+        "at": 0.3,
+        "scale": 1.4,
+        "focus": [
+          0.45,
+          0.38
+        ]
+      },
+      "say": "Their frontline healed 1.15 million and still broke! [[c:vi-enemy-front]][[c:vi-kills-all]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/vi-t1257.webm",
+      "from": 12.5,
+      "seconds": 4.3,
+      "zoom": {
+        "at": 1.6,
+        "scale": 1.45,
+        "focus": [
+          0.43,
+          0.62
+        ]
+      },
+      "say": "Ult under tower, the ring taunts, and she gets the kill! [[c:vi-aug-stuck]][[c:vi-kills-all]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/vi-t1522.webm",
+      "from": 9.8,
+      "seconds": 4.9,
+      "build": {
+        "at": 0.2,
+        "title": "Vi's final items",
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3084_tank_t4_heartsteel.png",
+            "name": "Heartsteel"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3153_fighter_t3_bladeoftheruinedking.png",
+            "name": "Blade of The Ruined King"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6675_navoriflickerblade.png",
+            "name": "Navori Flickerblade"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6676_marksman_t3_thecollector.png",
+            "name": "The Collector"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3073_hexaegis.png",
+            "name": "Experimental Hexplate"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3036_marksman_t3_dominikregards.png",
+            "name": "Lord Dominik's Regards"
+          }
+        ]
+      },
+      "say": "Six items: Heartsteel, Ruined King, Navori, The Collector. [[c:vi-items]][[c:vi-riot-en]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/vi-t1522.webm",
+      "from": 14.7,
+      "seconds": 5.2,
+      "say": "Plus Hexplate and Lord Dominik's. Is Typhoon the key? [[c:vi-items]][[c:vi-riot-en]][[c:vi-aug-typhoon]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/vi-t1745.webm",
+      "from": 0.5,
+      "seconds": 4.5,
+      "say": "Final fight! Ult the backline, the ring taunts the frontline too! [[c:vi-aug-stuck]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/vi-t1745.webm",
+      "from": 5.0,
+      "seconds": 3.5,
+      "say": "Still healthy, over 115K healing this game! [[c:vi-heal]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/vi-t1745.webm",
+      "from": 8.5,
+      "seconds": 3.5,
+      "say": "She chases to the tower and keeps punching the giant frontline!"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/vi-t1745.webm",
+      "from": 12.0,
+      "seconds": 4.2,
+      "zoom": {
+        "at": 2.4,
+        "scale": 1.45,
+        "focus": [
+          0.47,
+          0.62
+        ]
+      },
+      "say": "Their frontliner drops, and she takes the kill! [[c:vi-kills-all]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/vi-t1745.webm",
+      "from": 16.2,
+      "seconds": 4.0,
+      "say": "She doesn't back off. The punches never stop!"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/vi-t1745.webm",
+      "from": 20.2,
+      "seconds": 4.2,
+      "zoom": {
+        "at": 2.5,
+        "scale": 1.5,
+        "focus": [
+          0.44,
+          0.6
+        ]
+      },
+      "say": "She tanks, turns it around, and breaks the next one! [[c:vi-kills-all]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/vi-t1745.webm",
+      "from": 24.4,
+      "seconds": 2.6,
+      "zoom": {
+        "at": 0.2,
+        "scale": 2.5,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/vi-t1745.webm",
+      "from": 27.0,
+      "seconds": 2.5,
+      "say": "Her biggest multikill: a double. [[c:vi-largest-multi]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/vi-t1745.webm",
+      "from": 29.5,
+      "seconds": 3.4,
+      "say": "Into their base, surrounding the last giant frontliner!"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/vi-t1774.webm",
+      "from": 22.45,
+      "seconds": 4.0,
+      "zoom": {
+        "at": 1.8,
+        "scale": 1.45,
+        "focus": [
+          0.5,
+          0.5
+        ]
+      },
+      "say": "The last frontliner falls. Kill number 21! [[c:vi-kda]][[c:vi-kills-all]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/vi-t1814.webm",
+      "from": 2.25,
+      "seconds": 3.0,
+      "say": "Straight to the Nexus for the win! [[c:vi-win]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/vi-t1814.webm",
+      "from": 5.25,
+      "seconds": 3.95,
+      "say": "Total damage: 821,467! [[c:vi-dmg-total]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/vi-t1814.webm",
+      "from": 9.2,
+      "seconds": 3.65,
+      "say": "820K. Was it Typhoon's on-hit on a second target? [[c:vi-dmg-total]][[c:vi-aug-typhoon]]"
+    }
+  ],
+  "caption_width": 40
+}
