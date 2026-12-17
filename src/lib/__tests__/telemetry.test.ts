@@ -840,7 +840,7 @@ describe("device code + link handlers", () => {
     const ok = await register({ platform: "windows", overlayVersion: "0.3.0", consentVersion: 1 });
     expect(ok.status).toBe(200);
     expect(await ok.json()).toEqual({ deviceToken: "anonymous-token" });
-    expect(seen).toEqual([{ platform: "windows", overlayVersion: "0.3.0", consentVersion: 1 }]);
+    expect(seen).toEqual([{ platform: "windows", overlayVersion: "0.3.0", consentVersion: 1, country: null, place: null }]);
     for (const bad of [
       { platform: "linux", overlayVersion: "0.3.0", consentVersion: 1 },
       { platform: "windows", overlayVersion: "<script>", consentVersion: 1 },
@@ -850,6 +850,33 @@ describe("device code + link handlers", () => {
       expect((await register(bad)).status, JSON.stringify(bad)).toBe(400);
     }
     expect(seen).toHaveLength(1);
+  });
+
+  test("device/register keeps the country Cloudflare reports, so an install that never uploads still has one", async () => {
+    const seen: unknown[] = [];
+    const response = await handleDeviceRegister(
+      new Request("http://test.local", {
+        method: "POST",
+        headers: { "cf-ipcountry": "CN", "cf-region-code": "GD", "cf-iplatitude": "23.13", "cf-iplongitude": "113.26" },
+        body: JSON.stringify({ platform: "windows", overlayVersion: "0.3.20", consentVersion: 4 }),
+      }),
+      deps({
+        registerDevice: async (input) => {
+          seen.push(input);
+          return { deviceToken: "anonymous-token" };
+        },
+      }),
+    );
+    expect(response.status).toBe(200);
+    expect(seen).toEqual([
+      {
+        platform: "windows",
+        overlayVersion: "0.3.20",
+        consentVersion: 4,
+        country: "CN",
+        place: { region: "CN-GD", city: null, lat: 23.1, lon: 113.3 },
+      },
+    ]);
   });
 
   test("a device code typed without its hyphen or in lower case still links", () => {

@@ -4,6 +4,8 @@ import { describe, expect, test } from "vitest";
 import {
   availableOverlayPlatforms,
   handleOverlayDownload,
+  handleOverlayManifest,
+  handleOverlayReleaseFile,
   type OverlayDownloadApiDeps,
   type OverlayPlatform,
 } from "../api/downloads";
@@ -155,5 +157,109 @@ describe("browser refusals land on a page", () => {
   test("a bad platform is still a JSON 400 even for a browser", async () => {
     const response = await handleOverlayDownload(html("linux"), deps());
     expect(response.status).toBe(400);
+  });
+});
+
+describe("overlay files served from wasfun.lol (owner request 2026-12-17)", () => {
+  async function releaseFolder(version = "0.3.21") {
+    const { mkdtempSync, mkdirSync, writeFileSync, chmodSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const root = mkdtempSync(path.join(tmpdir(), "wasfun-downloads-"));
+    chmodSync(root, 0o755);
+    mkdirSync(path.join(root, version), { mode: 0o755 });
+    for (const name of ["wasfun.lol_x64-setup.exe", "wasfun.lol_aarch64.zip", `wasfun.lol_${version}_x64-setup.exe`, `wasfun.lol_${version}_aarch64.app.tar.gz`]) {
+      writeFileSync(path.join(root, version, name), `bytes of ${name}`, { mode: 0o644 });
+    }
+    const manifest = {
+      version,
+      platforms: { "windows-x86_64": { signature: "sig", url: `https://wasfun.lol/api/downloads/overlay/files/${version}/wasfun.lol_${version}_x64-setup.exe` } },
+    };
+    writeFileSync(path.join(root, "latest.json"), JSON.stringify(manifest), { mode: 0o644 });
+    writeFileSync(path.join(root, "current.json"), JSON.stringify({ version }), { mode: 0o644 });
+    return root;
+  }
+
+  async function files() {
+    return import("../api/overlay-files");
+  }
+
+  test("the button gets the current release's installer from the site, and the download is counted by country", async () => {
+    const { currentInstaller } = await files();
+    const root = await releaseFolder();
+    const counted: unknown[] = [];
+    const response = await handleOverlayDownload(
+      new Request("https://wasfun.lol/api/downloads/overlay?platform=windows", { headers: { "cf-ipcountry": "CN" } }),
+      deps({
+        localInstaller: (platform) => currentInstaller(root, platform),
+        countDownload: async (...args) => {
+          counted.push(args);
+        },
+      }),
+    );
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-disposition")).toContain("wasfun.lol_x64-setup.exe");
+    expect(await response.text()).toBe("bytes of wasfun.lol_x64-setup.exe");
+    expect(counted).toEqual([["CN", "windows", "installer"]]);
+  });
+
+  test("with no release on the site the button still goes to GitHub, and still counts", async () => {
+    const counted: unknown[] = [];
+    const response = await handleOverlayDownload(
+      get("mac"),
+      deps({ localInstaller: async () => null, countDownload: async (...args) => void counted.push(args) }),
+    );
+    expect(response.status).toBe(302);
+    expect(counted).toEqual([[null, "mac", "installer"]]);
+  });
+
+  test("a failed count never fails the download", async () => {
+    const response = await handleOverlayDownload(get("windows"), deps({ countDownload: async () => { throw new Error("db down"); } }));
+    expect(response.status).toBe(302);
+  });
+
+  test("the updater manifest is served when it names the current release, else 404 so the updater reads GitHub", async () => {
+    const { currentManifest } = await files();
+    const { writeFileSync } = await import("node:fs");
+    const root = await releaseFolder();
+    const manifestRequest = new Request("https://wasfun.lol/api/downloads/overlay/latest.json?target=darwin");
+    const counted: unknown[] = [];
+    const ok = await handleOverlayManifest(manifestRequest, deps({ localManifest: () => currentManifest(root), countDownload: async (...a) => void counted.push(a) }));
+    expect(ok.status).toBe(200);
+    expect((await ok.json()).version).toBe("0.3.21");
+    expect(counted).toEqual([[null, "mac", "manifest"]]);
+
+    writeFileSync(path.join(root, "current.json"), JSON.stringify({ version: "0.3.22" }));
+    expect((await handleOverlayManifest(manifestRequest, deps({ localManifest: () => currentManifest(root) }))).status).toBe(404);
+    expect((await handleOverlayManifest(manifestRequest, deps())).status).toBe(404);
+  });
+
+  test("only the files a release publishes are served, by exact name and version", async () => {
+    const { releaseFile } = await files();
+    const root = await releaseFolder();
+    const serve = (version: string, name: string) =>
+      handleOverlayReleaseFile(new Request("https://wasfun.lol/x"), deps({ localReleaseFile: (v, n) => releaseFile(root, v, n) }), version, name);
+    const ok = await serve("0.3.21", "wasfun.lol_0.3.21_aarch64.app.tar.gz");
+    expect(ok.status).toBe(200);
+    expect(await ok.text()).toBe("bytes of wasfun.lol_0.3.21_aarch64.app.tar.gz");
+    for (const [version, name] of [
+      ["0.3.21", "wasfun.lol_0.3.20_x64-setup.exe"],
+      ["0.3.21", "../current.json"],
+      ["..", "wasfun.lol_0.3.21_x64-setup.exe"],
+      ["0.3.21", "latest.json"],
+      ["0.3.20", "wasfun.lol_0.3.20_x64-setup.exe"],
+    ]) {
+      expect((await serve(version, name)).status, `${version}/${name}`).toBe(404);
+    }
+  });
+
+  test("a folder or file anyone can write is never served", async () => {
+    const { currentInstaller, releaseFile } = await files();
+    const { chmodSync } = await import("node:fs");
+    const root = await releaseFolder();
+    chmodSync(path.join(root, "0.3.21", "wasfun.lol_x64-setup.exe"), 0o666);
+    expect(await currentInstaller(root, "windows")).toBeNull();
+    expect(await currentInstaller(root, "mac")).not.toBeNull();
+    chmodSync(path.join(root, "0.3.21"), 0o777);
+    expect(await releaseFile(root, "0.3.21", "wasfun.lol_aarch64.zip")).toBeNull();
   });
 });
