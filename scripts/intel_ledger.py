@@ -20,7 +20,7 @@ owner rule 2026-11-17 (AGENTS.md "Claims about correctness"):
     two_implementations  two independent implementations agree (e.g. an Astra blind
                          recompute); no source produces it yet
     official             matched Riot's notes or Riot's raw game files
-    unverified           ours only (our files, the wiki, or nothing yet)
+    unverified           ours only (our inference on top of the files, the wiki, PBE, or nothing yet)
 
 The label says how a claim was checked; `verdict` says what the check found
 (holds / partly / contradicted / open / answered / dropped). A row is published

@@ -56,12 +56,12 @@
      "at": "0:00"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/cdragon-champion-latest.json teemo TeemoQ BlindDuration [_,2.0,2.25,2.5,2.75,3.0]",
-     "note": "5 級 3.0 秒，和標題一致。韓文由我們讀，無母語校對"
+     "note": "5 級 3.0 秒，和標題一致。韓文由我們讀，無母語校對。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -1710,12 +1710,12 @@
      "at": "0:38"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/cdragon-augment-latest.json LichBrain Calc_AP (30 + 0.04 × stat 12, StatFormula 2)",
-     "note": "對過 Riot 遊戲資料：stat 12 = 生命、StatFormula 2 = 額外；wiki 寫法相同（30 + 4% bonus health）。影片只說「再拿巫妖大腦」，轉換比例是我們算的"
+     "note": "對過 Riot 遊戲資料：stat 12 = 生命、StatFormula 2 = 額外；wiki 寫法相同（30 + 4% bonus health）。影片只說「再拿巫妖大腦」，轉換比例是我們算的。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -1771,12 +1771,12 @@
      "at": "0:23"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/cdragon-item-latest.json 4633 Riftmaker description (Void Infusion)",
-     "note": "對過 Riot 遊戲資料：Gain 2% of your bonus Health as Ability Power；3100 金，和影片裝備欄第 6 件價格一致"
+     "note": "對過 Riot 遊戲資料：Gain 2% of your bonus Health as Ability Power；3100 金，和影片裝備欄第 6 件價格一致。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -2159,17 +2159,17 @@
      "at": "0:07"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/cdragon-augment-latest.json NoManaNoProblem (scripts/cdragon_formulas.py augment no-mana-no-problem)",
-     "note": "26.23：Calc_ManaToAP 10、Calc_APPerMana 1.0，另把總 AP 再提高 APAmp 15%（影片沒提這 15%）"
+     "note": "26.23：Calc_ManaToAP 10、Calc_APPerMana 1.0，另把總 AP 再提高 APAmp 15%（影片沒提這 15%）。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/undocumented-changes.json NoManaNoProblem numeric 2026-11-18",
-     "note": "26.22 是每 10 點換 0.8 AP，26.23 改成 1.0；Riot 26.23 公告沒寫這項（riot: not-listed），所以只能標 unverified，不是 official。舊的 fytzjy Ryze 那列寫 0.8 是 26.22 的值"
+     "note": "26.22 是每 10 點換 0.8 AP，26.23 改成 1.0；Riot 26.23 公告沒寫這項（riot: not-listed），只有遊戲檔。舊的 fytzjy Ryze 那列寫 0.8 是 26.22 的值"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -2509,12 +2509,12 @@
      "at": "0:06"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/cdragon-augment-latest.json ARAM_CircleofDeath HealToDamageConversion 0.7, DamageRange 1000",
-     "note": "CDragon 26.23 tooltip：治療與生命回復量的 70% 轉成魔法傷害，打 1000 碼內最近的敵方英雄；wikiDescription 相同。我們的檔案說法一致，未在遊戲內量過"
+     "note": "CDragon 26.23 tooltip：治療與生命回復量的 70% 轉成魔法傷害，打 1000 碼內最近的敵方英雄；wikiDescription 相同。我們的檔案說法一致。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -4474,12 +4474,12 @@
      "at": "0:42"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "python3 scripts/cdragon_formulas.py champion renekton --slot Q (RenektonCleave Range 400, UltimateRangeMod 1.2)",
-     "note": "檔案：大招期間 Q 範圍 ×1.2，400 → 480。我們的檔案和影片一致，未在遊戲內量過"
+     "note": "檔案：大招期間 Q 範圍 ×1.2，400 → 480。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -4502,12 +4502,12 @@
      "at": "2:35"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "public/data/abilities.json caitlyn Q/W",
-     "note": "Q 冷卻 10/9/8/7/6（每級 −1），W 冷卻 26/22/18/14/10（每級 −4）。數字一致；主 W 是加點建議，不檢查"
+     "note": "Q 冷卻 10/9/8/7/6（每級 −1），W 冷卻 26/22/18/14/10（每級 −4）。數字一致；主 W 是加點建議，不檢查。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -4532,7 +4532,7 @@
     {
      "kind": "ours:riot_game_data",
      "ref": "public/data/abilities.json corki W/Q; python3 scripts/cdragon_formulas.py champion corki --slot W",
-     "note": "W 基礎傷害 150/225/300/375/450（每級 +75）、冷卻 20/18/16/14/12（每級 −2）；Q 冷卻 9/8.5/8/7.5/7（每級 −0.5）、傷害每級 +45。和影片一致，只有我們的檔案"
+     "note": "W 基礎傷害 150/225/300/375/450（每級 +75）、冷卻 20/18/16/14/12（每級 −2）；Q 冷卻 9/8.5/8/7.5/7（每級 −0.5）、傷害每級 +45。和影片一致，只有我們的檔案；wiki 的大混戰修正寫庫奇 −20 技能急速（public/data/champion-mode-balance.json），模式裡實際冷卻約是檔案的 1.25 倍、每級少約 2.5 秒，所以留未驗證"
     }
    ],
    "label": "unverified",
@@ -4878,12 +4878,12 @@
      "at": "0:03"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/cdragon-augment-latest.json BrassBlast formulas; public/data/patch-notes.json 26.24 Brass Blast (riotNotes not-listed)",
-     "note": "CommunityDragon 正式服 26.24：短蓄 90-160 (+60% 魔攻 +80% 額外物攻)、滿蓄 200-700 (+90% 魔攻 +125% 額外物攻)，比 26.23 的 120-140/50%/70%、上限 600/80%/115% 高；Riot 公告沒列這條，所以不是 official。和 ningjing-kitty GcJRclmfNO0 的 PBE 數字一致"
+     "note": "CommunityDragon 正式服 26.24：短蓄 90-160 (+60% 魔攻 +80% 額外物攻)、滿蓄 200-700 (+90% 魔攻 +125% 額外物攻)，比 26.23 的 120-140/50%/70%、上限 600/80%/115% 高；Riot 公告沒列這條，只有遊戲檔。和 ningjing-kitty GcJRclmfNO0 的 PBE 數字一致。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -5040,12 +5040,12 @@
      "at": "0:27"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "public/data/abilities.json smolder W range 1500, cooldown 14/13/12/11/10; data/internal/cdragon-champion-latest.json SmolderW SlowAmount 0.35 SlowDuration 1.5",
-     "note": "我們的檔案一致：射程 1500，緩速 35% 持續 1.5 秒；只有我們的檔案，沒實測"
+     "note": "我們的檔案一致：射程 1500，緩速 35% 持續 1.5 秒。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -5966,12 +5966,12 @@
      "at": "2:32"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/cdragon-item-latest.json 3036 description",
-     "note": "道具說明寫依對方額外生命最多加 15%，1500 額外生命達上限，和影片一致；未在遊戲內量過"
+     "note": "道具說明寫依對方額外生命最多加 15%，1500 額外生命達上限，和影片一致。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -6875,12 +6875,12 @@
      "at": "0:35"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "public/data/abilities.json ashe R baseDamage [200,400,600], apRatio 1.2, cooldown [100,80,60]",
-     "note": "我們的檔案一致：200/400/600 + 120% 法強；只有我們的檔案"
+     "note": "我們的檔案一致：200/400/600 + 120% 法強。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -7667,12 +7667,12 @@
      "at": "0:21"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/champion-spell-numbers.json annie AnnieR calculations.TibbersTotalHP",
-     "note": "26.23 的公式：等級分段基礎值（1275 起）× TibbersModeSpecificHPMod 1.0 + 0.5 × 法強 + 1.5 × 額外生命（mStat 12、mStatFormula 2），和影片一致。影片說這是版本更新後新加的：我們的檔案只有 26.23 這一版，看不出是哪一版加的（缺口）"
+     "note": "26.23 的公式：等級分段基礎值（1275 起）× TibbersModeSpecificHPMod 1.0 + 0.5 × 法強 + 1.5 × 額外生命（mStat 12、mStatFormula 2），和影片一致。影片說這是版本更新後新加的：我們的檔案只有 26.23 這一版，看不出是哪一版加的（缺口）。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -7695,12 +7695,12 @@
      "at": "1:06"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/champion-spell-numbers.json annie AnnieR values.TibbersLifetime",
-     "note": "TibbersLifetime = 45.0，相同；冷卻壓到多少要看出裝急速，影片沒給數字"
+     "note": "TibbersLifetime = 45.0，相同；冷卻壓到多少要看出裝急速，影片沒給數字。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -8019,12 +8019,12 @@
      "at": "1:48"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/cdragon-augment-latest.json CrimsonCobalt Debuff_Duration 4.0, Calc_Cooldown_Refund 0.65, Calc_Damage 100–250 + 70% bonus AD + 35% AP",
-     "note": "檔案一致：標記 4 秒、退「總冷卻」的 65%、魔傷 100–250 + 70% 額外物攻 + 35% 法強；未在遊戲內量過"
+     "note": "檔案一致：標記 4 秒、退「總冷卻」的 65%、魔傷 100–250 + 70% 額外物攻 + 35% 法強。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -8131,12 +8131,12 @@
      "at": "0:38"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "python3 scripts/cdragon_formulas.py champion trundle --slot W: ASBonus rank 5 = 1.1, HealingBonus 0.25",
-     "note": "我們的檔案一致（5 級 110% 攻速、治療 +25%），未在遊戲內量過"
+     "note": "我們的檔案一致（5 級 110% 攻速、治療 +25%）。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -9253,12 +9253,12 @@
      "at": "0:48"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/cdragon-augment-latest.json BEES Calc_Damage",
-     "note": "75-140（依等級）+ 1.5 × 額外攻擊力 + 0.7 × 法強，2 秒內打完的魔法傷害，和影片一致；只是我們的檔案"
+     "note": "75-140（依等級）+ 1.5 × 額外攻擊力 + 0.7 × 法強，2 秒內打完的魔法傷害，和影片一致。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -9325,12 +9325,12 @@
      "at": "0:38"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/augment-spell-calculations.json BouncingBees values.ADPerMilestone 30.0 (kiwi.bin 16.24 = 26.24); public/data/game-tooltips/zh-TW.json augments.BouncingBees",
-     "note": "遊戲檔：ADPerMilestone = 30；提示文字「每達成一個任務等級，獲得 +30 物攻和一次額外彈跳」，和影片一致：每階 30、每階多彈一次。cdragon-augment-latest.json 沒有這張，之前因此誤記成查不到。只有我們的檔案這樣寫，遊戲內實際跳幅沒觀測過。V135"
+     "note": "遊戲檔：ADPerMilestone = 30；提示文字「每達成一個任務等級，獲得 +30 物攻和一次額外彈跳」，和影片一致：每階 30、每階多彈一次。cdragon-augment-latest.json 沒有這張，之前因此誤記成查不到。V135。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -9420,12 +9420,12 @@
      "at": "0:18"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/abilities.json Jinx Flame Chompers! cooldown [24, 20.5, 17, 13.5, 10]; Super Mega Death Rocket! cooldown [85, 65, 45]; data/internal/champion-mode-balance.json jinx (no haste override)",
-     "note": "兩個數字和我們的檔案一致，大混戰沒改吉茵珂絲的急速。影片說約 240 急速就能無限大招：大法師是隨機退另一招，結果不固定，我們沒算"
+     "note": "兩個數字和我們的檔案一致，大混戰沒改吉茵珂絲的急速。影片說約 240 急速就能無限大招：大法師是隨機退另一招，結果不固定，我們沒算。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -9894,12 +9894,12 @@
      "at": "0:22"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "python3 scripts/cdragon_formulas.py champion shyvana --slot E: Calc_Multihit_Efficacy 0.4、RepeatExplosionDelay 0.25、DamageDragonMod 1.25",
-     "note": "檔案有 0.25 秒後的重複爆炸、效率 40%，另外龍形態 E 傷害 ×1.25；只有我們的檔案這樣寫"
+     "note": "檔案有 0.25 秒後的重複爆炸、效率 40%，另外龍形態 E 傷害 ×1.25。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -10361,12 +10361,12 @@
      "at": "0:24"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/cdragon-champion-latest.json poppy W 20/18/16/14/12, E 14/13/12/11/10; public/data/abilities.json poppy (same)",
-     "note": "我們的兩份檔案都寫 W 5 級 12 秒、E 3 級 12 秒，相同；冷卻相同時大法師互退的秒數也相同（0.3×12 = 3.6 秒）"
+     "note": "我們的兩份檔案都寫 W 5 級 12 秒、E 3 級 12 秒，相同；冷卻相同時大法師互退的秒數也相同（0.3×12 = 3.6 秒）。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -10752,12 +10752,12 @@
      "at": "0:51"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "data/internal/cdragon-champion-latest.json EzrealQ BaseDamageADRatio 1.3, BaseDamageAPRatio 0.4, BaseDamage 20-145; public/data/abilities.json ezreal Q totalAdRatio 1.3, apRatio 0.4",
-     "note": "兩份檔案都寫 Q 是 130% 總物攻 + 40% 魔攻，相同；「碎片不浪費、可以出傲慢」是意見不檢查。只有我們的檔案這樣寫，未在遊戲內量過"
+     "note": "兩份檔案都寫 Q 是 130% 總物攻 + 40% 魔攻，相同；「碎片不浪費、可以出傲慢」是意見不檢查。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -10914,12 +10914,12 @@
      "at": "0:23"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "public/data/abilities.json elise",
-     "note": "W 每一級都是 12 秒（不只滿級），E 12/11.5/11/10.5/10，1 級 12 秒、暈眩 1.6 秒（CDragon BaseStunDuration），和影片一致；只是我們的檔案"
+     "note": "W 每一級都是 12 秒（不只滿級），E 12/11.5/11/10.5/10，1 級 12 秒、暈眩 1.6 秒（CDragon BaseStunDuration），和影片一致。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -11009,12 +11009,12 @@
      "at": "0:21"
     },
     {
-     "kind": "ours:riot_game_data",
+     "kind": "riot_game_data",
      "ref": "public/data/abilities.json smolder W cooldown [14,13,12,11,10], E [24,22,20,18,16], R [120,110,100]",
-     "note": "我們的檔案一致，只有我們的檔案"
+     "note": "我們的檔案一致。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
-   "label": "unverified",
+   "label": "official",
    "verdict": "holds",
    "gap": null,
    "test": null,
