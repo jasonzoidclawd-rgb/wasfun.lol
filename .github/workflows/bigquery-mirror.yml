@@ -86,7 +86,13 @@ jobs:
           fi
           case "$mode" in
             check) apply="" ;;
-            apply) apply="--apply" ;;
+            apply)
+              # Only from main: a branch run would delete while main's Sunday copy may still be the one that
+              # replaced BigQuery's game tables, erasing the deleted games from the copy too.
+              if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+                echo "::error::prune apply runs only from main (this run: $GITHUB_REF)"; exit 1
+              fi
+              apply="--apply" ;;
             *) echo "Old-patch prune: off this run."; exit 0 ;;
           esac
           if [ -z "$BQ_MIRROR_PROJECT_ID" ] || [ -z "$BQ_MIRROR_SA_JSON" ] || [ -z "$SUPABASE_DB_URL" ]; then
