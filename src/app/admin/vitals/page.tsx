@@ -11,6 +11,7 @@ import { MarkInternalVisitor } from "./MarkInternalVisitor";
 import { BehaviorSection, RetentionSection } from "./BehaviorSections";
 import { ChannelsSection } from "./ChannelsSection";
 import { OverlayDataSection } from "./OverlayDataSection";
+import { DownloadFunnelSection } from "./DownloadFunnelSection";
 import { DemographicsSection } from "./DemographicsSection";
 import { SearchLoopSection } from "./SearchLoopSection";
 import { InstallGlobe } from "./InstallGlobe";
@@ -126,7 +127,7 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
   const country = typeof requestedCountry === "string" && /^[A-Z]{2}$/.test(requestedCountry) ? requestedCountry : undefined;
   const days = range === "7" ? 7 : range === "90" ? 90 : 30;
   const selected = String(days);
-  const { history, downloads, pipeline, deployment, activeSubscriptions, checkout, adsConfigured, activity, revenue, googleAnalytics, hiddenGuides, contentDrift, searchLoop, behavior, retention, channels, demographics, overlayData } = await loadVitals(days, country);
+  const { history, downloads, pipeline, deployment, activeSubscriptions, checkout, adsConfigured, activity, revenue, googleAnalytics, hiddenGuides, contentDrift, searchLoop, behavior, retention, channels, demographics, overlayData, downloadFunnel } = await loadVitals(days, country);
   const last = history?.latest;
   const traffic = history?.traffic;
   const detail = last?.breakdowns;
@@ -334,6 +335,7 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
           <div><dt>{copy.repeatDevices}</dt><dd>{show(activity.repeatDevices)}</dd></div>
         </dl>
         <p className={styles.note}>{copy.heavyChecked(timestamp.format(new Date(activity.heavyAt)), activity.heavySource === "bigquery")}</p>
+        <DownloadFunnelSection funnel={downloadFunnel} githubInstallers={installerTotal} />
         <OverlayDataSection data={overlayData} />
         <details className={styles.releaseDetails}>
           <summary>{copy.downloadsTrend}</summary>

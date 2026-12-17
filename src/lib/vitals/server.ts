@@ -11,6 +11,7 @@ import { loadActivity } from "./activity";
 import { loadRevenue } from "./revenue";
 import { loadChannels } from "./channels";
 import { loadOverlayData } from "./overlay-data";
+import { loadDownloadFunnel } from "./download-funnel";
 import { readReports } from "./reports";
 import { adUnitId, adsensePublisherId } from "@/lib/ads/adsense";
 import { checkoutEnabled } from "@/lib/billing/config";
@@ -83,7 +84,7 @@ async function readCatalogAndDrift() {
 }
 
 export async function loadVitals(days: 7 | 30 | 90, country?: string) {
-  const [history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue, googleAnalytics, catalogDrift, [behavior, retention], channels, demographics, overlayData] = await Promise.all([
+  const [history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue, googleAnalytics, catalogDrift, [behavior, retention], channels, demographics, overlayData, downloadFunnel] = await Promise.all([
     reports().catch(() => null),
     releases().catch(() => null),
     readPipeline().catch(() => null),
@@ -97,6 +98,7 @@ export async function loadVitals(days: 7 | 30 | 90, country?: string) {
     loadChannels(days),
     loadDemographics(days),
     loadOverlayData(),
+    loadDownloadFunnel(days),
   ]);
   const hiddenGuides = catalogDrift ? catalogDrift.drift.hiddenGuideLabels : null;
   const contentDrift = catalogDrift ? { driftedCount: catalogDrift.drift.driftedCount, items: catalogDrift.drift.items } : null;
@@ -109,5 +111,5 @@ export async function loadVitals(days: 7 | 30 | 90, country?: string) {
   });
   const adsConfigured = process.env.NEXT_PUBLIC_ADS_ENABLED === "true" &&
     Boolean(adUnitId(process.env.NEXT_PUBLIC_ADSENSE_SLOT) && adsensePublisherId(process.env.NEXT_PUBLIC_ADSENSE_CLIENT));
-  return { history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue, googleAnalytics, hiddenGuides, contentDrift, searchLoop, behavior, retention, channels, demographics, overlayData, checkout: checkoutEnabled(), adsConfigured };
+  return { history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue, googleAnalytics, hiddenGuides, contentDrift, searchLoop, behavior, retention, channels, demographics, overlayData, downloadFunnel, checkout: checkoutEnabled(), adsConfigured };
 }
