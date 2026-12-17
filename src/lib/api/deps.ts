@@ -6,6 +6,7 @@ import type { DecisionApiDeps } from "./decision";
 import type { OverlayDownloadApiDeps, OverlayPlatform } from "./downloads";
 import type { InviteApiDeps } from "./invites";
 import { leaseExpiry, type OverlayApiDeps } from "./overlay";
+import { currentInstaller, currentManifest, overlayFilesDir, releaseFile } from "./overlay-files";
 
 type TrialReservationRpcResult = {
   game_hash?: unknown;
@@ -68,10 +69,26 @@ const LATEST_ARTIFACT: Record<OverlayPlatform, string> = {
 };
 
 export function createOverlayDownloadDeps(): OverlayDownloadApiDeps {
+  const root = overlayFilesDir();
   return {
     artifactUrl: (platform: OverlayPlatform) => {
       const pinned = platform === "windows" ? process.env.MAYHEM_OVERLAY_WINDOWS_URL : process.env.MAYHEM_OVERLAY_MAC_URL;
       return pinned || LATEST_ARTIFACT[platform];
+    },
+    // A pinned artifact wins over the site's own copy too.
+    localInstaller: (platform: OverlayPlatform) => {
+      const pinned = platform === "windows" ? process.env.MAYHEM_OVERLAY_WINDOWS_URL : process.env.MAYHEM_OVERLAY_MAC_URL;
+      return pinned ? Promise.resolve(null) : currentInstaller(root, platform);
+    },
+    localManifest: () => currentManifest(root),
+    localReleaseFile: (version, name) => releaseFile(root, version, name),
+    countDownload: async (country, platform, kind) => {
+      const { error } = await createServiceClient().rpc("count_overlay_download", {
+        p_country: country,
+        p_platform: platform,
+        p_kind: kind,
+      });
+      if (error) throw new Error(error.message);
     },
   };
 }

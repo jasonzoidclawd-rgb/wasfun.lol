@@ -50,6 +50,7 @@
   "plugins": {
     "updater": {
       "endpoints": [
+        "https://wasfun.lol/api/downloads/overlay/latest.json?target={{target}}",
         "https://github.com/jasonzoidclawd-rgb/wasfun.lol-releases/releases/latest/download/latest.json"
       ],
       "pubkey": "",

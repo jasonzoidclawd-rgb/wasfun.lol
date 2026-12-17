@@ -21,6 +21,14 @@ export interface TelemetryDeps {
     platform: "windows" | "macos";
     overlayVersion: string;
     consentVersion: number;
+    /**
+     * Where the install registered from, as Cloudflare places the connection
+     * (same fields as recordDeviceSeen; null when unknown, no IP). Without it
+     * an install that never uploads a game, such as a China-server client the
+     * overlay could not find, has no country at all.
+     */
+    country: string | null;
+    place: DevicePlace | null;
   }): Promise<{ deviceToken: string }>;
   /**
    * Stamp the device as seen now, and store its app version when the upload
@@ -140,7 +148,13 @@ export async function handleDeviceRegister(request: Request, deps: TelemetryDeps
   if (typeof consentVersion !== "number" || !Number.isInteger(consentVersion) || consentVersion < 1) {
     return json({ error: "consentVersion is required" }, 400);
   }
-  const { deviceToken } = await deps.registerDevice({ platform, overlayVersion, consentVersion });
+  const { deviceToken } = await deps.registerDevice({
+    platform,
+    overlayVersion,
+    consentVersion,
+    country: countryFromHeaders(request.headers),
+    place: placeFromHeaders(request.headers),
+  });
   return json({ deviceToken }, 200);
 }
 

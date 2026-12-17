@@ -160,10 +160,13 @@ async function assertTauriConfig(overlayRoot) {
   assertUpdaterConfig(config?.plugins?.updater);
 }
 
-// The updater may only ever talk to the owner's public releases repo, and
-// only over HTTPS; a build whose manifest comes from anywhere else is not ours.
+// The updater may only ever talk to the owner's public releases repo, or to
+// the copy wasfun.lol itself serves (owner request 2026-12-17, for players who
+// cannot reach GitHub), and only over HTTPS; a build whose manifest comes from
+// anywhere else is not ours.
 const ALLOWED_UPDATER_ENDPOINT_PREFIX =
   "https://github.com/jasonzoidclawd-rgb/wasfun.lol-releases/releases/";
+const SITE_UPDATER_ENDPOINT = "https://wasfun.lol/api/downloads/overlay/latest.json?target={{target}}";
 
 function assertUpdaterConfig(updater) {
   if (updater === undefined) return;
@@ -172,7 +175,7 @@ function assertUpdaterConfig(updater) {
     throw new Error("artifact audit failed: Tauri updater config must list its endpoints");
   }
   for (const endpoint of endpoints) {
-    if (typeof endpoint !== "string" || !endpoint.startsWith(ALLOWED_UPDATER_ENDPOINT_PREFIX)) {
+    if (typeof endpoint !== "string" || (endpoint !== SITE_UPDATER_ENDPOINT && !endpoint.startsWith(ALLOWED_UPDATER_ENDPOINT_PREFIX))) {
       throw new Error(
         `artifact audit failed: Tauri updater endpoint ${JSON.stringify(endpoint)} is not the wasfun.lol-releases repo`,
       );

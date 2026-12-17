@@ -27,7 +27,7 @@ export function createTelemetryDeps(): TelemetryDeps {
   return {
     resolveDeviceToken: resolveDevice,
 
-    registerDevice: async ({ platform, overlayVersion, consentVersion }) => {
+    registerDevice: async ({ platform, overlayVersion, consentVersion, country, place }) => {
       const service = createServiceClient();
       const deviceToken = randomBytes(32).toString("base64url");
       const { error } = await service.from("devices").insert({
@@ -37,6 +37,11 @@ export function createTelemetryDeps(): TelemetryDeps {
         kind: "anonymous",
         overlay_version: overlayVersion,
         consent_version: consentVersion,
+        country,
+        region_code: place?.region ?? null,
+        city: place?.city ?? null,
+        lat: place?.lat ?? null,
+        lon: place?.lon ?? null,
       });
       if (error) throw new Error(`device register failed: ${error.message}`);
       return { deviceToken };

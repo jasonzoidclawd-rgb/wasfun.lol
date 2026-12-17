@@ -128,6 +128,14 @@ The builds the Mini runs are the lever it controls:
   `/Users/Shared/wasfun-io/report.txt`: SSD writes by user and command plus the
   exact system counters (swap-outs, SMART). Run it for a day before and after a
   change to see what moved.
+- Overlay downloads (owner request 2026-12-17, mainland players who cannot
+  reach GitHub): Release Overlay copies each release into
+  `/Users/Shared/wasfun-downloads` (`current.json`, `latest.json`,
+  `<version>/`, three newest kept; `WASFUN_OVERLAY_DOWNLOADS_DIR` overrides),
+  and the site serves it from `/api/downloads/overlay`, `.../latest.json` and
+  `.../files/<version>/<name>` (`src/lib/api/overlay-files.ts`). Until the
+  first release after this change the folder is empty and the button still goes
+  to GitHub. Counts per day, country, platform: `overlay_download_counts`.
 
 Known limits:
 

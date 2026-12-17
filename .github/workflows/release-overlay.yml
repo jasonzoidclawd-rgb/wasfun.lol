@@ -424,6 +424,18 @@ jobs:
             },
           };
           fs.writeFileSync(path.join(releaseDir, "latest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
+          // The same manifest for the copy wasfun.lol serves itself (step
+          // "Publish to wasfun.lol downloads"): same signatures, site URLs.
+          const site = `https://wasfun.lol/api/downloads/overlay/files/${version}`;
+          const siteManifest = {
+            ...manifest,
+            platforms: {
+              "windows-x86_64": { signature, url: `${site}/${encodeURIComponent(installer)}` },
+              "darwin-aarch64": { signature: macSignature, url: `${site}/${encodeURIComponent(macArchive)}` },
+            },
+          };
+          fs.mkdirSync("site-assets", { recursive: true });
+          fs.writeFileSync(path.join("site-assets", "latest.json"), `${JSON.stringify(siteManifest, null, 2)}\n`);
           fs.appendFileSync(process.env.GITHUB_OUTPUT, `installer=${installer}\nmac_archive=${macArchive}\n`);
           const redacted = Object.fromEntries(
             Object.entries(manifest.platforms).map(([platform, { url }]) => [platform, { url, signature: "<redacted>" }]),
@@ -451,6 +463,48 @@ jobs:
             release-assets/wasfun.lol_aarch64.zip
             release-assets/wasfun.app_${{ steps.release.outputs.version }}_x64.msix
             release-assets/latest.json
+
+      # The same files on wasfun.lol itself, for players who cannot reach
+      # GitHub (owner request 2026-12-17: mainland China). This runner is the
+      # Mac mini that hosts the site; the site (user _wasfun) reads the folder
+      # through src/lib/api/overlay-files.ts and serves
+      # /api/downloads/overlay (button), /api/downloads/overlay/latest.json
+      # (updater, listed first in tauri.conf.json) and the files it names.
+      # Written by this user only (0755/0644; the site refuses anything
+      # world-writable). current.json is replaced last, so a half-copied
+      # release is never served. The three newest releases are kept.
+      - name: Publish to wasfun.lol downloads
+        if: steps.release.outputs.release == 'true'
+        shell: bash
+        env:
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
+          INSTALLER: ${{ steps.manifest.outputs.installer }}
+          MAC_ARCHIVE: ${{ steps.manifest.outputs.mac_archive }}
+        run: |
+          set -euo pipefail
+          root="${WASFUN_OVERLAY_DOWNLOADS_DIR:-/Users/Shared/wasfun-downloads}"
+          umask 022
+          mkdir -p "$root"
+          chmod 755 "$root"
+          staging="$root/.staging-$RELEASE_VERSION"
+          rm -rf "$staging"
+          mkdir "$staging"
+          for name in "$INSTALLER" "$MAC_ARCHIVE" wasfun.lol_x64-setup.exe wasfun.lol_aarch64.zip; do
+            cp "release-assets/$name" "$staging/$name"
+          done
+          chmod 644 "$staging"/*
+          rm -rf "$root/$RELEASE_VERSION"
+          mv "$staging" "$root/$RELEASE_VERSION"
+          install -m 644 site-assets/latest.json "$root/.latest.json.tmp"
+          mv -f "$root/.latest.json.tmp" "$root/latest.json"
+          printf '{"version":"%s"}\n' "$RELEASE_VERSION" > "$root/.current.json.tmp"
+          chmod 644 "$root/.current.json.tmp"
+          mv -f "$root/.current.json.tmp" "$root/current.json"
+          # Keep the three newest releases (by version), never the one just written.
+          ls -1 "$root" | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -t. -k1,1n -k2,2n -k3,3n | awk '{ v[NR] = $0 } END { for (i = 1; i <= NR - 3; i++) print v[i] }' | while read -r old; do
+            [ "$old" = "$RELEASE_VERSION" ] || rm -rf "${root:?}/$old"
+          done
+          echo "::notice title=wasfun.lol downloads::$RELEASE_VERSION in $root ($(du -sh "$root/$RELEASE_VERSION" | cut -f1))"
 
       # Hands the MSIX to the Microsoft Store (overlay/scripts/store-submit.mjs,
       # docs/operations/microsoft-store.md "Automatic submission"). Skipped with

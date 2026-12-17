@@ -100,6 +100,7 @@ describe("windows artifact audit", () => {
       plugins: {
         updater: {
           endpoints: [
+            "https://wasfun.lol/api/downloads/overlay/latest.json?target={{target}}",
             "https://github.com/jasonzoidclawd-rgb/wasfun.lol-releases/releases/latest/download/latest.json",
           ],
           pubkey: "",
@@ -122,6 +123,17 @@ describe("windows artifact audit", () => {
           pubkey: "",
         },
       },
+    });
+
+    await expect(auditWindowsArtifact({ overlayRoot })).rejects.toThrow(/updater endpoint/i);
+  });
+
+  test("rejects any other wasfun.lol path as an updater endpoint", async () => {
+    const overlayRoot = await createOverlayFixture();
+    await writeJson(join(overlayRoot, "src-tauri", "tauri.conf.json"), {
+      build: { frontendDist: "../dist" },
+      bundle: { active: true },
+      plugins: { updater: { endpoints: ["https://wasfun.lol/latest.json"], pubkey: "" } },
     });
 
     await expect(auditWindowsArtifact({ overlayRoot })).rejects.toThrow(/updater endpoint/i);
