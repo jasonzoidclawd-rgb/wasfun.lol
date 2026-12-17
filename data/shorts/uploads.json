@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-17",
   "note": "Upload and performance log for the 26.23 Shorts batch. Status is one of: board_ready, rendered, uploaded, dropped. Metrics stay null until filled in from YouTube Studio.",
   "entries": [
     {
@@ -786,6 +786,22 @@
         "likes": null
       },
       "notes": "Public 2026-12-15 (owner: \"upload the 4 videos from 26.24\"); file ~/Movies/wasfun待審/2026-12-13_26.24_布蘭德趙信/趙信_zh-TW.mp4 (no blur, no elapsed seconds), SHA-256 matched before upload; one augment-link comment from @wasfunlol. Fill in YouTube Studio metrics."
+    },
+    {
+      "board": "boards/vi-damage-2624.en.json",
+      "locale": "en",
+      "game_id": "471703785",
+      "status": "uploaded",
+      "channel": "WASFUN English (@wasfunlol_en)",
+      "uploaded_at": "2026-12-17",
+      "url": "https://youtube.com/shorts/KPQl73ht5Q0",
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "Public 2026-12-17 (owner: \"lgtm upload to respective channels\"); footage recorded in the en_US client. One Typhoon augment-link comment from @wasfunlol_en. Published before YouTube's checks finished. KO cut not uploaded: no Korean channel exists. Fill in YouTube Studio metrics."
     }
   ]
 }
