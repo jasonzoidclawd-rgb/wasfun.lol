@@ -79,7 +79,10 @@ jobs:
           # ship now", 2026-11-06; an owner-accepted CC BY-NC licence risk
           # recorded in scripts/aramhex_contract.py). Anything but "on" turns
           # the gap filler off and leaves ARAMKit as it was.
-          WASFUN_ARAMHEX_LANE: "on"
+          # Off since 2026-12-18 (owner: "AramHex 改為排除或先取得授權"): CC BY-NC
+          # does not cover a site with ads and paid tiers. Set back to "on" only
+          # once AramHex's author grants commercial use.
+          WASFUN_ARAMHEX_LANE: "off"
           # Our own deduplicated games as a gap lane BEFORE AramHex (owner
           # decision 2026-12-11, "use our own data 去重"; scripts/fetch_own_stats.py):
           # promotes Riot's patch only once 90% of champions and of the augment
