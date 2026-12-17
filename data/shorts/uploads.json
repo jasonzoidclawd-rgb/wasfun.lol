@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17",
+  "updated_at": "2026-12-18",
   "note": "Upload and performance log for the 26.23 Shorts batch. Status is one of: board_ready, rendered, uploaded, dropped. Metrics stay null until filled in from YouTube Studio.",
   "entries": [
     {
@@ -802,6 +802,22 @@
         "likes": null
       },
       "notes": "Public 2026-12-17 (owner: \"lgtm upload to respective channels\"); footage recorded in the en_US client. One Typhoon augment-link comment from @wasfunlol_en. Published before YouTube's checks finished. KO cut not uploaded: no Korean channel exists. Fill in YouTube Studio metrics."
+    },
+    {
+      "board": "boards/vi-damage-2624.zh-TW.json",
+      "locale": "zh-TW",
+      "game_id": "471703785",
+      "status": "uploaded",
+      "channel": "WASFUN 海鬥 (@wasfunlol)",
+      "uploaded_at": "2026-12-18",
+      "url": "https://youtube.com/shorts/PQAqDZSyjH4",
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "Public 2026-12-18 (owner: \"upload the vi shorts to their respective channels\"); zh-TW render, footage recorded in the zh_TW client. One Typhoon augment-link comment from @wasfunlol. Published before YouTube's checks finished. KO cut still not uploaded: @wasfunlol_ko returns 404. Fill in YouTube Studio metrics."
     }
   ]
 }
