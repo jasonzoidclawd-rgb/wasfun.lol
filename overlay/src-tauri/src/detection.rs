@@ -152,10 +152,14 @@ impl DetectionState {
 
 async fn observe_once() -> GameDetection {
     let Some(credentials) = lcu::discover_lcu_credentials() else {
+        lcu::clear_client_region_cache();
         return GameDetection::default();
     };
     match lcu::get_allowed_lcu_json(&credentials, "/lol-gameflow/v1/session").await {
-        Ok(session) => detection_from_session(&session),
+        Ok(session) => {
+            let _ = lcu::read_client_region_locale(&credentials).await;
+            detection_from_session(&session)
+        }
         Err(_) => GameDetection::client_without_session(),
     }
 }

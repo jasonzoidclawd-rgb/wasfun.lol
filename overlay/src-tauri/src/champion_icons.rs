@@ -79,11 +79,7 @@ pub(crate) fn icon_data_url(bytes: &[u8]) -> Option<String> {
 }
 
 async fn fetch_icon(credentials: &LeagueClientCredentials, path: &str) -> Result<Vec<u8>, String> {
-    let bytes = reqwest::Client::builder()
-        .danger_accept_invalid_certs(true)
-        .timeout(Duration::from_secs(5))
-        .build()
-        .map_err(|error| error.to_string())?
+    let bytes = lcu::local_http_client(Duration::from_secs(5))?
         .get(format!("https://127.0.0.1:{}{}", credentials.port, path))
         .basic_auth("riot", Some(&credentials.auth_token))
         .send()

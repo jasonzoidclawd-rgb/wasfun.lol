@@ -66,10 +66,7 @@ async fn get_game_hash() -> Option<String> {
         "https://127.0.0.1:{}/lol-gameflow/v1/session",
         credentials.port
     );
-    let session: serde_json::Value = reqwest::Client::builder()
-        .danger_accept_invalid_certs(true)
-        .timeout(lcu::LOCAL_READ_TIMEOUT)
-        .build()
+    let session: serde_json::Value = lcu::local_http_client(lcu::LOCAL_READ_TIMEOUT)
         .ok()?
         .get(url)
         .basic_auth("riot", Some(&credentials.auth_token))
@@ -93,11 +90,7 @@ async fn get_game_hash() -> Option<String> {
 
 #[tauri::command]
 async fn get_live_player_data() -> Option<LivePlayerData> {
-    let client = reqwest::Client::builder()
-        .danger_accept_invalid_certs(true)
-        .timeout(lcu::LOCAL_READ_TIMEOUT)
-        .build()
-        .ok()?;
+    let client = lcu::local_http_client(lcu::LOCAL_READ_TIMEOUT).ok()?;
     let read = |path: &str| {
         let url = format!("https://127.0.0.1:2999/liveclientdata/{path}");
         let client = client.clone();
@@ -646,10 +639,7 @@ async fn fetch_champion_strength() -> Result<serde_json::Value, String> {
 #[cfg(debug_assertions)]
 #[tauri::command]
 async fn probe_augment_api() -> Result<String, String> {
-    let client = reqwest::Client::builder()
-        .danger_accept_invalid_certs(true)
-        .build()
-        .map_err(|e| format!("{}", e))?;
+    let client = lcu::local_http_client(lcu::LOCAL_READ_TIMEOUT)?;
 
     let mut out = String::new();
 

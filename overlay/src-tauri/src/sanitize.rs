@@ -244,14 +244,32 @@ pub fn sanitize_match(
         platform_id: raw
             .get("platformId")
             .and_then(serde_json::Value::as_str)
-            .and_then(platform_code),
+            .and_then(platform_code)
+            .or_else(|| {
+                raw.get("participantIdentities")
+                    .and_then(serde_json::Value::as_array)
+                    .and_then(|identities| {
+                        identities.iter().find_map(|identity| {
+                            identity
+                                .pointer("/player/platformId")
+                                .or_else(|| identity.pointer("/player/currentPlatformId"))
+                                .and_then(serde_json::Value::as_str)
+                                .and_then(platform_code)
+                        })
+                    })
+            }),
     })
 }
 
-/// A server code as the client reports it (`TW2`, `NA1`, `KR`), upper-cased,
-/// or nothing when it is not 2 to 6 letters and digits.
+/// A server code as the client reports it (`TW2`, `NA1`, `KR`, `HN10`),
+/// stripping an optional `TENCENT_` prefix and upper-cased, or nothing when
+/// it is not 2 to 6 letters and digits.
 pub fn platform_code(raw: &str) -> Option<String> {
-    let code = raw.trim().to_ascii_uppercase();
+    let trimmed = raw.trim().to_ascii_uppercase();
+    let code = trimmed
+        .strip_prefix("TENCENT_")
+        .unwrap_or(&trimmed)
+        .to_string();
     let valid = (2..=6).contains(&code.len()) && code.bytes().all(|b| b.is_ascii_alphanumeric());
     valid.then_some(code)
 }
@@ -262,13 +280,19 @@ pub fn game_hash(game_id: &str) -> String {
     hex::encode(Sha256::digest(game_id.as_bytes()))
 }
 
-/// A match-history row or game is Mayhem by its queue id, or by the `KIWI`
-/// game mode when the row has no queue id.
+/// A match-history row or game is Mayhem by its queue id or by the `KIWI`
+/// game mode (matching `detection.rs`, so a regional queue id using `KIWI` is
+/// never dropped).
 pub fn is_mayhem_game(raw: &serde_json::Value) -> bool {
-    match raw.get("queueId").and_then(serde_json::Value::as_i64) {
-        Some(queue_id) if queue_id >= 0 => crate::detection::is_mayhem_queue(queue_id),
-        _ => raw.get("gameMode").and_then(serde_json::Value::as_str) == Some("KIWI"),
-    }
+    let by_queue = raw
+        .get("queueId")
+        .and_then(serde_json::Value::as_i64)
+        .is_some_and(crate::detection::is_mayhem_queue);
+    let by_mode = raw
+        .get("gameMode")
+        .and_then(serde_json::Value::as_str)
+        .is_some_and(|mode| mode.eq_ignore_ascii_case("KIWI"));
+    by_queue || by_mode
 }
 
 /// The augments one participant ended the game with, in slot order, as slugs.
@@ -672,5 +696,43 @@ mod tests {
         let mut remake = mayhem_match();
         remake["gameDuration"] = json!(0);
         assert!(sanitize_match(&remake, &catalog(), MatchSource::OwnedHistory, None).is_err());
+    }
+
+    #[test]
+    fn accepts_regional_positive_queue_ids_with_kiwi_game_mode() {
+        let mut raw = mayhem_match();
+        raw["queueId"] = json!(3299);
+        raw["gameMode"] = json!("KIWI");
+        assert!(is_mayhem_game(&raw));
+
+        let export = sanitize_match(&raw, &catalog(), MatchSource::OwnedHistory, None).unwrap();
+        assert_eq!(export.queue_id, 2400);
+    }
+
+    #[test]
+    fn sanitizes_tencent_hn10_kiwi_match_and_platform_codes() {
+        assert_eq!(platform_code("TENCENT_HN10").as_deref(), Some("HN10"));
+        assert_eq!(platform_code("NJ100").as_deref(), Some("NJ100"));
+        assert_eq!(platform_code("SG2").as_deref(), Some("SG2"));
+        assert_eq!(platform_code("ME1").as_deref(), Some("ME1"));
+
+        let mut raw = mayhem_match();
+        raw["gameId"] = json!(8786879262u64);
+        raw["queueId"] = json!(2400);
+        raw["gameMode"] = json!("KIWI");
+        raw["gameVersion"] = json!("16.23.776.5552");
+        raw["platformId"] = json!("HN10");
+
+        let export = sanitize_match(&raw, &catalog(), MatchSource::OwnedHistory, None).unwrap();
+        assert_eq!(export.patch, "26.23");
+        assert_eq!(export.queue_id, 2400);
+        assert_eq!(export.platform_id.as_deref(), Some("HN10"));
+
+        // Falls back to participantIdentities[].player.platformId when top-level is absent.
+        raw.as_object_mut().unwrap().remove("platformId");
+        raw["participantIdentities"][0]["player"]["platformId"] = json!("TENCENT_HN10");
+        let fallback_export =
+            sanitize_match(&raw, &catalog(), MatchSource::OwnedHistory, None).unwrap();
+        assert_eq!(fallback_export.platform_id.as_deref(), Some("HN10"));
     }
 }
