@@ -90,25 +90,34 @@ pub(crate) fn discover_credentials_in(
     directories: &[PathBuf],
     is_live: impl Fn(u16) -> bool,
 ) -> Option<LeagueClientCredentials> {
-    discover_client_in(directories, is_live).map(|(_, credentials)| credentials)
+    discover_client_in(directories, &[], is_live).map(|(_, credentials)| credentials)
 }
 
 /// `discover_credentials_in`, with the folder the credentials came from.
+/// A China client folder is also read without a lockfile: other China-server
+/// tools find that client from `LeagueClientUx.log` alone when there is none
+/// (aramgg's manual folder fallback; not yet seen on a China install by us).
+/// The port must still answer.
 fn discover_client_in(
     directories: &[PathBuf],
+    china_directories: &[PathBuf],
     is_live: impl Fn(u16) -> bool,
 ) -> Option<(PathBuf, LeagueClientCredentials)> {
     directories.iter().find_map(|directory| {
-        if !directory.join("lockfile").is_file() {
-            return None;
-        }
-        parse_lockfile(&directory.join("lockfile"))
-            .filter(|credentials| is_live(credentials.port))
-            .or_else(|| {
-                discover_credentials_from_logs(directory)
-                    .filter(|credentials| is_live(credentials.port))
-            })
-            .map(|credentials| (directory.clone(), credentials))
+        let from_logs = || {
+            discover_credentials_from_logs(directory)
+                .filter(|credentials| is_live(credentials.port))
+        };
+        let credentials = if directory.join("lockfile").is_file() {
+            parse_lockfile(&directory.join("lockfile"))
+                .filter(|credentials| is_live(credentials.port))
+                .or_else(from_logs)
+        } else if is_china_client_directory(directory, china_directories) {
+            from_logs()
+        } else {
+            None
+        };
+        credentials.map(|credentials| (directory.clone(), credentials))
     })
 }
 
@@ -124,12 +133,15 @@ pub(crate) struct FoundClient {
 /// been tried on a China account).
 pub(crate) fn discover_lcu_client() -> Option<FoundClient> {
     let china_directories = tencent_install_directories(&tencent_install_roots());
-    discover_client_in(&league_install_directories(), local_port_is_open).map(
-        |(directory, credentials)| FoundClient {
-            china: is_china_client_directory(&directory, &china_directories),
-            credentials,
-        },
+    discover_client_in(
+        &league_install_directories(),
+        &china_directories,
+        local_port_is_open,
     )
+    .map(|(directory, credentials)| FoundClient {
+        china: is_china_client_directory(&directory, &china_directories),
+        credentials,
+    })
 }
 
 /// A folder is the China client's when Tencent's registry or the usual WeGame
@@ -590,6 +602,15 @@ fn tencent_install_roots() -> Vec<PathBuf> {
         }
         roots.push(PathBuf::from(r"C:\Program Files\WeGameApps\英雄联盟"));
         roots.push(PathBuf::from(r"C:\Program Files (x86)\WeGameApps\英雄联盟"));
+        // Numbered installs such as `E:\wegame\英雄联盟(26)` (aramgg's
+        // troubleshooting guide lists that one): every 英雄联盟… folder there.
+        for drive in ["C", "D", "E", "F"] {
+            for parent in ["WeGameApps", "WeGame"] {
+                roots.extend(league_folders_in(&PathBuf::from(format!(
+                    r"{drive}:\{parent}"
+                ))));
+            }
+        }
         roots
     }
 
@@ -597,6 +618,65 @@ fn tencent_install_roots() -> Vec<PathBuf> {
     {
         Vec::new()
     }
+}
+
+/// The folders in `parent` whose name starts with 英雄联盟: a directory listing
+/// only, nothing in them is opened.
+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
+fn league_folders_in(parent: &Path) -> Vec<PathBuf> {
+    let Ok(entries) = std::fs::read_dir(parent) else {
+        return Vec::new();
+    };
+    let mut folders: Vec<PathBuf> = entries
+        .flatten()
+        .map(|entry| entry.path())
+        .filter(|path| {
+            path.is_dir()
+                && path
+                    .file_name()
+                    .and_then(|name| name.to_str())
+                    .is_some_and(|name| name.starts_with("英雄联盟"))
+        })
+        .collect();
+    folders.sort();
+    folders
+}
+
+/// The League client's region, from its own read-only `/riotclient/region-locale`
+/// (GET). The China client answers `TENCENT` there, which other China-server
+/// tools check (LeagueAkari, lol-hextech-aram-overlay: TENCENT / CN / CHINA);
+/// not yet seen on a China install by us.
+pub(crate) const CLIENT_REGION_PATH: &str = "/riotclient/region-locale";
+
+pub(crate) fn is_china_region(region_locale: &serde_json::Value) -> bool {
+    region_locale
+        .get("region")
+        .and_then(|region| region.as_str())
+        .map(|region| region.trim().to_ascii_uppercase())
+        .is_some_and(|region| matches!(region.as_str(), "TENCENT" | "CN" | "CHINA"))
+}
+
+pub(crate) async fn get_client_region(
+    credentials: &LeagueClientCredentials,
+) -> Result<serde_json::Value, String> {
+    reqwest::Client::builder()
+        .danger_accept_invalid_certs(true)
+        .timeout(LOCAL_READ_TIMEOUT)
+        .build()
+        .map_err(|error| error.to_string())?
+        .get(format!(
+            "https://127.0.0.1:{}{}",
+            credentials.port, CLIENT_REGION_PATH
+        ))
+        .basic_auth("riot", Some(&credentials.auth_token))
+        .send()
+        .await
+        .map_err(|error| error.to_string())?
+        .error_for_status()
+        .map_err(|error| error.to_string())?
+        .json()
+        .await
+        .map_err(|error| error.to_string())
 }
 
 /// `InstallPath` under `HKCU\SOFTWARE\Tencent\LOL` and
@@ -977,6 +1057,51 @@ mod tests {
     }
 
     #[test]
+    fn a_china_folder_without_a_lockfile_is_read_from_its_log() {
+        let install = tempfile::tempdir().unwrap();
+        std::fs::write(
+            install.path().join("LeagueClientUx.log"),
+            "--app-port=61888 --remoting-auth-token=abc",
+        )
+        .unwrap();
+        let directory = install.path().to_path_buf();
+        let china = vec![directory.clone()];
+        let (_, credentials) = discover_client_in(&[directory.clone()], &china, |_| true).unwrap();
+        assert_eq!(credentials.port, 61888);
+        assert!(discover_client_in(&[directory.clone()], &china, |_| false).is_none());
+        // A Riot folder without a lockfile still has no running client.
+        assert!(discover_client_in(&[directory], &[], |_| true).is_none());
+    }
+
+    #[test]
+    fn numbered_wegame_installs_are_found_by_listing_only_league_folders() {
+        let parent = tempfile::tempdir().unwrap();
+        for name in ["英雄联盟(26)", "英雄联盟", "其他游戏"] {
+            std::fs::create_dir(parent.path().join(name)).unwrap();
+        }
+        std::fs::write(parent.path().join("英雄联盟.txt"), "").unwrap();
+        let found: Vec<String> = league_folders_in(parent.path())
+            .iter()
+            .map(|path| path.file_name().unwrap().to_string_lossy().into_owned())
+            .collect();
+        assert_eq!(found, vec!["英雄联盟", "英雄联盟(26)"]);
+        assert!(league_folders_in(&parent.path().join("missing")).is_empty());
+    }
+
+    #[test]
+    fn the_china_region_is_told_from_the_clients_region_locale() {
+        assert!(is_china_region(
+            &serde_json::json!({ "region": "TENCENT", "locale": "zh_CN" })
+        ));
+        assert!(is_china_region(&serde_json::json!({ "region": "cn" })));
+        assert!(!is_china_region(
+            &serde_json::json!({ "region": "TW", "locale": "zh_TW" })
+        ));
+        assert!(!is_china_region(&serde_json::json!({ "locale": "zh_CN" })));
+        assert!(!is_china_region(&serde_json::Value::Null));
+    }
+
+    #[test]
     fn the_found_folder_comes_back_with_the_credentials() {
         let install = tempfile::tempdir().unwrap();
         std::fs::write(
@@ -985,7 +1110,7 @@ mod tests {
         )
         .unwrap();
         let (directory, credentials) =
-            discover_client_in(&[install.path().to_path_buf()], |_| true).unwrap();
+            discover_client_in(&[install.path().to_path_buf()], &[], |_| true).unwrap();
         assert_eq!(directory, install.path());
         assert_eq!(credentials.port, 61888);
     }

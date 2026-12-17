@@ -105,12 +105,20 @@ pub async fn get_champ_select_view(
 /// The running client's credentials for the item-set write, or why there are
 /// none: no client, or the China client, where the overlay only reads (owner
 /// decision 2026-12-13, until it has been tried on a China account).
-fn writable_client_credentials() -> Result<LeagueClientCredentials, ImportOutcome> {
-    match lcu::discover_lcu_client() {
-        None => Err(ImportOutcome::ClientUnavailable),
-        Some(found) if found.china => Err(ImportOutcome::ChinaClient),
-        Some(found) => Ok(found.credentials),
+/// The China client is known by its folder or, failing that, by the region the
+/// client itself reports (`lcu::is_china_region`); an unanswered region read
+/// leaves the folder's answer.
+async fn writable_client_credentials() -> Result<LeagueClientCredentials, ImportOutcome> {
+    let found = lcu::discover_lcu_client().ok_or(ImportOutcome::ClientUnavailable)?;
+    if found.china {
+        return Err(ImportOutcome::ChinaClient);
     }
+    if let Ok(region_locale) = lcu::get_client_region(&found.credentials).await {
+        if lcu::is_china_region(&region_locale) {
+            return Err(ImportOutcome::ChinaClient);
+        }
+    }
+    Ok(found.credentials)
 }
 
 /// Adds `sets` (laid out by the overlay, titled `wasfun.lol: …`) to the local
@@ -135,7 +143,7 @@ pub async fn import_item_sets(
     if !latest.is_mayhem || !(in_game || latest.phase == lcu::NormalizedGameflowPhase::ChampSelect) {
         return Ok(ImportOutcome::NotInChampSelect);
     }
-    let credentials = match writable_client_credentials() {
+    let credentials = match writable_client_credentials().await {
         Ok(credentials) => credentials,
         Err(outcome) => return Ok(outcome),
     };
@@ -176,7 +184,7 @@ pub async fn switch_item_sets(
     let Some(placement) = PLACEMENT.lock().ok().and_then(|placed| *placed) else {
         return Ok(ImportOutcome::NotPlaced);
     };
-    let credentials = match writable_client_credentials() {
+    let credentials = match writable_client_credentials().await {
         Ok(credentials) => credentials,
         Err(outcome) => return Ok(outcome),
     };
