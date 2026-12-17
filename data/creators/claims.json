@@ -8792,5 +8792,343 @@
    }
   ],
   "measure": "實戰或回放觀測：V135：拿彈跳蜜蜂的玩家，任務進度剛跳階（10 / 30 次彈跳）的前後各讀一次屬性面板物攻，差值：30 = 每階 30、10 = 合計 30"
+ },
+ {
+  "id": "erdeng-6b223b5d-brass-blast-forged-by-the-master",
+  "creator": "erdeng-binggan",
+  "video_id": "6b223b5d000000001100ceb7",
+  "url": "https://www.xiaohongshu.com/explore/6b223b5d000000001100ceb7",
+  "t": "0:47",
+  "claim": "大師鑄就會讓銅管爆破的傷害 +45%，因為銅管爆破算增幅本身的傷害。",
+  "augment": "forged-by-the-master",
+  "kind": "interaction",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json forged-by-the-master wikiDescription (item effects and augments +45%); brass-blast wikiDescription; data/internal/cdragon-augment-latest.json BrassBlast formulas",
+    "note": "wiki 寫大師鑄就加的是「裝備效果和增幅」的傷害，銅管爆破是增幅給的技能，照字面會吃到；例：18 級、300 額外物攻、0 魔攻的滿蓄 = 700 + 1.25 × 300 = 1075，×1.45 = 1558.75（魔抗前，未驗證）。換掉召喚師技能的增幅算不算「增幅傷害」只有 wiki 字面，沒有實測"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-17"
+ },
+ {
+  "id": "erdeng-6b223b5d-brass-blast-jeweled-gauntlet",
+  "creator": "erdeng-binggan",
+  "video_id": "6b223b5d000000001100ceb7",
+  "url": "https://www.xiaohongshu.com/explore/6b223b5d000000001100ceb7",
+  "t": "0:44",
+  "claim": "珠光護手能讓銅管爆破暴擊（影片列為可聯動的增幅，留言也問到）。",
+  "augment": "jeweled-gauntlet",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json jeweled-gauntlet wikiDescription (your abilities can critically strike); brass-blast wikiDescription (replaces a summoner spell)",
+    "note": "珠光護手寫「技能」能暴擊，銅管爆破在召喚師技能欄，算不算技能沒寫（缺口）；和 V52（罪惡快感火箭）、V108（銅管爆破觸發小蜜蜂）同一條規則，V52 測出來的結果直接適用這裡，不另開待驗"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "算技能，能暴擊",
+    "formula": "暴擊樣式的銅管爆破跳字次數 ÷ 命中次數 ≈ 面板暴擊率（只有珠光護手時 25% + 每 100 魔攻 4.5%）",
+    "expected": 0.25
+   },
+   {
+    "hypothesis": "不算技能，不會暴擊",
+    "formula": "暴擊樣式次數 = 0",
+    "expected": 0
+   }
+  ],
+  "measure": "實戰或回放觀測：拿珠光護手 + 銅管爆破的玩家（魔攻約 0、面板暴擊率約 25%），數銅管爆破命中英雄的跳字裡暴擊樣式的次數 ÷ 命中次數：約 0.25 = 會暴擊、0 = 不會；結果併入 V52",
+  "patch": "26.24",
+  "checked_at": "2026-12-17"
+ },
+ {
+  "id": "fytzjy-Qv-xx7-VFvs-volibear-bees-ap-build",
+  "creator": "fytzjy",
+  "video_id": "Qv-xx7-VFvs",
+  "url": "https://www.youtube.com/watch?v=Qv-xx7-VFvs",
+  "t": "0:14",
+  "claim": "拿小蜜蜂的弗力貝爾走法師出裝：第一件斯塔緹克電刃，接影焰、虛空之杖、死亡之帽，不出黃昏與黎明。",
+  "champion": "volibear",
+  "augment": "bees",
+  "kind": "build",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "aramkit",
+    "ref": "data/internal/champion-build-feed.json champions.volibear.builds.augmentBuilds.BEES families ap (26.24)",
+    "note": "ARAMKit 小蜜蜂弗力貝爾的法師核心：電刃 + 黃昏與黎明 + 影焰 26,014 場（ap 族 67.06%）最多；影片那條電刃 + 影焰 + 死亡之帽 2,801 場（7.22%）。法師方向對得上，但多數人仍帶黃昏與黎明；出場數只說明有人這樣出，不代表比較好（未驗證）"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-17"
+ },
+ {
+  "id": "fytzjy-Qv-xx7-VFvs-volibear-bees-augments",
+  "creator": "fytzjy",
+  "video_id": "Qv-xx7-VFvs",
+  "url": "https://www.youtube.com/watch?v=Qv-xx7-VFvs",
+  "t": "0:21",
+  "claim": "小蜜蜂弗力貝爾搭配的增幅：基本功夫、低音轟鳴、秘術衝拳。",
+  "champion": "volibear",
+  "augment": "bees",
+  "kind": "build",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "aramkit",
+    "ref": "data/internal/champion-build-feed.json champions.volibear.augments (26.24, 175 rows)",
+    "note": "弗力貝爾的增幅出場排行：秘術衝拳第 1（出現率 9.35%）、基本功夫第 2（2.52%）、小蜜蜂第 3（8.3%）、低音轟鳴第 9（6.74%），四張都是他常拿的卡；出場數不代表搭配效果（未驗證）"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-17"
+ },
+ {
+  "id": "fytzjy-ZsmcGqIDJYk-veigar-ohw-pursuit-additive",
+  "creator": "fytzjy",
+  "video_id": "ZsmcGqIDJYk",
+  "url": "https://www.youtube.com/watch?v=ZsmcGqIDJYk",
+  "t": "1:30",
+  "claim": "維迦 Q 綁一片歌手、500 技能急速時多 375% 傷害，再加威能之追求的 30% 是直接相加，合計 +405%。",
+  "champion": "veigar",
+  "augment": "one-hit-wonder",
+  "kind": "number",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json one-hit-wonder wikiDescription (7.5% per 10 ability haste); pursuit-of-power wikiDescription (+30% damage on quest completion)",
+    "note": "一片歌手每 10 急速 +7.5%，500 急速 = +375% 對上 wiki；兩張增傷是相加（1 + 3.75 + 0.3 = 5.05 倍）還是相乘（4.75 × 1.3 = 6.175 倍）wiki 沒寫（缺口）。待驗 V136"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "相加（影片）",
+    "formula": "任務完成後 ÷ 完成前 = (1 + 0.0075h + 0.3) ÷ (1 + 0.0075h)，例 h = 200 → 2.8 ÷ 2.5",
+    "expected": 1.12
+   },
+   {
+    "hypothesis": "相乘",
+    "formula": "任務完成後 ÷ 完成前 = 1.3（與急速無關）",
+    "expected": 1.3
+   }
+  ],
+  "measure": "實戰或回放觀測：V136：拿一片歌手 + 威能之追求、綁同一招的玩家，面板急速 h 不變時，同一招打同一個目標在任務完成前後的跳字相除：h = 200 時約 1.12 = 相加、1.3 = 相乘",
+  "patch": "26.24",
+  "checked_at": "2026-12-17"
+ },
+ {
+  "id": "fytzjy-ZsmcGqIDJYk-veigar-q-1s-305-haste",
+  "creator": "fytzjy",
+  "video_id": "ZsmcGqIDJYk",
+  "url": "https://www.youtube.com/watch?v=ZsmcGqIDJYk",
+  "t": "0:52",
+  "claim": "維迦靠尤里卡堆到約 305 技能急速時，Q 冷卻只剩約 1 秒。",
+  "champion": "veigar",
+  "augment": "eureka",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/abilities.json veigar Q cooldown [6, 5.5, 5, 4.5, 4]",
+    "note": "滿級 Q 4 秒 × 100 ÷ (100 + 305) = 0.99 秒，對上。影片同一句說 W 也約 1 秒，照 cdragon W BaseCooldown 8 算是 1.98 秒；W 有沒有別的減冷卻（例如被動）我們的檔案沒寫（缺口），W 這半句不下結論"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-17"
+ },
+ {
+  "id": "xianyanbao-yIciEIoIjVQ-sylas-passive-130-ad",
+  "creator": "xianyanbao",
+  "video_id": "yIciEIoIjVQ",
+  "url": "https://www.youtube.com/watch?v=yIciEIoIjVQ",
+  "t": "0:12",
+  "claim": "塞拉斯被動的強化普攻額外打 130% 攻擊力的魔法傷害，所以可以走物理暴擊流。",
+  "champion": "sylas",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json sylas SylasPassive calculations.PassiveDamage (1.3 × stat 2 + 0.3 AP); public/data/abilities.json sylas passive (bonus magic damage)",
+    "note": "CommunityDragon 26.24：主目標 130% 攻擊力 + 30% 魔攻，周圍 40% 攻擊力 + 20% 魔攻，魔法傷害；數字對上（未驗證）"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-17"
+ },
+ {
+  "id": "xianyanbao-yIciEIoIjVQ-sylas-passive-crit",
+  "creator": "xianyanbao",
+  "video_id": "yIciEIoIjVQ",
+  "url": "https://www.youtube.com/watch?v=yIciEIoIjVQ",
+  "t": "0:17",
+  "claim": "塞拉斯被動強化普攻的那段魔法傷害也能暴擊。",
+  "champion": "sylas",
+  "kind": "mechanic",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-latest.json sylas SylasPassive; public/data/abilities.json sylas passive",
+    "note": "我們的檔案只寫額外魔法傷害，沒寫這段能不能暴擊（缺口）。待驗 V137"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "魔法那段也暴擊",
+    "formula": "暴擊那下的魔法跳字 ÷ 沒暴擊那下的魔法跳字 = 暴擊傷害 175%",
+    "expected": 1.75
+   },
+   {
+    "hypothesis": "只有普攻本體暴擊，魔法那段不變",
+    "formula": "兩下魔法跳字相同",
+    "expected": 1
+   }
+  ],
+  "measure": "召喚峽谷練習工具：V137：塞拉斯出一件有暴擊率的裝備、不出無盡，放技能後普攻同一個假人，比暴擊與沒暴擊兩下的魔法跳字：1.75 = 能暴擊、1 = 不能",
+  "patch": "26.24",
+  "checked_at": "2026-12-17"
+ },
+ {
+  "id": "xianyanbao-yIciEIoIjVQ-sylas-mayhem-5pct",
+  "creator": "xianyanbao",
+  "video_id": "yIciEIoIjVQ",
+  "url": "https://www.youtube.com/watch?v=yIciEIoIjVQ",
+  "t": "1:07",
+  "claim": "海克斯大亂鬥裡塞拉斯自帶 +5% 造成傷害的模式平衡。",
+  "champion": "sylas",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "data/internal/champion-mode-balance.json champions.sylas mayhem.dmg_dealt 1.05 (wiki ARAM: Mayhem rev 4101768)",
+    "note": "wiki 的大混戰模式覆寫表寫塞拉斯造成傷害 ×1.05，對上（未驗證）"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-17"
+ },
+ {
+  "id": "xianyanbao-yIciEIoIjVQ-sylas-winrates",
+  "creator": "xianyanbao",
+  "video_id": "yIciEIoIjVQ",
+  "url": "https://www.youtube.com/watch?v=yIciEIoIjVQ",
+  "t": "1:42",
+  "claim": "塞拉斯物理流勝率最高、法師流較低（影片給了百分比）。",
+  "champion": "sylas",
+  "kind": "winrate",
+  "status": "dropped",
+  "patch": "26.24",
+  "checked_at": "2026-12-17"
+ },
+ {
+  "id": "pobe-VMohsGusnAk-bees-juiced-onhit",
+  "creator": "pobe",
+  "video_id": "VMohsGusnAk",
+  "url": "https://www.youtube.com/watch?v=VMohsGusnAk",
+  "t": "0:03",
+  "claim": "伊澤瑞爾拿小蜜蜂＋強化攻擊時，蜂群 4 跳攻擊特效（各 40%）也會帶出強化攻擊的最大魔力魔法傷害。",
+  "champion": "ezreal",
+  "augment": "juiced",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json bees wikiDescription (on-hit effects at 40% every 0.5 s, 4 times); juiced wikiDescription (basic attacks deal 7% / 5.6% max mana magic on-hit)",
+    "note": "韓文由我們讀，無母語校對。影片字幕把小蜜蜂寫成「攻擊特效 4 次」，強化攻擊卡面在影片裡是 111（遠程 5.6% → 約 1982 最大魔力，讀自創作者影片，未驗證）。強化攻擊寫「普攻」的命中效果，蜂群套用攻擊特效時算不算沒寫（缺口）；置頂留言沒讀到。待驗 V138"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "算，蜂群每跳都帶",
+    "formula": "(蜂群一跳跳字 − 蜜蜂本身一跳) ÷ (0.4 × 0.056 × 最大魔力) ，例 1982 魔力 → 多 44.4",
+    "expected": 1
+   },
+   {
+    "hypothesis": "不算，只有普攻帶",
+    "formula": "蜂群一跳跳字 = 蜜蜂本身一跳",
+    "expected": 0
+   }
+  ],
+  "measure": "實戰或回放觀測：V138：拿小蜜蜂 + 強化攻擊的遠程玩家，先讀最大魔力 M，蜂群打到英雄時每跳的魔法跳字減掉蜜蜂本身那跳（18.75-35 + 37.5% 額外物攻 + 17.5% 魔攻，魔抗後），除以 0.4 × 0.056 × M（魔抗後）：約 1 = 算、0 = 不算",
+  "patch": "26.24",
+  "checked_at": "2026-12-17"
+ },
+ {
+  "id": "dahan-BV1bGmRzzEbo-surge-field-bugs-fixed",
+  "creator": "dahan",
+  "video_id": "BV1bGmRzzEbo",
+  "url": "https://www.bilibili.com/video/BV1bGmRzzEbo",
+  "t": "0:44",
+  "claim": "高能量場域回歸後的兩個 bug（飛彈實際打 4 倍、翱銳龍獸可以一直放）都已經修掉了。",
+  "augment": "surge-field",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json SurgeField formulas {2a606923} 0.3 (unchanged); data/internal/patch-metadata.json midPatchUpdates (no 26.24 entry)",
+    "note": "修沒修在我們的檔案看不出來：cdragon 數字沒變（bug 本來就不在數字），我們抓到的 Riot 中途更新沒有 26.24 這條（缺口）。測法同待驗 V117（飛彈）與 V119（翱銳龍獸），不另開"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "已修好（影片）",
+    "formula": "同一下觸發後飛彈跳字總和 ÷ 觸發那下跳字 = 卡面 30%",
+    "expected": 0.3
+   },
+   {
+    "hypothesis": "還沒修",
+    "formula": "4 顆各 30%",
+    "expected": 1.2
+   }
+  ],
+  "measure": "實戰或回放觀測：同 V117：拿高能量場域的玩家在區域內用一下魔法傷害打英雄，飛彈跳字總和 ÷ 那下跳字：0.3 = 已修、1.2 = 還在；翱銳龍獸的部分照 V119 看召喚師技能欄有沒有冷卻",
+  "patch": "26.24",
+  "checked_at": "2026-12-17"
+ },
+ {
+  "id": "dahan-BV1bGmRzzEbo-salvation-knockback-ults",
+  "creator": "dahan",
+  "video_id": "BV1bGmRzzEbo",
+  "url": "https://www.bilibili.com/video/BV1bGmRzzEbo",
+  "t": "0:59",
+  "claim": "拯救的震波擊退優先度很高，能把石頭人和腕豪放大絕途中推開。",
+  "augment": "salvation",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json salvation wikiDescription (knock back 450-100 units within the first 600 units); public/data/abilities.json malphite R Unstoppable Force, sett R The Show Stopper",
+    "note": "拯救寫 600 碼內的敵方英雄會被擊退，沒寫對大絕位移中的英雄有沒有效；我們的技能檔也沒寫石頭人 R、腕豪 R 途中能不能被擊退（缺口）。待驗 V139"
+   }
+  ],
+  "not_formula": "有或沒有：大絕途中被震波打到時有沒有被推開、大絕有沒有被打斷",
+  "measure": "實戰或回放觀測：V139：石頭人 R 衝刺或腕豪 R 抓人途中，碰到 600 碼內觸發的拯救震波時，看他有沒有被往後推、大絕有沒有中斷（有 = 能推、沒有 = 不能）",
+  "patch": "26.24",
+  "checked_at": "2026-12-17"
+ },
+ {
+  "id": "dahan-BV1bGmRzzEbo-surge-field-winrate",
+  "creator": "dahan",
+  "video_id": "BV1bGmRzzEbo",
+  "url": "https://www.bilibili.com/video/BV1bGmRzzEbo",
+  "t": "0:07",
+  "claim": "高能量場域回歸後勝率排在所有增幅的倒數幾名，最適合的英雄也都是負勝率。",
+  "augment": "surge-field",
+  "kind": "winrate",
+  "status": "dropped",
+  "patch": "26.24",
+  "checked_at": "2026-12-17"
  }
 ]
