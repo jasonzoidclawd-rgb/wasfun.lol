@@ -1710,12 +1710,12 @@
      "at": "0:38"
     },
     {
-     "kind": "riot_game_data",
+     "kind": "ours:riot_game_data",
      "ref": "data/internal/cdragon-augment-latest.json LichBrain Calc_AP (30 + 0.04 × stat 12, StatFormula 2)",
-     "note": "對過 Riot 遊戲資料：stat 12 = 生命、StatFormula 2 = 額外；wiki 寫法相同（30 + 4% bonus health）。影片只說「再拿巫妖大腦」，轉換比例是我們算的。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
+     "note": "對過 Riot 遊戲資料：stat 12 = 生命、StatFormula 2 = 額外；wiki 寫法相同（30 + 4% bonus health）。影片只說「再拿巫妖大腦」，轉換比例是我們算的。（2026-12-17：額外／總屬性是用我們的 stat 代碼對照表讀出來的，對照表不是 Riot 寫的，所以留未驗證）"
     }
    ],
-   "label": "official",
+   "label": "unverified",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -5042,7 +5042,7 @@
     {
      "kind": "riot_game_data",
      "ref": "public/data/abilities.json smolder W range 1500, cooldown 14/13/12/11/10; data/internal/cdragon-champion-latest.json SmolderW SlowAmount 0.35 SlowDuration 1.5",
-     "note": "我們的檔案一致：射程 1500，緩速 35% 持續 1.5 秒。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
+     "note": "我們的檔案一致：射程 1500，緩速 35% 持續 1.5 秒；大混戰取消一般 ARAM 的 −10 技能急速是 wiki 的模式修正表寫的（public/data/champion-mode-balance.json），不是 Riot 檔。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
    "label": "official",
@@ -7667,12 +7667,12 @@
      "at": "0:21"
     },
     {
-     "kind": "riot_game_data",
+     "kind": "ours:riot_game_data",
      "ref": "data/internal/champion-spell-numbers.json annie AnnieR calculations.TibbersTotalHP",
-     "note": "26.23 的公式：等級分段基礎值（1275 起）× TibbersModeSpecificHPMod 1.0 + 0.5 × 法強 + 1.5 × 額外生命（mStat 12、mStatFormula 2），和影片一致。影片說這是版本更新後新加的：我們的檔案只有 26.23 這一版，看不出是哪一版加的（缺口）。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
+     "note": "26.23 的公式：等級分段基礎值（1275 起）× TibbersModeSpecificHPMod 1.0 + 0.5 × 法強 + 1.5 × 額外生命（mStat 12、mStatFormula 2），和影片一致。影片說這是版本更新後新加的：我們的檔案只有 26.23 這一版，看不出是哪一版加的（缺口）。（2026-12-17：額外／總屬性是用我們的 stat 代碼對照表讀出來的，對照表不是 Riot 寫的，所以留未驗證）"
     }
    ],
-   "label": "official",
+   "label": "unverified",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -9253,12 +9253,12 @@
      "at": "0:48"
     },
     {
-     "kind": "riot_game_data",
+     "kind": "ours:riot_game_data",
      "ref": "data/internal/cdragon-augment-latest.json BEES Calc_Damage",
-     "note": "75-140（依等級）+ 1.5 × 額外攻擊力 + 0.7 × 法強，2 秒內打完的魔法傷害，和影片一致。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
+     "note": "75-140（依等級）+ 1.5 × 額外攻擊力 + 0.7 × 法強，2 秒內打完的魔法傷害，和影片一致。（2026-12-17：額外／總屬性是用我們的 stat 代碼對照表讀出來的，對照表不是 Riot 寫的，所以留未驗證）"
     }
    ],
-   "label": "official",
+   "label": "unverified",
    "verdict": "holds",
    "gap": null,
    "test": null,
@@ -11011,7 +11011,7 @@
     {
      "kind": "riot_game_data",
      "ref": "public/data/abilities.json smolder W cooldown [14,13,12,11,10], E [24,22,20,18,16], R [120,110,100]",
-     "note": "我們的檔案一致。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
+     "note": "我們的檔案一致；大混戰取消一般 ARAM 的 −10 技能急速是 wiki 的模式修正表寫的（public/data/champion-mode-balance.json），不是 Riot 檔。（2026-12-17 重分類：數值就是 Riot 正式服遊戲檔寫的，算對過官方來源；遊戲內沒量過）"
     }
    ],
    "label": "official",

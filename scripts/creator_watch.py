@@ -51,6 +51,8 @@ CLAIM_STATUS = {"verified", "official", "unverified", "partly", "wrong", "needs_
 # own inference on top of the files (how values stack, what triggers) is "unverified".
 MEASURED_EVIDENCE = {"custom_game", "owner_in_game"}
 OFFICIAL_EVIDENCE = {"riot_notes", "riot_game_data"}
+# riot_game_data refs that are not Riot's live files: PBE builds and our own match store
+NOT_LIVE_FILES = re.compile(r"pbe|own-champion-augments|own-stats", re.I)
 EVIDENCE_KINDS = {"riot_notes", "riot_game_data", "aramkit", "wiki", "owner_in_game", "custom_game"}
 # Owner correction 2026-12-07: live servers have no custom ARAM Mayhem lobby; Howling Abyss has no
 # practice tool, target dummies or bots; a real Mayhem game cannot force a champion or an augment. A test
@@ -280,7 +282,9 @@ def validate_claims(rows: object) -> list[str]:
         if status == "verified" and evidence and not kinds & MEASURED_EVIDENCE:
             errors.append(f"{where}: verified needs an in-game measurement ({sorted(MEASURED_EVIDENCE)}); "
                           "the wiki or our inference agreeing is unverified, Riot's notes or files is official")
-        if status == "official" and evidence and not kinds & OFFICIAL_EVIDENCE:
+        live = {e.get("source_kind") for e in evidence if isinstance(e, dict)
+                and not (e.get("source_kind") == "riot_game_data" and NOT_LIVE_FILES.search(str(e.get("ref", ""))))}
+        if status == "official" and evidence and not live & OFFICIAL_EVIDENCE:
             errors.append(f"{where}: official needs Riot's notes or game files ({sorted(OFFICIAL_EVIDENCE)})")
         for ev in evidence:
             if not isinstance(ev, dict) or ev.get("source_kind") not in EVIDENCE_KINDS or not ev.get("ref"):

@@ -98,7 +98,7 @@ missing lines and simplified Chinese game slang.
    - Status labels follow CLAUDE.md "Claims about correctness" (owner rule 2026-11-17):
      verified = measured in the game (custom_game / owner_in_game evidence only); official = Riot's
      notes or Riot's live game files state it (riot_notes, or riot_game_data that holds the value or
-     whole formula with nothing added by us); unverified = the wiki, third-party statistics
+     whole formula with nothing added by us; a ratio read through our stat-code table is added by us); unverified = the wiki, third-party statistics
      (aramkit play counts, also for pool claims), PBE files, or our own inference on top of the files
      (stacking, triggers, our arithmetic across sources) say the same; partly = right direction, wrong detail (say which);
      wrong = our evidence contradicts it. Our own computation agreeing is never "verified".

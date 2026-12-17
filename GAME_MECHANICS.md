@@ -8,8 +8,9 @@ for the implementation of the web pool.
 The original player corrections date to 2026-04-02. Older `[VERIFIED]`
 headings include player reports and source citations. Retain their dates and
 scope. For new game numbers follow the [evidence rules](AGENTS.md#claims-about-correctness-owner-rule-2026-11-17).
-Only in-game measurements qualify as verified; a value Riot's live game
-files state for the patch counts as matched an official source. Controlled Mayhem testing
+Only in-game measurements qualify as verified; a value or whole formula
+Riot's live game files state for the patch counts as matched an official
+source. Controlled Mayhem testing
 is unavailable (AGENTS.md rule 6): use real-game or replay evidence when it
 exists, and record unresolved questions as gaps without requiring a specific
 match. Code documents the model, and a historical observation alone cannot

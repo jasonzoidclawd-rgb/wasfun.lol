@@ -114,6 +114,10 @@ class LedgerTests(unittest.TestCase):
         measured = files + [{"source_kind": "custom_game", "ref": "V31"}]
         self.assertEqual(watch.validate_claims([{**base, "status": "verified", "evidence": measured}]), [])
         self.assertEqual(watch.validate_claims([{**base, "status": "official", "evidence": files}]), [])
+        pbe = [{"source_kind": "riot_game_data", "ref": "public/data/pbe-preview.json (pbe-cycle-16.24)"}]
+        self.assertTrue(watch.validate_claims([{**base, "status": "official", "evidence": pbe}]))
+        own = [{"source_kind": "riot_game_data", "ref": "data/internal/own-champion-augments.json zilean"}]
+        self.assertTrue(watch.validate_claims([{**base, "status": "official", "evidence": own}]))
         wiki_only = [{"source_kind": "wiki", "ref": "w"}, {"source_kind": "aramkit", "ref": "feed"}]
         self.assertTrue(watch.validate_claims([{**base, "status": "official", "evidence": wiki_only}]))
         notes = [{"source_kind": "riot_notes", "ref": "26.20 notes"}]
