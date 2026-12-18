@@ -74,41 +74,72 @@ pub(crate) fn parse_command_line_credentials(
 }
 
 pub(crate) fn parse_log_credentials(log_contents: &str) -> Option<LeagueClientCredentials> {
-    parse_command_line_credentials(log_contents).or_else(|| parse_local_auth_url(log_contents))
+    parse_all_log_credentials(log_contents).into_iter().next()
+}
+
+/// All valid `(port, auth_token)` pairs mentioned in a client log, ordered
+/// newest first so an appended log file never masks a running restart with a
+/// stale entry from earlier in the file.
+pub(crate) fn parse_all_log_credentials(log_contents: &str) -> Vec<LeagueClientCredentials> {
+    let mut found = Vec::new();
+    let push_unique = |out: &mut Vec<LeagueClientCredentials>, candidate: LeagueClientCredentials| {
+        if !out.contains(&candidate) {
+            out.push(candidate);
+        }
+    };
+
+    for line in log_contents.lines().rev() {
+        if let Some(credentials) = parse_command_line_credentials(line) {
+            push_unique(&mut found, credentials);
+        }
+    }
+    if let Some(credentials) = parse_command_line_credentials(log_contents) {
+        push_unique(&mut found, credentials);
+    }
+    for credentials in parse_all_local_auth_urls(log_contents).into_iter().rev() {
+        push_unique(&mut found, credentials);
+    }
+    found
 }
 
 /// The first folder whose credentials answer on their port. The client writes
-/// `lockfile` when it starts and deletes it on a clean exit, so a folder
-/// without one has no running client; when the lockfile is there but
+/// `lockfile` when it starts and deletes it on a clean exit, so a Riot folder
+/// without one normally has no running client; when the lockfile is there but
 /// unreadable, the client's logs carry the same port and token. A crash leaves
 /// a stale lockfile behind, and with no process check the port is the only
 /// sign that the client is still running. A lockfile whose port does not
 /// answer falls back to the same folder's logs: the China client (WeGame)
-/// can leave a lockfile from an earlier start while the running client's
-/// port and token are only in its log.
+/// can leave a lockfile from an earlier start (or none at all) while the
+/// running client's port and token are only in its log. Custom folders named
+/// in `settings.json` also allow log fallback while still requiring a live port.
 pub(crate) fn discover_credentials_in(
     directories: &[PathBuf],
     is_live: impl Fn(u16) -> bool,
 ) -> Option<LeagueClientCredentials> {
-    discover_client_in(directories, is_live).map(|(_, credentials)| credentials)
+    discover_client_in(directories, &[], &[], is_live).map(|(_, credentials)| credentials)
 }
 
 /// `discover_credentials_in`, with the folder the credentials came from.
 fn discover_client_in(
     directories: &[PathBuf],
+    china_directories: &[PathBuf],
+    custom_directories: &[PathBuf],
     is_live: impl Fn(u16) -> bool,
 ) -> Option<(PathBuf, LeagueClientCredentials)> {
     directories.iter().find_map(|directory| {
-        if !directory.join("lockfile").is_file() {
-            return None;
-        }
-        parse_lockfile(&directory.join("lockfile"))
-            .filter(|credentials| is_live(credentials.port))
-            .or_else(|| {
-                discover_credentials_from_logs(directory)
-                    .filter(|credentials| is_live(credentials.port))
-            })
-            .map(|credentials| (directory.clone(), credentials))
+        let from_logs = || discover_credentials_from_logs(directory, &is_live);
+        let credentials = if directory.join("lockfile").is_file() {
+            parse_lockfile(&directory.join("lockfile"))
+                .filter(|credentials| is_live(credentials.port))
+                .or_else(from_logs)
+        } else if is_china_client_directory(directory, china_directories)
+            || custom_directories.iter().any(|custom| custom == directory)
+        {
+            from_logs()
+        } else {
+            None
+        };
+        credentials.map(|credentials| (directory.clone(), credentials))
     })
 }
 
@@ -118,17 +149,42 @@ pub(crate) struct FoundClient {
     pub china: bool,
 }
 
+fn custom_install_directories() -> Vec<PathBuf> {
+    let Some(client_dir) = client_dir_override() else {
+        return Vec::new();
+    };
+    tencent_install_directories(&[client_dir])
+        .into_iter()
+        .flat_map(|directory| expand_install_directory(&directory))
+        .collect()
+}
+
+fn discover_lcu_client_with(
+    directories: &[PathBuf],
+    china_directories: &[PathBuf],
+    custom_directories: &[PathBuf],
+    is_live: impl Fn(u16) -> bool,
+) -> Option<FoundClient> {
+    discover_client_in(directories, china_directories, custom_directories, is_live).map(
+        |(directory, credentials)| FoundClient {
+            china: is_china_client_directory(&directory, china_directories),
+            credentials,
+        },
+    )
+}
+
 /// `discover_lcu_credentials`, telling the China client apart, for the one
 /// client write (the item-set list), which the overlay does not make there
 /// (owner decision 2026-12-13: China-server support reads only, until it has
 /// been tried on a China account).
 pub(crate) fn discover_lcu_client() -> Option<FoundClient> {
     let china_directories = tencent_install_directories(&tencent_install_roots());
-    discover_client_in(&league_install_directories(), local_port_is_open).map(
-        |(directory, credentials)| FoundClient {
-            china: is_china_client_directory(&directory, &china_directories),
-            credentials,
-        },
+    let custom_directories = custom_install_directories();
+    discover_lcu_client_with(
+        &league_install_directories(),
+        &china_directories,
+        &custom_directories,
+        local_port_is_open,
     )
 }
 
@@ -147,11 +203,12 @@ pub(crate) fn is_china_client_directory(directory: &Path, china_directories: &[P
 }
 
 /// The client is found through files only: the lockfile it writes in its
-/// install folder, located from Riot's install metadata (and, for the China
-/// client, Tencent's InstallPath registry value). Nothing here lists, opens
-/// or reads another process, so the game process is never touched.
+/// install folder (or its log on China / custom installs), located from Riot's
+/// install metadata and registry (and, for the China client, Tencent's
+/// InstallPath and WeGame registry values). Nothing here lists, opens or reads
+/// another process, so the game process is never touched.
 pub(crate) fn discover_lcu_credentials() -> Option<LeagueClientCredentials> {
-    discover_credentials_in(&league_install_directories(), local_port_is_open)
+    discover_lcu_client().map(|found| found.credentials)
 }
 
 fn local_port_is_open(port: u16) -> bool {
@@ -176,6 +233,7 @@ fn league_install_directories_with(client_dir: Option<PathBuf>) -> Vec<PathBuf> 
     for root in riot_metadata_roots() {
         directories.extend(install_directories_from_metadata(&root));
     }
+    directories.extend(riot_registry_install_paths());
     directories.extend(default_lcu_directories());
     directories.extend(tencent_install_directories(&tencent_install_roots()));
 
@@ -276,9 +334,10 @@ pub(crate) fn detect_client_locale() -> Option<String> {
 pub(crate) fn newest_client_locale(files: &[PathBuf]) -> Option<String> {
     let mut newest: Option<(Option<std::time::SystemTime>, String)> = None;
     for file in files {
-        let Some(locale) = std::fs::read_to_string(file)
+        // Lossy: China settings files can hold non-UTF-8 comments or paths.
+        let Some(locale) = std::fs::read(file)
             .ok()
-            .and_then(|content| parse_client_locale(&content))
+            .and_then(|bytes| parse_client_locale(&String::from_utf8_lossy(&bytes)))
         else {
             continue;
         };
@@ -368,6 +427,117 @@ pub(crate) fn is_allowed_gameflow_path(path: &str) -> bool {
     READONLY_GAMEFLOW_PATHS.contains(&path)
 }
 
+/// HTTP client for loopback endpoints (`127.0.0.1` LCU & Live Client Data).
+/// Bypasses system/environment proxies (Clash, v2rayN, accelerators, VPNs)
+/// that otherwise hijack loopback HTTPS traffic while keeping system proxies
+/// intact for outbound requests to `wasfun.lol`.
+pub(crate) fn local_http_client(
+    timeout: std::time::Duration,
+) -> Result<reqwest::Client, String> {
+    reqwest::Client::builder()
+        .no_proxy()
+        .danger_accept_invalid_certs(true)
+        .timeout(timeout)
+        .build()
+        .map_err(|error| error.to_string())
+}
+
+/// The League client's region and locale, from its own read-only
+/// `/riotclient/region-locale` (GET). The China client answers `TENCENT`
+/// (`CN` / `CHINA` in some builds) and `"locale": "zh_CN"`.
+pub(crate) const CLIENT_REGION_PATH: &str = "/riotclient/region-locale";
+
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub(crate) struct ClientRegionLocale {
+    pub region: Option<String>,
+    pub locale: Option<String>,
+}
+
+impl ClientRegionLocale {
+    pub(crate) fn is_china(&self) -> bool {
+        self.region
+            .as_deref()
+            .map(|region| region.trim().to_ascii_uppercase())
+            .is_some_and(|region| matches!(region.as_str(), "TENCENT" | "CN" | "CHINA"))
+    }
+}
+
+pub(crate) fn parse_client_region_locale(value: &serde_json::Value) -> ClientRegionLocale {
+    let field = |name: &str| {
+        value
+            .get(name)
+            .and_then(serde_json::Value::as_str)
+            .map(str::trim)
+            .filter(|text| !text.is_empty())
+            .map(str::to_string)
+    };
+    ClientRegionLocale {
+        region: field("region"),
+        locale: field("locale"),
+    }
+}
+
+#[cfg(test)]
+pub(crate) fn is_china_region(region_locale: &serde_json::Value) -> bool {
+    parse_client_region_locale(region_locale).is_china()
+}
+
+pub(crate) async fn get_client_region(
+    credentials: &LeagueClientCredentials,
+) -> Result<serde_json::Value, String> {
+    local_http_client(LOCAL_READ_TIMEOUT)?
+        .get(format!(
+            "https://127.0.0.1:{}{}",
+            credentials.port, CLIENT_REGION_PATH
+        ))
+        .basic_auth("riot", Some(&credentials.auth_token))
+        .send()
+        .await
+        .map_err(|error| error.to_string())?
+        .error_for_status()
+        .map_err(|error| error.to_string())?
+        .json()
+        .await
+        .map_err(|error| error.to_string())
+}
+
+static CLIENT_REGION_CACHE: std::sync::Mutex<Option<(LeagueClientCredentials, ClientRegionLocale)>> =
+    std::sync::Mutex::new(None);
+
+/// Reads `/riotclient/region-locale`, reusing the cached value for matching
+/// active credentials so polling never repeats the request.
+pub(crate) async fn read_client_region_locale(
+    credentials: &LeagueClientCredentials,
+) -> Option<ClientRegionLocale> {
+    if let Ok(guard) = CLIENT_REGION_CACHE.lock() {
+        if let Some((cached_creds, cached_info)) = guard.as_ref() {
+            if cached_creds == credentials {
+                return Some(cached_info.clone());
+            }
+        }
+    }
+    let raw = get_client_region(credentials).await.ok()?;
+    let info = parse_client_region_locale(&raw);
+    if let Ok(mut guard) = CLIENT_REGION_CACHE.lock() {
+        *guard = Some((credentials.clone(), info.clone()));
+    }
+    Some(info)
+}
+
+/// Non-blocking cache read of the running client's `locale` for OCR.
+pub(crate) fn cached_client_locale() -> Option<String> {
+    CLIENT_REGION_CACHE
+        .lock()
+        .ok()
+        .and_then(|guard| guard.as_ref().and_then(|(_, info)| info.locale.clone()))
+}
+
+pub(crate) fn clear_client_region_cache() {
+    if let Ok(mut guard) = CLIENT_REGION_CACHE.lock() {
+        *guard = None;
+    }
+}
+
 /// The local player's own account document, read (GET) once, only to take the
 /// summoner id the item-set list is filed under when the overlay starts after
 /// champion select (`item_sets.rs` `import_in_game_with`). The collector reads
@@ -378,11 +548,7 @@ pub(crate) const CURRENT_SUMMONER_PATH: &str = "/lol-summoner/v1/current-summone
 pub(crate) async fn get_current_summoner(
     credentials: &LeagueClientCredentials,
 ) -> Result<serde_json::Value, String> {
-    reqwest::Client::builder()
-        .danger_accept_invalid_certs(true)
-        .timeout(LOCAL_READ_TIMEOUT)
-        .build()
-        .map_err(|error| error.to_string())?
+    local_http_client(LOCAL_READ_TIMEOUT)?
         .get(format!(
             "https://127.0.0.1:{}{}",
             credentials.port, CURRENT_SUMMONER_PATH
@@ -420,11 +586,7 @@ pub(crate) async fn get_allowed_lcu_json(
         return Err("LCU path is not allowed for gameflow state".to_string());
     }
 
-    reqwest::Client::builder()
-        .danger_accept_invalid_certs(true)
-        .timeout(LOCAL_READ_TIMEOUT)
-        .build()
-        .map_err(|error| error.to_string())?
+    local_http_client(LOCAL_READ_TIMEOUT)?
         .get(format!("https://127.0.0.1:{}{}", credentials.port, path))
         .basic_auth("riot", Some(&credentials.auth_token))
         .send()
@@ -442,11 +604,7 @@ fn item_sets_request(
     method: reqwest::Method,
     summoner_id: u64,
 ) -> Result<reqwest::RequestBuilder, String> {
-    Ok(reqwest::Client::builder()
-        .danger_accept_invalid_certs(true)
-        .timeout(std::time::Duration::from_secs(5))
-        .build()
-        .map_err(|error| error.to_string())?
+    Ok(local_http_client(LOCAL_READ_TIMEOUT)?
         .request(
             method,
             format!(
@@ -495,11 +653,7 @@ async fn get_history_json(
     path: &str,
     timeout: std::time::Duration,
 ) -> Result<serde_json::Value, String> {
-    reqwest::Client::builder()
-        .danger_accept_invalid_certs(true)
-        .timeout(timeout)
-        .build()
-        .map_err(|error| error.to_string())?
+    local_http_client(timeout)?
         .get(format!("https://127.0.0.1:{}{}", credentials.port, path))
         .basic_auth("riot", Some(&credentials.auth_token))
         .send()
@@ -564,33 +718,142 @@ pub(crate) async fn put_item_sets(
 }
 
 /// Where the China client (Tencent, launched from WeGame) keeps its lockfile and
-/// logs: `<install>\LeagueClient`, then the install folder itself (one
-/// open-source China-server tool reads the first, another both); not yet
-/// checked against a running China client by us.
+/// logs: `<install>\LeagueClient`, then the install folder itself. When a player
+/// points `league_client_dir` directly at `<install>\LeagueClient`, keep that
+/// folder first and add its parent (so `<parent>\Game\Config` is also found).
 pub(crate) fn tencent_install_directories(roots: &[PathBuf]) -> Vec<PathBuf> {
-    roots
-        .iter()
-        .flat_map(|root| [root.join("LeagueClient"), root.clone()])
-        .collect()
+    let mut directories = Vec::new();
+    for root in roots {
+        let is_league_client = root
+            .file_name()
+            .and_then(|name| name.to_str())
+            .is_some_and(|name| name.eq_ignore_ascii_case("LeagueClient"));
+        if is_league_client {
+            directories.push(root.clone());
+            if let Some(parent) = root.parent().filter(|parent| !parent.as_os_str().is_empty()) {
+                directories.push(parent.to_path_buf());
+            }
+        } else {
+            directories.push(root.join("LeagueClient"));
+            directories.push(root.clone());
+        }
+    }
+    directories
 }
 
-/// China client install folders: Tencent's InstallPath registry values, then
-/// the usual WeGame folders. Windows only; there is no China client for macOS.
+/// Subfolders of `parent` whose name starts with `英雄联盟` (including
+/// numbered WeGame installs such as `英雄联盟(26)`). Plain directory listing
+/// only; nothing inside them is opened.
+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
+fn league_folders_in(parent: &Path) -> Vec<PathBuf> {
+    let Ok(entries) = std::fs::read_dir(parent) else {
+        return Vec::new();
+    };
+    let mut folders: Vec<PathBuf> = entries
+        .flatten()
+        .map(|entry| entry.path())
+        .filter(|path| {
+            path.is_dir()
+                && path
+                    .file_name()
+                    .and_then(|name| name.to_str())
+                    .is_some_and(|name| name.starts_with("英雄联盟"))
+        })
+        .collect();
+    folders.sort();
+    folders
+}
+
+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
+fn strip_last_component(path: &str) -> Option<String> {
+    let trimmed = path.trim_end_matches(['\\', '/']);
+    let sep = trimmed.rfind(['\\', '/'])?;
+    let parent = &trimmed[..sep];
+    if parent.is_empty() {
+        return None;
+    }
+    if parent.len() == 2 && parent.as_bytes()[1] == b':' {
+        Some(format!("{parent}\\"))
+    } else {
+        Some(parent.to_string())
+    }
+}
+
+/// Extracts `<wegame_dir>` and its parent directory from `HKCU\wegame\DefaultIcon`
+/// (for example `"D:\WeGame\wegame.exe",0` -> `[D:\WeGame, D:\]`).
+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
+pub(crate) fn wegame_parent_dirs_from_default_icon(raw: &str) -> Vec<PathBuf> {
+    let trimmed = raw.trim();
+    if trimmed.is_empty() {
+        return Vec::new();
+    }
+    let exe = if let Some(rest) = trimmed.strip_prefix('"') {
+        rest.split('"').next().unwrap_or("")
+    } else {
+        trimmed.split(',').next().unwrap_or("")
+    }
+    .trim()
+    .trim_matches('"');
+    let Some(wegame_dir) = strip_last_component(exe) else {
+        return Vec::new();
+    };
+    let mut dirs = vec![PathBuf::from(&wegame_dir)];
+    if let Some(parent_dir) = strip_last_component(&wegame_dir) {
+        let parent_path = PathBuf::from(parent_dir);
+        if !dirs.contains(&parent_path) {
+            dirs.push(parent_path);
+        }
+    }
+    dirs
+}
+
+/// China client install folders: Tencent's registry values, WeGame's own
+/// install folder siblings, and the usual WeGame/Tencent folders across drives
+/// `C..=H`. Windows only; there is no China client for macOS.
 fn tencent_install_roots() -> Vec<PathBuf> {
     #[cfg(target_os = "windows")]
     {
         let mut roots = tencent_registry_install_paths();
-        for drive in ["C", "D", "E", "F"] {
+        for base in wegame_registry_parent_dirs() {
+            for candidate in [base.clone(), base.join("WeGameApps"), base.join("WeGame")] {
+                roots.extend(league_folders_in(&candidate));
+                roots.push(candidate.join("英雄联盟"));
+            }
+        }
+        for drive in 'C'..='H' {
             for folder in ["英雄联盟", "英雄联盟（含经典模式）"] {
                 roots.push(PathBuf::from(format!(r"{drive}:\WeGameApps\{folder}")));
             }
+            roots.extend(league_folders_in(&PathBuf::from(format!(
+                r"{drive}:\WeGameApps"
+            ))));
+            roots.extend(league_folders_in(&PathBuf::from(format!(
+                r"{drive}:\WeGame"
+            ))));
+            roots.push(PathBuf::from(format!(r"{drive}:\Tencent\英雄联盟")));
             roots.push(PathBuf::from(format!(
                 r"{drive}:\League of Legends\英雄联盟"
             )));
+            roots.extend(league_folders_in(&PathBuf::from(format!(
+                r"{drive}:\Program Files\WeGameApps"
+            ))));
+            roots.extend(league_folders_in(&PathBuf::from(format!(
+                r"{drive}:\Program Files (x86)\WeGameApps"
+            ))));
+            roots.push(PathBuf::from(format!(
+                r"{drive}:\Program Files\Tencent\英雄联盟"
+            )));
+            roots.push(PathBuf::from(format!(
+                r"{drive}:\Program Files (x86)\Tencent\英雄联盟"
+            )));
         }
-        roots.push(PathBuf::from(r"C:\Program Files\WeGameApps\英雄联盟"));
-        roots.push(PathBuf::from(r"C:\Program Files (x86)\WeGameApps\英雄联盟"));
-        roots
+        let mut unique = Vec::new();
+        for root in roots {
+            if !unique.contains(&root) {
+                unique.push(root);
+            }
+        }
+        unique
     }
 
     #[cfg(not(target_os = "windows"))]
@@ -599,43 +862,92 @@ fn tencent_install_roots() -> Vec<PathBuf> {
     }
 }
 
-/// `InstallPath` under `HKCU\SOFTWARE\Tencent\LOL` and
-/// `HKLM\SOFTWARE\WOW6432Node\Tencent\LOL`: read-only registry values.
+#[cfg(target_os = "windows")]
+fn read_registry_sz(
+    hive: windows::Win32::System::Registry::HKEY,
+    subkey: windows::core::PCWSTR,
+    value_name: windows::core::PCWSTR,
+) -> Option<String> {
+    use windows::Win32::System::Registry::{RegGetValueW, RRF_RT_REG_SZ};
+
+    let mut buffer = [0u16; 1024];
+    let mut size = (buffer.len() * 2) as u32;
+    let status = unsafe {
+        RegGetValueW(
+            hive,
+            subkey,
+            value_name,
+            RRF_RT_REG_SZ,
+            None,
+            Some(buffer.as_mut_ptr().cast()),
+            Some(&mut size),
+        )
+    };
+    if status.is_err() {
+        return None;
+    }
+    let length = (size as usize / 2).min(buffer.len());
+    let value = String::from_utf16_lossy(&buffer[..length]);
+    let value = value.trim_end_matches('\0').trim();
+    (!value.is_empty()).then(|| value.to_string())
+}
+
+fn riot_registry_install_paths() -> Vec<PathBuf> {
+    #[cfg(target_os = "windows")]
+    {
+        use windows::core::{w, PCWSTR};
+        use windows::Win32::System::Registry::{HKEY, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE};
+
+        let keys: [(HKEY, PCWSTR); 3] = [
+            (
+                HKEY_CURRENT_USER,
+                w!(r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Riot Game league_of_legends.live"),
+            ),
+            (
+                HKEY_LOCAL_MACHINE,
+                w!(r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Riot Game league_of_legends.live"),
+            ),
+            (
+                HKEY_LOCAL_MACHINE,
+                w!(r"Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Riot Game league_of_legends.live"),
+            ),
+        ];
+        keys.iter()
+            .filter_map(|(hive, key)| read_registry_sz(*hive, *key, w!("InstallLocation")).map(PathBuf::from))
+            .collect()
+    }
+
+    #[cfg(not(target_os = "windows"))]
+    {
+        Vec::new()
+    }
+}
+
+/// `InstallPath` under `Tencent\LOL` registry hives: read-only registry values.
 #[cfg(target_os = "windows")]
 fn tencent_registry_install_paths() -> Vec<PathBuf> {
     use windows::core::{w, PCWSTR};
-    use windows::Win32::System::Registry::{
-        RegGetValueW, HKEY, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, RRF_RT_REG_SZ,
-    };
+    use windows::Win32::System::Registry::{HKEY, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE};
 
-    let keys: [(HKEY, PCWSTR); 2] = [
+    let keys: [(HKEY, PCWSTR); 4] = [
         (HKEY_CURRENT_USER, w!(r"SOFTWARE\Tencent\LOL")),
+        (HKEY_CURRENT_USER, w!(r"SOFTWARE\WOW6432Node\Tencent\LOL")),
+        (HKEY_LOCAL_MACHINE, w!(r"SOFTWARE\Tencent\LOL")),
         (HKEY_LOCAL_MACHINE, w!(r"SOFTWARE\WOW6432Node\Tencent\LOL")),
     ];
     keys.iter()
-        .filter_map(|(hive, key)| {
-            let mut buffer = [0u16; 1024];
-            let mut size = (buffer.len() * 2) as u32;
-            let status = unsafe {
-                RegGetValueW(
-                    *hive,
-                    *key,
-                    w!("InstallPath"),
-                    RRF_RT_REG_SZ,
-                    None,
-                    Some(buffer.as_mut_ptr().cast()),
-                    Some(&mut size),
-                )
-            };
-            if status.is_err() {
-                return None;
-            }
-            let length = (size as usize / 2).min(buffer.len());
-            let value = String::from_utf16_lossy(&buffer[..length]);
-            let value = value.trim_end_matches('\0').trim();
-            (!value.is_empty()).then(|| PathBuf::from(value))
-        })
+        .filter_map(|(hive, key)| read_registry_sz(*hive, *key, w!("InstallPath")).map(PathBuf::from))
         .collect()
+}
+
+#[cfg(target_os = "windows")]
+fn wegame_registry_parent_dirs() -> Vec<PathBuf> {
+    use windows::core::{w, PCWSTR};
+    use windows::Win32::System::Registry::HKEY_CURRENT_USER;
+
+    read_registry_sz(HKEY_CURRENT_USER, w!(r"wegame\DefaultIcon"), PCWSTR::null())
+        .map(|raw| wegame_parent_dirs_from_default_icon(&raw))
+        .unwrap_or_default()
 }
 
 static CLIENT_DIR_OVERRIDE: std::sync::Mutex<Option<PathBuf>> = std::sync::Mutex::new(None);
@@ -661,17 +973,27 @@ fn client_dir_override() -> Option<PathBuf> {
 fn default_lcu_directories() -> Vec<PathBuf> {
     #[cfg(target_os = "macos")]
     {
-        vec![PathBuf::from(
+        let mut dirs = vec![PathBuf::from(
             "/Applications/League of Legends.app/Contents/LoL",
-        )]
+        )];
+        if let Some(home) = std::env::var_os("HOME") {
+            if !home.is_empty() {
+                dirs.push(
+                    PathBuf::from(home).join("Applications/League of Legends.app/Contents/LoL"),
+                );
+            }
+        }
+        dirs
     }
 
     #[cfg(target_os = "windows")]
     {
-        vec![
-            PathBuf::from(r"C:\Riot Games\League of Legends"),
-            PathBuf::from(r"D:\Riot Games\League of Legends"),
-        ]
+        let mut dirs: Vec<PathBuf> = ('C'..='H')
+            .map(|drive| PathBuf::from(format!(r"{drive}:\Riot Games\League of Legends")))
+            .collect();
+        dirs.push(PathBuf::from(r"C:\Program Files\Riot Games\League of Legends"));
+        dirs.push(PathBuf::from(r"D:\Program Files\Riot Games\League of Legends"));
+        dirs
     }
 
     #[cfg(not(any(target_os = "macos", target_os = "windows")))]
@@ -680,7 +1002,10 @@ fn default_lcu_directories() -> Vec<PathBuf> {
     }
 }
 
-fn discover_credentials_from_logs(path: &Path) -> Option<LeagueClientCredentials> {
+fn discover_credentials_from_logs(
+    path: &Path,
+    is_live: &impl Fn(u16) -> bool,
+) -> Option<LeagueClientCredentials> {
     let mut candidates = Vec::new();
     for directory in [
         path.join("Logs").join("LeagueClient Logs"),
@@ -704,20 +1029,23 @@ fn discover_credentials_from_logs(path: &Path) -> Option<LeagueClientCredentials
             if !file_name.ends_with(".log") {
                 continue;
             }
+            let is_ux_log = file_name.contains("leagueclientux");
             let modified = entry
                 .metadata()
                 .and_then(|metadata| metadata.modified())
                 .ok();
-            candidates.push((modified, entry_path));
+            candidates.push((is_ux_log, modified, entry_path));
         }
     }
 
-    candidates.sort_by(|left, right| right.0.cmp(&left.0));
+    candidates.sort_by(|left, right| right.0.cmp(&left.0).then_with(|| right.1.cmp(&left.1)));
     // Lossy: the China client's logs can hold GBK-encoded install paths.
-    candidates.into_iter().take(8).find_map(|(_, path)| {
-        std::fs::read(path)
-            .ok()
-            .and_then(|bytes| parse_log_credentials(&String::from_utf8_lossy(&bytes)))
+    candidates.into_iter().take(12).find_map(|(_, _, path)| {
+        let bytes = std::fs::read(path).ok()?;
+        let text = String::from_utf8_lossy(&bytes);
+        parse_all_log_credentials(&text)
+            .into_iter()
+            .find(|credentials| is_live(credentials.port))
     })
 }
 
@@ -759,7 +1087,8 @@ fn trim_quotes(value: &str) -> String {
     value.trim_matches('"').to_string()
 }
 
-fn parse_local_auth_url(contents: &str) -> Option<LeagueClientCredentials> {
+fn parse_all_local_auth_urls(contents: &str) -> Vec<LeagueClientCredentials> {
+    let mut found = Vec::new();
     for candidate in contents.split("https://riot:").skip(1) {
         let Some((auth_token, rest)) = candidate.split_once("@127.0.0.1:") else {
             continue;
@@ -775,12 +1104,12 @@ fn parse_local_auth_url(contents: &str) -> Option<LeagueClientCredentials> {
         if auth_token.is_empty() {
             continue;
         }
-        return Some(LeagueClientCredentials {
+        found.push(LeagueClientCredentials {
             port,
             auth_token: auth_token.to_string(),
         });
     }
-    None
+    found
 }
 
 #[cfg(test)]
@@ -985,7 +1314,7 @@ mod tests {
         )
         .unwrap();
         let (directory, credentials) =
-            discover_client_in(&[install.path().to_path_buf()], |_| true).unwrap();
+            discover_client_in(&[install.path().to_path_buf()], &[], &[], |_| true).unwrap();
         assert_eq!(directory, install.path());
         assert_eq!(credentials.port, 61888);
     }
@@ -1354,5 +1683,193 @@ mod tests {
         assert!(is_allowed_gameflow_path("/lol-gameflow/v1/session"));
         assert!(is_allowed_gameflow_path("/lol-champ-select/v1/session"));
         assert!(!is_allowed_gameflow_path("/lol-champ-select/v1/session/choice/1"));
+    }
+
+    /// Compliance pin: the client's region and locale are read from one GET
+    /// path outside the gameflow gate.
+    #[test]
+    fn the_client_region_is_one_get_path_outside_the_gate() {
+        assert_eq!(CLIENT_REGION_PATH, "/riotclient/region-locale");
+        assert!(!is_allowed_gameflow_path(CLIENT_REGION_PATH));
+    }
+
+    #[test]
+    fn the_china_region_is_told_from_the_clients_region_locale() {
+        assert!(is_china_region(&serde_json::json!({
+            "region": "TENCENT",
+            "locale": "zh_CN"
+        })));
+        assert!(is_china_region(&serde_json::json!({ "region": "cn" })));
+        assert!(is_china_region(&serde_json::json!({ "region": " CHINA " })));
+        assert!(!is_china_region(&serde_json::json!({
+            "region": "TW",
+            "locale": "zh_TW"
+        })));
+        assert!(!is_china_region(&serde_json::json!({ "locale": "zh_CN" })));
+        assert!(!is_china_region(&serde_json::Value::Null));
+
+        let parsed = parse_client_region_locale(&serde_json::json!({
+            "region": " TENCENT ",
+            "locale": " zh_CN "
+        }));
+        assert!(parsed.is_china());
+        assert_eq!(parsed.region.as_deref(), Some("TENCENT"));
+        assert_eq!(parsed.locale.as_deref(), Some("zh_CN"));
+    }
+
+    #[test]
+    fn china_and_custom_folders_without_lockfile_read_from_logs_while_riot_requires_lockfile() {
+        let dir = tempfile::tempdir().unwrap();
+        std::fs::write(
+            dir.path().join("LeagueClientUx.log"),
+            "--app-port=61888 --remoting-auth-token=abc",
+        )
+        .unwrap();
+        let path = dir.path().to_path_buf();
+        let china = vec![path.clone()];
+
+        let found_china =
+            discover_lcu_client_with(&[path.clone()], &china, &[], |_| true).unwrap();
+        assert!(found_china.china);
+        assert_eq!(found_china.credentials.port, 61888);
+
+        assert!(discover_lcu_client_with(&[path.clone()], &china, &[], |_| false).is_none());
+
+        let custom = vec![path.clone()];
+        let found_custom = discover_lcu_client_with(&[path.clone()], &[], &custom, |_| true).unwrap();
+        assert!(!found_custom.china);
+        assert_eq!(found_custom.credentials.port, 61888);
+
+        // Plain Riot install without lockfile has no running client.
+        assert!(discover_lcu_client_with(&[path], &[], &[], |_| true).is_none());
+    }
+
+    #[test]
+    fn newer_dead_log_does_not_mask_older_live_log_and_newest_entry_in_log_wins() {
+        let install = tempfile::tempdir().unwrap();
+        let logs = install.path().join("Logs").join("LeagueClient Logs");
+        std::fs::create_dir_all(&logs).unwrap();
+        let older = logs.join("2026-12-16T10-00-00_1_LeagueClientUx.log");
+        let newer = logs.join("2026-12-17T10-00-00_2_LeagueClientUx.log");
+        std::fs::write(&older, "--app-port=61002 --remoting-auth-token=live-token\n").unwrap();
+        std::fs::write(&newer, "--app-port=61001 --remoting-auth-token=dead-token\n").unwrap();
+
+        let set_modified = |path: &Path, seconds: u64| {
+            std::fs::File::options()
+                .write(true)
+                .open(path)
+                .unwrap()
+                .set_modified(std::time::UNIX_EPOCH + std::time::Duration::from_secs(seconds))
+                .unwrap();
+        };
+        set_modified(&older, 2_000_000_000);
+        set_modified(&newer, 2_000_000_100);
+
+        // Even though the newer file holds dead port 61001, the live port in the older file is found.
+        let found = discover_credentials_from_logs(install.path(), &|port| port == 61002).unwrap();
+        assert_eq!(found.port, 61002);
+        assert_eq!(found.auth_token, "live-token");
+
+        // Within a single appended log file, newer entries come first.
+        let appended = concat!(
+            "2026-12-17T09:00 https://riot:old@127.0.0.1:61001/ --app-port=61001 --remoting-auth-token=old\n",
+            "2026-12-17T10:00 https://riot:new@127.0.0.1:61003/ --app-port=61003 --remoting-auth-token=new\n",
+        );
+        let newest = parse_log_credentials(appended).unwrap();
+        assert_eq!(newest.port, 61003);
+        assert_eq!(newest.auth_token, "new");
+        let all = parse_all_log_credentials(appended);
+        assert!(all.iter().any(|c| c.port == 61001));
+    }
+
+    #[test]
+    fn numbered_wegame_installs_are_found_by_listing_only_league_folders() {
+        let parent = tempfile::tempdir().unwrap();
+        for name in ["英雄联盟(26)", "英雄联盟", "其他游戏"] {
+            std::fs::create_dir(parent.path().join(name)).unwrap();
+        }
+        std::fs::write(parent.path().join("英雄联盟.txt"), "").unwrap();
+        let found: Vec<String> = league_folders_in(parent.path())
+            .iter()
+            .map(|path| path.file_name().unwrap().to_string_lossy().into_owned())
+            .collect();
+        assert_eq!(found, vec!["英雄联盟", "英雄联盟(26)"]);
+        assert!(league_folders_in(&parent.path().join("missing")).is_empty());
+    }
+
+    #[test]
+    fn extracts_wegame_parent_dirs_from_default_icon() {
+        assert_eq!(
+            wegame_parent_dirs_from_default_icon(r#""D:\WeGame\wegame.exe",0"#),
+            vec![PathBuf::from(r"D:\WeGame"), PathBuf::from(r"D:\")]
+        );
+        assert_eq!(
+            wegame_parent_dirs_from_default_icon(r"E:\Apps\WeGame\wegame.exe,1"),
+            vec![PathBuf::from(r"E:\Apps\WeGame"), PathBuf::from(r"E:\Apps")]
+        );
+        assert!(wegame_parent_dirs_from_default_icon("").is_empty());
+    }
+
+    #[test]
+    fn tencent_install_directories_handles_direct_league_client_override() {
+        let root = PathBuf::from("WeGameApps").join("英雄联盟");
+        let direct_client = root.join("LeagueClient");
+        assert_eq!(
+            tencent_install_directories(&[direct_client.clone()]),
+            vec![direct_client, root]
+        );
+    }
+
+    #[test]
+    fn every_local_http_request_bypasses_system_proxy() {
+        fn read_sources(dir: &std::path::Path, out: &mut Vec<(String, String)>) {
+            for entry in std::fs::read_dir(dir).unwrap() {
+                let path = entry.unwrap().path();
+                if path.is_dir() {
+                    read_sources(&path, out);
+                } else if path.extension().is_some_and(|ext| ext == "rs") {
+                    let name = path.file_name().unwrap().to_string_lossy().into_owned();
+                    out.push((name, std::fs::read_to_string(&path).unwrap()));
+                }
+            }
+        }
+        let mut sources = Vec::new();
+        read_sources(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src"), &mut sources);
+        let lcu_source = sources
+            .iter()
+            .find(|(name, _)| name == "lcu.rs")
+            .map(|(_, s)| s.as_str())
+            .expect("lcu.rs present");
+        let lcu_code = lcu_source.split("#[cfg(test)]\nmod tests").next().unwrap_or(lcu_source);
+        let fn_start = lcu_code
+            .find("pub(crate) fn local_http_client(")
+            .expect("local_http_client must exist");
+        let fn_end = fn_start
+            + lcu_code[fn_start..]
+                .find("\n}\n")
+                .expect("local_http_client closing brace");
+        assert!(
+            lcu_code[fn_start..fn_end].contains(".no_proxy()"),
+            "local_http_client must set .no_proxy()"
+        );
+
+        for (name, source) in &sources {
+            let code = source.split("#[cfg(test)]\nmod tests").next().unwrap_or(source);
+            let slices: Vec<&str> = if name == "lcu.rs" {
+                vec![&code[..fn_start], &code[fn_end..]]
+            } else {
+                vec![code]
+            };
+            for region in slices {
+                for (at, _) in region.match_indices("reqwest::Client::builder()") {
+                    let tail = &region[at..];
+                    let stmt = &tail[..tail.find(';').unwrap_or(tail.len())];
+                    assert!(
+                        !stmt.contains("danger_accept_invalid_certs") && !stmt.contains("127.0.0.1"),
+                        "{name} must use lcu::local_http_client for local HTTP calls: {stmt}"
+                    );
+                }
+            }
+        }
     }
 }

@@ -15,35 +15,51 @@ use windows::Win32::UI::WindowsAndMessaging::{
     WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW,
 };
 
-/// The in-game window: class `RiotWindowClass`, title `League of Legends (TM) Client`.
-/// The lobby client uses another class, so it is never matched.
+/// The in-game window: class `RiotWindowClass`, usually titled
+/// `League of Legends (TM) Client`, falling back to class alone for localized
+/// builds. The lobby client uses another class, so it is never matched.
 pub fn find_game_window() -> Option<GameWindow> {
     // SAFETY: plain window queries on a handle returned by the system.
     unsafe {
-        let hwnd = FindWindowW(
-            w!("RiotWindowClass"),
-            w!("League of Legends (TM) Client"),
-        )
-        .ok()?;
-        client_area(hwnd)
+        for (class_name, window_name) in [
+            (w!("RiotWindowClass"), w!("League of Legends (TM) Client")),
+            (w!("RiotWindowClass"), PCWSTR::null()),
+        ] {
+            if let Ok(hwnd) = FindWindowW(class_name, window_name) {
+                if IsWindowVisible(hwnd).as_bool() {
+                    if let Some(area) = client_area(hwnd) {
+                        return Some(area);
+                    }
+                }
+            }
+        }
+        None
     }
 }
 
 /// The League client window, where champion select is drawn: class `RCLIENT`,
-/// title `League of Legends`. A match on the title alone is the fallback for a
-/// client whose class differs; the in-game window's title is longer, and the
-/// Riot Client's is another, so neither is matched. A client hidden to the
-/// tray or minimised is not found.
+/// matching English (`League of Legends`), Simplified Chinese (`英雄联盟`),
+/// class alone for any other localization, or exact title fallbacks when class
+/// differs. A client hidden to the tray or minimised is not found.
 pub fn find_client_window() -> Option<GameWindow> {
     // SAFETY: plain window queries on a handle returned by the system.
     unsafe {
-        let hwnd = FindWindowW(w!("RCLIENT"), w!("League of Legends"))
-            .or_else(|_| FindWindowW(PCWSTR::null(), w!("League of Legends")))
-            .ok()?;
-        if !IsWindowVisible(hwnd).as_bool() {
-            return None;
+        for (class_name, window_name) in [
+            (w!("RCLIENT"), w!("League of Legends")),
+            (w!("RCLIENT"), w!("英雄联盟")),
+            (w!("RCLIENT"), PCWSTR::null()),
+            (PCWSTR::null(), w!("League of Legends")),
+            (PCWSTR::null(), w!("英雄联盟")),
+        ] {
+            if let Ok(hwnd) = FindWindowW(class_name, window_name) {
+                if IsWindowVisible(hwnd).as_bool() {
+                    if let Some(area) = client_area(hwnd) {
+                        return Some(area);
+                    }
+                }
+            }
         }
-        client_area(hwnd)
+        None
     }
 }
 

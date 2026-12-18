@@ -231,6 +231,7 @@ fn shown_grades(
 
 #[derive(Default)]
 struct CollectorRuntime {
+    credentials: Option<LeagueClientCredentials>,
     puuid: Option<String>,
     picks: Vec<RecordedPick>,
     /// Games from the history still to read, newest first.
@@ -238,6 +239,19 @@ struct CollectorRuntime {
     wide: WideRuntime,
     /// Replays the server asked for again later, with when they were last sent.
     replay_waiting: HashMap<String, std::time::Instant>,
+}
+
+impl CollectorRuntime {
+    /// Clears session-scoped PUUID, pending games and wide frontier when the
+    /// client restarts or the player switches accounts or regions.
+    fn sync_credentials(&mut self, next: &LeagueClientCredentials) {
+        if self.credentials.as_ref() != Some(next) {
+            self.credentials = Some(next.clone());
+            self.puuid = None;
+            self.pending.clear();
+            self.wide = WideRuntime::default();
+        }
+    }
 }
 
 /// The wide lane's state, in memory only: it starts empty with each launch.
@@ -559,11 +573,7 @@ impl LcuClient {
     fn new(credentials: LeagueClientCredentials) -> Result<Self, String> {
         Ok(Self {
             credentials,
-            client: reqwest::Client::builder()
-                .danger_accept_invalid_certs(true)
-                .timeout(Duration::from_secs(10))
-                .build()
-                .map_err(|error| error.to_string())?,
+            client: crate::lcu::local_http_client(Duration::from_secs(10))?,
         })
     }
 
@@ -856,6 +866,7 @@ async fn tick(state: &CollectorState) -> Result<(), String> {
     }
     let client = LcuClient::new(credentials)?;
     let mut runtime = state.runtime.lock().await;
+    runtime.sync_credentials(&client.credentials);
     if client.in_game().await? {
         return Ok(());
     }
@@ -1113,10 +1124,13 @@ fn current_patch_game_ids(history: &serde_json::Value, wide: &mut WideRuntime) -
         .collect()
 }
 
+const WIDE_HISTORIES_PER_TICK: usize = 3;
+
 /// One step of the wide lane: when no history is being worked through, reads
-/// the next waiting player's history; then reads and queues up to
-/// `WIDE_GAMES_PER_TICK` of its newest-patch games and queues the players in
-/// them. Stops the moment the player starts a game. Reserved games are queued
+/// up to `WIDE_HISTORIES_PER_TICK` waiting players' histories until one yields
+/// unsent current-patch games; then reads and queues up to
+/// `WIDE_GAMES_PER_TICK` of those games and queues the players in them.
+/// Stops the moment the player starts a game. Reserved games are queued
 /// even when a later read fails; the failure is returned after.
 async fn read_wide_games(
     state: &CollectorState,
@@ -1129,21 +1143,45 @@ async fn read_wide_games(
         return Ok(());
     }
     if wide.pending.is_empty() {
-        let Some((player, depth)) = wide.frontier.pop_front() else {
-            return Ok(());
-        };
-        // A history the client will not give (private, throttled) drops that player.
-        let history = client.history(&player).await?;
-        if client.in_game().await? {
-            return Ok(());
-        }
+        let mut last_history_error = None;
+        let mut any_history_succeeded = false;
         let sent =
             state.read(|settings| settings.sent_games.iter().cloned().collect::<HashSet<_>>());
-        wide.pending = current_patch_game_ids(&history, wide)
-            .into_iter()
-            .filter(|game_id| !sent.contains(&game_hash(game_id)))
-            .map(|game_id| (game_id, depth))
-            .collect();
+        for _ in 0..WIDE_HISTORIES_PER_TICK {
+            let Some((player, depth)) = wide.frontier.pop_front() else {
+                break;
+            };
+            match client.history(&player).await {
+                Ok(history) => {
+                    any_history_succeeded = true;
+                    if client.in_game().await? {
+                        return Ok(());
+                    }
+                    wide.pending = current_patch_game_ids(&history, wide)
+                        .into_iter()
+                        .filter(|game_id| !sent.contains(&game_hash(game_id)))
+                        .map(|game_id| (game_id, depth))
+                        .collect();
+                    if !wide.pending.is_empty() {
+                        break;
+                    }
+                }
+                Err(error) => match client.in_game().await {
+                    Ok(true) => return Ok(()),
+                    Err(_) => return Err(error),
+                    Ok(false) => {
+                        // A private or cross-server history the client cannot give drops that player.
+                        last_history_error = Some(error);
+                    }
+                },
+            }
+        }
+        if wide.pending.is_empty() {
+            if let (Some(error), false) = (last_history_error, any_history_succeeded) {
+                return Err(error);
+            }
+            return Ok(());
+        }
     }
 
     let mut exports = Vec::new();
@@ -1945,10 +1983,96 @@ mod tests {
         wide.frontier.push_back(("private".to_string(), 1));
         wide.frontier.push_back(("next".to_string(), 2));
 
-        assert!(run(read_wide_games(&state, &client, &mut wide, &catalog())).is_err());
+        // Skips the private player and collects the next player in the same tick.
         run(read_wide_games(&state, &client, &mut wide, &catalog())).unwrap();
 
         assert_eq!(state.read(|settings| settings.wide_exported_today), 2);
+        assert_eq!(
+            *client.reads.lock().unwrap(),
+            ["history private", "history next", "game 1623-1-next", "game 1623-3-next"]
+        );
+    }
+
+    #[test]
+    fn all_private_histories_in_a_tick_return_error_and_advance_frontier() {
+        let (_temp, state) = wide_state();
+        let client = WideClient::new();
+        let mut wide = WideRuntime::default();
+        for _ in 0..WIDE_HISTORIES_PER_TICK {
+            wide.frontier.push_back(("private".to_string(), 1));
+        }
+        wide.frontier.push_back(("later".to_string(), 1));
+
+        assert!(run(read_wide_games(&state, &client, &mut wide, &catalog())).is_err());
+        assert_eq!(wide.frontier.len(), 1);
+        run(read_wide_games(&state, &client, &mut wide, &catalog())).unwrap();
+        assert_eq!(state.read(|settings| settings.wide_exported_today), 2);
+    }
+
+    #[test]
+    fn client_disconnect_after_history_error_aborts_wide_lane_immediately() {
+        struct DisconnectAfterHistoryError {
+            reads: std::sync::Mutex<Vec<String>>,
+        }
+        impl GameReads for DisconnectAfterHistoryError {
+            async fn history(&self, puuid: &str) -> Result<serde_json::Value, String> {
+                self.reads.lock().unwrap().push(format!("history {puuid}"));
+                Err("connection refused".to_string())
+            }
+            async fn game(&self, _game_id: &str) -> Result<serde_json::Value, String> {
+                unreachable!()
+            }
+            async fn in_game(&self) -> Result<bool, String> {
+                Err("lcu gone".to_string())
+            }
+        }
+        let (_temp, state) = wide_state();
+        let client = DisconnectAfterHistoryError {
+            reads: std::sync::Mutex::new(Vec::new()),
+        };
+        let mut wide = WideRuntime::default();
+        wide.frontier.push_back(("first".to_string(), 1));
+        wide.frontier.push_back(("second".to_string(), 1));
+
+        assert_eq!(
+            run(read_wide_games(&state, &client, &mut wide, &catalog())),
+            Err("connection refused".to_string())
+        );
+        assert_eq!(*client.reads.lock().unwrap(), ["history first"]);
+        assert_eq!(wide.frontier.len(), 1);
+    }
+
+    #[test]
+    fn switching_credentials_clears_cached_session_state() {
+        let mut runtime = CollectorRuntime::default();
+        let first = LeagueClientCredentials {
+            port: 51111,
+            auth_token: "token-a".to_string(),
+        };
+        let second = LeagueClientCredentials {
+            port: 51112,
+            auth_token: "token-b".to_string(),
+        };
+
+        runtime.sync_credentials(&first);
+        runtime.puuid = Some("puuid-a".to_string());
+        runtime.pending.push_back("123".to_string());
+        runtime.wide.seeded = true;
+        runtime.wide.frontier.push_back(("mate".to_string(), 1));
+
+        // Same credentials keep cached session state intact.
+        runtime.sync_credentials(&first);
+        assert_eq!(runtime.puuid.as_deref(), Some("puuid-a"));
+        assert_eq!(runtime.pending.len(), 1);
+        assert!(runtime.wide.seeded);
+
+        // Switching account/client port or token clears stale session state.
+        runtime.sync_credentials(&second);
+        assert_eq!(runtime.credentials.as_ref(), Some(&second));
+        assert_eq!(runtime.puuid, None);
+        assert!(runtime.pending.is_empty());
+        assert!(!runtime.wide.seeded);
+        assert!(runtime.wide.frontier.is_empty());
     }
 
     #[test]

@@ -105,12 +105,21 @@ pub async fn get_champ_select_view(
 /// The running client's credentials for the item-set write, or why there are
 /// none: no client, or the China client, where the overlay only reads (owner
 /// decision 2026-12-13, until it has been tried on a China account).
-fn writable_client_credentials() -> Result<LeagueClientCredentials, ImportOutcome> {
-    match lcu::discover_lcu_client() {
-        None => Err(ImportOutcome::ClientUnavailable),
-        Some(found) if found.china => Err(ImportOutcome::ChinaClient),
-        Some(found) => Ok(found.credentials),
+/// The China client is known by its folder or, failing that, by the region the
+/// client itself reports (`lcu::read_client_region_locale`); an unanswered
+/// region read leaves the folder's answer.
+async fn writable_client_credentials() -> Result<LeagueClientCredentials, ImportOutcome> {
+    let found = lcu::discover_lcu_client().ok_or(ImportOutcome::ClientUnavailable)?;
+    if found.china {
+        return Err(ImportOutcome::ChinaClient);
     }
+    if lcu::read_client_region_locale(&found.credentials)
+        .await
+        .is_some_and(|region| region.is_china())
+    {
+        return Err(ImportOutcome::ChinaClient);
+    }
+    Ok(found.credentials)
 }
 
 /// Adds `sets` (laid out by the overlay, titled `wasfun.lol: …`) to the local
@@ -139,7 +148,7 @@ pub async fn import_item_sets(
     if !latest.is_mayhem || !(in_game_or_loading || latest.phase == lcu::NormalizedGameflowPhase::ChampSelect) {
         return Ok(ImportOutcome::NotInChampSelect);
     }
-    let credentials = match writable_client_credentials() {
+    let credentials = match writable_client_credentials().await {
         Ok(credentials) => credentials,
         Err(outcome) => return Ok(outcome),
     };
@@ -181,7 +190,7 @@ pub async fn switch_item_sets(
     {
         return Ok(ImportOutcome::NotInGame);
     }
-    let credentials = match writable_client_credentials() {
+    let credentials = match writable_client_credentials().await {
         Ok(credentials) => credentials,
         Err(outcome) => return Ok(outcome),
     };
@@ -213,7 +222,7 @@ pub async fn switch_item_sets(
 /// off in the tray, leaving all of the player's own sets untouched (and never
 /// writing on the China client).
 pub(crate) async fn clear_own_item_sets() -> ImportOutcome {
-    let credentials = match writable_client_credentials() {
+    let credentials = match writable_client_credentials().await {
         Ok(credentials) => credentials,
         Err(outcome) => return outcome,
     };
