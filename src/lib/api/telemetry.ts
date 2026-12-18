@@ -2,6 +2,7 @@ import { countryFromHeaders, placeFromHeaders, type DevicePlace } from "@/lib/ge
 import { randomUUID } from "node:crypto";
 import { parseBatch } from "../telemetry/validate";
 import { gameIdKey, storedGameHash } from "../telemetry/game-id";
+import { toMemberGameRows, type MemberGameRow } from "../member-games/rows";
 import { attemptsLimited, checkRateLimit, clientAddress } from "./rate-limit";
 import { readJsonWithLimit, readTextWithLimit } from "./request-body";
 
@@ -55,6 +56,11 @@ export interface TelemetryDeps {
     r2Key: string;
     gameHashes: string[];
   }): Promise<void>;
+  /**
+   * Keep a linked member's own games in their collection (member_games). A
+   * row already there is left as it is. Throws when the database refuses.
+   */
+  saveMemberGames?(rows: MemberGameRow[]): Promise<void>;
   createDeviceCode(platform: string): Promise<{ code: string; expiresInSeconds: number }>;
   /**
    * Approve a device code for the signed-in user; null if the code is
@@ -260,6 +266,23 @@ export async function handleTelemetryUpload(request: Request, deps: TelemetryDep
   } else if (!warnedUnkeyed) {
     warnedUnkeyed = true;
     console.warn("telemetry: TELEMETRY_GAME_ID_KEY is not set; game ids are stored as the client's unkeyed digest");
+  }
+
+  // A linked member's own games go to their collection before the dedupe:
+  // a game another install uploaded first is still this member's game. It is
+  // written first and is idempotent, so a failure here leaves nothing behind
+  // and the overlay's retry sends the same games again.
+  if (device.userId !== null && deps.saveMemberGames) {
+    const own = toMemberGameRows(parsed.matches, device.userId);
+    if (own.length > 0) {
+      try {
+        await deps.saveMemberGames(own);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "";
+        console.error(`telemetry: member games write failed: ${message.slice(0, 80) || "unknown"}`);
+        return Response.json({ error: "storage-unavailable" }, { status: 503, headers: { "Retry-After": "3600" } });
+      }
+    }
   }
 
   const incomingHashes = parsed.matches.map((match) => match.gameHash);

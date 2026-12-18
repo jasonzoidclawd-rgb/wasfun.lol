@@ -83,7 +83,10 @@ export interface SafeMatchExport {
      */
     champLevel?: number;
   }>;
-  /** The `slot` of the uploader's row; only alongside `contributorRounds`. */
+  /**
+   * The `slot` of the uploader's own row; only on their own history. Overlay
+   * builds up to 0.3.21 send it only alongside `contributorRounds`.
+   */
   contributorSlot?: string;
   /**
    * The server the game was played on, as the client names it (`TW2`, `NA1`,

@@ -280,11 +280,15 @@ function parseMatch(raw: unknown): SafeMatchExport | null {
   if (participants.some((p) => p === null)) return null;
   const contributorRounds = parseContributorRounds(m.contributorRounds, m.durationSeconds);
   if (contributorRounds === null) return null;
-  // The rounds' player, by the random slot of their row; only with rounds.
+  // The uploader's own row, by its random slot. Only their own history has
+  // one: a teammate-lane game was played by someone else. It no longer needs
+  // augment screens, so a linked member's game can be told apart from the
+  // other nine rows even when the overlay saw no screen
+  // (src/lib/member-games/rows.ts).
   const slots = (participants as SafeMatchExport["participants"]).map((p) => p.slot);
   if (
     m.contributorSlot !== undefined &&
-    (typeof m.contributorSlot !== "string" || !contributorRounds || !slots.includes(m.contributorSlot))
+    (typeof m.contributorSlot !== "string" || m.source !== "owned-history" || !slots.includes(m.contributorSlot))
   ) {
     return null;
   }

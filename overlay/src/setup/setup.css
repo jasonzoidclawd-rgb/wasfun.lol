@@ -168,3 +168,18 @@ body,
 .guide footer .action {
   margin-top: 0;
 }
+
+.account-link {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.account-link .link-code {
+  margin: 10px 0;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  user-select: all;
+}

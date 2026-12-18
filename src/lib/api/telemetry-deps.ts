@@ -124,6 +124,14 @@ export function createTelemetryDeps(): TelemetryDeps {
       }
     },
 
+    saveMemberGames: async (rows) => {
+      const service = createServiceClient();
+      const { error } = await service
+        .from("member_games")
+        .upsert(rows as unknown as Array<Record<string, unknown>>, { onConflict: "user_id,game_hash", ignoreDuplicates: true });
+      if (error) throw new Error(`member_games write failed: ${error.message}`);
+    },
+
     createDeviceCode: async (platform) => {
       const service = createServiceClient();
       const code = shortCode();

@@ -3,6 +3,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { usePolledCommand } from "../overlay/hooks";
 import type { CardReading } from "../overlay/types";
 import { pickLanguage } from "../setup/strings";
+import { AccountLink } from "./AccountLink";
 import { termsAccepted, type CollectorStatus } from "./RequireTerms";
 import { SHARING_STRINGS } from "./strings";
 import "../setup/setup.css";
@@ -45,6 +46,7 @@ export default function Sharing() {
       </section>
       <p className="summary">{strings.how}</p>
       <p className="summary">{strings.required}</p>
+      {accepted && <AccountLink strings={strings} />}
       <footer>
         {accepted ? (
           <>
