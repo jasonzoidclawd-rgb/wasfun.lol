@@ -142,8 +142,8 @@
       "text": "Recebe Aceleração de Habilidade equivalente a 30% do PdH."
     },
     "ARAM_FeyMagic": {
-      "source": "25a9e6bb2883f5eb",
-      "text": "Causar dano a inimigos com sua ultimate os Polimorfa em criaturinhas inofensivas por 2 segundos, durante os quais a Velocidade de Movimento base deles é reduzida em 60, e os Desarma pela mesma duração (15 segundos de Tempo de Recarga por alvo)."
+      "source": "3b0eccddb3cb405f",
+      "text": "Causar dano a inimigos com sua ultimate os Polimorfa em criaturinhas inofensivas por 2 segundos, durante os quais a Velocidade de Movimento base deles é reduzida em 60, e os Desarma pela mesma duração (15 segundos de Tempo de Recarga por alvo a cada conjuração)."
     },
     "ARAM_Firebrand": {
       "source": "d1aa93d6a6b219ed",
@@ -566,8 +566,8 @@
       "text": "Após conjurar uma habilidade, seu próximo ataque básico, ao contato, em até 10 segundos é fortalecido para causar 25 – 125 (com base no nível) (+ 220% da Armadura adicional) de Dano Físico adicional ao alvo e aos inimigos ao redor."
     },
     "BEES": {
-      "source": "910d05b095efc485",
-      "text": "Atingir um Campeão inimigo com uma habilidade faz você arremessar nele uma colmeia que leva 1,1 segundo para chegar e que, ao chegar, explode em um raio de 425, envolvendo os Campeões inimigos atingidos num enxame de abelhas por 2 segundos (15 – 10 (com base no nível) segundos de Tempo de Recarga). Enquanto estão no enxame, os alvos sofrem「 75 – 140 (com base no nível) (+ 150% do DdA adicional) (+ 70% do PdH) de Dano Mágico 」「 18,75 – 35 (com base no nível) (+ 37,5% do DdA adicional) (+ 17,5% do PdH) de Dano Mágico a cada 0,5 segundo 」ao longo da duração, recebem efeitos ao contato com 40% de eficácia a cada 0,5 segundo (4 vezes no total) e sofrem 20% de Lentidão. O dano causado por este Aprimoramento conta como dano em área persistente, portanto pode ativar efeitos de feitiço."
+      "source": "517da23323141ee1",
+      "text": "Atingir um Campeão inimigo com uma habilidade faz você arremessar nele uma colmeia que leva 1,1 segundo para chegar e que, ao chegar, explode em um raio de 425, envolvendo os Campeões inimigos atingidos num enxame de abelhas por 2 segundos (15 – 10 (com base no nível) segundos de Tempo de Recarga). Enquanto estão no enxame, os alvos sofrem「 75 – 140 (com base no nível) (+ 150% do DdA adicional) (+ 70% do PdH) de Dano Mágico 」「 18,75 – 35 (com base no nível) (+ 37,5% do DdA adicional) (+ 17,5% do PdH) de Dano Mágico a cada 0,5 segundo 」ao longo da duração, recebem efeitos ao contato com 40% de eficácia a cada 0,25 segundo durante o primeiro segundo (4 vezes no total) e sofrem 20% de Lentidão. O dano causado por este Aprimoramento conta como dano em área persistente, portanto pode ativar efeitos de feitiço."
     },
     "BigShot": {
       "source": "afe4fefc19e6ca82",
@@ -586,8 +586,8 @@
       "text": "Aprimora uma das habilidades do seu Campeão que tenha um efeito de ataque básico fortalecido, melhorando ainda mais o ataque para causar 30% a mais de dano ao alvo e 30% do seu dano a inimigos próximos."
     },
     "BouncingBees": {
-      "source": "976451beed7c981a",
-      "text": "Após conjurar uma habilidade, seu próximo ataque básico é fortalecido para fazer uma abelha ricochetear do alvo principal até o Campeão inimigo mais próximo dele a até 700 unidades, causando 60% do dano do ataque que a ativou ao chegar. Além disso, você recebe missões que exigem que você faça abelhas ricochetearem em Campeões inimigos um certo número de vezes. Há três níveis de missão, e cada nível concluído recompensa você com Dano de Ataque adicional e um ricochete de abelha adicional no ataque fortalecido, que se repete a partir do novo alvo a cada ricochete, formando uma corrente de ataques de abelhas."
+      "source": "57aabf6268981fb6",
+      "text": "Após conjurar uma habilidade, sua próxima instância de dano básico é fortalecida para fazer uma abelha ricochetear do alvo principal até o Campeão inimigo mais próximo dele a até 700 unidades, causando 60% do dano do ataque que a ativou ao chegar. Além disso, você recebe missões que exigem que você faça abelhas ricochetearem em Campeões inimigos um certo número de vezes. Há três níveis de missão, e cada nível concluído recompensa você com Dano de Ataque adicional e um ricochete de abelha adicional no ataque fortalecido, que se repete a partir do novo alvo a cada ricochete, formando uma corrente de ataques de abelhas."
     },
     "BrassBlast": {
       "source": "baf90a0115443e10",
@@ -854,8 +854,8 @@
       "text": "Aprimora uma das habilidades do seu Campeão, fortalecendo-a para causar 25% a mais de dano e, ao ser conjurada, fazer você avançar 450 unidades na direção oposta àquela para a qual você está virado. A velocidade do avanço é 1500."
     },
     "Salvation": {
-      "source": "dcf13aba0538a203",
-      "text": "Ao ficar abaixo de 50% da sua Vida máxima, você libera uma onda de choque que se expande a partir da sua posição por 1200 unidades, causando 100 – 500 (com base no nível) (+ 125% do DdA adicional) (+ 75% do PdH) de Dano Mágico aos inimigos atingidos e curando você e os Campeões aliados atingidos em 200 – 550 (com base no nível) (+ 200% do DdA adicional) (+ 120% do PdH) (70 segundos de Tempo de Recarga). Campeões inimigos atingidos nas primeiras 600 unidades da onda de choque são Empurrados para trás 450 – 100 (com base na distância percorrida) unidades. Este efeito ainda será ativado se você sofrer dano enquanto estiver abaixo de 50% da Vida máxima."
+      "source": "cf55daf983b9b065",
+      "text": "Ao ficar abaixo de 50% da sua Vida máxima, após um atraso de 0,5 segundo você libera uma onda de choque que se expande a partir da sua posição por 1200 unidades, curando você e os Campeões aliados atingidos em 200 – 550 (com base no nível) (+ 200% do DdA adicional) (+ 120% do PdH) (70 segundos de Tempo de Recarga). Campeões inimigos atingidos nas primeiras 600 unidades da onda de choque sofrem 100 – 500 (com base no nível) (+ 125% do DdA adicional) (+ 75% do PdH) de Dano Mágico e são Empurrados para trás 450 – 100 (com base na distância percorrida) unidades. Este efeito ainda será ativado se você sofrer dano enquanto estiver abaixo de 50% da Vida máxima."
     },
     "SapMagic": {
       "source": "7233899f77bf74d6",

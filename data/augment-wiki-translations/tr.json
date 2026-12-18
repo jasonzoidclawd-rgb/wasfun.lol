@@ -142,8 +142,8 @@
       "text": "Yetenek gücünün %30'u kadar yetenek hızı kazanırsın."
     },
     "ARAM_FeyMagic": {
-      "source": "25a9e6bb2883f5eb",
-      "text": "Ultinle rakiplere hasar vermek onları 2 saniyeliğine zararsız yaratıklara dönüştürür; bu süre boyunca temel hareket hızları 60 azalır ve aynı süre boyunca silahsızlandırılırlar (hedef başına 15 saniye bekleme süresi)."
+      "source": "3b0eccddb3cb405f",
+      "text": "Ultinle rakiplere hasar vermek onları 2 saniyeliğine zararsız yaratıklara dönüştürür; bu süre boyunca temel hareket hızları 60 azalır ve aynı süre boyunca silahsızlandırılırlar (her kullanımda hedef başına 15 saniye bekleme süresi)."
     },
     "ARAM_Firebrand": {
       "source": "d1aa93d6a6b219ed",
@@ -566,8 +566,8 @@
       "text": "Bir yetenek kullandıktan sonra 10 saniye içindeki bir sonraki normal saldırın isabet ettiğinde güçlenerek hedefe ve çevresindeki rakiplere 25 – 125 (seviyeye bağlı olarak) (+ %220 ilave zırh) ilave fiziksel hasar verir."
     },
     "BEES": {
-      "source": "910d05b095efc485",
-      "text": "Bir rakip şampiyona yetenek isabet ettirmek ona 1,1 saniyede ulaşan bir arı kovanı fırlatmana neden olur; kovan vardığında 425 yarıçapta patlayarak isabet ettiği rakip şampiyonları 2 saniyeliğine arı sürüsüyle sarar (15 – 10 (seviyeye bağlı olarak) saniye bekleme süresi). Arı sürüsü altındayken hedefler süre boyunca 「 75 – 140 (seviyeye bağlı olarak) (+ %150 ilave saldırı gücü) (+ %70 yetenek gücü) büyü hasarı 」「 her 0,5 saniyede 18,75 – 35 (seviyeye bağlı olarak) (+ %37,5 ilave saldırı gücü) (+ %17,5 yetenek gücü) büyü hasarı 」alır, her 0,5 saniyede %40 verimlilikle isabet etkilerine maruz kalır (toplam 4 kez) ve %20 yavaşlar. Bu eklentinin verdiği hasar kalıcı alan hasarı sayılır, bu yüzden büyü etkilerini tetikleyebilir."
+      "source": "517da23323141ee1",
+      "text": "Bir rakip şampiyona yetenek isabet ettirmek ona 1,1 saniyede ulaşan bir arı kovanı fırlatmana neden olur; kovan vardığında 425 yarıçapta patlayarak isabet ettiği rakip şampiyonları 2 saniyeliğine arı sürüsüyle sarar (15 – 10 (seviyeye bağlı olarak) saniye bekleme süresi). Arı sürüsü altındayken hedefler süre boyunca 「 75 – 140 (seviyeye bağlı olarak) (+ %150 ilave saldırı gücü) (+ %70 yetenek gücü) büyü hasarı 」「 her 0,5 saniyede 18,75 – 35 (seviyeye bağlı olarak) (+ %37,5 ilave saldırı gücü) (+ %17,5 yetenek gücü) büyü hasarı 」alır, ilk saniye boyunca her 0,25 saniyede %40 verimlilikle isabet etkilerine maruz kalır (toplam 4 kez) ve %20 yavaşlar. Bu eklentinin verdiği hasar kalıcı alan hasarı sayılır, bu yüzden büyü etkilerini tetikleyebilir."
     },
     "BigShot": {
       "source": "afe4fefc19e6ca82",
@@ -586,8 +586,8 @@
       "text": "Şampiyonunun güçlendirilmiş normal saldırı etkisine sahip yeteneklerinden birini geliştirir; saldırıyı daha da güçlendirerek hedefe %30 daha fazla hasar vermesini ve yakındaki rakiplere hasarının %30'u kadar hasar vermesini sağlar."
     },
     "BouncingBees": {
-      "source": "976451beed7c981a",
-      "text": "Bir yetenek kullandıktan sonra bir sonraki normal saldırın güçlenerek birincil hedeften onun 700 birim içindeki en yakın rakip şampiyona bir arı sektirir; arı vardığında tetikleyen saldırının hasarının %60'ı kadar hasar verir. Ayrıca sana rakip şampiyonlara belirli sayıda arı sektirmeni gerektiren görevler verilir. Üç görev kademesi vardır ve tamamlanan her kademe sana ilave saldırı gücü ve güçlendirilmiş saldırıda fazladan bir arı sekmesi kazandırır; bu sekme her seferinde yeni hedeften tekrarlanarak bir arı saldırısı zinciri oluşturur."
+      "source": "57aabf6268981fb6",
+      "text": "Bir yetenek kullandıktan sonra bir sonraki temel hasar örneğin güçlenerek birincil hedeften onun 700 birim içindeki en yakın rakip şampiyona bir arı sektirir; arı vardığında tetikleyen saldırının hasarının %60'ı kadar hasar verir. Ayrıca sana rakip şampiyonlara belirli sayıda arı sektirmeni gerektiren görevler verilir. Üç görev kademesi vardır ve tamamlanan her kademe sana ilave saldırı gücü ve güçlendirilmiş saldırıda fazladan bir arı sekmesi kazandırır; bu sekme her seferinde yeni hedeften tekrarlanarak bir arı saldırısı zinciri oluşturur."
     },
     "BrassBlast": {
       "source": "baf90a0115443e10",
@@ -854,8 +854,8 @@
       "text": "Şampiyonunun yeteneklerinden birini geliştirir; yetenek %25 daha fazla hasar verir ve kullanıldığında seni baktığın yönün tersine 450 birim atar. Atılma hızı 1500'dür."
     },
     "Salvation": {
-      "source": "dcf13aba0538a203",
-      "text": "Azami canının %50'sinin altına düştüğünde, bulunduğun konumdan 1200 birim boyunca yayılan bir şok dalgası salarsın; dalga isabet ettiği rakiplere 100 – 500 (seviyeye bağlı olarak) (+ %125 ilave saldırı gücü) (+ %75 yetenek gücü) büyü hasarı verir, seni ve isabet ettiği dost şampiyonları 200 – 550 (seviyeye bağlı olarak) (+ %200 ilave saldırı gücü) (+ %120 yetenek gücü) iyileştirir (70 saniye bekleme süresi). Şok dalgasının ilk 600 birimi içinde isabet alan rakip şampiyonlar 450 – 100 (kat edilen mesafeye bağlı olarak) birim geri savrulur. Bu etki, azami canının %50'sinin altındayken hasar alındığında da tetiklenir."
+      "source": "cf55daf983b9b065",
+      "text": "Azami canının %50'sinin altına düştüğünde, 0,5 saniyelik bir gecikmenin ardından bulunduğun konumdan 1200 birim boyunca yayılan bir şok dalgası salarsın; dalga seni ve isabet ettiği dost şampiyonları 200 – 550 (seviyeye bağlı olarak) (+ %200 ilave saldırı gücü) (+ %120 yetenek gücü) iyileştirir (70 saniye bekleme süresi). Şok dalgasının ilk 600 birimi içinde isabet alan rakip şampiyonlar 100 – 500 (seviyeye bağlı olarak) (+ %125 ilave saldırı gücü) (+ %75 yetenek gücü) büyü hasarı alır ve 450 – 100 (kat edilen mesafeye bağlı olarak) birim geri savrulur. Bu etki, azami canının %50'sinin altındayken hasar alındığında da tetiklenir."
     },
     "SapMagic": {
       "source": "7233899f77bf74d6",
