@@ -1,0 +1,305 @@
+{
+  "header": [
+    "赫威*三連殺*還是輸了 [[c:hwei-largest-multi]] [[c:hwei-loss]]",
+    "煉獄使者＋蜜蜂來襲！！！ [[c:hwei-aug-infernal]] [[c:hwei-aug-bees]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "clip_starts": {
+    "media/hwei-t0730.webm": 730,
+    "media/hwei-t0260.webm": 260,
+    "media/hwei-t0325.webm": 325,
+    "media/hwei-t0778.webm": 778,
+    "media/hwei-t1132.webm": 1132,
+    "media/hwei-t1489.webm": 1489,
+    "media/hwei-t1586.webm": 1586
+  },
+  "kills": {
+    "claim": "hwei-kills-cut",
+    "times": [
+      265.76,
+      271.37,
+      333.35,
+      735.85,
+      738.81,
+      743.91,
+      1503.72,
+      1605.83
+    ]
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "media/hwei-t0730.webm",
+      "from": 1.0,
+      "seconds": 4.2,
+      "say": "一波連收三個前排 [[c:hwei-kills-triple]]，這套赫威還是輸了 [[c:hwei-loss]]？"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/hwei-t0730.webm",
+      "seconds": 3.2,
+      "zoom": {
+        "at": 0.5,
+        "scale": 1.6,
+        "focus": [
+          0.42,
+          0.72
+        ]
+      },
+      "say": "岩漿鋪開，第一個先倒 [[c:hwei-kills-triple]]。",
+      "from": 5.2
+    },
+    {
+      "kind": "clip",
+      "clip": "media/hwei-t0730.webm",
+      "seconds": 3.1,
+      "zoom": {
+        "at": 0.3,
+        "scale": 1.6,
+        "focus": [
+          0.3,
+          0.78
+        ]
+      },
+      "say": "退後拉開，第二個也倒下 [[c:hwei-kills-triple]]。",
+      "from": 8.4
+    },
+    {
+      "kind": "clip",
+      "clip": "media/hwei-t0730.webm",
+      "seconds": 3.7,
+      "say": "再開絕望螺旋 [[c:hwei-r-name]]，第三個撐不住 [[c:hwei-kills-triple]]！",
+      "from": 11.5
+    },
+    {
+      "kind": "clip",
+      "clip": "media/hwei-t0730.webm",
+      "seconds": 2.4,
+      "zoom": {
+        "at": 0,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      },
+      "from": 15.2
+    },
+    {
+      "kind": "clip",
+      "clip": "media/hwei-t0730.webm",
+      "seconds": 2.1,
+      "say": "帶了哪些增幅？ [[c:hwei-aug-infernal]] [[c:hwei-aug-bees]]",
+      "from": 17.6
+    },
+    {
+      "kind": "cards",
+      "seconds": 6.0,
+      "tag": "依 Riot 遊戲檔重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/infernalconduit_small.png",
+          "name": "煉獄使者",
+          "rarity": "prismatic",
+          "text": "技能會附加可無限累加的燃燒效果，每秒造成2–20（依等級）（+1.2%魔攻）（+2.8%額外物攻）魔法傷害，持續3秒。你施加的燃燒效果傷害敵方英雄時，可使你基礎技能的冷卻時間縮短0.08秒。 [[c:hwei-aug-infernal]]",
+          "tags": []
+        }
+      ],
+      "say": "煉獄使者：技能疊燃燒，燒到英雄還會縮短基礎技能冷卻 [[c:hwei-aug-infernal]]。",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/hwei-t0260.webm",
+      "from": 1.0,
+      "seconds": 3.6,
+      "say": "回到前期，赫威狂丟技能。",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/hwei-t0260.webm",
+      "seconds": 3.6,
+      "zoom": {
+        "at": 1.1,
+        "scale": 1.6,
+        "focus": [
+          0.45,
+          0.52
+        ]
+      },
+      "say": "岩漿燒穿前排，先拿一顆 [[c:hwei-kills-t0260]]。",
+      "from": 4.6
+    },
+    {
+      "kind": "clip",
+      "clip": "media/hwei-t0260.webm",
+      "seconds": 3.2,
+      "zoom": {
+        "at": 2.3,
+        "scale": 1.6,
+        "focus": [
+          0.38,
+          0.45
+        ]
+      },
+      "say": "另一個硬扛塔，也被收掉 [[c:hwei-kills-t0260]]。",
+      "from": 8.2
+    },
+    {
+      "kind": "clip",
+      "clip": "media/hwei-t0260.webm",
+      "seconds": 2.2,
+      "zoom": {
+        "at": 0,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      },
+      "from": 11.4
+    },
+    {
+      "kind": "clip",
+      "clip": "media/hwei-t0260.webm",
+      "seconds": 4.0,
+      "build": {
+        "title": "赫威結算六件裝 [[c:hwei-items-final]]",
+        "at": 0.2,
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2503_blackfiretorch64.png",
+            "name": "黑焰火炬"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6653_mage_t4_liandrysanguish.png",
+            "name": "黎安卓的折磨"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3135_mage_t3_voidstaff.png",
+            "name": "虛空之杖"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3165_mage_t3_morellonomicon.png",
+            "name": "黑魔禁書"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3048_mage_t3_seraphsembrace.png",
+            "name": "熾天使的擁抱"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3020_class_t2_sorcerersshoes.png",
+            "name": "法師之靴"
+          }
+        ]
+      },
+      "say": "看一下結算裝備 [[c:hwei-items-final]]。",
+      "from": 13.6,
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/hwei-t0325.webm",
+      "from": 6.5,
+      "seconds": 6.0,
+      "say": "火海掃過，收掉前排 [[c:hwei-kill-333]]。燃燒縮冷卻，會越打越快嗎 [[c:hwei-aug-infernal]]？",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/hwei-t1132.webm",
+      "seconds": 4.8,
+      "say": "但對面四個前排都出了雄心之鋼 [[c:enemy-frontline-tanky]]，厚到燒不完。",
+      "from": 9.8
+    },
+    {
+      "kind": "clip",
+      "clip": "media/hwei-t1132.webm",
+      "seconds": 3.2,
+      "say": "前排衝進來，赫威也倒下 [[c:hwei-kd-1140]]。",
+      "from": 14.6
+    },
+    {
+      "kind": "cards",
+      "seconds": 6.9,
+      "tag": "依 Riot 遊戲檔重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/bees_small.png",
+          "name": "蜜蜂來襲！！！",
+          "rarity": "gold",
+          "text": "每隔15–10（依等級）秒，下一次技能命中敵方英雄時，向目標投擲一個蜂巢。蜂巢在抵達後爆炸，使一群蜜蜂衝向附近所有敵方英雄，使其緩速20%，並在2秒內造成75–140（依等級）（+70%魔攻）（+150%額外物攻）魔法傷害。蜜蜂會附加40% 命中效果。根據已知的飛行法則，蜜蜂絕對不可能會飛…… [[c:hwei-aug-bees]]",
+          "tags": []
+        }
+      ],
+      "say": "蜜蜂來襲！！！：技能命中就丟蜂巢，炸出蜜蜂群，緩速又打魔傷 [[c:hwei-aug-bees]]。",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/hwei-t1489.webm",
+      "from": 9.5,
+      "seconds": 4.6,
+      "say": "絕望螺旋蓋住前排 [[c:hwei-r-name]]，蜂巢砸下去炸出蜜蜂 [[c:hwei-bees-team]]！",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/hwei-t1489.webm",
+      "seconds": 3.5,
+      "zoom": {
+        "at": 0.4,
+        "scale": 1.5,
+        "focus": [
+          0.35,
+          0.65
+        ]
+      },
+      "say": "前排血條一路掉，直接收頭 [[c:hwei-kill-1503]]。",
+      "from": 14.1
+    },
+    {
+      "kind": "clip",
+      "clip": "media/hwei-t1489.webm",
+      "seconds": 6.5,
+      "say": "又一顆蜂巢順著岩漿砸過去。技能越密，是不是越常觸發 [[c:hwei-aug-bees]]？",
+      "from": 17.6
+    },
+    {
+      "kind": "clip",
+      "clip": "media/hwei-t1586.webm",
+      "from": 4.0,
+      "seconds": 4.4,
+      "say": "最後一波，前排全身冒火，又吃恐懼。"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/hwei-t1586.webm",
+      "seconds": 4.4,
+      "say": "燒和蜂打了多少？遊戲統計全是零 [[c:hwei-dead-counter]]。",
+      "from": 8.4
+    },
+    {
+      "kind": "clip",
+      "clip": "media/hwei-t1586.webm",
+      "seconds": 5.4,
+      "say": "赫威二十六殺、五十七次助攻全場最高 [[c:hwei-kda]]，還是輸了 [[c:hwei-loss]]。",
+      "from": 12.8
+    },
+    {
+      "kind": "clip",
+      "clip": "media/hwei-t1586.webm",
+      "seconds": 4.6,
+      "say": "煉獄使者加蜜蜂，在赫威身上你還拿嗎？",
+      "from": 18.2
+    }
+  ]
+}
