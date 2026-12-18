@@ -613,8 +613,15 @@ const cache = new Map<number, { at: number; value: Promise<[BehaviorReading, Ret
  * Data API calls in flight next to the GA4 overview (GA4 allows 10 at once per
  * property), kept 15 minutes because the dashboard refreshes every 2 minutes.
  */
-export function loadBehaviorAndRetention(days: 7 | 30 | 90): Promise<[BehaviorReading, RetentionReading]> {
-  const hit = cache.get(days);
+export function clearBehaviorCache(): void {
+  cache.clear();
+}
+
+export function loadBehaviorAndRetention(
+  days: 7 | 30 | 90,
+  options?: { fresh?: boolean },
+): Promise<[BehaviorReading, RetentionReading]> {
+  const hit = options?.fresh ? undefined : cache.get(days);
   if (hit && Date.now() - hit.at < CACHE_MS) return hit.value;
   const value = loadSiteBehavior(days).then(async (behavior) => [behavior, await loadRetention(days)] as [BehaviorReading, RetentionReading]);
   cache.set(days, { at: Date.now(), value });

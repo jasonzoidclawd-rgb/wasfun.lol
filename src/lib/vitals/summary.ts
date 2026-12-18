@@ -12,6 +12,8 @@ export type SummaryHealth = {
   degradedLanes?: string[];
   driftedCount?: number;
   bingStatus?: string;
+  livePatch?: string | null;
+  statsPatch?: string | null;
 };
 
 const VERDICT_ZH = {
@@ -85,6 +87,9 @@ export function summarize(input: {
     }
     if (input.health.bingStatus === "error" || input.health.bingStatus === "property") {
       warnings.push("Bing Webmaster 讀取失敗");
+    }
+    if (input.health.livePatch && input.health.statsPatch && input.health.livePatch !== input.health.statsPatch) {
+      warnings.push(`統計版本落後正式版本（正式 ${input.health.livePatch} vs 統計 ${input.health.statsPatch}）`);
     }
     if (input.health.degradedLanes?.length) {
       warnings.push(`資料管線退化（${input.health.degradedLanes.join("、")}）`);

@@ -37,4 +37,15 @@ describe("vitals summary (the five lines on top, for Jason and for Claude)", () 
     expect(empty.map((l) => l.text).join(" ")).not.toMatch(/\b0\b/);
     expect(empty.find((l) => l.topic === "visitors")!.text).toContain("讀不到");
   });
+
+  it("flags structural vs stats patch lag in alerts", () => {
+    const lagged = summarize({
+      demographics: { status: "unavailable" },
+      googleClicks: [{ day: "2026-12-03", value: 10 }],
+      behavior: { status: "unavailable" },
+      health: { now: "2026-12-05T00:00:00Z", livePatch: "26.24", statsPatch: "26.23" },
+    });
+    expect(lagged.find((l) => l.topic === "alerts")?.text).toContain("26.24");
+    expect(lagged.find((l) => l.topic === "alerts")?.text).toContain("26.23");
+  });
 });

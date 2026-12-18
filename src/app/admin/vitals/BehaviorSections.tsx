@@ -1,3 +1,4 @@
+import { formatDecimal } from "@/lib/i18n/format-decimal";
 import {
   GA_FIRST_DAY,
   SITE_CHANGES,
@@ -13,6 +14,7 @@ import {
   type RetentionReading,
   type TemplateBehavior,
 } from "@/lib/vitals/behavior";
+import { summarizeTemplates } from "@/lib/vitals/overview";
 import styles from "./vitals.module.css";
 import { ownVisitsNote } from "./copy";
 
@@ -41,6 +43,16 @@ const VERDICT = {
   "too-early": "Not live long enough",
   "shown-only": "Shown only (not tested)",
 } as const;
+
+const VERDICT_TONE: Record<keyof typeof VERDICT, "jade" | "rose" | "amber" | "neutral"> = {
+  up: "jade",
+  down: "rose",
+  flat: "neutral",
+  thin: "amber",
+  "no-before": "neutral",
+  "too-early": "neutral",
+  "shown-only": "neutral",
+};
 
 /**
  * One row per full day since the change went live: that day's count and
@@ -92,6 +104,12 @@ export function stepStatus(key: string, template: string, lastDay: string, ledge
 }
 
 const STATUS_LABEL = { open: "Open.", pending: "Done, not live yet.", measuring: "Done, measuring.", measured: "Measured." } as const;
+const STATUS_TONE: Record<StepStatus["kind"], "jade" | "amber" | "violet" | "neutral"> = {
+  open: "amber",
+  pending: "violet",
+  measuring: "jade",
+  measured: "neutral",
+};
 
 /** What to try next, from the augment funnel; heuristics, not measured effects. */
 export function nextSteps(reading: Extract<BehaviorReading, { status: "ok" }>, ledger: Change[] = SITE_CHANGES): NextStep[] {
@@ -125,6 +143,54 @@ export function nextSteps(reading: Extract<BehaviorReading, { status: "ok" }>, l
   });
 }
 
+function TemplateRows({
+  rows,
+  shares,
+}: {
+  rows: TemplateBehavior[];
+  shares: Record<string, number | null>;
+}) {
+  return <>
+    {rows.map((item) => {
+      const shareRatio = shares[item.template] ?? null;
+      return <tr key={item.template}>
+        <th scope="row">
+          {item.template}
+          {shareRatio !== null ? <span className={styles.rowSub}> ({formatDecimal(shareRatio * 100, 0, "en")}%)</span> : null}
+        </th>
+        <td>{number.format(item.views)}</td>
+        <td>{item.engagedSeconds === null ? "—" : Math.round(item.engagedSeconds)}</td>
+        {(["scroll_25", "scroll_50", "scroll_75", "scroll"] as const).map((event) =>
+          <td key={event}>{pct(share(item, event))}</td>)}
+        <td>{per100(item.events.internal_link ?? 0, item.views)}</td>
+        <td>{number.format((item.events.overlay_promo_click ?? 0) + (item.events.overlay_cta_click ?? 0))}</td>
+        <td>{number.format(item.events.entity_search ?? 0)}</td>
+        <td>{number.format(item.events.click ?? 0)}</td>
+        <td>{number.format(item.events.community_click ?? 0)}</td>
+        <td>{number.format(item.events.locale_switch ?? 0)}</td>
+      </tr>;
+    })}
+  </>;
+}
+
+function ChangeBlock({ change, open }: { change: ChangeCheck; open: boolean }) {
+  return <div className={styles.tableWrap}>
+    <h4>{change.id} · {change.what} · {change.template}</h4>
+    <table>
+      <thead><tr><th scope="col">Metric</th><th scope="col">Before {change.window ? change.window.before.join(" to ") : ""}</th>
+        <th scope="col">After {change.window ? change.window.after.join(" to ") : ""}</th><th scope="col">Reading</th></tr></thead>
+      <tbody>{change.metrics.map((m) => {
+        const verdictKey = m.tested === false && m.verdict === "flat" ? "shown-only" : m.verdict;
+        return <tr key={m.metric}>
+          <th scope="row">{m.metric}</th><td>{m.before}</td><td>{m.after}</td>
+          <td><span className={styles.pill} data-tone={VERDICT_TONE[verdictKey]}>{VERDICT[verdictKey]}</span></td>
+        </tr>;
+      })}</tbody>
+    </table>
+    <DayByDay change={change} open={open} />
+  </div>;
+}
+
 export function BehaviorSection({ reading }: { reading: BehaviorReading }) {
   if (reading.status !== "ok") {
     return <section id="behavior"><h2>Site behaviour</h2>
@@ -132,6 +198,11 @@ export function BehaviorSection({ reading }: { reading: BehaviorReading }) {
   }
   const augment = reading.templates.find(({ template }) => template === "augment");
   const mdd = detectableDifference(augment?.views ?? 0);
+  const summary = summarizeTemplates(reading.templates);
+  const { primary, lowVolume, shareByTemplate, totals } = summary;
+  const activeChanges = reading.changes.filter((c) => !c.frozen);
+  const frozenChanges = reading.changes.filter((c) => c.frozen);
+
   return <section id="behavior">
     <h2>Site behaviour</h2>
     <p className={styles.note}>
@@ -147,20 +218,36 @@ export function BehaviorSection({ reading }: { reading: BehaviorReading }) {
         <th scope="col">Next page / 100</th><th scope="col">Overlay clicks</th><th scope="col">Searches</th>
         <th scope="col">Outbound</th><th scope="col">Community</th><th scope="col">Language</th>
       </tr></thead>
-      <tbody>{reading.templates.map((item) => <tr key={item.template}>
-        <th scope="row">{item.template}</th>
-        <td>{number.format(item.views)}</td>
-        <td>{item.engagedSeconds === null ? "—" : Math.round(item.engagedSeconds)}</td>
-        {(["scroll_25", "scroll_50", "scroll_75", "scroll"] as const).map((event) =>
-          <td key={event}>{pct(share(item, event))}</td>)}
-        <td>{per100(item.events.internal_link ?? 0, item.views)}</td>
-        <td>{number.format((item.events.overlay_promo_click ?? 0) + (item.events.overlay_cta_click ?? 0))}</td>
-        <td>{number.format(item.events.entity_search ?? 0)}</td>
-        <td>{number.format(item.events.click ?? 0)}</td>
-        <td>{number.format(item.events.community_click ?? 0)}</td>
-        <td>{number.format(item.events.locale_switch ?? 0)}</td>
-      </tr>)}</tbody>
+      <tbody><TemplateRows rows={primary.length ? primary : reading.templates} shares={shareByTemplate} /></tbody>
+      <tfoot>
+        <tr className={styles.totalRow}>
+          <th scope="row">Site total ({reading.templates.length} templates)</th>
+          <td>{number.format(totals.views)}</td>
+          <td>{totals.engagedSeconds === null ? "—" : Math.round(totals.engagedSeconds)}</td>
+          <td colSpan={4}>Weighted across templates</td>
+          <td>{totals.internalLinksPer100 === null ? "—" : figure(totals.internalLinksPer100)}</td>
+          <td>{number.format(totals.overlayClicks)}</td>
+          <td>{number.format(totals.searches)}</td>
+          <td>{number.format(totals.outbound)}</td>
+          <td>{number.format(totals.community)}</td>
+          <td>{number.format(totals.languageSwitches)}</td>
+        </tr>
+      </tfoot>
     </table></div>
+    {primary.length > 0 && lowVolume.length > 0 ? (
+      <details className={styles.releaseDetails}>
+        <summary>Low-volume templates ({lowVolume.length} under {MIN_SAMPLE} views)</summary>
+        <div className={styles.tableWrap}><table>
+          <thead><tr>
+            <th scope="col">Page type</th><th scope="col">Views</th><th scope="col">Engaged s / view</th>
+            <th scope="col">Scrolled 25%</th><th scope="col">50%</th><th scope="col">75%</th><th scope="col">90%</th>
+            <th scope="col">Next page / 100</th><th scope="col">Overlay clicks</th><th scope="col">Searches</th>
+            <th scope="col">Outbound</th><th scope="col">Community</th><th scope="col">Language</th>
+          </tr></thead>
+          <tbody><TemplateRows rows={lowVolume} shares={shareByTemplate} /></tbody>
+        </table></div>
+      </details>
+    ) : null}
     <div className={styles.pair}>
       <section className={styles.panel} aria-labelledby="behavior-sections">
         <h3 id="behavior-sections">Augment page blocks seen</h3>
@@ -179,6 +266,7 @@ export function BehaviorSection({ reading }: { reading: BehaviorReading }) {
     <section className={styles.panel} aria-labelledby="behavior-next">
       <h3 id="behavior-next">What to try next (suggestions, not measured)</h3>
       <ul className={styles.list}>{nextSteps(reading).map((step) => <li key={step.key} data-status={step.status.kind}>
+        <span className={styles.pill} data-tone={STATUS_TONE[step.status.kind]}>{STATUS_LABEL[step.status.kind]}</span>{" "}
         {step.observation}{step.action ? ` ${step.action}` : ""}
         {step.status.text ? <><br /><strong>{STATUS_LABEL[step.status.kind]}</strong> {step.status.text}</> : null}
       </li>)}</ul>
@@ -186,20 +274,24 @@ export function BehaviorSection({ reading }: { reading: BehaviorReading }) {
     <section className={styles.panel} aria-labelledby="behavior-changes">
       <h3 id="behavior-changes">Did the last changes move anything?</h3>
       <p className={styles.note}>From <code>src/lib/vitals/site-changes.json</code>: up to 14 days before the day a change shipped against up to 14 days from the next day. Engaged time is a mean GA4 only reports as a total, so it is shown, never tested.</p>
-      {reading.changes.length ? reading.changes.map((change, index) => <div key={change.id} className={styles.tableWrap}>
-        <h4>{change.id} · {change.what} · {change.template}</h4>
-        <table>
-          <thead><tr><th scope="col">Metric</th><th scope="col">Before {change.window ? change.window.before.join(" to ") : ""}</th>
-            <th scope="col">After {change.window ? change.window.after.join(" to ") : ""}</th><th scope="col">Reading</th></tr></thead>
-          <tbody>{change.metrics.map((m) => <tr key={m.metric}>
-            <th scope="row">{m.metric}</th><td>{m.before}</td><td>{m.after}</td>
-            <td>{m.tested === false && m.verdict === "flat" ? "Shown only (not tested)" : VERDICT[m.verdict]}</td>
-          </tr>)}</tbody>
-        </table>
-        <DayByDay change={change} open={index === 0} />
-      </div>) : <p>No changes in the ledger.</p>}
+      {reading.changes.length ? <>
+        {activeChanges.map((change, index) => <ChangeBlock key={change.id} change={change} open={index === 0} />)}
+        {frozenChanges.length > 0 ? (
+          <details className={styles.releaseDetails}>
+            <summary>Settled 14-day outcomes ({frozenChanges.length} frozen · zero GA4 quota)</summary>
+            {frozenChanges.map((change) => <ChangeBlock key={change.id} change={change} open={false} />)}
+          </details>
+        ) : null}
+      </> : <p>No changes in the ledger.</p>}
     </section>
   </section>;
+}
+
+function heatLevel(ratio: number | null): "high" | "mid" | "low" | undefined {
+  if (ratio === null || ratio <= 0) return undefined;
+  if (ratio >= 0.15) return "high";
+  if (ratio >= 0.05) return "mid";
+  return "low";
 }
 
 function cohortRow(cohort: Cohort, offsets: number[], lastDay: string, step: number) {
@@ -208,7 +300,10 @@ function cohortRow(cohort: Cohort, offsets: number[], lastDay: string, step: num
     {offsets.map((n) => {
       // day N, or all of week N, is over
       const reached = new Date(Date.parse(cohort.start + "T00:00:00Z") + (n * step + step - 1) * 86400_000).toISOString().slice(0, 10) <= lastDay;
-      return <td key={n}>{reached && cohort.size ? `${Math.round(((cohort.returned[n] ?? 0) / cohort.size) * 100)}% (${cohort.returned[n] ?? 0})` : "—"}</td>;
+      const ratio = reached && cohort.size ? (cohort.returned[n] ?? 0) / cohort.size : null;
+      return <td key={n} data-heat={heatLevel(ratio)}>
+        {reached && cohort.size ? `${Math.round(((cohort.returned[n] ?? 0) / cohort.size) * 100)}% (${cohort.returned[n] ?? 0})` : "—"}
+      </td>;
     })}
   </tr>;
 }
@@ -227,7 +322,7 @@ export function RetentionSection({ reading }: { reading: RetentionReading }) {
       GA cookie; another device or cleared cookies counts as new, and visitors in the EEA, UK and Switzerland are cookieless (no consent banner),
       so they never count as returning. Read these as a lower bound.
     </p>
-    <dl className={styles.inlineMetrics}>
+    <dl className={styles.kpiTiles}>
       <div><dt>Users</dt><dd>{number.format(users)}</dd></div>
       <div><dt>Returning users</dt><dd>{pct(proportion(reading.users.returning, users))}</dd></div>
       <div><dt>Sessions from returning users</dt><dd>{pct(proportion(reading.sessions.returning, sessions))}</dd></div>
@@ -235,16 +330,22 @@ export function RetentionSection({ reading }: { reading: RetentionReading }) {
       <div><dt>Day-7 return</dt><dd>{reading.d7.cohorts ? `${pct(reading.d7)} · ${reading.d7.cohorts} daily cohorts` : "No cohort is 7 days old yet"}</dd></div>
     </dl>
     <div className={styles.pair}>
-      <div className={styles.tableWrap}><table>
-        <thead><tr><th scope="col">Site language (landing page)</th><th scope="col">New sessions</th><th scope="col">Returning sessions</th><th scope="col">Returning share</th></tr></thead>
-        <tbody>{reading.byLanguage.map((row) => <tr key={row.locale}><th scope="row">{row.locale}</th>
-          <td>{number.format(row.new)}</td><td>{number.format(row.returning)}</td><td>{pct(proportion(row.returning, row.new + row.returning))}</td></tr>)}</tbody>
-      </table></div>
-      <div className={styles.tableWrap}><table>
-        <thead><tr><th scope="col">Country</th><th scope="col">New users</th><th scope="col">Returning users</th><th scope="col">Returning share</th></tr></thead>
-        <tbody>{reading.byCountry.map((row) => <tr key={row.country}><th scope="row">{row.country}</th>
-          <td>{number.format(row.new)}</td><td>{number.format(row.returning)}</td><td>{pct(proportion(row.returning, row.new + row.returning))}</td></tr>)}</tbody>
-      </table></div>
+      <section className={styles.panel} aria-labelledby="ret-lang">
+        <h3 id="ret-lang">Site language (landing page)</h3>
+        <div className={styles.tableWrap}><table>
+          <thead><tr><th scope="col">Site language (landing page)</th><th scope="col">New sessions</th><th scope="col">Returning sessions</th><th scope="col">Returning share</th></tr></thead>
+          <tbody>{reading.byLanguage.map((row) => <tr key={row.locale}><th scope="row">{row.locale}</th>
+            <td>{number.format(row.new)}</td><td>{number.format(row.returning)}</td><td>{pct(proportion(row.returning, row.new + row.returning))}</td></tr>)}</tbody>
+        </table></div>
+      </section>
+      <section className={styles.panel} aria-labelledby="ret-country">
+        <h3 id="ret-country">Country</h3>
+        <div className={styles.tableWrap}><table>
+          <thead><tr><th scope="col">Country</th><th scope="col">New users</th><th scope="col">Returning users</th><th scope="col">Returning share</th></tr></thead>
+          <tbody>{reading.byCountry.map((row) => <tr key={row.country}><th scope="row">{row.country}</th>
+            <td>{number.format(row.new)}</td><td>{number.format(row.returning)}</td><td>{pct(proportion(row.returning, row.new + row.returning))}</td></tr>)}</tbody>
+        </table></div>
+      </section>
     </div>
     <details className={styles.releaseDetails}>
       <summary>Daily cohorts · share of first-time users back on day N</summary>

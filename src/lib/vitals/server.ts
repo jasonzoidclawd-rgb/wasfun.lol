@@ -1,5 +1,5 @@
-import { loadGoogleAnalytics } from "./google-analytics";
-import { loadBehaviorAndRetention, SITE_CHANGES } from "./behavior";
+import { combineGoogleAnalytics, loadGoogleAnalyticsHistorical, loadGoogleAnalyticsRealtime } from "./google-analytics";
+import { clearBehaviorCache, loadBehaviorAndRetention, SITE_CHANGES } from "./behavior";
 import { loadDemographics } from "./demographics";
 import { GUIDE_SLUGS } from "@/lib/augments/augment-guides";
 import { verifiedInteractionEntries } from "@/lib/augments/verified-interactions";
@@ -13,6 +13,7 @@ import { loadChannels } from "./channels";
 import { loadOverlayData } from "./overlay-data";
 import { loadDownloadFunnel } from "./download-funnel";
 import { readReports } from "./reports";
+import { ttlCache } from "./overview";
 import { adUnitId, adsensePublisherId } from "@/lib/ads/adsense";
 import { checkoutEnabled } from "@/lib/billing/config";
 import { createServiceClient } from "@/lib/entitlements/server";
@@ -83,23 +84,73 @@ async function readCatalogAndDrift() {
   return { catalogSlugs: new Set(augments.map((a) => a.slug)), drift };
 }
 
-export async function loadVitals(days: 7 | 30 | 90, country?: string) {
-  const [history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue, googleAnalytics, catalogDrift, [behavior, retention], channels, demographics, overlayData, downloadFunnel] = await Promise.all([
+const TEN_MIN_MS = 10 * 60_000;
+const cacheKey = (days: 7 | 30 | 90, country?: string) => `${days}:${country ?? ""}`;
+
+const releasesCache = ttlCache(
+  TEN_MIN_MS,
+  () => releases().catch(() => null),
+  (value) => value !== null,
+);
+const revenueCache = ttlCache(
+  TEN_MIN_MS,
+  (days: 7 | 30 | 90) => loadRevenue(days),
+  (value) => value.adsense.status === "ok" || value.paddle.status === "ok" || value.stripe.status === "ok",
+);
+const gaHistoryCache = ttlCache(
+  TEN_MIN_MS,
+  (key: string) => {
+    const [d, country] = key.split(":");
+    return loadGoogleAnalyticsHistorical(Number(d) as 7 | 30 | 90, country || undefined);
+  },
+  (value) => value.status === "ok",
+);
+const channelsCache = ttlCache(
+  TEN_MIN_MS,
+  (days: 7 | 30 | 90) => loadChannels(days),
+  (value) => value.traffic.status === "ok" || value.file !== null,
+);
+const demographicsCache = ttlCache(
+  TEN_MIN_MS,
+  (days: 7 | 30 | 90) => loadDemographics(days),
+  (value) => value.status === "ok",
+);
+const funnelCache = ttlCache(
+  TEN_MIN_MS,
+  (days: 7 | 30 | 90) => loadDownloadFunnel(days),
+  (value) => value.clicks === "ok" || value.site === "ok" || value.devices === "ok",
+);
+
+export function clearVitalsCache(): void {
+  releasesCache.clear();
+  revenueCache.clear();
+  gaHistoryCache.clear();
+  channelsCache.clear();
+  demographicsCache.clear();
+  funnelCache.clear();
+  clearBehaviorCache();
+}
+
+export async function loadVitals(days: 7 | 30 | 90, country?: string, options?: { fresh?: boolean }) {
+  const fresh = options?.fresh ?? false;
+  const [history, downloads, pipeline, deployment, activeSubscriptions, activity, revenue, gaRealtime, gaHistorical, catalogDrift, [behavior, retention], channels, demographics, overlayData, downloadFunnel] = await Promise.all([
     reports().catch(() => null),
-    releases().catch(() => null),
+    releasesCache.get("all", fresh),
     readPipeline().catch(() => null),
     readFile("public/.well-known/wasfun-release.txt", "utf8").then((value) => value.trim().split("\n")).catch(() => null),
     subscriptions().catch(() => null),
     loadActivity(),
-    loadRevenue(days),
-    loadGoogleAnalytics(days, country),
+    revenueCache.get(days, fresh),
+    loadGoogleAnalyticsRealtime(),
+    gaHistoryCache.get(cacheKey(days, country), fresh),
     readCatalogAndDrift().catch(() => null),
-    loadBehaviorAndRetention(days),
-    loadChannels(days),
-    loadDemographics(days),
+    loadBehaviorAndRetention(days, { fresh }),
+    channelsCache.get(days, fresh),
+    demographicsCache.get(days, fresh),
     loadOverlayData(),
-    loadDownloadFunnel(days),
+    funnelCache.get(days, fresh),
   ]);
+  const googleAnalytics = combineGoogleAnalytics(gaRealtime, gaHistorical);
   const hiddenGuides = catalogDrift ? catalogDrift.drift.hiddenGuideLabels : null;
   const contentDrift = catalogDrift ? { driftedCount: catalogDrift.drift.driftedCount, items: catalogDrift.drift.items } : null;
   const searchLoop = buildSearchLoop({
