@@ -68,6 +68,21 @@ function parsePlayer(raw: unknown): ReplayPlayerStats | string {
   };
 }
 
+/**
+ * Riot's 16.24 replays still carry the augment damage counter but fill it with 0
+ * for every player (measured on 24 replays, 240 players), so a game whose ten
+ * counts are all zero has no data: unknown, never stored as zero. The overlay
+ * does the same; this keeps installs that predate it from writing the zeros.
+ */
+function withoutEmptyAugmentDamage(players: ReplayPlayerStats[]): ReplayPlayerStats[] {
+  if (!players.every((player) => player.augmentDamage === 0)) return players;
+  return players.map((player) => {
+    const rest = { ...player };
+    delete rest.augmentDamage;
+    return rest;
+  });
+}
+
 /** The request body `{ games: [...] }`, checked field by field. */
 export function parseReplayStats(raw: unknown): ReplayStatsParse {
   if (!isRecord(raw) || !Array.isArray(raw.games)) return { ok: false, error: "games missing" };
@@ -89,7 +104,7 @@ export function parseReplayStats(raw: unknown): ReplayStatsParse {
       return { ok: false, error: "repeated champion" };
     }
     if (players.filter((player) => player.team === 100).length !== 5) return { ok: false, error: "teams of five" };
-    games.push({ gameHash: game.gameHash, players });
+    games.push({ gameHash: game.gameHash, players: withoutEmptyAugmentDamage(players) });
   }
   return { ok: true, games };
 }
