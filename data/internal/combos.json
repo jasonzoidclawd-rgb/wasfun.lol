@@ -1,6 +1,6 @@
 {
   "patch": "26.24",
-  "scraped_at": "2026-12-18T01:10:18.488995+00:00",
+  "scraped_at": "2026-12-18T09:55:22.983742+00:00",
   "generated_from": "internal-pool-mechanics",
   "combos": [
     {
@@ -194,6 +194,13 @@
     },
     {
       "champion": "aatrox",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "aatrox",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "A",
@@ -826,6 +833,13 @@
       "champion": "ahri",
       "augment": "Infinite Recursion",
       "augmentSlug": "infinite-recursion",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "ahri",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
       "tier": "A",
       "ref": "mechanical:ability_haste"
     },
@@ -1815,6 +1829,13 @@
       "augmentSlug": "juiced",
       "tier": "A",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "akshan",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "akshan",
@@ -2756,6 +2777,13 @@
     },
     {
       "champion": "alistar",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "alistar",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -3047,6 +3075,13 @@
       "augmentSlug": "holy-snowball",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "ambessa",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "ambessa",
@@ -3687,6 +3722,13 @@
     },
     {
       "champion": "amumu",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "amumu",
       "augment": "Mad Scientist",
       "augmentSlug": "mad-scientist",
       "tier": "A",
@@ -4289,6 +4331,13 @@
     },
     {
       "champion": "anivia",
+      "augment": "Empowered By The Faithful",
+      "augmentSlug": "empowered-by-the-faithful",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "anivia",
       "augment": "Firebrand",
       "augmentSlug": "firebrand",
       "tier": "A",
@@ -4618,6 +4667,13 @@
     },
     {
       "champion": "annie",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "S",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "annie",
       "augment": "Mad Scientist",
       "augmentSlug": "mad-scientist",
       "tier": "S",
@@ -4761,7 +4817,7 @@
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
-      "ref": "mechanical:execute"
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "annie",
@@ -5371,6 +5427,13 @@
       "augmentSlug": "juiced",
       "tier": "S",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "aphelios",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "aphelios",
@@ -6589,6 +6652,13 @@
       "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "aurora",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "aurora",
@@ -7313,6 +7383,13 @@
     },
     {
       "champion": "azir",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "azir",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -7929,6 +8006,13 @@
     },
     {
       "champion": "bard",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "bard",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -8185,6 +8269,13 @@
       "augmentSlug": "holy-snowball",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "belveth",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "belveth",
@@ -8909,6 +9000,13 @@
     },
     {
       "champion": "blitzcrank",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "blitzcrank",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -9431,6 +9529,13 @@
       "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "brand",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "brand",
@@ -10018,7 +10123,7 @@
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
-      "ref": "mechanical:execute"
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "briar",
@@ -10082,6 +10187,13 @@
       "augmentSlug": "infernal-conduit",
       "tier": "A",
       "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "briar",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "briar",
@@ -10603,6 +10715,13 @@
     },
     {
       "champion": "caitlyn",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "caitlyn",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "A",
@@ -11069,6 +11188,13 @@
       "augmentSlug": "juiced",
       "tier": "S",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "camille",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "camille",
@@ -11590,6 +11716,13 @@
     },
     {
       "champion": "cassiopeia",
+      "augment": "Empowered By The Faithful",
+      "augmentSlug": "empowered-by-the-faithful",
+      "tier": "S",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "cassiopeia",
       "augment": "From Downtown",
       "augmentSlug": "from-downtown",
       "tier": "S",
@@ -11706,13 +11839,6 @@
       "augmentSlug": "double-time",
       "tier": "A",
       "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "cassiopeia",
-      "augment": "Empowered By The Faithful",
-      "augmentSlug": "empowered-by-the-faithful",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "cassiopeia",
@@ -12024,6 +12150,13 @@
     },
     {
       "champion": "cassiopeia",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "cassiopeia",
       "augment": "Lonely Warrior",
       "augmentSlug": "lonely-warrior",
       "tier": "C",
@@ -12322,6 +12455,13 @@
       "augmentSlug": "juiced",
       "tier": "A",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "chogath",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "chogath",
@@ -13123,6 +13263,13 @@
     },
     {
       "champion": "corki",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "corki",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "A",
@@ -13501,6 +13648,13 @@
     },
     {
       "champion": "darius",
+      "augment": "Empowered By The Faithful",
+      "augmentSlug": "empowered-by-the-faithful",
+      "tier": "S",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "darius",
       "augment": "Firebrand",
       "augmentSlug": "firebrand",
       "tier": "S",
@@ -13627,13 +13781,6 @@
     },
     {
       "champion": "darius",
-      "augment": "Empowered By The Faithful",
-      "augmentSlug": "empowered-by-the-faithful",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "darius",
       "augment": "Endless Decimation",
       "augmentSlug": "endless-decimation",
       "tier": "A",
@@ -13687,6 +13834,13 @@
       "augmentSlug": "juiced",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "darius",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "darius",
@@ -14625,6 +14779,13 @@
       "augmentSlug": "juiced",
       "tier": "C",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "diana",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "diana",
@@ -15006,6 +15167,13 @@
     },
     {
       "champion": "draven",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "draven",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "A",
@@ -15493,6 +15661,13 @@
       "augmentSlug": "upgrade-ravenous-hydra",
       "tier": "S",
       "ref": "mechanical:on_cast"
+    },
+    {
+      "champion": "drmundo",
+      "augment": "Empowered By The Faithful",
+      "augmentSlug": "empowered-by-the-faithful",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "drmundo",
@@ -16142,6 +16317,13 @@
       "champion": "ekko",
       "augment": "Hands off the Talent",
       "augmentSlug": "hands-off-the-talent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "ekko",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -16805,6 +16987,13 @@
     },
     {
       "champion": "evelynn",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "evelynn",
       "augment": "Mad Scientist",
       "augmentSlug": "mad-scientist",
       "tier": "A",
@@ -17442,6 +17631,13 @@
     },
     {
       "champion": "ezreal",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "ezreal",
       "augment": "Lil' Extra Help",
       "augmentSlug": "lil-extra-help",
       "tier": "A",
@@ -17918,6 +18114,13 @@
     },
     {
       "champion": "fiddlesticks",
+      "augment": "Empowered By The Faithful",
+      "augmentSlug": "empowered-by-the-faithful",
+      "tier": "S",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "fiddlesticks",
       "augment": "Group Hug",
       "augmentSlug": "group-hug",
       "tier": "S",
@@ -18391,6 +18594,13 @@
       "augmentSlug": "juiced",
       "tier": "S",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "fiora",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "fiora",
@@ -19325,6 +19535,13 @@
     },
     {
       "champion": "fizz",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "fizz",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -19538,7 +19755,7 @@
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
-      "ref": "mechanical:execute"
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "galio",
@@ -19927,6 +20144,13 @@
     },
     {
       "champion": "galio",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "galio",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -20077,7 +20301,7 @@
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
-      "ref": "mechanical:execute"
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "gangplank",
@@ -20343,7 +20567,7 @@
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
-      "ref": "mechanical:execute"
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "garen",
@@ -20407,6 +20631,13 @@
       "augmentSlug": "infernal-conduit",
       "tier": "A",
       "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "garen",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "garen",
@@ -20963,6 +21194,13 @@
     },
     {
       "champion": "gnar",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "gnar",
       "augment": "Lil' Extra Help",
       "augmentSlug": "lil-extra-help",
       "tier": "A",
@@ -21576,6 +21814,13 @@
       "augmentSlug": "juiced",
       "tier": "A",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "gragas",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "gragas",
@@ -22370,6 +22615,13 @@
     },
     {
       "champion": "graves",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "graves",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "A",
@@ -23129,7 +23381,7 @@
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
-      "ref": "mechanical:execute"
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "hecarim",
@@ -23193,6 +23445,13 @@
       "augmentSlug": "juiced",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "hecarim",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "hecarim",
@@ -23924,6 +24183,13 @@
     },
     {
       "champion": "heimerdinger",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "heimerdinger",
       "augment": "Lonely Warrior",
       "augmentSlug": "lonely-warrior",
       "tier": "C",
@@ -24435,6 +24701,13 @@
     },
     {
       "champion": "hwei",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "hwei",
       "augment": "Lonely Warrior",
       "augmentSlug": "lonely-warrior",
       "tier": "C",
@@ -24796,6 +25069,13 @@
       "augmentSlug": "juiced",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "illaoi",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "illaoi",
@@ -25366,6 +25646,13 @@
     },
     {
       "champion": "irelia",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "irelia",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "S",
@@ -26367,6 +26654,13 @@
     },
     {
       "champion": "ivern",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "ivern",
       "augment": "Lonely Warrior",
       "augmentSlug": "lonely-warrior",
       "tier": "C",
@@ -27032,6 +27326,13 @@
     },
     {
       "champion": "janna",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "janna",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -27295,6 +27596,13 @@
       "augmentSlug": "juiced",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "jarvaniv",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "jarvaniv",
@@ -28390,6 +28698,13 @@
     },
     {
       "champion": "jhin",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "jhin",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "A",
@@ -28971,6 +29286,13 @@
     },
     {
       "champion": "jinx",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "jinx",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "A",
@@ -29430,6 +29752,13 @@
       "augmentSlug": "juiced",
       "tier": "S",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "kaisa",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "kaisa",
@@ -30088,6 +30417,13 @@
       "augmentSlug": "juiced",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "kalista",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "kalista",
@@ -30863,6 +31199,13 @@
       "champion": "karma",
       "augment": "Hellbent",
       "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "karma",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -31113,6 +31456,13 @@
     },
     {
       "champion": "karthus",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "karthus",
       "augment": "Mad Scientist",
       "augmentSlug": "mad-scientist",
       "tier": "A",
@@ -31780,6 +32130,13 @@
       "champion": "kassadin",
       "augment": "Hellbent",
       "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "kassadin",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -32716,6 +33073,13 @@
     },
     {
       "champion": "kayn",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "kayn",
       "augment": "Lil' Extra Help",
       "augmentSlug": "lil-extra-help",
       "tier": "A",
@@ -33292,6 +33656,13 @@
       "champion": "kennen",
       "augment": "Infinite Recursion",
       "augmentSlug": "infinite-recursion",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "kennen",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
       "tier": "A",
       "ref": "mechanical:ability_haste"
     },
@@ -33955,6 +34326,13 @@
     },
     {
       "champion": "khazix",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "khazix",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "S",
@@ -34543,6 +34921,13 @@
     },
     {
       "champion": "kindred",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "kindred",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "S",
@@ -34974,6 +35359,13 @@
       "augmentSlug": "holy-snowball",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "kled",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "kled",
@@ -35996,6 +36388,13 @@
       "augmentSlug": "juiced",
       "tier": "S",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "ksante",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "ksante",
@@ -36958,6 +37357,13 @@
     },
     {
       "champion": "leblanc",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "leblanc",
       "augment": "Lonely Warrior",
       "augmentSlug": "lonely-warrior",
       "tier": "C",
@@ -37305,6 +37711,13 @@
       "augmentSlug": "holy-snowball",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "leesin",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "leesin",
@@ -38043,6 +38456,13 @@
     },
     {
       "champion": "leona",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "leona",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -38179,7 +38599,7 @@
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
-      "ref": "mechanical:execute"
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "lillia",
@@ -38586,6 +39006,13 @@
       "augmentSlug": "juiced",
       "tier": "C",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "lillia",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "lillia",
@@ -39216,6 +39643,13 @@
       "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "lissandra",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "lissandra",
@@ -39807,6 +40241,13 @@
     },
     {
       "champion": "locke",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "locke",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -40105,6 +40546,13 @@
       "augmentSlug": "juiced",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "lucian",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "lucian",
@@ -40524,7 +40972,7 @@
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
-      "ref": "mechanical:execute"
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "lulu",
@@ -40903,6 +41351,13 @@
       "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "lulu",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "lulu",
@@ -41529,6 +41984,13 @@
     },
     {
       "champion": "lux",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "lux",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -41750,6 +42212,13 @@
       "augmentSlug": "juiced",
       "tier": "A",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "malphite",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "malphite",
@@ -42530,6 +42999,13 @@
     },
     {
       "champion": "malzahar",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "malzahar",
       "augment": "Mad Scientist",
       "augmentSlug": "mad-scientist",
       "tier": "A",
@@ -43135,7 +43611,7 @@
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
-      "ref": "mechanical:execute"
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "maokai",
@@ -43440,6 +43916,13 @@
     },
     {
       "champion": "maokai",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "maokai",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -43675,6 +44158,13 @@
       "augmentSlug": "juiced",
       "tier": "S",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "masteryi",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "masteryi",
@@ -44039,6 +44529,13 @@
       "augmentSlug": "double-time",
       "tier": "A",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "mel",
+      "augment": "Empowered By The Faithful",
+      "augmentSlug": "empowered-by-the-faithful",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "mel",
@@ -44458,7 +44955,7 @@
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
-      "ref": "mechanical:execute"
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "milio",
@@ -44882,6 +45379,13 @@
     },
     {
       "champion": "milio",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "milio",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -45166,6 +45670,13 @@
       "augmentSlug": "juiced",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "missfortune",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "missfortune",
@@ -45648,7 +46159,7 @@
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
-      "ref": "mechanical:execute"
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "monkeyking",
@@ -45740,6 +46251,13 @@
       "augmentSlug": "juiced",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "monkeyking",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "monkeyking",
@@ -46156,6 +46674,13 @@
     },
     {
       "champion": "mordekaiser",
+      "augment": "Empowered By The Faithful",
+      "augmentSlug": "empowered-by-the-faithful",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "mordekaiser",
       "augment": "Firebrand",
       "augmentSlug": "firebrand",
       "tier": "A",
@@ -46411,7 +46936,7 @@
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
-      "ref": "mechanical:execute"
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "morgana",
@@ -46814,6 +47339,13 @@
     },
     {
       "champion": "morgana",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "morgana",
       "augment": "Lonely Warrior",
       "augmentSlug": "lonely-warrior",
       "tier": "C",
@@ -47083,7 +47615,7 @@
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
-      "ref": "mechanical:execute"
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "naafiri",
@@ -47154,6 +47686,13 @@
       "augmentSlug": "juiced",
       "tier": "A",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "naafiri",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "naafiri",
@@ -48123,6 +48662,13 @@
     },
     {
       "champion": "nami",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "nami",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -48344,6 +48890,13 @@
       "augmentSlug": "juiced",
       "tier": "A",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "nasus",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "nasus",
@@ -48756,7 +49309,7 @@
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
-      "ref": "mechanical:execute"
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "nautilus",
@@ -49149,6 +49702,13 @@
       "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "nautilus",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "nautilus",
@@ -49715,7 +50275,7 @@
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
-      "ref": "mechanical:execute"
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "nidalee",
@@ -50181,6 +50741,13 @@
     },
     {
       "champion": "nilah",
+      "augment": "Empowered By The Faithful",
+      "augmentSlug": "empowered-by-the-faithful",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "nilah",
       "augment": "Empyrean Promise",
       "augmentSlug": "empyrean-promise",
       "tier": "A",
@@ -50227,6 +50794,13 @@
       "augmentSlug": "holy-snowball",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "nilah",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "nilah",
@@ -50913,6 +51487,13 @@
       "augmentSlug": "juiced",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "nocturne",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "nocturne",
@@ -51749,6 +52330,13 @@
     },
     {
       "champion": "nunu",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "nunu",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -51933,6 +52521,13 @@
       "champion": "olaf",
       "augment": "Heavy Is The Crown",
       "augmentSlug": "heavy-is-the-crown",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "olaf",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
       "tier": "A",
       "ref": "mechanical:attack_speed"
     },
@@ -52628,6 +53223,13 @@
       "augmentSlug": "juiced",
       "tier": "A",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "orianna",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "orianna",
@@ -53646,6 +54248,13 @@
     },
     {
       "champion": "pantheon",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "pantheon",
       "augment": "Lil' Extra Help",
       "augmentSlug": "lil-extra-help",
       "tier": "A",
@@ -54188,7 +54797,7 @@
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
-      "ref": "mechanical:execute"
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "poppy",
@@ -54259,6 +54868,13 @@
       "augmentSlug": "juiced",
       "tier": "A",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "poppy",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "poppy",
@@ -54755,7 +55371,7 @@
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
-      "ref": "mechanical:execute"
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "pyke",
@@ -54826,6 +55442,13 @@
       "augmentSlug": "juiced",
       "tier": "A",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "pyke",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "pyke",
@@ -55480,6 +56103,13 @@
     },
     {
       "champion": "qiyana",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "qiyana",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "A",
@@ -56012,6 +56642,13 @@
     },
     {
       "champion": "quinn",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "quinn",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "A",
@@ -56880,6 +57517,13 @@
     },
     {
       "champion": "rakan",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "rakan",
       "augment": "Lonely Warrior",
       "augmentSlug": "lonely-warrior",
       "tier": "C",
@@ -57465,6 +58109,13 @@
       "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "rammus",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "rammus",
@@ -57811,6 +58462,13 @@
     },
     {
       "champion": "reksai",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "reksai",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "S",
@@ -58059,7 +58717,7 @@
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
-      "ref": "mechanical:execute"
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "reksai",
@@ -58742,6 +59400,13 @@
     },
     {
       "champion": "rell",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "rell",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -58956,6 +59621,13 @@
       "augmentSlug": "double-time",
       "tier": "A",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "renata",
+      "augment": "Empowered By The Faithful",
+      "augmentSlug": "empowered-by-the-faithful",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "renata",
@@ -59298,7 +59970,7 @@
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
-      "ref": "mechanical:execute"
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "renekton",
@@ -59355,6 +60027,13 @@
       "augmentSlug": "infernal-conduit",
       "tier": "A",
       "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "renekton",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "renekton",
@@ -59971,6 +60650,13 @@
       "augmentSlug": "hellbent",
       "tier": "S",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "rengar",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "rengar",
@@ -60534,6 +61220,13 @@
     },
     {
       "champion": "riven",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "riven",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "A",
@@ -60947,6 +61640,13 @@
     },
     {
       "champion": "rumble",
+      "augment": "Empowered By The Faithful",
+      "augmentSlug": "empowered-by-the-faithful",
+      "tier": "S",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "rumble",
       "augment": "Firebrand",
       "augmentSlug": "firebrand",
       "tier": "S",
@@ -61066,13 +61766,6 @@
     },
     {
       "champion": "rumble",
-      "augment": "Empowered By The Faithful",
-      "augmentSlug": "empowered-by-the-faithful",
-      "tier": "A",
-      "ref": "mechanical:execute"
-    },
-    {
-      "champion": "rumble",
       "augment": "Eureka",
       "augmentSlug": "eureka",
       "tier": "A",
@@ -61096,6 +61789,13 @@
       "champion": "rumble",
       "augment": "Infinite Recursion",
       "augmentSlug": "infinite-recursion",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "rumble",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
       "tier": "A",
       "ref": "mechanical:ability_haste"
     },
@@ -61696,6 +62396,13 @@
     },
     {
       "champion": "ryze",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "S",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "ryze",
       "augment": "Mad Scientist",
       "augmentSlug": "mad-scientist",
       "tier": "S",
@@ -62431,6 +63138,13 @@
     },
     {
       "champion": "samira",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "samira",
       "augment": "Lil' Extra Help",
       "augmentSlug": "lil-extra-help",
       "tier": "A",
@@ -63103,6 +63817,13 @@
     },
     {
       "champion": "sejuani",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "sejuani",
       "augment": "Mad Scientist",
       "augmentSlug": "mad-scientist",
       "tier": "A",
@@ -63695,6 +64416,13 @@
       "augmentSlug": "juiced",
       "tier": "A",
       "ref": "mechanical:mana_scaling"
+    },
+    {
+      "champion": "senna",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "senna",
@@ -64545,6 +65273,13 @@
     },
     {
       "champion": "seraphine",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "seraphine",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -64822,6 +65557,13 @@
       "augmentSlug": "hellbent",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "sett",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "sett",
@@ -65378,6 +66120,13 @@
     },
     {
       "champion": "shaco",
+      "augment": "Empowered By The Faithful",
+      "augmentSlug": "empowered-by-the-faithful",
+      "tier": "S",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "shaco",
       "augment": "Endless Decimation",
       "augmentSlug": "endless-decimation",
       "tier": "S",
@@ -65452,6 +66201,13 @@
       "augmentSlug": "juiced",
       "tier": "S",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "shaco",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "shaco",
@@ -65662,13 +66418,6 @@
       "augmentSlug": "double-time",
       "tier": "A",
       "ref": "mechanical:mana_scaling"
-    },
-    {
-      "champion": "shaco",
-      "augment": "Empowered By The Faithful",
-      "augmentSlug": "empowered-by-the-faithful",
-      "tier": "A",
-      "ref": "mechanical:execute"
     },
     {
       "champion": "shaco",
@@ -66673,6 +67422,13 @@
     },
     {
       "champion": "sion",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "sion",
       "augment": "Lonely Warrior",
       "augmentSlug": "lonely-warrior",
       "tier": "A",
@@ -67086,6 +67842,13 @@
     },
     {
       "champion": "sivir",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "sivir",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "A",
@@ -67439,7 +68202,7 @@
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
-      "ref": "mechanical:execute"
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "skarner",
@@ -67475,6 +68238,13 @@
       "augmentSlug": "infernal-conduit",
       "tier": "A",
       "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "skarner",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "skarner",
@@ -68020,7 +68790,7 @@
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
-      "ref": "mechanical:execute"
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "smolder",
@@ -68063,6 +68833,13 @@
       "augmentSlug": "infernal-conduit",
       "tier": "A",
       "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "smolder",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "smolder",
@@ -69319,6 +70096,13 @@
     },
     {
       "champion": "soraka",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "soraka",
       "augment": "Lonely Warrior",
       "augmentSlug": "lonely-warrior",
       "tier": "C",
@@ -69567,7 +70351,7 @@
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
-      "ref": "mechanical:execute"
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "swain",
@@ -69967,6 +70751,13 @@
       "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "swain",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "swain",
@@ -70684,6 +71475,13 @@
     },
     {
       "champion": "sylas",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "sylas",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -71192,6 +71990,13 @@
       "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "syndra",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "syndra",
@@ -71843,6 +72648,13 @@
       "augmentSlug": "juiced",
       "tier": "C",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "tahmkench",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "tahmkench",
@@ -72522,6 +73334,13 @@
       "augmentSlug": "infernal-conduit",
       "tier": "A",
       "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "talon",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "talon",
@@ -74107,6 +74926,13 @@
     },
     {
       "champion": "thresh",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "thresh",
       "augment": "Lonely Warrior",
       "augmentSlug": "lonely-warrior",
       "tier": "C",
@@ -74361,6 +75187,13 @@
       "champion": "tristana",
       "augment": "Heavy Is The Crown",
       "augmentSlug": "heavy-is-the-crown",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "tristana",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
       "tier": "A",
       "ref": "mechanical:attack_speed"
     },
@@ -74863,6 +75696,13 @@
     },
     {
       "champion": "trundle",
+      "augment": "Empowered By The Faithful",
+      "augmentSlug": "empowered-by-the-faithful",
+      "tier": "A",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "trundle",
       "augment": "Firebrand",
       "augmentSlug": "firebrand",
       "tier": "A",
@@ -74886,6 +75726,13 @@
       "champion": "trundle",
       "augment": "Heavy Is The Crown",
       "augmentSlug": "heavy-is-the-crown",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "trundle",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
       "tier": "A",
       "ref": "mechanical:attack_speed"
     },
@@ -75486,6 +76333,13 @@
     },
     {
       "champion": "tryndamere",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "tryndamere",
       "augment": "Lil' Extra Help",
       "augmentSlug": "lil-extra-help",
       "tier": "A",
@@ -75924,6 +76778,13 @@
       "augmentSlug": "jeweled-gauntlet",
       "tier": "S",
       "ref": "mechanical:ability_crit"
+    },
+    {
+      "champion": "twistedfate",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "S",
+      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "twistedfate",
@@ -76753,6 +77614,13 @@
     },
     {
       "champion": "twitch",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "twitch",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "A",
@@ -77154,6 +78022,13 @@
       "champion": "udyr",
       "augment": "Holy Snowball",
       "augmentSlug": "holy-snowball",
+      "tier": "S",
+      "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "udyr",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
       "tier": "S",
       "ref": "mechanical:ability_haste"
     },
@@ -77702,6 +78577,13 @@
       "augmentSlug": "juiced",
       "tier": "S",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "urgot",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "urgot",
@@ -78384,6 +79266,13 @@
     },
     {
       "champion": "varus",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "S",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "varus",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "S",
@@ -79032,6 +79921,13 @@
       "augmentSlug": "juiced",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "vayne",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "vayne",
@@ -79788,6 +80684,13 @@
       "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "veigar",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "veigar",
@@ -80449,6 +81352,13 @@
     },
     {
       "champion": "velkoz",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "velkoz",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -80995,6 +81905,13 @@
     },
     {
       "champion": "vex",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "vex",
       "augment": "Lonely Warrior",
       "augmentSlug": "lonely-warrior",
       "tier": "C",
@@ -81391,6 +82308,13 @@
       "augmentSlug": "juiced",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "vi",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "vi",
@@ -81940,6 +82864,13 @@
     },
     {
       "champion": "viego",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "viego",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "A",
@@ -82363,7 +83294,7 @@
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
-      "ref": "mechanical:execute"
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "viktor",
@@ -82796,6 +83727,13 @@
       "champion": "viktor",
       "augment": "Hellbent",
       "augmentSlug": "hellbent",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "viktor",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
       "tier": "C",
       "ref": "mechanical:ad_scaling"
     },
@@ -83347,6 +84285,13 @@
     },
     {
       "champion": "vladimir",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "vladimir",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -83603,6 +84548,13 @@
       "augmentSlug": "juiced",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "volibear",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "volibear",
@@ -84170,6 +85122,13 @@
       "augmentSlug": "juiced",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "warwick",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "warwick",
@@ -84817,6 +85776,13 @@
     },
     {
       "champion": "xayah",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "xayah",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "A",
@@ -85643,6 +86609,13 @@
     },
     {
       "champion": "xerath",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "xerath",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -85934,6 +86907,13 @@
       "augmentSlug": "infernal-conduit",
       "tier": "A",
       "ref": "mechanical:ability_haste"
+    },
+    {
+      "champion": "xinzhao",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "xinzhao",
@@ -86721,6 +87701,13 @@
     },
     {
       "champion": "yasuo",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "yasuo",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "A",
@@ -87285,6 +88272,13 @@
       "augmentSlug": "holy-snowball",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "yone",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "yone",
@@ -87873,6 +88867,13 @@
       "augmentSlug": "juiced",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "yorick",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "yorick",
@@ -88555,6 +89556,13 @@
     },
     {
       "champion": "yunara",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "yunara",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "A",
@@ -88961,6 +89969,13 @@
     },
     {
       "champion": "yuumi",
+      "augment": "Empowered By The Faithful",
+      "augmentSlug": "empowered-by-the-faithful",
+      "tier": "S",
+      "ref": "mechanical:dot_synergy"
+    },
+    {
+      "champion": "yuumi",
       "augment": "Eureka",
       "augmentSlug": "eureka",
       "tier": "S",
@@ -89000,6 +90015,13 @@
       "augmentSlug": "jeweled-gauntlet",
       "tier": "S",
       "ref": "mechanical:ability_crit"
+    },
+    {
+      "champion": "yuumi",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "S",
+      "ref": "mechanical:ability_haste"
     },
     {
       "champion": "yuumi",
@@ -89594,7 +90616,7 @@
       "augment": "Empowered By The Faithful",
       "augmentSlug": "empowered-by-the-faithful",
       "tier": "A",
-      "ref": "mechanical:execute"
+      "ref": "mechanical:dot_synergy"
     },
     {
       "champion": "zaahen",
@@ -89686,6 +90708,13 @@
       "augmentSlug": "juiced",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "zaahen",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "zaahen",
@@ -90508,6 +91537,13 @@
     },
     {
       "champion": "zac",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
+    },
+    {
+      "champion": "zac",
       "augment": "Lil' Extra Help",
       "augmentSlug": "lil-extra-help",
       "tier": "C",
@@ -90883,6 +91919,13 @@
       "augmentSlug": "holy-snowball",
       "tier": "A",
       "ref": "mechanical:dash_synergy"
+    },
+    {
+      "champion": "zed",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "zed",
@@ -91436,6 +92479,13 @@
       "augmentSlug": "juiced",
       "tier": "A",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "zeri",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "A",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "zeri",
@@ -92195,6 +93245,13 @@
     },
     {
       "champion": "ziggs",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:ad_scaling"
+    },
+    {
+      "champion": "ziggs",
       "augment": "Light 'Em Up!",
       "augmentSlug": "light-em-up",
       "tier": "C",
@@ -92717,6 +93774,13 @@
       "augmentSlug": "hellbent",
       "tier": "C",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "zilean",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "zilean",
@@ -93767,6 +94831,13 @@
       "augmentSlug": "juiced",
       "tier": "C",
       "ref": "mechanical:on_hit"
+    },
+    {
+      "champion": "zyra",
+      "augment": "King Me",
+      "augmentSlug": "king-me",
+      "tier": "C",
+      "ref": "mechanical:attack_speed"
     },
     {
       "champion": "zyra",

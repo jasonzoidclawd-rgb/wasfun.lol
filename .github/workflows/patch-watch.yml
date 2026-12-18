@@ -37,8 +37,9 @@ jobs:
       - name: Compare Riot, CommunityDragon and ARAMKit with the published data
         id: check
         env:
-          # also watch the AramHex gap filler (keep in step with update-data.yml)
-          WASFUN_ARAMHEX_LANE: "on"
+          # also watch the AramHex gap filler (keep in step with update-data.yml;
+          # off since 2026-12-18 until commercial use is granted)
+          WASFUN_ARAMHEX_LANE: "off"
         run: |
           python3 scripts/check_upstream_change.py > upstream.json
           cat upstream.json

@@ -142,8 +142,8 @@
       "text": "Vous gagnez de l'accélération de compétence équivalente à 30% de votre puissance."
     },
     "ARAM_FeyMagic": {
-      "source": "25a9e6bb2883f5eb",
-      "text": "Infliger des dégâts aux ennemis avec votre compétence ultime les métamorphose en bestioles inoffensives pendant 2 sec, durant lesquelles leur vitesse de déplacement de base est réduite de 60, et les désarme pendant la même durée (délai de récupération de 15 sec par cible)."
+      "source": "3b0eccddb3cb405f",
+      "text": "Infliger des dégâts aux ennemis avec votre compétence ultime les métamorphose en bestioles inoffensives pendant 2 sec, durant lesquelles leur vitesse de déplacement de base est réduite de 60, et les désarme pendant la même durée (délai de récupération de 15 sec par cible et par lancement)."
     },
     "ARAM_Firebrand": {
       "source": "d1aa93d6a6b219ed",
@@ -566,8 +566,8 @@
       "text": "Après avoir lancé une compétence, votre prochaine attaque de base à l'impact dans les 10 sec est renforcée et inflige 25 – 125 (selon le niveau) (+ 220% de l'armure bonus) pts de dégâts physiques bonus à la cible et aux ennemis alentour."
     },
     "BEES": {
-      "source": "910d05b095efc485",
-      "text": "Toucher un champion ennemi avec une compétence vous fait lancer sur lui une ruche qui met 1,1 sec à arriver et qui, à son arrivée, explose dans un rayon de 425 et fait assaillir les champions ennemis touchés par des abeilles pendant 2 sec (délai de récupération de 15 – 10 (selon le niveau) sec). Tant qu'elles sont assaillies, les cibles subissent「 75 – 140 (selon le niveau) (+ 150% des dégâts d'attaque bonus) (+ 70% de la puissance) pts de dégâts magiques 」「 18,75 – 35 (selon le niveau) (+ 37,5% des dégâts d'attaque bonus) (+ 17,5% de la puissance) pts de dégâts magiques toutes les 0,5 sec 」sur la durée, subissent les effets à l'impact avec 40% d'efficacité toutes les 0,5 sec (4 fois au total) et sont ralenties de 20%. Les dégâts de cet augment comptent comme des dégâts de zone persistants et peuvent donc déclencher des effets de sort."
+      "source": "517da23323141ee1",
+      "text": "Toucher un champion ennemi avec une compétence vous fait lancer sur lui une ruche qui met 1,1 sec à arriver et qui, à son arrivée, explose dans un rayon de 425 et fait assaillir les champions ennemis touchés par des abeilles pendant 2 sec (délai de récupération de 15 – 10 (selon le niveau) sec). Tant qu'elles sont assaillies, les cibles subissent「 75 – 140 (selon le niveau) (+ 150% des dégâts d'attaque bonus) (+ 70% de la puissance) pts de dégâts magiques 」「 18,75 – 35 (selon le niveau) (+ 37,5% des dégâts d'attaque bonus) (+ 17,5% de la puissance) pts de dégâts magiques toutes les 0,5 sec 」sur la durée, subissent les effets à l'impact avec 40% d'efficacité toutes les 0,25 sec pendant la première seconde (4 fois au total) et sont ralenties de 20%. Les dégâts de cet augment comptent comme des dégâts de zone persistants et peuvent donc déclencher des effets de sort."
     },
     "BigShot": {
       "source": "afe4fefc19e6ca82",
@@ -586,8 +586,8 @@
       "text": "Améliore une compétence de votre champion dotée d'un effet d'attaque de base renforcée : l'attaque est encore renforcée et inflige 30% de dégâts supplémentaires à la cible ainsi que 30% de ses dégâts aux ennemis proches."
     },
     "BouncingBees": {
-      "source": "976451beed7c981a",
-      "text": "Après avoir lancé une compétence, votre prochaine attaque de base est renforcée et fait rebondir une abeille de la cible principale vers le champion ennemi le plus proche à moins de 700 unités d'elle, infligeant à son arrivée 60% des dégâts de l'attaque déclenchante. De plus, des quêtes vous sont attribuées, qui exigent de faire rebondir des abeilles sur des champions ennemis un certain nombre de fois. Il existe trois paliers de quête, et chaque palier terminé vous récompense avec des dégâts d'attaque bonus et un rebond d'abeille supplémentaire sur l'attaque renforcée, qui repart de la nouvelle cible à chaque rebond, formant une chaîne d'attaques d'abeilles."
+      "source": "57aabf6268981fb6",
+      "text": "Après avoir lancé une compétence, votre prochaine instance de dégâts de base est renforcée et fait rebondir une abeille de la cible principale vers le champion ennemi le plus proche à moins de 700 unités d'elle, infligeant à son arrivée 60% des dégâts de l'attaque déclenchante. De plus, des quêtes vous sont attribuées, qui exigent de faire rebondir des abeilles sur des champions ennemis un certain nombre de fois. Il existe trois paliers de quête, et chaque palier terminé vous récompense avec des dégâts d'attaque bonus et un rebond d'abeille supplémentaire sur l'attaque renforcée, qui repart de la nouvelle cible à chaque rebond, formant une chaîne d'attaques d'abeilles."
     },
     "BrassBlast": {
       "source": "baf90a0115443e10",
@@ -854,8 +854,8 @@
       "text": "Améliore une compétence de votre champion : elle inflige 25% de dégâts supplémentaires et, au lancement, vous fait effectuer une ruée de 450 unités dans la direction opposée à celle à laquelle vous faites face. La vitesse de la ruée est de 1500."
     },
     "Salvation": {
-      "source": "dcf13aba0538a203",
-      "text": "Lorsque vous passez sous 50% de vos PV max, vous libérez une onde de choc qui se propage depuis votre position sur 1200 unités, infligeant 100 – 500 (selon le niveau) (+ 125% des dégâts d'attaque bonus) (+ 75% de la puissance) pts de dégâts magiques aux ennemis touchés et soignant vous et les champions alliés touchés de 200 – 550 (selon le niveau) (+ 200% des dégâts d'attaque bonus) (+ 120% de la puissance) PV (délai de récupération de 70 sec). Les champions ennemis touchés dans les 600 premières unités de l'onde de choc sont repoussés de 450 – 100 (selon la distance parcourue) unités. Cet effet se déclenche quand même si vous subissez des dégâts alors que vous êtes déjà sous 50% de vos PV max."
+      "source": "cf55daf983b9b065",
+      "text": "Lorsque vous passez sous 50% de vos PV max, vous libérez après un délai de 0,5 sec une onde de choc qui se propage depuis votre position sur 1200 unités, soignant vous et les champions alliés touchés de 200 – 550 (selon le niveau) (+ 200% des dégâts d'attaque bonus) (+ 120% de la puissance) PV (délai de récupération de 70 sec). Les champions ennemis touchés dans les 600 premières unités de l'onde de choc subissent 100 – 500 (selon le niveau) (+ 125% des dégâts d'attaque bonus) (+ 75% de la puissance) pts de dégâts magiques et sont repoussés de 450 – 100 (selon la distance parcourue) unités. Cet effet se déclenche quand même si vous subissez des dégâts alors que vous êtes déjà sous 50% de vos PV max."
     },
     "SapMagic": {
       "source": "7233899f77bf74d6",

@@ -3,7 +3,7 @@
   "branch": "pbe",
   "lane": "preview",
   "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-  "observed_at": "2026-12-18T01:24:29.764175Z",
+  "observed_at": "2026-12-18T10:11:18.148079Z",
   "status": "fresh",
   "events": [
     {
@@ -358,7 +358,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "augment",
       "fields_changed": [
         "tooltip",
@@ -388,7 +388,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8488180+branch.main.content.beta",
       "observed_cycles": 2,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -2427,7 +2427,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "augment",
       "fields_changed": [
         "formulas.Damage.1.Coefficient",
@@ -2457,7 +2457,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8488180+branch.main.content.beta",
       "observed_cycles": 2,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -2645,7 +2645,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "augment",
       "fields_changed": [
         "tooltip"
@@ -2662,7 +2662,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8470040+branch.main.content.beta",
       "observed_cycles": 5,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -2902,7 +2902,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "augment",
       "fields_changed": [
         "values.Augment_AloneTime_ScatterBomb.CDRefundPerc",
@@ -2920,7 +2920,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -3550,7 +3550,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "augment",
       "fields_changed": [
         "tooltip"
@@ -3567,7 +3567,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -3767,7 +3767,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "augment",
       "fields_changed": [
         "tooltip"
@@ -3796,7 +3796,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -3861,7 +3861,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "augment",
       "fields_changed": [
         "values.UpgradeLifesteal",
@@ -3891,7 +3891,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8483856+branch.main.content.beta",
       "observed_cycles": 3,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -3960,7 +3960,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.attackDamagePerLevel",
@@ -3978,7 +3978,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -4169,7 +4169,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.attackDamagePerLevel",
@@ -4187,7 +4187,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -4327,7 +4327,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.attackDamagePerLevel",
@@ -4345,7 +4345,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -4487,7 +4487,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.armorPerLevel"
@@ -4504,7 +4504,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -4522,7 +4522,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.armorPerLevel"
@@ -4539,7 +4539,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -4557,7 +4557,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.armorPerLevel"
@@ -4574,7 +4574,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -4592,7 +4592,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.armorPerLevel"
@@ -4609,7 +4609,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -4627,7 +4627,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.armorPerLevel"
@@ -4644,7 +4644,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -5609,7 +5609,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.attackDamagePerLevel",
@@ -5627,7 +5627,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -5750,7 +5750,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.armorPerLevel"
@@ -5767,7 +5767,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8488180+branch.main.content.beta",
       "observed_cycles": 2,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -5965,7 +5965,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.armorPerLevel"
@@ -5982,7 +5982,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -6421,7 +6421,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.attackDamagePerLevel",
@@ -6439,7 +6439,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -6858,7 +6858,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.attackDamagePerLevel",
@@ -6876,7 +6876,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -6894,7 +6894,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.armorPerLevel"
@@ -6911,7 +6911,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -7506,7 +7506,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.armorPerLevel"
@@ -7523,7 +7523,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -7541,7 +7541,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.armorPerLevel"
@@ -7558,7 +7558,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -7578,7 +7578,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.attackDamagePerLevel",
@@ -7596,7 +7596,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -7750,7 +7750,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "champion",
       "fields_changed": [
         "base_stats.attackDamagePerLevel",
@@ -7768,7 +7768,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -7879,7 +7879,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -7894,7 +7894,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -8005,7 +8005,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "categories",
@@ -8024,7 +8024,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -8042,7 +8042,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -8059,7 +8059,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8483856+branch.main.content.beta",
       "observed_cycles": 3,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -8077,7 +8077,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -8094,7 +8094,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -8112,7 +8112,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -8129,7 +8129,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -8324,7 +8324,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -8341,7 +8341,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -8359,7 +8359,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -8376,7 +8376,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -8394,7 +8394,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -8411,7 +8411,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -8435,7 +8435,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -8450,7 +8450,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -8474,7 +8474,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -8489,7 +8489,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8483856+branch.main.content.beta",
       "observed_cycles": 3,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -8577,7 +8577,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -8594,7 +8594,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -8612,7 +8612,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -8629,7 +8629,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -8653,7 +8653,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -8668,7 +8668,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {},
@@ -9092,7 +9092,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -9107,7 +9107,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -9130,7 +9130,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -9145,7 +9145,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -9234,7 +9234,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -9251,7 +9251,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -9269,7 +9269,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -9286,7 +9286,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8483856+branch.main.content.beta",
       "observed_cycles": 3,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -9479,7 +9479,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -9496,7 +9496,7 @@
       "first_seen_cycle": "pbe-cycle-16.14.7942794+branch.releases-16-14.content.release",
       "observed_cycles": 9,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z",
+      "last_seen_at": "2026-12-18T10:11:18.148079Z",
       "landed_at": "2026-09-10T08:39:45.762098Z"
     },
     {
@@ -9515,7 +9515,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -9532,7 +9532,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -9550,7 +9550,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -9567,7 +9567,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -9589,7 +9589,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -9604,7 +9604,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -9664,7 +9664,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -9679,7 +9679,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -9703,7 +9703,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -9718,7 +9718,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8483856+branch.main.content.beta",
       "observed_cycles": 3,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -9741,7 +9741,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -9756,7 +9756,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -9778,7 +9778,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -9793,7 +9793,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -9829,7 +9829,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "categories",
@@ -9848,7 +9848,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -9882,7 +9882,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "categories",
@@ -9900,7 +9900,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -9918,7 +9918,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -9935,7 +9935,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -10240,7 +10240,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -10255,7 +10255,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -10349,7 +10349,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -10364,7 +10364,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -10387,7 +10387,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -10402,7 +10402,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -10424,7 +10424,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -10439,7 +10439,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -10459,7 +10459,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "cost",
@@ -10477,7 +10477,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -10737,7 +10737,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -10754,7 +10754,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8465341+branch.main.content.beta",
       "observed_cycles": 6,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -10785,7 +10785,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "categories",
@@ -10804,7 +10804,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -10833,7 +10833,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "categories",
@@ -10851,7 +10851,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8483856+branch.main.content.beta",
       "observed_cycles": 3,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -10869,7 +10869,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -10886,7 +10886,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -10904,7 +10904,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -10921,7 +10921,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -10974,7 +10974,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -10991,7 +10991,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -11009,7 +11009,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -11026,7 +11026,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8483856+branch.main.content.beta",
       "observed_cycles": 3,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -11047,7 +11047,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -11062,7 +11062,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -11115,7 +11115,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -11132,7 +11132,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -11152,7 +11152,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "cost",
@@ -11170,7 +11170,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -11188,7 +11188,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -11205,7 +11205,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -11334,7 +11334,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -11349,7 +11349,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -11372,7 +11372,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -11387,7 +11387,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -11411,7 +11411,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [],
       "is_hotfix": false,
@@ -11426,7 +11426,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -11528,7 +11528,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "categories",
@@ -11547,7 +11547,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {
@@ -11565,7 +11565,7 @@
         "target_branch": "pbe",
         "target_version": "17.1.8489333+branch.releases-17-1.content.release"
       },
-      "detected_at": "2026-12-18T01:24:29.764175Z",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
       "entity_type": "item",
       "fields_changed": [
         "description"
@@ -11582,7 +11582,7 @@
       "first_seen_cycle": "pbe-cycle-17.1.8460050+branch.main.content.beta",
       "observed_cycles": 7,
       "last_seen_cycle": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
-      "last_seen_at": "2026-12-18T01:24:29.764175Z"
+      "last_seen_at": "2026-12-18T10:11:18.148079Z"
     },
     {
       "after": {

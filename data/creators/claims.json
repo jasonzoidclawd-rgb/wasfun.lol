@@ -9117,5 +9117,44 @@
   "status": "dropped",
   "patch": "26.24",
   "checked_at": "2026-12-17"
+ },
+ {
+  "id": "erdeng-6b238e4d-ashe-bees-mystic-punch-r-reset",
+  "creator": "erdeng-binggan",
+  "video_id": "6b238e4d000000000901ea5c",
+  "url": "https://www.xiaohongshu.com/explore/6b238e4d000000000901ea5c",
+  "t": "0:15",
+  "claim": "艾希沒拿到大法師時，改拿小蜜蜂！！！＋祕術拳擊：技能命中丟出的蜂群會帶攻擊特效，每跳都觸發祕術拳擊，一直退大絕冷卻，也能接近無限大絕。",
+  "champion": "ashe",
+  "augment": "mystic-punch",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json ARAM_MysticPunch (CooldownRefund 1.25, MinCDR 0.5); BEES (Calc_OnHit_Efficacy 0.4, Calc_Cooldown 15→10); public/data/augments.json mystic-punch wikiDescription（普攻的攻擊特效）、bees wikiDescription（第一秒內 4 次、各 40% 攻擊特效）",
+    "note": "Riot 檔案給了每次退 1.25 秒、蜂群 40% 攻擊特效、蜂巢冷卻 15-10 秒；缺口兩個：祕術拳擊寫「普攻」命中，蜂群套用的攻擊特效算不算（和 V47、V122 同一類），以及算的話吃不吃 40% 效果（和 V74 同一類）。影片在 0:13 秀出兩張卡、0:16 秀出整套 6 件裝備，畫面上沒有大絕冷卻秒數，無法從影片算出比例。待驗 V140"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "蜂群每跳都觸發全額祕術拳擊",
+    "formula": "4 跳 × 1.25 秒",
+    "expected": 5.0
+   },
+   {
+    "hypothesis": "每跳都觸發，但吃 40% 攻擊特效效果",
+    "formula": "4 跳 × 1.25 × 0.4",
+    "expected": 2.0
+   },
+   {
+    "hypothesis": "蜂群不算普攻，不觸發",
+    "formula": "0",
+    "expected": 0
+   }
+  ],
+  "measure": "實戰或回放觀測：V140：拿小蜜蜂！！！＋祕術拳擊的艾希，大絕在冷卻中、蜂巢炸開後那 1 秒沒有普攻時，讀大絕剩餘冷卻在蜂群 4 跳前後的差，再扣掉經過的時間：約 5 = 全額、約 2 = 吃 40%、0 = 不觸發（剩不到 0.5 秒時看 MinCDR 下限，和 V89 一起看）",
+  "patch": "26.24",
+  "checked_at": "2026-12-18"
  }
 ]

@@ -707,6 +707,9 @@ pub(crate) async fn put_item_sets(
     summoner_id: u64,
     list: &serde_json::Value,
 ) -> Result<(), String> {
+    if !crate::version_gate::allowed() {
+        return Err("overlay_update_required".into());
+    }
     item_sets_request(credentials, reqwest::Method::PUT, summoner_id)?
         .json(list)
         .send()

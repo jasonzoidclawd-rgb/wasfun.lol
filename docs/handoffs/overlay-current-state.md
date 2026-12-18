@@ -196,3 +196,22 @@ in-game shop” controls `import_item_sets`.
   Keep anonymous uploads independent of paid device access.
 - Check the shop and pointer assumptions above in game. A successful
   build cannot establish either behavior.
+
+### Required update (standalone releases)
+
+On startup no gameplay or telemetry is admitted until a stable updater source
+responds. Checks repeat in the background or from the tray. Offline and failed
+checks pause gameplay and telemetry while keeping the recovery window available.
+An observed update requirement is sticky for the running version, including
+after restarting, unless the local marker could not be written. A newer version
+must check afresh. The update recovery action uses the existing artifact signature
+verification and requires the player to close League first. Requests already
+in progress at the moment of lock may finish; new gated calls are refused.
+
+A previously distributed binary cannot be retroactively locked. GitHub-only
+builds need an update through their existing endpoint or a reinstall from
+wasfun.lol. No upload API cutover is included. Debug builds without a signing key
+retain the development workflow. Do not publish a Store package from this
+change: it blocks that channel pending a verified Store-specific version source.
+Validate the signed standalone installer, update and manual recovery on both
+platforms before release; no game/client is needed for update-only checks.

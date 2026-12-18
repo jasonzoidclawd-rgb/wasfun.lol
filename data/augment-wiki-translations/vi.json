@@ -142,8 +142,8 @@
       "text": "Nhận Điểm Hồi Kỹ Năng bằng 30% SMPT."
     },
     "ARAM_FeyMagic": {
-      "source": "25a9e6bb2883f5eb",
-      "text": "Gây sát thương lên kẻ địch bằng Chiêu Cuối sẽ Biến Hóa chúng thành sinh vật vô hại trong 2 giây, trong thời gian đó Tốc Độ Di Chuyển cơ bản của chúng bị giảm 60, đồng thời Tước Vũ Khí chúng trong cùng khoảng thời gian (15 giây hồi chiêu trên mỗi mục tiêu)."
+      "source": "3b0eccddb3cb405f",
+      "text": "Gây sát thương lên kẻ địch bằng Chiêu Cuối sẽ Biến Hóa chúng thành sinh vật vô hại trong 2 giây, trong thời gian đó Tốc Độ Di Chuyển cơ bản của chúng bị giảm 60, đồng thời Tước Vũ Khí chúng trong cùng khoảng thời gian (15 giây hồi chiêu trên mỗi mục tiêu cho mỗi lần thi triển)."
     },
     "ARAM_Firebrand": {
       "source": "d1aa93d6a6b219ed",
@@ -566,8 +566,8 @@
       "text": "Sau khi thi triển một Kỹ Năng, Đòn Đánh kế tiếp của bạn khi trúng đích trong vòng 10 giây được cường hóa để gây thêm 25 – 125 (theo cấp) (+ 220% Giáp cộng thêm) sát thương vật lý cộng thêm lên mục tiêu và các kẻ địch xung quanh."
     },
     "BEES": {
-      "source": "910d05b095efc485",
-      "text": "Đánh trúng một tướng địch bằng Kỹ Năng khiến bạn ném một tổ ong bay trong 1,1 giây vào họ, khi tới nơi phát nổ trong bán kính 425, khiến bầy ong bu lấy các tướng địch trúng chiêu trong 2 giây (15 – 10 (theo cấp) giây hồi chiêu). Khi bị ong bu, mục tiêu chịu「 75 – 140 (theo cấp) (+ 150% SMCK cộng thêm) (+ 70% SMPT) sát thương phép 」「 18,75 – 35 (theo cấp) (+ 37,5% SMCK cộng thêm) (+ 17,5% SMPT) sát thương phép mỗi 0,5 giây 」trong suốt thời gian hiệu lực, bị áp dụng hiệu ứng Trên Đòn Đánh với 40% hiệu quả mỗi 0,5 giây (tổng cộng 4 lần), và bị Làm Chậm 20%. Sát thương do Lõi Nâng Cấp này gây ra được tính là sát thương diện rộng kéo dài, vì vậy có thể kích hoạt các hiệu ứng phép."
+      "source": "517da23323141ee1",
+      "text": "Đánh trúng một tướng địch bằng Kỹ Năng khiến bạn ném một tổ ong bay trong 1,1 giây vào họ, khi tới nơi phát nổ trong bán kính 425, khiến bầy ong bu lấy các tướng địch trúng chiêu trong 2 giây (15 – 10 (theo cấp) giây hồi chiêu). Khi bị ong bu, mục tiêu chịu「 75 – 140 (theo cấp) (+ 150% SMCK cộng thêm) (+ 70% SMPT) sát thương phép 」「 18,75 – 35 (theo cấp) (+ 37,5% SMCK cộng thêm) (+ 17,5% SMPT) sát thương phép mỗi 0,5 giây 」trong suốt thời gian hiệu lực, bị áp dụng hiệu ứng Trên Đòn Đánh với 40% hiệu quả mỗi 0,25 giây trong giây đầu tiên (tổng cộng 4 lần), và bị Làm Chậm 20%. Sát thương do Lõi Nâng Cấp này gây ra được tính là sát thương diện rộng kéo dài, vì vậy có thể kích hoạt các hiệu ứng phép."
     },
     "BigShot": {
       "source": "afe4fefc19e6ca82",
@@ -586,8 +586,8 @@
       "text": "Nâng cấp một Kỹ Năng của tướng có hiệu ứng cường hóa Đòn Đánh, tăng cường thêm đòn đánh đó để gây thêm 30% sát thương lên mục tiêu và gây 30% sát thương của nó lên các kẻ địch ở gần."
     },
     "BouncingBees": {
-      "source": "976451beed7c981a",
-      "text": "Sau khi thi triển một Kỹ Năng, Đòn Đánh kế tiếp của bạn được cường hóa để nảy một con ong từ mục tiêu chính sang tướng địch gần nhất trong phạm vi 700 đơn vị quanh mục tiêu đó, gây 60% sát thương của đòn đánh kích hoạt khi tới nơi. Ngoài ra, bạn được giao các nhiệm vụ yêu cầu nảy ong lên tướng địch một số lần nhất định. Có ba Cấp Nhiệm Vụ, và mỗi cấp hoàn thành thưởng cho bạn Sức Mạnh Công Kích cộng thêm và thêm một lần nảy ong cho đòn đánh được cường hóa, lặp lại từ mục tiêu mới sau mỗi lần nảy, tạo thành một chuỗi đòn tấn công của ong."
+      "source": "57aabf6268981fb6",
+      "text": "Sau khi thi triển một Kỹ Năng, lần sát thương đòn đánh cơ bản kế tiếp của bạn được cường hóa để nảy một con ong từ mục tiêu chính sang tướng địch gần nhất trong phạm vi 700 đơn vị quanh mục tiêu đó, gây 60% sát thương của đòn đánh kích hoạt khi tới nơi. Ngoài ra, bạn được giao các nhiệm vụ yêu cầu nảy ong lên tướng địch một số lần nhất định. Có ba Cấp Nhiệm Vụ, và mỗi cấp hoàn thành thưởng cho bạn Sức Mạnh Công Kích cộng thêm và thêm một lần nảy ong cho đòn đánh được cường hóa, lặp lại từ mục tiêu mới sau mỗi lần nảy, tạo thành một chuỗi đòn tấn công của ong."
     },
     "BrassBlast": {
       "source": "baf90a0115443e10",
@@ -854,8 +854,8 @@
       "text": "Nâng cấp một Kỹ Năng của tướng, cường hóa kỹ năng đó để gây thêm 25% sát thương và khi thi triển khiến bạn lướt 450 đơn vị theo hướng ngược với hướng bạn đang nhìn. Tốc độ lướt là 1500."
     },
     "Salvation": {
-      "source": "dcf13aba0538a203",
-      "text": "Khi Máu tụt xuống dưới 50% Máu tối đa, bạn giải phóng một sóng xung kích lan rộng 1200 đơn vị từ vị trí của bạn, gây 100 – 500 (theo cấp) (+ 125% SMCK cộng thêm) (+ 75% SMPT) sát thương phép lên kẻ địch trúng chiêu và hồi cho bạn cùng các tướng đồng minh trúng sóng 200 – 550 (theo cấp) (+ 200% SMCK cộng thêm) (+ 120% SMPT) Máu (70 giây hồi chiêu). Các tướng địch trúng chiêu trong 600 đơn vị đầu tiên của sóng xung kích bị Đẩy Lùi 450 – 100 (theo quãng đường đã lan) đơn vị. Hiệu ứng này vẫn kích hoạt nếu bạn chịu sát thương khi đang ở dưới 50% Máu tối đa."
+      "source": "cf55daf983b9b065",
+      "text": "Khi Máu tụt xuống dưới 50% Máu tối đa, sau 0,5 giây trì hoãn bạn giải phóng một sóng xung kích lan rộng 1200 đơn vị từ vị trí của bạn, hồi cho bạn cùng các tướng đồng minh trúng sóng 200 – 550 (theo cấp) (+ 200% SMCK cộng thêm) (+ 120% SMPT) Máu (70 giây hồi chiêu). Các tướng địch trúng chiêu trong 600 đơn vị đầu tiên của sóng xung kích chịu 100 – 500 (theo cấp) (+ 125% SMCK cộng thêm) (+ 75% SMPT) sát thương phép và bị Đẩy Lùi 450 – 100 (theo quãng đường đã lan) đơn vị. Hiệu ứng này vẫn kích hoạt nếu bạn chịu sát thương khi đang ở dưới 50% Máu tối đa."
     },
     "SapMagic": {
       "source": "7233899f77bf74d6",

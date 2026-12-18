@@ -142,8 +142,8 @@
       "text": "Du erhältst Fähigkeitstempo in Höhe von 30 % deiner Fähigkeitsstärke."
     },
     "ARAM_FeyMagic": {
-      "source": "25a9e6bb2883f5eb",
-      "text": "Wenn du Gegnern mit deiner ultimativen Fähigkeit Schaden zufügst, werden sie 2 Sekunden lang in harmlose Kreaturen verwandelt, wobei ihr Grundlauftempo um 60 verringert wird, und für dieselbe Dauer entwaffnet (15 Sekunden Abklingzeit pro Ziel)."
+      "source": "3b0eccddb3cb405f",
+      "text": "Wenn du Gegnern mit deiner ultimativen Fähigkeit Schaden zufügst, werden sie 2 Sekunden lang in harmlose Kreaturen verwandelt, wobei ihr Grundlauftempo um 60 verringert wird, und für dieselbe Dauer entwaffnet (15 Sekunden Abklingzeit pro Ziel und Einsatz)."
     },
     "ARAM_Firebrand": {
       "source": "d1aa93d6a6b219ed",
@@ -566,8 +566,8 @@
       "text": "Nach dem Einsatz einer Fähigkeit ist dein nächster normaler Angriff bei Treffer innerhalb von 10 Sekunden verstärkt und fügt dem Ziel und umliegenden Gegnern 25 – 125 (abhängig von der Stufe) (+ 220 % zusätzliche Rüstung) zusätzlichen normalen Schaden zu."
     },
     "BEES": {
-      "source": "910d05b095efc485",
-      "text": "Wenn du einen gegnerischen Champion mit einer Fähigkeit triffst, wirfst du über 1,1 Sekunden einen Bienenstock auf ihn, der bei der Ankunft in einem Radius von 425 explodiert und getroffene gegnerische Champions 2 Sekunden lang mit Bienen umschwärmt (15 – 10 (abhängig von der Stufe) Sekunden Abklingzeit). Während sie umschwärmt werden, erleiden Ziele über die Dauer「 75 – 140 (abhängig von der Stufe) (+ 150 % zusätzlicher Angriffsschaden) (+ 70 % Fähigkeitsstärke) magischen Schaden 」「 18,75 – 35 (abhängig von der Stufe) (+ 37,5 % zusätzlicher Angriffsschaden) (+ 17,5 % Fähigkeitsstärke) magischen Schaden alle 0,5 Sekunden 」, werden alle 0,5 Sekunden mit Treffereffekten mit 40 % Effektivität belegt (insgesamt 4-mal) und um 20 % verlangsamt. Der Schaden dieser Augmentierung zählt als andauernder Flächenschaden und kann daher Zaubereffekte auslösen."
+      "source": "517da23323141ee1",
+      "text": "Wenn du einen gegnerischen Champion mit einer Fähigkeit triffst, wirfst du über 1,1 Sekunden einen Bienenstock auf ihn, der bei der Ankunft in einem Radius von 425 explodiert und getroffene gegnerische Champions 2 Sekunden lang mit Bienen umschwärmt (15 – 10 (abhängig von der Stufe) Sekunden Abklingzeit). Während sie umschwärmt werden, erleiden Ziele über die Dauer「 75 – 140 (abhängig von der Stufe) (+ 150 % zusätzlicher Angriffsschaden) (+ 70 % Fähigkeitsstärke) magischen Schaden 」「 18,75 – 35 (abhängig von der Stufe) (+ 37,5 % zusätzlicher Angriffsschaden) (+ 17,5 % Fähigkeitsstärke) magischen Schaden alle 0,5 Sekunden 」, werden in der ersten Sekunde alle 0,25 Sekunden mit Treffereffekten mit 40 % Effektivität belegt (insgesamt 4-mal) und um 20 % verlangsamt. Der Schaden dieser Augmentierung zählt als andauernder Flächenschaden und kann daher Zaubereffekte auslösen."
     },
     "BigShot": {
       "source": "afe4fefc19e6ca82",
@@ -586,8 +586,8 @@
       "text": "Wertet eine Fähigkeit deines Champions auf, die einen verstärkten normalen Angriff besitzt, und verbessert den Angriff weiter, sodass er dem Ziel 30 % mehr Schaden und Gegnern in der Nähe 30 % seines Schadens zufügt."
     },
     "BouncingBees": {
-      "source": "976451beed7c981a",
-      "text": "Nach dem Einsatz einer Fähigkeit ist dein nächster normaler Angriff verstärkt und lässt eine Biene vom Primärziel zum nächsten gegnerischen Champion innerhalb von 700 Einheiten um dieses springen, die bei der Ankunft 60 % des Schadens des auslösenden Angriffs verursacht. Zusätzlich erhältst du Quests, bei denen du Bienen eine bestimmte Anzahl von Malen auf gegnerische Champions springen lassen musst. Es gibt drei Quest-Stufen und jede abgeschlossene Stufe belohnt dich mit zusätzlichem Angriffsschaden und einem weiteren Bienensprung beim verstärkten Angriff, der sich mit jedem Sprung vom neuen Ziel aus wiederholt und so eine Kette von Bienenangriffen bildet."
+      "source": "57aabf6268981fb6",
+      "text": "Nach dem Einsatz einer Fähigkeit ist deine nächste Instanz von normalem Schaden verstärkt und lässt eine Biene vom Primärziel zum nächsten gegnerischen Champion innerhalb von 700 Einheiten um dieses springen, die bei der Ankunft 60 % des Schadens des auslösenden Angriffs verursacht. Zusätzlich erhältst du Quests, bei denen du Bienen eine bestimmte Anzahl von Malen auf gegnerische Champions springen lassen musst. Es gibt drei Quest-Stufen und jede abgeschlossene Stufe belohnt dich mit zusätzlichem Angriffsschaden und einem weiteren Bienensprung beim verstärkten Angriff, der sich mit jedem Sprung vom neuen Ziel aus wiederholt und so eine Kette von Bienenangriffen bildet."
     },
     "BrassBlast": {
       "source": "baf90a0115443e10",
@@ -854,8 +854,8 @@
       "text": "Wertet eine Fähigkeit deines Champions auf, sodass sie 25 % mehr Schaden verursacht und du beim Einsatz 450 Einheiten entgegen deiner Blickrichtung sprintest. Die Sprintgeschwindigkeit beträgt 1500."
     },
     "Salvation": {
-      "source": "dcf13aba0538a203",
-      "text": "Wenn dein Leben unter 50 % deines maximalen Lebens fällt, entfesselst du eine Schockwelle, die sich von deiner Position aus über 1200 Einheiten ausbreitet, getroffenen Gegnern 100 – 500 (abhängig von der Stufe) (+ 125 % zusätzlicher Angriffsschaden) (+ 75 % Fähigkeitsstärke) magischen Schaden zufügt und dich sowie getroffene verbündete Champions um 200 – 550 (abhängig von der Stufe) (+ 200 % zusätzlicher Angriffsschaden) (+ 120 % Fähigkeitsstärke) heilt (70 Sekunden Abklingzeit). Gegnerische Champions, die innerhalb der ersten 600 Einheiten der Schockwelle getroffen werden, werden 450 – 100 (abhängig von der zurückgelegten Distanz) Einheiten zurückgestoßen. Dieser Effekt wird auch ausgelöst, wenn du Schaden erleidest, während dein Leben bereits unter 50 % deines maximalen Lebens liegt."
+      "source": "cf55daf983b9b065",
+      "text": "Wenn dein Leben unter 50 % deines maximalen Lebens fällt, entfesselst du nach einer Verzögerung von 0,5 Sekunden eine Schockwelle, die sich von deiner Position aus über 1200 Einheiten ausbreitet und dich sowie getroffene verbündete Champions um 200 – 550 (abhängig von der Stufe) (+ 200 % zusätzlicher Angriffsschaden) (+ 120 % Fähigkeitsstärke) heilt (70 Sekunden Abklingzeit). Gegnerische Champions, die innerhalb der ersten 600 Einheiten der Schockwelle getroffen werden, erleiden 100 – 500 (abhängig von der Stufe) (+ 125 % zusätzlicher Angriffsschaden) (+ 75 % Fähigkeitsstärke) magischen Schaden und werden 450 – 100 (abhängig von der zurückgelegten Distanz) Einheiten zurückgestoßen. Dieser Effekt wird auch ausgelöst, wenn du Schaden erleidest, während dein Leben bereits unter 50 % deines maximalen Lebens liegt."
     },
     "SapMagic": {
       "source": "7233899f77bf74d6",
