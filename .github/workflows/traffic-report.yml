@@ -62,11 +62,15 @@ jobs:
           since=$(python3 -c "from datetime import datetime,timedelta,timezone; print((datetime.now(timezone.utc)-timedelta(days=4)).strftime('%Y-%m-%dT%H:%M:%SZ'))")
           gh api "repos/$GITHUB_REPOSITORY/issues/$issue/comments?since=$since&per_page=100" \
             --jq '[.[] | select(.body | contains("traffic-report-state"))] | last | .body // ""' > previous.md
+          # Clarity allows 10 requests in 24 hours; each run's reading records what it spent.
+          day_ago=$(python3 -c "from datetime import datetime,timedelta,timezone; print((datetime.now(timezone.utc)-timedelta(hours=25)).strftime('%Y-%m-%dT%H:%M:%SZ'))")
+          gh api "repos/$GITHUB_REPOSITORY/issues/$issue/comments?since=$day_ago&per_page=100" \
+            --jq '[.[] | select(.user.login == "github-actions[bot]") | .body] | join("\n")' > recent.md
 
           if [ "$INTRADAY" = true ]; then
-            python3 scripts/traffic_report.py --vitals-only --out report.md
+            python3 scripts/traffic_report.py --vitals-only --recent recent.md --out report.md
           else
-            python3 scripts/traffic_report.py --previous previous.md --out report.md
+            python3 scripts/traffic_report.py --previous previous.md --recent recent.md --out report.md
           fi
           gh issue comment "$issue" --body-file report.md
 

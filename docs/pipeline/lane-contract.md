@@ -142,7 +142,8 @@ legacy scrape are conditional fallbacks, not a cascade on every failure.
   headliner upgrades. Passing coverage says nothing about sample bias.
   See `scripts/wasfun_stats_contract.py` for validity and population.
 - **AramHex gap lane** (owner decision "Gap filler, ship now", 2026-11-06; CC
-  BY-NC; `scripts/fetch_aramhex_stats.py`, `WASFUN_ARAMHEX_LANE`,
+  BY-NC; switched off in both workflows 2026-12-18 by owner decision until
+  AramHex's author grants commercial use; `scripts/fetch_aramhex_stats.py`, `WASFUN_ARAMHEX_LANE`,
   `scripts/aramhex_contract.py`). Promotes AramHex's whole feeds only while
   ARAMKit has no release for Riot's structural patch and wasfun cannot promote.
   ARAMKit takes them back once it publishes that patch. AramHex has no item

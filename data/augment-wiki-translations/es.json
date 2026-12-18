@@ -142,8 +142,8 @@
       "text": "Obtienes aceleración de habilidad equivalente al 30% del PH."
     },
     "ARAM_FeyMagic": {
-      "source": "25a9e6bb2883f5eb",
-      "text": "Infligir daño a los enemigos con tu habilidad definitiva les aplica polimorfia y los convierte en criaturas inofensivas durante 2 seg, tiempo durante el cual su velocidad de movimiento base se reduce en 60, y los desarma durante el mismo tiempo (15 seg de enfriamiento por objetivo)."
+      "source": "3b0eccddb3cb405f",
+      "text": "Infligir daño a los enemigos con tu habilidad definitiva les aplica polimorfia y los convierte en criaturas inofensivas durante 2 seg, tiempo durante el cual su velocidad de movimiento base se reduce en 60, y los desarma durante el mismo tiempo (15 seg de enfriamiento por objetivo y por lanzamiento)."
     },
     "ARAM_Firebrand": {
       "source": "d1aa93d6a6b219ed",
@@ -566,8 +566,8 @@
       "text": "Tras lanzar una habilidad, tu siguiente ataque básico al impactar en un lapso de 10 seg se potencia para infligir 25 – 125 (según el nivel) (+ 220% de la armadura adicional) de daño físico adicional al objetivo y a los enemigos circundantes."
     },
     "BEES": {
-      "source": "910d05b095efc485",
-      "text": "Impactar a un campeón enemigo con una habilidad te hace lanzarle una colmena que tarda 1.1 seg en llegar y que, al llegar, explota en un radio de 425 y envuelve en un enjambre de abejas a los campeones enemigos alcanzados durante 2 seg (15 – 10 (según el nivel) seg de enfriamiento). Mientras están envueltos por el enjambre, los objetivos reciben「 75 – 140 (según el nivel) (+ 150% del DA adicional) (+ 70% del PH) de daño mágico 」「 18.75 – 35 (según el nivel) (+ 37.5% del DA adicional) (+ 17.5% del PH) de daño mágico cada 0.5 seg 」a lo largo de la duración, se les aplican efectos al impacto con un 40% de eficacia cada 0.5 seg (4 veces en total) y quedan ralentizados un 20%. El daño de este Aumento cuenta como daño en área persistente, por lo que puede activar efectos de hechizo."
+      "source": "517da23323141ee1",
+      "text": "Impactar a un campeón enemigo con una habilidad te hace lanzarle una colmena que tarda 1.1 seg en llegar y que, al llegar, explota en un radio de 425 y envuelve en un enjambre de abejas a los campeones enemigos alcanzados durante 2 seg (15 – 10 (según el nivel) seg de enfriamiento). Mientras están envueltos por el enjambre, los objetivos reciben「 75 – 140 (según el nivel) (+ 150% del DA adicional) (+ 70% del PH) de daño mágico 」「 18.75 – 35 (según el nivel) (+ 37.5% del DA adicional) (+ 17.5% del PH) de daño mágico cada 0.5 seg 」a lo largo de la duración, se les aplican efectos al impacto con un 40% de eficacia cada 0.25 seg durante el primer segundo (4 veces en total) y quedan ralentizados un 20%. El daño de este Aumento cuenta como daño en área persistente, por lo que puede activar efectos de hechizo."
     },
     "BigShot": {
       "source": "afe4fefc19e6ca82",
@@ -586,8 +586,8 @@
       "text": "Mejora una de las habilidades de tu campeón que tenga un efecto de ataque básico potenciado; el ataque se potencia aún más para infligir un 30% más de daño al objetivo y el 30% de su daño a los enemigos cercanos."
     },
     "BouncingBees": {
-      "source": "976451beed7c981a",
-      "text": "Tras lanzar una habilidad, tu siguiente ataque básico se potencia para hacer rebotar una abeja desde el objetivo principal hasta el campeón enemigo más cercano en un radio de 700 unidades de él, que al llegar inflige un 60% del daño del ataque que la activó. Además, se te asignan misiones que requieren hacer rebotar abejas en campeones enemigos cierta cantidad de veces. Hay tres niveles de misión, y cada nivel completado te recompensa con daño de ataque adicional y un rebote de abeja adicional en el ataque potenciado, que se repite desde el nuevo objetivo con cada rebote y forma una cadena de ataques de abeja."
+      "source": "57aabf6268981fb6",
+      "text": "Tras lanzar una habilidad, tu siguiente instancia de daño básico se potencia para hacer rebotar una abeja desde el objetivo principal hasta el campeón enemigo más cercano en un radio de 700 unidades de él, que al llegar inflige un 60% del daño del ataque que la activó. Además, se te asignan misiones que requieren hacer rebotar abejas en campeones enemigos cierta cantidad de veces. Hay tres niveles de misión, y cada nivel completado te recompensa con daño de ataque adicional y un rebote de abeja adicional en el ataque potenciado, que se repite desde el nuevo objetivo con cada rebote y forma una cadena de ataques de abeja."
     },
     "BrassBlast": {
       "source": "baf90a0115443e10",
@@ -854,8 +854,8 @@
       "text": "Mejora una de las habilidades de tu campeón, lo que hace que inflija un 25% más de daño y que, al lanzarla, te desplaces 450 unidades en dirección opuesta a la que miras. La velocidad del desplazamiento es de 1500."
     },
     "Salvation": {
-      "source": "dcf13aba0538a203",
-      "text": "Al bajar del 50% de tu vida máxima, desatas una onda expansiva que se extiende desde tu ubicación a lo largo de 1200 unidades, inflige 100 – 500 (según el nivel) (+ 125% del DA adicional) (+ 75% del PH) de daño mágico a los enemigos alcanzados y te cura a ti y a los campeones aliados alcanzados 200 – 550 (según el nivel) (+ 200% del DA adicional) (+ 120% del PH) (70 seg de enfriamiento). Los campeones enemigos alcanzados dentro de las primeras 600 unidades de la onda son lanzados hacia atrás 450 – 100 (según la distancia recorrida) unidades. Este efecto se sigue activando si recibes daño mientras estás por debajo del 50% de tu vida máxima."
+      "source": "cf55daf983b9b065",
+      "text": "Al bajar del 50% de tu vida máxima, tras un retraso de 0.5 seg desatas una onda expansiva que se extiende desde tu ubicación a lo largo de 1200 unidades y te cura a ti y a los campeones aliados alcanzados 200 – 550 (según el nivel) (+ 200% del DA adicional) (+ 120% del PH) (70 seg de enfriamiento). Los campeones enemigos alcanzados dentro de las primeras 600 unidades de la onda reciben 100 – 500 (según el nivel) (+ 125% del DA adicional) (+ 75% del PH) de daño mágico y son lanzados hacia atrás 450 – 100 (según la distancia recorrida) unidades. Este efecto se sigue activando si recibes daño mientras estás por debajo del 50% de tu vida máxima."
     },
     "SapMagic": {
       "source": "7233899f77bf74d6",

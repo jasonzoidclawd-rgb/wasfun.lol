@@ -180,6 +180,10 @@ pub fn apply_observation(state: &DetectionState, next: GameDetection) -> Vec<&'s
 pub fn start_detection_loop(app: AppHandle) {
     tauri::async_runtime::spawn(async move {
         loop {
+            if !crate::version_gate::allowed() {
+                tokio::time::sleep(POLL_INTERVAL).await;
+                continue;
+            }
             let next = observe_once().await;
             let payload = next.clone();
             crate::visibility::sync_shortcut(&app, crate::visibility::key_wanted(&next));

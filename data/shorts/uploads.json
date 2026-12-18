@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17",
+  "updated_at": "2026-12-18",
   "note": "Upload and performance log for the 26.23 Shorts batch. Status is one of: board_ready, rendered, uploaded, dropped. Metrics stay null until filled in from YouTube Studio.",
   "entries": [
     {
@@ -561,7 +561,7 @@
         "viewed_vs_swiped_pct": null,
         "likes": null
       },
-      "notes": "Rendered 2026-12-07 (~/Movies/wasfun待審/claude/); not uploaded: no Korean YouTube channel yet (needs the owner's one-time YouTube verification)."
+      "notes": "Rendered 2026-12-07 (~/Movies/wasfun待審/claude/); never uploaded. Render file gone by 2026-12-18 (not on the Mac mini, not in the Trash) and the 16.23 replay no longer plays on the 16.24 client, so it cannot be re-recorded."
     },
     {
       "board": "boards/draven-big-shot-2623-long.zh-TW.json",
@@ -609,7 +609,7 @@
         "viewed_vs_swiped_pct": null,
         "likes": null
       },
-      "notes": "Rendered 2026-12-07 (~/Movies/wasfun待審/claude/); not uploaded: no Korean YouTube channel yet (needs the owner's one-time YouTube verification)."
+      "notes": "Rendered 2026-12-07 (~/Movies/wasfun待審/claude/); never uploaded. Render file gone by 2026-12-18 (not on the Mac mini, not in the Trash) and the 16.23 replay no longer plays on the 16.24 client, so it cannot be re-recorded."
     },
     {
       "board": "boards/belveth-penta-2623.zh-TW.json",
@@ -801,7 +801,39 @@
         "viewed_vs_swiped_pct": null,
         "likes": null
       },
-      "notes": "Public 2026-12-17 (owner: \"lgtm upload to respective channels\"); footage recorded in the en_US client. One Typhoon augment-link comment from @wasfunlol_en. Published before YouTube's checks finished. KO cut not uploaded: no Korean channel exists. Fill in YouTube Studio metrics."
+      "notes": "Public 2026-12-17 (owner: \"lgtm upload to respective channels\"); footage recorded in the en_US client. One Typhoon augment-link comment from @wasfunlol_en. Published before YouTube's checks finished. KO cut uploaded 2026-12-18 on @wasfunlol_ko. Fill in YouTube Studio metrics."
+    },
+    {
+      "board": "boards/vi-damage-2624.zh-TW.json",
+      "locale": "zh-TW",
+      "game_id": "471703785",
+      "status": "uploaded",
+      "channel": "WASFUN 海鬥 (@wasfunlol)",
+      "uploaded_at": "2026-12-18",
+      "url": "https://youtube.com/shorts/PQAqDZSyjH4",
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "Public 2026-12-18 (owner: \"upload the vi shorts to their respective channels\"); zh-TW render, footage recorded in the zh_TW client. One Typhoon augment-link comment from @wasfunlol. Published before YouTube's checks finished. Fill in YouTube Studio metrics."
+    },
+    {
+      "board": "boards/vi-damage-2624.ko.json",
+      "locale": "ko",
+      "game_id": "471703785",
+      "status": "uploaded",
+      "channel": "WASFUN 한국어 (@wasfunlol_ko)",
+      "uploaded_at": "2026-12-18",
+      "url": "https://youtube.com/shorts/efpDveIKeZA",
+      "metrics": {
+        "views": null,
+        "avg_view_pct": null,
+        "viewed_vs_swiped_pct": null,
+        "likes": null
+      },
+      "notes": "Public 2026-12-18 (owner: \"upload the vi shorts to their respective channels\", then \"create the channel\"); first video on the new Korean channel, created 2026-12-18. File ~/Movies/wasfun待審/vi-820k-damage-preview.ko-ui.ko.mp4, footage recorded in the ko_KR client. One Typhoon augment-link comment from @wasfunlol_ko. Published before YouTube's checks finished. Korean copy not read by a native speaker. Fill in YouTube Studio metrics."
     }
   ]
 }

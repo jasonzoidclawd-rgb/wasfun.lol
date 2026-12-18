@@ -4354,6 +4354,52 @@
    "related": []
   },
   {
+   "id": "creator:erdeng-6b238e4d-ashe-bees-mystic-punch-r-reset",
+   "bucket": "exploit",
+   "kind": "interaction",
+   "statement": "艾希沒拿到大法師時，改拿小蜜蜂！！！＋祕術拳擊：技能命中丟出的蜂群會帶攻擊特效，每跳都觸發祕術拳擊，一直退大絕冷卻，也能接近無限大絕。",
+   "patch": "26.24",
+   "augment": "mystic-punch",
+   "champion": "ashe",
+   "first_seen_at": "2026-12-18",
+   "sources": [
+    {
+     "kind": "creator_video",
+     "ref": "https://www.xiaohongshu.com/explore/6b238e4d000000000901ea5c",
+     "at": "0:15"
+    },
+    {
+     "kind": "ours:riot_game_data",
+     "ref": "data/internal/cdragon-augment-latest.json ARAM_MysticPunch (CooldownRefund 1.25, MinCDR 0.5); BEES (Calc_OnHit_Efficacy 0.4, Calc_Cooldown 15→10); public/data/augments.json mystic-punch wikiDescription（普攻的攻擊特效）、bees wikiDescription（第一秒內 4 次、各 40% 攻擊特效）",
+     "note": "Riot 檔案給了每次退 1.25 秒、蜂群 40% 攻擊特效、蜂巢冷卻 15-10 秒；缺口兩個：祕術拳擊寫「普攻」命中，蜂群套用的攻擊特效算不算（和 V47、V122 同一類），以及算的話吃不吃 40% 效果（和 V74 同一類）。影片在 0:13 秀出兩張卡、0:16 秀出整套 6 件裝備，畫面上沒有大絕冷卻秒數，無法從影片算出比例。待驗 V140"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "需要遊戲內實測",
+   "test": "Riot 檔案給了每次退 1.25 秒、蜂群 40% 攻擊特效、蜂巢冷卻 15-10 秒；缺口兩個：祕術拳擊寫「普攻」命中，蜂群套用的攻擊特效算不算（和 V47、V122 同一類），以及算的話吃不吃 40% 效果（和 V74 同一類）。影片在 0:13 秀出兩張卡、0:16 秀出整套 6 件裝備，畫面上沒有大絕冷卻秒數，無法從影片算出比例。待驗 V140",
+   "predictions": [
+    {
+     "hypothesis": "蜂群每跳都觸發全額祕術拳擊",
+     "formula": "4 跳 × 1.25 秒",
+     "expected": 5.0
+    },
+    {
+     "hypothesis": "每跳都觸發，但吃 40% 攻擊特效效果",
+     "formula": "4 跳 × 1.25 × 0.4",
+     "expected": 2.0
+    },
+    {
+     "hypothesis": "蜂群不算普攻，不觸發",
+     "formula": "0",
+     "expected": 0
+    }
+   ],
+   "related": [
+    "kb:V140"
+   ]
+  },
+  {
    "id": "creator:erdeng-binggan-6b126c03000000000901b420-yasuo-mystic-punch-floor",
    "bucket": "exploit",
    "kind": "interaction",
@@ -13277,6 +13323,35 @@
    "state": "開放，等 V1；對局資料 12/6（只有我們的 OCR，未驗證）：26.23 第 1 輪 金 60% 稜彩 25% 銀 14%（3,497 張），第 2–4 輪 金約 46%、銀 27–29%、稜彩 25–27%（各約 3,200–3,500 張）",
    "lead": null,
    "related": []
+  },
+  {
+   "id": "kb:V140",
+   "bucket": "question",
+   "kind": "open_question",
+   "statement": "小蜜蜂！！！的蜂群攻擊特效會不會觸發祕術拳擊、每跳退幾秒（creator lead 6b238e4d000000000901ea5c 0:15）",
+   "patch": null,
+   "augment": null,
+   "champion": null,
+   "first_seen_at": "2026-12-18",
+   "sources": [
+    {
+     "kind": "knowledge_base",
+     "ref": "docs/research/mayhem-knowledge-base.zh-TW.md §8 V140"
+    }
+   ],
+   "label": "unverified",
+   "verdict": "open",
+   "gap": "影片說艾希靠蜂群觸發祕術拳擊退大絕、不用大法師也能無限大；祕術拳擊寫「普攻」命中，蜂群以 40% 套用攻擊特效 4 次。和 V47、V122（技能觸發算不算）、V74（40% 折扣）同一類",
+   "test": "實戰或回放觀測：拿小蜜蜂！！！＋祕術拳擊的艾希，大絕冷卻中、蜂巢炸開那 1 秒沒普攻時，大絕剩餘冷卻在 4 跳前後的差扣掉經過時間：約 5 = 全額、約 2 = 吃 40%、0 = 不觸發",
+   "who": "J",
+   "state": "開放",
+   "lead": {
+    "video_id": "6b238e4d000000000901ea5c",
+    "t": "0:15"
+   },
+   "related": [
+    "creator:erdeng-6b238e4d-ashe-bees-mystic-punch-r-reset"
+   ]
   },
   {
    "id": "kb:V15",

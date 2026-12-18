@@ -3,8 +3,8 @@
   "branch": "pbe",
   "lane": "preview",
   "status": "fresh",
-  "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
-  "observed_at": "2026-12-17T02:14:29.960795Z",
+  "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
+  "observed_at": "2026-12-18T10:11:18.148079Z",
   "events": [
     {
       "entity_type": "augment",
@@ -40,8 +40,8 @@
         "tooltip": "Gain <crit>@Calc_Bonus_Crit_Damage@ Critical Strike Damage</crit> and <scaleAD>@FlatAD@ bonus Attack Damage</scaleAD>.<br><br><attackSpeed>@Calc_Percent_AS_To_Convert@ of your Attack Speed</attackSpeed> is converted into <crit>Critical Strike Damage</crit>.<br>(<attackSpeed>@Calc_AS_To_Crit_Damage@ Attack Speed</attackSpeed> to <crit>@Calc_Crit_Damage_Per_AS@ Critical Strike Damage</crit>)<br><br><rules>Current bonus Critical Strike Damage: @f1.1@%</rules>",
         "values.FlatAD": 55.0
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -81,8 +81,8 @@
         "formulas.Damage.1.Coefficient": 0.35,
         "formulas.Damage.2.Coefficient": 0.25
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -119,8 +119,8 @@
       "after": {
         "tooltip": "Using {{SpellName}} restores additional <healing>@f1@ Health</healing><br><br>Total Healing Done: @f2@<br><rules>Heal amount equal to @HealAmount@, scale up to @BonusPercentMax*100@% more for longer cooldown abilities.</rules>"
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -160,8 +160,8 @@
         "values.Augment_AloneTime_ScatterBomb.CDRefundPerc": 0.25,
         "values.Augment_AloneTime_ScatterBomb.MarkDuration": 3.0
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -198,8 +198,8 @@
       "after": {
         "tooltip": "Damaging enemy champions with {{SpellName}} permanently grants you @ARMR_Inc@ <scaleArmor>Armor</scaleArmor> or <scaleMR>Magic Resistance</scaleMR> based on their %i:miniAdaptiveForce% Damage Type. <br><br>Bonus <scaleArmor>Armor</scaleArmor>: @f1@<br>Bonus <scaleMR>Magic Resistance</scaleMR>: @f2@<br><br><br><rules>If this is not your first augment, gain @AdditionalARMR@ <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resistance</scaleMR>.</rules>"
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -236,8 +236,8 @@
       "after": {
         "tooltip": "<passive>Stormsurge's Squall</passive> detonates in an area, dealing <magicDamage>@PercentHealthDamage@ maximum Health magic damage</magicDamage> to all nearby enemies.<br><br>Enemy champions hit are marked by <passive>Squall</passive>.<br><br>Gain<gold> %i:goldCoins% @Gold@ Gold</gold>.<br>"
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -277,8 +277,8 @@
         "values.UpgradeLifesteal": 0.15,
         "values.UpgradeOmnivamp": 0.1
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -318,8 +318,8 @@
         "base_stats.attackDamagePerLevel": 5.099999904632568,
         "base_stats.healthPerLevel": 119.0
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -359,8 +359,8 @@
         "base_stats.attackDamagePerLevel": 4.300000190734863,
         "base_stats.healthPerLevel": 99.0
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -400,8 +400,8 @@
         "base_stats.attackDamagePerLevel": 2.5999999046325684,
         "base_stats.healthPerLevel": 108.0
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -438,8 +438,8 @@
       "after": {
         "base_stats.armorPerLevel": 5.0
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -476,8 +476,8 @@
       "after": {
         "base_stats.armorPerLevel": 5.0
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -514,8 +514,8 @@
       "after": {
         "base_stats.armorPerLevel": 5.199999809265137
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -552,8 +552,8 @@
       "after": {
         "base_stats.armorPerLevel": 5.0
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -590,8 +590,8 @@
       "after": {
         "base_stats.armorPerLevel": 4.5
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -631,8 +631,8 @@
         "base_stats.attackDamagePerLevel": 4.099999904632568,
         "base_stats.healthPerLevel": 109.0
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -669,8 +669,8 @@
       "after": {
         "base_stats.armorPerLevel": 4.5
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -707,8 +707,8 @@
       "after": {
         "base_stats.armorPerLevel": 4.699999809265137
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -748,8 +748,8 @@
         "base_stats.attackDamagePerLevel": 4.099999904632568,
         "base_stats.healthPerLevel": 119.0
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -789,8 +789,8 @@
         "base_stats.attackDamagePerLevel": 4.599999904632568,
         "base_stats.healthPerLevel": 115.0
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -827,8 +827,8 @@
       "after": {
         "base_stats.armorPerLevel": 5.099999904632568
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -865,8 +865,8 @@
       "after": {
         "base_stats.armorPerLevel": 4.900000095367432
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -903,8 +903,8 @@
       "after": {
         "base_stats.armorPerLevel": 4.900000095367432
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -944,8 +944,8 @@
         "base_stats.attackDamagePerLevel": 5.099999904632568,
         "base_stats.healthPerLevel": 119.0
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -985,8 +985,8 @@
         "base_stats.attackDamagePerLevel": 4.099999904632568,
         "base_stats.healthPerLevel": 119.0
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -1040,8 +1040,8 @@
         "cost": 3100,
         "description": "<mainText><stats><attention> 40</attention> Attack Damage<br><attention> 25%</attention> Attack Speed<br><attention> 12%</attention> Life Steal</stats><br><br><passive>Mist's Edge</passive><br>Attacks deal <physicalDamage>a percentage</physicalDamage> of enemy's current Health as <physicalDamage>bonus physical damage</physicalDamage>  <OnHit>On-Hit</OnHit>.</mainText>"
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -1078,8 +1078,8 @@
       "after": {
         "description": "<mainText><stats><attention> 90</attention> Health</stats><br><br><passive>Enduring Focus</passive><br>Restore <healing>4 Health</healing> every 5 seconds. <br>After taking damage from a champion, restore <healing>Health</healing> over 6 seconds.<br><br><passive>Helping Hand</passive><br>Attacks deal <physicalDamage>5 bonus physical damage</physicalDamage> to minions.</mainText>"
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -1116,8 +1116,8 @@
       "after": {
         "description": "<mainText><stats></stats><br><br> <active>Consume</active><br>Grants <scaleAP>50 Ability Power</scaleAP> and <scaleMana>15 Mana Regen per 5s</scaleMana> for 3 minutes. While active, damaging a champion or turret deals <trueDamage>25 bonus true damage</trueDamage> ( 5s against champions).</mainText>"
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -1154,8 +1154,8 @@
       "after": {
         "description": "<mainText><stats><attention> 45</attention> Move Speed<br><attention> 4%</attention> Omnivamp</stats><br><br><passive>Slay</passive><br>Gain  Omnivamp on Champion takedown, up to +6%.</mainText>"
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -1192,8 +1192,8 @@
       "after": {
         "description": "<mainText><stats><attention> 95</attention> Ability Power<br><attention> 25</attention> Ability Haste</stats><br><br><passive>Hypershot</passive><br>Dealing Ability damage to champions at 600 range or greater <keywordStealth>Reveals</keywordStealth> them for 6 seconds. Deal increased damaged to <keywordStealth>Revealed</keywordStealth> enemies.<br><br><passive>Focus</passive><br>When <passive>Hypershot</passive> is triggered, <keywordStealth>Reveal</keywordStealth> all other enemy champions within 1000 range of them for 2 seconds.</mainText>"
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -1250,8 +1250,8 @@
         "cost": 2500,
         "description": "<mainText><stats><attention> 250</attention> Health<br><attention> 15</attention> Ability Haste<br><attention> 150%</attention> Base Mana Regen<br><attention> 12%</attention> Heal and Shield Power</stats><br><br> <active>Purify</active><br>Remove all crowd control debuffs (excluding <keyword>Airborne</keyword> and <keyword>Suppression</keyword>) from an ally champion and restore <healing>100 - 250 Health</healing>.</mainText>"
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -1303,8 +1303,8 @@
         "cost": 3200,
         "description": "<mainText><stats><attention> 70</attention> Ability Power<br><attention> 300</attention> Health<br><attention> 10%</attention> Omnivamp</stats><br><br><passive>Infinity</passive><br>Damaging an enemy champion grants you <passive>Infinity</passive> for 5 seconds (3s for Damage over Time effects). Each second you have <passive>Infinity</passive>, deal an additional +0.7% damage as <trueDamage>true damage</trueDamage>.<br><br><passive>Void Infusion</passive><br>Gain 2.5% of your <scaleHealth>bonus Health</scaleHealth> as <scaleAP>Ability Power</scaleAP>.</mainText>"
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -1341,8 +1341,8 @@
       "after": {
         "description": "<mainText><stats><attention> 45</attention> Ability Power<br><attention> 350</attention> Health<br><attention> 500</attention> Mana</stats><br><br><passive>Timeless</passive><br>This item gains <scaleHealth>10 Health</scaleHealth>, <scaleMana>30 Mana</scaleMana> and <scaleAP>4 Ability Power</scaleAP> every 60 seconds up to 10 times. Upon reaching max stacks, gain a level.<br><br><passive>Eternity</passive><br>Taking damage from champions restores <scaleMana>10%</scaleMana> of the damage as <scaleMana>Mana</scaleMana>. <br>Casting an ability <healing>heals for 25%</healing> of Mana spent.</mainText>"
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -1379,8 +1379,8 @@
       "after": {
         "description": "<mainText><stats><attention> 60</attention> Attack Damage<br><attention> 15</attention> Lethality</stats><br><br><passive>Crack the Shell</passive><br>Deal  increased damage to shields. You heal for the extra damage dealt.</mainText>"
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -1420,8 +1420,8 @@
         "cost": 3200,
         "description": "<mainText><stats><attention> 35</attention> Attack Damage<br><attention> 35%</attention> Attack Speed</stats><br><br><passive>Juxtaposition</passive><br>Alternate between <keywordMajor>Light</keywordMajor> and <keywordMajor>Dark</keywordMajor> Attacks: <li><keywordMajor>Light</keywordMajor> Attacks deal <physicalDamage> Physical Damage</physicalDamage>   <OnHit>On-Hit</OnHit> and grant <scaleArmor>Armor Penetration</scaleArmor> per hit.<li><keywordMajor>Dark</keywordMajor> Attacks deal <magicDamage> Magic Damage</magicDamage>  <OnHit>On-Hit</OnHit> and grant <scaleMR>Magic Penetration</scaleMR> per hit.</mainText>"
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,
@@ -1474,8 +1474,8 @@
         "cost": 3000,
         "description": "<mainText><stats><attention> 35%</attention> Attack Speed<br><attention> 50</attention> Magic Resist<br><attention> 200</attention> Health</stats><br><br><passive>Pact of Mania</passive><br> <OnHit>On-Hit</OnHit> deal <magicDamage>magic damage</magicDamage> and grant <speed>bonus Move Speed</speed> based on<scaleHealth> your missing Health</scaleHealth>.</mainText>"
       },
-      "detected_at": "2026-12-17T02:14:29.960795Z",
-      "source_patch_label": "pbe-cycle-17.1.8488180+branch.main.content.beta",
+      "detected_at": "2026-12-18T10:11:18.148079Z",
+      "source_patch_label": "pbe-cycle-17.1.8489333+branch.releases-17-1.content.release",
       "landed": false,
       "is_hotfix": false,
       "known": true,

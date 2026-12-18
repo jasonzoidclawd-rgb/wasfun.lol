@@ -4,7 +4,7 @@
   "source": "lol_wiki",
   "sourceUrl": "https://wiki.leagueoflegends.com/en-us/ARAM:_Mayhem/Augments",
   "counts": {
-    "existence": 78,
+    "existence": 79,
     "rarity": 3,
     "availability": 7
   },
@@ -443,6 +443,13 @@
     {
       "kind": "cdragon_only",
       "source": "cdragon",
+      "augmentId": "Quest_Sneakerhead",
+      "name": "Sneakerhead",
+      "rarity": "prismatic"
+    },
+    {
+      "kind": "cdragon_only",
+      "source": "cdragon",
       "augmentId": "ReEnergize",
       "name": "ReEnergize",
       "rarity": "silver"
@@ -610,21 +617,21 @@
     },
     {
       "source": "lol_wiki",
-      "augmentId": "Overextender",
-      "name": "Overextender",
+      "augmentId": "MoshMonster",
+      "name": "Mosh Monster",
       "signal": "wiki_availability_note_with_cdragon_registry_presence",
       "wikiAvailabilityNotes": [
-        "This augment is only available on the Butcher's Bridge map."
+        "This augment is only offered to champions with duration-based ultimates."
       ],
       "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
     },
     {
       "source": "lol_wiki",
-      "augmentId": "Quest_Sneakerhead",
-      "name": "Quest: Sneakerhead",
+      "augmentId": "Overextender",
+      "name": "Overextender",
       "signal": "wiki_availability_note_with_cdragon_registry_presence",
       "wikiAvailabilityNotes": [
-        "This augment is currently disabled."
+        "This augment is only available on the Butcher's Bridge map."
       ],
       "note": "Registry presence is definition only; Step 4 records wiki evidence and does not resolve availability."
     },
