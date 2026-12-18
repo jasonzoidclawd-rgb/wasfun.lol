@@ -96,6 +96,10 @@ const SCREEN_RETENTION_MS: i64 = 3 * 3600 * 1000;
 
 pub const UPLOAD_PATH: &str = "/api/telemetry/upload";
 pub const REGISTER_PATH: &str = "/api/device/register";
+/// Asks wasfun.lol for a short code the player types into their account page.
+pub const LINK_CODE_PATH: &str = "/api/device/code";
+/// Trades that code, once the account page approved it, for the account's upload key.
+pub const LINK_TOKEN_PATH: &str = "/api/device/token";
 
 /// `path` on the API base (`MAYHEM_API_BASE`, else production), so a build
 /// pointed elsewhere registers and uploads there and never to production.
@@ -132,8 +136,15 @@ struct CollectorSettings {
     sent_games: VecDeque<String>,
     /// Shared games whose replay numbers were sent, or whose replay cannot be read.
     replay_sent: VecDeque<String>,
-    /// The anonymous upload key wasfun.lol issued this install.
+    /// The upload key wasfun.lol issued this install: anonymous, or the
+    /// account's own once the player linked it (`account_linked`).
     device_token: Option<String>,
+    /// The player linked this install to their wasfun.lol account, so
+    /// `device_token` is that account's key and their own games name their row.
+    account_linked: bool,
+    /// Set by linking: the next history read offers every recent own game
+    /// again, so the games already shared anonymously reach the account too.
+    resend_own: bool,
 }
 
 impl CollectorSettings {
@@ -149,6 +160,14 @@ impl CollectorSettings {
 
     fn accepted(&self) -> bool {
         self.consent == Some(true) && self.consent_version == CONSENT_VERSION
+    }
+
+    /// Drops the upload key and with it the account link: the next upload
+    /// registers an anonymous key, and games stop naming the player's row.
+    fn drop_key(&mut self) {
+        self.device_token = None;
+        self.account_linked = false;
+        self.resend_own = false;
     }
 
     fn remember_sent(&mut self, hash: String) {
@@ -430,7 +449,29 @@ impl CollectorState {
 
     /// Drops the saved upload key (the server refused it); the next upload registers again.
     fn forget_device_token(&self) -> Result<(), String> {
-        self.update(|settings| settings.device_token = None)
+        self.update(CollectorSettings::drop_key)
+    }
+
+    /// The player's games name their own row only on a linked install.
+    fn account_linked(&self) -> bool {
+        self.read(|settings| settings.account_linked && settings.device_token.is_some())
+    }
+
+    /// Keeps the account's upload key and offers the recent own games again.
+    fn link_account(&self, device_token: String) -> Result<(), String> {
+        self.update(|settings| {
+            settings.device_token = Some(device_token);
+            settings.account_linked = true;
+            settings.resend_own = true;
+        })
+    }
+
+    /// Whether the next history read offers every recent own game; asked once.
+    fn take_resend_own(&self) -> Result<bool, String> {
+        if !self.read(|settings| settings.resend_own) {
+            return Ok(false);
+        }
+        self.update(|settings| std::mem::take(&mut settings.resend_own))
     }
 
     pub fn accept(&self) -> Result<(), String> {
@@ -727,11 +768,17 @@ fn last_game_of(
 }
 
 /// The export of one game from the client, with the contributor's rounds.
+///
+/// `own_row` is true on an install linked to the player's account: the game
+/// then names which of the ten rows is theirs even when no augment screen was
+/// read, so the site can keep it in their collection. An anonymous install
+/// names the row only alongside the rounds that need it.
 fn export_game(
     detail: &serde_json::Value,
     catalog: &MatchCatalog,
     puuid: &str,
     picks: &[RecordedPick],
+    own_row: bool,
 ) -> Result<SafeMatchExport, String> {
     let mut export = sanitize_match(detail, catalog, MatchSource::OwnedHistory, None)?;
     let (Some(index), Some(start)) = (
@@ -744,8 +791,10 @@ fn export_game(
     };
     let final_augments = participant_augments(&detail["participants"][index], catalog);
     let rounds = rounds_for_game(picks, start, export.duration_seconds, &final_augments);
-    if !rounds.is_empty() {
+    if own_row || !rounds.is_empty() {
         export.contributor_slot = Some(export.participants[index].slot.clone());
+    }
+    if !rounds.is_empty() {
         export.contributor_rounds = Some(rounds);
     }
     Ok(export)
@@ -901,9 +950,11 @@ async fn tick(state: &CollectorState) -> Result<(), String> {
             state.read(|settings| settings.sent_games.iter().cloned().collect::<HashSet<_>>());
         let own = mayhem_game_ids(&client.history(&puuid).await?);
         newest_own = own.first().cloned();
+        // Just linked: the recent games go again, this time naming the player's row.
+        let resend = state.take_resend_own()?;
         runtime.pending = own
             .into_iter()
-            .filter(|game_id| !sent.contains(&game_hash(game_id)))
+            .filter(|game_id| resend || !sent.contains(&game_hash(game_id)))
             .collect();
     }
 
@@ -1066,7 +1117,7 @@ async fn read_pending_games(
         runtime.wide.is_current(&detail);
         runtime.wide.add_players(&detail, 1);
         let hash = game_hash(&game_id);
-        match export_game(&detail, catalog, puuid, &runtime.picks) {
+        match export_game(&detail, catalog, puuid, &runtime.picks, state.account_linked()) {
             Ok(export) => match state.reserve_export(&hash) {
                 Ok(true) => exports.push(export),
                 Ok(false) => {
@@ -1254,6 +1305,109 @@ pub fn set_collector_consent(
     }
     state.accept()?;
     Ok(state.status())
+}
+
+/// A code the player types into their wasfun.lol account page to link this install.
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AccountLinkCode {
+    code: String,
+    expires_in_seconds: u32,
+}
+
+/// What wasfun.lol said about a link code: the account page has not approved
+/// it yet, it handed over the account's key, or the code is spent or expired.
+#[derive(Clone, Debug, PartialEq)]
+enum LinkAnswer {
+    Pending,
+    Issued(String),
+    Expired,
+}
+
+/// Reads the reply of `LINK_TOKEN_PATH`. Anything else (an outage, a rate
+/// limit) is an error, so the page keeps the code and asks again.
+fn parse_link_answer(status: u16, body: &str) -> Result<LinkAnswer, String> {
+    match status {
+        202 => Ok(LinkAnswer::Pending),
+        400 => Ok(LinkAnswer::Expired),
+        200 => serde_json::from_str::<RegisterAnswer>(body)
+            .map(|answer| LinkAnswer::Issued(answer.device_token))
+            .map_err(|error| error.to_string()),
+        other => Err(format!("HTTP {other}")),
+    }
+}
+
+fn link_client() -> Result<reqwest::Client, String> {
+    reqwest::Client::builder()
+        .user_agent(crate::USER_AGENT)
+        .timeout(Duration::from_secs(15))
+        .build()
+        .map_err(|error| error.to_string())
+}
+
+/// Whether this install is linked to a wasfun.lol account.
+#[tauri::command]
+pub fn get_account_link(state: State<'_, CollectorState>) -> bool {
+    state.account_linked()
+}
+
+/// Asks wasfun.lol for a link code to show. Only after the terms are accepted.
+#[tauri::command]
+pub async fn start_account_link(
+    state: State<'_, CollectorState>,
+) -> Result<AccountLinkCode, String> {
+    if !state.accepted() {
+        return Err("terms-not-accepted".to_string());
+    }
+    let platform = if cfg!(target_os = "macos") {
+        "macos"
+    } else {
+        "windows"
+    };
+    link_client()?
+        .post(api_endpoint_from_env(LINK_CODE_PATH)?)
+        .json(&serde_json::json!({ "platform": platform }))
+        .send()
+        .await
+        .map_err(|error| error.to_string())?
+        .error_for_status()
+        .map_err(|error| error.to_string())?
+        .json()
+        .await
+        .map_err(|error| error.to_string())
+}
+
+/// Asks whether the account page approved `code`: "pending", "linked" (the
+/// account's key is saved and replaces the anonymous one) or "expired".
+#[tauri::command]
+pub async fn poll_account_link(
+    state: State<'_, CollectorState>,
+    code: String,
+) -> Result<&'static str, String> {
+    let response = link_client()?
+        .post(api_endpoint_from_env(LINK_TOKEN_PATH)?)
+        .json(&serde_json::json!({ "code": code }))
+        .send()
+        .await
+        .map_err(|error| error.to_string())?;
+    let status = response.status().as_u16();
+    let body = response.text().await.map_err(|error| error.to_string())?;
+    match parse_link_answer(status, &body)? {
+        LinkAnswer::Pending => Ok("pending"),
+        LinkAnswer::Expired => Ok("expired"),
+        LinkAnswer::Issued(device_token) => {
+            state.link_account(device_token)?;
+            Ok("linked")
+        }
+    }
+}
+
+/// Ends the link on this install: its games go back to the anonymous form
+/// under a new anonymous key. Games already in the account stay there.
+#[tauri::command]
+pub fn unlink_account(state: State<'_, CollectorState>) -> Result<bool, String> {
+    state.forget_device_token()?;
+    Ok(state.account_linked())
 }
 
 /// The bundled champion ids and augment roster ids, sent once by the frontend.
@@ -1466,7 +1620,7 @@ mod tests {
             },
         ];
 
-        let export = export_game(&detail(), &catalog(), "forbidden-puuid-1", &picks).unwrap();
+        let export = export_game(&detail(), &catalog(), "forbidden-puuid-1", &picks, false).unwrap();
         let rounds = export.contributor_rounds.clone().unwrap();
 
         assert_eq!(rounds.len(), 2);
@@ -1522,6 +1676,89 @@ mod tests {
     }
 
     #[test]
+    fn a_linked_install_names_its_own_row_without_any_augment_screen() {
+        let anonymous = export_game(&detail(), &catalog(), "forbidden-puuid-1", &[], false).unwrap();
+        assert!(anonymous.contributor_slot.is_none());
+
+        let linked = export_game(&detail(), &catalog(), "forbidden-puuid-1", &[], true).unwrap();
+        assert_eq!(
+            linked.contributor_slot.as_deref(),
+            Some(linked.participants[0].slot.as_str())
+        );
+        assert!(linked.contributor_rounds.is_none());
+        // Still no name or account id: only which of the ten rows is theirs.
+        let sent = serde_json::to_string(&linked).unwrap();
+        assert!(!sent.contains("forbidden-puuid-1"));
+
+        // A game the player is not in names no row, linked or not.
+        let other = export_game(&detail(), &catalog(), "someone-else", &[], true).unwrap();
+        assert!(other.contributor_slot.is_none());
+    }
+
+    #[test]
+    fn linking_keeps_the_accounts_key_and_offers_recent_games_once() {
+        let directory = tempfile::tempdir().unwrap();
+        let state = CollectorState::new(directory.path().to_path_buf()).unwrap();
+        state
+            .update(|settings| settings.device_token = Some("anonymous".to_string()))
+            .unwrap();
+        assert!(!state.account_linked());
+        assert!(!state.take_resend_own().unwrap());
+
+        state.link_account("account-key".to_string()).unwrap();
+        let reopened = CollectorState::new(directory.path().to_path_buf()).unwrap();
+        assert!(reopened.account_linked());
+        assert_eq!(
+            reopened.read(|settings| settings.device_token.clone()),
+            Some("account-key".to_string())
+        );
+        assert!(reopened.take_resend_own().unwrap());
+        assert!(!reopened.take_resend_own().unwrap());
+    }
+
+    #[test]
+    fn a_refused_or_dropped_key_ends_the_link() {
+        let directory = tempfile::tempdir().unwrap();
+        let state = CollectorState::new(directory.path().to_path_buf()).unwrap();
+        state.link_account("account-key".to_string()).unwrap();
+        state.forget_device_token().unwrap();
+        assert!(!state.account_linked());
+        assert!(!state.take_resend_own().unwrap());
+        let reopened = CollectorState::new(directory.path().to_path_buf()).unwrap();
+        assert!(!reopened.account_linked());
+        assert_eq!(reopened.read(|settings| settings.device_token.clone()), None);
+    }
+
+    #[test]
+    fn the_link_reply_is_read_as_pending_issued_or_expired() {
+        assert_eq!(parse_link_answer(202, r#"{"status":"pending"}"#), Ok(LinkAnswer::Pending));
+        assert_eq!(
+            parse_link_answer(200, r#"{"deviceToken":"key"}"#),
+            Ok(LinkAnswer::Issued("key".to_string()))
+        );
+        assert_eq!(
+            parse_link_answer(400, r#"{"error":"invalid or expired code"}"#),
+            Ok(LinkAnswer::Expired)
+        );
+        // An outage or a rate limit is not a verdict on the code.
+        assert!(parse_link_answer(429, "").is_err());
+        assert!(parse_link_answer(503, "").is_err());
+        assert!(parse_link_answer(200, "{}").is_err());
+    }
+
+    #[test]
+    fn link_routes_sit_on_the_api_base() {
+        assert_eq!(
+            api_endpoint(None, LINK_CODE_PATH).unwrap(),
+            "https://wasfun.lol/api/device/code"
+        );
+        assert_eq!(
+            api_endpoint(None, LINK_TOKEN_PATH).unwrap(),
+            "https://wasfun.lol/api/device/token"
+        );
+    }
+
+    #[test]
     fn a_round_carries_the_level_of_its_first_sight() {
         let mut picks = Vec::new();
         record_offer(&mut picks, 1, offer(["dropkick", "goliath", "eureka"]), 0.9, START + 180_000, None, Some(3));
@@ -1529,7 +1766,7 @@ mod tests {
         record_offer(&mut picks, 1, offer(["dropkick", "tank-engine", "eureka"]), 0.9, START + 190_000, None, Some(4));
         record_offer(&mut picks, 2, offer(["heavy-hitter", "", "eureka"]), 0.8, START + 500_000, None, None);
 
-        let export = export_game(&detail(), &catalog(), "forbidden-puuid-1", &picks).unwrap();
+        let export = export_game(&detail(), &catalog(), "forbidden-puuid-1", &picks, false).unwrap();
         let rounds = export.contributor_rounds.unwrap();
         assert_eq!(rounds[0].champ_level, Some(3));
         assert_eq!(rounds[1].champ_level, None);
@@ -1540,7 +1777,7 @@ mod tests {
 
     #[test]
     fn a_game_without_the_contributor_or_screens_carries_no_rounds() {
-        let export = export_game(&detail(), &catalog(), "someone-else", &[]).unwrap();
+        let export = export_game(&detail(), &catalog(), "someone-else", &[], false).unwrap();
 
         assert!(export.contributor_rounds.is_none());
         assert!(export.contributor_slot.is_none());

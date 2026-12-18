@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LegalArticle, LegalSection } from "@/components/legal/LegalArticle";
 import { CONTACT_EMAIL, PRIVACY_LAST_UPDATED } from "@/lib/site";
 import { feedbackEmailEnabled, feedbackPublicEnabled } from "@/lib/feedback/store";
+import { deviceLinkEnabled } from "@/lib/plans/flags";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export async function generateMetadata({
@@ -44,6 +45,8 @@ export default async function PrivacyPage({
         <LegalSection key={n} heading={t(`s${n}Title`)}>
           {t(`s${n}Body`, { email: CONTACT_EMAIL })}
           {/* What the report form offers right now: said here whenever the form asks for it. */}
+          {/* Account-linked games: said whenever /overlay offers the link form. */}
+          {n === 2 && deviceLinkEnabled() ? <p className="mt-2">{t("s2Linked")}</p> : null}
           {n === 9 ? <p className="mt-2">{t("s9Status")}</p> : null}
           {n === 9 && feedbackPublicEnabled() ? <p className="mt-2">{t("s9Public")}</p> : null}
           {n === 9 && feedbackEmailEnabled() ? <p className="mt-2">{t("s9Email")}</p> : null}

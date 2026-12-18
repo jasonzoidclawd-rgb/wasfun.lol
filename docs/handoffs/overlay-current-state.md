@@ -26,7 +26,7 @@ Three paths must be checked separately.
 | --- | --- |
 | Installer | `NEXT_PUBLIC_WASFUN_OVERLAY_DOWNLOAD=on` controls links on `/overlay`. `src/lib/api/downloads.ts` permits signed-out requests for Windows and Mac. `src/lib/api/deps.ts` defaults to the latest release assets unless the host pins another URL. A download is neither a sign-in nor a paid activation. |
 | Game sharing | The collector registers an anonymous per-install upload key at `/api/device/register`. Development overrides in `collector.rs` are optional. This key does not prove membership. |
-| Account linking | The server issues a code at `/api/device/code`, links it to a signed-in account at `/api/device/link` and exchanges it at `/api/device/token`. `NEXT_PUBLIC_WASFUN_DEVICE_LINK` controls the form on `/overlay`. The desktop client still lacks the code request and exchange. |
+| Account linking | The server issues a code at `/api/device/code`, links it to a signed-in account at `/api/device/link` and exchanges it at `/api/device/token`. `NEXT_PUBLIC_WASFUN_DEVICE_LINK` controls the form on `/overlay`. The desktop client asks for the code and exchanges it from its Game sharing page (`collector.rs` `start_account_link` / `poll_account_link`); a linked install names the player's own row on every owned game, which the upload route saves to `member_games`. No released overlay carries this until the next Release Overlay run. |
 
 ## Entitlement
 

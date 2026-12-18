@@ -353,3 +353,32 @@ describe("the page and its table stay on the member rung", () => {
     expect(reader).toContain("supabaseServiceHeaders");
   });
 });
+
+describe("account link disclosure", () => {
+  const root = process.cwd();
+  const text = (file: string) => readFileSync(path.join(root, file), "utf-8");
+
+  test("the privacy page says what linking saves, in every language, whenever the link form is offered", () => {
+    const codes = (JSON.parse(text("src/i18n/locales.json")) as { locales: { code: string }[] }).locales.map((l) => l.code);
+    expect(codes.length).toBe(13);
+    for (const code of codes) {
+      const privacy = (JSON.parse(text(`messages/${code}.json`)) as { privacy: Record<string, string> }).privacy;
+      expect(privacy.s2Linked?.trim().length, code).toBeGreaterThan(80);
+      expect(privacy.s2Linked, code).toMatch(/Riot[ -]ID/);
+    }
+    const page = text("src/app/[locale]/privacy/page.tsx");
+    expect(page).toContain('{n === 2 && deviceLinkEnabled() ? <p className="mt-2">{t("s2Linked")}</p> : null}');
+  });
+
+  test("the overlay names the player's row only on a linked install, which the upload route then saves", () => {
+    const collector = text("overlay/src-tauri/src/collector.rs");
+    expect(collector).toContain("if own_row || !rounds.is_empty() {");
+    expect(collector).toContain("state.account_linked()");
+    // The routes the overlay's link uses exist on the site.
+    for (const route of ["code", "token", "link"]) {
+      expect(text(`src/app/api/device/${route}/route.ts`).length, route).toBeGreaterThan(0);
+    }
+    expect(collector).toContain('pub const LINK_CODE_PATH: &str = "/api/device/code";');
+    expect(collector).toContain('pub const LINK_TOKEN_PATH: &str = "/api/device/token";');
+  });
+});
