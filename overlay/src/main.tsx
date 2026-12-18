@@ -1,5 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import { RequireCurrentVersion } from "./overlay/RequireCurrentVersion";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 
 // One bundle serves every window: the transparent overlay over the game, the
@@ -28,6 +29,7 @@ const root = (VIEWS[label] ?? (() => import("./overlay/Overlay")))();
 Promise.all([root, import("./sharing/RequireTerms")]).then(([{ default: View }, { RequireTerms }]) => {
   ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
     <React.StrictMode>
+      <RequireCurrentVersion>
       {GATED.has(label) || !(label in VIEWS) ? (
         <RequireTerms>
           <View />
@@ -35,6 +37,7 @@ Promise.all([root, import("./sharing/RequireTerms")]).then(([{ default: View }, 
       ) : (
         <View />
       )}
+      </RequireCurrentVersion>
     </React.StrictMode>,
   );
 });

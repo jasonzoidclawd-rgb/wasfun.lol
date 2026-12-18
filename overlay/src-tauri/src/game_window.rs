@@ -253,6 +253,12 @@ fn follow_loop(app: tauri::AppHandle) {
     let mut last: Option<GameWindowState> = None;
     let mut placement = Placement::default();
     loop {
+        if !crate::version_gate::allowed() {
+            if let Some(window) = app.get_webview_window("overlay") { let _ = window.hide(); }
+            placement = Placement::default();
+            std::thread::sleep(std::time::Duration::from_millis(500));
+            continue;
+        }
         let game = find();
         note_look(&game);
 

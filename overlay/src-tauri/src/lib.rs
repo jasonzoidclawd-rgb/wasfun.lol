@@ -34,6 +34,7 @@ mod tray;
 mod tray_labels;
 mod upload_queue;
 mod visibility;
+mod version_gate;
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
@@ -744,58 +745,72 @@ pub fn run() {
                 })
                 .build(),
         )
-        .invoke_handler(tauri::generate_handler![
-            detect_league_client,
-            get_game_phase,
-            get_lcu_gameflow_state,
-            get_game_hash,
-            get_live_player_data,
-            check_ocr,
-            get_card_reading,
-            scan_pick_screen,
-            set_ocr_words,
-            fetch_champion_rates,
-            fetch_champion_strength,
-            overlay_data::fetch_overlay_data,
-            overlay_data::read_overlay_data_cache,
-            overlay_data::write_overlay_data_cache,
-            item_sets_lcu::get_champ_select_view,
-            teammates::get_teammate_records,
-            champ_select_window::get_champ_select_panel_state,
-            champion_icons::get_champion_icon,
-            champion_icons::get_item_icon,
-            probe_augment_api,
-            is_league_foreground,
-            get_capture_access,
-            get_display_mode,
-            game_window::get_game_window_state,
-            tray::set_tray_status,
-            tray::set_update_status,
-            tray::set_tray_labels,
-            tray::update_source,
-            release_install::latest_release,
-            release_install::install_release,
-            setup_window::open_setup_guide,
-            setup_window::close_setup_guide,
-            setup_window::close_sharing,
-            setup_window::open_language_settings,
-            collector::get_collector_status,
-            collector::get_last_game,
-            share_card::open_share_card,
-            share_card::save_share_card,
-            collector::set_collector_consent,
-            collector::set_collector_catalog,
-            collector::record_offer_screen,
-            offer_reads::log_offer_read,
-            member::member_bootstrap,
-            member::member_game_start,
-            detection::get_game_detection,
-            item_sets_lcu::get_champ_select_champion,
-            item_sets_lcu::import_item_sets,
-            item_sets_lcu::switch_item_sets,
-            settings::get_settings,
-            settings::set_settings,
-        ])
+        .invoke_handler({
+            fn typed<F: Fn(tauri::ipc::Invoke<tauri::Wry>) -> bool>(handler: F) -> F {
+                handler
+            }
+            let commands = typed(tauri::generate_handler![
+                version_gate::overlay_version_status,
+                version_gate::install_required_overlay,
+                detect_league_client,
+                get_game_phase,
+                get_lcu_gameflow_state,
+                get_game_hash,
+                get_live_player_data,
+                check_ocr,
+                get_card_reading,
+                scan_pick_screen,
+                set_ocr_words,
+                fetch_champion_rates,
+                fetch_champion_strength,
+                overlay_data::fetch_overlay_data,
+                overlay_data::read_overlay_data_cache,
+                overlay_data::write_overlay_data_cache,
+                item_sets_lcu::get_champ_select_view,
+                teammates::get_teammate_records,
+                champ_select_window::get_champ_select_panel_state,
+                champion_icons::get_champion_icon,
+                champion_icons::get_item_icon,
+                probe_augment_api,
+                is_league_foreground,
+                get_capture_access,
+                get_display_mode,
+                game_window::get_game_window_state,
+                tray::set_tray_status,
+                tray::set_update_status,
+                tray::set_tray_labels,
+                tray::update_source,
+                release_install::latest_release,
+                release_install::install_release,
+                setup_window::open_setup_guide,
+                setup_window::close_setup_guide,
+                setup_window::close_sharing,
+                setup_window::open_language_settings,
+                collector::get_collector_status,
+                collector::get_last_game,
+                share_card::open_share_card,
+                share_card::save_share_card,
+                collector::set_collector_consent,
+                collector::set_collector_catalog,
+                collector::record_offer_screen,
+                offer_reads::log_offer_read,
+                member::member_bootstrap,
+                member::member_game_start,
+                detection::get_game_detection,
+                item_sets_lcu::get_champ_select_champion,
+                item_sets_lcu::import_item_sets,
+                item_sets_lcu::switch_item_sets,
+                settings::get_settings,
+                settings::set_settings,
+            ]);
+            move |invoke: tauri::ipc::Invoke<tauri::Wry>| {
+                if !version_gate::allowed() && !version_gate::recovery_command(invoke.message.command()) {
+                    invoke.resolver.reject("overlay_update_required");
+                    return true;
+                }
+                commands(invoke)
+            }
+        })
         .setup(|app| {
             use tauri::Manager;
 
@@ -813,6 +828,7 @@ pub fn run() {
 
             // The tray is the only interface besides the overlay itself.
             tray::build(app.handle())?;
+            version_gate::start(app.handle().clone());
             detection::start_detection_loop(app.handle().clone());
             // The card reader is made ready when a Mayhem game is detected
             // (detection.rs, from champion select on), minutes before the first
