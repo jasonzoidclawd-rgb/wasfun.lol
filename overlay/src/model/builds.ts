@@ -63,8 +63,15 @@ export interface MostBuilt {
   pr: number;
   usual: number;
 }
+export interface BuildFit {
+  item: string;
+  wr: number;
+  lift: number;
+}
 export interface OverlayBuilds {
   families: BuildFamily[];
+  /** By augment slug: items this champion wins most with while holding it (empty from older answers). */
+  fits?: Record<string, BuildFit[]>;
   /** Best against its slot first; empty from older answers. */
   pool: PoolItem[];
   /**
@@ -184,6 +191,21 @@ export function parseMostBuilt(value: unknown): Record<string, MostBuilt> {
   return out;
 }
 
+/** Each augment's high-synergy items from the site's answer; empty when absent (older answers). */
+export function parseFits(value: unknown): Record<string, BuildFit[]> {
+  const out: Record<string, BuildFit[]> = {};
+  if (!isObject(value)) return out;
+  for (const [slug, list] of Object.entries(value)) {
+    if (!/^[a-z0-9-]{1,80}$/.test(slug) || !Array.isArray(list)) continue;
+    const rows = list.flatMap((entry): BuildFit[] => {
+      if (!isObject(entry) || !isId(entry.item) || !isNumber(entry.wr) || !isNumber(entry.lift)) return [];
+      return [{ item: entry.item, wr: entry.wr, lift: entry.lift }];
+    });
+    if (rows.length) out[slug] = rows;
+  }
+  return out;
+}
+
 /** The builds from the site's answer, keeping well-formed rows; null when there are none. */
 export function parseBuilds(value: unknown): OverlayBuilds | null {
   if (!isObject(value) || !Array.isArray(value.families) || !isObject(value.items)) return null;
@@ -213,5 +235,13 @@ export function parseBuilds(value: unknown): OverlayBuilds | null {
           : [],
       )
     : [];
-  return { families, pool, augments, routes: parseRoutes(value.routes), mostBuilt: parseMostBuilt(value.mostBuilt), items };
+  return {
+    families,
+    fits: parseFits(value.fits),
+    pool,
+    augments,
+    routes: parseRoutes(value.routes),
+    mostBuilt: parseMostBuilt(value.mostBuilt),
+    items,
+  };
 }

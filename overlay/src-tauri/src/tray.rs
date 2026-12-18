@@ -56,6 +56,8 @@ pub const CHECK_FOR_UPDATES_EVENT: &str = "check-for-updates";
 pub const TOGGLE_DIAGNOSTICS_EVENT: &str = "toggle-diagnostics";
 /// Carries the build card mode word ("auto", "always", "hidden") to the overlay.
 pub const BUILD_CARD_MODE_EVENT: &str = "build-card-mode";
+/// Carries the item-sets toggle state (`bool`) to the overlay when flipped in the tray.
+pub const ITEM_SETS_ENABLED_EVENT: &str = "item-sets-enabled";
 
 /// Windows cuts a tray tooltip at 127 UTF-16 units; leave room for the title.
 const MAX_STATUS_CHARS: usize = 90;
@@ -292,7 +294,8 @@ fn handle_menu_event(app: &AppHandle, id: &str) {
         }
         TRAY_ITEM_SETS => {
             // The menu flips the check mark itself; the setting follows it, and
-            // goes back if it cannot be saved.
+            // goes back if it cannot be saved. When saved, tell the frontend and
+            // clear our own sets from the shop if toggled off.
             let switch = app.state::<ItemSetsSwitch>();
             let state = app.state::<SettingsState>();
             let wanted = switch.0.is_checked().unwrap_or(true);
@@ -302,6 +305,13 @@ fn handle_menu_event(app: &AppHandle, id: &str) {
             });
             if saved.is_err() {
                 let _ = switch.0.set_checked(!wanted);
+            } else {
+                let _ = app.emit(ITEM_SETS_ENABLED_EVENT, wanted);
+                if !wanted {
+                    tauri::async_runtime::spawn(async {
+                        let _ = crate::item_sets_lcu::clear_own_item_sets().await;
+                    });
+                }
             }
         }
         TRAY_TEAMMATES => {

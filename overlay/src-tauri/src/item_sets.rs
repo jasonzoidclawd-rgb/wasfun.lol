@@ -407,7 +407,7 @@ pub(crate) async fn import_with(
         Err(_) => HOWLING_ABYSS_MAP_ID,
     };
     let placement = Placement { champion_id, summoner_id: player.summoner_id, map_id };
-    (write_sets(client, placement, specs, Ranks::Keep).await, Some(placement))
+    (write_sets(client, placement, specs, Ranks::InOrder).await, Some(placement))
 }
 
 /// The summoner id in a `/lol-summoner/v1/current-summoner` document; None
@@ -416,11 +416,30 @@ pub fn summoner_id_of(summoner: &Value) -> Option<u64> {
     summoner.get("summonerId").and_then(Value::as_u64).filter(|id| *id > 0)
 }
 
-/// The same import for an overlay that started after champion select (the
-/// player opened it in game): there is no champion select session to name the
+/// Resolves the summoner and map placement from the live account and gameflow
+/// session (used when champion select has ended or after an app restart).
+pub(crate) async fn resolve_placement(
+    client: &impl ItemSetClient,
+    champion_id: u32,
+) -> Result<Placement, ImportOutcome> {
+    if champion_id == 0 {
+        return Err(ImportOutcome::BadRequest);
+    }
+    let summoner_id = match client.current_summoner().await {
+        Ok(summoner) => summoner_id_of(&summoner).ok_or(ImportOutcome::NoSummoner)?,
+        Err(_) => return Err(ImportOutcome::ClientUnavailable),
+    };
+    let map_id = match client.gameflow_session().await {
+        Ok(gameflow) => session_map_id(&gameflow),
+        Err(_) => HOWLING_ABYSS_MAP_ID,
+    };
+    Ok(Placement { champion_id, summoner_id, map_id })
+}
+
+/// The same import for an overlay that started after champion select (or
+/// during GameStart): there may be no champion select session to name the
 /// player, so the summoner id comes from the client's account document and the
-/// champion from the game itself (`champion_id`, the live player data the
-/// overlay already reads). Same write, same checks on the player's own sets.
+/// champion from the caller. Same write, same checks on the player's own sets.
 pub(crate) async fn import_in_game_with(
     client: &impl ItemSetClient,
     champion_id: u32,
@@ -429,19 +448,55 @@ pub(crate) async fn import_in_game_with(
     if champion_id == 0 || check_specs(specs).is_err() {
         return (ImportOutcome::BadRequest, None);
     }
+    let placement = match resolve_placement(client, champion_id).await {
+        Ok(placement) => placement,
+        Err(outcome) => return (outcome, None),
+    };
+    (write_sets(client, placement, specs, Ranks::InOrder).await, Some(placement))
+}
+
+/// Keeps every set that is not ours untouched and strips only `wasfun.lol: ` sets.
+pub fn plan_remove_own_item_sets(current: &Value) -> Result<Value, PlanError> {
+    let sets = current
+        .get("itemSets")
+        .and_then(Value::as_array)
+        .ok_or(PlanError::ListUnreadable)?;
+    let kept: Vec<Value> = sets.iter().filter(|set| !is_own(set)).cloned().collect();
+    let mut body = current.clone();
+    body["itemSets"] = Value::Array(kept);
+    Ok(body)
+}
+
+/// Removes only `wasfun.lol: ` sets from the local player's list when toggled
+/// off, skipping any write when none exist and restoring on any dropped set.
+pub(crate) async fn clear_with(client: &impl ItemSetClient) -> ImportOutcome {
     let summoner_id = match client.current_summoner().await {
         Ok(summoner) => match summoner_id_of(&summoner) {
             Some(id) => id,
-            None => return (ImportOutcome::NoSummoner, None),
+            None => return ImportOutcome::NoSummoner,
         },
-        Err(_) => return (ImportOutcome::ClientUnavailable, None),
+        Err(_) => return ImportOutcome::ClientUnavailable,
     };
-    let map_id = match client.gameflow_session().await {
-        Ok(gameflow) => session_map_id(&gameflow),
-        Err(_) => HOWLING_ABYSS_MAP_ID,
+    let Ok(current) = client.read_item_sets(summoner_id).await else {
+        return ImportOutcome::ListUnreadable;
     };
-    let placement = Placement { champion_id, summoner_id, map_id };
-    (write_sets(client, placement, specs, Ranks::Keep).await, Some(placement))
+    let Ok(planned) = plan_remove_own_item_sets(&current) else {
+        return ImportOutcome::ListUnreadable;
+    };
+    if planned == current {
+        return ImportOutcome::Unchanged;
+    }
+    if client.write_item_sets(summoner_id, &planned).await.is_err() {
+        return ImportOutcome::WriteFailed;
+    }
+    match client.read_item_sets(summoner_id).await {
+        Err(_) => ImportOutcome::Unverified,
+        Ok(after) if players_sets_survived(&current, &after) => ImportOutcome::Written,
+        Ok(_) => match client.write_item_sets(summoner_id, &current).await {
+            Ok(()) => ImportOutcome::Restored,
+            Err(_) => ImportOutcome::RestoreFailed,
+        },
+    }
 }
 
 /// In game, after the player took an augment: rewrites our sets for the
@@ -979,5 +1034,67 @@ mod tests {
         let client = FakeClient::new(vec![Ok(before.clone()), Ok(list(vec![players_set("a")]))]);
         assert_eq!(block(switch_with(&client, placement, 901, &[spec("wasfun.lol: Crit")])), ImportOutcome::Restored);
         assert_eq!(client.writes()[1], before);
+    }
+
+    #[test]
+    fn import_with_uses_monotonic_sortrank_without_stale_cross_champion_collisions() {
+        let stale = json!({ "uid": "keep-uid", "title": "wasfun.lol: Crit", "sortrank": 5, "blocks": [] });
+        let before = list(vec![players_set("a"), stale]);
+        let client = FakeClient::new(vec![Ok(before.clone()), Ok(before)]);
+        let specs = [spec("wasfun.lol: Crit"), spec("wasfun.lol: Bruiser")];
+        let (outcome, placement) = block(import_with(&client, 901, &specs));
+        assert_eq!(outcome, ImportOutcome::Written);
+        assert!(placement.is_some());
+        let written = &client.writes()[0]["itemSets"];
+        assert_eq!(written[0], players_set("a"));
+        assert_eq!(written[1]["uid"], "keep-uid");
+        assert_eq!(written[1]["sortrank"], 0);
+        assert_eq!(written[2]["sortrank"], 1);
+    }
+
+    #[test]
+    fn resolve_placement_and_in_game_import_work_without_champ_select() {
+        let before = list(vec![players_set("a")]);
+        let client = FakeClient::new(vec![Ok(before.clone()), Ok(before)]);
+        let resolved = block(resolve_placement(&client, 901));
+        assert_eq!(resolved, Ok(Placement { champion_id: 901, summoner_id: 4242, map_id: 12 }));
+        assert_eq!(block(resolve_placement(&client, 0)), Err(ImportOutcome::BadRequest));
+
+        let (outcome, placement) = block(import_in_game_with(&client, 901, &[spec("wasfun.lol: Crit")]));
+        assert_eq!(outcome, ImportOutcome::Written);
+        assert_eq!(placement, Some(Placement { champion_id: 901, summoner_id: 4242, map_id: 12 }));
+        assert_eq!(client.writes()[0]["itemSets"][1]["sortrank"], 0);
+    }
+
+    #[test]
+    fn plan_remove_own_item_sets_keeps_players_sets_untouched() {
+        let own = json!({ "uid": "u1", "title": "wasfun.lol: Crit", "blocks": [] });
+        let before = list(vec![players_set("a"), own, players_set("b")]);
+        let planned = plan_remove_own_item_sets(&before).unwrap();
+        assert_eq!(planned["itemSets"], json!([players_set("a"), players_set("b")]));
+        assert_eq!(plan_remove_own_item_sets(&json!({})), Err(PlanError::ListUnreadable));
+    }
+
+    #[test]
+    fn clear_with_removes_only_own_sets_skips_when_absent_and_restores_on_drop() {
+        let only_player = list(vec![players_set("a")]);
+        let clean = FakeClient::new(vec![Ok(only_player)]);
+        assert_eq!(block(clear_with(&clean)), ImportOutcome::Unchanged);
+        assert!(clean.writes().is_empty());
+
+        let with_own = list(vec![players_set("a"), json!({ "uid": "x", "title": "wasfun.lol: Crit" })]);
+        let dropped = list(vec![players_set("a")]);
+        let remover = FakeClient::new(vec![Ok(with_own), Ok(dropped)]);
+        assert_eq!(block(clear_with(&remover)), ImportOutcome::Written);
+        assert_eq!(remover.writes()[0]["itemSets"], json!([players_set("a")]));
+
+        let with_two_player_sets = list(vec![
+            players_set("a"),
+            players_set("b"),
+            json!({ "uid": "x", "title": "wasfun.lol: Crit" }),
+        ]);
+        let lost = FakeClient::new(vec![Ok(with_two_player_sets.clone()), Ok(list(vec![players_set("a")]))]);
+        assert_eq!(block(clear_with(&lost)), ImportOutcome::Restored);
+        assert_eq!(lost.writes()[1], with_two_player_sets);
     }
 }

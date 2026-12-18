@@ -121,6 +121,104 @@ describe("buildCard", () => {
     expect(gameIds(builds, "3031")).toEqual([3031, 223031]);
     expect(gameIds(builds, "9999")).toEqual([9999]);
   });
+
+  it("matches evolved Tear ids (3121 -> 3119) defensively even if ids lacks them", () => {
+    const tearBuilds = parseBuilds({
+      families: [
+        {
+          key: "tank",
+          wr: 52,
+          pr: 80,
+          names: names("Tank"),
+          cores: [{ wr: 52, pr: 80, order: ["3119", "3065", "3075"], mostPlayed: true, boots: [], starters: [], later: [] }],
+        },
+      ],
+      items: {
+        "3119": { names: names("Winter's Approach"), cost: 2400, ids: [3119] },
+        "3065": { names: names("Spirit Visage"), cost: 2900, ids: [3065] },
+        "3075": { names: names("Thornmail"), cost: 2700, ids: [3075] },
+      },
+    }) as OverlayBuilds;
+    const card = buildCard(tearBuilds, "en", live([3121], 3000).items, 3000)!;
+    expect(card.core[0].held).toBe(true);
+    expect(card.heldCore).toBe(1);
+    expect(card.next?.id).toBe("3065");
+  });
+
+  it("pivots to a taken augment's route or augment build and surfaces synergy items", () => {
+    const withAugment = parseBuilds({
+      families: [
+        ...builds.families,
+        {
+          key: "ap",
+          wr: 51,
+          pr: 15,
+          names: names("AP", "法術"),
+          cores: [
+            {
+              wr: 51,
+              pr: 15,
+              order: ["6653", "2503", "3089"],
+              mostPlayed: true,
+              boots: [row("3020", 52, 40)],
+              starters: [{ items: ["2003"], wr: 50, pr: 30 }],
+              later: [row("3157", 54, 10)],
+            },
+          ],
+        },
+      ],
+      fits: {
+        bees: [{ item: "3116", wr: 56, lift: 3.8 }],
+      },
+      augments: {
+        bees: {
+          key: "ap",
+          wr: 55,
+          pr: 100,
+          names: names("AP", "法術"),
+          cores: [
+            {
+              wr: 55,
+              pr: 100,
+              order: ["6653", "2503", "3089"],
+              mostPlayed: true,
+              boots: [row("3020", 52, 40)],
+              starters: [],
+              later: [row("3157", 54, 10)],
+            },
+          ],
+        },
+      },
+      routes: {
+        patch: "26.23",
+        list: [
+          { id: 1, key: "crit", names: names("Crit", "暴擊"), pr: 70, core: ["3031", "3508", "3036"] },
+          { id: 2, key: "ap", names: names("AP", "法術"), pr: 30, core: ["6653", "2503"] },
+        ],
+        augments: { bees: { route: 2, pr: 80 } },
+      },
+      items: {
+        ...builds.items,
+        "6653": { names: names("Liandry's Torment", "黎安卓的折磨"), cost: 3000, ids: [6653] },
+        "2503": { names: names("Blackfire Torch", "黑焰火炬"), cost: 2800, ids: [2503] },
+        "3089": { names: names("Rabadon's Deathcap"), cost: 3600, ids: [3089] },
+        "3020": { names: names("Sorcerer's Shoes"), cost: 1100, ids: [3020] },
+        "3157": { names: names("Zhonya's Hourglass", "中婭沙漏"), cost: 3250, ids: [3157] },
+        "3116": { names: names("Rylai's Crystal Scepter", "瑞萊的冰晶節杖"), cost: 2600, ids: [3116] },
+      },
+    }) as OverlayBuilds;
+
+    const routedCard = buildCard(withAugment, "zh-TW", live([3116], 1000).items, 1000, {
+      taken: [{ slug: "bees", name: "小蜜蜂！" }],
+    })!;
+    expect(routedCard.family).toBe("法術");
+    expect(routedCard.augment).toBe("小蜜蜂！");
+    expect(routedCard.ordered).toBe(false);
+    expect(routedCard.core.map((c) => c.id)).toEqual(["6653", "2503"]);
+    expect(routedCard.boots?.id).toBe("3020");
+    expect(routedCard.synergy?.map((s) => ({ id: s.id, held: s.held }))).toEqual([{ id: "3116", held: true }]);
+    expect(cardItemIds(routedCard)).toContain("3116");
+  });
 });
 
 describe("buildCardWanted / buildCardVisible", () => {

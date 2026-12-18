@@ -8,6 +8,7 @@ import {
   localizedPending,
   localizedPickRateLabel,
   localizedChampSelect,
+  localizedItemSetLabels,
   localizedRatesDown,
   localizedSwapLabel,
   localizedWinRateLabel,
@@ -164,5 +165,20 @@ describe("formatRate", () => {
   it("never groups thousands and keeps one decimal for scores and points", () => {
     expect(formatOneDecimal(1234.56, "de")).toBe("1234,6");
     expect(formatOneDecimal(3, "en")).toBe("3.0");
+  });
+});
+
+describe("localizedItemSetLabels", () => {
+  const codes = ["en", "zh-TW", "zh-CN", "ja", "ko", "es", "pt-BR", "de", "fr", "ru", "vi", "tr", "pl"];
+
+  it("provides augmentSynergy and all item set labels in all 13 languages", () => {
+    for (const code of codes) {
+      const labels = localizedItemSetLabels(code);
+      expect(labels.augmentSynergy.trim().length, `${code} augmentSynergy`).toBeGreaterThan(0);
+      expect(labels.start.trim().length, `${code} start`).toBeGreaterThan(0);
+      expect(labels.later.trim().length, `${code} later`).toBeGreaterThan(0);
+    }
+    expect(localizedItemSetLabels("zh-TW").augmentSynergy).toBe("增幅搭配裝備");
+    expect(localizedItemSetLabels("en").augmentSynergy).toBe("Augment synergy");
   });
 });

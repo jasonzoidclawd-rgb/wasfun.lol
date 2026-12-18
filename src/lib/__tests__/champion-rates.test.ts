@@ -357,8 +357,75 @@ describe("computeOverlayBuilds", () => {
     expect(builds.items["3071"]).toBeUndefined();
   });
 
-  test("lists the items that fit each augment, enough games only, one decimal", () => {
+  test("lists the items that fit each augment, keyed by slug when known, enough games only, one decimal", () => {
     expect(builds.fits).toEqual({ ARAM_Fit: [{ item: "3053", wr: 55, lift: 3.3 }] });
+    const withFit = {
+      ...feed.champions.garen.builds!,
+      itemFits: { ARAM_TankEngine: [{ item: "3053", games: 900, share: 10, winRate: 55.04, lift: 3.26 }] },
+    };
+    const slugOf = (augmentId: string) => catalog.find((row) => row.augmentId === augmentId)?.slug;
+    const bySlug = computeOverlayBuilds(withFit, itemsFile, labels, 400, slugOf)!;
+    expect(bySlug.fits).toEqual({ "tank-engine": [{ item: "3053", wr: 55, lift: 3.3 }] });
+  });
+
+  test("normalizes evolved Tear items (3121 -> 3119) for the shop and keeps evolved ids for inventory matching, with up to 6 later items", () => {
+    const winterItems = {
+      ...itemsFile,
+      items: [
+        ...itemsFile.items,
+        item(3119, "Winter's Approach", "凜冬將至", 2400, ["Health", "Mana"]),
+        item(3075, "Thornmail", "荊棘之甲"),
+        item(3083, "Warmog's Armor", "好戰者鎧甲"),
+        item(3742, "Dead Man's Plate", "死者肩甲"),
+        item(4401, "Force of Nature", "自然之力"),
+        item(2502, "Unending Despair", "無盡絕望"),
+      ],
+    } as unknown as ItemsFile;
+    const feedWithTear = {
+      families: [
+        {
+          key: "bruiser",
+          games: 10000,
+          pickRate: 100,
+          winRate: 52,
+          cores: [
+            {
+              items: ["3078", "3121", "3065"],
+              games: 5000,
+              share: 50,
+              winRate: 52,
+              routes: [
+                {
+                  order: ["3078", "3121", "3065"],
+                  games: 5000,
+                  share: 100,
+                  winRate: 52,
+                  starters: [],
+                  boots: [],
+                  later: [
+                    { item: "3121", games: 1000, share: 20, winRate: 56 },
+                    { item: "3119", games: 900, share: 18, winRate: 55 },
+                    { item: "3075", games: 800, share: 16, winRate: 54 },
+                    { item: "3083", games: 700, share: 14, winRate: 53 },
+                    { item: "3742", games: 600, share: 12, winRate: 52.5 },
+                    { item: "4401", games: 500, share: 10, winRate: 52 },
+                    { item: "2502", games: 450, share: 9, winRate: 51 },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    };
+    const out = computeOverlayBuilds(feedWithTear, winterItems, labels, 400)!;
+    const [core] = out.families[0].cores;
+    expect(core.order).toEqual(["3078", "3119", "3065"]);
+    // 3121 and 3119 collapse to one 3119 row, leaving room for 6 unique buyable later items.
+    expect(core.later.map((row) => row.item)).toEqual(["3119", "3075", "3083", "3742", "4401", "2502"]);
+    expect(out.items["3121"]).toBeUndefined();
+    expect(out.items["3119"].ids).toContain(3121);
+    expect(out.items["3119"].ids).toContain(3119);
   });
 
   test("pools the items bought in slots 2-6, each where most players buy it, best against its slot first", () => {

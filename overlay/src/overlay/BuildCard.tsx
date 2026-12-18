@@ -38,6 +38,7 @@ export function BuildCardView({
   if (card.start.length) rows.push(["start", labels.start, card.start, card.startWr]);
   if (card.boots) rows.push(["boots", labels.boots, [card.boots], null]);
   if (card.later.length) rows.push(["later", labels.later, card.later, null]);
+  if (card.synergy?.length) rows.push(["synergy", labels.augmentSynergy, card.synergy, null]);
 
   return (
     <div className={`bc ${className}`}>
@@ -45,6 +46,7 @@ export function BuildCardView({
         <span className="bc-title">
           {labels.build} · {card.family}
         </span>
+        {card.augment && <span className="bc-aug">★ {card.augment}</span>}
         <span className="bc-wr">{formatRate(card.wr, locale)} WR</span>
         {card.mostPlayed && <span className="bc-most">{labels.mostBuilt}</span>}
       </div>
@@ -53,7 +55,7 @@ export function BuildCardView({
           <Fragment key={`${item.id}-${index}`}>
             {index > 0 && (
               <span aria-hidden="true" className="bc-arrow">
-                ›
+                {card.ordered === false ? "+" : "›"}
               </span>
             )}
             {tile(item, `${item.id}-${index}`, "big", index === litIndex)}

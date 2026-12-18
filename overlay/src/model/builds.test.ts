@@ -57,4 +57,19 @@ describe("parseBuilds", () => {
     expect(parseBuilds(null)).toBeNull();
     expect(parseBuilds({ families: [], items: {} })).toBeNull();
   });
+
+  it("parses fits by slug and defaults to empty for older answers", () => {
+    expect(builds.fits).toEqual({});
+    const withFits = parseBuilds({
+      ...body,
+      fits: {
+        "tank-engine": [{ item: "6333", wr: 54.2, lift: 3.4 }],
+        "bad_slug!": [{ item: "3031", wr: 50, lift: 1 }],
+        "bad-rows": [{ item: "x", wr: 50, lift: 1 }],
+      },
+    })!;
+    expect(withFits.fits).toEqual({
+      "tank-engine": [{ item: "6333", wr: 54.2, lift: 3.4 }],
+    });
+  });
 });

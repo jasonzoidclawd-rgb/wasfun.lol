@@ -6,9 +6,12 @@ import {
   TAKEN_MARK,
   buildItemSets,
   describeItemSetImport,
+  hasAugmentSynergy,
   importFollowUp,
   importKey,
+  normalizeShopItemId,
   shopChampionAfter,
+  synergyItemsFor,
   type ImportOutcome,
 } from "./itemSet";
 
@@ -30,23 +33,28 @@ const body = {
       pr: 77,
       names: names("Crit", "暴擊"),
       cores: [
+        // Ranked highest WR first, not mostPlayed
         {
           wr: 50.7,
-          pr: 25.6,
-          order: ["3508", "3031", "3036"],
-          mostPlayed: true,
-          boots: [row("3008", 52.9, 34.8), row("0", 51, 30), row("3111", 50.9, 2.4), row("3158", 49.7, 27.1), row("3006", 48, 1)],
-          starters: [{ items: ["2003", "2003", "3057"], wr: 53.4, pr: 20 }],
-          later: [row("3146", 59.2, 5), row("6696", 58.8, 5), row("3036", 55, 5)],
-        },
-        {
-          wr: 49.6,
           pr: 10.8,
           order: ["3508", "3161", "3031"],
           mostPlayed: false,
           boots: [row("3009", 51.7, 1.3)],
-          starters: [],
-          later: [],
+          starters: [{ items: ["2003", "2003", "3057"], wr: 53.4, pr: 20 }],
+          later: [row("3153", 54.0, 5)],
+        },
+        // Most played core — should become Core build 1 in shop
+        {
+          wr: 49.6,
+          pr: 25.6,
+          order: ["3508", "3031", "3036"],
+          mostPlayed: true,
+          boots: [row("3008", 52.9, 34.8), row("0", 51, 30), row("3111", 50.9, 2.4), row("3158", 49.7, 27.1), row("3006", 48, 1)],
+          starters: [
+            { items: ["2003", "2003", "3057"], wr: 53.4, pr: 20 },
+            { items: ["1038", "2003"], wr: 52.0, pr: 12 },
+          ],
+          later: [row("3146", 59.2, 5), row("6696", 58.8, 5), row("3036", 55, 5)],
         },
       ],
     },
@@ -59,13 +67,17 @@ const body = {
     },
   ],
   items: {
-    "3508": { names: names("Essence Reaver"), cost: 3150, ids: [3508, 223508] },
-    "3031": { names: names("Infinity Edge"), cost: 3500, ids: [3031, 223031, 773031] },
-    "3036": { names: names("Lord Dominik's Regards"), cost: 3000, ids: [3036, 223036] },
-    "3161": { names: names("Spear of Shojin"), cost: 3200, ids: [3161] },
-    "3008": { names: names("Boots of Swiftness"), cost: 1000, ids: [3008] },
-    "2003": { names: names("Health Potion"), cost: 50, ids: [2003, 772003, 773521] },
-    "3057": { names: names("Sheen"), cost: 700, ids: [3057] },
+    "3508": { names: names("Essence Reaver"), cost: 3150, ids: [3508, 223508], stats: ["CriticalStrike", "Damage"] },
+    "3031": { names: names("Infinity Edge"), cost: 3500, ids: [3031, 223031, 773031], stats: ["CriticalStrike", "Damage"] },
+    "3036": { names: names("Lord Dominik's Regards"), cost: 3000, ids: [3036, 223036], stats: ["CriticalStrike", "ArmorPenetration"] },
+    "3161": { names: names("Spear of Shojin"), cost: 3200, ids: [3161], stats: ["Damage"] },
+    "3008": { names: names("Boots of Swiftness"), cost: 1000, ids: [3008], stats: ["Boots"] },
+    "2003": { names: names("Health Potion"), cost: 50, ids: [2003, 772003, 773521], stats: ["Consumable"] },
+    "3057": { names: names("Sheen"), cost: 700, ids: [3057], stats: ["Damage"] },
+    "1038": { names: names("B. F. Sword"), cost: 1300, ids: [1038], stats: ["Damage"] },
+    "3153": { names: names("Blade of The Ruined King"), cost: 3200, ids: [3153], stats: ["Damage", "OnHit"] },
+    "3146": { names: names("Hextech Gunblade"), cost: 3400, ids: [3146], stats: ["Damage", "SpellDamage"] },
+    "6696": { names: names("Axiom Arc"), cost: 3000, ids: [6696], stats: ["Damage", "ArmorPenetration"] },
   },
 };
 const builds = parseBuilds(body) as OverlayBuilds;
@@ -82,8 +94,8 @@ describe("buildItemSets", () => {
       { id: "2003", count: 2 },
       { id: "3057", count: 1 },
     ]);
-    expect(sets[0].blocks[1].items[0]).toEqual({ id: "3008", count: 1 });
-    expect(sets[0].blocks[2].items[0]).toEqual({ id: "3508", count: 1 });
+    expect(sets[0].blocks[2].items[0]).toEqual({ id: "3008", count: 1 });
+    expect(sets[0].blocks[3].items.map((item) => item.id)).toEqual(["3508", "3031", "3036"]);
   });
 
   const sets = buildItemSets(builds, "en-US");
@@ -94,33 +106,27 @@ describe("buildItemSets", () => {
 
   const headings = (set: { blocks: { type: string }[] }) => set.blocks.map((block) => block.type);
 
-  it("lays the first family out as start, boots, each core, then later items", () => {
+  it("puts Start 1–2, Boots, Core 1 (Most built) first, Core 2 (highest WR distinct), then Later", () => {
     expect(headings(sets[0])).toEqual([
       "Start · 53.4% WR",
+      "Start 2 · 52.0% WR",
       "Boots",
-      "Core build 1 · 50.7% WR · Most built",
-      "Core build 2 · 49.6% WR",
+      "Core build 1 · 49.6% WR · Most built",
+      "Core build 2 · 50.7% WR",
       "Later",
     ]);
   });
 
-  it("writes each item under its base id only (the shop hides 22xxxx copies), and folds repeats into a count", () => {
-    const [start, boots, core1, core2, later] = sets[0].blocks;
+  it("folds repeats, puts Core 1 (Most built) items in order, and draws Later from primary + sibling cores", () => {
+    const [start, start2, boots, core1, core2, later] = sets[0].blocks;
     const rest = (block: { items: { id: string; count: number }[] }) => block.items;
     expect(rest(start)).toEqual([{ id: "2003", count: 2 }, { id: "3057", count: 1 }]);
+    expect(rest(start2)).toEqual([{ id: "1038", count: 1 }, { id: "2003", count: 1 }]);
     expect(rest(core1).map((item) => item.id)).toEqual(["3508", "3031", "3036"]);
     expect(rest(core2).map((item) => item.id)).toEqual(["3508", "3161", "3031"]);
-    // 3036 is already in the first core, so it is not offered again as a later buy.
-    expect(rest(later).map((item) => item.id)).toEqual(["3146", "6696"]);
+    // 3036 is already in core1; 3153 comes from sibling core's later list.
+    expect(rest(later).map((item) => item.id)).toEqual(["3146", "6696", "3153"]);
     expect(rest(boots).map((item) => item.id)).toEqual(["3008", "3111", "3158"]);
-  });
-
-  it("writes each block plainly, first item first", () => {
-    const [start, boots, core1] = sets[0].blocks;
-    expect(start.items[0]).toEqual({ id: "2003", count: 2 });
-    expect(boots.items[0].id).toBe("3008");
-    expect(core1.items[0].id).toBe("3508");
-    sets.flatMap((set) => set.blocks).forEach((block) => expect(block.type).toBe(block.type.trim()));
   });
 
   it("leaves out boots the player skips and blocks with no items", () => {
@@ -133,11 +139,116 @@ describe("buildItemSets", () => {
     expect(zh[0].title).toBe(`${ITEM_SET_PREFIX}: 暴擊`);
     expect(headings(zh[0])).toEqual([
       "開局 · 53.4% WR",
+      "開局 2 · 52.0% WR",
       "鞋子",
-      "核心路線 1 · 50.7% WR · 最多人出",
-      "核心路線 2 · 49.6% WR",
+      "核心路線 1 · 49.6% WR · 最多人出",
+      "核心路線 2 · 50.7% WR",
       "後期",
     ]);
+  });
+
+  it("supplements Later up to 6 items from same-style pool without cross-style AP/AD pollution", () => {
+    const hybrid = parseBuilds({
+      families: [
+        {
+          key: "ap",
+          wr: 51,
+          pr: 50,
+          names: names("AP"),
+          cores: [
+            {
+              wr: 51,
+              pr: 50,
+              order: ["3118", "3089", "4645"],
+              mostPlayed: true,
+              boots: [],
+              starters: [],
+              later: [row("4646", 53, 5)],
+            },
+          ],
+        },
+        {
+          key: "ad",
+          wr: 49,
+          pr: 40,
+          names: names("AD"),
+          cores: [
+            {
+              wr: 49,
+              pr: 40,
+              order: ["3078", "3004", "3031"],
+              mostPlayed: true,
+              boots: [],
+              starters: [],
+              later: [],
+            },
+          ],
+        },
+      ],
+      pool: [
+        { item: "6694", slot: 4, vs: 3.1 }, // AD/ArmorPen — should NOT enter AP Later
+        { item: "3020", slot: 2, vs: 2.5 }, // Boots — should NOT enter Later
+        { item: "3135", slot: 4, vs: 2.1 }, // Void Staff (SpellDamage/MagicPen) — SHOULD enter AP Later
+        { item: "3157", slot: 5, vs: 1.8 }, // Zhonya's (SpellDamage) — SHOULD enter AP Later
+      ],
+      items: {
+        "3118": { names: names("Malignance"), cost: 2700, ids: [3118], stats: ["SpellDamage", "Mana"] },
+        "3089": { names: names("Deathcap"), cost: 3600, ids: [3089], stats: ["SpellDamage"] },
+        "4645": { names: names("Shadowflame"), cost: 3200, ids: [4645], stats: ["SpellDamage", "MagicPenetration"] },
+        "4646": { names: names("Stormsurge"), cost: 2900, ids: [4646], stats: ["SpellDamage"] },
+        "6694": { names: names("Serylda's Grudge"), cost: 3000, ids: [6694], stats: ["Damage", "ArmorPenetration"] },
+        "3020": { names: names("Sorcerer's Shoes"), cost: 1100, ids: [3020], stats: ["Boots"] },
+        "3135": { names: names("Void Staff"), cost: 3000, ids: [3135], stats: ["SpellDamage", "MagicPenetration"] },
+        "3157": { names: names("Zhonya's"), cost: 3250, ids: [3157], stats: ["SpellDamage", "Armor"] },
+        "3078": { names: names("Trinity Force"), cost: 3333, ids: [3078], stats: ["Damage", "Health"] },
+        "3004": { names: names("Manamune"), cost: 2900, ids: [3004], stats: ["Damage", "Mana"] },
+        "3031": { names: names("Infinity Edge"), cost: 3500, ids: [3031], stats: ["CriticalStrike", "Damage"] },
+      },
+    }) as OverlayBuilds;
+
+    const out = buildItemSets(hybrid, "en");
+    const apLater = out[0].blocks.find((b) => b.type === "Later")!.items.map((i) => i.id);
+    // 3004/3078 shares Mana? Notice Mana is intentionally checked when matching stats exist;
+    // Serylda's (Damage/ArmorPen) does not overlap SpellDamage/Mana, Boots (3020) excluded.
+    expect(apLater).toEqual(["4646", "3135", "3157"]);
+  });
+
+  it("normalizes unbuyable evolved Tear ids and 22xxxx Arena duplicates while keeping Mayhem-exclusive 22xxxx items", () => {
+    const withEvolved = parseBuilds({
+      families: [
+        {
+          key: "tank",
+          wr: 52,
+          pr: 80,
+          names: names("Tank"),
+          cores: [
+            {
+              wr: 52,
+              pr: 80,
+              order: ["3121", "223031", "223069"],
+              mostPlayed: true,
+              boots: [],
+              starters: [],
+              later: [{ item: "3040", wr: 55, pr: 10 }],
+            },
+          ],
+        },
+      ],
+      items: {
+        "3119": { names: names("Winter's Approach"), cost: 2400, ids: [3119, 3121], stats: ["Health", "Mana"] },
+        "223031": { names: names("Infinity Edge"), cost: 3500, ids: [3031, 223031], stats: ["CriticalStrike"] },
+        "223069": { names: names("Void Immolation"), cost: 6000, ids: [223069], stats: ["Health"] },
+        "3003": { names: names("Archangel's Staff"), cost: 2900, ids: [3003, 3040], stats: ["SpellDamage", "Mana"] },
+      },
+    }) as OverlayBuilds;
+
+    expect(normalizeShopItemId("3121", withEvolved)).toBe("3119");
+    expect(normalizeShopItemId("223031", withEvolved)).toBe("3031");
+    expect(normalizeShopItemId("223069", withEvolved)).toBe("223069");
+
+    const built = buildItemSets(withEvolved, "en");
+    expect(built[0].blocks[0].items.map((i) => i.id)).toEqual(["3119", "3031", "223069"]);
+    expect(built[0].blocks[1].items.map((i) => i.id)).toEqual(["3003"]);
   });
 
   it("falls back to the most played family when none reaches 5%", () => {
@@ -145,17 +256,21 @@ describe("buildItemSets", () => {
     expect(buildItemSets(rare, "en-US").map((set) => set.title)).toEqual([`${ITEM_SET_PREFIX}: Hybrid`]);
   });
 
-  it("never writes a 22xxxx copy, and keeps every block within the 12 items the app accepts", () => {
+  it("caps Later at 6 items, blocks at 12 items, counts at 9, and titles at 120 chars", () => {
     const ids = ["3001", "3002", "3003", "3004", "3005", "3006", "3007", "3009"];
     const many = parseBuilds({
-      families: [{ ...body.families[1], cores: [{ ...body.families[1].cores[0], later: ids.map((id) => row(id, 55, 5)) }] }],
+      families: [{ ...body.families[1], cores: [{ ...body.families[1].cores[1], later: ids.map((id) => row(id, 55, 5)) }] }],
       items: Object.fromEntries(ids.map((id) => [id, { names: names(id), cost: 3000, ids: [Number(id), 220000 + Number(id)] }])),
     }) as OverlayBuilds;
     const blocks = buildItemSets(many, "en-US")[0].blocks;
-    const written = blocks.flatMap((block) => block.items.map((item) => Number(item.id)));
-    expect(written.some((id) => id >= 220_000 && id <= 229_999)).toBe(false);
     expect(Math.max(...blocks.map((block) => block.items.length))).toBeLessThanOrEqual(12);
     expect(blocks.at(-1)!.items.map((item) => item.id)).toEqual(ids.slice(0, 6));
+
+    const longNameSets = buildItemSets(builds, "en", [{ slug: "bruiser-alt", name: "X".repeat(200) }], []);
+    for (const set of longNameSets) {
+      expect([...set.title].length).toBeLessThanOrEqual(120);
+      for (const b of set.blocks) expect([...b.type].length).toBeLessThanOrEqual(120);
+    }
   });
 
   it("is empty without builds", () => {
@@ -170,9 +285,9 @@ describe("buildItemSets limits", () => {
     pr,
     names: names(key),
     cores: Array.from({ length: cores }, (_, index) => ({
-      wr: 50,
+      wr: 50 - index * 0.5,
       pr: 10,
-      order: ["3508", "3031", "3036"],
+      order: index === 0 ? ["3508", "3031", "3036"] : ["3508", "3161", String(3000 + index)],
       mostPlayed: index === 0,
       boots: [],
       starters: [],
@@ -190,10 +305,10 @@ describe("buildItemSets limits", () => {
     );
   });
 
-  it("keeps the blocks of a set within what the client takes", () => {
+  it("keeps Core 1 (most built) and Core 2 (highest WR alternate) in one compact set", () => {
     const deep = parseBuilds({ ...body, families: [family("deep", 60, 15)] }) as OverlayBuilds;
     const [set] = buildItemSets(deep, "en-US");
-    expect(set.blocks).toHaveLength(6);
+    expect(set.blocks).toHaveLength(2);
   });
 });
 
@@ -277,45 +392,82 @@ describe("shopChampionAfter", () => {
   });
 });
 
-describe("buildItemSets with key augments", () => {
+describe("buildItemSets with key augments and synergy", () => {
+  const distinctCoreFamily = {
+    ...body.families[1],
+    key: "crit",
+    pr: 100,
+    cores: [{ wr: 54, pr: 50, order: ["3508", "3146", "6696"], mostPlayed: true, boots: [], starters: [], later: [] }],
+  };
   const withAugments = parseBuilds({
     ...body,
+    fits: {
+      bees: [{ item: "6696", wr: 56, lift: 3.1 }],
+    },
     augments: {
-      bees: { ...body.families[1], key: "crit", pr: 100 },
-      "tank-engine": { ...body.families[0], pr: 100 },
+      bees: { ...body.families[1], key: "crit", pr: 100 }, // same core as Crit style, but has fits synergy
+      "tank-engine": { ...body.families[0], pr: 100 }, // same core as Bruiser style, NO synergy -> skipped unpicked
+      "divergent-aug": distinctCoreFamily, // distinct core -> kept unpicked
       "not-a-slug!": body.families[0],
     },
   }) as OverlayBuilds;
 
-  it("adds one set per augment that has a build, after the play styles, titled with its name", () => {
+  it("adds augment synergy block from builds.fits and kit tags, and skips duplicate unpicked augment sets without synergy", () => {
     const sets = buildItemSets(withAugments, "zh-TW", [
       { slug: "bees", name: "小蜜蜂！" },
-      { slug: "no-build", name: "無出裝" },
       { slug: "tank-engine", name: "坦克引擎" },
+      { slug: "divergent-aug", name: "分支增幅" },
+      { slug: "no-build", name: "無出裝" },
     ]);
+    // tank-engine (same core as Bruiser, no synergy) is pruned from unpicked dropdown sets!
     expect(sets.map((set) => set.title)).toEqual([
       `${ITEM_SET_PREFIX}: 暴擊`,
       `${ITEM_SET_PREFIX}: 鬥士`,
       `${ITEM_SET_PREFIX}: 增幅 · 小蜜蜂！`,
-      `${ITEM_SET_PREFIX}: 增幅 · 坦克引擎`,
+      `${ITEM_SET_PREFIX}: 增幅 · 分支增幅`,
     ]);
-    // The augment's set is its build laid out as a play style's is.
-    expect(sets[2].blocks).toEqual(buildItemSets(withAugments, "zh-TW")[0].blocks);
+    expect(sets[2].blocks.at(-1)).toEqual({ type: "增幅搭配裝備", items: [{ id: "6696", count: 1 }] });
   });
 
-  it("keeps the play styles alone without augments, and drops a slug the answer could not hold", () => {
-    expect(Object.keys(withAugments.augments).sort()).toEqual(["bees", "tank-engine"]);
-    expect(buildItemSets(withAugments, "en").map((set) => set.title)).toEqual([
-      `${ITEM_SET_PREFIX}: Crit`,
-      `${ITEM_SET_PREFIX}: Bruiser`,
+  it("keeps taken augments first marked ★ even when they share a core, and attaches synergy of unbuilt taken augments to the top play style", () => {
+    const withPool = parseBuilds({
+      ...body,
+      fits: { "no-build": [{ item: "3146", wr: 55, lift: 2.5 }] },
+      pool: [{ item: "6696", slot: 4, vs: 1.5 }],
+      augments: { "tank-engine": { ...body.families[0], pr: 100 } },
+    }) as OverlayBuilds;
+
+    const sets = buildItemSets(
+      withPool,
+      "zh-TW",
+      [{ slug: "tank-engine", name: "坦克引擎" }],
+      [
+        { slug: "tank-engine", name: "坦克引擎" },
+        { slug: "no-build", name: "無出裝", tags: ["crit"] },
+      ],
+    );
+    expect(sets.map((set) => set.title)).toEqual([
+      `${ITEM_SET_PREFIX}: ${TAKEN_MARK} 增幅 · 坦克引擎`,
+      `${ITEM_SET_PREFIX}: 暴擊`,
+      `${ITEM_SET_PREFIX}: 鬥士`,
     ]);
+    // Top style set gets the synergy items from unbuilt taken augment "no-build" (excluding core items)
+    expect(sets[1].blocks.at(-1)).toEqual({ type: "增幅搭配裝備", items: [{ id: "3146", count: 1 }] });
+    expect(synergyItemsFor(withPool, [{ slug: "no-build", name: "No build", tags: ["crit"] }], new Set())).toEqual(["3146"]);
+    expect(hasAugmentSynergy(withPool, [{ slug: "no-build", name: "No build" }])).toBe(true);
+    expect(hasAugmentSynergy(withPool, [{ slug: "unknown", name: "Unknown" }])).toBe(false);
   });
 
   it("writes at most four augment sets, never two with one title, and none for a blank name", () => {
-    const many = Array.from({ length: 6 }, (_, i) => ({ slug: i % 2 ? "bees" : "tank-engine", name: `A${i}` }));
-    const sets = buildItemSets(withAugments, "en", [{ slug: "bees", name: " " }, { slug: "bees", name: "BEES!" }, { slug: "bees", name: "BEES!" }, ...many]);
+    const many = Array.from({ length: 6 }, (_, i) => ({ slug: "divergent-aug", name: `A${i}` }));
+    const sets = buildItemSets(withAugments, "en", [
+      { slug: "divergent-aug", name: " " },
+      { slug: "divergent-aug", name: "Divergent" },
+      { slug: "divergent-aug", name: "Divergent" },
+      ...many,
+    ]);
     expect(sets.map((set) => set.title).slice(2)).toEqual([
-      `${ITEM_SET_PREFIX}: Augment · BEES!`,
+      `${ITEM_SET_PREFIX}: Augment · Divergent`,
       `${ITEM_SET_PREFIX}: Augment · A0`,
       `${ITEM_SET_PREFIX}: Augment · A1`,
       `${ITEM_SET_PREFIX}: Augment · A2`,
@@ -323,26 +475,8 @@ describe("buildItemSets with key augments", () => {
     expect(sets.length).toBeLessThanOrEqual(8);
   });
 
-  it("puts the augments taken in game first, marked, latest first, and does not repeat them below", () => {
-    const keys = [
-      { slug: "bees", name: "小蜜蜂！" },
-      { slug: "tank-engine", name: "坦克引擎" },
-    ];
-    const sets = buildItemSets(withAugments, "zh-TW", keys, [
-      { slug: "tank-engine", name: "坦克引擎" },
-      { slug: "no-build", name: "無出裝" },
-    ]);
-    expect(sets.map((set) => set.title)).toEqual([
-      `${ITEM_SET_PREFIX}: ${TAKEN_MARK} 增幅 · 坦克引擎`,
-      `${ITEM_SET_PREFIX}: 暴擊`,
-      `${ITEM_SET_PREFIX}: 鬥士`,
-      `${ITEM_SET_PREFIX}: 增幅 · 小蜜蜂！`,
-    ]);
-    expect(sets[0].blocks).toEqual(buildItemSets(withAugments, "zh-TW", keys)[3].blocks);
-  });
-
   it("never asks for more sets than the app writes, keeping the taken ones", () => {
-    const many = Array.from({ length: 6 }, (_, i) => ({ slug: i % 2 ? "bees" : "tank-engine", name: `A${i}` }));
+    const many = Array.from({ length: 6 }, (_, i) => ({ slug: "divergent-aug", name: `A${i}` }));
     const sets = buildItemSets(withAugments, "en", many, [
       { slug: "bees", name: "BEES!" },
       { slug: "tank-engine", name: "Tank Engine" },
@@ -358,6 +492,27 @@ describe("buildItemSets with key augments", () => {
 describe("buildItemSets with play routes", () => {
   const routed = parseBuilds({
     ...body,
+    families: [
+      ...body.families,
+      {
+        key: "ap",
+        wr: 51,
+        pr: 20,
+        names: names("AP", "法術"),
+        cores: [
+          {
+            wr: 51,
+            pr: 20,
+            order: ["6653", "2503", "3089"],
+            mostPlayed: true,
+            boots: [row("3020", 52, 40)],
+            starters: [{ items: ["3802"], wr: 52, pr: 50 }],
+            later: [row("3157", 54, 15)],
+          },
+        ],
+      },
+    ],
+    fits: { bees: [{ item: "3116", wr: 56, lift: 4.1 }] },
     augments: { bees: { ...body.families[1], key: "crit", pr: 100 }, "tank-engine": { ...body.families[0], pr: 100 } },
     routes: {
       patch: "26.23",
@@ -369,13 +524,19 @@ describe("buildItemSets with play routes", () => {
     },
   }) as OverlayBuilds;
 
-  it("writes a taken augment's set as its route's core, and none for an augment the routes do not assign", () => {
+  it("enriches a routed augment set with matching style Start/Boots/Later plus Augment synergy, and excludes unassigned augments", () => {
     const sets = buildItemSets(routed, "zh-TW", [], [
       { slug: "tank-engine", name: "坦克引擎" },
       { slug: "bees", name: "小蜜蜂！" },
     ]);
     expect(sets[0].title).toBe(`${ITEM_SET_PREFIX}: ${TAKEN_MARK} 增幅 · 小蜜蜂！`);
-    expect(sets[0].blocks).toEqual([{ type: "核心路線 · 法術", items: [{ id: "6653", count: 1 }, { id: "2503", count: 1 }] }]);
+    expect(sets[0].blocks).toEqual([
+      { type: "開局 · 52.0% WR", items: [{ id: "3802", count: 1 }] },
+      { type: "鞋子", items: [{ id: "3020", count: 1 }] },
+      { type: "核心路線 · 法術", items: [{ id: "6653", count: 1 }, { id: "2503", count: 1 }] },
+      { type: "後期", items: [{ id: "3157", count: 1 }] },
+      { type: "增幅搭配裝備", items: [{ id: "3116", count: 1 }] },
+    ]);
     // ARAMKit's build for Tank Engine is not used while the champion has routes.
     expect(sets.filter((set) => set.title.includes("坦克引擎"))).toEqual([]);
   });

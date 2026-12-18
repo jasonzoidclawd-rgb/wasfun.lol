@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
 import { augmentItemNames } from "../model/augmentItems";
 import { comboFor } from "../model/combos";
 import { cardDirection, heldDirection, type CardDirection } from "../model/direction";
@@ -55,6 +56,7 @@ import { diagnosticLines, platformOf, statusLine, type PanelState, type UpdateSt
 import {
   GAME_DETECTION_EVENT,
   GAME_WINDOW_EVENT,
+  ITEM_SETS_ENABLED_EVENT,
   TOGGLE_DIAGNOSTICS_EVENT,
   isMayhemInProgress,
   isPlaying,
@@ -71,7 +73,7 @@ import { useEarlierCards } from "./useEarlierCards";
 import { useItemSetImport } from "./useItemSetImport";
 import { useItemSetSwitch } from "./useItemSetSwitch";
 import { useTakenAugments } from "./useTakenAugments";
-import { nameLocale, shopChampionAfter } from "../model/itemSet";
+import { hasAugmentSet, hasAugmentSynergy, nameLocale, shopChampionAfter } from "../model/itemSet";
 import { usePickNumber } from "./usePickNumber";
 import { UiLocaleScope, uiLocaleOf, useLanguageSettled } from "./uiLocale";
 import { pickLanguage } from "../setup/strings";
@@ -124,27 +126,68 @@ export default function Overlay() {
   // macOS only: Screen Recording, without which no card can be read.
   const captureAllowed = usePolledCommand<boolean>("get_capture_access", 5000, platform === "macos");
 
+  const [itemSetsEnabled, setItemSetsEnabled] = useState(true);
+  useEffect(() => {
+    let disposed = false;
+    let unlisten: (() => void) | undefined;
+    let heard = false;
+    invoke<{ import_item_sets?: unknown }>("get_settings")
+      .then((settings) => {
+        if (!disposed && !heard && typeof settings.import_item_sets === "boolean") {
+          setItemSetsEnabled(settings.import_item_sets);
+        }
+      })
+      .catch(() => {});
+    void listen<boolean>(ITEM_SETS_ENABLED_EVENT, (event) => {
+      heard = true;
+      if (typeof event.payload === "boolean") setItemSetsEnabled(event.payload);
+    })
+      .then((stop) => {
+        if (disposed) stop();
+        else unlisten = stop;
+      })
+      .catch(() => {});
+    return () => {
+      disposed = true;
+      unlisten?.();
+    };
+  }, []);
+
   const mayhemLive = isMayhemInProgress(detection);
   const live = usePolledCommand<LivePlayerData>("get_live_player_data", 2000, mayhemLive);
 
   const resolveChampion = useMemo(() => (data ? makeChampionResolver(data) : null), [data]);
   // In champion select the game is not running yet, so the champion comes from
-  // the client. Its rates are fetched then, which also gives the builds to put
-  // into the game's shop; the same answer serves the game once it starts.
+  // the client. Remembering it across GameStart keeps last-second swaps importing
+  // during loading and gives live game fallback if Live Client names don't resolve.
   const inChampSelect = detection?.is_mayhem === true && detection.phase === "champSelect";
+  const inGameStart = detection?.is_mayhem === true && detection.phase === "gameStart";
+  const inActiveMatch = inChampSelect || inGameStart || mayhemLive;
   const pickedChampionId = usePolledCommand<number>("get_champ_select_champion", 2000, inChampSelect);
   const resolveChampionId = useMemo(() => (data ? makeChampionIdResolver(data) : null), [data]);
   const pickedSlug =
     pickedChampionId !== null && resolveChampionId ? resolveChampionId(pickedChampionId) : null;
+  const [lastPicked, setLastPicked] = useState<{ id: number; slug: string | null } | null>(null);
+  if (inChampSelect && pickedChampionId !== null) {
+    if (!lastPicked || lastPicked.id !== pickedChampionId || lastPicked.slug !== pickedSlug) {
+      setLastPicked({ id: pickedChampionId, slug: pickedSlug });
+    }
+  } else if (!inActiveMatch && lastPicked !== null) {
+    setLastPicked(null);
+  }
+  const targetPicked = inChampSelect
+    ? { id: pickedChampionId, slug: pickedSlug }
+    : (lastPicked ?? { id: null, slug: null });
+
   // In game the champion is what the game's live data names; when none of the
   // names it gives is a champion we know, the one the client had the player
   // lock in is the same player's champion, so the badges still come.
   const liveSlug = resolveChampion ? resolveLiveChampion(live, resolveChampion) : null;
-  const championSlug = championInGame(liveSlug, pickedSlug, mayhemLive && live !== null);
+  const championSlug = championInGame(liveSlug, lastPicked?.slug ?? pickedSlug, mayhemLive && live !== null);
   const engine = useChampionEngine(data, championSlug);
 
   const panel = usePolledCommand<PanelState>("get_champ_select_panel_state", 2000, inChampSelect);
-  const ratesState = useChampionRates(championSlug ?? pickedSlug);
+  const ratesState = useChampionRates(championSlug ?? pickedSlug ?? lastPicked?.slug ?? null);
   // What wasfun.lol sent for this champion: rates, tiers and the live augment
   // names, which also cover augments newer than this build, plus the augments
   // ARAMKit grades that the catalog wrongly lists as removed.
@@ -160,42 +203,33 @@ export default function Overlay() {
     return (slug: string) => {
       const row = rows.get(slug);
       const name = row ? displayName(row, locale) : (fetched?.live.find((a) => a.slug === slug)?.names[0] ?? "");
-      return { slug, name };
+      return { slug, name, tags: row?.kit_tags };
     };
   }, [fetched, data, uiLocale]);
-  // The champion's key augments with a build of their own go into the shop
-  // too, one set each, named in the player's language.
+  // The champion's key augments with a build of their own (including play-route
+  // assignments when routes are active) go into the shop too.
   const augmentSets = useMemo(() => {
-    if (!fetched?.builds) return [];
-    const live = new Set(fetched.live.map((augment) => augment.slug));
-    return keyAugments(fetched.augments, fetched.builds, live)
-      .filter((augment) => augment.build)
-      .map((augment) => augmentSetName(augment.slug));
+    const builds = fetched?.builds ?? null;
+    if (!builds) return [];
+    const liveAugs = new Set(fetched!.live.map((augment) => augment.slug));
+    const candidates = [
+      ...keyAugments(fetched!.augments, builds, liveAugs).map((augment) => augment.slug),
+      ...(builds.routes ? Object.keys(builds.routes.augments).filter((slug) => liveAugs.size === 0 || liveAugs.has(slug)) : []),
+    ];
+    return [...new Set(candidates)]
+      .filter((slug) => hasAugmentSet(builds, slug))
+      .map(augmentSetName);
   }, [fetched, augmentSetName]);
-  // The sets go in during champion select; an overlay opened after it
-  // (the player started it in game) writes them for the game's champion.
   const idOfSlug = useMemo(() => (data ? makeChampionSlugResolver(data) : null), [data]);
+  const activeGameSlug = championSlug ?? lastPicked?.slug ?? null;
   const shopTarget = itemSetTarget(
     inChampSelect,
-    { id: pickedChampionId, slug: pickedSlug },
-    mayhemLive && live !== null,
-    championSlug,
+    targetPicked,
+    mayhemLive && (live !== null || activeGameSlug !== null),
+    activeGameSlug,
     idOfSlug,
+    inGameStart,
   );
-  const itemSets = useItemSetImport(
-    shopTarget.active,
-    shopTarget.championId,
-    languageSettled ? (fetched?.builds ?? null) : null,
-    augmentSets,
-    uiLocale,
-  );
-  // The champion whose whole build the shop has (its item sets went in). In
-  // game the shop's item set is then the build, and the overlay draws no card
-  // over the game for that champion (owner decision 2026-11-07).
-  const [shopSlug, setShopSlug] = useState<string | null>(null);
-  const nextShopSlug = shopChampionAfter(itemSets, shopTarget.slug, shopSlug);
-  if (nextShopSlug !== shopSlug) setShopSlug(nextShopSlug);
-  const buildInShop = shopSlug !== null && shopSlug === championSlug;
   const nameLookup = useMemo(() => {
     if (!engine) return null;
     return fetched ? withLiveAugments(engine.nameLookup, fetched.live) : engine.nameLookup;
@@ -237,17 +271,42 @@ export default function Overlay() {
   // does not show it).
   const takenSlugs = useTakenAugments(mayhemLive ? championSlug : null, scan.pickOpen, scan.cards, scan.cardCount);
   const taken = useMemo(() => takenSlugs.map(augmentSetName), [takenSlugs, augmentSetName]);
+  const hasTakenShopUpdate = useMemo(() => {
+    const builds = fetched?.builds ?? null;
+    if (!builds || taken.length === 0) return false;
+    return taken.some((augment) => hasAugmentSet(builds, augment.slug)) || hasAugmentSynergy(builds, taken);
+  }, [fetched, taken]);
+  const itemSets = useItemSetImport(
+    shopTarget.active,
+    shopTarget.championId,
+    languageSettled ? (fetched?.builds ?? null) : null,
+    augmentSets,
+    uiLocale,
+    itemSetsEnabled,
+    mayhemLive && hasTakenShopUpdate,
+  );
+  // The champion whose whole build the shop has (its item sets went in). In
+  // game the shop's item set is then the build, and the overlay draws no card
+  // over the game for that champion (owner decision 2026-11-07).
+  const [shopSlug, setShopSlug] = useState<string | null>(null);
+  const nextShopSlug =
+    inActiveMatch && itemSetsEnabled
+      ? shopChampionAfter(itemSets, shopTarget.slug, shopSlug)
+      : null;
+  if (nextShopSlug !== shopSlug) setShopSlug(nextShopSlug);
+  const buildInShop = shopSlug !== null && shopSlug === championSlug;
   const championIdInGame = useMemo(() => {
-    const id = championSlug ? data?.champions.find((champion) => champion.slug === championSlug)?.id : undefined;
-    return id ? Number(id) : null;
-  }, [data, championSlug]);
+    const id = activeGameSlug ? data?.champions.find((champion) => champion.slug === activeGameSlug)?.id : undefined;
+    return id ? Number(id) : (lastPicked?.id ?? null);
+  }, [data, activeGameSlug, lastPicked]);
   const itemSetSwitch = useItemSetSwitch(
-    mayhemLive && buildInShop,
+    mayhemLive && (buildInShop || championIdInGame !== null),
     championIdInGame,
     languageSettled ? (fetched?.builds ?? null) : null,
     augmentSets,
     taken,
     uiLocale,
+    itemSetsEnabled,
   );
   const ocrReady = ocrChecked === null ? null : ocrChecked && !scan.ocrBlocked;
   // Owner test (settings.rs owner_preview): every card read this game, for
@@ -320,11 +379,11 @@ export default function Overlay() {
     invoke("set_tray_status", { text: trayText }).catch(() => {});
   }, [trayText]);
 
-  // The build card: the champion's build with the player's inventory laid
-  // over it, up while the shop is in use and never over the augment screen.
+  // The build card: the champion's build (pivoted to taken augments and with
+  // Augment synergy when relevant) with inventory and gold laid over it.
   const card = useMemo(
-    () => buildCard(fetched?.builds ?? null, uiLocale, live?.items ?? null, live?.gold ?? null),
-    [fetched, live, uiLocale],
+    () => buildCard(fetched?.builds ?? null, uiLocale, live?.items ?? null, live?.gold ?? null, { taken }),
+    [fetched, live, uiLocale, taken],
   );
   const cardVisible = useBuildCardVisible(mayhemLive ? live : null);
   // The player's tray choice: at the shop (default), kept on screen, or hidden.

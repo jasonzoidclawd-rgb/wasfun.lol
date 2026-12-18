@@ -187,6 +187,19 @@ describe("makeChampionSlugResolver / itemSetTarget", () => {
     expect(itemSetTarget(false, { id: null, slug: null }, true, "smolder", null).championId).toBeNull();
   });
 
+  it("keeps the locked-in champion active during GameStart loading so late swaps finish importing", () => {
+    expect(itemSetTarget(false, { id: 901, slug: "smolder" }, false, null, idOf, true)).toEqual({
+      active: true,
+      championId: 901,
+      slug: "smolder",
+    });
+    expect(itemSetTarget(false, { id: null, slug: null }, false, null, idOf, true)).toEqual({
+      active: true,
+      championId: null,
+      slug: null,
+    });
+  });
+
   it("outside both asks nothing", () => {
     expect(itemSetTarget(false, { id: 901, slug: "smolder" }, false, "smolder", idOf)).toEqual({ active: false, championId: null, slug: null });
   });
