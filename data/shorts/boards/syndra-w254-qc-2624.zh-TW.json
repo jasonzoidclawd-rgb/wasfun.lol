@@ -1,0 +1,279 @@
+{
+  "header": [
+    "三個技能加速增幅的星朵拉 [[c:syndra254-augments]]",
+    "*W 254 次*還是輸了 [[c:syndra254-w-top]][[c:syndra254-kda]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+35%",
+  "clip_starts": {
+    "media/syndra-t0380.webm": 380.3,
+    "media/syndra-t0266.webm": 266.6,
+    "media/syndra-t0740.webm": 740.6,
+    "media/syndra-t0960.webm": 962.7
+  },
+  "kills": {
+    "claim": "syndra254-kills-cut",
+    "times": [
+      77.4,
+      91.8,
+      104.7,
+      137.1,
+      274.29,
+      276.76,
+      387.72,
+      392.46,
+      401.15,
+      467.7,
+      542.2,
+      660.4,
+      679.0,
+      748.2,
+      811.2,
+      902.6,
+      967.8
+    ]
+  },
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "media/syndra-t0380.webm",
+      "from": 4.2,
+      "seconds": 4.4,
+      "zoom": {
+        "at": 2.6,
+        "scale": 1.5,
+        "focus": [
+          0.55,
+          0.4
+        ]
+      },
+      "say": "兄弟們，W 按了 254 次的星朵拉 [[c:syndra254-w-top]]，見過沒？"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/syndra-t0380.webm",
+      "from": 8.6,
+      "seconds": 3.4,
+      "zoom": {
+        "at": 0.4,
+        "scale": 1.6,
+        "focus": [
+          0.55,
+          0.4
+        ]
+      },
+      "say": "注意看，球一顆接一顆砸下去 [[c:syndra254-triple]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/syndra-t0380.webm",
+      "from": 12.0,
+      "seconds": 3.8,
+      "zoom": {
+        "at": 0.4,
+        "scale": 1.6,
+        "focus": [
+          0.55,
+          0.4
+        ]
+      },
+      "say": "W 第二多的才 60 次，四倍多 [[c:syndra254-w-top]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/syndra-t0380.webm",
+      "from": 15.8,
+      "seconds": 2.6,
+      "zoom": {
+        "at": 0.8,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/syndra-t0380.webm",
+      "from": 18.4,
+      "seconds": 3.4,
+      "say": "控場時間也是全場最高 [[c:syndra254-cc-top]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/syndra-t0380.webm",
+      "from": 21.8,
+      "seconds": 2.6,
+      "zoom": {
+        "at": 0.3,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/syndra-t0380.webm",
+      "from": 24.4,
+      "seconds": 2.6,
+      "say": "三連殺！但馬上就被終止 [[c:syndra254-triple]]。"
+    },
+    {
+      "kind": "cards",
+      "seconds": 9.5,
+      "tag": "依 Riot 遊戲檔重繪",
+      "transition": "zoom",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/eureka_small.png",
+          "name": "靈光一閃",
+          "rarity": "prismatic",
+          "text": "增加相當於 30% 魔攻的技能加速。 [[c:syndra254-eureka]]",
+          "tags": []
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/recursion_small.png",
+          "name": "循環利用",
+          "rarity": "gold",
+          "text": "增加 60 技能加速。 [[c:syndra254-recursion]]",
+          "tags": []
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/shrinkengine_small.png",
+          "name": "縮小引擎",
+          "rarity": "gold",
+          "text": "參與擊殺時獲得堆層，每層體型縮小 4%，並獲得 8 技能加速及 1% 跑速。死亡時失去 65% 堆層。 [[c:syndra254-shrink]]",
+          "tags": []
+        }
+      ],
+      "say": "這套怎麼回事？照 Riot 說明，靈光一閃把三成魔攻變成技能加速 [[c:syndra254-eureka]]，循環利用再加 60 [[c:syndra254-recursion]]，縮小引擎每次參與擊殺再加 8 [[c:syndra254-shrink]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/syndra-t0266.webm",
+      "from": 4.4,
+      "seconds": 5.2,
+      "zoom": {
+        "at": 2.6,
+        "scale": 1.55,
+        "focus": [
+          0.52,
+          0.42
+        ]
+      },
+      "say": "三個增幅全在加技能加速，四個技能一共放了 532 次 [[c:syndra254-casts]][[c:syndra254-total-top]]。",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/syndra-t0266.webm",
+      "from": 9.6,
+      "seconds": 3.4,
+      "zoom": {
+        "at": 1.3,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/syndra-t0266.webm",
+      "from": 13.0,
+      "seconds": 3.4,
+      "say": "連收兩個 [[c:syndra254-double]]，第二名才 224 次 [[c:syndra254-total-top]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/syndra-t0740.webm",
+      "from": 5.5,
+      "seconds": 4.2,
+      "build": {
+        "at": 0.2,
+        "title": "星朵拉結算六裝 [[c:syndra254-build]]",
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3157_mage_t3_zhonyashourglass.png",
+            "name": "中婭沙漏"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6655_mage_t4_ludenstempest.png",
+            "name": "盧登回音"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3048_mage_t3_seraphsembrace.png",
+            "name": "熾天使的擁抱"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3089_mage_t3_deathcap.png",
+            "name": "死亡之帽"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3158_class_t2_ionianbootsoflucidity.png",
+            "name": "愛歐尼亞之靴"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/4645_shadowflame.png",
+            "name": "黯影之炎"
+          }
+        ]
+      },
+      "say": "六件裝看好，想抄的直接截圖 [[c:syndra254-build]]。",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/syndra-t0740.webm",
+      "from": 9.7,
+      "seconds": 4.6,
+      "zoom": {
+        "at": 0.6,
+        "scale": 1.5,
+        "focus": [
+          0.6,
+          0.35
+        ]
+      },
+      "say": "Q 也放了 195 次，一樣全場第一 [[c:syndra254-q-top]]，球根本丟不完。",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/syndra-t0960.webm",
+      "from": 1.6,
+      "seconds": 4.4,
+      "zoom": {
+        "at": 3.4,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      },
+      "say": "打到最後還在丟，再收一個 [[c:syndra254-late]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/syndra-t0960.webm",
+      "from": 6.0,
+      "seconds": 4.2,
+      "say": "結果 17 殺 26 助攻，還是輸了 [[c:syndra254-kda]]。"
+    }
+  ],
+  "end": {
+    "title": "17/10/26・W 254 次仍落敗 [[c:syndra254-kda]][[c:syndra254-w-top]]",
+    "line": "W 按 254 次還輸 [[c:syndra254-w-top]][[c:syndra254-kda]]，這種玩法你敢拿嗎？",
+    "say": "W 按 254 次還輸 [[c:syndra254-w-top]][[c:syndra254-kda]]，這種玩法你敢拿嗎？"
+  }
+}

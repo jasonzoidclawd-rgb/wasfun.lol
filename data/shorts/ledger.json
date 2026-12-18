@@ -4950,5 +4950,125 @@
     "source_ref": "Riot replay of the same game, recorded 2026-12-18 (clip akshan-t0438 frames 21-22 s: in-game announcement text)",
     "checked_at": "2026-12-18",
     "patch": "26.24"
+  },
+  {
+    "id": "syndra254-casts",
+    "text": "星朵拉結算技能施放次數：Q 195、W 254、E 69、R 14，合計 532 次。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file of the 26.24 TW2 game kept privately as syndra-spam (game version 16.24.845.1217), header statsJson read 2026-12-18 with scripts/replay_clips.py read_rofl; id not published: SPELL1_CAST..SPELL4_CAST of the Syndra row.",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "syndra254-w-top",
+    "text": "星朵拉 W 施放 254 次為十名英雄最高，第二高為 60 次，約 4.2 倍。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file of the 26.24 TW2 game kept privately as syndra-spam (game version 16.24.845.1217), header statsJson read 2026-12-18 with scripts/replay_clips.py read_rofl; id not published: SPELL2_CAST of all ten rows (second highest 60).",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "syndra254-q-top",
+    "text": "星朵拉 Q 施放 195 次為十名英雄最高，第二高為 105 次。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file of the 26.24 TW2 game kept privately as syndra-spam (game version 16.24.845.1217), header statsJson read 2026-12-18 with scripts/replay_clips.py read_rofl; id not published: SPELL1_CAST of all ten rows (second highest 105).",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "syndra254-total-top",
+    "text": "星朵拉四個技能合計施放 532 次為十名英雄最高，第二高為 224 次。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file of the 26.24 TW2 game kept privately as syndra-spam (game version 16.24.845.1217), header statsJson read 2026-12-18 with scripts/replay_clips.py read_rofl; id not published: SPELL1..4_CAST summed per row (second highest 105+60+48+11=224).",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "syndra254-cc-top",
+    "text": "星朵拉造成的控場總時間 498 為十名英雄最高，第二高為 269。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file of the 26.24 TW2 game kept privately as syndra-spam (game version 16.24.845.1217), header statsJson read 2026-12-18 with scripts/replay_clips.py read_rofl; id not published: TOTAL_TIME_CROWD_CONTROL_DEALT of all ten rows.",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "syndra254-kda",
+    "text": "星朵拉全場戰績 17 殺 10 死 26 助攻，對英雄傷害 49,507，所屬 100 隊落敗（WIN: Fail）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file of the 26.24 TW2 game kept privately as syndra-spam (game version 16.24.845.1217), header statsJson read 2026-12-18 with scripts/replay_clips.py read_rofl; id not published: CHAMPIONS_KILLED 17, NUM_DEATHS 10, ASSISTS 26, TOTAL_DAMAGE_DEALT_TO_CHAMPIONS 49507, TEAM 100, WIN Fail.",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "syndra254-augments",
+    "text": "星朵拉的四個增幅裝置：靈光一閃、循環利用、縮小引擎、質變：稜鏡（選擇順序不明，質變給了哪一個也不明）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file of the 26.24 TW2 game kept privately as syndra-spam (game version 16.24.845.1217), header statsJson read 2026-12-18 with scripts/replay_clips.py read_rofl; id not published: PLAYER_AUGMENT_1-4 = 1030, 1068, 1373, 1238, mapped by replay_clips site_augments to eureka, recursion, shrink-engine, transmute-prismatic.",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "syndra254-eureka",
+    "text": "稜鏡增幅「靈光一閃」Riot 遊戲檔說明：增加相當於 30% 魔攻的技能加速。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json (scripts/game_tooltips.py, ARAM: Mayhem Kiwi bin, augment rank 1; data auto-update commit 71d9bb59 of 2026-12-09, game-file patch not recorded in the file) augments.ARAM_Eureka; rarity from the internal augment catalog. Whether the game uses the file value is not checked: APToHasteConversionCalc = 0.3 x ap.",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "syndra254-recursion",
+    "text": "金色增幅「循環利用」Riot 遊戲檔說明：增加 60 技能加速。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json (scripts/game_tooltips.py, ARAM: Mayhem Kiwi bin, augment rank 1; data auto-update commit 71d9bb59 of 2026-12-09, game-file patch not recorded in the file) augments.ARAM_Recursion; rarity from the internal augment catalog. Whether the game uses the file value is not checked: AbilityHaste 60.",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "syndra254-shrink",
+    "text": "金色增幅「縮小引擎」Riot 遊戲檔說明：參與擊殺時獲得堆層，每層體型縮小 4%、獲得 8 技能加速與 1% 跑速；死亡時失去 65% 堆層。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json (scripts/game_tooltips.py, ARAM: Mayhem Kiwi bin, augment rank 1; data auto-update commit 71d9bb59 of 2026-12-09, game-file patch not recorded in the file) augments.ShrinkEngine; rarity from the internal augment catalog. Whether the game uses the file value is not checked: SizeReductionPerStack 4, HastePerStack 8, MoveSpeedAmpPerStack 1, PercentOfStacksLost 65. Her stack count at any moment is not in the data, so the video states no total haste.",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "syndra254-build",
+    "text": "星朵拉結算裝備：中婭沙漏（3157）、盧登回音（6655）、熾天使的擁抱（3040）、死亡之帽（3089）、愛歐尼亞之靴（3158）、黯影之炎（4645）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "Replay file of the 26.24 TW2 game kept privately as syndra-spam (game version 16.24.845.1217), header statsJson read 2026-12-18 with scripts/replay_clips.py read_rofl; id not published: ITEM0-5; zh-TW names from public/data/items.json and CommunityDragon zh_tw items.json (3040).",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "syndra254-triple",
+    "text": "星朵拉於遊戲第 387.72、392.46、401.15 秒擊殺三名敵方英雄（片段 syndra-t0380 約 7.4、12.2、20.9 秒），畫面公告依序出現「終止擊殺」「雙殺」「三連殺」，約 404 秒起畫面出現她被「終止擊殺」的公告。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match timeline of the same game, saved privately under syndra-spam/private/follow (read 2026-12-18); id not published; announcements read from frames of the recording at 0.5 s steps (clip start about 380.3 s, fixed by the banners).",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "syndra254-double",
+    "text": "星朵拉於遊戲第 274.29、276.76 秒連續擊殺兩名敵方英雄（片段 syndra-t0266 約 7.7、10.2 秒），第二個公告為「終止擊殺」。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match timeline of the same game, saved privately under syndra-spam/private/follow (read 2026-12-18); id not published; banners read from frames at 0.5 s steps (clip start about 266.6 s, fixed by the two banners).",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "syndra254-kills-cut",
+    "text": "星朵拉 17 次擊殺的遊戲時間（秒）：77.4、91.8、104.7、137.1、274.3、276.8、387.7、392.5、401.1、467.7、542.2、660.4、679.0、748.2、811.2、902.6、967.8。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match timeline of the same game, saved privately under syndra-spam/private/follow (read 2026-12-18); id not published.",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "syndra254-late",
+    "text": "星朵拉於遊戲第 967.8 秒的最後一次擊殺（片段 syndra-t0960 約 5.1 秒）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match timeline of the same game, saved privately under syndra-spam/private/follow (read 2026-12-18); id not published; clip start about 962.7 s, fixed by the kill banner.",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
   }
 ]
