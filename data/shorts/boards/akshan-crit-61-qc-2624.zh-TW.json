@@ -129,14 +129,14 @@
           "tags": []
         },
         {
-          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/criticalrhythm_small.png",
-          "name": "暴擊節奏",
-          "rarity": "gold",
-          "text": "普攻暴擊時會累加6%攻速，最多10層。 增加 25%暴擊率。 [[c:akshan61-aug-rhythm]]",
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dualwield_small.png",
+          "name": "雙刀流",
+          "rarity": "prismatic",
+          "text": "普攻時，發射一支箭矢，造成40%傷害並觸發40%的命中效果。 增加10%總攻速。 [[c:akshan61-aug-dualwield]]",
           "tags": []
         }
       ],
-      "say": "先講原理。照 Riot 說明，狂暴一擊把攻速轉成暴擊傷害 [[c:akshan61-aug-bigshot]]，暴擊節奏每次暴擊再疊攻速 [[c:akshan61-aug-rhythm]]，攻速越快，暴傷越高。",
+      "say": "先講原理。第一個增幅狂暴一擊，照 Riot 說明把攻速轉成暴擊傷害 [[c:akshan61-aug-bigshot]]；第二個雙刀流，普攻多射一支箭，還帶命中效果 [[c:akshan61-aug-dualwield]][[c:akshan61-aug-slots]]。",
       "transition": "zoom"
     },
     {
@@ -154,10 +154,10 @@
       },
       "graphic": {
         "at": 0.3,
-        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dualwield_small.png",
-        "text": "雙刀流：多一支箭矢，40%傷害、40%命中效果 [[c:akshan61-aug-dualwield]]"
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/criticalrhythm_small.png",
+        "text": "暴擊節奏：暴擊時累加 6% 攻速，最多 10 層 [[c:akshan61-aug-rhythm]]"
       },
-      "say": "雙刀流照說明，普攻再多射一支箭矢，還帶命中效果 [[c:akshan61-aug-dualwield]]。",
+      "say": "11 級拿到暴擊節奏，每次暴擊再疊攻速 [[c:akshan61-aug-rhythm]][[c:akshan61-aug-slots]]。",
       "transition": "whip"
     },
     {
@@ -245,7 +245,7 @@
         "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dualwield_small.png",
         "text": "雙重命中：暴擊額外施加一次命中效果 [[c:akshan61-aug-doubletap]]"
       },
-      "say": "重點來了，雙重命中照說明，暴擊多一次命中效果 [[c:akshan61-aug-doubletap]]。",
+      "say": "15 級最後一個增幅，雙重命中，暴擊多一次命中效果 [[c:akshan61-aug-doubletap]][[c:akshan61-aug-slots]]。",
       "transition": "whip"
     },
     {

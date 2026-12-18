@@ -738,12 +738,13 @@ def voice(text: str, name: str, rate: str, out: Path) -> Path:
     if raw.exists() and raw.stat().st_size:
         return tidy(raw, out.with_suffix(".wav"))
     if name.startswith("kokoro:"):
-        # Kokoro (Apache-2.0) runs on the Mini in a throwaway uv env; rate "+10%" is speed 1.1
+        # Kokoro (Apache-2.0) runs on the Mini in a throwaway uv env; rate "+10%" is speed 1.1.
+        # torch 2.16 dropped torch.jit.script, which spaCy's curated-transformers still calls (2026-12-18)
         raw.parent.mkdir(parents=True, exist_ok=True)
         partial = raw.with_suffix(".part.wav")
         speed = str(round(1 + int(rate.rstrip("%")) / 100, 2))
         subprocess.run(["uv", "run", "--python", "3.12", "--with", "kokoro", "--with", "soundfile", "--with",
-                        "misaki[en]", "python", str(KOKORO_SCRIPT), name.split(":", 1)[1], speed, text, str(partial)],
+                        "misaki[en]", "--with", "torch<2.16", "python", str(KOKORO_SCRIPT), name.split(":", 1)[1], speed, text, str(partial)],
                        check=True)
         run("ffmpeg", "-v", "error", "-y", "-i", str(partial), str(raw))
         partial.unlink()

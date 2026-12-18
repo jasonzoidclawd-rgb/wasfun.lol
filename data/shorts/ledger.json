@@ -4950,5 +4950,37 @@
     "source_ref": "Riot replay of the same game, recorded 2026-12-18 (clip akshan-t0438 frames 21-22 s: in-game announcement text)",
     "checked_at": "2026-12-18",
     "patch": "26.24"
+  },
+  {
+    "id": "akshan61-riot-en",
+    "text": "Big Shot: Gain 35% Critical Strike Damage, 10% bonus Attack Damage, and 40 bonus Attack Damage. 75% of your Attack Speed is converted into Critical Strike Damage. (1% Attack Speed to 0.67% Critical Strike Damage) | Critical Rhythm: Your basic Attack stacks 6% Attack Speed on Critical Strikes up to 10 stacks. Gain 25% Crit chance. | Dual Wield: When you Attack, fire a bolt that deals 40% damage and applies your On-Hit effects at 40% effectiveness. Gain 10% total Attack Speed. | Double Tap: Your Critical Strikes apply On-Hit effects an additional time. Gain 25% Crit chance. | items: Wit's End, Infinity Edge, Phantom Dancer, Blade of The Ruined King, Lord Dominik's Regards, The Collector; enemy item Heartsteel",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot game data, patch 26.24: augment names public/data/augments.json names.en; card text public/data/game-tooltips/en.json (BigShot, CriticalRhythm, ARAM_DualWield, ARAM_DoubleTap; values at rank 1 as the tooltip generator resolves them); item names public/data/items.json (name) for ids 3091, 3031, 3046, 3153, 3036, 6676, 3084.",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "akshan61-riot-ko",
+    "text": "묵직한 한 방: 치명타 피해량을 35%, 추가 공격력을 10% 얻으며, 40의 추가 공격력을 얻습니다. 공격 속도의 75%에 해당하는 수치가 치명타 피해량으로 전환됩니다. (1%의 공격 속도가 0.67%의 치명타 피해량으로 전환) | 치명적 리듬: 기본 공격 시 치명타가 발동하면 6%의 공격 속도 중첩을 획득합니다. (최대 10회 중첩) 치명타 확률을 25% 획득합니다. | 양손잡이: 기본 공격 시 40%의 피해를 입히고 적중 시 효과를 40%만큼 적용하는 투사체를 발사합니다. 총 공격 속도가 10% 증가합니다. | 한 발에 두 놈: 치명타 발동 시 적중 시 효과를 한 번 더 적용합니다. 치명타 확률을 25% 획득합니다. | items: 마법사의 최후, 무한의 대검, 유령 무희, 몰락한 왕의 검, 도미닉 경의 인사, 징수의 총; enemy item 강철심장 | champion 아크샨",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot game data, patch 26.24: augment names public/data/augments.json names.ko; card text public/data/game-tooltips/ko.json (BigShot, CriticalRhythm, ARAM_DualWield, ARAM_DoubleTap; values at rank 1 as the tooltip generator resolves them); item names public/data/items.json (name_ko) for ids 3091, 3031, 3046, 3153, 3036, 6676, 3084; champion name public/data/champions.json name_ko.",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "akshan61-aug-slots",
+    "text": "埃可尚結算增幅欄位依序為：狂暴一擊（3018）、雙刀流（1225）、暴擊節奏（1328）、雙重命中（2010），第 5、6 欄為空。等級：開局經驗值 660（3 級門檻）；第 180 秒 2,223、第 240 秒 3,184（7 級門檻 3,180）；重播畫面頭上等級第 461.5 秒擊殺後由 10 變 11、約第 753 秒由 14 變 15。死亡時間：135.3、246.5、329.7、414.6、485.4、625.0、706.0、927.2 秒（之後還有 7 次）。第 780 秒位置在場中，788 至 926 秒的重播畫面沒有回泉水。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail (participant stats playerAugment1-4 = 3018 BigShot, 1225 ARAM_DualWield, 1328 CriticalRhythm, 2010 ARAM_DoubleTap via data/internal/augment-base-catalog.json cdragon.rosterId) and per-minute timeline xp/position/deaths of the 26.24 TW2 game kept privately as akshan-crit; level numbers read on the replay recordings akshan-t438-478 (10 -> 11 right after the 461.5 s kill) and akshan-t740-761 (14 -> 15 with the level-up text about 13 s in); offers 2-4 wait for a shop state (docs/research/mayhem-knowledge-base.zh-TW.md row 61); field order = pick order is not proven (V13: 1,403 of 1,410 telemetry games agree, not this game)",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "akshan61-picks",
+    "text": "推論（未驗證）：欄位順序若等於選的順序，第 1 個狂暴一擊在開局、第 2 個雙刀流約在第 246.5 秒死亡時、第 3 個暴擊節奏約在第 485.4 秒死亡時、第 4 個雙重命中約在第 927.2 秒死亡時選到；照此推，第一次四連殺（446 至 461 秒）有狂暴一擊、雙刀流，14 連殺（748 至 918 秒）再加暴擊節奏，第二次四連殺（1014 至 1031 秒）四個都有。欄位順序等於選的順序、以及第 2 至 4 次都在下一次死亡才選，兩點都未證實。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail (participant stats playerAugment1-4 = 3018 BigShot, 1225 ARAM_DualWield, 1328 CriticalRhythm, 2010 ARAM_DoubleTap via data/internal/augment-base-catalog.json cdragon.rosterId) and per-minute timeline xp/position/deaths of the 26.24 TW2 game kept privately as akshan-crit; level numbers read on the replay recordings akshan-t438-478 (10 -> 11 right after the 461.5 s kill) and akshan-t740-761 (14 -> 15 with the level-up text about 13 s in); offers 2-4 wait for a shop state (docs/research/mayhem-knowledge-base.zh-TW.md row 61); field order = pick order is not proven (V13: 1,403 of 1,410 telemetry games agree, not this game)",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
   }
 ]

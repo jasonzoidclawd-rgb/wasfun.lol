@@ -1,0 +1,375 @@
+{
+  "header": [
+    "치명타 쌓은 아크샨 [[c:akshan61-aug-bigshot]][[c:akshan61-aug-doubletap]]",
+    "*61킬*에도 패배 [[c:akshan61-kda]][[c:akshan61-loss-summary]]"
+  ],
+  "game_audio": true,
+  "voice": "ko-KR-InJoonNeural",
+  "rate": "+15%",
+  "clip_starts": {
+    "media-ko/akshan-t0438.webm": 438,
+    "media-ko/akshan-t0887.webm": 887,
+    "media-ko/akshan-t1007.webm": 1007,
+    "media-ko/akshan-t1608.webm": 1608
+  },
+  "kills": {
+    "claim": "ak-kills-cut",
+    "times": [
+      446.64,
+      450.55,
+      457.83,
+      461.48,
+      912.9,
+      917.68,
+      1014.45,
+      1021.7,
+      1026.48,
+      1031.0,
+      1615.98,
+      1621.5
+    ]
+  },
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "media-ko/akshan-t0438.webm",
+      "from": 5.5,
+      "seconds": 5.2,
+      "zoom": {
+        "at": 2.9,
+        "scale": 1.6,
+        "focus": [
+          0.55,
+          0.42
+        ]
+      },
+      "say": "61킬 아크샨, 게임 최다 킬! 본 적 있어? [[c:akshan61-kills-top]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/akshan-t0438.webm",
+      "from": 10.7,
+      "seconds": 4.8,
+      "zoom": {
+        "at": 1.6,
+        "scale": 1.65,
+        "focus": [
+          0.6,
+          0.32
+        ]
+      },
+      "say": "봐봐, 타워 앞에서 한 명씩 계속 잡아낸다! [[c:akshan61-q1]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/akshan-t0438.webm",
+      "from": 15.5,
+      "seconds": 5.5,
+      "zoom": {
+        "at": 4.0,
+        "scale": 1.65,
+        "focus": [
+          0.51,
+          0.35
+        ]
+      },
+      "say": "아군이 쓰러져도 알림 봐, 바로 부활시킨다! [[c:akshan61-revive]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/akshan-t0438.webm",
+      "from": 21.0,
+      "seconds": 4.3,
+      "zoom": {
+        "at": 2.2,
+        "scale": 1.7,
+        "focus": [
+          0.48,
+          0.3
+        ]
+      },
+      "say": "마지막까지 잡고 쿼드라 킬, 상대 전멸! [[c:akshan61-q1]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/akshan-t0438.webm",
+      "from": 25.3,
+      "seconds": 2.4,
+      "zoom": {
+        "at": 0,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/akshan-t0438.webm",
+      "from": 27.7,
+      "seconds": 2.8,
+      "say": "이 빌드 대체 뭐야?"
+    },
+    {
+      "kind": "cards",
+      "seconds": 9.0,
+      "tag": "Riot 게임 파일로 재구성",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/bigshot_small.png",
+          "name": "묵직한 한 방",
+          "rarity": "prismatic",
+          "text": "치명타 피해량을 35%, 추가 공격력을 10% 얻으며, 40의 추가 공격력을 얻습니다. 공격 속도의 75%에 해당하는 수치가 치명타 피해량으로 전환됩니다. [[c:akshan61-riot-ko]]",
+          "tags": []
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dualwield_small.png",
+          "name": "양손잡이",
+          "rarity": "prismatic",
+          "text": "기본 공격 시 40%의 피해를 입히고 적중 시 효과를 40%만큼 적용하는 투사체를 발사합니다. 총 공격 속도가 10% 증가합니다. [[c:akshan61-riot-ko]]",
+          "tags": []
+        }
+      ],
+      "say": "라이엇 설명대로, 첫 증강 묵직한 한 방은 공속을 치피로 바꾸고, 두 번째 양손잡이는 투사체 하나 더, 적중 시 효과까지. [[c:akshan61-aug-bigshot]][[c:akshan61-aug-dualwield]][[c:akshan61-aug-slots]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/akshan-t0887.webm",
+      "from": 22.5,
+      "seconds": 4.5,
+      "zoom": {
+        "at": 3.1,
+        "scale": 1.65,
+        "focus": [
+          0.49,
+          0.22
+        ]
+      },
+      "graphic": {
+        "at": 0.3,
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/criticalrhythm_small.png",
+        "text": "치명적 리듬: 치명타 시 공격 속도 6% 중첩, 최대 10회 [[c:akshan61-riot-ko]]"
+      },
+      "say": "11레벨 증강은 치명적 리듬, 치명타마다 공속 중첩. [[c:akshan61-aug-rhythm]][[c:akshan61-aug-slots]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/akshan-t0887.webm",
+      "from": 27.0,
+      "seconds": 4.3,
+      "zoom": {
+        "at": 3.4,
+        "scale": 1.65,
+        "focus": [
+          0.75,
+          0.2
+        ]
+      },
+      "say": "갈고리로 돌아 들어가서 14연속 킬! [[c:akshan61-spree]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/akshan-t0887.webm",
+      "from": 31.3,
+      "seconds": 2.0,
+      "zoom": {
+        "at": 0,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/akshan-t0887.webm",
+      "from": 33.3,
+      "seconds": 4.4,
+      "build": {
+        "at": 0.2,
+        "title": "아크샨 최종 아이템 [[c:akshan61-build]][[c:akshan61-riot-ko]]",
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3091_fighter_t3_witsend.png",
+            "name": "마법사의 최후"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3031_marksman_t3_infinityedge.png",
+            "name": "무한의 대검"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3046_marksman_t3_phantomdancer.png",
+            "name": "유령 무희"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3153_fighter_t3_bladeoftheruinedking.png",
+            "name": "몰락한 왕의 검"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3036_marksman_t3_dominikregards.png",
+            "name": "도미닉 경의 인사"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6676_marksman_t3_thecollector.png",
+            "name": "징수의 총"
+          }
+        ]
+      },
+      "say": "최종 아이템 6개, 따라 할 사람은 캡처! [[c:akshan61-build]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/akshan-t1007.webm",
+      "from": 4.2,
+      "seconds": 5.2,
+      "zoom": {
+        "at": 3.0,
+        "scale": 1.65,
+        "focus": [
+          0.71,
+          0.35
+        ]
+      },
+      "graphic": {
+        "at": 0.3,
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dualwield_small.png",
+        "text": "한 발에 두 놈: 치명타 시 적중 시 효과 한 번 더 [[c:akshan61-riot-ko]]"
+      },
+      "say": "15레벨 마지막 증강 한 발에 두 놈, 치명타마다 적중 시 효과 한 번 더! [[c:akshan61-aug-doubletap]][[c:akshan61-aug-slots]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/akshan-t1007.webm",
+      "from": 9.4,
+      "seconds": 6.1,
+      "zoom": {
+        "at": 5.0,
+        "scale": 1.65,
+        "focus": [
+          0.45,
+          0.42
+        ]
+      },
+      "say": "상대 다섯 중 넷이 강철심장, 단단하지? 눈 깜빡하지 마. [[c:akshan61-enemy-hs]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/akshan-t1007.webm",
+      "from": 15.5,
+      "seconds": 4.8,
+      "zoom": {
+        "at": 3.7,
+        "scale": 1.7,
+        "focus": [
+          0.7,
+          0.34
+        ]
+      },
+      "say": "거대한 탱커가 돌아서자마자 체력바 증발! [[c:akshan61-q2]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/akshan-t1007.webm",
+      "from": 20.3,
+      "seconds": 4.1,
+      "zoom": {
+        "at": 3.4,
+        "scale": 1.7,
+        "focus": [
+          0.68,
+          0.45
+        ]
+      },
+      "say": "앞라인도 쓰러지고, 또 쿼드라 킬! [[c:akshan61-q2]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/akshan-t1007.webm",
+      "from": 24.4,
+      "seconds": 2.6,
+      "zoom": {
+        "at": 0,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/akshan-t1007.webm",
+      "from": 27.0,
+      "seconds": 3.8,
+      "say": "게임 최대 치명타, 2,184! [[c:akshan61-crit-top]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/akshan-t1608.webm",
+      "from": 4.8,
+      "seconds": 4.4,
+      "zoom": {
+        "at": 2.9,
+        "scale": 1.65,
+        "focus": [
+          0.74,
+          0.16
+        ]
+      },
+      "say": "후반에도 똑같다, 들어가서 바로 킬. [[c:akshan61-late-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/akshan-t1608.webm",
+      "from": 9.2,
+      "seconds": 4.8,
+      "zoom": {
+        "at": 4.0,
+        "scale": 1.65,
+        "focus": [
+          0.38,
+          0.38
+        ]
+      },
+      "say": "한복판으로 들어가 더블 킬, 근데 너무 깊었다. [[c:akshan61-late-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/akshan-t1608.webm",
+      "from": 14.0,
+      "seconds": 1.9,
+      "zoom": {
+        "at": 0,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media-ko/akshan-t1608.webm",
+      "from": 15.9,
+      "seconds": 4.8,
+      "say": "결국 끊기고, 피해량 31만 넘게 넣고도 패배. [[c:akshan61-loss-summary]]"
+    }
+  ],
+  "end": {
+    "title": "61/15/26 · 피해량 316,426에도 패배 [[c:akshan61-loss-summary]]",
+    "line": "61킬에도 졌다, 이 치명타 빌드 고를래? [[c:akshan61-kda]][[c:akshan61-loss-summary]]",
+    "say": "61킬에도 졌다, 이 치명타 빌드 고를래? [[c:akshan61-kda]][[c:akshan61-loss-summary]]"
+  },
+  "caption_width": 16
+}
