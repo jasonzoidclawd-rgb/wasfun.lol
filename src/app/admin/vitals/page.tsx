@@ -328,7 +328,7 @@ export default async function VitalsPage({ searchParams }: { searchParams: Promi
           basePath={path}
           label={copy.sections}
           rangeLabel={copy.dateRange}
-          dayLabel={copy.days}
+          dayLabels={{ "7": copy.days("7"), "30": copy.days("30"), "90": copy.days("90") }}
         />
 
         <section id="live" className={styles.live}>

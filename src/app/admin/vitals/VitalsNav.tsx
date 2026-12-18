@@ -20,7 +20,7 @@ export function VitalsNav({
   basePath = "/admin/vitals",
   label,
   rangeLabel,
-  dayLabel,
+  dayLabels,
 }: {
   groups: ReadonlyArray<NavGroup>;
   days: string;
@@ -28,7 +28,8 @@ export function VitalsNav({
   basePath?: string;
   label: string;
   rangeLabel: string;
-  dayLabel: (d: string) => string;
+  /** Link text per range, worked out on the server: a function cannot cross into a client component. */
+  dayLabels: Readonly<Record<"7" | "30" | "90", string>>;
 }) {
   const allIds = groups.flatMap((group) => group.items.map((item) => item.id));
   const idKey = allIds.join(",");
@@ -84,13 +85,13 @@ export function VitalsNav({
         ))}
       </nav>
       <nav className={styles.navRanges} aria-label={`${rangeLabel} quick switch`}>
-        {["7", "30", "90"].map((d) => (
+        {(["7", "30", "90"] as const).map((d) => (
           <a
             key={d}
             href={`${basePath}?range=${d}${country ? `&country=${country}` : ""}`}
             aria-current={d === days ? "page" : undefined}
           >
-            {dayLabel(d)}
+            {dayLabels[d]}
           </a>
         ))}
       </nav>
