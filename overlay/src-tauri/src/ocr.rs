@@ -71,11 +71,16 @@ const LOCALE_REFRESH: Duration = Duration::from_secs(30);
 static LOCALE: Mutex<Option<(Instant, Option<String>)>> = Mutex::new(None);
 static LOCALE_REFRESHING: AtomicBool = AtomicBool::new(false);
 
-/// The League client's language tag (such as `zh_TW`), read from its settings
-/// files (see `lcu::detect_client_locale`), never from the game process. Past
-/// its refresh time the last answer is given and the files are read again on
-/// another thread, so a look at a pick screen never waits for them.
+/// The League client's language tag (such as `zh_TW` or `zh_CN`), read first
+/// from the running client's cached `/riotclient/region-locale` answer and
+/// falling back to its settings files (`lcu::detect_client_locale`), never from
+/// the game process. Past its refresh time the last answer is given and the
+/// files are read again on another thread, so a look at a pick screen never
+/// waits for them.
 fn client_locale_tag() -> Option<String> {
+    if let Some(tag) = crate::lcu::cached_client_locale() {
+        return Some(tag);
+    }
     let mut cached = LOCALE.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
     if let Some((read_at, tag)) = cached.as_ref() {
         if read_at.elapsed() >= LOCALE_REFRESH && !LOCALE_REFRESHING.swap(true, Ordering::AcqRel) {
@@ -187,21 +192,37 @@ fn is_expected_name(text: &str, known: &[String]) -> bool {
 }
 
 fn game_locale_from_tag(locale: &str) -> Option<GameLocale> {
-    match locale {
-        locale if locale.starts_with("zh_TW") => Some(GameLocale::ZhTw),
-        locale if locale.starts_with("zh_CN") => Some(GameLocale::ZhCn),
-        locale if locale.starts_with("ja_") => Some(GameLocale::Ja),
-        locale if locale.starts_with("ko_") => Some(GameLocale::Ko),
-        locale if locale.starts_with("en_") => Some(GameLocale::En),
+    let normalized = locale.trim().to_ascii_lowercase().replace('-', "_");
+    if normalized.is_empty() {
+        return None;
+    }
+    if normalized.starts_with("zh_tw")
+        || normalized.starts_with("zh_hk")
+        || normalized.starts_with("zh_mo")
+        || normalized.contains("hant")
+    {
+        return Some(GameLocale::ZhTw);
+    }
+    if normalized.starts_with("zh_cn")
+        || normalized.starts_with("zh_sg")
+        || normalized.starts_with("zh_my")
+        || normalized.contains("hans")
+    {
+        return Some(GameLocale::ZhCn);
+    }
+    match normalized.split('_').next().unwrap_or("") {
+        "ja" => Some(GameLocale::Ja),
+        "ko" => Some(GameLocale::Ko),
+        "en" => Some(GameLocale::En),
         // Spain, Mexico and Latin America share one set of names here.
-        locale if locale.starts_with("es_") => Some(GameLocale::Es),
-        locale if locale.starts_with("pt_") => Some(GameLocale::PtBr),
-        locale if locale.starts_with("de_") => Some(GameLocale::De),
-        locale if locale.starts_with("fr_") => Some(GameLocale::Fr),
-        locale if locale.starts_with("ru_") => Some(GameLocale::Ru),
-        locale if locale.starts_with("vi_") => Some(GameLocale::Vi),
-        locale if locale.starts_with("tr_") => Some(GameLocale::Tr),
-        locale if locale.starts_with("pl_") => Some(GameLocale::Pl),
+        "es" => Some(GameLocale::Es),
+        "pt" => Some(GameLocale::PtBr),
+        "de" => Some(GameLocale::De),
+        "fr" => Some(GameLocale::Fr),
+        "ru" => Some(GameLocale::Ru),
+        "vi" => Some(GameLocale::Vi),
+        "tr" => Some(GameLocale::Tr),
+        "pl" => Some(GameLocale::Pl),
         _ => None,
     }
 }
@@ -223,8 +244,12 @@ fn locale_tag_matches(locale: GameLocale, tag: &str) -> bool {
     let tag = tag.to_lowercase();
     let language = primary_subtag(&tag);
     match locale {
-        GameLocale::ZhTw => tag.contains("hant") || tag.starts_with("zh-tw"),
-        GameLocale::ZhCn => tag.contains("hans") || tag.starts_with("zh-cn"),
+        GameLocale::ZhTw => {
+            tag.contains("hant") || tag.starts_with("zh-tw") || tag.starts_with("zh-hk")
+        }
+        GameLocale::ZhCn => {
+            tag.contains("hans") || tag.starts_with("zh-cn") || tag.starts_with("zh-sg")
+        }
         GameLocale::Ja => language == "ja",
         GameLocale::Ko => language == "ko",
         GameLocale::En => language == "en",
@@ -917,6 +942,7 @@ mod tests {
     fn maps_the_other_client_languages() {
         assert_eq!(game_locale_from_tag("es_ES"), Some(GameLocale::Es));
         assert_eq!(game_locale_from_tag("es_MX"), Some(GameLocale::Es));
+        assert_eq!(game_locale_from_tag("es_419"), Some(GameLocale::Es));
         assert_eq!(game_locale_from_tag("pt_BR"), Some(GameLocale::PtBr));
         assert_eq!(game_locale_from_tag("de_DE"), Some(GameLocale::De));
         assert_eq!(game_locale_from_tag("fr_FR"), Some(GameLocale::Fr));
@@ -924,6 +950,16 @@ mod tests {
         assert_eq!(game_locale_from_tag("vi_VN"), Some(GameLocale::Vi));
         assert_eq!(game_locale_from_tag("tr_TR"), Some(GameLocale::Tr));
         assert_eq!(game_locale_from_tag("pl_PL"), Some(GameLocale::Pl));
+        assert_eq!(game_locale_from_tag("zh-CN"), Some(GameLocale::ZhCn));
+        assert_eq!(game_locale_from_tag("zh_cn"), Some(GameLocale::ZhCn));
+        assert_eq!(game_locale_from_tag("zh_SG"), Some(GameLocale::ZhCn));
+        assert_eq!(game_locale_from_tag("zh_MY"), Some(GameLocale::ZhCn));
+        assert_eq!(game_locale_from_tag("zh_HK"), Some(GameLocale::ZhTw));
+        assert_eq!(game_locale_from_tag("en_SG"), Some(GameLocale::En));
+        assert_eq!(game_locale_from_tag("en_PH"), Some(GameLocale::En));
+        assert_eq!(game_locale_from_tag("en_AU"), Some(GameLocale::En));
+        assert_eq!(game_locale_from_tag("ko"), Some(GameLocale::Ko));
+        assert_eq!(game_locale_from_tag("ja"), Some(GameLocale::Ja));
         // No names for these yet.
         assert_eq!(game_locale_from_tag("it_IT"), None);
         assert_eq!(game_locale_from_tag("cs_CZ"), None);

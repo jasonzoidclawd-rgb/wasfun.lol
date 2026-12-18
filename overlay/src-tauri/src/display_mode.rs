@@ -98,11 +98,13 @@ fn read_in(config: &Path) -> DisplayMode {
     DisplayMode::Unknown
 }
 
-/// The mode from the first install folder that has a readable setting.
+/// The mode from the first install folder that has a readable setting in
+/// either `<dir>/Config` (Riot) or `<dir>/Game/Config` (Tencent WeGame root).
 pub fn read_display_mode(install_directories: &[PathBuf]) -> DisplayMode {
     install_directories
         .iter()
-        .map(|directory| read_in(&directory.join("Config")))
+        .flat_map(|directory| [directory.join("Config"), directory.join("Game").join("Config")])
+        .map(|config| read_in(&config))
         .find(|mode| *mode != DisplayMode::Unknown)
         .unwrap_or(DisplayMode::Unknown)
 }
@@ -164,5 +166,22 @@ mod tests {
         assert_eq!(read_display_mode(&[]), DisplayMode::Unknown);
 
         let _ = std::fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn reads_from_game_config_under_tencent_install_root() {
+        let root = tempfile::tempdir().unwrap();
+        let tencent_game_cfg = root.path().join("Game").join("Config");
+        std::fs::create_dir_all(&tencent_game_cfg).unwrap();
+        std::fs::write(
+            tencent_game_cfg.join("game.cfg"),
+            "[General]\nWindowMode=2\n",
+        )
+        .unwrap();
+
+        assert_eq!(
+            read_display_mode(&[root.path().to_path_buf()]),
+            DisplayMode::Borderless
+        );
     }
 }

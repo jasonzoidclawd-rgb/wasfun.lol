@@ -53,12 +53,13 @@ pub struct ReplayStatsAnswer {
     pub done: Vec<String>,
 }
 
-/// The game id in a replay's file name: "TW2-1234567890.rofl" -> "1234567890".
+/// The game id in a replay's file name: "TW2-1234567890.rofl" or
+/// "HN10_8786879262.ROFL" -> "1234567890" / "8786879262".
 pub fn game_id_of(path: &Path) -> Option<String> {
-    if path.extension()?.to_str()? != "rofl" {
+    if !path.extension()?.to_str()?.eq_ignore_ascii_case("rofl") {
         return None;
     }
-    let digits = path.file_stem()?.to_str()?.rsplit('-').next()?;
+    let digits = path.file_stem()?.to_str()?.rsplit(['-', '_']).next()?;
     (!digits.is_empty() && digits.bytes().all(|byte| byte.is_ascii_digit())).then(|| digits.to_string())
 }
 
@@ -218,6 +219,7 @@ mod tests {
     fn the_game_id_comes_from_the_file_name() {
         assert_eq!(game_id_of(Path::new("TW2-1234567890.rofl")).as_deref(), Some("1234567890"));
         assert_eq!(game_id_of(Path::new("NA1-42.rofl")).as_deref(), Some("42"));
+        assert_eq!(game_id_of(Path::new("HN10_8786879262.ROFL")).as_deref(), Some("8786879262"));
         assert_eq!(game_id_of(Path::new("TW2-12x.rofl")), None);
         assert_eq!(game_id_of(Path::new("TW2-123.webm")), None);
     }
