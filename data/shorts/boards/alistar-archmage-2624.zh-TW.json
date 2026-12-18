@@ -1,0 +1,302 @@
+{
+  "header": [
+    "大法師坦克牛頭 [[c:ali24-aug-archmage]][[c:ali24-aug-tank]]",
+    "*治療*全場最高還打*三殺* [[c:ali24-heal-top]][[c:ali24-triple]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+35%",
+  "clip_starts": {
+    "media/alistar-t0651.webm": 651.5,
+    "media/alistar-t0741.webm": 742.0,
+    "media/alistar-t0935.webm": 935.0,
+    "media/alistar-t1083.webm": 1082.0,
+    "media/alistar-t1265.webm": 1265.3,
+    "media/alistar-t1450.webm": 1450.0
+  },
+  "kills": {
+    "claim": "ali24-kills-cut",
+    "times": [
+      657.16,
+      660.38,
+      665.45,
+      747.34,
+      747.34,
+      945.38,
+      1092.5,
+      1275.4
+    ]
+  },
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "media/alistar-t0651.webm",
+      "from": 1.5,
+      "seconds": 4.0,
+      "say": "兄弟們，坦克牛頭一個人收三顆頭 [[c:ali24-triple]]，見過沒？",
+      "zoom": {
+        "at": 0.4,
+        "scale": 1.4,
+        "focus": [
+          0.5,
+          0.55
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/alistar-t0651.webm",
+      "from": 5.5,
+      "seconds": 3.6,
+      "say": "撞進人堆，第一個先倒 [[c:ali24-triple]]。",
+      "zoom": {
+        "at": 0.2,
+        "scale": 1.5,
+        "focus": [
+          0.5,
+          0.55
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/alistar-t0651.webm",
+      "from": 9.1,
+      "seconds": 4.4,
+      "say": "第二個也倒，牛頭還不退，繼續往人堆裡撞 [[c:ali24-triple]]。",
+      "zoom": {
+        "at": 0.2,
+        "scale": 1.5,
+        "focus": [
+          0.5,
+          0.55
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/alistar-t0651.webm",
+      "from": 13.5,
+      "seconds": 2.6,
+      "zoom": {
+        "at": 0.9,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/alistar-t0651.webm",
+      "from": 16.1,
+      "seconds": 4.0,
+      "say": "三連殺 [[c:ali24-triple]]！坦克也能打成這樣？"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/alistar-t0651.webm",
+      "from": 20.1,
+      "seconds": 1.9,
+      "say": "先看增幅。"
+    },
+    {
+      "kind": "cards",
+      "seconds": 9.0,
+      "tag": "依 Riot 遊戲檔重繪",
+      "transition": "zoom",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/tank_engine_small.png",
+          "name": "坦克引擎",
+          "rarity": "gold",
+          "text": "參與擊殺時獲得一層堆層，可增加體型和最大生命。死亡時失去層數。 [[c:ali24-aug-tank]]",
+          "tags": []
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/questpressurecooker_small.png",
+          "name": "壓力鍋",
+          "rarity": "gold",
+          "text": "每秒對鄰近敵方英雄附加一層燃燒，傷害隨你的最大生命成長。任務：對敵方英雄造成燃燒傷害。獎勵：任務每升一級，提升體型和傷害。 [[c:ali24-aug-pressure]]",
+          "tags": []
+        }
+      ],
+      "say": "照 Riot 說明，坦克引擎參與擊殺就疊層，變大、加最大生命 [[c:ali24-aug-tank]]；壓力鍋每秒燒身邊的英雄，傷害跟著最大生命漲 [[c:ali24-aug-pressure]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/alistar-t0741.webm",
+      "from": 1.5,
+      "seconds": 3.6,
+      "say": "裝甲衝擊，放完技能，下一下普攻打一圈 [[c:ali24-aug-armored]]。",
+      "transition": "whip",
+      "graphic": {
+        "at": 0.3,
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/armoredimpact_small.png",
+        "text": "裝甲衝擊：施放技能後，下次普攻傷害鄰近敵軍 [[c:ali24-aug-armored]]"
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/alistar-t0741.webm",
+      "from": 5.1,
+      "seconds": 3.4,
+      "say": "一撞就是兩個，雙殺 [[c:ali24-double]]！",
+      "zoom": {
+        "at": 0.2,
+        "scale": 1.5,
+        "focus": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/alistar-t0741.webm",
+      "from": 8.5,
+      "seconds": 2.6,
+      "zoom": {
+        "at": 0.1,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/alistar-t0741.webm",
+      "from": 11.1,
+      "seconds": 2.8,
+      "say": "真正的主角，是這個稜鏡增幅。"
+    },
+    {
+      "kind": "cards",
+      "seconds": 6.5,
+      "tag": "依 Riot 遊戲檔重繪",
+      "transition": "zoom",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/eureka_small.png",
+          "name": "大法師",
+          "rarity": "prismatic",
+          "text": "施放技能時，會返還另一個隨機技能的費用，數值為原始技能冷卻時間的一定比例。 [[c:ali24-aug-archmage]]",
+          "tags": []
+        }
+      ],
+      "say": "大法師：每放一招，就返還另一個隨機技能的費用，照原始冷卻算 [[c:ali24-aug-archmage]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/alistar-t0935.webm",
+      "from": 7.0,
+      "seconds": 6.4,
+      "say": "撞進去，直接終結對面的大殺特殺 [[c:ali24-late-kills]]！",
+      "transition": "whip",
+      "zoom": {
+        "at": 3.9,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/alistar-t1083.webm",
+      "from": 6.0,
+      "seconds": 5.0,
+      "say": "治療量 101,351，全場最高 [[c:ali24-heal-top]]。",
+      "zoom": {
+        "at": 0.3,
+        "scale": 1.4,
+        "focus": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/alistar-t1083.webm",
+      "from": 11.0,
+      "seconds": 4.6,
+      "say": "助攻 65，也是全場最多，每波團戰都有份 [[c:ali24-assists-top]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/alistar-t1265.webm",
+      "from": 6.5,
+      "seconds": 4.5,
+      "say": "英雄傷害 135,806，全場第二 [[c:ali24-dmg-2nd]]，一頭坦克。",
+      "zoom": {
+        "at": 0.3,
+        "scale": 1.4,
+        "focus": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/alistar-t1265.webm",
+      "from": 11.0,
+      "seconds": 4.2,
+      "say": "六件全是坦克裝，想抄直接截圖 [[c:ali24-build]]。",
+      "transition": "zoom",
+      "build": {
+        "at": 0.2,
+        "title": "亞歷斯塔結算六裝 [[c:ali24-build]]",
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3084_tank_t4_heartsteel.png",
+            "name": "雄心之鋼"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6665_tank_t4_jakshotheprotean.png",
+            "name": "千變萬化之賈克修"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3083_tank_t3_warmogs.png",
+            "name": "好戰者鎧甲"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3075_tank_t3_thornmail.png",
+            "name": "荊棘之甲"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2525_tanklifeline.png",
+            "name": "原質馭帶"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/2502_unendingdespair.png",
+            "name": "無盡絕望"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/alistar-t1450.webm",
+      "from": 30.0,
+      "seconds": 8.5,
+      "say": "最後推進主堡，看這體型 [[c:ali24-aug-tank]][[c:ali24-aug-pressure]]，贏了 [[c:ali24-win]]！",
+      "transition": "whip"
+    }
+  ],
+  "end": {
+    "title": "16/8/65・治療全場最高 [[c:ali24-kda]][[c:ali24-heal-top]]",
+    "line": "大法師配坦克，你敢這樣玩嗎？ [[c:ali24-aug-archmage]]",
+    "say": "大法師配坦克，你敢這樣玩嗎？ [[c:ali24-aug-archmage]]"
+  }
+}

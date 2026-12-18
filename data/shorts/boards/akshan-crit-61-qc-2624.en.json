@@ -1,0 +1,375 @@
+{
+  "header": [
+    "Crit-stacked Akshan [[c:akshan61-aug-bigshot]][[c:akshan61-aug-doubletap]]",
+    "*61 kills* and still lost [[c:akshan61-kda]][[c:akshan61-loss-summary]]"
+  ],
+  "game_audio": true,
+  "voice": "kokoro:af_heart",
+  "rate": "+10%",
+  "clip_starts": {
+    "media-en/akshan-t0438.webm": 438,
+    "media-en/akshan-t0887.webm": 887,
+    "media-en/akshan-t1007.webm": 1007,
+    "media-en/akshan-t1608.webm": 1608
+  },
+  "kills": {
+    "claim": "ak-kills-cut",
+    "times": [
+      446.64,
+      450.55,
+      457.83,
+      461.48,
+      912.9,
+      917.68,
+      1014.45,
+      1021.7,
+      1026.48,
+      1031.0,
+      1615.98,
+      1621.5
+    ]
+  },
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "media-en/akshan-t0438.webm",
+      "from": 5.5,
+      "seconds": 5.2,
+      "zoom": {
+        "at": 2.9,
+        "scale": 1.6,
+        "focus": [
+          0.55,
+          0.42
+        ]
+      },
+      "say": "61 kills on Akshan, the most in the game. Ever seen this? [[c:akshan61-kills-top]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/akshan-t0438.webm",
+      "from": 10.7,
+      "seconds": 4.8,
+      "zoom": {
+        "at": 1.6,
+        "scale": 1.65,
+        "focus": [
+          0.6,
+          0.32
+        ]
+      },
+      "say": "Watch: a fight at the tower, picking them off one by one! [[c:akshan61-q1]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/akshan-t0438.webm",
+      "from": 15.5,
+      "seconds": 5.5,
+      "zoom": {
+        "at": 4.0,
+        "scale": 1.65,
+        "focus": [
+          0.51,
+          0.35
+        ]
+      },
+      "say": "Teammate down? Read the banner: revived on the spot! [[c:akshan61-revive]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/akshan-t0438.webm",
+      "from": 21.0,
+      "seconds": 4.3,
+      "zoom": {
+        "at": 2.2,
+        "scale": 1.7,
+        "focus": [
+          0.48,
+          0.3
+        ]
+      },
+      "say": "The last one falls. Quadra kill, their team is wiped! [[c:akshan61-q1]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/akshan-t0438.webm",
+      "from": 25.3,
+      "seconds": 2.4,
+      "zoom": {
+        "at": 0,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/akshan-t0438.webm",
+      "from": 27.7,
+      "seconds": 2.8,
+      "say": "So what is this build?"
+    },
+    {
+      "kind": "cards",
+      "seconds": 9.0,
+      "tag": "Redrawn from Riot game files",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/bigshot_small.png",
+          "name": "Big Shot",
+          "rarity": "prismatic",
+          "text": "Gain 35% Critical Strike Damage, 10% bonus Attack Damage, and 40 bonus Attack Damage. 75% of your Attack Speed is converted into Critical Strike Damage. [[c:akshan61-riot-en]]",
+          "tags": []
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dualwield_small.png",
+          "name": "Dual Wield",
+          "rarity": "prismatic",
+          "text": "When you Attack, fire a bolt that deals 40% damage and applies your On-Hit effects at 40% effectiveness. Gain 10% total Attack Speed. [[c:akshan61-riot-en]]",
+          "tags": []
+        }
+      ],
+      "say": "Riot's text: Big Shot turns Attack Speed into Crit Damage. Dual Wield fires an extra bolt with On-Hit. [[c:akshan61-aug-bigshot]][[c:akshan61-aug-dualwield]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/akshan-t0887.webm",
+      "from": 22.5,
+      "seconds": 4.5,
+      "zoom": {
+        "at": 3.1,
+        "scale": 1.65,
+        "focus": [
+          0.49,
+          0.22
+        ]
+      },
+      "graphic": {
+        "at": 0.3,
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/criticalrhythm_small.png",
+        "text": "Critical Rhythm: +6% Attack Speed per crit [[c:akshan61-riot-en]]"
+      },
+      "say": "Critical Rhythm: every crit stacks Attack Speed. [[c:akshan61-aug-rhythm]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/akshan-t0887.webm",
+      "from": 27.0,
+      "seconds": 4.3,
+      "zoom": {
+        "at": 3.4,
+        "scale": 1.65,
+        "focus": [
+          0.75,
+          0.2
+        ]
+      },
+      "say": "Hook around, and it's a 14-kill streak! [[c:akshan61-spree]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/akshan-t0887.webm",
+      "from": 31.3,
+      "seconds": 2.0,
+      "zoom": {
+        "at": 0,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/akshan-t0887.webm",
+      "from": 33.3,
+      "seconds": 4.4,
+      "build": {
+        "at": 0.2,
+        "title": "Akshan's final six items [[c:akshan61-build]][[c:akshan61-riot-en]]",
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3091_fighter_t3_witsend.png",
+            "name": "Wit's End"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3031_marksman_t3_infinityedge.png",
+            "name": "Infinity Edge"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3046_marksman_t3_phantomdancer.png",
+            "name": "Phantom Dancer"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3153_fighter_t3_bladeoftheruinedking.png",
+            "name": "Blade of The Ruined King"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3036_marksman_t3_dominikregards.png",
+            "name": "Lord Dominik's Regards"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6676_marksman_t3_thecollector.png",
+            "name": "The Collector"
+          }
+        ]
+      },
+      "say": "Six items. Screenshot it if you want to copy. [[c:akshan61-build]]",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/akshan-t1007.webm",
+      "from": 4.2,
+      "seconds": 5.2,
+      "zoom": {
+        "at": 3.0,
+        "scale": 1.65,
+        "focus": [
+          0.71,
+          0.35
+        ]
+      },
+      "graphic": {
+        "at": 0.3,
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dualwield_small.png",
+        "text": "Double Tap: Crits apply On-Hit an additional time [[c:akshan61-riot-en]]"
+      },
+      "say": "The key: Double Tap, every crit applies On-Hit again. [[c:akshan61-aug-doubletap]]",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/akshan-t1007.webm",
+      "from": 9.4,
+      "seconds": 6.1,
+      "zoom": {
+        "at": 5.0,
+        "scale": 1.65,
+        "focus": [
+          0.45,
+          0.42
+        ]
+      },
+      "say": "Four of their five built Heartsteel. Tanky enough? Don't blink. [[c:akshan61-enemy-hs]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/akshan-t1007.webm",
+      "from": 15.5,
+      "seconds": 4.8,
+      "zoom": {
+        "at": 3.7,
+        "scale": 1.7,
+        "focus": [
+          0.7,
+          0.34
+        ]
+      },
+      "say": "The giant tank turns around, and the health bar evaporates! [[c:akshan61-q2]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/akshan-t1007.webm",
+      "from": 20.3,
+      "seconds": 4.1,
+      "zoom": {
+        "at": 3.4,
+        "scale": 1.7,
+        "focus": [
+          0.68,
+          0.45
+        ]
+      },
+      "say": "The frontline falls too. Another quadra kill! [[c:akshan61-q2]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/akshan-t1007.webm",
+      "from": 24.4,
+      "seconds": 2.6,
+      "zoom": {
+        "at": 0,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/akshan-t1007.webm",
+      "from": 27.0,
+      "seconds": 3.8,
+      "say": "Biggest crit in the game: 2,184! [[c:akshan61-crit-top]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/akshan-t1608.webm",
+      "from": 4.8,
+      "seconds": 4.4,
+      "zoom": {
+        "at": 2.9,
+        "scale": 1.65,
+        "focus": [
+          0.74,
+          0.16
+        ]
+      },
+      "say": "Late game, same story: dive in, take the kill. [[c:akshan61-late-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/akshan-t1608.webm",
+      "from": 9.2,
+      "seconds": 4.8,
+      "zoom": {
+        "at": 4.0,
+        "scale": 1.65,
+        "focus": [
+          0.38,
+          0.38
+        ]
+      },
+      "say": "Into the crowd for a double kill, but this dive goes too deep. [[c:akshan61-late-kills]]"
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/akshan-t1608.webm",
+      "from": 14.0,
+      "seconds": 1.9,
+      "zoom": {
+        "at": 0,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media-en/akshan-t1608.webm",
+      "from": 15.9,
+      "seconds": 4.8,
+      "say": "Shut down. Over 310K damage, and still a loss. [[c:akshan61-loss-summary]]"
+    }
+  ],
+  "end": {
+    "title": "61/15/26 · 316,426 damage, still lost [[c:akshan61-loss-summary]]",
+    "line": "61 kills and still lost. Would you take this crit build? [[c:akshan61-kda]][[c:akshan61-loss-summary]]",
+    "say": "61 kills and still lost. Would you take this crit build? [[c:akshan61-kda]][[c:akshan61-loss-summary]]"
+  },
+  "caption_width": 40
+}

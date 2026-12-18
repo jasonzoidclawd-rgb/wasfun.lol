@@ -4950,5 +4950,165 @@
     "source_ref": "Riot replay of the same game, recorded 2026-12-18 (clip akshan-t0438 frames 21-22 s: in-game announcement text)",
     "checked_at": "2026-12-18",
     "patch": "26.24"
+  },
+  {
+    "id": "akshan61-riot-en",
+    "text": "Big Shot: Gain 35% Critical Strike Damage, 10% bonus Attack Damage, and 40 bonus Attack Damage. 75% of your Attack Speed is converted into Critical Strike Damage. (1% Attack Speed to 0.67% Critical Strike Damage) | Critical Rhythm: Your basic Attack stacks 6% Attack Speed on Critical Strikes up to 10 stacks. Gain 25% Crit chance. | Dual Wield: When you Attack, fire a bolt that deals 40% damage and applies your On-Hit effects at 40% effectiveness. Gain 10% total Attack Speed. | Double Tap: Your Critical Strikes apply On-Hit effects an additional time. Gain 25% Crit chance. | items: Wit's End, Infinity Edge, Phantom Dancer, Blade of The Ruined King, Lord Dominik's Regards, The Collector; enemy item Heartsteel",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot game data, patch 26.24: augment names public/data/augments.json names.en; card text public/data/game-tooltips/en.json (BigShot, CriticalRhythm, ARAM_DualWield, ARAM_DoubleTap; values at rank 1 as the tooltip generator resolves them); item names public/data/items.json (name) for ids 3091, 3031, 3046, 3153, 3036, 6676, 3084.",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "akshan61-riot-ko",
+    "text": "묵직한 한 방: 치명타 피해량을 35%, 추가 공격력을 10% 얻으며, 40의 추가 공격력을 얻습니다. 공격 속도의 75%에 해당하는 수치가 치명타 피해량으로 전환됩니다. (1%의 공격 속도가 0.67%의 치명타 피해량으로 전환) | 치명적 리듬: 기본 공격 시 치명타가 발동하면 6%의 공격 속도 중첩을 획득합니다. (최대 10회 중첩) 치명타 확률을 25% 획득합니다. | 양손잡이: 기본 공격 시 40%의 피해를 입히고 적중 시 효과를 40%만큼 적용하는 투사체를 발사합니다. 총 공격 속도가 10% 증가합니다. | 한 발에 두 놈: 치명타 발동 시 적중 시 효과를 한 번 더 적용합니다. 치명타 확률을 25% 획득합니다. | items: 마법사의 최후, 무한의 대검, 유령 무희, 몰락한 왕의 검, 도미닉 경의 인사, 징수의 총; enemy item 강철심장 | champion 아크샨",
+    "source_kind": "riot_game_data",
+    "source_ref": "Riot game data, patch 26.24: augment names public/data/augments.json names.ko; card text public/data/game-tooltips/ko.json (BigShot, CriticalRhythm, ARAM_DualWield, ARAM_DoubleTap; values at rank 1 as the tooltip generator resolves them); item names public/data/items.json (name_ko) for ids 3091, 3031, 3046, 3153, 3036, 6676, 3084; champion name public/data/champions.json name_ko.",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "akshan61-aug-slots",
+    "text": "埃可尚結算增幅欄位依序為：狂暴一擊（3018）、雙刀流（1225）、暴擊節奏（1328）、雙重命中（2010），第 5、6 欄為空。等級：開局經驗值 660（3 級門檻）；第 180 秒 2,223、第 240 秒 3,184（7 級門檻 3,180）；重播畫面頭上等級第 461.5 秒擊殺後由 10 變 11、約第 753 秒由 14 變 15。死亡時間：135.3、246.5、329.7、414.6、485.4、625.0、706.0、927.2 秒（之後還有 7 次）。第 780、840、900 秒位置都在場中；788 至 926 秒的四段重播錄影每 2 秒抽一格看過，都在線上打架，沒有回泉水的畫面（845 至 847 秒沒錄到）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail (participant stats playerAugment1-4 = 3018 BigShot, 1225 ARAM_DualWield, 1328 CriticalRhythm, 2010 ARAM_DoubleTap via data/internal/augment-base-catalog.json cdragon.rosterId) and per-minute timeline xp/position/deaths of the 26.24 TW2 game kept privately as akshan-crit; level numbers read on the replay recordings akshan-t438-478 (10 -> 11 right after the 461.5 s kill) and akshan-t740-761 (14 -> 15 with the level-up text about 13 s in); offers 2-4 wait for a shop state (docs/research/mayhem-knowledge-base.zh-TW.md row 61); field order = pick order is not proven (V13: 1,403 of 1,410 telemetry games agree, not this game)",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "akshan61-picks",
+    "text": "推論（未驗證）：欄位順序若等於選的順序，第 1 個狂暴一擊在開局、第 2 個雙刀流約在第 246.5 秒死亡時、第 3 個暴擊節奏約在第 485.4 秒死亡時、第 4 個雙重命中約在第 927.2 秒死亡時選到；照此推，第一次四連殺（446 至 461 秒）有狂暴一擊、雙刀流，14 連殺（748 至 918 秒）再加暴擊節奏，第二次四連殺（1014 至 1031 秒）四個都有。欄位順序等於選的順序、以及第 2 至 4 次都在下一次死亡才選，兩點都未證實。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail (participant stats playerAugment1-4 = 3018 BigShot, 1225 ARAM_DualWield, 1328 CriticalRhythm, 2010 ARAM_DoubleTap via data/internal/augment-base-catalog.json cdragon.rosterId) and per-minute timeline xp/position/deaths of the 26.24 TW2 game kept privately as akshan-crit; level numbers read on the replay recordings akshan-t438-478 (10 -> 11 right after the 461.5 s kill) and akshan-t740-761 (14 -> 15 with the level-up text about 13 s in); offers 2-4 wait for a shop state (docs/research/mayhem-knowledge-base.zh-TW.md row 61); field order = pick order is not proven (V13: 1,403 of 1,410 telemetry games agree, not this game)",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "ali24-kda",
+    "text": "亞歷斯塔全場戰績 16 殺 8 死 65 助攻，參與擊殺共 81 次（16＋65）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as alistar-archmage (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "ali24-assists-top",
+    "text": "亞歷斯塔 65 次助攻為十名英雄中最高（第二高為參與者 8 的 55）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as alistar-archmage (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "ali24-heal-top",
+    "text": "亞歷斯塔總治療量 101,351，十名英雄中最高（第二高為參與者 6 的 55,476）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as alistar-archmage (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "ali24-dmg-2nd",
+    "text": "亞歷斯塔英雄傷害 135,806，十名中第二（最高為參與者 6 的 179,571）；其中魔法傷害 102,226。哪一部分來自增幅、裝備或技能，資料沒有記錄（16.24 重播的增幅傷害計數全為 0）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as alistar-archmage (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "ali24-win",
+    "text": "亞歷斯塔所屬 200 隊獲勝（win: Win）；最後一段錄影拍到藍方主堡爆炸。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as alistar-archmage (read 2026-12-18); id not published; replay recordings alistar-t0651-673, t0741-755, t0935-970, t1083-1115, t1265-1305, t1450-1488 looked at frame by frame (kill banners at 2 fps)",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "ali24-build",
+    "text": "亞歷斯塔結算六件：雄心之鋼（3084）、千變萬化之賈克修（6665）、好戰者鎧甲（3083）、荊棘之甲（3075）、原質馭帶（2525）、無盡絕望（2502）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as alistar-archmage (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "ali24-aug-tank",
+    "text": "金色增幅「坦克引擎」Riot 遊戲檔原文：「參與擊殺時獲得一層堆層，可增加體型和最大生命。死亡時失去層數。」",
+    "source_kind": "riot_game_data",
+    "source_ref": "data/internal/augment-base-catalog.json (CommunityDragon latest, generated 2026-12-18) effectTextByLocale.zh_tw.desc for ARAM_TankEngine; slot from LCU match detail playerAugment of the 26.24 TW2 game kept privately as alistar-archmage",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "ali24-aug-pressure",
+    "text": "金色增幅「壓力鍋」Riot 遊戲檔原文：「每秒對鄰近敵方英雄附加一層燃燒，傷害隨你的最大生命成長。任務：對敵方英雄造成燃燒傷害。獎勵：任務每升一級，提升體型和傷害。」",
+    "source_kind": "riot_game_data",
+    "source_ref": "data/internal/augment-base-catalog.json (CommunityDragon latest, generated 2026-12-18) effectTextByLocale.zh_tw.desc for PressureCooker; slot from LCU match detail playerAugment of the 26.24 TW2 game kept privately as alistar-archmage",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "ali24-aug-armored",
+    "text": "金色增幅「裝甲衝擊」Riot 遊戲檔原文：「施放技能後，下一次普攻會對鄰近敵軍造成@ArmorDamage@額外物理傷害。」數值 @ArmorDamage@ 我們的資料沒有解開，是缺口。",
+    "source_kind": "riot_game_data",
+    "source_ref": "data/internal/augment-base-catalog.json (CommunityDragon latest, generated 2026-12-18) effectTextByLocale.zh_tw.desc for ArmoredImpact; slot from LCU match detail playerAugment of the 26.24 TW2 game kept privately as alistar-archmage",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "ali24-aug-archmage",
+    "text": "稜鏡增幅「大法師」Riot 遊戲檔原文：「施放技能時，會返還另一個隨機技能的費用，數值為原始技能冷卻時間的@RefundPercent*100@%。」26.24 的百分比我們的資料沒有解開（26.23 的 sr-archmage 是 30%），是缺口。",
+    "source_kind": "riot_game_data",
+    "source_ref": "data/internal/augment-base-catalog.json (CommunityDragon latest, generated 2026-12-18) effectTextByLocale.zh_tw.desc for ARAM_Archmage; slot from LCU match detail playerAugment of the 26.24 TW2 game kept privately as alistar-archmage",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "ali24-aug-slots",
+    "text": "亞歷斯塔結算增幅欄位依序為：坦克引擎、壓力鍋、裝甲衝擊、大法師，第 5、6 欄為空。等級：timeline 第 720 秒 14 級、第 780 秒 15 級；重播狀態第 676 秒 14 級、第 758 秒 15 級。死亡時間：130.74、207.54、332.53、755.52、899.58、1036.69、1180.04、1314.53 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as alistar-archmage (read 2026-12-18); id not published; replay recordings alistar-t0651-673, t0741-755, t0935-970, t1083-1115, t1265-1305, t1450-1488 looked at frame by frame (kill banners at 2 fps)",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "ali24-picks",
+    "text": "推論（未驗證）：欄位順序若等於選的順序，大法師是 15 級那次，最早約在第 755.5 秒、最晚約在第 899.6 秒死亡時選到；照此推，三連殺（657 至 665 秒，14 級）和第 747 秒雙殺時還沒有大法師。欄位順序等於選的順序、以及在死亡時才選，兩點都未證實。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as alistar-archmage (read 2026-12-18); id not published; replay recordings alistar-t0651-673, t0741-755, t0935-970, t1083-1115, t1265-1305, t1450-1488 looked at frame by frame (kill banners at 2 fps)",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "ali24-triple",
+    "text": "亞歷斯塔於遊戲第 657.16、660.38、665.45 秒連續擊殺三名敵方英雄，為三連殺（結算 largest_multi_kill 為 3），重播出現「三連殺！」橫幅。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as alistar-archmage (read 2026-12-18); id not published; replay recordings alistar-t0651-673, t0741-755, t0935-970, t1083-1115, t1265-1305, t1450-1488 looked at frame by frame (kill banners at 2 fps)",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "ali24-double",
+    "text": "亞歷斯塔於遊戲第 747.34 秒同時擊殺兩名敵方英雄，重播先出現「終止擊殺！」再出現「雙殺！」橫幅。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as alistar-archmage (read 2026-12-18); id not published; replay recordings alistar-t0651-673, t0741-755, t0935-970, t1083-1115, t1265-1305, t1450-1488 looked at frame by frame (kill banners at 2 fps)",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "ali24-late-kills",
+    "text": "亞歷斯塔後段擊殺時間：945.38（被擊殺者先出現「正在大殺特殺！」橫幅，這次擊殺的橫幅為「終止擊殺！」）、961.42、1092.5、1107.26、1275.4、1297.34 秒，每次都是單殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as alistar-archmage (read 2026-12-18); id not published; replay recordings alistar-t0651-673, t0741-755, t0935-970, t1083-1115, t1265-1305, t1450-1488 looked at frame by frame (kill banners at 2 fps)",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "ali24-kills-cut",
+    "text": "本片用到的亞歷斯塔擊殺時間：657.16、660.38、665.45、747.34（兩名）、945.38、1092.5、1275.4 秒。片段起點以擊殺橫幅對過：t0651 約 651.2 至 652.3、t0741 約 741.3 至 742.6、t0935 約 934.4 至 935.2、t1083 約 1081.6 至 1082.4、t1265 約 1264.9 至 1265.7 秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as alistar-archmage (read 2026-12-18); id not published; replay recordings alistar-t0651-673, t0741-755, t0935-970, t1083-1115, t1265-1305, t1450-1488 looked at frame by frame (kill banners at 2 fps)",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
   }
 ]
