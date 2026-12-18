@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """The daily traffic report over fake Clarity, GitHub and Supabase answers."""
 
+import json
 import unittest
 import urllib.error
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import traffic_report as tr
 
@@ -206,6 +207,37 @@ class TrafficReportTests(unittest.TestCase):
         midday = len(refresh.calls)
         self.assertEqual(daily, 3)
         self.assertLessEqual(2 * daily + midday, 10)
+
+    def test_clarity_budget_counts_requests_of_the_last_24_hours(self):
+        # 12/16: GitHub started four scheduled runs inside 24 hours (3 requests
+        # each), so the fourth asked Clarity for its 10th-12th and got HTTP 429.
+        def reading(hours_ago, requests=None):
+            at = (NOW - timedelta(hours=hours_ago)).isoformat(timespec="seconds")
+            state = {"at": at, **({} if requests is None else {"clarityRequests": requests})}
+            return f"<!-- traffic-vitals-reading {json.dumps(state)} -->"
+        recent = "\n".join([reading(23, 3), reading(15, 3), reading(8, 3), reading(25, 3)])
+        self.assertEqual(tr.clarity_budget(recent, NOW), 1)
+        # A reading from before requests were recorded counts as a full run.
+        self.assertEqual(tr.clarity_budget(reading(2), NOW), 7)
+        self.assertEqual(tr.clarity_budget(None, NOW), 10)
+        self.assertEqual(tr.clarity_budget("\n".join(reading(h, 3) for h in (1, 2, 3, 4)), NOW), 0)
+
+    def test_clarity_over_budget_asks_only_for_the_session_totals(self):
+        fetch = fake_fetch()
+        result = tr.collect_clarity("t", fetch, budget=1)
+        self.assertEqual(len(fetch.calls), 1)
+        self.assertEqual(result["requests"], 1)
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(result["sessions"], 50)
+        self.assertIn("24 hours", result["breakdowns"]["URL"]["error"])
+        none = fake_fetch()
+        self.assertEqual(tr.collect_clarity("t", none, budget=0)["status"], "error")
+        self.assertEqual(none.calls, [])
+
+    def test_vitals_reading_records_the_clarity_requests_it_spent(self):
+        marker = tr.vitals_reading(NOW, {"status": "error", "requests": 2}, {}, {})
+        payload = json.loads(marker.removeprefix("<!-- traffic-vitals-reading ").removesuffix(" -->"))
+        self.assertEqual(payload["clarityRequests"], 2)
 
     def test_row_label_matches_the_apis_own_column_names(self):
         self.assertEqual(tr.row_label({"Country": "Taiwan", "totalSessionCount": "3"}, "Country/Region"), "Taiwan")

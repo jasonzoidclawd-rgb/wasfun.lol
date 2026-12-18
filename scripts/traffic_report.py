@@ -169,11 +169,41 @@ def clarity_query(dimensions: tuple[str, ...]) -> str:
     return urllib.parse.urlencode(params)
 
 
-def collect_clarity(token: str | None, fetch: Fetch = http_json) -> dict[str, Any]:
+CLARITY_DAILY_LIMIT = 10
+VITALS_RE = re.compile(r"<!--\s*traffic-vitals-reading\s+(\{.*?\})\s*-->", re.S)
+
+
+def clarity_budget(recent: str | None, now: datetime) -> int:
+    """Clarity requests this run may still make: the limit minus what the
+    runs of the last 24 hours spent, read from the readings they posted.
+    Scheduled runs start hours late, and on 12/16 four of them fell inside
+    one 24-hour window, so the fourth went over the limit (HTTP 429)."""
+    used = 0
+    for match in VITALS_RE.finditer(recent or ""):
+        try:
+            state = json.loads(match.group(1))
+            at = datetime.fromisoformat(state["at"])
+        except (ValueError, KeyError, TypeError):
+            continue
+        if timedelta(0) <= now - at < timedelta(hours=24):
+            # Readings from before the count was recorded spent a full run.
+            used += int(state.get("clarityRequests", len(CLARITY_REQUESTS)))
+    return max(0, CLARITY_DAILY_LIMIT - used)
+
+
+def collect_clarity(token: str | None, fetch: Fetch = http_json, budget: int = len(CLARITY_REQUESTS)) -> dict[str, Any]:
     if not token:
         return {"status": "missing_secret"}
     result: dict[str, Any] = {"status": "ok", "breakdowns": {}, "requests": 0}
+    # The first request carries the session totals, so a short budget keeps it.
     for dimensions, feeds in CLARITY_REQUESTS:
+        if result["requests"] >= budget:
+            skipped = "skipped: Clarity's 10 requests in 24 hours are used up"
+            for dimension in feeds:
+                result["breakdowns"][dimension] = {"error": skipped}
+            if dimensions in RAW_KEPT:
+                result[RAW_KEPT[dimensions]] = {"error": skipped}
+            continue
         result["requests"] += 1
         try:
             payload = fetch(f"{CLARITY_URL}?{clarity_query(dimensions)}", {"Authorization": f"Bearer {token}"})
@@ -882,8 +912,9 @@ def state_of(report: dict[str, Any]) -> dict[str, Any]:
     return state
 
 
-def build_report(env: dict[str, str], now: datetime, fetch: Fetch = http_json) -> dict[str, Any]:
-    clarity = collect_clarity(env.get("CLARITY_API_TOKEN"), fetch)
+def build_report(env: dict[str, str], now: datetime, fetch: Fetch = http_json,
+                 clarity_left: int = len(CLARITY_REQUESTS)) -> dict[str, Any]:
+    clarity = collect_clarity(env.get("CLARITY_API_TOKEN"), fetch, clarity_left)
     return {
         "generated_at": now.astimezone(timezone.utc).isoformat(timespec="seconds"),
         "clarity": clarity,
@@ -911,7 +942,8 @@ def vitals_reading(now: datetime, clarity: dict, google: dict, bing: dict) -> st
         return result
 
     state: dict[str, Any] = {"at": now.isoformat(timespec="seconds"), "clarity": None, "google": None,
-                             "bing": None, "bingStatus": "unavailable"}
+                             "bing": None, "bingStatus": "unavailable",
+                             "clarityRequests": int(clarity.get("requests", 0))}
     if clarity.get("status") == "ok":
         state["clarity"] = {"sessions": clarity["sessions"], "visitors": clarity["users"], "bots": clarity["bots"]}
         for dimension, key in (("Country/Region", "countries"), ("URL", "pages"), ("Source", "referrers"), ("Device", "devices")):
@@ -960,6 +992,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--previous", help="file holding the previous report comment (for day-over-day changes)")
     parser.add_argument("--out", required=True, help="where to write the markdown report")
     parser.add_argument("--vitals-only", action="store_true", help="refresh dashboard traffic without adding a daily history point")
+    parser.add_argument("--recent", help="file holding the report comments of the last 24 hours (for Clarity's request limit)")
     args = parser.parse_args(argv)
 
     previous_body = None
@@ -968,12 +1001,17 @@ def main(argv: list[str] | None = None) -> int:
             previous_body = handle.read()
     now = datetime.now(timezone.utc)
     env = dict(os.environ)
+    recent_bodies = None
+    if args.recent and os.path.exists(args.recent):
+        with open(args.recent, encoding="utf-8") as handle:
+            recent_bodies = handle.read()
+    clarity_left = clarity_budget(recent_bodies, now)
     if args.vitals_only:
-        clarity = collect_clarity(env.get("CLARITY_API_TOKEN"))
+        clarity = collect_clarity(env.get("CLARITY_API_TOKEN"), budget=clarity_left)
         bing = collect_bing(env.get("BING_WEBMASTER_API_KEY"), now.date())
         body = f"管理儀表板流量更新 · {fmt_time(now)}\n"
     else:
-        report = build_report(env, now)
+        report = build_report(env, now, clarity_left=clarity_left)
         clarity, bing = report["clarity"], report["bing"]
         body = render(report, load_previous_state(previous_body))
     google = collect_search_console(env.get("GSC_SERVICE_ACCOUNT_JSON"), env.get("GSC_SITE") or GSC_SITE_DEFAULT,
