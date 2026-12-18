@@ -1,0 +1,374 @@
+{
+  "header": [
+    "埃可尚 *61 殺* 暴擊攻速流 [[c:akshan61-kda]]",
+    "狂暴一擊配雙重命中 [[c:akshan61-aug-bigshot]][[c:akshan61-aug-doubletap]]"
+  ],
+  "game_audio": true,
+  "voice": "zh-TW-HsiaoChenNeural",
+  "rate": "+15%",
+  "clip_starts": {
+    "media/akshan-t0438.webm": 438,
+    "media/akshan-t0887.webm": 887,
+    "media/akshan-t1007.webm": 1007,
+    "media/akshan-t1608.webm": 1608
+  },
+  "kills": {
+    "claim": "ak-kills-cut",
+    "times": [
+      446.64,
+      450.55,
+      457.83,
+      461.48,
+      912.9,
+      917.68,
+      1014.45,
+      1021.7,
+      1026.48,
+      1031.0,
+      1615.98,
+      1621.5
+    ]
+  },
+  "music": {
+    "file": "sounds/riot_music.wav",
+    "volume": 0.3,
+    "under_voice": 0.55
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "media/akshan-t0438.webm",
+      "from": 5.5,
+      "seconds": 5.2,
+      "zoom": {
+        "at": 2.9,
+        "scale": 1.6,
+        "focus": [
+          0.55,
+          0.42
+        ]
+      },
+      "say": "61 殺全場最高 [[c:akshan61-kills-top]]，這套埃可尚有多狂？"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/akshan-t0438.webm",
+      "from": 10.7,
+      "seconds": 4.8,
+      "zoom": {
+        "at": 1.6,
+        "scale": 1.65,
+        "focus": [
+          0.6,
+          0.32
+        ]
+      },
+      "say": "塔下開打，連續收頭 [[c:akshan61-q1]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/akshan-t0438.webm",
+      "from": 15.5,
+      "seconds": 5.5,
+      "zoom": {
+        "at": 4.0,
+        "scale": 1.65,
+        "focus": [
+          0.51,
+          0.35
+        ]
+      },
+      "say": "倒下的隊友，還被他救了回來 [[c:akshan61-revive]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/akshan-t0438.webm",
+      "from": 21.0,
+      "seconds": 4.3,
+      "zoom": {
+        "at": 2.2,
+        "scale": 1.7,
+        "focus": [
+          0.48,
+          0.3
+        ]
+      },
+      "say": "最後敵人也收掉，拿下四連殺 [[c:akshan61-q1]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/akshan-t0438.webm",
+      "from": 25.3,
+      "seconds": 2.4,
+      "zoom": {
+        "at": 0,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/akshan-t0438.webm",
+      "from": 27.7,
+      "seconds": 2.8,
+      "say": "團滅！看增幅。"
+    },
+    {
+      "kind": "cards",
+      "seconds": 7.5,
+      "tag": "依 Riot 遊戲檔重繪",
+      "cards": [
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/bigshot_small.png",
+          "name": "狂暴一擊",
+          "rarity": "prismatic",
+          "text": "獲得35%暴擊傷害、10%額外物攻和40額外物攻。 75%攻速轉換為暴擊傷害。 (1%攻速轉換為0.67%暴擊傷害) [[c:akshan61-aug-bigshot]]",
+          "tags": []
+        },
+        {
+          "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/criticalrhythm_small.png",
+          "name": "暴擊節奏",
+          "rarity": "gold",
+          "text": "普攻暴擊時會累加6%攻速，最多10層。 增加 25%暴擊率。 [[c:akshan61-aug-rhythm]]",
+          "tags": []
+        }
+      ],
+      "say": "照 Riot 說明，狂暴一擊攻速轉暴傷 [[c:akshan61-aug-bigshot]]，暴擊節奏暴擊疊攻速 [[c:akshan61-aug-rhythm]]。",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/akshan-t0887.webm",
+      "from": 22.5,
+      "seconds": 4.5,
+      "zoom": {
+        "at": 3.1,
+        "scale": 1.65,
+        "focus": [
+          0.49,
+          0.22
+        ]
+      },
+      "graphic": {
+        "at": 0.3,
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dualwield_small.png",
+        "text": "雙刀流：多一支箭矢，40%傷害、40%命中效果 [[c:akshan61-aug-dualwield]]"
+      },
+      "say": "雙刀流照說明，普攻多射一支箭矢 [[c:akshan61-aug-dualwield]]。",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/akshan-t0887.webm",
+      "from": 27.0,
+      "seconds": 4.3,
+      "zoom": {
+        "at": 3.4,
+        "scale": 1.65,
+        "focus": [
+          0.75,
+          0.2
+        ]
+      },
+      "say": "勾索繞著打，一路衝上 14 連殺 [[c:akshan61-spree]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/akshan-t0887.webm",
+      "from": 31.3,
+      "seconds": 2.0,
+      "zoom": {
+        "at": 0,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/akshan-t0887.webm",
+      "from": 33.3,
+      "seconds": 4.4,
+      "build": {
+        "at": 0.2,
+        "title": "埃可尚結算六裝 [[c:akshan61-build]]",
+        "items": [
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3091_fighter_t3_witsend.png",
+            "name": "智慧末刃"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3031_marksman_t3_infinityedge.png",
+            "name": "無盡之刃"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3046_marksman_t3_phantomdancer.png",
+            "name": "幻影之舞"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3153_fighter_t3_bladeoftheruinedking.png",
+            "name": "殞落王者之劍"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3036_marksman_t3_dominikregards.png",
+            "name": "多明尼克的問候"
+          },
+          {
+            "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6676_marksman_t3_thecollector.png",
+            "name": "蒐集者"
+          }
+        ]
+      },
+      "say": "這套結算六裝一次看齊 [[c:akshan61-build]]。",
+      "transition": "zoom"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/akshan-t1007.webm",
+      "from": 4.2,
+      "seconds": 5.2,
+      "zoom": {
+        "at": 3.0,
+        "scale": 1.65,
+        "focus": [
+          0.71,
+          0.35
+        ]
+      },
+      "graphic": {
+        "at": 0.3,
+        "image": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/dualwield_small.png",
+        "text": "雙重命中：暴擊額外施加一次命中效果 [[c:akshan61-aug-doubletap]]"
+      },
+      "say": "雙重命中照說明，暴擊多一次命中效果 [[c:akshan61-aug-doubletap]]。",
+      "transition": "whip"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/akshan-t1007.webm",
+      "from": 9.4,
+      "seconds": 6.1,
+      "zoom": {
+        "at": 5.0,
+        "scale": 1.65,
+        "focus": [
+          0.45,
+          0.42
+        ]
+      },
+      "say": "對面四人出雄心之鋼 [[c:akshan61-enemy-hs]]，這樣搭前排扛得住嗎？"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/akshan-t1007.webm",
+      "from": 15.5,
+      "seconds": 4.8,
+      "zoom": {
+        "at": 3.7,
+        "scale": 1.7,
+        "focus": [
+          0.7,
+          0.34
+        ]
+      },
+      "say": "巨坦轉身，血條直接蒸發 [[c:akshan61-q2]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/akshan-t1007.webm",
+      "from": 20.3,
+      "seconds": 4.1,
+      "zoom": {
+        "at": 3.4,
+        "scale": 1.7,
+        "focus": [
+          0.68,
+          0.45
+        ]
+      },
+      "say": "最後前排倒地，再收四連殺 [[c:akshan61-q2]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/akshan-t1007.webm",
+      "from": 24.4,
+      "seconds": 2.6,
+      "zoom": {
+        "at": 0,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/akshan-t1007.webm",
+      "from": 27.0,
+      "seconds": 3.8,
+      "say": "最高暴擊 2,184 [[c:akshan61-crit-top]]！"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/akshan-t1608.webm",
+      "from": 4.8,
+      "seconds": 4.4,
+      "zoom": {
+        "at": 2.9,
+        "scale": 1.65,
+        "focus": [
+          0.74,
+          0.16
+        ]
+      },
+      "say": "後期照樣收頭 [[c:akshan61-late-kills]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/akshan-t1608.webm",
+      "from": 9.2,
+      "seconds": 4.8,
+      "zoom": {
+        "at": 4.0,
+        "scale": 1.65,
+        "focus": [
+          0.38,
+          0.38
+        ]
+      },
+      "say": "衝進人堆，再拿雙殺 [[c:akshan61-late-kills]]。"
+    },
+    {
+      "kind": "clip",
+      "clip": "media/akshan-t1608.webm",
+      "from": 14.0,
+      "seconds": 1.9,
+      "zoom": {
+        "at": 0,
+        "scale": 3.0,
+        "focus": [
+          0.5,
+          0.219
+        ]
+      }
+    },
+    {
+      "kind": "clip",
+      "clip": "media/akshan-t1608.webm",
+      "from": 15.9,
+      "seconds": 4.8,
+      "say": "被終結，英雄傷害破 31 萬還是輸了 [[c:akshan61-loss-summary]]！"
+    }
+  ],
+  "end": {
+    "title": "61/15/26・316,426 傷仍落敗 [[c:akshan61-loss-summary]]",
+    "line": "狂暴一擊配雙重命中，61 殺還輸值得嗎 [[c:akshan61-aug-bigshot]][[c:akshan61-aug-doubletap]][[c:akshan61-loss-summary]]？",
+    "say": "狂暴一擊配雙重命中，61 殺還輸值得嗎 [[c:akshan61-aug-bigshot]][[c:akshan61-aug-doubletap]][[c:akshan61-loss-summary]]？"
+  }
+}
