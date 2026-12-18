@@ -142,8 +142,8 @@
       "text": "Zyskujesz przyspieszenie umiejętności równe 30% mocy umiejętności."
     },
     "ARAM_FeyMagic": {
-      "source": "25a9e6bb2883f5eb",
-      "text": "Zadanie wrogom obrażeń superumiejętnością polimorfuje ich w niegroźne zwierzątka na 2 sek., podczas których ich podstawowa prędkość ruchu jest zmniejszona o 60 jedn., i rozbraja ich na ten sam czas (15 sek. czasu odnowienia na cel)."
+      "source": "3b0eccddb3cb405f",
+      "text": "Zadanie wrogom obrażeń superumiejętnością polimorfuje ich w niegroźne zwierzątka na 2 sek., podczas których ich podstawowa prędkość ruchu jest zmniejszona o 60 jedn., i rozbraja ich na ten sam czas (15 sek. czasu odnowienia na cel przy każdym użyciu)."
     },
     "ARAM_Firebrand": {
       "source": "d1aa93d6a6b219ed",
@@ -566,8 +566,8 @@
       "text": "Po użyciu umiejętności twój następny atak podstawowy przy trafieniu w ciągu 10 sek. zostaje wzmocniony i zadaje celowi oraz otaczającym go wrogom 25 – 125 (zależnie od poziomu) (+ 220% dodatkowego pancerza) pkt. dodatkowych obrażeń fizycznych."
     },
     "BEES": {
-      "source": "910d05b095efc485",
-      "text": "Trafienie wrogiego bohatera umiejętnością sprawia, że rzucasz w niego ulem, który leci 1,1 sek. i po dotarciu wybucha w promieniu 425 jedn., a pszczoły oblegają trafionych wrogich bohaterów przez 2 sek. (15 – 10 (zależnie od poziomu) sek. czasu odnowienia). Oblegane cele otrzymują「 75 – 140 (zależnie od poziomu) (+ 150% dodatkowych obrażeń od ataku) (+ 70% mocy umiejętności) pkt. obrażeń magicznych 」「 18,75 – 35 (zależnie od poziomu) (+ 37,5% dodatkowych obrażeń od ataku) (+ 17,5% mocy umiejętności) pkt. obrażeń magicznych co 0,5 sek. 」w czasie trwania, co 0,5 sek. zostają na nie nałożone efekty przy trafieniu z 40% skutecznością (łącznie 4 razy) i zostają spowolnione o 20%. Obrażenia zadawane przez to ulepszenie liczą się jako trwałe obrażenia obszarowe, więc mogą aktywować efekty czarów."
+      "source": "517da23323141ee1",
+      "text": "Trafienie wrogiego bohatera umiejętnością sprawia, że rzucasz w niego ulem, który leci 1,1 sek. i po dotarciu wybucha w promieniu 425 jedn., a pszczoły oblegają trafionych wrogich bohaterów przez 2 sek. (15 – 10 (zależnie od poziomu) sek. czasu odnowienia). Oblegane cele otrzymują「 75 – 140 (zależnie od poziomu) (+ 150% dodatkowych obrażeń od ataku) (+ 70% mocy umiejętności) pkt. obrażeń magicznych 」「 18,75 – 35 (zależnie od poziomu) (+ 37,5% dodatkowych obrażeń od ataku) (+ 17,5% mocy umiejętności) pkt. obrażeń magicznych co 0,5 sek. 」w czasie trwania, przez pierwszą sekundę co 0,25 sek. zostają na nie nałożone efekty przy trafieniu z 40% skutecznością (łącznie 4 razy) i zostają spowolnione o 20%. Obrażenia zadawane przez to ulepszenie liczą się jako trwałe obrażenia obszarowe, więc mogą aktywować efekty czarów."
     },
     "BigShot": {
       "source": "afe4fefc19e6ca82",
@@ -586,8 +586,8 @@
       "text": "Ulepsza jedną z umiejętności twojego bohatera, która ma efekt wzmocnionego ataku podstawowego, dodatkowo usprawniając ten atak tak, że zadaje celowi o 30% więcej obrażeń, a pobliskim wrogom 30% swoich obrażeń."
     },
     "BouncingBees": {
-      "source": "976451beed7c981a",
-      "text": "Po użyciu umiejętności twój następny atak podstawowy zostaje wzmocniony i odbija pszczołę od głównego celu do najbliższego wrogiego bohatera w promieniu 700 jedn. od niego, która po dotarciu zadaje 60% obrażeń ataku, który ją wywołał. Dodatkowo otrzymujesz zadania wymagające określonej liczby odbić pszczół we wrogich bohaterów. Istnieją trzy poziomy zadania, a każdy ukończony poziom nagradza cię dodatkowymi obrażeniami od ataku i dodatkowym odbiciem pszczoły przy wzmocnionym ataku, które przy każdym odbiciu powtarza się od nowego celu, tworząc łańcuch pszczelich ataków."
+      "source": "57aabf6268981fb6",
+      "text": "Po użyciu umiejętności twoje następne obrażenia od ataku podstawowego zostają wzmocnione i odbijają pszczołę od głównego celu do najbliższego wrogiego bohatera w promieniu 700 jedn. od niego, która po dotarciu zadaje 60% obrażeń ataku, który ją wywołał. Dodatkowo otrzymujesz zadania wymagające określonej liczby odbić pszczół we wrogich bohaterów. Istnieją trzy poziomy zadania, a każdy ukończony poziom nagradza cię dodatkowymi obrażeniami od ataku i dodatkowym odbiciem pszczoły przy wzmocnionym ataku, które przy każdym odbiciu powtarza się od nowego celu, tworząc łańcuch pszczelich ataków."
     },
     "BrassBlast": {
       "source": "baf90a0115443e10",
@@ -854,8 +854,8 @@
       "text": "Ulepsza jedną z umiejętności twojego bohatera, sprawiając, że zadaje o 25% więcej obrażeń, a przy użyciu powoduje twój doskok o 450 jedn. w kierunku przeciwnym do tego, w którym jesteś zwrócony. Prędkość doskoku wynosi 1500."
     },
     "Salvation": {
-      "source": "dcf13aba0538a203",
-      "text": "Gdy twoje zdrowie spadnie poniżej 50% maksymalnego zdrowia, uwalniasz falę uderzeniową, która rozchodzi się od twojego położenia na odległość 1200 jedn., zadając trafionym wrogom 100 – 500 (zależnie od poziomu) (+ 125% dodatkowych obrażeń od ataku) (+ 75% mocy umiejętności) pkt. obrażeń magicznych i lecząc ciebie oraz trafionych sojuszniczych bohaterów o 200 – 550 (zależnie od poziomu) (+ 200% dodatkowych obrażeń od ataku) (+ 120% mocy umiejętności) pkt. zdrowia (70 sek. czasu odnowienia). Wrodzy bohaterowie trafieni w obrębie pierwszych 600 jedn. fali uderzeniowej zostają odrzuceni o 450 – 100 (zależnie od przebytego dystansu) jedn. Ten efekt aktywuje się również, jeśli otrzymasz obrażenia, mając mniej niż 50% maksymalnego zdrowia."
+      "source": "cf55daf983b9b065",
+      "text": "Gdy twoje zdrowie spadnie poniżej 50% maksymalnego zdrowia, po opóźnieniu 0,5 sek. uwalniasz falę uderzeniową, która rozchodzi się od twojego położenia na odległość 1200 jedn., lecząc ciebie oraz trafionych sojuszniczych bohaterów o 200 – 550 (zależnie od poziomu) (+ 200% dodatkowych obrażeń od ataku) (+ 120% mocy umiejętności) pkt. zdrowia (70 sek. czasu odnowienia). Wrodzy bohaterowie trafieni w obrębie pierwszych 600 jedn. fali uderzeniowej otrzymują 100 – 500 (zależnie od poziomu) (+ 125% dodatkowych obrażeń od ataku) (+ 75% mocy umiejętności) pkt. obrażeń magicznych i zostają odrzuceni o 450 – 100 (zależnie od przebytego dystansu) jedn. Ten efekt aktywuje się również, jeśli otrzymasz obrażenia, mając mniej niż 50% maksymalnego zdrowia."
     },
     "SapMagic": {
       "source": "7233899f77bf74d6",
