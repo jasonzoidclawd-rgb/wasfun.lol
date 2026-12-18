@@ -4969,7 +4969,7 @@
   },
   {
     "id": "akshan61-aug-slots",
-    "text": "埃可尚結算增幅欄位依序為：狂暴一擊（3018）、雙刀流（1225）、暴擊節奏（1328）、雙重命中（2010），第 5、6 欄為空。等級：開局經驗值 660（3 級門檻）；第 180 秒 2,223、第 240 秒 3,184（7 級門檻 3,180）；重播畫面頭上等級第 461.5 秒擊殺後由 10 變 11、約第 753 秒由 14 變 15。死亡時間：135.3、246.5、329.7、414.6、485.4、625.0、706.0、927.2 秒（之後還有 7 次）。第 780 秒位置在場中，788 至 926 秒的重播畫面沒有回泉水。",
+    "text": "埃可尚結算增幅欄位依序為：狂暴一擊（3018）、雙刀流（1225）、暴擊節奏（1328）、雙重命中（2010），第 5、6 欄為空。等級：開局經驗值 660（3 級門檻）；第 180 秒 2,223、第 240 秒 3,184（7 級門檻 3,180）；重播畫面頭上等級第 461.5 秒擊殺後由 10 變 11、約第 753 秒由 14 變 15。死亡時間：135.3、246.5、329.7、414.6、485.4、625.0、706.0、927.2 秒（之後還有 7 次）。第 780、840、900 秒位置都在場中；788 至 926 秒的四段重播錄影每 2 秒抽一格看過，都在線上打架，沒有回泉水的畫面（845 至 847 秒沒錄到）。",
     "source_kind": "riot_game_data",
     "source_ref": "LCU match detail (participant stats playerAugment1-4 = 3018 BigShot, 1225 ARAM_DualWield, 1328 CriticalRhythm, 2010 ARAM_DoubleTap via data/internal/augment-base-catalog.json cdragon.rosterId) and per-minute timeline xp/position/deaths of the 26.24 TW2 game kept privately as akshan-crit; level numbers read on the replay recordings akshan-t438-478 (10 -> 11 right after the 461.5 s kill) and akshan-t740-761 (14 -> 15 with the level-up text about 13 s in); offers 2-4 wait for a shop state (docs/research/mayhem-knowledge-base.zh-TW.md row 61); field order = pick order is not proven (V13: 1,403 of 1,410 telemetry games agree, not this game)",
     "checked_at": "2026-12-18",
