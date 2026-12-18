@@ -62,6 +62,24 @@ describe("parseReplayStats", () => {
     expect(result.ok && "augmentDamage" in result.games[0].players[0]).toBe(false);
   });
 
+  test("a game whose ten augment damage counts are all zero is unknown, never stored as zero", () => {
+    // Riot's 16.24 replays still carry the counter but fill it with 0 for every
+    // player (measured on 24 replays); 0 there means "no data".
+    const result = parseReplayStats({ games: [game(HASH, (player) => (player.augmentDamage = 0))] });
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.games[0].players.some((player) => "augmentDamage" in player)).toBe(false);
+      expect(result.games[0].players[3]).toEqual({
+        championSlug: "ekko", team: 200, healsOnTeammates: 300, damageShieldedOnTeammates: 30,
+      });
+    }
+  });
+
+  test("a zero among real augment damage counts stays a real zero", () => {
+    const result = parseReplayStats({ games: [game()] });
+    expect(result.ok && result.games[0].players[0].augmentDamage).toBe(0);
+  });
+
   test("refuses any field besides champion, side and the three numbers", () => {
     expect(parseReplayStats({ games: [game(HASH, (player, i) => i === 3 && (player.puuid = "x"))] }))
       .toEqual({ ok: false, error: "unexpected player field" });

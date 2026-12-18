@@ -111,7 +111,8 @@ pub fn replay_players(metadata: &Value) -> Option<Vec<ReplayPlayerStats>> {
     if rows.len() != 10 {
         return None;
     }
-    rows.iter()
+    let mut players = rows
+        .iter()
         .map(|row| {
             let team = number(row, "TEAM")?;
             if team != 100 && team != 200 {
@@ -130,7 +131,15 @@ pub fn replay_players(metadata: &Value) -> Option<Vec<ReplayPlayerStats>> {
                 augment_damage: augment_key.and_then(|key| number(row, &key)),
             })
         })
-        .collect()
+        .collect::<Option<Vec<_>>>()?;
+    // Riot's 16.24 replays keep the counter but fill it with 0 for every player
+    // (measured on 24 replays, 240 players): ten zeros is "no data", never zero.
+    if players.iter().all(|player| player.augment_damage == Some(0)) {
+        for player in &mut players {
+            player.augment_damage = None;
+        }
+    }
+    Some(players)
 }
 
 /// Replays in `directory` of games this install shared and has not sent the
@@ -240,6 +249,28 @@ mod tests {
         let players = replay_players(&metadata).unwrap();
         assert!(players.iter().all(|player| player.augment_damage.is_none()));
         assert!(!serde_json::to_string(&players).unwrap().contains("augmentDamage"));
+    }
+
+    #[test]
+    fn a_game_whose_augment_counts_are_all_zero_sends_none_not_zero() {
+        // Riot's 16.24 replays keep the counter but fill it with 0 for every
+        // player: that is "no data" (measured on 24 replays), never a number.
+        let mut rows: Vec<Value> = serde_json::from_str(&stats_json(true)).unwrap();
+        for row in &mut rows {
+            row["2026_S2A2_Kiwi_AugmentDamage"] = Value::String("0".into());
+        }
+        let metadata = serde_json::json!({ "statsJson": serde_json::to_string(&rows).unwrap() });
+        let players = replay_players(&metadata).unwrap();
+        assert!(players.iter().all(|player| player.augment_damage.is_none()));
+        assert!(!serde_json::to_string(&players).unwrap().contains("augmentDamage"));
+    }
+
+    #[test]
+    fn a_zero_among_real_augment_counts_stays_zero() {
+        let metadata = serde_json::json!({ "statsJson": stats_json(true) });
+        let players = replay_players(&metadata).unwrap();
+        assert_eq!(players[0].augment_damage, Some(0));
+        assert_eq!(players[1].augment_damage, Some(1));
     }
 
     #[test]
