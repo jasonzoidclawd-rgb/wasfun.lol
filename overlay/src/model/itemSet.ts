@@ -1,29 +1,17 @@
+import type { ChampionTag } from "../scoring/types";
+import { itemsForAugments } from "./augmentItems";
 import type { BuildCore, BuildFamily, ItemLocale, OverlayBuilds } from "./builds";
 import { localizedKeyAugments } from "./keyAugmentLabels";
 import { badgeLocale, formatRate, localizedItemSetLabels } from "./presentation";
 
 /**
  * The champion's ARAMKit builds as item sets for the game's own shop (the
- * 建議 tab): one set per build family, laid out as the starting items, the
- * boots, each core route in buy order and the items bought after the core.
- * Each item is written under its base id only; the shop hides the
- * 22xxxx copies (`displayInItemSets: false` in CommunityDragon).
- * Riot's Item Sets tab sometimes renders ALL custom blocks with a leftward
- * offset (also for hand-made sets). The app cannot control that viewport.
- * Resize the shop from its bottom-right corner, or change Shop Scale and
- * reselect the set, to make the game reflow it. Never compensate by adding
- * fake first items or heading whitespace: they display twice when the shop
- * renders normally and still leave a clipped icon sliver when offset.
- *
- * After them, one set per key augment (keyAugments.ts) that has a build of its
- * own, titled with the augment's name: the build of the games that held it, in
- * the same layout. The overlay cannot tell which augment the player took (the
- * client has no endpoint for it), so the shop lists them all and the player
- * opens the one for the card they took.
- *
- * Blocks are written plainly, first item first, regardless of the
- * game's transient shop offset (observed across multiple games since
- * 2026-11-07).
+ * 建議 tab): one set per play style, laid out compactly as Start (1–2),
+ * Boots (up to 3), Core 1 (Most built), Core 2 (Highest WR if distinct),
+ * Later & Situational (up to 6, backed by builds.pool), and optional
+ * Augment synergy. Each item is written under a buyable id so evolved Tear
+ * ids or 22xxxx Arena duplicates never disappear in the shop, while keeping
+ * true Mayhem-exclusive 22xxxx items intact.
  */
 
 /** Names every set this overlay writes, so it only ever touches its own. */
@@ -31,14 +19,37 @@ export const ITEM_SET_PREFIX = "wasfun.lol";
 
 /** A family played less than this share of the time is left out (unless none reaches it). */
 const MIN_FAMILY_PICK_RATE = 5;
+const MAX_STARTERS = 2;
 const MAX_BOOTS = 3;
 const MAX_LATER = 6;
+const MAX_SYNERGY = 5;
 // What the app's side of the client accepts (item_sets.rs): sets per champion
-// (play styles, then augments), and with start, boots and later the blocks of
-// one set; 12 items a block.
+// (play styles and augments), up to 12 blocks of 12 items, count 1..=9, 120 chars.
 const MAX_STYLE_SETS = 4;
 const MAX_AUGMENT_SETS = 4;
-const MAX_CORES = 6;
+const MAX_CORES = 2;
+const MAX_BLOCKS = 12;
+const MAX_BLOCK_ITEMS = 12;
+const MAX_ITEM_COUNT = 9;
+const MAX_TEXT = 120;
+
+/** Unbuyable evolved / duplicate item ids mapped to the shop item bought. */
+const SHOP_BUYABLE_ID: Readonly<Record<string, string>> = {
+  "2530": "2526", // Diadem of Songs -> Whispering Circlet
+  "3040": "3003", // Seraph's Embrace -> Archangel's Staff
+  "3042": "3004", // Muramana -> Manamune
+  "3121": "3119", // Fimbulwinter -> Winter's Approach
+  "222530": "222526",
+  "223040": "223003",
+  "223042": "223004",
+  "223121": "223119",
+  "322530": "322526",
+  "323040": "323003",
+  "323042": "323004",
+  "323121": "323119",
+  "773042": "773004",
+  "773160": "773154",
+};
 
 export interface ItemSetBlock {
   /** The heading the shop shows above the block. */
@@ -56,76 +67,282 @@ export function nameLocale(locale: string): ItemLocale {
   return code === "zh-TW" || code === "zh-CN" || code === "ja" || code === "ko" ? code : "en";
 }
 
-/** Items in order, equal ids folded into a count. */
+function clipText(text: string, max = MAX_TEXT): string {
+  const chars = [...text.trim()];
+  return chars.length > max ? chars.slice(0, max).join("") : chars.join("");
+}
+
+/**
+ * Normalizes an item id to a shop-buyable id: unbuyable evolved Tear forms
+ * map to their bought item, and non-exclusive `22xxxx` copies map to their
+ * base item (`< 200_000`) when `builds.items` lists a base counterpart, while
+ * keeping true Mayhem-exclusive `22xxxx` items intact.
+ */
+export function normalizeShopItemId(id: string, builds?: OverlayBuilds | null): string {
+  const mapped = SHOP_BUYABLE_ID[id] ?? id;
+  const num = Number(mapped);
+  if (Number.isInteger(num) && num >= 220_000 && num < 230_000 && builds) {
+    const group = builds.items[mapped]?.ids ?? builds.items[id]?.ids ?? [];
+    const buyable = group
+      .map((candidate) => SHOP_BUYABLE_ID[String(candidate)] ?? String(candidate))
+      .map(Number)
+      .filter((candidate) => Number.isInteger(candidate) && candidate > 0 && candidate < 200_000);
+    if (buyable.length > 0) {
+      const base = buyable.filter((candidate) => candidate < 100_000);
+      const picked = (base.length ? base : buyable).sort((a, b) => a - b)[0];
+      return String(picked);
+    }
+  }
+  return mapped;
+}
+
+/** Items in order, equal ids folded into a count and clamped for item_sets.rs. */
 function fold(ids: string[]): ItemSetBlock["items"] {
   const items: ItemSetBlock["items"] = [];
   for (const id of ids) {
+    if (!/^\d{1,7}$/.test(id) || id === "0") continue;
     const same = items.find((item) => item.id === id);
-    if (same) same.count += 1;
-    else items.push({ id, count: 1 });
+    if (same) {
+      same.count = Math.min(MAX_ITEM_COUNT, same.count + 1);
+    } else if (items.length < MAX_BLOCK_ITEMS) {
+      items.push({ id, count: 1 });
+    }
   }
   return items;
 }
 
 /** A block of actual items in purchase order, with no visual placeholders. */
 function block(type: string, ids: string[]): ItemSetBlock {
-  return { type, items: fold(ids) };
+  return { type: clipText(type), items: fold(ids) };
 }
 
-/** The first core, best first, that has `pick` data: the core a block's data comes from. */
-function fromFirstCore<T>(cores: BuildCore[], pick: (core: BuildCore) => T[]): T[] {
+function pushBlock(blocks: ItemSetBlock[], type: string, ids: string[]): void {
+  const title = clipText(type);
+  if (!title) return;
+  const candidate = block(title, ids);
+  if (candidate.items.length > 0 && blocks.length < MAX_BLOCKS) blocks.push(candidate);
+}
+
+function orderedFamilyCores(family: BuildFamily, builds: OverlayBuilds | null): {
+  allCores: BuildCore[];
+  shownCores: BuildCore[];
+  primary: BuildCore | null;
+  primarySig: string;
+} {
+  if (family.cores.length === 0) return { allCores: [], shownCores: [], primary: null, primarySig: "" };
+  const norm = (id: string) => normalizeShopItemId(id, builds);
+  const primary = family.cores.find((core) => core.mostPlayed) ?? family.cores[0];
+  const primarySig = primary.order.map(norm).join(",");
+  const bestAlt = family.cores.find((core) => core !== primary && core.order.map(norm).join(",") !== primarySig) ?? null;
+  const shownCores = (bestAlt ? [primary, bestAlt] : [primary]).slice(0, MAX_CORES);
+  const allCores = [primary, ...family.cores.filter((core) => core !== primary)];
+  return { allCores, shownCores, primary, primarySig };
+}
+
+function collectStarters(
+  cores: readonly BuildCore[],
+  builds: OverlayBuilds | null,
+): { wr: number; items: string[] }[] {
+  const out: { wr: number; items: string[] }[] = [];
+  const seen = new Set<string>();
   for (const core of cores) {
-    const rows = pick(core);
-    if (rows.length) return rows;
+    for (const starter of core.starters) {
+      const folded = fold(starter.items.map((id) => normalizeShopItemId(id, builds)));
+      if (folded.length === 0) continue;
+      const sig = folded.map((entry) => `${entry.id}x${entry.count}`).join(",");
+      if (seen.has(sig)) continue;
+      seen.add(sig);
+      out.push({ wr: starter.wr, items: starter.items.map((id) => normalizeShopItemId(id, builds)) });
+      if (out.length >= MAX_STARTERS) return out;
+    }
   }
-  return [];
+  return out;
 }
 
-function familySet(family: BuildFamily, locale: string): ItemSetSpec {
+function collectBoots(cores: readonly BuildCore[], builds: OverlayBuilds | null): string[] {
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const core of cores) {
+    for (const row of core.boots) {
+      const id = normalizeShopItemId(row.item, builds);
+      if (id === "0" || seen.has(id)) continue;
+      seen.add(id);
+      out.push(id);
+      if (out.length >= MAX_BOOTS) return out;
+    }
+  }
+  return out;
+}
+
+function collectLater(
+  cores: readonly BuildCore[],
+  inCores: ReadonlySet<string>,
+  builds: OverlayBuilds | null,
+): string[] {
+  const isBoots = (id: string) => builds?.items[id]?.stats.includes("Boots") ?? false;
+  const out: string[] = [];
+  const seen = new Set<string>(inCores);
+  for (const core of cores) {
+    for (const row of core.later) {
+      const id = normalizeShopItemId(row.item, builds);
+      if (id === "0" || seen.has(id) || isBoots(id)) continue;
+      seen.add(id);
+      out.push(id);
+      if (out.length >= MAX_LATER) return out;
+    }
+  }
+  if (!builds || out.length >= MAX_LATER) return out;
+
+  const coreStats = new Set<string>();
+  for (const id of inCores) {
+    for (const stat of builds.items[id]?.stats ?? []) coreStats.add(stat);
+  }
+  const singleFamily = builds.families.length === 1;
+  for (const entry of builds.pool) {
+    const id = normalizeShopItemId(entry.item, builds);
+    if (id === "0" || seen.has(id) || isBoots(id)) continue;
+    const stats = builds.items[id]?.stats ?? [];
+    if (!singleFamily && !stats.some((stat) => coreStats.has(stat))) continue;
+    seen.add(id);
+    out.push(id);
+    if (out.length >= MAX_LATER) break;
+  }
+  return out;
+}
+
+/**
+ * High-synergy non-core items for `augments`: highest-lift items from
+ * `builds.fits[slug]` first, supplemented by kit-tag matches in `builds.pool`.
+ */
+export function synergyItemsFor(
+  builds: OverlayBuilds,
+  augments: readonly AugmentSetName[],
+  excludeIds: ReadonlySet<string> = new Set(),
+): string[] {
+  const out: string[] = [];
+  const seen = new Set<string>(excludeIds);
+  const add = (rawId: string) => {
+    const id = normalizeShopItemId(rawId, builds);
+    if (id === "0" || seen.has(id) || !/^\d{1,7}$/.test(id)) return;
+    seen.add(id);
+    out.push(id);
+  };
+  for (const augment of augments) {
+    for (const fit of builds.fits?.[augment.slug] ?? []) {
+      add(fit.item);
+      if (out.length >= MAX_SYNERGY) return out;
+    }
+  }
+  const tagsPerAugment = augments.map((augment) => augment.tags ?? []).filter((tags) => tags.length > 0);
+  if (tagsPerAugment.length > 0) {
+    for (const entry of itemsForAugments(builds, tagsPerAugment)) {
+      add(entry.item);
+      if (out.length >= MAX_SYNERGY) break;
+    }
+  }
+  return out;
+}
+
+/** Whether any augment carries item fits or kit-tag synergy items in `builds`. */
+export function hasAugmentSynergy(builds: OverlayBuilds | null, augments: readonly AugmentSetName[]): boolean {
+  if (!builds || augments.length === 0) return false;
+  return synergyItemsFor(builds, augments).length > 0;
+}
+
+function familySet(
+  family: BuildFamily,
+  locale: string,
+  builds: OverlayBuilds | null = null,
+  extraSynergy: readonly string[] = [],
+): { set: ItemSetSpec; primarySig: string; hasSynergy: boolean } {
   const labels = localizedItemSetLabels(locale);
   const blocks: ItemSetBlock[] = [];
+  const { allCores, shownCores, primarySig } = orderedFamilyCores(family, builds);
+  const norm = (id: string) => normalizeShopItemId(id, builds);
 
-  const starter = fromFirstCore(family.cores, (core) => core.starters)[0];
-  if (starter) blocks.push(block(`${labels.start} · ${formatRate(starter.wr, locale)} WR`, starter.items));
-
-  const boots = fromFirstCore(family.cores, (core) => core.boots.filter((row) => row.item !== "0"));
-  if (boots.length) {
-    blocks.push(block(labels.boots, boots.slice(0, MAX_BOOTS).map((row) => row.item)));
-  }
-
-  family.cores.slice(0, MAX_CORES).forEach((core, index) => {
-    const marker = core.mostPlayed ? ` · ${labels.mostBuilt}` : "";
-    blocks.push(block(`${labels.core} ${index + 1} · ${formatRate(core.wr, locale)} WR${marker}`, core.order));
+  const starters = collectStarters(allCores, builds);
+  starters.forEach((starter, index) => {
+    const head = index === 0 ? labels.start : `${labels.start} 2`;
+    pushBlock(blocks, `${head} · ${formatRate(starter.wr, locale)} WR`, starter.items);
   });
 
-  // Items already in a core block above are not offered again as later buys.
-  const inCores = new Set(family.cores.slice(0, MAX_CORES).flatMap((core) => core.order));
-  const later = fromFirstCore(family.cores, (core) => core.later).filter((row) => !inCores.has(row.item));
-  if (later.length) {
-    blocks.push(block(labels.later, later.slice(0, MAX_LATER).map((row) => row.item)));
-  }
+  const boots = collectBoots(allCores, builds);
+  if (boots.length) pushBlock(blocks, labels.boots, boots);
+
+  shownCores.forEach((core, index) => {
+    const marker = index === 0 && core.mostPlayed ? ` · ${labels.mostBuilt}` : "";
+    pushBlock(blocks, `${labels.core} ${index + 1} · ${formatRate(core.wr, locale)} WR${marker}`, core.order.map(norm));
+  });
+
+  const inCores = new Set(shownCores.flatMap((core) => core.order.map(norm)));
+  const later = collectLater(allCores, inCores, builds);
+  if (later.length) pushBlock(blocks, labels.later, later);
+
+  const synergy = [...new Set(extraSynergy.map(norm).filter((id) => id !== "0" && !inCores.has(id)))].slice(
+    0,
+    MAX_SYNERGY,
+  );
+  if (synergy.length) pushBlock(blocks, labels.augmentSynergy, synergy);
 
   const name = family.names[nameLocale(locale)] ?? family.names.en ?? family.key;
-  return { title: `${ITEM_SET_PREFIX}: ${name}`, blocks };
+  return { set: { title: clipText(`${ITEM_SET_PREFIX}: ${name}`), blocks }, primarySig, hasSynergy: synergy.length > 0 };
 }
 
 /**
  * The build an augment leads to, as a set: with play routes (`builds.routes`)
- * the core of the route its games lean to, most held first, in one block
- * (routes carry no boots, starters or later items); without them ARAMKit's
- * build of the games that held it. Null when the source in use has none, so a
- * champion with routes never falls back to ARAMKit here (direction.ts).
+ * the core of the route its games lean to enriched with the matching style's
+ * Start/Boots/Later plus Augment synergy (routes without an assignment never
+ * fall back to ARAMKit); without routes, ARAMKit's per-augment family.
  */
-function augmentBuildSet(builds: OverlayBuilds, slug: string, locale: string): ItemSetSpec | null {
+function augmentBuildSet(
+  builds: OverlayBuilds,
+  augment: AugmentSetName,
+  locale: string,
+): { set: ItemSetSpec; primarySig: string; hasSynergy: boolean } | null {
+  const labels = localizedItemSetLabels(locale);
+  const norm = (id: string) => normalizeShopItemId(id, builds);
+
   if (builds.routes) {
-    const routed = builds.routes.augments[slug];
+    const routed = builds.routes.augments[augment.slug];
     const route = routed ? builds.routes.list.find((candidate) => candidate.id === routed.route) : undefined;
     if (!route) return null;
     const name = route.names[nameLocale(locale)] ?? route.names.en ?? Object.values(route.names)[0] ?? "";
-    return { title: `${ITEM_SET_PREFIX}: ${name}`, blocks: [block(`${localizedItemSetLabels(locale).core} · ${name}`, route.core)] };
+    const coreIds = route.core.map(norm).filter((id) => id !== "0");
+    if (coreIds.length === 0) return null;
+    const matchingFamily = route.key ? builds.families.find((candidate) => candidate.key === route.key) : undefined;
+    const blocks: ItemSetBlock[] = [];
+    if (matchingFamily) {
+      const { allCores } = orderedFamilyCores(matchingFamily, builds);
+      const starters = collectStarters(allCores, builds);
+      starters.forEach((starter, index) => {
+        const head = index === 0 ? labels.start : `${labels.start} 2`;
+        pushBlock(blocks, `${head} · ${formatRate(starter.wr, locale)} WR`, starter.items);
+      });
+      const boots = collectBoots(allCores, builds);
+      if (boots.length) pushBlock(blocks, labels.boots, boots);
+    }
+    pushBlock(blocks, `${labels.core} · ${name}`, coreIds);
+    const inCore = new Set(coreIds);
+    if (matchingFamily) {
+      const { allCores } = orderedFamilyCores(matchingFamily, builds);
+      const later = collectLater(allCores, inCore, builds);
+      if (later.length) pushBlock(blocks, labels.later, later);
+    }
+    const synergy = synergyItemsFor(builds, [augment], inCore);
+    if (synergy.length) pushBlock(blocks, labels.augmentSynergy, synergy);
+    return {
+      set: { title: clipText(`${ITEM_SET_PREFIX}: ${name}`), blocks },
+      primarySig: coreIds.join(","),
+      hasSynergy: synergy.length > 0,
+    };
   }
-  const family = builds.augments[slug];
-  return family ? familySet(family, locale) : null;
+
+  const family = builds.augments[augment.slug];
+  if (!family || family.cores.length === 0) return null;
+  const { shownCores } = orderedFamilyCores(family, builds);
+  const inCores = new Set(shownCores.flatMap((core) => core.order.map(norm)));
+  const synergy = synergyItemsFor(builds, [augment], inCores);
+  return familySet(family, locale, builds, synergy);
 }
 
 /** Whether the shop gets a set for this augment (augmentBuildSet). */
@@ -134,10 +351,11 @@ export function hasAugmentSet(builds: OverlayBuilds | null, slug: string): boole
   return builds.routes ? Boolean(builds.routes.augments[slug]) : Boolean(builds.augments[slug]);
 }
 
-/** An augment the shop gets a set for: its slug and its name in the player's language. */
+/** An augment the shop gets a set for: its slug, its name in the player's language, and optional kit tags. */
 export interface AugmentSetName {
   slug: string;
   name: string;
+  tags?: readonly ChampionTag[];
 }
 
 /** Marks the set of an augment the player took in this game (useTakenAugments). */
@@ -146,11 +364,11 @@ export const TAKEN_MARK = "★";
 export const MAX_ITEM_SETS = 8;
 
 /**
- * The item sets for the champion's builds, in the language of `locale`: one
- * per play style, then one per augment in `augments` (in that order) that the
- * builds carry a build for. None without builds. In game, `taken` (the
- * augments the player took, latest first) go before all of them, marked ★, so
- * the shop's first set is the build of the games that held the latest one.
+ * The item sets for the champion's builds, in the language of `locale`:
+ * taken augments with builds go first marked ★; taken augments without their
+ * own build still attach their synergy items to the top play-style set; then
+ * play styles, then key augments that meaningfully diverge from the play
+ * styles or add augment synergy.
  */
 export function buildItemSets(
   builds: OverlayBuilds | null,
@@ -163,32 +381,49 @@ export function buildItemSets(
   const played = byPlay.filter((family) => family.pr >= MIN_FAMILY_PICK_RATE);
   const chosen = (played.length ? played : byPlay.slice(0, 1)).slice(0, MAX_STYLE_SETS);
   const prefix = localizedKeyAugments(locale).setPrefix;
-  const augmentSet = (augment: AugmentSetName, mark: string): ItemSetSpec | null => {
-    const set = augmentBuildSet(builds, augment.slug, locale);
+  const titled = (augment: AugmentSetName, built: ItemSetSpec, mark: string): ItemSetSpec | null => {
     const name = augment.name.trim();
-    if (!set || !name) return null;
-    return { ...set, title: `${ITEM_SET_PREFIX}: ${mark}${prefix} · ${name}` };
+    if (!name || built.blocks.length === 0) return null;
+    return { ...built, title: clipText(`${ITEM_SET_PREFIX}: ${mark}${prefix} · ${name}`) };
   };
 
   const takenSlugs = new Set<string>();
   const first: ItemSetSpec[] = [];
+  const unbuiltTaken: AugmentSetName[] = [];
   for (const augment of taken) {
     if (takenSlugs.has(augment.slug)) continue;
-    const set = augmentSet(augment, `${TAKEN_MARK} `);
-    if (!set) continue;
     takenSlugs.add(augment.slug);
-    first.push(set);
+    const built = augmentBuildSet(builds, augment, locale);
+    const named = built ? titled(augment, built.set, `${TAKEN_MARK} `) : null;
+    if (named) first.push(named);
+    else unbuiltTaken.push(augment);
   }
-  const sets = chosen.map((family) => familySet(family, locale));
+
+  let topStyleSynergy: string[] = [];
+  if (unbuiltTaken.length > 0 && chosen.length > 0) {
+    const norm = (id: string) => normalizeShopItemId(id, builds);
+    const { shownCores } = orderedFamilyCores(chosen[0], builds);
+    const inTopCores = new Set(shownCores.flatMap((core) => core.order.map(norm)));
+    topStyleSynergy = synergyItemsFor(builds, unbuiltTaken, inTopCores);
+  }
+
+  const styleEntries = chosen
+    .map((family, index) => familySet(family, locale, builds, index === 0 ? topStyleSynergy : []))
+    .filter((entry) => entry.set.blocks.length > 0);
+  const stylePrimaryCores = new Set(styleEntries.map((entry) => entry.primarySig).filter(Boolean));
+  const sets = styleEntries.map((entry) => entry.set);
+
   const titles = new Set([...first, ...sets].map((set) => set.title));
   let added = 0;
   for (const augment of augments) {
     if (added >= MAX_AUGMENT_SETS) break;
     if (takenSlugs.has(augment.slug)) continue;
-    const set = augmentSet(augment, "");
-    if (!set || titles.has(set.title)) continue;
-    titles.add(set.title);
-    sets.push(set);
+    const built = augmentBuildSet(builds, augment, locale);
+    const named = built ? titled(augment, built.set, "") : null;
+    if (!built || !named || titles.has(named.title)) continue;
+    if (!built.hasSynergy && built.primarySig && stylePrimaryCores.has(built.primarySig)) continue;
+    titles.add(named.title);
+    sets.push(named);
     added += 1;
   }
   return [...first, ...sets].slice(0, MAX_ITEM_SETS);

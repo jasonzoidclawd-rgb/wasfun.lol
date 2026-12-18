@@ -89,4 +89,20 @@ describe("BuildCardView", () => {
     expect(html(held([3031]), 1250, "de")).toContain("Noch 1.650 Gold");
     expect(html(held([3031]), 1250, "en")).toContain("1,650 gold short");
   });
+
+  it("renders taken augment badge, unordered route separator, and augment synergy row", () => {
+    const card = buildCard(builds, "zh-TW", held([3036]), 2000)!;
+    const pivoted = {
+      ...card,
+      augment: "小蜜蜂！",
+      ordered: false,
+      synergy: [{ id: "3072", name: "嗜血者", cost: 3400, held: false }],
+    };
+    const markup = renderToStaticMarkup(
+      <BuildCardView card={pivoted} icons={icons} locale="zh-TW" className="build-card-ingame" />,
+    );
+    expect(markup).toContain('<span class="bc-aug">★ 小蜜蜂！</span>');
+    expect(markup).toContain(">+<");
+    expect(markup).toContain("增幅搭配裝備");
+  });
 });

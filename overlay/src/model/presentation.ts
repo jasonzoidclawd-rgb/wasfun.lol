@@ -441,6 +441,8 @@ export interface ItemSetLabels {
   short: (gold: string) => string;
   /** The family's other cores, under the one in buy order. */
   otherCores: string;
+  /** High-synergy items for the active/offered augments. */
+  augmentSynergy: string;
 }
 
 const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
@@ -455,6 +457,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     canBuy: "Can buy now",
     short: (gold) => `${gold} gold short`,
     otherCores: "Other cores",
+    augmentSynergy: "Augment synergy",
   },
   "zh-TW": {
     start: "開局",
@@ -467,6 +470,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     canBuy: "現在買得起",
     short: (gold) => `還差 ${gold} 金`,
     otherCores: "其他核心",
+    augmentSynergy: "增幅搭配裝備",
   },
   "zh-CN": {
     start: "开局",
@@ -479,6 +483,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     canBuy: "现在买得起",
     short: (gold) => `还差 ${gold} 金`,
     otherCores: "其他核心",
+    augmentSynergy: "强化搭配装备",
   },
   ja: {
     start: "初期",
@@ -491,6 +496,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     canBuy: "今すぐ買える",
     short: (gold) => `あと ${gold} ゴールド`,
     otherCores: "他のコア",
+    augmentSynergy: "オーグメント相性",
   },
   ko: {
     start: "시작",
@@ -503,6 +509,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     canBuy: "지금 구매 가능",
     short: (gold) => `${gold} 골드 부족`,
     otherCores: "다른 핵심 빌드",
+    augmentSynergy: "증강 시너지 아이템",
   },
   es: {
     start: "Inicio",
@@ -515,6 +522,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     canBuy: "Ya puedes comprarlo",
     short: (gold) => `Faltan ${gold} de oro`,
     otherCores: "Otros núcleos",
+    augmentSynergy: "Sinergia de aumento",
   },
   "pt-BR": {
     start: "Início",
@@ -527,6 +535,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     canBuy: "Já dá para comprar",
     short: (gold) => `Faltam ${gold} de ouro`,
     otherCores: "Outros núcleos",
+    augmentSynergy: "Sinergia de aprimoramento",
   },
   de: {
     start: "Start",
@@ -539,6 +548,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     canBuy: "Jetzt kaufbar",
     short: (gold) => `Noch ${gold} Gold`,
     otherCores: "Weitere Kern-Builds",
+    augmentSynergy: "Augmentierungs-Synergie",
   },
   fr: {
     start: "Départ",
@@ -551,6 +561,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     canBuy: "Achetable maintenant",
     short: (gold) => `Il manque ${gold} or`,
     otherCores: "Autres cœurs",
+    augmentSynergy: "Synergie d'augment",
   },
   ru: {
     start: "Старт",
@@ -563,6 +574,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     canBuy: "Можно купить",
     short: (gold) => `Не хватает ${gold} золота`,
     otherCores: "Другие сборки",
+    augmentSynergy: "Синергия с аугментацией",
   },
   vi: {
     start: "Khởi đầu",
@@ -575,6 +587,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     canBuy: "Mua được ngay",
     short: (gold) => `Còn thiếu ${gold} vàng`,
     otherCores: "Lõi khác",
+    augmentSynergy: "Trang bị hợp Lõi",
   },
   tr: {
     start: "Başlangıç",
@@ -587,6 +600,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     canBuy: "Şimdi alınabilir",
     short: (gold) => `${gold} altın eksik`,
     otherCores: "Diğer ana dizilimler",
+    augmentSynergy: "Eklenti sinerjisi",
   },
   pl: {
     start: "Start",
@@ -599,6 +613,7 @@ const ITEM_SET_LABELS: Record<BadgeLocale, ItemSetLabels> = {
     canBuy: "Stać cię teraz",
     short: (gold) => `Brakuje ${gold} złota`,
     otherCores: "Inne rdzenie",
+    augmentSynergy: "Synergia z ulepszeniem",
   },
 };
 

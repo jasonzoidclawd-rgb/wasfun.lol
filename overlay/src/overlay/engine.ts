@@ -86,11 +86,10 @@ export interface ItemSetTarget {
 }
 
 /**
- * Which champion the item sets are written for. In champion select it is the
- * one the player locked in (the client's id). In a running game it is the
- * game's own champion, for an overlay opened after champion select: nothing
- * was written for the game then, and the write is the same one, with the same
- * checks (item_sets_lcu.rs `import_item_sets`). Otherwise nothing is asked.
+ * Which champion the item sets are written for. In champion select (and during
+ * GameStart loading, while last-second swaps settle) it is the locked-in
+ * champion (`picked`). In a running game it is the game's own champion, for an
+ * overlay opened after champion select. Otherwise nothing is asked.
  */
 export function itemSetTarget(
   inChampSelect: boolean,
@@ -98,8 +97,11 @@ export function itemSetTarget(
   gameRunning: boolean,
   gameSlug: string | null,
   idOf: ((slug: string) => number | null) | null,
+  inGameStart = false,
 ): ItemSetTarget {
-  if (inChampSelect) return { active: true, championId: picked.slug ? picked.id : null, slug: picked.slug };
+  if (inChampSelect || inGameStart) {
+    return { active: true, championId: picked.slug ? picked.id : null, slug: picked.slug };
+  }
   if (gameRunning) {
     return { active: true, championId: gameSlug && idOf ? idOf(gameSlug) : null, slug: gameSlug };
   }

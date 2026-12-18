@@ -117,6 +117,7 @@ export const GAME_WINDOW_EVENT = "game-window";
 export const CHECK_FOR_UPDATES_EVENT = "check-for-updates";
 export const TOGGLE_DIAGNOSTICS_EVENT = "toggle-diagnostics";
 export const BUILD_CARD_MODE_EVENT = "build-card-mode";
+export const ITEM_SETS_ENABLED_EVENT = "item-sets-enabled";
 
 /** Phases in which the 3D game is running and the augment screens can appear. */
 const PLAYING: ReadonlySet<GamePhase> = new Set<GamePhase>(["inProgress", "reconnect"]);

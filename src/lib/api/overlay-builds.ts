@@ -7,7 +7,7 @@ import {
   type BuildRow,
   type FeedBuilds,
 } from "@/lib/champions/champion-builds";
-import type { MostBuilt, OverlayRoutes } from "./overlay-routes";
+import { BOUGHT_AS, type MostBuilt, type OverlayRoutes } from "./overlay-routes";
 
 /**
  * A champion's item builds for the desktop overlay, sent with the per-game
@@ -19,12 +19,12 @@ import type { MostBuilt, OverlayRoutes } from "./overlay-routes";
  * boots and starters. Rows under `minGames` games are left out, numbers carry
  * one decimal and no game counts. Names come in the overlay's languages, so
  * the overlay needs no item or label table of its own. `fits` carries, for
- * each augment (augmentNameId), the items this champion's players won most
+ * each augment (by catalog slug when available), the items this champion's players won most
  * with while holding it, for the overlay to show once it knows the card taken.
  * The answer is off with the augment-stats kill switch, so fits ride along.
  * Each core also lists the items most bought after it (`later`), and each
  * item its gold cost and every id the game may report it under (`ids`: the
- * base item and its Mayhem copies), so the overlay can tell which items the
+ * base item, evolved forms and its Mayhem copies), so the overlay can tell which items the
  * player already holds and what to buy next. Each item also carries its shop
  * categories (`stats`: Mana, CriticalStrike, …), and `pool` lists the finished
  * items this champion's players buy in slots 2-6, each where it is bought most
@@ -79,10 +79,33 @@ export type OverlayBuilds = {
   items: Record<string, { names: Names; icon: string | null; cost: number | null; ids: number[]; stats: string[] }>;
 };
 
-export const OVERLAY_BUILD_LIMITS = { families: 3, cores: 3, boots: 3, starters: 2, later: 3, fits: 3, augmentCores: 2 } as const;
+export const OVERLAY_BUILD_LIMITS = { families: 3, cores: 3, boots: 3, starters: 2, later: 6, fits: 3, augmentCores: 2 } as const;
 
 const oneDecimal = (value: number) => Math.round(value * 10) / 10;
 const short = (r: BuildRow): OverlayBuildRow => ({ wr: oneDecimal(r.wr), pr: oneDecimal(r.share) });
+
+/** Evolved Tear / upgrade items are stored under their unbuyable id; map them back to the shop item bought. */
+const buyableId = (id: string): string => BOUGHT_AS[id] ?? id;
+
+const EVOLVED_IDS: Record<string, number[]> = {};
+for (const [evolved, bought] of Object.entries(BOUGHT_AS)) {
+  const num = Number(evolved);
+  if (!Number.isInteger(num) || num <= 0) continue;
+  const root = buyableId(bought);
+  (EVOLVED_IDS[root] ??= []).push(num);
+  if (bought !== root) (EVOLVED_IDS[bought] ??= []).push(num);
+}
+
+function dedupeByItem<T extends { item: string }>(rows: T[]): T[] {
+  const seen = new Set<string>();
+  const out: T[] = [];
+  for (const row of rows) {
+    if (seen.has(row.item)) continue;
+    seen.add(row.item);
+    out.push(row);
+  }
+  return out;
+}
 
 /** Null when the champion has no builds with enough games. */
 export function computeOverlayBuilds(
@@ -111,11 +134,19 @@ export function computeOverlayBuilds(
       if (!route) continue;
       cores.push({
         ...short(core),
-        order: route.order,
+        order: route.order.map(buyableId),
         mostPlayed: core.mostBuilt,
-        boots: solid(route.boots).slice(0, OVERLAY_BUILD_LIMITS.boots).map((b) => ({ ...short(b), item: b.item })),
-        starters: solid(route.starters).slice(0, OVERLAY_BUILD_LIMITS.starters).map((s) => ({ ...short(s), items: s.items })),
-        later: solid(route.later).slice(0, OVERLAY_BUILD_LIMITS.later).map((l) => ({ ...short(l), item: l.item })),
+        boots: dedupeByItem(solid(route.boots).map((b) => ({ ...short(b), item: buyableId(b.item) }))).slice(
+          0,
+          OVERLAY_BUILD_LIMITS.boots,
+        ),
+        starters: solid(route.starters)
+          .slice(0, OVERLAY_BUILD_LIMITS.starters)
+          .map((s) => ({ ...short(s), items: s.items.map(buyableId) })),
+        later: dedupeByItem(solid(route.later).map((l) => ({ ...short(l), item: buyableId(l.item) }))).slice(
+          0,
+          OVERLAY_BUILD_LIMITS.later,
+        ),
       });
     }
     if (!cores.length) return null;
@@ -147,8 +178,12 @@ export function computeOverlayBuilds(
   }
   const fits: OverlayBuilds["fits"] = {};
   for (const [augment, list] of Object.entries(builds.fits)) {
-    const rows = solid(list).slice(0, OVERLAY_BUILD_LIMITS.fits);
-    if (rows.length) fits[augment] = rows.map((r) => ({ item: r.item, wr: oneDecimal(r.wr), lift: oneDecimal(r.lift) }));
+    const key = slugOf(augment) ?? augment;
+    if (fits[key]) continue;
+    const rows = dedupeByItem(
+      solid(list).map((r) => ({ item: buyableId(r.item), wr: oneDecimal(r.wr), lift: oneDecimal(r.lift) })),
+    ).slice(0, OVERLAY_BUILD_LIMITS.fits);
+    if (rows.length) fits[key] = rows;
   }
 
   // Slot 1 is mostly starters and boots; past it, each item where most players buy it.
@@ -156,9 +191,10 @@ export function computeOverlayBuilds(
   for (const { slot, rows } of builds.slots) {
     if (slot < 2) continue;
     for (const r of solid(rows)) {
-      if (r.vs === null || r.item === NO_BOOTS) continue;
-      const seen = where.get(r.item);
-      if (!seen || r.games > seen.games) where.set(r.item, { item: r.item, slot, vs: oneDecimal(r.vs), games: r.games });
+      const item = buyableId(r.item);
+      if (r.vs === null || item === NO_BOOTS) continue;
+      const seen = where.get(item);
+      if (!seen || r.games > seen.games) where.set(item, { item, slot, vs: oneDecimal(r.vs), games: r.games });
     }
   }
   const pool = [...where.values()].sort((a, b) => b.vs - a.vs).map(({ item, slot, vs }) => ({ item, slot, vs }));
@@ -174,8 +210,8 @@ export function computeOverlayBuilds(
   }
   for (const list of Object.values(fits)) list.forEach((f) => ids.add(f.item));
   pool.forEach((p) => ids.add(p.item));
-  routes?.list.forEach((route) => route.core.forEach((id) => ids.add(id)));
-  Object.values(mostBuilt).forEach((most) => most.core.forEach((id) => ids.add(id)));
+  routes?.list.forEach((route) => route.core.forEach((id) => ids.add(buyableId(id))));
+  Object.values(mostBuilt).forEach((most) => most.core.forEach((id) => ids.add(buyableId(id))));
   const perLocale = OVERLAY_LOCALES.map((locale) => resolveBuildItems([...ids], itemsFile, locale));
   const catalog = [...itemsFile.items, ...itemsFile.mayhemExclusive].filter((it) => it.id != null);
   const byId = new Map(catalog.map((it) => [it.id, it]));
@@ -201,8 +237,13 @@ export function computeOverlayBuilds(
       names: Object.fromEntries(OVERLAY_LOCALES.map((l, i) => [l, perLocale[i][id]?.name ?? en.name])) as Names,
       icon: en.icon,
       cost: typeof row?.cost === "number" ? row.cost : null,
-      // The base item and its Mayhem copies share a name; the game reports any of them.
-      ids: [...new Set(catalog.filter((it) => it.name.toLowerCase() === name).map((it) => it.id as number))].sort((a, b) => a - b),
+      // The base item, evolved forms and its Mayhem copies share a card slot; the game reports any of them.
+      ids: [
+        ...new Set([
+          ...catalog.filter((it) => it.name.toLowerCase() === name).map((it) => it.id as number),
+          ...(EVOLVED_IDS[id] ?? []),
+        ]),
+      ].sort((a, b) => a - b),
       stats: Array.isArray(row?.categories) ? row.categories.filter((c): c is string => typeof c === "string") : [],
     };
   }

@@ -3,8 +3,8 @@
 //! adding their build paths to the client's item sets.
 
 use crate::item_sets::{
-    import_in_game_with, import_with, local_champion_id, shop_names_for, shop_record, switch_with, ImportOutcome,
-    ItemSetClient, Placement, SetSpec, ShopRecord, ShopSets,
+    clear_with, import_in_game_with, import_with, local_champion_id, resolve_placement, shop_names_for, shop_record,
+    switch_with, ImportOutcome, ItemSetClient, Placement, SetSpec, ShopRecord, ShopSets,
 };
 use crate::lcu::{self, LeagueClientCredentials};
 use serde_json::Value;
@@ -124,10 +124,9 @@ async fn writable_client_credentials() -> Result<LeagueClientCredentials, Import
 
 /// Adds `sets` (laid out by the overlay, titled `wasfun.lol: …`) to the local
 /// player's item sets for `champion_id`. Only in ARAM Mayhem and with the tray
-/// switch on: in champion select, or in the game when the overlay was opened
-/// after champion select (nothing was written for this champion then; the
-/// frontend asks only if the overlay has not already, and a repeat finds the
-/// sets already there and writes nothing).
+/// switch on: in champion select, during GameStart loading, or in game when
+/// the overlay was opened late or re-enabled (a repeat finds the sets already
+/// there and writes nothing).
 #[tauri::command]
 pub async fn import_item_sets(
     detection: tauri::State<'_, crate::detection::DetectionState>,
@@ -140,8 +139,13 @@ pub async fn import_item_sets(
         return Ok(ImportOutcome::Disabled);
     }
     let latest = detection.latest();
-    let in_game = latest.phase == lcu::NormalizedGameflowPhase::InProgress;
-    if !latest.is_mayhem || !(in_game || latest.phase == lcu::NormalizedGameflowPhase::ChampSelect) {
+    let in_game_or_loading = matches!(
+        latest.phase,
+        lcu::NormalizedGameflowPhase::GameStart
+            | lcu::NormalizedGameflowPhase::InProgress
+            | lcu::NormalizedGameflowPhase::Reconnect
+    );
+    if !latest.is_mayhem || !(in_game_or_loading || latest.phase == lcu::NormalizedGameflowPhase::ChampSelect) {
         return Ok(ImportOutcome::NotInChampSelect);
     }
     let credentials = match writable_client_credentials().await {
@@ -150,7 +154,7 @@ pub async fn import_item_sets(
     };
     let _one_at_a_time = IMPORT_LOCK.lock().await;
     let client = LcuItemSets { credentials: &credentials };
-    let (outcome, placement) = if in_game {
+    let (outcome, placement) = if in_game_or_loading {
         import_in_game_with(&client, champion_id, &sets).await
     } else {
         import_with(&client, champion_id, &sets).await
@@ -163,11 +167,9 @@ pub async fn import_item_sets(
 }
 
 /// In an ARAM Mayhem game, after the player took an augment: rewrites our
-/// sets for `champion_id` in the list champion select wrote them to, in the
-/// order given (the taken augment's set first). The same one write as
-/// champion select (`/lol-item-sets/.../sets`), our `wasfun.lol: …` sets only,
-/// the player's own sets checked afterwards. Whether the game's shop shows the
-/// new order without a restart is what the first live test tells.
+/// sets for `champion_id` in the list, in the order given (the taken augment's
+/// set first). Reuses champion select's placement when present, or resolves it
+/// from the live client if the overlay started or re-enabled mid-game.
 #[tauri::command]
 pub async fn switch_item_sets(
     detection: tauri::State<'_, crate::detection::DetectionState>,
@@ -176,19 +178,64 @@ pub async fn switch_item_sets(
     sets: Vec<SetSpec>,
 ) -> Result<ImportOutcome, String> {
     if !settings.get().import_item_sets {
+        note_shop(ShopRecord::Clear);
         return Ok(ImportOutcome::Disabled);
     }
     let latest = detection.latest();
-    if !latest.is_mayhem || latest.phase != lcu::NormalizedGameflowPhase::InProgress {
+    if !latest.is_mayhem
+        || !matches!(
+            latest.phase,
+            lcu::NormalizedGameflowPhase::InProgress | lcu::NormalizedGameflowPhase::Reconnect
+        )
+    {
         return Ok(ImportOutcome::NotInGame);
     }
-    let Some(placement) = PLACEMENT.lock().ok().and_then(|placed| *placed) else {
-        return Ok(ImportOutcome::NotPlaced);
-    };
     let credentials = match writable_client_credentials().await {
         Ok(credentials) => credentials,
         Err(outcome) => return Ok(outcome),
     };
     let _one_at_a_time = IMPORT_LOCK.lock().await;
-    Ok(switch_with(&LcuItemSets { credentials: &credentials }, placement, champion_id, &sets).await)
+    let client = LcuItemSets { credentials: &credentials };
+    let stored = PLACEMENT
+        .lock()
+        .ok()
+        .and_then(|placed| *placed)
+        .filter(|placed| placed.champion_id == champion_id);
+    let placement = match stored {
+        Some(placed) => placed,
+        None => match resolve_placement(&client, champion_id).await {
+            Ok(placed) => {
+                if let Ok(mut guard) = PLACEMENT.lock() {
+                    *guard = Some(placed);
+                }
+                placed
+            }
+            Err(outcome) => return Ok(outcome),
+        },
+    };
+    let outcome = switch_with(&client, placement, champion_id, &sets).await;
+    note_shop(shop_record(outcome, champion_id, &sets));
+    Ok(outcome)
+}
+
+/// Removes `wasfun.lol: ` item sets from the local player's list when toggled
+/// off in the tray, leaving all of the player's own sets untouched (and never
+/// writing on the China client).
+pub(crate) async fn clear_own_item_sets() -> ImportOutcome {
+    let credentials = match writable_client_credentials().await {
+        Ok(credentials) => credentials,
+        Err(outcome) => return outcome,
+    };
+    let _one_at_a_time = IMPORT_LOCK.lock().await;
+    let outcome = clear_with(&LcuItemSets { credentials: &credentials }).await;
+    if matches!(
+        outcome,
+        ImportOutcome::Written | ImportOutcome::Unchanged | ImportOutcome::Unverified
+    ) {
+        note_shop(ShopRecord::Clear);
+        if let Ok(mut placed) = PLACEMENT.lock() {
+            *placed = None;
+        }
+    }
+    outcome
 }

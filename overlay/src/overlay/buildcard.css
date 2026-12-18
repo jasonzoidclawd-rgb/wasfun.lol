@@ -37,6 +37,15 @@
   font-size: 0.68em;
   color: #9ca3af;
 }
+.bc-aug {
+  padding: 0 0.4em;
+  border: 1px solid rgba(240, 211, 138, 0.45);
+  border-radius: 4px;
+  background: rgba(240, 211, 138, 0.12);
+  font-size: 0.7em;
+  font-weight: 600;
+  color: #f0d38a;
+}
 
 /* The core in buy order: three big icons with chevrons between. */
 .bc-core {

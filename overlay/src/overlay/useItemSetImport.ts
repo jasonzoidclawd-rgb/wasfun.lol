@@ -33,6 +33,10 @@ export function useItemSetImport(
   augments: readonly AugmentSetName[] = NO_AUGMENTS,
   /** The language of the set titles: the client's (uiLocale.tsx). */
   locale: string = navigator.language,
+  /** Whether shop item-set writing is enabled in the tray. */
+  enabled = true,
+  /** True once in-game augment switches own the shop order so late imports don't clobber ★ sets. */
+  paused = false,
 ): ItemSetImportState {
   const sets = useMemo(() => buildItemSets(builds, locale, augments), [builds, locale, augments]);
   const [progress, setProgress] = useState<{
@@ -40,16 +44,16 @@ export function useItemSetImport(
     attempt: number;
     outcome: ImportOutcome;
   } | null>(null);
-  // The champion and sets last written (or switched off), so one champion
-  // select asks once; forgotten when it ends, so the next game checks again.
+  // The champion and sets last written, so one match asks once; forgotten when
+  // the match ends or the tray setting turns off.
   const done = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!active) done.current = null;
-  }, [active]);
+    if (!active || !enabled) done.current = null;
+  }, [active, enabled]);
 
   useEffect(() => {
-    if (!active || championId === null || sets.length === 0) return;
+    if (!active || !enabled || paused || championId === null || sets.length === 0) return;
     const key = importKey(championId, sets);
     if (done.current === key) return;
     let cancelled = false;
@@ -76,13 +80,13 @@ export function useItemSetImport(
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [active, championId, sets]);
+  }, [active, enabled, paused, championId, sets]);
 
   if (!active) return { step: "idle" };
+  if (!enabled) return { step: "answered", outcome: "disabled", sets: 0 };
   if (championId === null) return { step: "waiting", for: "champion" };
   if (sets.length === 0) return { step: "waiting", for: "builds" };
   const current = progress?.key === importKey(championId, sets) ? progress : null;
-  return current
-    ? { step: "answered", outcome: current.outcome, sets: sets.length }
-    : { step: "working", attempt: 1 };
+  if (current) return { step: "answered", outcome: current.outcome, sets: sets.length };
+  return paused ? { step: "answered", outcome: "unchanged", sets: sets.length } : { step: "working", attempt: 1 };
 }
