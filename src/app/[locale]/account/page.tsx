@@ -126,6 +126,7 @@ export default async function AccountPage({
   const t = await getTranslations("membership");
   const tn = await getTranslations("nav");
   const tb = await getTranslations("memberPage");
+  const tGames = await getTranslations("myGames");
 
   const { viewer, user, entitlements, billing, hasCustomer, history } = await readAccount();
   const signedIn = user !== null && viewer !== "anon";
@@ -378,6 +379,9 @@ export default async function AccountPage({
 
       {signedIn && memberExtrasEnabled() && (
         <div className="mt-8">
+          <Link href="/my-games" className="bc-link">
+            {tGames("accountLink")} →
+          </Link>
           <SavedGames names={historyNames} />
         </div>
       )}

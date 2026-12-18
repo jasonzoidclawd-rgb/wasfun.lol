@@ -205,8 +205,8 @@ describe("parseBatch (server-side allowlist re-validation)", () => {
       expect(parseBatch([validMatch({ contributorRounds: [entry] })]).ok, JSON.stringify(entry)).toBe(false);
     }
     expect(parseBatch([validMatch({ contributorRounds: [round, round] })]).ok).toBe(false);
-    // A contributor slot needs rounds, and must be one of the game's rows.
-    expect(parseBatch([validMatch({ contributorSlot: "s0" })]).ok).toBe(false);
+    // A contributor slot must be one of the game's rows (member-games.test.ts
+    // covers a slot sent without rounds).
     expect(parseBatch([validMatch({ contributorSlot: "nobody", contributorRounds: [round] })]).ok).toBe(false);
   });
 

@@ -115,7 +115,10 @@ export function toStoreRows(matches: SafeMatchExport[], batchId: string): StoreR
       duration_seconds: match.durationSeconds,
       source: match.source,
       collected_at: timestampOrNull(match.collectedAt),
-      contributor_slot: match.contributorSlot ?? null,
+      // The column means "this game carries the uploader's augment screens"
+      // (vitals and the offer model count on it), so a slot sent without
+      // screens is not written here.
+      contributor_slot: match.contributorRounds ? (match.contributorSlot ?? null) : null,
       ...(match.platformId ? { platform_id: match.platformId } : {}),
     });
     for (const participant of match.participants) {
