@@ -1,11 +1,16 @@
 import { formatDecimal } from "@/lib/i18n/format-decimal";
-import { addDays, GA_FIRST_DAY, MIN_SAMPLE, type TemplateBehavior } from "./behavior";
+import type { TemplateBehavior } from "./behavior";
 import type { DemographicsReading } from "./demographics";
 import type { FunnelRow } from "./download-funnel";
 import type { OverlayData } from "./overlay-data";
 import type { GoogleDailyPoint, Metric } from "./reports";
 import type { AdYield } from "./ad-yield";
-import { MONTHLY_VISITOR_GOAL } from "./summary";
+
+const GA_FIRST_DAY = "2026-11-21";
+const MIN_SAMPLE = 30;
+const MONTHLY_VISITOR_GOAL = 10_000;
+const addDays = (day: string, n: number): string =>
+  new Date(Date.parse(`${day}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
 
 export function ttlCache<K, V>(
   ttlMs: number,
