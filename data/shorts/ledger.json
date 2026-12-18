@@ -4638,5 +4638,189 @@
     "source_ref": "LCU match detail and timeline of a TW2 ARAM Mayhem game (26.24, telemetry stored-hash prefix bde33305, read 2026-12-17 UTC); no game id or player name kept. Field: participants[1].stats.playerAugment (3263); text from public/data/game-tooltips/zh-TW.json (Riot game data, 26.24)",
     "checked_at": "2026-12-17",
     "patch": "26.24"
+  },
+  {
+    "id": "hwei-kda",
+    "text": "赫威本場戰績 26 擊殺、14 死亡、57 助攻；57 助攻為全場十名玩家最高（次高為參與者 10 的 52 助攻）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as hwei-infernal-bees (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "hwei-dmg",
+    "text": "赫威本場對英雄總傷害 286,132（魔法傷害 276,532、真實傷害 7,600、物理傷害 1,999），為全場第二高（最高為同隊參與者 9 的 327,128）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as hwei-infernal-bees (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "hwei-gold",
+    "text": "赫威本場獲得金錢 33,369，為全場十名玩家最高（次高為參與者 9 的 30,338）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as hwei-infernal-bees (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "hwei-loss",
+    "text": "赫威（隊伍 200）本場落敗（win: \"Fail\"）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as hwei-infernal-bees (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "hwei-largest-multi",
+    "text": "赫威本場最大多殺為 3（三連殺，largest_multi_kill: 3，非多殺次數統計）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as hwei-infernal-bees (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "hwei-spree",
+    "text": "赫威本場最長連殺為 6（largest_killing_spree: 6）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as hwei-infernal-bees (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "hwei-kills-cut",
+    "text": "赫威本支短片剪輯片段內之個人擊殺時間軸秒數為 265.76、271.37、333.35、735.85、738.81、743.91、801.6、1140.54、1503.72、1605.83。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as hwei-infernal-bees (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "hwei-kills-triple",
+    "text": "赫威於時間軸 735.85、738.81、743.91 秒連續擊殺三名敵方前排，達成三連殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as hwei-infernal-bees (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "hwei-kills-t0260",
+    "text": "赫威於時間軸 265.76、271.37 秒連續擊殺兩名敵方前排，達成雙殺。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as hwei-infernal-bees (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "hwei-kill-333",
+    "text": "赫威於時間軸 333.35 秒擊殺敵方前排。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as hwei-infernal-bees (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "hwei-kill-801",
+    "text": "赫威在 684.38 秒陣亡後，於 735.85、738.81、743.91、755.43、801.6 秒連續擊殺五次，第五次後遊戲顯示「赫威 已經無人能擋了！」。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as hwei-infernal-bees (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "hwei-kd-1140",
+    "text": "赫威於時間軸 1140.54 秒單殺敵方射手（assists 為空），隨後於 1148.14 秒陣亡。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as hwei-infernal-bees (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "hwei-kill-1503",
+    "text": "赫威於時間軸 1503.72 秒擊殺敵方前排。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as hwei-infernal-bees (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "hwei-kill-1605",
+    "text": "赫威於時間軸 1605.83 秒擊殺敵方前排。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as hwei-infernal-bees (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "hwei-r-name",
+    "text": "赫威大絕名稱為「絕望螺旋」。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json (Riot game data, patch 26.24) with level and ratio values filled in; augments are the PLAYER_AUGMENT slots of LCU match detail and timeline of the 26.24 TW2 game kept privately as hwei-infernal-bees (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "hwei-aug-infernal",
+    "text": "赫威結算持有稜鏡增幅「煉獄使者」：技能會附加可無限累加的燃燒效果，每秒造成2–20（依等級）（+1.2%魔攻）（+2.8%額外物攻）魔法傷害，持續3秒。你施加的燃燒效果傷害敵方英雄時，可使你基礎技能的冷卻時間縮短0.08秒。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json (Riot game data, patch 26.24) with level and ratio values filled in; augments are the PLAYER_AUGMENT slots of LCU match detail and timeline of the 26.24 TW2 game kept privately as hwei-infernal-bees (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "hwei-aug-bees",
+    "text": "赫威結算持有金色增幅「蜜蜂來襲！！！」：每隔15–10（依等級）秒，下一次技能命中敵方英雄時，向目標投擲一個蜂巢。蜂巢在抵達後爆炸，使一群蜜蜂衝向附近所有敵方英雄，使其緩速20%，並在2秒內造成75–140（依等級）（+70%魔攻）（+150%額外物攻）魔法傷害。蜜蜂會附加40% 命中效果。根據已知的飛行法則，蜜蜂絕對不可能會飛……",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json (Riot game data, patch 26.24) with level and ratio values filled in; augments are the PLAYER_AUGMENT slots of LCU match detail and timeline of the 26.24 TW2 game kept privately as hwei-infernal-bees (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "hwei-aug-fbte",
+    "text": "赫威結算持有金色增幅「自始至終」：獲得先發制人及黑闇收割關鍵符文。先發制人：當你發起與英雄的戰鬥，造成10%額外傷害，持續3秒，並根據造成的傷害獲得金錢。黑闇收割：對低生命的英雄造成適性傷害，並從目標身上收集靈魂。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json (Riot game data, patch 26.24) with level and ratio values filled in; augments are the PLAYER_AUGMENT slots of LCU match detail and timeline of the 26.24 TW2 game kept privately as hwei-infernal-bees (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "hwei-aug-twinfire",
+    "text": "赫威結算持有銀色增幅「雙響炮」：造成技能傷害時，發射1+（每 100%暴擊率 +3）枚飛彈，每一枚造成10–30（依等級）（+7%魔攻）（+7%額外物攻）魔法傷害。增加 25%暴擊率。",
+    "source_kind": "riot_game_data",
+    "source_ref": "public/data/game-tooltips/zh-TW.json (Riot game data, patch 26.24) with level and ratio values filled in; augments are the PLAYER_AUGMENT slots of LCU match detail and timeline of the 26.24 TW2 game kept privately as hwei-infernal-bees (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "hwei-items-final",
+    "text": "赫威結算六件裝備為黑焰火炬、黑魔禁書、黎安卓的折磨、熾天使的擁抱、法師之靴、虛空之杖（購買順序未記錄於時間軸）。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as hwei-infernal-bees (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "hwei-dead-counter",
+    "text": "本版本回放之增幅傷害統計器對所有玩家皆顯示 0，無法得知各增幅實際造成多少傷害或佔比；增幅選取時間點與出裝順序亦無資料。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as hwei-infernal-bees (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "enemy-frontline-tanky",
+    "text": "敵方隊伍除射手外的四名英雄（全為前排）結算皆持有雄心之鋼與水星之靴。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as hwei-infernal-bees (read 2026-12-18); id not published",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
+  },
+  {
+    "id": "hwei-bees-team",
+    "text": "本場只有赫威和敵方一名前排持有蜜蜂來襲！！！；赫威的隊友都沒有。落在敵方英雄（紅色血條）上的蜂巢只會是赫威的。",
+    "source_kind": "riot_game_data",
+    "source_ref": "LCU match detail and timeline of the 26.24 TW2 game kept privately as hwei-infernal-bees (read 2026-12-18); id not published; hive landing on red-bar enemies seen in clip hwei-t1489 at 9.4-11.0 s (2x2 sheet)",
+    "checked_at": "2026-12-18",
+    "patch": "26.24"
   }
 ]
