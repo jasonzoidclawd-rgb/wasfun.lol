@@ -7,7 +7,7 @@
   "voice": "ko-KR-InJoonNeural",
   "rate": "+15%",
   "clip_starts": {
-    "media-ko/akshan-t0438.webm": 438,
+    "media-ko/akshan-t0438.webm": 439.35,
     "media-ko/akshan-t0887.webm": 887,
     "media-ko/akshan-t1007.webm": 1007,
     "media-ko/akshan-t1608.webm": 1608
@@ -38,7 +38,7 @@
     {
       "kind": "clip",
       "clip": "media-ko/akshan-t0438.webm",
-      "from": 5.5,
+      "from": 4.15,
       "seconds": 5.2,
       "zoom": {
         "at": 2.9,
@@ -53,7 +53,7 @@
     {
       "kind": "clip",
       "clip": "media-ko/akshan-t0438.webm",
-      "from": 10.7,
+      "from": 9.35,
       "seconds": 4.8,
       "zoom": {
         "at": 1.6,
@@ -68,7 +68,7 @@
     {
       "kind": "clip",
       "clip": "media-ko/akshan-t0438.webm",
-      "from": 15.5,
+      "from": 14.15,
       "seconds": 5.5,
       "zoom": {
         "at": 4.0,
@@ -83,7 +83,7 @@
     {
       "kind": "clip",
       "clip": "media-ko/akshan-t0438.webm",
-      "from": 21.0,
+      "from": 19.65,
       "seconds": 4.3,
       "zoom": {
         "at": 2.2,
@@ -98,7 +98,7 @@
     {
       "kind": "clip",
       "clip": "media-ko/akshan-t0438.webm",
-      "from": 25.3,
+      "from": 23.95,
       "seconds": 2.4,
       "zoom": {
         "at": 0,
@@ -112,7 +112,7 @@
     {
       "kind": "clip",
       "clip": "media-ko/akshan-t0438.webm",
-      "from": 27.7,
+      "from": 26.35,
       "seconds": 2.8,
       "say": "이 빌드 대체 뭐야?"
     },
