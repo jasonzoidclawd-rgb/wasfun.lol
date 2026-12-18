@@ -141,4 +141,12 @@ export const copy = {
   newAnon: "New anonymous installs · 24h",
   newLinked: "New linked devices · 24h",
   dayUploaders: "Uploading devices · 24h",
+  downloads: "Downloads",
+  adRequests: "AdSense ad requests",
+  adMatched: "Matched requests",
+  adImpressions: "AdSense impressions",
+  adSenseDelivery: "AdSense review & delivery",
+  membershipsCheckout: "Memberships & checkout",
+  devicesGroup: "Devices & registrations",
+  gradesGroup: "In-game grades · 7d",
 } as const;

@@ -1,4 +1,5 @@
 import type { Count, OverlayData } from "@/lib/vitals/overlay-data";
+import { groupTail } from "@/lib/vitals/overview";
 import styles from "./vitals.module.css";
 
 const number = new Intl.NumberFormat("en");
@@ -22,8 +23,16 @@ export const OVERLAY_DATA_GAPS = [
 export function OverlayDataSection({ data }: { data: OverlayData }) {
   const connected = data.status === "ok";
   const week = connected && data.source === "bigquery" ? data.windowsFirstWeek : null;
+  const patches = data.byPatch?.length
+    ? groupTail(data.byPatch, (p) => p.games, { minVisible: 3, maxVisible: 6, minShare: 0.005, total: data.games })
+    : null;
+  const totalVersionDevices = data.versions?.reduce((sum, v) => sum + v.devices, 0) ?? null;
+  const versions = data.versions?.length
+    ? groupTail(data.versions, (v) => v.devices, { minVisible: 5, maxVisible: 8, minShare: 0.01, total: totalVersionDevices })
+    : null;
+
   return <details className={styles.releaseDetails}>
-    <summary>What the overlay has collected (match store)</summary>
+    <summary>What the overlay has collected (match store{data.games != null ? ` · ${number.format(data.games)} games` : ""})</summary>
     <p className={styles.note}>
       {data.source === "bigquery" ? "Counts from the hourly BigQuery copy of" : "Live counts from"} Supabase telemetry_matches, telemetry_participants, telemetry_round_choices, telemetry_batches and devices,
       {connected ? data.source === "bigquery" ? ` copied and counted ${timestamp.format(new Date(data.at))} (Taipei)`
@@ -61,10 +70,21 @@ export function OverlayDataSection({ data }: { data: OverlayData }) {
     <div className={styles.pair}>
       <section className={styles.panel} aria-labelledby="overlay-patches">
         <h3 id="overlay-patches">Games by game patch</h3>
-        {data.byPatch?.length ? <div className={`${styles.tableWrap} ${styles.textTable}`}><table>
-          <thead><tr><th scope="col">Patch</th><th scope="col">Games</th></tr></thead>
-          <tbody>{data.byPatch.map(({ patch, games }) => <tr key={patch}><th scope="row">{patch}</th><td>{ofTotal(games, data.games)}</td></tr>)}</tbody>
-        </table></div> : <p>{data.byPatch ? "No games yet." : "Could not read the patch list."}</p>}
+        {patches ? <>
+          <div className={`${styles.tableWrap} ${styles.textTable}`}><table>
+            <thead><tr><th scope="col">Patch</th><th scope="col">Games</th></tr></thead>
+            <tbody>{patches.visible.map(({ patch, games }) => <tr key={patch}><th scope="row">{patch}</th><td>{ofTotal(games, data.games)}</td></tr>)}</tbody>
+          </table></div>
+          {patches.rest.length > 0 ? (
+            <details className={styles.releaseDetails}>
+              <summary>Older patches ({patches.rest.length} · {ofTotal(patches.restTotal, data.games)})</summary>
+              <div className={`${styles.tableWrap} ${styles.textTable}`}><table>
+                <thead><tr><th scope="col">Patch</th><th scope="col">Games</th></tr></thead>
+                <tbody>{patches.rest.map(({ patch, games }) => <tr key={patch}><th scope="row">{patch}</th><td>{ofTotal(games, data.games)}</td></tr>)}</tbody>
+              </table></div>
+            </details>
+          ) : null}
+        </> : <p>{data.byPatch ? "No games yet." : "Could not read the patch list."}</p>}
       </section>
       <section className={styles.panel} aria-labelledby="overlay-days">
         <h3 id="overlay-days">Games collected per day (Taipei)</h3>
@@ -81,7 +101,14 @@ export function OverlayDataSection({ data }: { data: OverlayData }) {
     <div className={`${styles.tableWrap} ${styles.textTable}`}><table>
       <thead><tr><th scope="col">Number</th><th scope="col">Rows with a value</th><th scope="col">Column</th></tr></thead>
       <tbody>{data.fields.map(({ column, label, filled }) => <tr key={column}>
-        <th scope="row">{label}</th><td>{ofTotal(filled, data.participants)}</td><td><code>{column}</code></td>
+        <th scope="row">{label}</th>
+        <td>
+          <div className={styles.barCell}>
+            <span>{ofTotal(filled, data.participants)}</span>
+            {filled !== null && data.participants ? <meter min={0} max={data.participants} value={filled} aria-hidden="true" className={styles.inlineMeter} /> : null}
+          </div>
+        </td>
+        <td><code>{column}</code></td>
       </tr>)}</tbody>
     </table></div>
     <p className={styles.note}>Augments and items count rows whose list is not empty; every other number counts rows where it is not null. A zero stored by the client counts as filled.</p>
@@ -105,13 +132,25 @@ export function OverlayDataSection({ data }: { data: OverlayData }) {
       </section>
       <section className={styles.panel} aria-labelledby="overlay-versions">
         <h3 id="overlay-versions">Registered devices by overlay version</h3>
-        {data.versions?.length ? <dl className={styles.rows}>
-          {data.versions.map(({ version, devices }) => <div key={version}><dt>{version}</dt><dd>{number.format(devices)}</dd></div>)}
-        </dl> : <p>{data.versions ? "No devices yet." : "Could not read devices."}</p>}
+        {versions ? <>
+          <dl className={styles.rows}>
+            {versions.visible.map(({ version, devices }) => <div key={version}><dt>{version}</dt><dd>{number.format(devices)}</dd></div>)}
+          </dl>
+          {versions.rest.length > 0 ? (
+            <details className={styles.releaseDetails}>
+              <summary>Older versions ({versions.rest.length} · {number.format(versions.restTotal ?? 0)} devices)</summary>
+              <dl className={styles.rows}>
+                {versions.rest.map(({ version, devices }) => <div key={version}><dt>{version}</dt><dd>{number.format(devices)}</dd></div>)}
+              </dl>
+            </details>
+          ) : null}
+        </> : <p>{data.versions ? "No devices yet." : "Could not read devices."}</p>}
       </section>
     </div>
 
-    <h3 className={styles.subhead}>What these numbers cannot tell yet</h3>
-    <ul className={styles.list}>{OVERLAY_DATA_GAPS.map((gap) => <li key={gap}>{gap}</li>)}</ul>
+    <details className={styles.releaseDetails}>
+      <summary>What these numbers cannot tell yet ({OVERLAY_DATA_GAPS.length} known gaps)</summary>
+      <ul className={styles.list}>{OVERLAY_DATA_GAPS.map((gap) => <li key={gap}>{gap}</li>)}</ul>
+    </details>
   </details>;
 }

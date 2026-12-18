@@ -52,9 +52,19 @@ export async function analyticsRequester(): Promise<AnalyticsRequest> {
       .then(response => response.data);
 }
 
-export async function loadGoogleAnalytics(days: 7 | 30 | 90, country?: string) {
+export async function loadGoogleAnalyticsRealtime() {
   if (!analyticsConfigured()) return { status: "not-connected" } as const;
+  try {
+    const request = await analyticsRequester();
+    const live = await request<GoogleReport>("runRealtimeReport", { metrics: [{ name: "activeUsers" }] });
+    return { status: "ok", activeUsers: metric(live.rows?.[0]) ?? 0 } as const;
+  } catch {
+    return { status: "unavailable" } as const;
+  }
+}
 
+export async function loadGoogleAnalyticsHistorical(days: 7 | 30 | 90, country?: string) {
+  if (!analyticsConfigured()) return { status: "not-connected" } as const;
   try {
     const request = await analyticsRequester();
     const historicalRange = [{ startDate: `${days}daysAgo`, endDate: "yesterday" }];
@@ -70,8 +80,7 @@ export async function loadGoogleAnalytics(days: 7 | 30 | 90, country?: string) {
       ...report(dimensions, ["sessions"], 8),
       dimensionFilter: { filter: { fieldName: "countryId", stringFilter: { matchType: "EXACT", value: validCountry } } },
     });
-    const [live, history, geography, marketDetail] = await Promise.allSettled([
-      request<GoogleReport>("runRealtimeReport", { metrics: [{ name: "activeUsers" }] }),
+    const [history, geography, marketDetail] = await Promise.allSettled([
       batch([
         report(["date"], ["sessions"]),
         report(["sessionSourceMedium"], ["sessions"], 8),
@@ -79,7 +88,7 @@ export async function loadGoogleAnalytics(days: 7 | 30 | 90, country?: string) {
         report(["deviceCategory"], ["sessions"], 8),
       ]),
       batch([
-        report([], ["sessions"]),
+        report([], ["sessions", "engagedSessions"]),
         report(["countryId", "country"], ["sessions", "engagedSessions"], 30),
       ]),
       validCountry ? batch([
@@ -88,10 +97,10 @@ export async function loadGoogleAnalytics(days: 7 | 30 | 90, country?: string) {
         byMarket(["landingPage"]),
       ]) : Promise.resolve(null),
     ]);
-    if ([live, history, geography].every(result => result.status === "rejected")) return { status: "unavailable" } as const;
+    if (history.status === "rejected" && geography.status === "rejected") return { status: "unavailable" } as const;
 
     const historical = history.status === "fulfilled" ? history.value.reports : [];
-    const sessions: Metric[] = breakdown(historical[0]).flatMap(({label, value}) => {
+    const sessions: Metric[] = breakdown(historical[0]).flatMap(({ label, value }) => {
       const day = reportDay(label);
       return day ? [{ day, value }] : [];
     }).sort((a, b) => a.day.localeCompare(b.day));
@@ -105,10 +114,10 @@ export async function loadGoogleAnalytics(days: 7 | 30 | 90, country?: string) {
     const detail = marketDetail.status === "fulfilled" ? marketDetail.value?.reports : undefined;
     return {
       status: "ok",
-      activeUsers: live.status === "fulfilled" ? metric(live.value.rows?.[0]) ?? 0 : null,
       historyAvailable: history.status === "fulfilled",
       geographyAvailable: geography.status === "fulfilled",
-      sessionTotal: metric(geoReports[0]?.rows?.[0]),
+      sessionTotal: metric(geoReports[0]?.rows?.[0], 0),
+      engagedTotal: metric(geoReports[0]?.rows?.[0], 1),
       sessions,
       sources: breakdown(historical[1]),
       landingPages: breakdown(historical[2]),
@@ -119,4 +128,39 @@ export async function loadGoogleAnalytics(days: 7 | 30 | 90, country?: string) {
   } catch {
     return { status: "unavailable" } as const;
   }
+}
+
+export function combineGoogleAnalytics(
+  realtime: Awaited<ReturnType<typeof loadGoogleAnalyticsRealtime>>,
+  historical: Awaited<ReturnType<typeof loadGoogleAnalyticsHistorical>>,
+) {
+  if (realtime.status === "not-connected" && historical.status === "not-connected") {
+    return { status: "not-connected" } as const;
+  }
+  if (realtime.status !== "ok" && historical.status !== "ok") {
+    return { status: "unavailable" } as const;
+  }
+  return {
+    status: "ok",
+    activeUsers: realtime.status === "ok" ? realtime.activeUsers : null,
+    historyAvailable: historical.status === "ok" ? historical.historyAvailable : false,
+    geographyAvailable: historical.status === "ok" ? historical.geographyAvailable : false,
+    sessionTotal: historical.status === "ok" ? historical.sessionTotal : null,
+    engagedTotal: historical.status === "ok" ? historical.engagedTotal : null,
+    sessions: historical.status === "ok" ? historical.sessions : [],
+    sources: historical.status === "ok" ? historical.sources : [],
+    landingPages: historical.status === "ok" ? historical.landingPages : [],
+    devices: historical.status === "ok" ? historical.devices : [],
+    markets: historical.status === "ok" ? historical.markets : [],
+    marketDetail: historical.status === "ok" ? historical.marketDetail : null,
+  } as const;
+}
+
+export async function loadGoogleAnalytics(days: 7 | 30 | 90, country?: string) {
+  if (!analyticsConfigured()) return { status: "not-connected" } as const;
+  const [realtime, historical] = await Promise.all([
+    loadGoogleAnalyticsRealtime(),
+    loadGoogleAnalyticsHistorical(days, country),
+  ]);
+  return combineGoogleAnalytics(realtime, historical);
 }

@@ -70,7 +70,7 @@ function source(id: string): string {
 }
 
 export function ChannelsSection({ reading, days }: { reading: ChannelsReading; days: number }) {
-  const { file, traffic, donate } = reading;
+  const { file, traffic } = reading;
   const ga = traffic.status === "ok" ? traffic : null;
   const gaNote = traffic.status === "ok" ? `GA4 · ${traffic.start} to ${traffic.end}` :
     traffic.status === "not-connected" ? "GA4 reporting account not connected" : "GA4 unavailable";
@@ -82,10 +82,8 @@ export function ChannelsSection({ reading, days }: { reading: ChannelsReading; d
     const y = youtubeOf(file, id);
     return y ? y.entries.map((video): Video & { channel: string; at: string } => ({ ...video, channel: name, at: y.at })) : [];
   }).sort((a, b) => (b.published ?? "").localeCompare(a.published ?? ""));
-  const lead = leadOf(file);
-  const month = new Date().toISOString().slice(0, 7);
-  const leadNow = lead ? leadMonth(lead.runs, month) : null;
-  const lastRun = lead?.runs.at(-1);
+  const shortsViews = shorts.reduce((sum, v) => sum + (v.views ?? 0), 0);
+  const shortsLikes = shorts.reduce((sum, v) => sum + (v.likes ?? 0), 0);
 
   return <section id="channels">
     <h2>Channels</h2>
@@ -123,25 +121,62 @@ export function ChannelsSection({ reading, days }: { reading: ChannelsReading; d
     </table></div> : <p>{gaNote}</p>}
     <p className={styles.note}>Sessions count every visit GA4 attributes to the platform, from our posts or anyone else&apos;s; &quot;from our own tagged links&quot; counts only links carrying utm_campaign={OUR_CAMPAIGN_PREFIX}… (the Shorts&apos; descriptions since 2026-11-26).</p>
 
-    <h3 className={styles.subhead}>Shorts and videos</h3>
-    {shorts.length ? <div className={`${styles.tableWrap} ${styles.textTable}`}><table>
-      <thead><tr><th scope="col">Video</th><th scope="col">Channel</th><th scope="col">Published</th><th scope="col">Views</th><th scope="col">Likes</th></tr></thead>
-      <tbody>{shorts.map((video) => <tr key={`${video.channel}-${video.id}`}>
-        <th scope="row">{video.id ? <a href={`https://www.youtube.com/shorts/${video.id}`} rel="noreferrer">{video.title ?? video.id}</a> : video.title}</th>
-        <td>{video.channel}</td><td>{when(video.published)}</td><td>{show(video.views)}</td><td>{show(video.likes)}</td>
-      </tr>)}</tbody>
-    </table></div> : <p>{file ? "No videos in the YouTube feeds." : "No reading yet."}</p>}
-    {shorts.length ? <p className={styles.note}>YouTube&apos;s own counts from each channel&apos;s RSS feed (the 15 newest videos), read {when(shorts[0].at)}; they can trail YouTube Studio by a few hours.</p> : null}
+    {shorts.length ? (
+      <details className={styles.releaseDetails}>
+        <summary>Shorts and videos (paused) · {shorts.length} videos · {number.format(shortsViews)} views · {number.format(shortsLikes)} likes</summary>
+        <div className={`${styles.tableWrap} ${styles.textTable}`}><table>
+          <thead><tr><th scope="col">Video</th><th scope="col">Channel</th><th scope="col">Published</th><th scope="col">Views</th><th scope="col">Likes</th></tr></thead>
+          <tbody>{shorts.map((video) => <tr key={`${video.channel}-${video.id}`}>
+            <th scope="row">{video.id ? <a href={`https://www.youtube.com/shorts/${video.id}`} rel="noreferrer">{video.title ?? video.id}</a> : video.title}</th>
+            <td>{video.channel}</td><td>{when(video.published)}</td><td>{show(video.views)}</td><td>{show(video.likes)}</td>
+          </tr>)}</tbody>
+        </table></div>
+        <p className={styles.note}>YouTube&apos;s own counts from each channel&apos;s RSS feed (the 15 newest videos), read {when(shorts[0].at)}; they can trail YouTube Studio by a few hours.</p>
+      </details>
+    ) : <p className={styles.note}>{file ? "No videos in the YouTube feeds." : "Shorts and videos: no reading yet."}</p>}
 
+    <details className={styles.releaseDetails}>
+      <summary>What cannot be read yet, and what each would need ({GAPS.length} gaps)</summary>
+      <ul className={styles.list}>{GAPS.map((gap) => <li key={gap}>{gap}</li>)}</ul>
+    </details>
+  </section>;
+}
+
+/** Operational panels separated from Social Channels so they sit under Business & Operations. */
+export function OperationsPanels({ reading, days }: { reading: ChannelsReading; days: number }) {
+  const { file, traffic, donate } = reading;
+  const ga = traffic.status === "ok" ? traffic : null;
+  const lead = leadOf(file);
+  const month = new Date().toISOString().slice(0, 7);
+  const leadNow = lead ? leadMonth(lead.runs, month) : null;
+  const lastRun = lead?.runs.at(-1);
+
+  return <section id="operations">
     <div className={styles.pair}>
       <section className={styles.panel} aria-labelledby="lead-panel">
         <h3 id="lead-panel">Project lead (Mac mini)</h3>
-        {lead && leadNow ? <dl className={styles.rows}>
-          <div><dt>Runs · {month} UTC</dt><dd>{number.format(leadNow.runs)}{leadNow.failed ? ` (${leadNow.failed} failed)` : ""}</dd></div>
-          <div><dt>API cost estimate · {month}</dt><dd>{usd.format(leadNow.usd)}{leadNow.missingCost ? "+" : ""} of {usd.format(LEAD_MONTH_CAP_USD)} cap</dd></div>
-          <div><dt>Last run</dt><dd>{lastRun ? <a href={lastRun.url ?? `https://github.com/jasonzoidclawd-rgb/wasfun.lol/issues/${lead.issue}`}>{when(lastRun.at)}</a> : "—"}
-            {lastRun ? ` · exit ${show(lastRun.exit)} · ${lastRun.cost_usd === null ? "no cost reported" : usd.format(lastRun.cost_usd)}${lastRun.reported ? "" : " · wrote no report"}` : ""}</dd></div>
-        </dl> : <p>No reading of the lead&apos;s reports yet.</p>}
+        {lead && leadNow ? <>
+          <dl className={styles.rows}>
+            <div><dt>Runs · {month} UTC</dt><dd>{number.format(leadNow.runs)}{leadNow.failed ? ` (${leadNow.failed} failed)` : ""}</dd></div>
+            <div><dt>API cost estimate · {month}</dt><dd>
+              <div>{usd.format(leadNow.usd)}{leadNow.missingCost ? "+" : ""} of {usd.format(LEAD_MONTH_CAP_USD)} cap</div>
+              <meter min={0} max={LEAD_MONTH_CAP_USD} value={Math.min(LEAD_MONTH_CAP_USD, leadNow.usd)} className={styles.budgetMeter} aria-label="Monthly AI budget spend" />
+            </dd></div>
+            <div><dt>Last run</dt><dd>{lastRun ? <a href={lastRun.url ?? `https://github.com/jasonzoidclawd-rgb/wasfun.lol/issues/${lead.issue}`}>{when(lastRun.at)}</a> : "—"}
+              {lastRun ? ` · exit ${show(lastRun.exit)} · ${lastRun.cost_usd === null ? "no cost reported" : usd.format(lastRun.cost_usd)}${lastRun.reported ? "" : " · wrote no report"}` : ""}</dd></div>
+          </dl>
+          {lead.runs.length ? <details className={styles.releaseDetails}>
+            <summary>Every project lead run ({lead.runs.length})</summary>
+            <div className={`${styles.tableWrap} ${styles.textTable}`}><table>
+              <thead><tr><th scope="col">Run</th><th scope="col">Exit</th><th scope="col">Turns</th><th scope="col">Minutes</th><th scope="col">Cost estimate</th></tr></thead>
+              <tbody>{[...lead.runs].reverse().map((run) => <tr key={run.run}>
+                <th scope="row">{run.url ? <a href={run.url}>{when(run.at)}</a> : run.run}</th>
+                <td>{show(run.exit)}</td><td>{show(run.turns)}</td><td>{show(run.minutes)}</td>
+                <td>{run.cost_usd === null ? "—" : usd.format(run.cost_usd) + (run.billed ? "" : " (subscription)")}</td>
+              </tr>)}</tbody>
+            </table></div>
+          </details> : null}
+        </> : <p>No reading of the lead&apos;s reports yet.</p>}
         <p className={styles.note}>From the run reports on issue #{lead?.issue ?? "—"} (<Readout at={lead?.at} error={file?.errors.lead} />).
           Costs are Claude Code&apos;s own estimates per run, not the Anthropic invoice; the cap is the setup default, the Mini&apos;s installed value is not read.</p>
       </section>
@@ -154,21 +189,5 @@ export function ChannelsSection({ reading, days }: { reading: ChannelsReading; d
         <p className={styles.note}>The button&apos;s state is this build&apos;s NEXT_PUBLIC_WASFUN_DONATE and NEXT_PUBLIC_DONATE_URL; clicks are GA4 outbound clicks to an allowed tip-jar host.</p>
       </section>
     </div>
-
-    <details className={styles.releaseDetails}>
-      <summary>What cannot be read yet, and what each would need</summary>
-      <ul className={styles.list}>{GAPS.map((gap) => <li key={gap}>{gap}</li>)}</ul>
-    </details>
-    {lead && lead.runs.length ? <details className={styles.releaseDetails}>
-      <summary>Every project lead run</summary>
-      <div className={`${styles.tableWrap} ${styles.textTable}`}><table>
-        <thead><tr><th scope="col">Run</th><th scope="col">Exit</th><th scope="col">Turns</th><th scope="col">Minutes</th><th scope="col">Cost estimate</th></tr></thead>
-        <tbody>{[...lead.runs].reverse().map((run) => <tr key={run.run}>
-          <th scope="row">{run.url ? <a href={run.url}>{when(run.at)}</a> : run.run}</th>
-          <td>{show(run.exit)}</td><td>{show(run.turns)}</td><td>{show(run.minutes)}</td>
-          <td>{run.cost_usd === null ? "—" : usd.format(run.cost_usd) + (run.billed ? "" : " (subscription)")}</td>
-        </tr>)}</tbody>
-      </table></div>
-    </details> : null}
   </section>;
 }

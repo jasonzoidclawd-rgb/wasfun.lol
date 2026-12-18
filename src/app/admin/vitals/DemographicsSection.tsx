@@ -36,6 +36,7 @@ export function DemographicsSection({ reading }: { reading: DemographicsReading 
   }
   const shown = reading.items.filter((item) => item.status === "ok");
   const missing = reading.items.filter((item) => item.status !== "ok");
+  const gapRows = gapGroups(missing);
   return <section id="demographics">
     <h2>Demographics</h2>
     <p className={styles.note}>
@@ -43,18 +44,32 @@ export function DemographicsSection({ reading }: { reading: DemographicsReading 
       Shares are of the users GA4 reported for that row&apos;s question, with a 95% range; under {MIN_SAMPLE} users a share is shown but marked too few.
     </p>
     <div className={styles.pair}>
-      {shown.map((item) => item.status === "ok" && <div key={item.dimension} className={styles.tableWrap}><table>
-        <thead><tr><th scope="col">{item.label}</th><th scope="col">Users</th><th scope="col">Share</th></tr></thead>
-        <tbody>
-          {item.rows.map((row) => <tr key={row.key}><th scope="row">{row.key}</th><td>{number.format(row.users)}</td><td>{share(row.users, item.total)}</td></tr>)}
-          {item.unknown > 0 && <tr><th scope="row">Not placed by GA4</th><td>{number.format(item.unknown)}</td><td>{share(item.unknown, item.total)}</td></tr>}
-        </tbody>
-      </table></div>)}
+      {shown.map((item) => item.status === "ok" && <section key={item.dimension} className={styles.panel} aria-labelledby={`demo-${item.dimension}`}>
+        <h3 id={`demo-${item.dimension}`}>{item.label}</h3>
+        <div className={styles.tableWrap}><table>
+          <thead><tr><th scope="col">{item.label}</th><th scope="col">Users</th><th scope="col">Share</th></tr></thead>
+          <tbody>
+            {item.rows.map((row) => <tr key={row.key}>
+              <th scope="row">{row.key}</th>
+              <td>{number.format(row.users)}</td>
+              <td>
+                <div className={styles.barCell}>
+                  <span>{share(row.users, item.total)}</span>
+                  {item.total > 0 && <meter min={0} max={item.total} value={row.users} aria-hidden="true" className={styles.inlineMeter} />}
+                </div>
+              </td>
+            </tr>)}
+            {item.unknown > 0 && <tr><th scope="row">Not placed by GA4</th><td>{number.format(item.unknown)}</td><td>{share(item.unknown, item.total)}</td></tr>}
+          </tbody>
+        </table></div>
+      </section>)}
     </div>
-    <h3>What cannot be read yet</h3>
-    <ul>
-      {gapGroups(missing).map(([why, labels]) => <li key={why}>{labels.join(", ")}: {why}.</li>)}
-      {DEMOGRAPHIC_GAPS.map((gap) => <li key={gap}>{gap}</li>)}
-    </ul>
+    <details className={styles.releaseDetails}>
+      <summary>What cannot be read yet ({gapRows.length + DEMOGRAPHIC_GAPS.length} named gaps)</summary>
+      <ul className={styles.list}>
+        {gapRows.map(([why, labels]) => <li key={why}>{labels.join(", ")}: {why}.</li>)}
+        {DEMOGRAPHIC_GAPS.map((gap) => <li key={gap}>{gap}</li>)}
+      </ul>
+    </details>
   </section>;
 }
