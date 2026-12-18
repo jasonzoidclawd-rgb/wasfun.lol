@@ -522,6 +522,9 @@ mod tests {
     fn server_code_is_left_out_when_missing_or_not_a_short_code() {
         for bad in [json!(null), json!("TW2 Garena"), json!("x"), json!(7), json!("")] {
             let mut raw = mayhem_match();
+            // This case verifies that malformed/missing IDs stay absent when
+            // there is no participant-level fallback available.
+            raw.as_object_mut().unwrap().remove("participantIdentities");
             raw["platformId"] = bad.clone();
             let safe = sanitize_match(&raw, &catalog(), MatchSource::OwnedHistory, None).unwrap();
             assert_eq!(safe.platform_id, None, "kept {bad}");
