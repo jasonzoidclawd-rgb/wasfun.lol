@@ -25,6 +25,7 @@ the rows kept (never run by the workflow).
 
 Env: SUPABASE_DB_URL (+ psql, or PSQL=path), BQ_MIRROR_PROJECT_ID, BQ_MIRROR_SA_JSON.
 usage: prune_old_patches.py [--apply] [--keep-patches 1|2] [--keep-days N] [--current 26.24] [--vacuum-full]
+       prune_old_patches.py --compact-only   (VACUUM FULL the match tables; owner card 2026-12-19)
 """
 from __future__ import annotations
 
@@ -149,8 +150,9 @@ SIZES_SQL = ("select json_object_agg(relname, pg_total_relation_size(oid))::text
 class Psql:
     """One statement per call through psql; returns its single text cell."""
 
-    def __init__(self, url: str, psql: str, run: Callable[[list[str]], str] | None = None):
-        self.url, self.psql = url, psql
+    def __init__(self, url: str, psql: str, run: Callable[[list[str]], str] | None = None,
+                 settings: tuple[str, ...] = ()):
+        self.url, self.psql, self.settings = url, psql, settings
         self._run = run or self._subprocess
 
     @staticmethod
@@ -166,7 +168,8 @@ class Psql:
         return self._run([self.psql, self.url, "-X", "-q", "-A", "-t", "-v", "ON_ERROR_STOP=1",
                           "-c", "set statement_timeout = '15min'",
                           # sorts and hashes in memory: temp files failed on a full disk (2026-12-17)
-                          "-c", "set work_mem = '64MB'", "-c", sql])
+                          "-c", "set work_mem = '64MB'",
+                          *[arg for setting in self.settings for arg in ("-c", setting)], "-c", sql])
 
 
 def wait_for_wal(db: Callable[[str], str], sleep: Callable[[float], None]) -> None:
@@ -218,6 +221,36 @@ def prune(db: Callable[[str], str], bq: BigQuery, current: str, keep_patches: in
     return report
 
 
+COMPACT_TABLES = ("telemetry_participants", "telemetry_matches", "telemetry_round_choices")
+DB_SIZE_SQL = "select pg_database_size(current_database())"
+LOCK_TRIES = 5
+
+
+def compact(db: Callable[[str], str], sleep: Callable[[float], None] = time.sleep) -> dict:
+    """Give the space of deleted games back to the disk (owner card 2026-12-19 「一次鎖表整理」): VACUUM FULL rewrites
+    each table and its indexes, locking it while it runs. Uploads wait in R2 meanwhile and drain later. The caller
+    sets a short lock_timeout, so a table busy with a long read is retried instead of queueing every writer behind
+    the VACUUM."""
+    report: dict = {"databaseBefore": int(db(DB_SIZE_SQL) or 0), "sizesBefore": json.loads(db(SIZES_SQL) or "{}"),
+                    "tables": {}}
+    for table in COMPACT_TABLES:
+        for attempt in range(1, LOCK_TRIES + 1):
+            wait_for_wal(db, sleep)
+            started = time.monotonic()
+            try:
+                db(f"vacuum (full, analyze) public.{table}")
+            except RuntimeError as error:
+                if "lock timeout" not in str(error) or attempt == LOCK_TRIES:
+                    raise
+                sleep(60)
+                continue
+            report["tables"][table] = {"attempts": attempt, "seconds": round(time.monotonic() - started, 1)}
+            break
+    report["sizesAfter"] = json.loads(db(SIZES_SQL) or "{}")
+    report["databaseAfter"] = int(db(DB_SIZE_SQL) or 0)
+    return report
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--apply", action="store_true", help="delete; without it only count and check")
@@ -227,9 +260,18 @@ def main() -> int:
     ap.add_argument("--current", help="current patch (default: public/data/pipeline-status.json)")
     ap.add_argument("--vacuum-full", action="store_true",
                     help="rewrite the tables to give the space back (locks each table; needs free disk)")
+    ap.add_argument("--compact-only", action="store_true",
+                    help="only VACUUM FULL the match tables (no deletes, no BigQuery check)")
     args = ap.parse_args()
     project, key = os.environ.get("BQ_MIRROR_PROJECT_ID"), os.environ.get("BQ_MIRROR_SA_JSON")
     url, psql = os.environ.get("SUPABASE_DB_URL"), find_psql()
+    if args.compact_only:
+        if not (url and psql):
+            print("compact needs SUPABASE_DB_URL and psql", file=sys.stderr)
+            return 2
+        # psql's error tail carries "canceling statement due to lock timeout"
+        print(json.dumps(compact(Psql(url, psql, settings=("set lock_timeout = '20s'",))), indent=1))
+        return 0
     if not (project and key and url and psql):
         print("prune needs BQ_MIRROR_PROJECT_ID, BQ_MIRROR_SA_JSON, SUPABASE_DB_URL and psql", file=sys.stderr)
         return 2

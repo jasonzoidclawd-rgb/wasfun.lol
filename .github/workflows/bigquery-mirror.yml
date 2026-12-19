@@ -32,6 +32,10 @@ on:
         description: Compare whole-patch reads on Supabase and BigQuery after the copy (read-only)
         type: boolean
         default: false
+      compact:
+        description: VACUUM FULL the Supabase match tables (locks each table for minutes; owner card 2026-12-19)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -85,6 +89,13 @@ jobs:
           BQ_MIRROR_SA_JSON: ${{ secrets.BQ_MIRROR_SA_JSON }}
         run: |
           "$HOME/.wasfun-venvs/bigquery-mirror/bin/python" scripts/match_store_parity.py
+
+      - name: Give deleted games' space back to the disk
+        if: ${{ inputs.compact }}
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          "$HOME/.wasfun-venvs/bigquery-mirror/bin/python" scripts/prune_old_patches.py --compact-only
 
       - name: Drop old games from Supabase
         env:
