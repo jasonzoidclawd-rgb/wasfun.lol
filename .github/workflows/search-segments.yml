@@ -26,6 +26,10 @@ on:
         description: "Days on each side of split or title test (7, 14, 21 or 28 for titles)"
         required: false
         default: "14"
+      kept:
+        description: "First day (YYYY-MM-DD): print the template pages with a Google click since then, for src/lib/seo/search-kept.json (overrides all comparisons)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -58,9 +62,12 @@ jobs:
           DAYS: ${{ inputs.days }}
           INSPECT: ${{ inputs.inspect }}
           TITLE_WINDOW: ${{ inputs.title_window }}
+          KEPT: ${{ inputs.kept }}
         run: |
           cd scripts
-          if [ -n "$INSPECT" ]; then
+          if [ -n "$KEPT" ]; then
+            python3 search_segments.py --kept "$KEPT" | tee ../out-summary.md
+          elif [ -n "$INSPECT" ]; then
             # shellcheck disable=SC2086
             python3 search_segments.py --inspect $INSPECT | tee ../out-summary.md
           elif [ -n "$TITLE_WINDOW" ]; then

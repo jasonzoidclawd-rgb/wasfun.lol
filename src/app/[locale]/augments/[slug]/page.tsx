@@ -23,6 +23,7 @@ import { entityLinks } from "@/lib/augments/wiki-entity-links";
 import { WikiText } from "@/components/augments/WikiText";
 import { WikiLicense } from "@/components/augments/WikiLicense";
 import { localizedUrl } from "@/lib/site";
+import { assetSrc } from "@/lib/assets/asset-src";
 import { buildAugmentDetailJsonLd } from "@/lib/seo/augment-detail";
 import { buildPatchSummary } from "@/lib/seo/patch-summary";
 import { readPatchClocks } from "@/lib/data/clocks";
@@ -764,7 +765,7 @@ export default async function AugmentDetailPage({
                       className="inline-flex min-h-11 items-center gap-2 border border-[var(--color-border-hover)] py-1 pl-1 pr-3 text-[14px] font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-neon-primary)]"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={c.icon} alt="" width={32} height={32} loading="lazy" className="size-8" />
+                      <img src={assetSrc(c.icon)} alt="" width={32} height={32} loading="lazy" className="size-8" />
                       {t("nextPlan", { champion: c.name })}
                     </Link>
                   </li>

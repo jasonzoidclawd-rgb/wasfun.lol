@@ -23,6 +23,8 @@ export interface PatchDetailMetadataOptions {
   pageTitle: string;
   subtitle: string;
   patchLabel: (patch: string) => string;
+  /** The search-result title for one patch, naming the game mode; without it the title is "<patch label> · <page title>". */
+  detailTitle?: (patch: string) => string;
 }
 
 function validDate(value: string | null | undefined): Date | null {
@@ -101,7 +103,7 @@ export function buildPatchDetailMetadataText(
   const sourceTitle = note.title || label;
 
   return {
-    title: `${label} · ${options.pageTitle}`,
+    title: options.detailTitle?.(note.version) ?? `${label} · ${options.pageTitle}`,
     description: `${options.subtitle} · ${label} · ${sourceTitle}`,
   };
 }

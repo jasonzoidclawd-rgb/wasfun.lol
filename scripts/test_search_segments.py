@@ -95,6 +95,30 @@ class SearchSegments(unittest.TestCase):
         self.assertIn("## Pages that lost or gained the most impressions", text)
 
 
+class KeptBySearch(unittest.TestCase):
+    def test_clicked_template_pages_keep_their_path_in_every_language(self):
+        seen = []
+
+        def query(body):
+            seen.append(body)
+            return [
+                {"page": "https://wasfun.lol/ko/augments/surge-field", "clicks": 1, "impressions": 40, "position": 6.0},
+                {"page": "https://wasfun.lol/augments/surge-field", "clicks": 2, "impressions": 90, "position": 8.0},
+                {"page": "https://wasfun.lol/augments/overloaded", "clicks": 0, "impressions": 61, "position": 9.4},
+                {"page": "https://wasfun.lol/zh-TW/champions/yasuo/plan", "clicks": 1, "impressions": 5, "position": 4.0},
+                {"page": "https://wasfun.lol/items/3031", "clicks": 3, "impressions": 30, "position": 5.0},
+                {"page": "https://wasfun.lol/champions/yasuo", "clicks": 9, "impressions": 99, "position": 5.0},
+                {"page": "https://wasfun.lol/augments", "clicks": 9, "impressions": 99, "position": 5.0},
+                {"page": "https://wasfun.lol/augments/surge-field?utm_source=x", "clicks": 1, "impressions": 1, "position": 1.0},
+            ]
+
+        kept = ss.collect_kept(query, date(2026, 10, 12), date(2026, 12, 19))
+        self.assertEqual(kept["paths"], ["/augments/surge-field", "/champions/yasuo/plan", "/items/3031"])
+        self.assertEqual(kept["window"], ["2026-10-12", "2026-12-19"])
+        self.assertEqual(seen[0]["dataState"], "final")
+        self.assertEqual(seen[0]["dimensions"], ["page"])
+
+
 class TitleComparison(unittest.TestCase):
     def setUp(self):
         self.calls = []

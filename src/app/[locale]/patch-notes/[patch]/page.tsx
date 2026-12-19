@@ -77,6 +77,7 @@ export async function generateMetadata({
     pageTitle: t("title"),
     subtitle: t("subtitle"),
     patchLabel: (patchVersion) => t("patchLabel", { patch: patchVersion }),
+    detailTitle: (patchVersion) => t("metaDetailTitle", { patch: patchVersion }),
   });
   const metadata = pageMetadata({ locale, path: route, title, description });
   // No change list could be computed for this patch: the page has nothing to rank for.
