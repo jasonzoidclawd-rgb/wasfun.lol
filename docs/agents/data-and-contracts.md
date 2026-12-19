@@ -125,6 +125,25 @@ setting controls display. The handler does not check an owner or paid
 entitlement for this block. Review access and [distribution rights](../operations/monetization-launch.zh-TW.md)
 before enabling it or promising exclusivity.
 
+### Stat panel readings
+
+Uploads may carry the contributor's own stat panel as the game reports it on
+the Live Client Data API (`activeplayer.championStats`), with the items and
+runes held at that moment: `liveStats` on each augment screen and
+`contributorFinalStats` on the contributor's row, stored as `live_stats`
+after migration `20261219_telemetry_live_stats.sql`. The numbers are the
+game's own, so they can settle how stats stack (crit chance cap, crit
+damage, conversions). They do not show mitigation or damage amplification.
+The overlay keeps whatever numeric keys the game sends: read the keys from
+stored rows, never assume a field exists. No reading means no column value,
+never a default. `src/lib/mechanics/` holds the evaluator that will consume
+them. Owner rule 2026-12-19: the readings, and the engine rules worked out
+from them, are internal. They exist to make a damage explanation definitive;
+only the written explanation is published. No page, public route or file in
+`public/data/` carries the readings or the derived model
+(`telemetry-match-store.test.ts`, "no page, route or component reads the
+readings").
+
 ## Contracts
 
 - `public/data/` is generated: never hand-edit. `scripts/update-data.sh` owns

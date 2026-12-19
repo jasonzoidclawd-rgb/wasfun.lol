@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import math
 import re
 from typing import Any
 
@@ -471,7 +472,13 @@ def champion_spell_numbers(payload: Any) -> dict[str, Any]:
             slots[slot] = found
     if not spells:
         return {}
-    return {"slots": slots, "spells": dict(sorted(spells.items()))}
+    out: dict[str, Any] = {"slots": slots, "spells": dict(sorted(spells.items()))}
+    # The record's own crit damage multiplier, as written. No value, no key:
+    # a reader reports the gap instead of assuming one.
+    crit = record.get("critDamageMultiplier")
+    if isinstance(crit, (int, float)) and not isinstance(crit, bool) and math.isfinite(crit):
+        out["record"] = {"critDamageMultiplier": float(crit)}
+    return out
 
 
 def normalize_champion_entities(

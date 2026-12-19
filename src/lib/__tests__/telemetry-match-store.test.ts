@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test, vi } from "vitest";
 import type { SafeMatchExport } from "../contracts/telemetry";
@@ -433,6 +433,54 @@ describe("multikill and damage split migration", () => {
     }
     expect(sql).toMatch(/alter table public\.telemetry_participants\s/);
     expect(sql).not.toMatch(/not null|drop |delete |update /i);
+  });
+});
+
+describe("stat panel readings", () => {
+  const reading = { champLevel: 16, gameSeconds: 912, itemIds: [3031], stats: { critChance: 1, critDamage: 230 } };
+
+  test("a round and the uploader's own row name the column only when a reading was sent", () => {
+    const round = { round: 1 as const, offeredAugmentSlugs: ["a", "b", "c"], offsetSeconds: 90, ocrConfidence: 1 };
+    const sent = toStoreRows(
+      [match({ contributorSlot: "s3", contributorRounds: [{ ...round, liveStats: reading }], contributorFinalStats: reading })],
+      BATCH_ID,
+    );
+    expect(sent.rounds[0].live_stats).toEqual(reading);
+    expect(sent.participants[3].live_stats).toEqual(reading);
+    expect(sent.participants.filter((row) => "live_stats" in row)).toHaveLength(1);
+
+    const old = toStoreRows([match({ contributorSlot: "s3", contributorRounds: [round] })], BATCH_ID);
+    expect("live_stats" in old.rounds[0]).toBe(false);
+    expect(old.participants.some((row) => "live_stats" in row)).toBe(false);
+  });
+
+  test("the migration adds both columns, nullable, and no policy or identity column", () => {
+    const sql = readFileSync(
+      path.join(process.cwd(), "supabase", "migrations", "20261219_telemetry_live_stats.sql"),
+      "utf-8",
+    );
+    expect(sql).toMatch(/alter table public\.telemetry_round_choices\s+add column if not exists live_stats jsonb/);
+    expect(sql).toMatch(/alter table public\.telemetry_participants\s+add column if not exists live_stats jsonb/);
+    expect(sql).not.toMatch(/add column[^,;]*not null/i);
+    expect(sql).not.toMatch(/create policy|puuid|riot_id|summoner|device_id|user_id/i);
+  });
+
+  test("the BigQuery copy carries both columns, since Supabase keeps only the last days", () => {
+    const mirror = readFileSync(path.join(process.cwd(), "scripts", "bigquery_mirror.py"), "utf-8");
+    expect(mirror.match(/\("live_stats", "JSON", "NULLABLE"\)/g)).toHaveLength(2);
+  });
+
+  // Owner rule 2026-12-19: the readings and the rules derived from them stay
+  // internal; only the written explanation is published.
+  test("no page, route or component reads the readings", () => {
+    const named = /live_stats|liveStats|contributorFinalStats/;
+    const readers = ["app", "components"].flatMap((dir) =>
+      (readdirSync(path.join(process.cwd(), "src", dir), { recursive: true }) as string[])
+        .filter((file) => /\.(ts|tsx)$/.test(file))
+        .filter((file) => named.test(readFileSync(path.join(process.cwd(), "src", dir, file), "utf-8")))
+        .map((file) => `src/${dir}/${file}`),
+    );
+    expect(readers).toEqual([]);
   });
 });
 

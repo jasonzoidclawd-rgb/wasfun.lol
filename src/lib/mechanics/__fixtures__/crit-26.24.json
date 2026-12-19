@@ -1,0 +1,251 @@
+{
+ "_note": "Copied from public/data/game-tooltips/en.json on 2026-12-19 (patch 26.24 data refresh 2a8c3f7) so the test does not move with each patch.",
+ "spells": {
+  "caitlyn": {
+   "P": {
+    "text": [
+     "Every ",
+     {
+      "b": [
+       5.0
+      ],
+      "n": "AttacksPerHeadshot"
+     },
+     " Attacks, Caitlyn fires a <keywordMajor>Headshot</keywordMajor>. Attacks while in brush count as ",
+     {
+      "b": [
+       2.0
+      ],
+      "n": "BrushAttackTotal"
+     },
+     " for building towards a <keywordMajor>Headshot</keywordMajor>.<br><br><keywordMajor>Headshots</keywordMajor> deal an additional <physicalDamage>",
+     {
+      "x": {
+       "mul": [
+        {
+         "b": [
+          0.0
+         ],
+         "r": [
+          {
+           "s": "ad",
+           "c": [
+            1.0
+           ],
+           "u": "pct"
+          }
+         ]
+        },
+        {
+         "add": [
+          {
+           "st": [
+            [
+             1,
+             0.6
+            ],
+            [
+             7,
+             0.7
+            ],
+            [
+             13,
+             0.8
+            ]
+           ]
+          },
+          {
+           "mul": [
+            {
+             "b": [
+              0.0
+             ],
+             "r": [
+              {
+               "s": "crit_chance",
+               "c": [
+                0.8
+               ],
+               "u": "pct"
+              }
+             ]
+            },
+            {
+             "b": [
+              -1.0
+             ],
+             "r": [
+              {
+               "s": "crit_damage",
+               "c": [
+                1.0
+               ],
+               "u": "pct"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "n": "HeadShotBonusDamage"
+     },
+     " physical damage</physicalDamage>. They have double range against enemies affected by <spellName>90 Caliber Net</spellName> and <spellName>Yordle Snap Trap</spellName>. <keywordMajor>Headshots</keywordMajor> against enemies hit by <spellName>Yordle Snap Trap</spellName> deal a further <physicalDamage>",
+     {
+      "b": [
+       35.0
+      ],
+      "r": [
+       {
+        "s": "bonus_ad",
+        "c": [
+         0.3
+        ],
+        "u": "pct"
+       }
+      ],
+      "n": "spell.CaitlynW:HeadshotBonusDamage"
+     },
+     " physical damage</physicalDamage>."
+    ]
+   }
+  }
+ },
+ "items": {
+  "3031": {
+   "stats": [
+    "<attention>%i:scaleAD% ",
+    {
+     "b": [
+      75.0
+     ],
+     "n": "FlatPhysicalDamageMod"
+    },
+    "</attention> Attack Damage<br><attention>%i:scaleCrit% ",
+    {
+     "b": [
+      25.0
+     ],
+     "n": "FlatCritChanceMod"
+    },
+    "%</attention> Critical Strike Chance<br><attention>%i:scaleCritMult% ",
+    {
+     "b": [
+      30.0
+     ],
+     "n": "FlatCritDamageMod"
+    },
+    "%</attention> Critical Strike Damage"
+   ]
+  },
+  "3036": {
+   "stats": [
+    "<attention>%i:scaleAD% ",
+    {
+     "b": [
+      35.0
+     ],
+     "n": "FlatPhysicalDamageMod"
+    },
+    "</attention> Attack Damage<br><attention>%i:scaleAPen% ",
+    {
+     "b": [
+      35.0
+     ],
+     "n": "PercentArmorPenetrationMod"
+    },
+    "%</attention> Armor Penetration<br><attention>%i:scaleCrit% ",
+    {
+     "b": [
+      25.0
+     ],
+     "n": "FlatCritChanceMod"
+    },
+    "%</attention> Critical Strike Chance"
+   ]
+  },
+  "3094": {
+   "stats": [
+    "<attention>%i:scaleAS% ",
+    {
+     "b": [
+      35.0
+     ],
+     "n": "PercentAttackSpeedMod"
+    },
+    "%</attention> Attack Speed<br><attention>%i:scaleCrit% ",
+    {
+     "b": [
+      25.0
+     ],
+     "n": "FlatCritChanceMod"
+    },
+    "%</attention> Critical Strike Chance<br><attention>%i:scaleMS% ",
+    {
+     "b": [
+      4.0
+     ],
+     "n": "PercentMovementSpeedMod"
+    },
+    "%</attention> Move Speed"
+   ]
+  }
+ },
+ "augments": {
+  "ARAM_Upgrade_IE": {
+   "text": [
+    "Gain <gold>500 Gold</gold>.<br>Having Infinity Edge allows your Critical Strikes to deal random <keyword>bonus Critical Strike Damage</keyword>, scaling up to ",
+    {
+     "b": [
+      50.0
+     ],
+     "n": "CritChanceToDamage"
+    },
+    "% of your Critical Strike Chance."
+   ]
+  },
+  "ARAM_JeweledGauntlet": {
+   "text": [
+    "Your Abilities can <crit>Critically Strike</crit> for ",
+    {
+     "b": [
+      45.0
+     ],
+     "n": "CritDamageTooltip"
+    },
+    "% increased damage.<br><br>Gain <crit>%i:scaleCrit% ",
+    {
+     "b": [
+      25.0
+     ],
+     "r": [
+      {
+       "s": "ap",
+       "c": [
+        0.045
+       ],
+       "u": "pct"
+      }
+     ],
+     "pct": true,
+     "n": "CritGranted"
+    },
+    " Crit Chance</crit>."
+   ]
+  },
+  "ARAM_ItsCritical": {
+   "text": [
+    "Gain <crit>%i:scaleCrit% ",
+    {
+     "b": [
+      50.0
+     ],
+     "n": "CritChance"
+    },
+    "% Crit chance</crit>."
+   ]
+  }
+ }
+}

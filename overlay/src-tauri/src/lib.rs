@@ -29,6 +29,7 @@ mod screen_recording;
 pub mod settings;
 mod setup_window;
 mod share_card;
+mod stat_sample;
 mod teammates;
 mod tray;
 mod tray_labels;
@@ -90,7 +91,15 @@ async fn get_game_hash() -> Option<String> {
 }
 
 #[tauri::command]
-async fn get_live_player_data() -> Option<LivePlayerData> {
+async fn get_live_player_data(
+    collector: tauri::State<'_, collector::CollectorState>,
+) -> Result<Option<LivePlayerData>, String> {
+    Ok(read_live_player(&collector).await)
+}
+
+/// The local player from the Live Client API; the stat panel of the same
+/// answer goes to the collector for the game's export (stat_sample.rs).
+async fn read_live_player(collector: &collector::CollectorState) -> Option<LivePlayerData> {
     let client = lcu::local_http_client(lcu::LOCAL_READ_TIMEOUT).ok()?;
     let read = |path: &str| {
         let url = format!("https://127.0.0.1:2999/liveclientdata/{path}");
@@ -109,7 +118,11 @@ async fn get_live_player_data() -> Option<LivePlayerData> {
     let active = read("activeplayer").await?;
     let players = read("playerlist").await?;
     let game_data = read("gamestats").await?;
-    live_player::live_player_data(&active, &players, &game_data)
+    let player = live_player::live_player_data(&active, &players, &game_data)?;
+    if let Some(sample) = stat_sample::stat_sample(&active, &player) {
+        collector::note_live_stats(collector, sample).await;
+    }
+    Some(player)
 }
 
 // ─── OCR Types ──────────────────────────────────────────────────────────────

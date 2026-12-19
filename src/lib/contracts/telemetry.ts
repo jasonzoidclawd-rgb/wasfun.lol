@@ -1,6 +1,24 @@
 /** The grade letters the overlay shows (overlay/src/model/presentation.ts). */
 export type TierLetter = "S+" | "S" | "A" | "B" | "C";
 
+/**
+ * The stat panel the game itself computed for the uploader (Live Client Data
+ * `activeplayer.championStats`), with what they held at that moment
+ * (overlay src-tauri/src/stat_sample.rs). The game's damage rules are not in
+ * the game files; these readings are how its stacking rules are measured.
+ */
+export interface StatSample {
+  champLevel: number;
+  /** Game clock at the reading, whole seconds. */
+  gameSeconds: number;
+  /** Item ids held, in slot order. */
+  itemIds: number[];
+  /** Rune ids, keystone first, then the stat shards. */
+  runeIds?: number[];
+  /** Every numeric stat under the game API's own name (`critChance`, `critDamage`...). */
+  stats: Record<string, number>;
+}
+
 export interface SafeMatchExport {
   schemaVersion: 1;
   gameHash: string;
@@ -82,7 +100,14 @@ export interface SafeMatchExport {
      * builds after 0.3.19.
      */
     champLevel?: number;
+    /** The uploader's stat panel when the screen was first seen. Overlay builds after 0.3.21. */
+    liveStats?: StatSample;
   }>;
+  /**
+   * The uploader's last stat panel reading of the game; only with
+   * `contributorSlot`, whose row it is stored on. Overlay builds after 0.3.21.
+   */
+  contributorFinalStats?: StatSample;
   /**
    * The `slot` of the uploader's own row; only on their own history. Overlay
    * builds up to 0.3.21 send it only alongside `contributorRounds`.
