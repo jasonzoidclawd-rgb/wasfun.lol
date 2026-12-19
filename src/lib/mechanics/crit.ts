@@ -73,7 +73,7 @@ export function critSheet(file: TooltipFileLike, build: CritBuild): CritSheet {
     sources.push({ from: `augment ${slug}`, critChance: out.value / 100 });
   }
   const rawCritChance = sources.reduce((sum, s) => sum + s.critChance, 0);
-  gaps.push("base crit multiplier: not read from the game files yet (the wiki says 175%)");
+  gaps.push("base crit multiplier: not read from the game files yet (third-party sites say 200% since 26.1)");
   return {
     rawCritChance,
     critChance: Math.min(1, rawCritChance),
