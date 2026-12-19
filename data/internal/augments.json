@@ -1,6 +1,6 @@
 {
   "patch": "26.24",
-  "scraped_at": "2026-12-18T09:55:12.192794+00:00",
+  "scraped_at": "2026-12-19T00:58:41.073202+00:00",
   "schemaVersion": "augment-truth-step5",
   "sources": {
     "definition": "data/internal/augment-base-catalog.json",
@@ -152,7 +152,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.81,
       "kit_tags": [
         "tank"
@@ -188,7 +188,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -479,7 +479,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 52.82,
       "kit_tags": [
         "tank"
@@ -514,7 +514,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -806,7 +806,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.77,
       "kit_tags": [
         "attack",
@@ -841,7 +841,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -1091,7 +1091,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.83,
       "kit_tags": [
         "attack",
@@ -1128,7 +1128,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -1477,7 +1477,7 @@
         "This augment is only available for ranged champions.",
         "This augment is not offered if the champion has built Runaan's Hurricane."
       ],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 57.56,
       "kit_tags": [
         "attack",
@@ -1517,7 +1517,7 @@
             ],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -1770,7 +1770,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.02,
       "kit_tags": [
         "haste"
@@ -1806,7 +1806,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -2060,7 +2060,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.9,
       "kit_tags": [
         "heal_shield"
@@ -2090,7 +2090,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -2699,7 +2699,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.47,
       "kit_tags": [
         "ability"
@@ -2735,7 +2735,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -2989,7 +2989,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.52,
       "kit_tags": [
         "dot",
@@ -3026,7 +3026,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -3282,7 +3282,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 54.56,
       "kit_tags": [
         "ability",
@@ -3319,7 +3319,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -3629,7 +3629,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.93,
       "kit_tags": [
         "tank"
@@ -3663,7 +3663,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -4276,7 +4276,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.23,
       "kit_tags": [
         "ability",
@@ -4313,7 +4313,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -4596,7 +4596,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.56,
       "kit_tags": [
         "ability",
@@ -4631,7 +4631,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -4947,7 +4947,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.95,
       "kit_tags": [
         "attack",
@@ -4983,7 +4983,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -5319,7 +5319,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.84,
       "kit_tags": [
         "ability",
@@ -5356,7 +5356,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -5610,7 +5610,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 52.24,
       "kit_tags": [
         "dot"
@@ -5646,7 +5646,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -5919,7 +5919,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.24,
       "kit_tags": [
         "heal_shield"
@@ -5953,7 +5953,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -6222,7 +6222,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.33,
       "kit_tags": [
         "attack"
@@ -6256,7 +6256,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -6570,7 +6570,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.51,
       "kit_tags": [
         "attack",
@@ -6607,7 +6607,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -6880,7 +6880,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.36,
       "kit_tags": [
         "attack"
@@ -6914,7 +6914,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -7174,7 +7174,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.65,
       "kit_tags": [],
       "flags": {
@@ -7206,7 +7206,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -7484,7 +7484,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.69,
       "kit_tags": [
         "ability",
@@ -7521,7 +7521,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -7803,7 +7803,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.95,
       "kit_tags": [
         "tank"
@@ -7837,7 +7837,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -8087,7 +8087,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.56,
       "kit_tags": [
         "attack"
@@ -8121,7 +8121,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -8390,7 +8390,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 53.4,
       "kit_tags": [],
       "flags": {
@@ -8422,7 +8422,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -8673,7 +8673,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.8,
       "kit_tags": [
         "ability",
@@ -8711,7 +8711,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -8965,7 +8965,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 54.24,
       "kit_tags": [
         "heal_shield"
@@ -9001,7 +9001,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -9266,7 +9266,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.23,
       "kit_tags": [
         "heal_shield"
@@ -9301,7 +9301,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -9600,7 +9600,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.84,
       "kit_tags": [
         "attack",
@@ -9636,7 +9636,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -9952,7 +9952,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 53.79,
       "kit_tags": [
         "ability",
@@ -9988,7 +9988,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -10238,7 +10238,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 57.69,
       "kit_tags": [
         "heal_shield",
@@ -10273,7 +10273,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -10721,7 +10721,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 54.24,
       "kit_tags": [
         "heal_shield",
@@ -10758,7 +10758,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -11042,7 +11042,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 52.09,
       "kit_tags": [
         "attack",
@@ -11077,7 +11077,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -11327,7 +11327,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.47,
       "kit_tags": [
         "haste"
@@ -11357,7 +11357,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -11607,7 +11607,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.02,
       "kit_tags": [],
       "flags": {
@@ -11641,7 +11641,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -11923,7 +11923,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 52.45,
       "kit_tags": [
         "movement"
@@ -11959,7 +11959,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -12232,7 +12232,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.24,
       "kit_tags": [
         "cc"
@@ -12267,7 +12267,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -12519,7 +12519,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 53.75,
       "kit_tags": [
         "ability",
@@ -12555,7 +12555,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -12835,7 +12835,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.85,
       "kit_tags": [
         "attack",
@@ -12873,7 +12873,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -13137,7 +13137,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.12,
       "kit_tags": [],
       "flags": {
@@ -13169,7 +13169,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -13439,7 +13439,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.51,
       "kit_tags": [
         "ability"
@@ -13473,7 +13473,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -13760,7 +13760,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.61,
       "kit_tags": [
         "ability",
@@ -13797,7 +13797,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -14051,7 +14051,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.84,
       "kit_tags": [],
       "flags": {
@@ -14079,7 +14079,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -14696,7 +14696,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 52.36,
       "kit_tags": [
         "heal_shield",
@@ -14734,7 +14734,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -15030,7 +15030,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.53,
       "kit_tags": [
         "tank",
@@ -15065,7 +15065,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -15355,7 +15355,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.22,
       "kit_tags": [
         "attack",
@@ -15393,7 +15393,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -15647,7 +15647,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.58,
       "kit_tags": [
         "haste",
@@ -15684,7 +15684,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -15938,7 +15938,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.17,
       "kit_tags": [
         "ability",
@@ -15975,7 +15975,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -16231,7 +16231,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.01,
       "kit_tags": [
         "tank",
@@ -16268,7 +16268,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -16570,7 +16570,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.19,
       "kit_tags": [
         "attack",
@@ -16605,7 +16605,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -16919,7 +16919,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 52.69,
       "kit_tags": [
         "attack",
@@ -16958,7 +16958,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -17289,7 +17289,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.39,
       "kit_tags": [
         "attack",
@@ -17327,7 +17327,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -17581,7 +17581,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 46.99,
       "kit_tags": [
         "ability",
@@ -17617,7 +17617,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -17870,7 +17870,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.95,
       "kit_tags": [
         "attack"
@@ -17906,7 +17906,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -18192,7 +18192,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.89,
       "kit_tags": [
         "movement",
@@ -18227,7 +18227,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -18521,7 +18521,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.47,
       "kit_tags": [
         "attack"
@@ -18555,7 +18555,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -18805,7 +18805,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.95,
       "kit_tags": [],
       "flags": {
@@ -18839,7 +18839,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -19093,7 +19093,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.2,
       "kit_tags": [
         "ability",
@@ -19124,7 +19124,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -19439,7 +19439,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 52.36,
       "kit_tags": [
         "tank",
@@ -19476,7 +19476,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -19730,7 +19730,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.22,
       "kit_tags": [
         "attack"
@@ -19764,7 +19764,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -20014,7 +20014,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 52.56,
       "kit_tags": [
         "movement",
@@ -20050,7 +20050,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -20302,7 +20302,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 52.3,
       "kit_tags": [
         "tank",
@@ -20339,7 +20339,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -20621,7 +20621,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.4,
       "kit_tags": [
         "movement"
@@ -20655,7 +20655,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -20934,7 +20934,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.65,
       "kit_tags": [
         "attack",
@@ -20970,7 +20970,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -21222,7 +21222,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.25,
       "kit_tags": [
         "ability",
@@ -21260,7 +21260,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -21544,7 +21544,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.48,
       "kit_tags": [
         "attack",
@@ -21581,7 +21581,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -21891,7 +21891,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.47,
       "kit_tags": [
         "ability",
@@ -21928,7 +21928,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -22182,7 +22182,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.04,
       "kit_tags": [
         "ability",
@@ -22219,7 +22219,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -22474,7 +22474,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.9,
       "kit_tags": [
         "ability",
@@ -22505,7 +22505,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -22773,7 +22773,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.62,
       "kit_tags": [
         "haste"
@@ -22807,7 +22807,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -23058,7 +23058,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.4,
       "kit_tags": [
         "ability"
@@ -23088,7 +23088,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -23366,7 +23366,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.85,
       "kit_tags": [],
       "flags": {
@@ -23398,7 +23398,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -23942,7 +23942,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.07,
       "kit_tags": [
         "ability",
@@ -23979,7 +23979,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -24252,7 +24252,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.68,
       "kit_tags": [
         "heal_shield"
@@ -24286,7 +24286,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -24536,7 +24536,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.84,
       "kit_tags": [
         "ability",
@@ -24573,7 +24573,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -24885,7 +24885,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.98,
       "kit_tags": [
         "ability",
@@ -24922,7 +24922,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -25230,7 +25230,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.08,
       "kit_tags": [
         "heal_shield",
@@ -25266,7 +25266,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -25518,7 +25518,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.67,
       "kit_tags": [
         "ability",
@@ -25555,7 +25555,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -25839,7 +25839,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.36,
       "kit_tags": [
         "movement"
@@ -25873,7 +25873,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -26188,7 +26188,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.56,
       "kit_tags": [
         "ability",
@@ -26223,7 +26223,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -26535,7 +26535,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.68,
       "kit_tags": [
         "ability",
@@ -26570,7 +26570,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -26977,7 +26977,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.28,
       "kit_tags": [
         "ability",
@@ -27014,7 +27014,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -27266,7 +27266,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 53.09,
       "kit_tags": [
         "attack",
@@ -27302,7 +27302,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -27781,7 +27781,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.65,
       "kit_tags": [
         "attack",
@@ -27817,7 +27817,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -28069,7 +28069,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.79,
       "kit_tags": [
         "movement",
@@ -28106,7 +28106,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -28361,7 +28361,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.66,
       "kit_tags": [
         "ability",
@@ -28398,7 +28398,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -28652,7 +28652,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 31.39,
       "kit_tags": [],
       "flags": {
@@ -28685,7 +28685,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -28965,7 +28965,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.21,
       "kit_tags": [
         "ability",
@@ -29002,7 +29002,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -29256,7 +29256,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.95,
       "kit_tags": [
         "ability",
@@ -29294,7 +29294,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -29567,7 +29567,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.93,
       "kit_tags": [],
       "flags": {
@@ -29599,7 +29599,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -29868,7 +29868,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.44,
       "kit_tags": [
         "heal_shield"
@@ -29902,7 +29902,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -30152,7 +30152,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.24,
       "kit_tags": [
         "heal_shield"
@@ -30182,7 +30182,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -30450,7 +30450,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.04,
       "kit_tags": [
         "attack",
@@ -30486,7 +30486,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -30740,7 +30740,7 @@
       "wikiAvailabilityNotes": [
         "This augment is only available on the Butcher's Bridge map."
       ],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.13,
       "kit_tags": [
         "ability",
@@ -30779,7 +30779,7 @@
             ],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -31034,7 +31034,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.62,
       "kit_tags": [
         "movement",
@@ -31065,7 +31065,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -31314,7 +31314,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.55,
       "kit_tags": [
         "ability"
@@ -31344,7 +31344,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -31630,7 +31630,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.07,
       "kit_tags": [
         "ability"
@@ -31664,7 +31664,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -31914,7 +31914,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.32,
       "kit_tags": [
         "ability",
@@ -31952,7 +31952,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -32245,7 +32245,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.43,
       "kit_tags": [
         "movement",
@@ -32280,7 +32280,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -32585,7 +32585,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.36,
       "kit_tags": [],
       "flags": {
@@ -32617,7 +32617,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -32867,7 +32867,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.8,
       "kit_tags": [
         "attack",
@@ -32906,7 +32906,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -33201,7 +33201,7 @@
         "If a champion acquires all three \"Bread\" augments ( Bread and Butter, Bread and Cheese, Bread and Jam), they gain a buff called Bread Sandwich that grants them 250 ultimate haste and an additional 50 ability haste on each basic ability."
       ],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.52,
       "kit_tags": [
         "ability",
@@ -33237,7 +33237,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": true,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -33489,7 +33489,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.66,
       "kit_tags": [
         "attack",
@@ -33528,7 +33528,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -33837,7 +33837,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 46.45,
       "kit_tags": [
         "ability",
@@ -33874,7 +33874,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -34156,7 +34156,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.2,
       "kit_tags": [],
       "flags": {
@@ -34190,7 +34190,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -34473,7 +34473,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.33,
       "kit_tags": [
         "haste"
@@ -34507,7 +34507,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -34757,7 +34757,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.82,
       "kit_tags": [
         "ability",
@@ -34795,7 +34795,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -35080,7 +35080,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.43,
       "kit_tags": [
         "attack",
@@ -35118,7 +35118,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -35372,7 +35372,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.06,
       "kit_tags": [
         "heal_shield",
@@ -35410,7 +35410,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -35741,7 +35741,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.4,
       "kit_tags": [
         "tank",
@@ -35776,7 +35776,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -36026,7 +36026,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.87,
       "kit_tags": [],
       "flags": {
@@ -36059,7 +36059,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -36311,7 +36311,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": null,
       "kit_tags": [],
       "flags": {
@@ -36345,7 +36345,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -36603,7 +36603,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.92,
       "kit_tags": [
         "ability",
@@ -36641,7 +36641,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -36896,7 +36896,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.01,
       "kit_tags": [
         "ability",
@@ -36932,7 +36932,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -37184,7 +37184,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.42,
       "kit_tags": [
         "ability",
@@ -37219,7 +37219,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -37470,7 +37470,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.59,
       "kit_tags": [
         "tank",
@@ -37501,7 +37501,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -37779,7 +37779,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.4,
       "kit_tags": [],
       "flags": {
@@ -37812,7 +37812,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -38103,7 +38103,7 @@
         "If a champion acquires all three \"Bread\" augments ( Bread and Butter, Bread and Cheese, Bread and Jam), they gain a buff called Bread Sandwich that grants them 250 ultimate haste and an additional 50 ability haste on each basic ability."
       ],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.49,
       "kit_tags": [
         "ability",
@@ -38139,7 +38139,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": true,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -38391,7 +38391,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.5,
       "kit_tags": [
         "ability",
@@ -38428,7 +38428,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -38690,7 +38690,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.67,
       "kit_tags": [],
       "flags": {
@@ -38722,7 +38722,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -38972,7 +38972,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.44,
       "kit_tags": [
         "heal_shield",
@@ -39009,7 +39009,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -39293,7 +39293,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.01,
       "kit_tags": [],
       "flags": {
@@ -39326,7 +39326,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -39672,7 +39672,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.96,
       "kit_tags": [
         "attack",
@@ -39709,7 +39709,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -39963,7 +39963,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.99,
       "kit_tags": [
         "ability",
@@ -40000,7 +40000,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -40283,7 +40283,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 52.06,
       "kit_tags": [
         "heal_shield",
@@ -40320,7 +40320,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -40613,7 +40613,7 @@
         "If a champion acquires all three \"Bread\" augments ( Bread and Butter, Bread and Cheese, Bread and Jam), they gain a buff called Bread Sandwich that grants them 250 ultimate haste and an additional 50 ability haste on each basic ability."
       ],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 46.73,
       "kit_tags": [
         "ability",
@@ -40649,7 +40649,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": true,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -40920,7 +40920,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 46.86,
       "kit_tags": [
         "attack",
@@ -40955,7 +40955,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -41244,7 +41244,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.27,
       "kit_tags": [
         "ability",
@@ -41280,7 +41280,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -41532,7 +41532,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.92,
       "kit_tags": [
         "cc",
@@ -41569,7 +41569,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -41898,7 +41898,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.56,
       "kit_tags": [
         "ability",
@@ -41935,7 +41935,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -42402,7 +42402,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.52,
       "kit_tags": [
         "attack",
@@ -42439,7 +42439,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -42701,7 +42701,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 45.94,
       "kit_tags": [
         "ability",
@@ -42737,7 +42737,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -43026,7 +43026,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.74,
       "kit_tags": [
         "attack",
@@ -43062,7 +43062,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -43342,7 +43342,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 46.98,
       "kit_tags": [
         "ability",
@@ -43377,7 +43377,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -43655,7 +43655,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.04,
       "kit_tags": [
         "dot"
@@ -43691,7 +43691,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -43955,7 +43955,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.21,
       "kit_tags": [],
       "flags": {
@@ -43987,7 +43987,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -44274,7 +44274,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 46.95,
       "kit_tags": [
         "ability",
@@ -44309,7 +44309,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -44559,7 +44559,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.32,
       "kit_tags": [
         "heal_shield"
@@ -44595,7 +44595,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -44850,7 +44850,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.21,
       "kit_tags": [
         "heal_shield",
@@ -44886,7 +44886,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -45673,7 +45673,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.31,
       "kit_tags": [
         "cc"
@@ -45708,7 +45708,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -45960,7 +45960,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 46.83,
       "kit_tags": [
         "cc"
@@ -45996,7 +45996,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -46354,7 +46354,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.17,
       "kit_tags": [
         "attack",
@@ -46393,7 +46393,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -46648,7 +46648,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.94,
       "kit_tags": [
         "attack",
@@ -46688,7 +46688,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -46942,7 +46942,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.36,
       "kit_tags": [
         "ability"
@@ -46978,7 +46978,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -47234,7 +47234,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.65,
       "kit_tags": [
         "heal_shield",
@@ -47271,7 +47271,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -47525,7 +47525,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.71,
       "kit_tags": [
         "attack",
@@ -47563,7 +47563,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -47818,7 +47818,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.53,
       "kit_tags": [
         "ability",
@@ -47856,7 +47856,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -48110,7 +48110,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.13,
       "kit_tags": [
         "heal_shield",
@@ -48147,7 +48147,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -48399,7 +48399,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.95,
       "kit_tags": [
         "movement"
@@ -48435,7 +48435,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -48689,7 +48689,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.9,
       "kit_tags": [
         "dot",
@@ -48720,7 +48720,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -48970,7 +48970,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.83,
       "kit_tags": [
         "ability",
@@ -49008,7 +49008,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -49262,7 +49262,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.83,
       "kit_tags": [
         "ability"
@@ -49298,7 +49298,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -49555,7 +49555,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.61,
       "kit_tags": [
         "ability"
@@ -49591,7 +49591,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -50138,7 +50138,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 46.62,
       "kit_tags": [
         "haste",
@@ -50174,7 +50174,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -50426,7 +50426,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.46,
       "kit_tags": [
         "attack",
@@ -50464,7 +50464,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -51042,7 +51042,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.7,
       "kit_tags": [
         "ability",
@@ -51077,7 +51077,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -51337,7 +51337,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 45.28,
       "kit_tags": [],
       "flags": {
@@ -51369,7 +51369,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -51619,7 +51619,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.39,
       "kit_tags": [
         "movement",
@@ -51656,7 +51656,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -51912,7 +51912,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.2,
       "kit_tags": [
         "ability",
@@ -51948,7 +51948,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -52265,7 +52265,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 45.9,
       "kit_tags": [
         "attack",
@@ -52302,7 +52302,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -52554,7 +52554,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.98,
       "kit_tags": [
         "movement",
@@ -52590,7 +52590,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -53137,7 +53137,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.73,
       "kit_tags": [
         "heal_shield",
@@ -53173,7 +53173,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -53425,7 +53425,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.05,
       "kit_tags": [
         "ability",
@@ -53462,7 +53462,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -53717,7 +53717,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 45.83,
       "kit_tags": [
         "attack",
@@ -53750,7 +53750,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -54000,7 +54000,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 46.7,
       "kit_tags": [
         "ability",
@@ -54037,7 +54037,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -54292,7 +54292,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.65,
       "kit_tags": [
         "tank"
@@ -54328,7 +54328,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -54584,7 +54584,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 45.63,
       "kit_tags": [
         "ability"
@@ -54618,7 +54618,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -54872,7 +54872,7 @@
       "wikiAvailabilityNotes": [
         "This augment is currently disabled."
       ],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -54911,7 +54911,7 @@
             ],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -55169,7 +55169,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 45.34,
       "kit_tags": [
         "movement",
@@ -55205,7 +55205,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -55459,7 +55459,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 44.26,
       "kit_tags": [
         "ability",
@@ -55495,7 +55495,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -55746,7 +55746,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 46.41,
       "kit_tags": [
         "ability",
@@ -55784,7 +55784,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -56039,7 +56039,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 46.62,
       "kit_tags": [
         "movement"
@@ -56075,7 +56075,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -56331,7 +56331,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 43.61,
       "kit_tags": [
         "attack",
@@ -56368,7 +56368,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -56622,7 +56622,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 46.2,
       "kit_tags": [
         "ability",
@@ -56659,7 +56659,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -59335,7 +59335,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.14,
       "kit_tags": [
         "attack",
@@ -59373,7 +59373,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -60282,7 +60282,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.04,
       "kit_tags": [
         "heal_shield",
@@ -60318,7 +60318,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -60866,7 +60866,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.55,
       "kit_tags": [
         "attack",
@@ -60903,7 +60903,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -61883,7 +61883,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.15,
       "kit_tags": [
         "attack",
@@ -61922,7 +61922,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -64412,7 +64412,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": null,
       "kit_tags": [
         "heal_shield",
@@ -64448,7 +64448,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -65961,7 +65961,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.13,
       "kit_tags": [
         "crit"
@@ -65995,7 +65995,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -66297,7 +66297,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.87,
       "kit_tags": [
         "ability",
@@ -66333,7 +66333,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -68896,7 +68896,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 46.93,
       "kit_tags": [
         "ability"
@@ -68926,7 +68926,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -70123,7 +70123,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.59,
       "kit_tags": [
         "ability",
@@ -70160,7 +70160,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -71754,7 +71754,7 @@
         "When a Burn stack has been inflicted to an enemy, all different Burn sources will stack the 1st source's effect and credit the damage to the 1st source's owner (e.g. Tormentor inflicted 1st will be stacked by Slow Cooker)"
       ],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -71790,7 +71790,7 @@
             "availabilityNotes": [],
             "hasDescription": false,
             "hasNotes": true,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -72643,7 +72643,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.77,
       "kit_tags": [
         "crit",
@@ -72679,7 +72679,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -73218,7 +73218,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.35,
       "kit_tags": [
         "cc"
@@ -73248,7 +73248,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -73560,7 +73560,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.88,
       "kit_tags": [
         "tank",
@@ -73596,7 +73596,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -74209,7 +74209,7 @@
         "When a Burn stack has been inflicted to an enemy, all different Burn sources will stack the 1st source's effect and credit the damage to the 1st source's owner (e.g. Tormentor inflicted 1st will be stacked by Slow Cooker)"
       ],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": null,
       "kit_tags": [
         "ability",
@@ -74246,7 +74246,7 @@
             "availabilityNotes": [],
             "hasDescription": false,
             "hasNotes": true,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "removed"
@@ -77293,7 +77293,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.7,
       "kit_tags": [
         "crit",
@@ -77329,7 +77329,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -78161,7 +78161,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.5,
       "kit_tags": [
         "attack",
@@ -78199,7 +78199,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -78453,7 +78453,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.48,
       "kit_tags": [
         "attack",
@@ -78491,7 +78491,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -78833,7 +78833,7 @@
       "wikiAvailabilityNotes": [
         "This augment is only offered to up to 2 players on each team for a given game."
       ],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.8,
       "kit_tags": [],
       "flags": {
@@ -78869,7 +78869,7 @@
             ],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -79198,7 +79198,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.91,
       "kit_tags": [],
       "flags": {
@@ -79231,7 +79231,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -79771,7 +79771,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.98,
       "kit_tags": [],
       "flags": {
@@ -79803,7 +79803,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -81199,7 +81199,7 @@
       "wikiAvailabilityNotes": [
         "This augment exists in the internal augment data but appears to be disabled."
       ],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": null,
       "kit_tags": [],
       "flags": {
@@ -81235,7 +81235,7 @@
             ],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -81491,7 +81491,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.67,
       "kit_tags": [],
       "flags": {
@@ -81524,7 +81524,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -85366,7 +85366,7 @@
       "wikiAvailabilityNotes": [
         "This augment exists in the internal augment data but appears to be disabled."
       ],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": null,
       "kit_tags": [],
       "flags": {
@@ -85396,7 +85396,7 @@
             ],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -85645,7 +85645,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.71,
       "kit_tags": [],
       "flags": {
@@ -85673,7 +85673,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -85922,7 +85922,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.24,
       "kit_tags": [],
       "flags": {
@@ -85950,7 +85950,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -86199,7 +86199,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.83,
       "kit_tags": [],
       "flags": {
@@ -86227,7 +86227,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -86476,7 +86476,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 46.03,
       "kit_tags": [],
       "flags": {
@@ -86504,7 +86504,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -86752,7 +86752,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 46.03,
       "kit_tags": [],
       "flags": {
@@ -86785,7 +86785,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -87050,7 +87050,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 53.07,
       "kit_tags": [],
       "flags": {
@@ -87083,7 +87083,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -87348,7 +87348,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.25,
       "kit_tags": [],
       "flags": {
@@ -87381,7 +87381,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -87646,7 +87646,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.44,
       "kit_tags": [],
       "flags": {
@@ -87679,7 +87679,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -87944,7 +87944,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 53.55,
       "kit_tags": [],
       "flags": {
@@ -87977,7 +87977,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -88242,7 +88242,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 54.16,
       "kit_tags": [],
       "flags": {
@@ -88270,7 +88270,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -88531,7 +88531,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 45.57,
       "kit_tags": [],
       "flags": {
@@ -88564,7 +88564,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -88829,7 +88829,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.63,
       "kit_tags": [],
       "flags": {
@@ -88862,7 +88862,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -89127,7 +89127,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.3,
       "kit_tags": [],
       "flags": {
@@ -89160,7 +89160,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -89425,7 +89425,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 54.37,
       "kit_tags": [],
       "flags": {
@@ -89458,7 +89458,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -89723,7 +89723,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.73,
       "kit_tags": [],
       "flags": {
@@ -89756,7 +89756,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -90021,7 +90021,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.98,
       "kit_tags": [],
       "flags": {
@@ -90054,7 +90054,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -90319,7 +90319,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.79,
       "kit_tags": [],
       "flags": {
@@ -90352,7 +90352,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -90615,7 +90615,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 47.28,
       "kit_tags": [],
       "flags": {
@@ -90648,7 +90648,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -90913,7 +90913,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.89,
       "kit_tags": [],
       "flags": {
@@ -90946,7 +90946,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -91211,7 +91211,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 45.35,
       "kit_tags": [],
       "flags": {
@@ -91244,7 +91244,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -91509,7 +91509,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.16,
       "kit_tags": [],
       "flags": {
@@ -91542,7 +91542,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -91807,7 +91807,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.58,
       "kit_tags": [],
       "flags": {
@@ -91840,7 +91840,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -92105,7 +92105,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 50.81,
       "kit_tags": [],
       "flags": {
@@ -92138,7 +92138,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -92403,7 +92403,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.48,
       "kit_tags": [],
       "flags": {
@@ -92436,7 +92436,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -92703,7 +92703,7 @@
       "wikiAvailabilityNotes": [
         "This augment is only offered to champions with duration-based ultimates."
       ],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.95,
       "kit_tags": [],
       "flags": {
@@ -92738,7 +92738,7 @@
             ],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -93003,7 +93003,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.09,
       "kit_tags": [],
       "flags": {
@@ -93036,7 +93036,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -93301,7 +93301,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.31,
       "kit_tags": [],
       "flags": {
@@ -93329,7 +93329,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -93590,7 +93590,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.78,
       "kit_tags": [],
       "flags": {
@@ -93623,7 +93623,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -93888,7 +93888,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.25,
       "kit_tags": [],
       "flags": {
@@ -93921,7 +93921,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -94186,7 +94186,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.96,
       "kit_tags": [],
       "flags": {
@@ -94219,7 +94219,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -94484,7 +94484,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 52.39,
       "kit_tags": [],
       "flags": {
@@ -94517,7 +94517,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -94782,7 +94782,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 51.92,
       "kit_tags": [],
       "flags": {
@@ -94815,7 +94815,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -95080,7 +95080,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 53.68,
       "kit_tags": [],
       "flags": {
@@ -95113,7 +95113,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -95378,7 +95378,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.23,
       "kit_tags": [],
       "flags": {
@@ -95411,7 +95411,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -95676,7 +95676,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 46.48,
       "kit_tags": [],
       "flags": {
@@ -95709,7 +95709,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -95974,7 +95974,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.91,
       "kit_tags": [],
       "flags": {
@@ -96007,7 +96007,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -96272,7 +96272,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 46.25,
       "kit_tags": [],
       "flags": {
@@ -96305,7 +96305,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -96570,7 +96570,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.9,
       "kit_tags": [],
       "flags": {
@@ -96603,7 +96603,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -96868,7 +96868,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 52.83,
       "kit_tags": [],
       "flags": {
@@ -96901,7 +96901,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": "live"
@@ -97166,7 +97166,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.28,
       "kit_tags": [],
       "flags": {
@@ -97194,7 +97194,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -97453,7 +97453,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 43.57,
       "kit_tags": [],
       "flags": {
@@ -97481,7 +97481,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -97821,7 +97821,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 53.12,
       "kit_tags": [],
       "flags": {
@@ -97855,7 +97855,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -98109,7 +98109,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 49.38,
       "kit_tags": [],
       "flags": {
@@ -98137,7 +98137,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -98396,7 +98396,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.87,
       "kit_tags": [],
       "flags": {
@@ -98424,7 +98424,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
@@ -98683,7 +98683,7 @@
       "definitionPlaceholder": false,
       "wikiNotes": [],
       "wikiAvailabilityNotes": [],
-      "wikiFetchedAt": "2026-12-18T09:55:14+00:00",
+      "wikiFetchedAt": "2026-12-19T00:58:42+00:00",
       "win_rate": 48.42,
       "kit_tags": [],
       "flags": {
@@ -98711,7 +98711,7 @@
             "availabilityNotes": [],
             "hasDescription": true,
             "hasNotes": false,
-            "wikiFetchedAt": "2026-12-18T09:55:14+00:00"
+            "wikiFetchedAt": "2026-12-19T00:58:42+00:00"
           },
           "tencent": {
             "status": null
