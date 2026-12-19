@@ -8,7 +8,19 @@ import { evaluateTree, slotValue, type TooltipFileLike } from "./evaluate";
  */
 export type ClaimLabel = "measured" | "independent" | "official" | "unverified" | "gap";
 
-export type CritBuild = { items: string[]; augments: string[]; ap: number };
+export type CritBuild = {
+  items: string[];
+  augments: string[];
+  ap: number;
+  /**
+   * The champion record's own `critDamageMultiplier` (champion-spell-numbers.json `record`),
+   * 2.0 = 200%. Leave it out when the record was not read: the sheet then reports the gap.
+   */
+  baseCritDamage?: number;
+};
+
+/** Raw DataValues by augment id, as augment-spell-calculations.json keeps them. */
+export type RawAugmentValues = Record<string, { values?: Record<string, number | number[]> } | undefined>;
 
 /** Augments that grant crit chance: their id in the game files and the slot holding the amount. */
 const CRIT_CHANCE_AUGMENTS: Record<string, { id: string; slot: string }> = {
@@ -36,7 +48,9 @@ export type CritSheet = {
   critChance: number;
   /** Crit damage the items add on top of the base multiplier, 1.0 = 100%. */
   bonusCritDamage: number;
-  /** The whole multiplier; null while the base multiplier is a gap. */
+  /** The champion record's base multiplier; null when it was not supplied. */
+  baseCritDamage: number | null;
+  /** Base plus item bonus (adding them is our reading); null while the base is a gap. */
   critDamage: number | null;
   sources: CritSource[];
   gaps: string[];
@@ -73,19 +87,23 @@ export function critSheet(file: TooltipFileLike, build: CritBuild): CritSheet {
     sources.push({ from: `augment ${slug}`, critChance: out.value / 100 });
   }
   const rawCritChance = sources.reduce((sum, s) => sum + s.critChance, 0);
-  gaps.push("base crit multiplier: not read from the game files yet (third-party sites say 200% since 26.1)");
+  const baseCritDamage = build.baseCritDamage ?? null;
+  if (baseCritDamage === null) {
+    gaps.push("base crit multiplier: the champion record's critDamageMultiplier was not supplied");
+  }
   return {
     rawCritChance,
     critChance: Math.min(1, rawCritChance),
     bonusCritDamage,
-    critDamage: null,
+    baseCritDamage,
+    critDamage: baseCritDamage === null ? null : round(baseCritDamage + bonusCritDamage),
     sources,
     gaps,
   };
 }
 
 export type CritStep = {
-  id: "raw-crit" | "capped-crit" | "crit-damage" | "excoriate" | "jeweled-gauntlet";
+  id: "raw-crit" | "capped-crit" | "crit-damage" | "excoriate" | "upgrade-ie-untold" | "jeweled-gauntlet";
   /** The step's number, 1.0 = 100%; null when a rule it needs is a gap. */
   value: number | null;
   label: ClaimLabel;
@@ -96,7 +114,7 @@ export type CritStep = {
   range?: Record<string, number>;
 };
 
-export function explainCrit(file: TooltipFileLike, build: CritBuild): CritStep[] {
+export function explainCrit(file: TooltipFileLike, build: CritBuild, raw: RawAugmentValues = {}): CritStep[] {
   const sheet = critSheet(file, build);
   const steps: CritStep[] = [
     {
@@ -111,13 +129,20 @@ export function explainCrit(file: TooltipFileLike, build: CritBuild): CritStep[]
       label: "unverified",
       source: "the 100% cap is not stated in the game files",
     },
-    {
-      id: "crit-damage",
-      value: sheet.critDamage,
-      label: "gap",
-      source: `items add ${sheet.bonusCritDamage} (game files)`,
-      reason: "base crit multiplier not read from the game files",
-    },
+    sheet.critDamage === null
+      ? {
+          id: "crit-damage",
+          value: null,
+          label: "gap",
+          source: `items add ${sheet.bonusCritDamage} (game files)`,
+          reason: "the champion record's critDamageMultiplier was not supplied",
+        }
+      : {
+          id: "crit-damage",
+          value: sheet.critDamage,
+          label: "unverified",
+          source: `champion record ${sheet.baseCritDamage} + items ${sheet.bonusCritDamage}: each value from the game files; adding them is not stated there`,
+        },
   ];
 
   if (build.augments.includes("upgrade-infinity-edge") && build.items.includes(INFINITY_EDGE)) {
@@ -137,6 +162,17 @@ export function explainCrit(file: TooltipFileLike, build: CritBuild): CritStep[]
             },
           },
     );
+  }
+
+  const untold = raw.ARAM_Upgrade_IE?.values?.BonusCritDMG;
+  if (build.augments.includes("upgrade-infinity-edge") && typeof untold === "number") {
+    steps.push({
+      id: "upgrade-ie-untold",
+      value: untold,
+      label: "unverified",
+      source: `the augment's record states BonusCritDMG ${untold} (game files)`,
+      reason: "the tooltip never mentions it and the files do not say whether or how the game applies it, so it is not added to crit damage",
+    });
   }
 
   if (build.augments.includes("jeweled-gauntlet")) {

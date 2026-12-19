@@ -649,6 +649,21 @@ class ChampionSpellNumbersTests(unittest.TestCase):
         self.assertEqual(annie["spells"]["AnniePassive"]["values"], {"StunDuration": 1.25})
         self.assertNotIn("AnniePassive", json.dumps(entities["champion"]))   # never in the diffed snapshot
 
+    def test_the_record_crit_multiplier_is_kept_as_written_and_absent_when_unstated(self):
+        from cdragon_entity_adapters import champion_spell_numbers
+        spell = {"Characters/Annie/Spells/AnnieQ": {"__type": "SpellObject", "ObjectName": "AnnieQ",
+                                                    "mSpell": {"DataValues": [{"name": "Damage", "values": [80.0] * 7}]}}}
+
+        def record(**fields):
+            return {"Characters/Annie/CharacterRecords/Root": {"__type": "CharacterRecord", **fields}, **spell}
+
+        stated = champion_spell_numbers(record(critDamageMultiplier=2.0))
+        self.assertEqual(stated["record"], {"critDamageMultiplier": 2.0})
+        # Unstated or unreadable is a gap for the reader, never a default.
+        for fields in ({}, {"critDamageMultiplier": "2"}, {"critDamageMultiplier": float("nan")},
+                       {"critDamageMultiplier": True}):
+            self.assertNotIn("record", champion_spell_numbers(record(**fields)))
+
     def test_unread_bins_keep_their_last_numbers(self):
         previous = {"champions": {"7": {"slots": {"P": "Old"}}, "8": {"slots": {"P": "Gone"}}}}
         body = champion_spells_payload({"1": {"slots": {"P": "New"}}}, previous, ["7"],

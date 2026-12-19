@@ -28,8 +28,21 @@ describe("crit stat sheet", () => {
 
   it("reports the base crit multiplier as a gap instead of filling 175% or 200%", () => {
     const sheet = critSheet(file, build);
+    expect(sheet.baseCritDamage).toBeNull();
     expect(sheet.critDamage).toBeNull();
-    expect(sheet.gaps.join(" ")).toMatch(/base crit/i);
+    expect(sheet.gaps.join(" ")).toMatch(/critDamageMultiplier/);
+  });
+
+  it("takes the base from the champion record when given and marks the sum as ours", () => {
+    // Caitlyn's CharacterRecord states critDamageMultiplier 2.0 (16.24 game files); Infinity Edge adds 0.3.
+    const sheet = critSheet(file, { ...build, baseCritDamage: 2 });
+    expect(sheet.baseCritDamage).toBe(2);
+    expect(sheet.critDamage).toBeCloseTo(2.3);
+    expect(sheet.gaps.join(" ")).not.toMatch(/critDamageMultiplier/);
+    const step = explainCrit(file, { ...build, baseCritDamage: 2 }).find((s) => s.id === "crit-damage")!;
+    expect(step.value).toBeCloseTo(2.3);
+    expect(step.label).toBe("unverified");
+    expect(step.source).toMatch(/adding them is not stated/);
   });
 });
 
@@ -60,5 +73,19 @@ describe("crit explanation", () => {
     expect(byId["excoriate"].range).toEqual({ ifRaw: 0.75, ifCapped: 0.5 });
     expect(byId["jeweled-gauntlet"].label).toBe("official");
     for (const step of steps) expect(["official", "unverified", "gap"]).toContain(step.label);
+  });
+
+  it("shows a value the raw record states and the tooltip never mentions, without applying it", () => {
+    const augments = ["upgrade-infinity-edge"];
+    // kiwi.bin 16.24: ARAM_Upgrade_IE DataValues BonusCritDMG 0.1, absent from the tooltip text.
+    const raw = { ARAM_Upgrade_IE: { values: { BonusCritDMG: 0.1, CritChanceToDamage: 0.5 } } };
+    const steps = explainCrit(file, { ...build, augments, baseCritDamage: 2 }, raw);
+    const hidden = steps.find((s) => s.id === "upgrade-ie-untold")!;
+    expect(hidden.value).toBe(0.1);
+    expect(hidden.label).toBe("unverified");
+    expect(hidden.reason).toMatch(/tooltip/);
+    // Not added to crit damage: whether the game applies it is unknown.
+    expect(steps.find((s) => s.id === "crit-damage")!.value).toBeCloseTo(2.3);
+    expect(explainCrit(file, { ...build, augments }).some((s) => s.id === "upgrade-ie-untold")).toBe(false);
   });
 });
