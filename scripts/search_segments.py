@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import urllib.parse
 from datetime import date, timedelta
@@ -167,6 +168,31 @@ def inspect_urls(credentials_json: str, urls: list[str], site: str = GSC_SITE) -
                 "lastCrawlTime", "googleCanonical", "userCanonical", "crawledAs", "error")
         out.append({"url": url, **{k: result.get(k) for k in keep if k in result}})
     return out
+
+
+KEPT_PATH = re.compile(r"^/(?:augments/[a-z0-9-]+|champions/[a-z0-9-]+/plan|items/[a-z0-9-]+)$")
+
+
+def collect_kept(query: Query, since: date, until: date) -> dict[str, Any]:
+    """Template pages (augment, Plan tab, item) Google sent a visitor to, as paths without the locale.
+
+    The input of src/lib/seo/search-kept.json: one click in any language keeps
+    that path indexed in all of them. Final data only, so a later run can only add.
+    """
+    limit = 25000
+    rows = query({"startDate": since.isoformat(), "endDate": until.isoformat(), "dimensions": ["page"],
+                  "rowLimit": limit, "dataState": "final"})
+    if len(rows) >= limit and rows[-1]["clicks"] > 0:
+        raise ValueError("Search Console returned a full page of clicked rows; narrow the window.")
+    paths = set()
+    for row in rows:
+        if row["clicks"] < 1:
+            continue
+        parts = urllib.parse.urlparse(row["page"]).path.strip("/").split("/")
+        path = "/" + "/".join(parts[1:] if parts[0] in CODES else parts)
+        if KEPT_PATH.match(path):
+            paths.add(path)
+    return {"window": [since.isoformat(), until.isoformat()], "paths": sorted(paths)}
 
 
 def collect_split(query: Query, split: date, days: int, today: date) -> dict[str, Any]:
@@ -355,11 +381,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--title-window", help="English title test deployment and first observed title dates in PT, YYYY-MM-DD,YYYY-MM-DD")
     parser.add_argument("--inspect", nargs="*", default=None, help="URL Inspection for these URLs (index state, canonical, last crawl)")
     parser.add_argument("--days", type=int, default=14, help="days on each side of --split or --title-window")
+    parser.add_argument("--kept", default=None, help="print the clicked template-page paths since this day (YYYY-MM-DD), for src/lib/seo/search-kept.json")
     args = parser.parse_args(argv)
     today = date.today()
     if args.inspect:
         for row in inspect_urls(os.environ["GSC_SERVICE_ACCOUNT_JSON"], args.inspect):
             print(json.dumps(row, ensure_ascii=False))
+        return 0
+    if args.kept:
+        kept = collect_kept(gsc_query(os.environ["GSC_SERVICE_ACCOUNT_JSON"]), date.fromisoformat(args.kept), today)
+        print(json.dumps(kept, ensure_ascii=False))
         return 0
     if args.title_window or args.split:
         query = gsc_query(os.environ["GSC_SERVICE_ACCOUNT_JSON"])
