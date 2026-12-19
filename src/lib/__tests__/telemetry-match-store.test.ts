@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test, vi } from "vitest";
 import type { SafeMatchExport } from "../contracts/telemetry";
@@ -468,6 +468,19 @@ describe("stat panel readings", () => {
   test("the BigQuery copy carries both columns, since Supabase keeps only the last days", () => {
     const mirror = readFileSync(path.join(process.cwd(), "scripts", "bigquery_mirror.py"), "utf-8");
     expect(mirror.match(/\("live_stats", "JSON", "NULLABLE"\)/g)).toHaveLength(2);
+  });
+
+  // Owner rule 2026-12-19: the readings and the rules derived from them stay
+  // internal; only the written explanation is published.
+  test("no page, route or component reads the readings", () => {
+    const named = /live_stats|liveStats|contributorFinalStats/;
+    const readers = ["app", "components"].flatMap((dir) =>
+      (readdirSync(path.join(process.cwd(), "src", dir), { recursive: true }) as string[])
+        .filter((file) => /\.(ts|tsx)$/.test(file))
+        .filter((file) => named.test(readFileSync(path.join(process.cwd(), "src", dir, file), "utf-8")))
+        .map((file) => `src/${dir}/${file}`),
+    );
+    expect(readers).toEqual([]);
   });
 });
 

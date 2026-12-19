@@ -137,7 +137,12 @@ damage, conversions). They do not show mitigation or damage amplification.
 The overlay keeps whatever numeric keys the game sends: read the keys from
 stored rows, never assume a field exists. No reading means no column value,
 never a default. `src/lib/mechanics/` holds the evaluator that will consume
-them. Nothing public reads either yet.
+them. Owner rule 2026-12-19: the readings, and the engine rules worked out
+from them, are internal. They exist to make a damage explanation definitive;
+only the written explanation is published. No page, public route or file in
+`public/data/` carries the readings or the derived model
+(`telemetry-match-store.test.ts`, "no page, route or component reads the
+readings").
 
 ## Contracts
 
