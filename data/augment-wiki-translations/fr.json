@@ -630,8 +630,8 @@
       "text": "Améliore une compétence de votre champion dotée d'un effet d'attaque de base renforcée : l'attaque est encore renforcée et applique une seconde fois les effets à l'impact aux cibles touchées."
     },
     "DoubleTime": {
-      "source": "2b086abdb2afa256",
-      "text": "Infliger des dégâts à un champion ennemi avec deux compétences différentes en moins de 4 sec fait infliger à la seconde compétence des dégâts magiques bonus équivalents à 10% du mana max et augmente définitivement votre mana max de 25 (délai de récupération de 4 sec par cible)."
+      "source": "d55c1c4ff75a6f08",
+      "text": "Infliger des dégâts à un champion ennemi avec deux compétences différentes en moins de 4 sec fait infliger à la seconde compétence des dégâts magiques bonus équivalents à 10% du mana max et augmente définitivement votre mana max de 25. L'augmentation du mana max ne peut pas se produire plus d'une fois toutes les 4 sec."
     },
     "EmpyreanPromise": {
       "source": "fded3ca3b6f262c4",
@@ -714,8 +714,8 @@
       "text": "Les attaques de base contre des ennemis touchés à plus de 75% de votre portée d'attaque totale infligent 22% des dégâts d'attaque bonus (+ 20% de la puissance) en dégâts physiques bonus."
     },
     "HeavyIsTheCrown": {
-      "source": "f318dbeec41e1ff1",
-      "text": "Votre vitesse de déplacement totale est désormais réduite de 5% au bout de 1,5 sec en combat. En contrepartie, vous gagnez 10 pts de dégâts d'attaque bonus et 25 pts de puissance, et vos dégâts d'attaque bonus, votre puissance et votre vitesse d'attaque totale augmentent de 10%. La réduction de vitesse de déplacement est retirée après 7 sec hors combat. Participer à l'élimination d'un champion ennemi génère un effet cumulé de Fardeau. Pour chaque effet cumulé, les dégâts d'attaque bonus, la puissance et la vitesse d'attaque totale augmentent de 5%, et la réduction de vitesse de déplacement totale augmente de 2,5%. La réduction de vitesse de déplacement est plafonnée à 50%. Vous perdez 50% de vos effets cumulés en cas de mort."
+      "source": "d81ecbb978acd3e1",
+      "text": "Votre vitesse de déplacement totale est désormais réduite de 5% au bout de 1,5 sec en combat. En contrepartie, vous gagnez 10 pts de dégâts d'attaque bonus et 25 pts de puissance, et vos dégâts d'attaque bonus, votre puissance et votre vitesse d'attaque totale augmentent de 10%. La réduction de vitesse de déplacement est retirée après 7 sec hors combat. Participer à l'élimination d'un champion ennemi génère un effet cumulé de Fardeau. Pour chaque effet cumulé, les dégâts d'attaque bonus, la puissance et la vitesse d'attaque totale augmentent de 5%, et la réduction de vitesse de déplacement totale augmente de 2,5%. La réduction de vitesse de déplacement est plafonnée à 50%. Vous perdez 50% de vos effets cumulés en cas de mort. La réduction de vitesse de déplacement liée à l'entrée en combat s'applique progressivement sur 1,5 sec, jusqu'à atteindre le pourcentage total. Quitter le combat restaure la vitesse de déplacement perdue sur la même durée."
     },
     "HextechSoul": {
       "source": "ed6effe65889d66d",
@@ -770,8 +770,8 @@
       "text": "Améliore une compétence de votre champion dotée d'un projectile : le projectile de la compétence se divise en deux en 0,25 sec lorsqu'il atteint sa portée maximale ou lorsque la compétence est relancée. Chacun des projectiles issus de la division part perpendiculairement, dans des directions opposées, et applique les mêmes effets aux ennemis qu'il touche. Les coups de projectile suivants du même lancement contre le même ennemi infligent 30% des dégâts. La relance peut être utilisée 0,15 sec après le lancement initial."
     },
     "MoshMonster": {
-      "source": "078b6c62218e25dc",
-      "text": "Lancer votre compétence ultime vous octroie 300 – 750 (selon le niveau) PV bonus au lancement et ralentit de 50% les ennemis à moins de 350 unités de vous tant qu'elle est active. De plus, participer à l'élimination d'un champion ennemi augmente définitivement les PV bonus obtenus de 15 – 30 (selon le niveau) et agrandit le rayon du ralentissement ; ce bonus est triplé si la participation à l'élimination a eu lieu pendant que votre ultime était active."
+      "source": "d1d9c191357d6160",
+      "text": "Vous êtes renforcé pendant toute la durée de votre compétence ultime, ce qui vous octroie 300 – 750 (selon le niveau) PV bonus et ralentit de 50% les ennemis à moins de 350 unités de vous. De plus, participer à l'élimination d'un champion ennemi augmente définitivement les PV bonus obtenus de 15 – 30 (selon le niveau) et agrandit le rayon du ralentissement ; ce bonus est triplé si la participation à l'élimination a eu lieu pendant que votre ultime était active."
     },
     "MysticGuard": {
       "source": "f140ce76cc59d64a",

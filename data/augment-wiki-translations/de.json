@@ -630,8 +630,8 @@
       "text": "Wertet eine Fähigkeit deines Champions auf, die einen verstärkten normalen Angriff besitzt, und verbessert den Angriff weiter, sodass er bei getroffenen Zielen ein zweites Mal Treffereffekte auslöst."
     },
     "DoubleTime": {
-      "source": "2b086abdb2afa256",
-      "text": "Wenn du einem gegnerischen Champion innerhalb von 4 Sekunden mit zwei verschiedenen Fähigkeiten Schaden zufügst, verursacht die zweite Fähigkeit zusätzlichen magischen Schaden in Höhe von 10 % deines maximalen Manas und erhöht dein maximales Mana dauerhaft um 25 (4 Sekunden Abklingzeit pro Ziel)."
+      "source": "d55c1c4ff75a6f08",
+      "text": "Wenn du einem gegnerischen Champion innerhalb von 4 Sekunden mit zwei verschiedenen Fähigkeiten Schaden zufügst, verursacht die zweite Fähigkeit zusätzlichen magischen Schaden in Höhe von 10 % deines maximalen Manas und erhöht dein maximales Mana dauerhaft um 25. Die Erhöhung des maximalen Manas kann höchstens einmal alle 4 Sekunden erfolgen."
     },
     "EmpyreanPromise": {
       "source": "fded3ca3b6f262c4",
@@ -714,8 +714,8 @@
       "text": "Normale Angriffe gegen Gegner, die weiter als 75 % deiner gesamten Angriffsreichweite entfernt getroffen werden, verursachen 22 % zusätzlichen Angriffsschaden (+ 20 % Fähigkeitsstärke) als zusätzlichen normalen Schaden."
     },
     "HeavyIsTheCrown": {
-      "source": "f318dbeec41e1ff1",
-      "text": "Dein gesamtes Lauftempo wird jetzt 1,5 Sekunden nach Kampfbeginn um 5 % verringert. Im Gegenzug erhältst du 10 zusätzlichen Angriffsschaden und 25 Fähigkeitsstärke und dein zusätzlicher Angriffsschaden, deine Fähigkeitsstärke und dein Gesamtangriffstempo werden um 10 % erhöht. Die Lauftempoverringerung wird aufgehoben, nachdem du 7 Sekunden lang außer Kampf warst. Eine Kill-Beteiligung an einem gegnerischen Champion erzeugt eine Steigerung von „Bürde“. Pro Steigerung werden der zusätzliche Angriffsschaden, die Fähigkeitsstärke und das Gesamtangriffstempo um 5 % erhöht und die Verringerung des gesamten Lauftempos um 2,5 % erhöht. Die Lauftempoverringerung ist auf 50 % begrenzt. Beim Tod verlierst du 50 % deiner Steigerungen."
+      "source": "d81ecbb978acd3e1",
+      "text": "Dein gesamtes Lauftempo wird jetzt 1,5 Sekunden nach Kampfbeginn um 5 % verringert. Im Gegenzug erhältst du 10 zusätzlichen Angriffsschaden und 25 Fähigkeitsstärke und dein zusätzlicher Angriffsschaden, deine Fähigkeitsstärke und dein Gesamtangriffstempo werden um 10 % erhöht. Die Lauftempoverringerung wird aufgehoben, nachdem du 7 Sekunden lang außer Kampf warst. Eine Kill-Beteiligung an einem gegnerischen Champion erzeugt eine Steigerung von „Bürde“. Pro Steigerung werden der zusätzliche Angriffsschaden, die Fähigkeitsstärke und das Gesamtangriffstempo um 5 % erhöht und die Verringerung des gesamten Lauftempos um 2,5 % erhöht. Die Lauftempoverringerung ist auf 50 % begrenzt. Beim Tod verlierst du 50 % deiner Steigerungen. Die Lauftempoverringerung beim Kampfbeginn wird über 1,5 Sekunden hinweg angewendet und wächst dabei bis zum vollen Prozentwert an. Nach Verlassen des Kampfes erhältst du das verlorene Lauftempo über dieselbe Dauer zurück."
     },
     "HextechSoul": {
       "source": "ed6effe65889d66d",
@@ -770,8 +770,8 @@
       "text": "Wertet eine Fähigkeit deines Champions auf, die ein Geschoss besitzt, sodass sich das Geschoss der Fähigkeit beim Erreichen der maximalen Reichweite oder bei Reaktivierung über 0,25 Sekunden in zwei teilt. Die geteilten Geschosse fliegen jeweils senkrecht in entgegengesetzte Richtungen und wenden dieselben Effekte auf getroffene Gegner an. Weitere Geschosstreffer desselben Einsatzes gegen denselben Gegner verursachen 30 % Schaden. Die Reaktivierung ist 0,15 Sekunden nach dem ursprünglichen Einsatz möglich."
     },
     "MoshMonster": {
-      "source": "078b6c62218e25dc",
-      "text": "Der Einsatz deiner ultimativen Fähigkeit gewährt dir beim Einsatz 300 – 750 (abhängig von der Stufe) zusätzliches Leben und verlangsamt Gegner im Umkreis von 350 Einheiten um dich um 50 %, solange sie aktiv ist. Zusätzlich erhöht eine Kill-Beteiligung an einem gegnerischen Champion das gewährte zusätzliche Leben dauerhaft um 15 – 30 (abhängig von der Stufe) und vergrößert den Radius der Verlangsamung; dieser Zuwachs wird verdreifacht, wenn die Kill-Beteiligung erzielt wurde, während deine ultimative Fähigkeit aktiv war."
+      "source": "d1d9c191357d6160",
+      "text": "Du wirst für die Dauer deiner ultimativen Fähigkeit verstärkt, erhältst 300 – 750 (abhängig von der Stufe) zusätzliches Leben und verlangsamst Gegner im Umkreis von 350 Einheiten um dich herum um 50 %. Außerdem erhöht eine Kill-Beteiligung an einem gegnerischen Champion dauerhaft das erhaltene zusätzliche Leben um 15 – 30 (abhängig von der Stufe) und vergrößert den Radius der Verlangsamung; beides wird verdreifacht, wenn die Kill-Beteiligung erzielt wurde, während deine ultimative Fähigkeit aktiv war."
     },
     "MysticGuard": {
       "source": "f140ce76cc59d64a",
