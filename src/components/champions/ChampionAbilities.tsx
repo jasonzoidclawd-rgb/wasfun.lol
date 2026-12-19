@@ -6,6 +6,7 @@ import type { AbilityProfile } from "@/lib/types";
 import { MayhemChangeList } from "./ChampionModeBalance";
 import { championTooltips } from "@/lib/game-tooltips/data";
 import { GameTooltip } from "@/components/game/GameTooltip";
+import { assetSrc } from "@/lib/assets/asset-src";
 
 const CC_TYPES = new Set([
   "slow", "stun", "immobilize", "knockup", "root", "ground", "fear", "charm", "suppress", "taunt", "silence",
@@ -175,7 +176,7 @@ export async function ChampionAbilities({
               <div className="relative h-[52px] w-[52px] md:h-[72px] md:w-[72px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={ability.icon}
+                  src={assetSrc(ability.icon)}
                   alt=""
                   width={72}
                   height={72}

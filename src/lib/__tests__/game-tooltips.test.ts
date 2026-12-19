@@ -32,6 +32,11 @@ describe("tooltip markup", () => {
     expect(inlineIconUrl("noSuchIcon")).toBeNull();
     expect(statIconUrl("bonus_ad")).toMatch(/statsicon\/scalead\.png$/);
   });
+
+  it("serves the icons from our own origin, never hotlinked from CommunityDragon", () => {
+    expect(inlineIconUrl("scaleHealth")).toMatch(/^\/assets\/cd\/latest\//);
+    expect(statIconUrl("bonus_ad")).toMatch(/^\/assets\/cd\/latest\//);
+  });
 });
 
 describe("generated tooltips (public/data/game-tooltips)", () => {

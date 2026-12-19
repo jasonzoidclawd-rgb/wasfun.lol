@@ -1,3 +1,4 @@
+import { ASSET_PREFIX } from "@/lib/assets/asset-src";
 import type { TooltipPart, TooltipValue } from "./data";
 
 /**
@@ -103,7 +104,8 @@ const STAT_ICONS: Record<string, string> = {
   missing_health_percent: "scalehealth", fury: "scalemana",
 };
 
-const ICON_ROOT = "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/fonts/texticons/lol";
+/** Served by wasfun.lol (/assets/cd), never hotlinked: see src/lib/assets/asset-src.ts. */
+const ICON_ROOT = `${ASSET_PREFIX}latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/fonts/texticons/lol`;
 
 /** The stat behind a ratio key: "bonus_ad" → "ad", "target_bonus_health" → "health". */
 export function baseStat(key: string): string {
