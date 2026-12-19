@@ -689,6 +689,7 @@
     "title": "Notas del parche",
     "subtitle": "Notas del parche oficiales de Riot, enlazadas a los campeones, objetos, habilidades y aumentos de wasfun.lol",
     "patchLabel": "Parche {patch}",
+    "metaDetailTitle": "Notas del parche {patch} de ARAM: Caos (ARAM Mayhem)",
     "currentBadge": "Actual",
     "previewBadge": "Avance",
     "releasedOn": "Publicado el {date}",
@@ -1526,6 +1527,7 @@
     "oddsAfter": "Tras {rarity}",
     "oddsNote": "Partidas de este parche. Las rondas cuentan los aumentos elegidos de verdad, en orden.",
     "metaIndexTitle": "Tier list de aumentos de ARAM: Caos (ARAM Mayhem)",
+    "metaIndexDescription": "Tier list de aumentos de ARAM: Caos (ARAM Mayhem): todos los aumentos calificados, clasificados de S+ a C entre todos los campeones. Elige una rareza para ver las tasas de victorias y de selección.",
     "metaTitle": "Aumentos de {rarity}: tier list de ARAM: Caos (ARAM Mayhem)"
   },
   "method": {

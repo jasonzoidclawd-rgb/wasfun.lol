@@ -607,6 +607,7 @@
     "title": "版本更新",
     "subtitle": "Riot 官方更新公告，并链接到 wasfun.lol 的英雄、装备、技能与强化符文资料",
     "patchLabel": "版本 {patch}",
+    "metaDetailTitle": "海克斯大乱斗（海斗）{patch} 版本更新",
     "currentBadge": "当前",
     "previewBadge": "预览",
     "releasedOn": "发布于 {date}",
@@ -1526,6 +1527,7 @@
     "oddsAfter": "上一轮{rarity}",
     "oddsNote": "数据来自本版本的对局。轮次按实际选取强化符文的顺序计算。",
     "metaIndexTitle": "海斗榜与海斗数据：海克斯大乱斗（海斗）强化符文胜率与强度排名",
+    "metaIndexDescription": "海斗榜：海克斯大乱斗（海斗、ARAM Mayhem）所有已评级强化符文，以所有英雄合计评为 S+ 到 C。选择稀有度可查看胜率和选取率。",
     "metaTitle": "海克斯大乱斗（海斗）{rarity}强化符文强度榜"
   },
   "method": {

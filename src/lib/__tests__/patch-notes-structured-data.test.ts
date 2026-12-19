@@ -176,4 +176,14 @@ describe("patch-notes structured data", () => {
     expect(currentEn.title).toContain("26.13");
     expect(olderEn.title).toContain("26.12");
   });
+
+  test("names the game mode in the detail title when the page supplies one", () => {
+    const { title } = buildPatchDetailMetadataText(fixture.patches[0], {
+      pageTitle: "Patch Notes",
+      subtitle: "Official Riot patch notes connected to public Mayhem data.",
+      patchLabel: (patch) => `Patch ${patch}`,
+      detailTitle: (patch) => `ARAM Mayhem Patch ${patch} Notes`,
+    });
+    expect(title).toBe("ARAM Mayhem Patch 26.13 Notes");
+  });
 });
