@@ -4252,6 +4252,514 @@
           "Przy 5 ładunkach ich zużycie przez bohaterów walczących w zwarciu zadaje 75–275 dodatkowych obrażeń magicznych (zależnie od poziomu) plus 10% brakującego zdrowia celu i leczy cię za 67% zadanych obrażeń; u bohaterów walczących z dystansu obie wartości są zmniejszone o połowę."
         ]
       }
+    },
+    "ultimate-awakening": {
+      "source": "b2f468effe9379d3",
+      "basis": [
+        {
+          "wiki": [
+            "Casting your ultimate ability resets the cooldowns of all your basic abilities"
+          ]
+        },
+        {
+          "riot": {
+            "values:AdditionalHaste": 300,
+            "values:BuffDuration": 15,
+            "values:Cooldown": 20
+          },
+          "wiki": [
+            "grants you 300 basic ability haste for 15 seconds (20 second cooldown)."
+          ]
+        },
+        {
+          "riot": {
+            "values:AH": 30
+          },
+          "wiki": [
+            "Additionally, gain 30 ultimate haste."
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "Casting your ultimate resets the cooldowns of all your basic abilities, so abilities you used just before it are ready again at once.",
+          "For 15 seconds after casting your ultimate, you also gain 300 basic ability haste, though the reset and haste trigger has a 20 second cooldown.",
+          "You also gain 30 ultimate haste, so your ultimate comes back sooner."
+        ],
+        "zh-TW": [
+          "施放大絕會重置所有基礎技能的冷卻時間，因此在大絕之前剛用過的技能會立刻再次就緒。",
+          "施放大絕後的 15 秒內還會獲得 300 基礎技能加速，不過這項重置與加速效果有 20 秒冷卻時間。",
+          "你還會獲得 30 大絕加速，因此你的大絕會更快轉好。"
+        ],
+        "zh-CN": [
+          "施放终极技能会刷新所有基础技能的冷却时间，因此在终极技能之前刚用过的技能会立刻再次就绪。",
+          "施放终极技能后的 15 秒内还会获得 300 基础技能急速，不过这次刷新与急速效果有 20 秒冷却时间。",
+          "你还会获得 30 终极技能急速，因此你的终极技能会更快转好。"
+        ],
+        "ja": [
+          "アルティメットスキルを使うとすべての通常スキルのクールダウンが解消されるため、その直前に使ったスキルがすぐに再び使用可能になる。",
+          "アルティメットスキル使用後の15秒間は通常スキルヘイストも300増加するが、この解消とヘイスト効果には20秒のクールダウンがある。",
+          "さらにアルティメットスキルヘイストが30増加するため、アルティメットスキルがより早く再び使えるようになる。"
+        ],
+        "ko": [
+          "궁극기를 사용하면 모든 기본 스킬의 재사용 대기시간이 초기화되므로, 바로 직전에 사용한 스킬들이 즉시 다시 준비됩니다.",
+          "궁극기 사용 후 15초 동안 기본 스킬 가속도 300 증가하지만, 이 초기화와 가속 효과에는 20초의 재사용 대기시간이 있습니다.",
+          "또한 궁극기 가속이 30 증가하므로 궁극기가 더 빨리 돌아옵니다."
+        ],
+        "de": [
+          "Das Aktivieren deiner ultimativen Fähigkeit setzt die Abklingzeiten aller Grundfähigkeiten zurück, sodass Fähigkeiten, die du kurz davor eingesetzt hast, sofort wieder bereit sind.",
+          "Für 15 Sekunden nach deiner ultimativen Fähigkeit erhältst du außerdem 300 Grundfähigkeitstempo, wobei dieser Effekt zum Zurücksetzen und Tempo 20 Sekunden Abklingzeit hat.",
+          "Zusätzlich erhältst du 30 Fähigkeitstempo für die ultimative Fähigkeit, sodass deine ultimative Fähigkeit schneller wieder bereit ist."
+        ],
+        "es": [
+          "Usar tu definitiva restablece el enfriamiento de todas tus habilidades básicas, así que las habilidades que usaste justo antes vuelven a estar listas de inmediato.",
+          "Durante 15 segundos tras usar tu definitiva también obtienes 300 de Aceleración de Habilidad para tus habilidades básicas, aunque el efecto de restablecimiento y aceleración tiene 20 segundos de enfriamiento.",
+          "También obtienes 30 de Aceleración de Habilidad para la definitiva, por lo que tu definitiva vuelve antes."
+        ],
+        "fr": [
+          "Utiliser votre ultime réinitialise le délai de récupération de toutes vos compétences de base, de sorte que les compétences que vous avez utilisées juste avant sont de nouveau prêtes immédiatement.",
+          "Pendant 15 secondes après votre ultime, vous gagnez aussi 300 accélération de compétence de base, mais cet effet de réinitialisation et d'accélération a un délai de récupération de 20 secondes.",
+          "Vous gagnez également 30 accélération d'ultime, de sorte que votre ultime revient plus vite."
+        ],
+        "pl": [
+          "Użycie superumiejętności odświeża czas odnowienia wszystkich umiejętności podstawowych, więc umiejętności użyte tuż przed nią są od razu ponownie gotowe.",
+          "Przez 15 sekund po użyciu superumiejętności zyskujesz też 300 jedn. przyspieszenia podstawowych umiejętności, jednak ten efekt odświeżenia i przyspieszenia ma 20 sekund odnowienia.",
+          "Zyskujesz też 30 jedn. przyspieszenia superumiejętności, więc twoja superumiejętność szybciej wraca do gotowości."
+        ],
+        "pt-BR": [
+          "Usar sua Ultimate redefine o Tempo de Recarga de todas as suas habilidades básicas, então as habilidades que você usou logo antes ficam prontas novamente de imediato.",
+          "Por 15 segundos após usar sua Ultimate, você também recebe 300 de Aceleração de Habilidade Básica, embora o efeito de redefinição e aceleração tenha 20 segundos de Tempo de Recarga.",
+          "Você também recebe 30 de Aceleração da Habilidade Ultimate, então sua Ultimate fica pronta mais cedo."
+        ],
+        "ru": [
+          "Применение абсолютного умения сбрасывает перезарядку всех ваших базовых умений, поэтому умения, которые вы использовали прямо перед ним, сразу снова готовы.",
+          "В течение 15 секунд после применения абсолютного умения вы также получаете 300 ускорения базовых умений, однако у этого эффекта сброса и ускорения есть перезарядка в 20 секунд.",
+          "Вы также получаете 30 ускорения абсолютного умения, поэтому ваше абсолютное умение восстанавливается быстрее."
+        ],
+        "tr": [
+          "Ultini kullanmak tüm temel yeteneklerinin bekleme sürelerini sıfırlar, bu yüzden ondan hemen önce kullandığın yetenekler anında yeniden hazır olur.",
+          "Ultini kullandıktan sonraki 15 saniye boyunca ayrıca 300 Temel Yetenek Hızı kazanırsın, ancak bu sıfırlama ve hız etkisinin 20 saniye bekleme süresi vardır.",
+          "Ayrıca 30 Ulti Hızı kazanırsın, böylece ultin daha çabuk dolar."
+        ],
+        "vi": [
+          "Sử dụng Chiêu Cuối sẽ làm mới hồi chiêu của tất cả kỹ năng cơ bản, nên các kỹ năng bạn vừa dùng ngay trước đó sẽ sẵn sàng trở lại ngay lập tức.",
+          "Trong 15 giây sau khi dùng Chiêu Cuối, bạn còn nhận 300 điểm hồi kỹ năng cơ bản, nhưng hiệu ứng làm mới và điểm hồi này có 20 giây Hồi Chiêu.",
+          "Bạn cũng nhận 30 Điểm Hồi Chiêu Cuối, nên Chiêu Cuối của bạn hồi lại sớm hơn."
+        ]
+      }
+    },
+    "blue-barrier": {
+      "source": "39a95edcf7557514",
+      "basis": [
+        {
+          "riot": {
+            "values:ShieldDuration": 1.5,
+            "formulas:{fbcf6ee7}.0.StartValue": 2,
+            "formulas:{fbcf6ee7}.0.EndValue": 4.5
+          },
+          "wiki": [
+            "Gain a shield equal to 200% – 450% (based on level) of mana spent for 1.5 seconds."
+          ]
+        },
+        {
+          "wiki": [
+            "Shields can stack between multiple triggers of this effect, though not refreshing the duration of previous shields."
+          ]
+        },
+        {
+          "riot": {
+            "formulas:ShieldMax.0.StartValue": 300,
+            "formulas:ShieldMax.0.EndValue": 800
+          },
+          "tooltip": [
+            "Shields up to @ShieldMax@"
+          ],
+          "wiki": [
+            "Each shield instance is capped at a strength of 300 – 800 (based on level)."
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "Spending mana grants a shield equal to 200% to 450% of the mana spent (based on level) for 1.5 seconds.",
+          "Shields from multiple triggers stack, but new triggers do not refresh the duration of earlier shields.",
+          "Each shield instance is capped at 300 to 800 strength (based on level)."
+        ],
+        "zh-TW": [
+          "消耗魔力會獲得相當於所耗魔力 200% 至 450%（依等級提升）的護盾，持續 1.5 秒。",
+          "多次觸發產生的護盾會疊加，但新觸發不會刷新先前護盾的持續時間。",
+          "每次觸發的單獨護盾上限為 300 至 800（依等級提升）。"
+        ],
+        "zh-CN": [
+          "花费法力值会获得相当于所耗法力值 200% 至 450%（随等级提升）的护盾，持续 1.5 秒。",
+          "多次触发获得的护盾会叠加，但新触发不会刷新先前护盾的持续时间。",
+          "每次触发的单个护盾上限为 300 至 800（随等级提升）。"
+        ],
+        "ja": [
+          "マナを消費すると消費マナの200%〜450%（レベルに応じて増加）にあたるシールドを1.5秒間獲得する。",
+          "複数回の発動によるシールドは重複するが、新たな発動では以前のシールドの持続時間は更新されない。",
+          "個別のシールド量には300〜800（レベルに応じて増加）の上限がある。"
+        ],
+        "ko": [
+          "마나를 사용하면 사용한 마나의 200%~450%(레벨에 비례)만큼 1.5초 동안 보호막을 얻습니다.",
+          "여러 번 발동해 얻은 보호막은 중첩되지만, 새로 발동해도 이전 보호막의 지속시간은 초기화되지 않습니다.",
+          "개별 보호막의 최대치는 300~800(레벨에 비례)으로 제한됩니다."
+        ],
+        "de": [
+          "Ausgegebenes Mana gewährt 1,5 Sekunden lang einen Schild in Höhe von 200 % bis 450 % des ausgegebenen Manas (abhängig von der Stufe).",
+          "Schilde aus mehreren Auslösungen stapeln sich, doch neue Auslösungen setzen die Dauer vorheriger Schilde nicht zurück.",
+          "Jeder einzelne Schild ist auf eine Stärke von 300 bis 800 (abhängig von der Stufe) begrenzt."
+        ],
+        "es": [
+          "Gastar Maná otorga un escudo equivalente a entre el 200% y el 450% del Maná gastado (según el nivel) durante 1,5 segundos.",
+          "Los escudos de varias activaciones se acumulan, pero las nuevas activaciones no reinician la duración de los escudos anteriores.",
+          "Cada escudo individual tiene un límite de 300 a 800 de fuerza (según el nivel)."
+        ],
+        "fr": [
+          "Dépenser du mana octroie un bouclier égal à 200% à 450% du mana dépensé (selon le niveau) pendant 1,5 seconde.",
+          "Les boucliers issus de plusieurs déclenchements se cumulent, mais les nouveaux déclenchements ne réinitialisent pas la durée des boucliers précédents.",
+          "Chaque bouclier individuel est plafonné entre 300 et 800 points (selon le niveau)."
+        ],
+        "pl": [
+          "Wydawanie many zapewnia tarczę o wytrzymałości od 200% do 450% wydanej many (zależnie od poziomu) na 1,5 sekundy.",
+          "Tarcze z kolejnych wywołań kumulują się, lecz nowe wywołania nie odświeżają czasu trwania poprzednich tarcz.",
+          "Każda pojedyncza tarcza ma limit wytrzymałości od 300 do 800 (zależnie od poziomu)."
+        ],
+        "pt-BR": [
+          "Gastar Mana concede um Escudo equivalente a 200% a 450% do Mana gasto (com base no nível) por 1,5 segundos.",
+          "Escudos de várias ativações se acumulam, mas novas ativações não reiniciam a duração dos Escudos anteriores.",
+          "Cada Escudo individual tem limite de 300 a 800 de resistência (com base no nível)."
+        ],
+        "ru": [
+          "Затрата маны дает щит в размере от 200% до 450% от затраченной маны (в зависимости от уровня) на 1,5 секунды.",
+          "Щиты от нескольких срабатываний суммируются, но новые срабатывания не обновляют время действия предыдущих щитов.",
+          "Прочность каждого отдельного щита ограничена значением от 300 до 800 (в зависимости от уровня)."
+        ],
+        "tr": [
+          "Mana harcamak 1,5 saniyeliğine harcanan mananın %200 ila %450 kadarına (seviyeye bağlı) eşdeğer kalkan kazandırır.",
+          "Birden fazla tetiklemeden gelen kalkanlar üst üste birikir, ancak yeni tetiklemeler önceki kalkanların süresini yenilemez.",
+          "Her kalkan örneği 300 ila 800 güçle (seviyeye bağlı) sınırlıdır."
+        ],
+        "vi": [
+          "Tiêu hao Năng Lượng tạo Lá Chắn bằng 200% đến 450% lượng Năng Lượng đã tiêu hao (theo cấp độ) trong 1,5 giây.",
+          "Các Lá Chắn từ nhiều lần kích hoạt sẽ cộng dồn với nhau, nhưng lần kích hoạt mới không làm mới thời gian tồn tại của các Lá Chắn trước đó.",
+          "Mỗi lớp Lá Chắn riêng lẻ có giới hạn từ 300 đến 800 (theo cấp độ)."
+        ]
+      }
+    },
+    "gift-of-the-drowned": {
+      "source": "5337b6210c965b57",
+      "basis": [
+        {
+          "riot": {
+            "formulas:{5e8e8820}.0.Number": 5,
+            "formulas:{6f2c817a}.0.Number": 100
+          },
+          "tooltip": [
+            "Bonus Health</scaleHealth> is converted into <scaleLethality>%i:scaleAPen% Lethality"
+          ],
+          "wiki": [
+            "Convert all of your bonus health into lethality at a rate of",
+            "5 lethality per 100 bonus health."
+          ]
+        },
+        {
+          "riot": {
+            "formulas:{5e8e8820}.0.Number": 5,
+            "formulas:{6f2c817a}.0.Number": 100
+          },
+          "tooltip": [
+            "Bonus Health</scaleHealth> is converted into <scaleLethality>%i:scaleAPen% Lethality"
+          ],
+          "wiki": [
+            "Convert all of your bonus health into lethality",
+            "5 lethality per 100 bonus health."
+          ]
+        },
+        {
+          "riot": {
+            "formulas:{18255baa}.0.StartValue": 10,
+            "formulas:{18255baa}.0.EndValue": 25
+          },
+          "tooltip": [
+            "Gain <scaleLethality>@Calc_BonusLethality@ Lethality</scaleLethality>."
+          ],
+          "wiki": [
+            "Additionally, gain 10 – 25 (based on level) lethality."
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "Your bonus health converts into lethality at a rate of 5 lethality per 100 bonus health, so health items and effects add lethality to your build.",
+          "All of your bonus health is converted: for example, 1000 bonus health becomes 50 lethality.",
+          "You also gain 10 to 25 lethality based on level, so you have lethality even without any bonus health."
+        ],
+        "zh-TW": [
+          "你的額外生命會以每 100 額外生命轉換為 5 物理致命的比例換算，因此提供生命的道具與效果會為你的出裝增加物理致命。",
+          "你所有的額外生命都會被轉換：例如，1000 額外生命會變成 50 物理致命。",
+          "你還會依等級獲得 10 至 25 物理致命，因此即使沒有任何額外生命，你也會擁有物理致命。"
+        ],
+        "zh-CN": [
+          "你的额外生命值会按每 100 额外生命值转化为 5 穿甲的比例换算，因此提供生命值的装备和效果会为你的出装增加穿甲。",
+          "你所有的额外生命值都会被转化：例如，1000 额外生命值会变为 50 穿甲。",
+          "你还会随等级获得 10 至 25 穿甲，因此即使没有任何额外生命值，你也会拥有穿甲。"
+        ],
+        "ja": [
+          "増加体力は増加体力100ごとに脅威5の割合で脅威に変換されるため、体力を付与するアイテムや効果によってビルドに脅威が加わる。",
+          "すべての増加体力が変換される。たとえば、増加体力1000は脅威50になる。",
+          "さらにレベルに応じて10〜25の脅威を獲得するため、増加体力がまったくなくても脅威がある。"
+        ],
+        "ko": [
+          "추가 체력은 추가 체력 100당 물리 관통력 5의 비율로 전환되므로, 체력 아이템과 효과가 빌드에 물리 관통력을 더해 줍니다.",
+          "모든 추가 체력이 전환됩니다. 예를 들어 추가 체력 1000은 물리 관통력 50이 됩니다.",
+          "또한 레벨에 따라 물리 관통력을 10~25 얻으므로, 추가 체력이 전혀 없어도 물리 관통력을 갖게 됩니다."
+        ],
+        "de": [
+          "Dein zusätzliches Leben wird im Verhältnis von 5 Tödlichkeitsfaktor pro 100 zusätzlichem Leben umgewandelt, sodass Gegenstände und Effekte mit Leben deiner Ausrüstung Tödlichkeitsfaktor verleihen.",
+          "Dein gesamtes zusätzliches Leben wird umgewandelt: Beispielsweise werden 1000 zusätzliches Leben zu 50 Tödlichkeitsfaktor.",
+          "Außerdem erhältst du abhängig von der Stufe 10 bis 25 Tödlichkeitsfaktor, sodass du selbst ganz ohne zusätzliches Leben über Tödlichkeitsfaktor verfügst."
+        ],
+        "es": [
+          "Tu Vida Adicional se convierte en Letalidad a razón de 5 de Letalidad por cada 100 de Vida Adicional, por lo que los objetos y efectos de vida suman Letalidad a tu configuración.",
+          "Toda tu Vida Adicional se convierte: por ejemplo, 1000 de Vida Adicional se convierten en 50 de Letalidad.",
+          "También obtienes entre 10 y 25 de Letalidad según el nivel, así que tienes Letalidad incluso sin nada de Vida Adicional."
+        ],
+        "fr": [
+          "Vos PV bonus sont convertis en létalité à raison de 5 létalité pour 100 PV bonus, de sorte que les objets et effets donnant des PV ajoutent de la létalité à votre équipement.",
+          "Tous vos PV bonus sont convertis : par exemple, 1000 PV bonus deviennent 50 létalité.",
+          "Vous gagnez également 10 à 25 létalité selon le niveau, de sorte que vous avez de la létalité même sans aucun PV bonus."
+        ],
+        "pl": [
+          "Twoje dodatkowe zdrowie jest zamieniane w destrukcję w przeliczeniu 5 pkt. destrukcji za każde 100 dodatkowego zdrowia, więc przedmioty i efekty ze zdrowiem dodają destrukcję do twojego zestawu.",
+          "Całe twoje dodatkowe zdrowie jest zamieniane: na przykład 1000 dodatkowego zdrowia zamienia się w 50 pkt. destrukcji.",
+          "Zyskujesz też od 10 do 25 pkt. destrukcji zależnie od poziomu, więc masz destrukcję nawet bez żadnego dodatkowego zdrowia."
+        ],
+        "pt-BR": [
+          "Sua Vida adicional é convertida em Letalidade na proporção de 5 de Letalidade para cada 100 de Vida adicional, então itens e efeitos de vida adicionam Letalidade à sua itemização.",
+          "Toda a sua Vida adicional é convertida: por exemplo, 1000 de Vida adicional se tornam 50 de Letalidade.",
+          "Você também recebe de 10 a 25 de Letalidade com base no nível, então você tem Letalidade mesmo sem nenhuma Vida adicional."
+        ],
+        "ru": [
+          "Ваше дополнительное здоровье преобразуется в смертоносность из расчета 5 смертоносности за каждые 100 дополнительного здоровья, поэтому предметы и эффекты со здоровьем добавляют смертоносность в вашу сборку.",
+          "Все ваше дополнительное здоровье преобразуется: например, 1000 дополнительного здоровья превращается в 50 смертоносности.",
+          "Вы также получаете от 10 до 25 смертоносности в зависимости от уровня, поэтому у вас есть смертоносность даже без какого-либо дополнительного здоровья."
+        ],
+        "tr": [
+          "İlave canın her 100 ilave can başına 5 Zırh Deşme oranıyla dönüştürülür, böylece can veren eşyalar ve etkiler dizilimine Zırh Deşme ekler.",
+          "Tüm ilave canın dönüştürülür: Örneğin, 1000 ilave can 50 Zırh Deşme olur.",
+          "Ayrıca seviyeye bağlı olarak 10 ila 25 Zırh Deşme kazanırsın, böylece hiç ilave canın olmadan bile Zırh Deşme değerine sahip olursun."
+        ],
+        "vi": [
+          "Máu Cộng Thêm của bạn được chuyển đổi thành Sát Lực theo tỷ lệ 5 Sát Lực cho mỗi 100 Máu Cộng Thêm, nên các trang bị và hiệu ứng tăng máu bổ sung Sát Lực cho lối lên đồ của bạn.",
+          "Toàn bộ Máu Cộng Thêm của bạn đều được chuyển đổi: ví dụ, 1000 Máu Cộng Thêm trở thành 50 Sát Lực.",
+          "Bạn còn nhận 10 đến 25 Sát Lực theo cấp độ, nên bạn vẫn có Sát Lực ngay cả khi không có bất kỳ Máu Cộng Thêm nào."
+        ]
+      }
+    },
+    "final-form": {
+      "source": "49dde4606c972657",
+      "basis": [
+        {
+          "riot": {
+            "values:MaxHealthShield": 0.5,
+            "values:AugDuration": 10
+          },
+          "tooltip": [
+            "After casting your <attention>Ultimate</attention>",
+            "<shield>@MaxHealthShield*100@% max Health Shield</shield>",
+            "for @AugDuration@ seconds"
+          ],
+          "wiki": [
+            "Casting your ultimate ability empowers you for 10 seconds, causing you to gain a shield for 50% of your maximum health"
+          ]
+        },
+        {
+          "riot": {
+            "values:AugDuration": 10,
+            "values:OmniVamp": 0.2,
+            "values:MSBonus": 0.3
+          },
+          "tooltip": [
+            "<lifeSteal>@OmniVamp*100@% Omnivamp</lifeSteal> and <speed>@MSBonus*100@% bonus Movement Speed</speed> for @AugDuration@ seconds"
+          ],
+          "wiki": [
+            "20% omnivamp, and 30% bonus movement speed for the duration"
+          ]
+        },
+        {
+          "riot": {
+            "values:Cooldown": 20
+          },
+          "tooltip": [
+            "(@Cooldown@ seconds Cooldown)"
+          ],
+          "wiki": [
+            "(20 second cooldown)"
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "Casting your ultimate grants a shield equal to 50% of your maximum health for 10 seconds, so building extra health directly increases the shield.",
+          "During those 10 seconds you also gain 20% omnivamp and 30% bonus movement speed.",
+          "The effect has a 20 second cooldown, so it can trigger at most once every 20 seconds."
+        ],
+        "zh-TW": [
+          "施放大絕後可獲得等同於最大生命 50% 的護盾，持續 10 秒，因此撐高最大生命會直接提升護盾量。",
+          "在這 10 秒期間你還會獲得 20% 全能吸血與 30% 額外跑速。",
+          "此效果有 20 秒冷卻時間，因此每 20 秒最多只能觸發一次。"
+        ],
+        "zh-CN": [
+          "施放终极技能后会获得相当于最大生命值 50% 的护盾，持续 10 秒，因此堆叠生命值会直接提高护盾量。",
+          "在这 10 秒内你还会获得 20% 全能吸血和 30% 额外移动速度。",
+          "该效果有 20 秒冷却时间，因此每 20 秒最多只能触发一次。"
+        ],
+        "ja": [
+          "アルティメット使用後、10秒間は最大体力の50%にあたるシールドを獲得するため、体力を増やすほどシールド量も直接増える。",
+          "その10秒間はオムニヴァンプ20%と増加移動速度30%も獲得する。",
+          "この効果には20秒のクールダウンがあるため、発動できるのは20秒ごとに最大一度までとなる。"
+        ],
+        "ko": [
+          "궁극기를 사용하면 10초 동안 최대 체력의 50%에 해당하는 보호막을 얻으므로, 체력을 높일수록 보호막 크기도 직접 커집니다.",
+          "이 10초 동안 모든 피해 흡혈 20%와 추가 이동 속도 30%도 함께 얻습니다.",
+          "이 효과에는 20초의 재사용 대기시간이 있으므로 20초마다 최대 한 번만 발동할 수 있습니다."
+        ],
+        "de": [
+          "Wenn du deine ultimative Fähigkeit einsetzt, erhältst du 10 Sekunden lang einen Schild in Höhe von 50 % deines maximalen Lebens, sodass zusätzliches Leben den Schild direkt verstärkt.",
+          "Während dieser 10 Sekunden erhältst du außerdem 20 % Omnivampir und 30 % zusätzliches Lauftempo.",
+          "Der Effekt hat eine Abklingzeit von 20 Sekunden, sodass er höchstens einmal alle 20 Sekunden ausgelöst werden kann."
+        ],
+        "es": [
+          "Lanzar tu definitiva te otorga un escudo igual al 50% de tu vida máxima durante 10 segundos, por lo que acumular vida aumenta directamente el escudo.",
+          "Durante esos 10 segundos también obtienes un 20% de omnivampirismo y un 30% de velocidad de movimiento adicional.",
+          "El efecto tiene un enfriamiento de 20 segundos, por lo que puede activarse como máximo una vez cada 20 segundos."
+        ],
+        "fr": [
+          "Lancer votre compétence ultime octroie un bouclier égal à 50% de vos PV max pendant 10 secondes, si bien qu'augmenter vos PV renforce directement le bouclier.",
+          "Pendant ces 10 secondes, vous gagnez aussi 20% d'omnivampirisme et 30% de vitesse de déplacement bonus.",
+          "L'effet a un délai de récupération de 20 secondes, il ne peut donc se déclencher qu'une fois au maximum toutes les 20 secondes."
+        ],
+        "pl": [
+          "Użycie superumiejętności daje na 10 sekund tarczę równą 50% maksymalnego zdrowia, więc dodatkowe zdrowie bezpośrednio zwiększa jej wytrzymałość.",
+          "Przez te 10 sekund zyskujesz też 20% wszechwampiryzmu i 30% dodatkowej prędkości ruchu.",
+          "Efekt ma 20 sekund czasu odnowienia, więc może się aktywować co najwyżej raz na 20 sekund."
+        ],
+        "pt-BR": [
+          "Conjurar sua ultimate concede um Escudo igual a 50% da sua Vida máxima por 10 segundos, então acumular Vida aumenta diretamente o tamanho do Escudo.",
+          "Durante esses 10 segundos você também recebe 20% de Vampirismo Universal e 30% de Velocidade de Movimento adicional.",
+          "O efeito tem Tempo de Recarga de 20 segundos, então pode ser ativado no máximo uma vez a cada 20 segundos."
+        ],
+        "ru": [
+          "Применение абсолютного умения дает щит прочностью 50% от макс. здоровья на 10 секунд, поэтому дополнительное здоровье напрямую увеличивает щит.",
+          "В течение этих 10 секунд вы также получаете 20% всестороннего вытягивания жизни и 30% дополнительной скорости передвижения.",
+          "Перезарядка эффекта составляет 20 секунд, поэтому он может срабатывать не чаще одного раза в 20 секунд."
+        ],
+        "tr": [
+          "Ultini kullandığında 10 saniye boyunca azami canının %50 kadarına eşit bir kalkan kazanırsın, bu yüzden fazladan can kasmak kalkanı doğrudan büyütür.",
+          "Bu 10 saniye boyunca ayrıca %20 mutlak sömürü ve %30 ilave hareket hızı kazanırsın.",
+          "Bu etkinin 20 saniye bekleme süresi vardır, bu yüzden her 20 saniyede en fazla bir kez tetiklenebilir."
+        ],
+        "vi": [
+          "Thi triển Chiêu Cuối cho bạn Lá Chắn bằng 50% Máu Tối Đa trong 10 giây, nên lên thêm Máu sẽ trực tiếp tăng độ lớn của Lá Chắn.",
+          "Trong 10 giây đó bạn còn nhận 20% Hút Máu Toàn Phần và 30% Tốc Độ Di Chuyển cộng thêm.",
+          "Hiệu ứng có hồi chiêu 20 giây, nên chỉ có thể kích hoạt tối đa một lần mỗi 20 giây."
+        ]
+      }
+    },
+    "void-immolation": {
+      "source": "39ad2b390155f126",
+      "basis": [
+        {
+          "tooltip": [
+            "Immediately: Gain a Bami's Cinder."
+          ],
+          "wiki": [
+            "You can now purchase Hollow Radiance and Sunfire Aegis in spite of the item limit imposed by Immolate."
+          ]
+        },
+        {
+          "tooltip": [
+            "Requirement: Possess <keywordMajor>Sunfire Aegis</keywordMajor> and <keywordMajor>Hollow Radiance</keywordMajor>.",
+            "Reward: Combine <keywordMajor>Sunfire Aegis</keywordMajor> and <keywordMajor>Hollow Radiance</keywordMajor> into <keywordMajor>Void Immolation</keywordMajor>."
+          ],
+          "wiki": [
+            "Quest: Obtain Hollow Radiance and Sunfire Aegis."
+          ]
+        },
+        {
+          "wiki": [
+            "While you have Void Immolation, you will be imposed with Immolate's item limit."
+          ]
+        }
+      ],
+      "points": {
+        "en": [
+          "You immediately receive Bami's Cinder and can buy both Sunfire Aegis and Hollow Radiance despite the Immolate item limit.",
+          "The quest is to own both Sunfire Aegis and Hollow Radiance; once you do, they combine into Void Immolation.",
+          "While you hold Void Immolation, Immolate's item limit applies again."
+        ],
+        "zh-TW": [
+          "你會立即獲得巴米灰燼，且不受獻祭道具數量上限的限制，能同時購買日炎聖盾與虛偽光彩。",
+          "任務是同時持有日炎聖盾與虛偽光彩；達成後，兩者會合成虛空獻祭。",
+          "持有虛空獻祭期間，獻祭的道具上限會重新套用。"
+        ],
+        "zh-CN": [
+          "你会立刻获得斑比的熔渣，且不受献祭装备数量限制的影响，可以同时购买日炎圣盾和璀璨回响。",
+          "任务是同时持有日炎圣盾和璀璨回响；达成后，它们会合成为虚空献祭。",
+          "持有虚空献祭期间，献祭的装备限制会重新生效。"
+        ],
+        "ja": [
+          "即座に「バミ シンダー」を獲得し、「猛火」のアイテム制限にかかわらず「サンファイア イージス」と「ホロウ レディアンス」の両方を購入できる。",
+          "クエストは「サンファイア イージス」と「ホロウ レディアンス」の両方を所持することであり、達成すると両方が組み合わさって「ヴォイドの猛火」になる。",
+          "「ヴォイドの猛火」を所持している間は、再び「猛火」のアイテム制限が適用される。"
+        ],
+        "ko": [
+          "즉시 바미의 불씨를 얻으며, 불사르기 아이템 제한과 무관하게 태양불꽃 방패와 공허한 광휘를 모두 구매할 수 있습니다.",
+          "퀘스트는 태양불꽃 방패와 공허한 광휘를 모두 보유하는 것이며, 둘 다 보유하면 공허의 불길로 합쳐집니다.",
+          "공허의 불길을 보유하는 동안에는 불사르기 아이템 제한이 다시 적용됩니다."
+        ],
+        "de": [
+          "Du erhältst sofort Bamis Glutstein und kannst trotz der Gegenstandsbegrenzung von Brennen sowohl Sonnenfeuer-Ägide als auch Hohler Glanz kaufen.",
+          "Die Quest besteht darin, sowohl Sonnenfeuer-Ägide als auch Hohler Glanz zu besitzen; sobald du beide hast, werden sie zu Leerenbrand kombiniert.",
+          "Solange du Leerenbrand besitzt, gilt die Gegenstandsbegrenzung von Brennen wieder."
+        ],
+        "es": [
+          "Recibes Ceniza de Bami al instante y puedes comprar tanto Égida de Fuego Solar como Resplandor Vacío a pesar del límite de objetos de Inmolar.",
+          "La misión consiste en tener tanto Égida de Fuego Solar como Resplandor Vacío; una vez que los tienes, se combinan en Inmolación del Vacío.",
+          "Mientras tengas Inmolación del Vacío, vuelve a aplicarse el límite de objetos de Inmolar."
+        ],
+        "fr": [
+          "Vous recevez immédiatement des Cendres de Bami et pouvez acheter à la fois Égide solaire et Rayonnement du vide malgré la limite d'objets d'Immolation.",
+          "La quête consiste à posséder à la fois Égide solaire et Rayonnement du vide ; une fois que c'est le cas, ils fusionnent en Immolation du Néant.",
+          "Tant que vous possédez Immolation du Néant, la limite d'objets d'Immolation s'applique de nouveau."
+        ],
+        "pl": [
+          "Natychmiast zdobywasz Żar Bami i możesz kupić jednocześnie Słoneczną Egidę oraz Głuchą Poświatę mimo limitu przedmiotów z Pożogą.",
+          "Zadaniem jest posiadanie zarówno Słonecznej Egidy, jak i Głuchej Poświaty; gdy już je masz, łączą się one w Ofiarowanie Pustki.",
+          "Dopóki masz Ofiarowanie Pustki, ponownie obowiązuje limit przedmiotów z Pożogą."
+        ],
+        "pt-BR": [
+          "Você recebe imediatamente uma Brasa de Bami e pode comprar tanto Égide de Fogo Solar quanto Resplendor Vazio apesar do limite de itens de Imolar.",
+          "A missão é ter tanto Égide de Fogo Solar quanto Resplendor Vazio; assim que você tiver ambos, eles se combinam em Imolação do Vazio.",
+          "Enquanto você estiver com Imolação do Vazio, o limite de itens de Imolar volta a valer."
+        ],
+        "ru": [
+          "Вы мгновенно получаете Пепел Бами и можете купить одновременно Эгиду солнечного пламени и Сияние пустоты, несмотря на ограничение предметов с Изничтожением.",
+          "Задание состоит в том, чтобы иметь одновременно Эгиду солнечного пламени и Сияние пустоты; как только оба предмета окажутся у вас, они объединяются в Изничтожение Бездны.",
+          "Пока у вас есть Изничтожение Бездны, ограничение предметов с Изничтожением снова действует."
+        ],
+        "tr": [
+          "Anında Bami'nin Alevi kazanırsın ve Alev Kusan eşya sınırına rağmen hem Günateşi Kalkanı hem de Donuk Işıltı satın alabilirsin.",
+          "Hedef, hem Günateşi Kalkanı hem de Donuk Işıltı'ya sahip olmaktır; ikisine de sahip olduğunda bunlar birleşerek Hiçlik Ateşi'ne dönüşür.",
+          "Hiçlik Ateşi'ni taşıdığın sürece Alev Kusan eşya sınırı yeniden uygulanır."
+        ],
+        "vi": [
+          "Bạn nhận ngay Tàn Tích Bami và có thể mua đồng thời cả Khiên Thái Dương lẫn Áo Choàng Hắc Quang bất chấp giới hạn trang bị của Hiến Tế.",
+          "Nhiệm vụ là sở hữu cả Khiên Thái Dương và Áo Choàng Hắc Quang; ngay khi có đủ cả hai, chúng sẽ kết hợp thành Hiến Tế Hư Không.",
+          "Trong lúc bạn đang giữ Hiến Tế Hư Không, giới hạn trang bị của Hiến Tế sẽ áp dụng trở lại."
+        ]
+      }
     }
   }
 }
