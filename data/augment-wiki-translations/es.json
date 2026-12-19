@@ -630,8 +630,8 @@
       "text": "Mejora una de las habilidades de tu campeón que tenga un efecto de ataque básico potenciado; el ataque se potencia aún más para aplicar efectos al impacto una segunda vez a los objetivos que alcanza."
     },
     "DoubleTime": {
-      "source": "2b086abdb2afa256",
-      "text": "Infligir daño a un campeón enemigo con dos habilidades distintas en un lapso de 4 seg hace que la segunda habilidad inflija daño mágico adicional equivalente al 10% del maná máximo y aumente de forma permanente tu maná máximo en 25 (4 seg de enfriamiento por objetivo)."
+      "source": "d55c1c4ff75a6f08",
+      "text": "Infligir daño a un campeón enemigo con dos habilidades distintas en un lapso de 4 seg hace que la segunda habilidad inflija daño mágico adicional equivalente al 10% del maná máximo y aumente de forma permanente tu maná máximo en 25. El aumento de maná máximo no puede ocurrir más de una vez cada 4 seg."
     },
     "EmpyreanPromise": {
       "source": "fded3ca3b6f262c4",
@@ -714,8 +714,8 @@
       "text": "Los ataques básicos contra enemigos que impactan a más del 75% de tu alcance de ataque total infligen 22% del DA adicional (+ 20% del PH) de daño físico adicional."
     },
     "HeavyIsTheCrown": {
-      "source": "f318dbeec41e1ff1",
-      "text": "Tu velocidad de movimiento total ahora se reduce un 5% tras 1.5 seg de entrar en combate. A cambio, obtienes 10 de daño de ataque adicional y 25 de poder de habilidad, y tu daño de ataque adicional, tu poder de habilidad y tu velocidad de ataque total aumentan un 10%. La reducción de velocidad de movimiento se elimina tras 7 seg fuera de combate. Lograr un derribo contra un campeón enemigo genera una acumulación de Congoja. Por cada acumulación, el daño de ataque adicional, el poder de habilidad y la velocidad de ataque total aumentan un 5%, y la reducción de velocidad de movimiento total aumenta un 2.5%. La reducción de velocidad de movimiento está limitada al 50%. Pierdes el 50% de las acumulaciones al morir."
+      "source": "d81ecbb978acd3e1",
+      "text": "Tu velocidad de movimiento total ahora se reduce un 5% tras 1.5 seg de entrar en combate. A cambio, obtienes 10 de daño de ataque adicional y 25 de poder de habilidad, y tu daño de ataque adicional, tu poder de habilidad y tu velocidad de ataque total aumentan un 10%. La reducción de velocidad de movimiento se elimina tras 7 seg fuera de combate. Lograr un derribo contra un campeón enemigo genera una acumulación de Congoja. Por cada acumulación, el daño de ataque adicional, el poder de habilidad y la velocidad de ataque total aumentan un 5%, y la reducción de velocidad de movimiento total aumenta un 2.5%. La reducción de velocidad de movimiento está limitada al 50%. Pierdes el 50% de las acumulaciones al morir. La reducción de velocidad de movimiento al entrar en combate se aplica a lo largo de 1.5 seg, creciendo hasta el porcentaje total durante ese tiempo. Al salir de combate, recuperas la velocidad de movimiento perdida a lo largo del mismo tiempo."
     },
     "HextechSoul": {
       "source": "ed6effe65889d66d",
@@ -770,8 +770,8 @@
       "text": "Mejora una de las habilidades de tu campeón que tenga un misil, lo que hace que su misil se divida en dos a lo largo de 0.25 seg al alcanzar el alcance máximo o al volver a lanzarla. Cada uno de los misiles divididos sale en perpendicular en direcciones opuestas y aplica los mismos efectos a los enemigos que alcanza. Los impactos posteriores de misiles del mismo lanzamiento contra el mismo enemigo infligen un 30% del daño. El relanzamiento puede usarse tras 0.15 seg del lanzamiento inicial."
     },
     "MoshMonster": {
-      "source": "078b6c62218e25dc",
-      "text": "Lanzar tu habilidad definitiva te otorga 300 – 750 (según el nivel) de vida adicional al lanzarla y ralentiza un 50% a los enemigos en un radio de 350 unidades a tu alrededor mientras está activa. Además, lograr un derribo contra un campeón enemigo aumenta de forma permanente la vida adicional obtenida en 15 – 30 (según el nivel) y amplía el radio de la ralentización; este aumento se triplica si el derribo se logró mientras tu definitiva estaba activa."
+      "source": "d1d9c191357d6160",
+      "text": "Te potencias mientras dura tu habilidad definitiva, lo que te otorga 300 – 750 (según el nivel) de vida adicional y ralentiza un 50% a los enemigos en un radio de 350 unidades a tu alrededor. Además, lograr un derribo contra un campeón enemigo aumenta de forma permanente la vida adicional obtenida en 15 – 30 (según el nivel) y amplía el radio de la ralentización; este aumento se triplica si el derribo se logró mientras tu definitiva estaba activa."
     },
     "MysticGuard": {
       "source": "f140ce76cc59d64a",

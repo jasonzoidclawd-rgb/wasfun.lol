@@ -630,8 +630,8 @@
       "text": "Nâng cấp một Kỹ Năng của tướng có hiệu ứng cường hóa Đòn Đánh, tăng cường thêm đòn đánh đó để áp dụng hiệu ứng Trên Đòn Đánh lên mục tiêu trúng phải lần thứ hai."
     },
     "DoubleTime": {
-      "source": "2b086abdb2afa256",
-      "text": "Gây sát thương lên một tướng địch bằng hai Kỹ Năng khác nhau trong vòng 4 giây khiến Kỹ Năng thứ hai gây thêm sát thương phép bằng 10% Năng Lượng tối đa và tăng vĩnh viễn Năng Lượng tối đa của bạn thêm 25 (4 giây hồi chiêu trên mỗi mục tiêu)."
+      "source": "d55c1c4ff75a6f08",
+      "text": "Gây sát thương lên một tướng địch bằng hai Kỹ Năng khác nhau trong vòng 4 giây khiến Kỹ Năng thứ hai gây thêm sát thương phép bằng 10% Năng Lượng tối đa và tăng vĩnh viễn Năng Lượng tối đa của bạn thêm 25. Việc tăng Năng Lượng tối đa không thể xảy ra quá một lần mỗi 4 giây."
     },
     "EmpyreanPromise": {
       "source": "fded3ca3b6f262c4",
@@ -714,8 +714,8 @@
       "text": "Đòn Đánh lên kẻ địch trúng ở khoảng cách xa hơn 75% tổng Tầm Đánh của bạn gây thêm 22% SMCK cộng thêm (+ 20% SMPT) sát thương vật lý cộng thêm."
     },
     "HeavyIsTheCrown": {
-      "source": "f318dbeec41e1ff1",
-      "text": "Tổng Tốc Độ Di Chuyển của bạn giờ bị giảm 5% sau 1,5 giây kể từ khi vào giao tranh. Đổi lại, bạn nhận 10 Sức Mạnh Công Kích cộng thêm và 25 Sức Mạnh Phép Thuật, đồng thời Sức Mạnh Công Kích cộng thêm, Sức Mạnh Phép Thuật và tổng Tốc Độ Đánh của bạn được tăng 10%. Mức giảm Tốc Độ Di Chuyển được loại bỏ sau 7 giây thoát khỏi giao tranh. Tham gia hạ gục một tướng địch tạo một cộng dồn Gánh Nặng. Với mỗi cộng dồn, Sức Mạnh Công Kích cộng thêm, Sức Mạnh Phép Thuật và tổng Tốc Độ Đánh được tăng 5%, và mức giảm tổng Tốc Độ Di Chuyển tăng 2,5%. Mức giảm Tốc Độ Di Chuyển bị giới hạn ở 50%. Mất 50% số cộng dồn khi tử trận."
+      "source": "d81ecbb978acd3e1",
+      "text": "Tổng Tốc Độ Di Chuyển của bạn giờ bị giảm 5% sau 1,5 giây kể từ khi vào giao tranh. Đổi lại, bạn nhận 10 Sức Mạnh Công Kích cộng thêm và 25 Sức Mạnh Phép Thuật, đồng thời Sức Mạnh Công Kích cộng thêm, Sức Mạnh Phép Thuật và tổng Tốc Độ Đánh của bạn được tăng 10%. Mức giảm Tốc Độ Di Chuyển được loại bỏ sau 7 giây thoát khỏi giao tranh. Tham gia hạ gục một tướng địch tạo một cộng dồn Gánh Nặng. Với mỗi cộng dồn, Sức Mạnh Công Kích cộng thêm, Sức Mạnh Phép Thuật và tổng Tốc Độ Đánh được tăng 5%, và mức giảm tổng Tốc Độ Di Chuyển tăng 2,5%. Mức giảm Tốc Độ Di Chuyển bị giới hạn ở 50%. Mất 50% số cộng dồn khi tử trận. Mức giảm Tốc Độ Di Chuyển khi vào giao tranh được áp dụng dần trong 1,5 giây, tăng lên đến tổng phần trăm trong khoảng thời gian đó. Khi thoát khỏi giao tranh, Tốc Độ Di Chuyển đã mất được hồi phục trong cùng khoảng thời gian."
     },
     "HextechSoul": {
       "source": "ed6effe65889d66d",
@@ -770,8 +770,8 @@
       "text": "Nâng cấp một Kỹ Năng của tướng có đường đạn, cường hóa đường đạn của kỹ năng đó để tách làm hai trong 0,25 giây khi đạt tầm tối đa, hoặc khi Tái Kích Hoạt. Mỗi đường đạn tách ra bay vuông góc theo hai hướng ngược nhau và áp dụng cùng hiệu ứng lên kẻ địch trúng phải. Các lần trúng đường đạn tiếp theo từ cùng một lần thi triển lên cùng một kẻ địch gây 30% sát thương. Có thể Tái Kích Hoạt sau 0,15 giây kể từ lần thi triển đầu."
     },
     "MoshMonster": {
-      "source": "078b6c62218e25dc",
-      "text": "Thi triển Chiêu Cuối cho bạn 300 – 750 (theo cấp) Máu cộng thêm ngay khi thi triển và Làm Chậm 50% các kẻ địch trong phạm vi 350 đơn vị quanh bạn khi nó đang hoạt động. Ngoài ra, tham gia hạ gục một tướng địch tăng vĩnh viễn lượng Máu cộng thêm nhận được thêm 15 – 30 (theo cấp) và mở rộng bán kính Làm Chậm, nhân ba nếu lần tham gia hạ gục diễn ra khi Chiêu Cuối của bạn đang hoạt động."
+      "source": "d1d9c191357d6160",
+      "text": "Được cường hóa trong suốt thời gian Chiêu Cuối của bạn, nhận 300 – 750 (theo cấp) Máu cộng thêm và Làm Chậm 50% các kẻ địch trong phạm vi 350 đơn vị quanh bạn. Ngoài ra, tham gia hạ gục một tướng địch tăng vĩnh viễn lượng Máu cộng thêm nhận được thêm 15 – 30 (theo cấp) và mở rộng bán kính Làm Chậm, nhân ba nếu lần tham gia hạ gục diễn ra khi Chiêu Cuối của bạn đang hoạt động."
     },
     "MysticGuard": {
       "source": "f140ce76cc59d64a",

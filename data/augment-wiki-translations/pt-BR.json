@@ -630,8 +630,8 @@
       "text": "Aprimora uma das habilidades do seu Campeão que tenha um efeito de ataque básico fortalecido, melhorando ainda mais o ataque para aplicar efeitos ao contato uma segunda vez nos alvos atingidos."
     },
     "DoubleTime": {
-      "source": "2b086abdb2afa256",
-      "text": "Causar dano a um Campeão inimigo com duas habilidades diferentes em até 4 segundos faz com que a segunda habilidade cause Dano Mágico adicional equivalente a 10% do Mana máximo e aumente permanentemente seu Mana máximo em 25 (4 segundos de Tempo de Recarga por alvo)."
+      "source": "d55c1c4ff75a6f08",
+      "text": "Causar dano a um Campeão inimigo com duas habilidades diferentes em até 4 segundos faz com que a segunda habilidade cause Dano Mágico adicional equivalente a 10% do Mana máximo e aumente permanentemente seu Mana máximo em 25. O aumento de Mana máximo não pode ocorrer mais de uma vez a cada 4 segundos."
     },
     "EmpyreanPromise": {
       "source": "fded3ca3b6f262c4",
@@ -714,8 +714,8 @@
       "text": "Ataques básicos contra inimigos atingidos a mais de 75% do seu Alcance de Ataque total causam 22% do DdA adicional (+ 20% do PdH) de Dano Físico adicional."
     },
     "HeavyIsTheCrown": {
-      "source": "f318dbeec41e1ff1",
-      "text": "Sua Velocidade de Movimento total agora é reduzida em 5% após 1,5 segundo em combate. Em troca, você recebe 10 de Dano de Ataque adicional e 25 de Poder de Habilidade, e seu Dano de Ataque adicional, Poder de Habilidade e Velocidade de Ataque total aumentam em 10%. A redução de Velocidade de Movimento é removida após 7 segundos fora de combate. Participar de uma eliminação de um Campeão inimigo gera um acúmulo de Fardo. Para cada acúmulo, o Dano de Ataque adicional, o Poder de Habilidade e a Velocidade de Ataque total aumentam em 5%, e a redução da Velocidade de Movimento total aumenta em 2,5%. A redução de Velocidade de Movimento é limitada a 50%. Perde 50% dos acúmulos ao morrer."
+      "source": "d81ecbb978acd3e1",
+      "text": "Sua Velocidade de Movimento total agora é reduzida em 5% após 1,5 segundo em combate. Em troca, você recebe 10 de Dano de Ataque adicional e 25 de Poder de Habilidade, e seu Dano de Ataque adicional, Poder de Habilidade e Velocidade de Ataque total aumentam em 10%. A redução de Velocidade de Movimento é removida após 7 segundos fora de combate. Participar de uma eliminação de um Campeão inimigo gera um acúmulo de Fardo. Para cada acúmulo, o Dano de Ataque adicional, o Poder de Habilidade e a Velocidade de Ataque total aumentam em 5%, e a redução da Velocidade de Movimento total aumenta em 2,5%. A redução de Velocidade de Movimento é limitada a 50%. Perde 50% dos acúmulos ao morrer. A redução de Velocidade de Movimento ao entrar em combate é aplicada ao longo de 1,5 segundo, crescendo até o percentual total durante esse período. Sair de combate recupera a Velocidade de Movimento perdida ao longo do mesmo período."
     },
     "HextechSoul": {
       "source": "ed6effe65889d66d",
@@ -770,8 +770,8 @@
       "text": "Aprimora uma das habilidades do seu Campeão que tem um projétil, fortalecendo o projétil da habilidade para se dividir em dois ao longo de 0,25 segundo ao atingir o alcance máximo ou ao ser reconjurado. Cada um dos projéteis divididos é disparado perpendicularmente em direções opostas e aplica os mesmos efeitos aos inimigos atingidos. Acertos subsequentes de projéteis da mesma conjuração contra o mesmo inimigo causam 30% do dano. A reconjuração pode ser usada 0,15 segundo após a conjuração inicial."
     },
     "MoshMonster": {
-      "source": "078b6c62218e25dc",
-      "text": "Conjurar sua ultimate concede a você 300 – 750 (com base no nível) de Vida adicional ao conjurar e aplica 50% de Lentidão a inimigos a até 350 unidades de você enquanto ela estiver ativa. Além disso, participar de uma eliminação de um Campeão inimigo aumenta permanentemente a Vida adicional recebida em 15 – 30 (com base no nível) e expande o raio da Lentidão, valores triplicados se a eliminação ocorrer enquanto sua ultimate estiver ativa."
+      "source": "d1d9c191357d6160",
+      "text": "Fique fortalecido enquanto sua ultimate durar, recebendo 300 – 750 (com base no nível) de Vida adicional e aplicando 50% de Lentidão a inimigos a até 350 unidades de você. Além disso, participar de uma eliminação de um Campeão inimigo aumenta permanentemente a Vida adicional recebida em 15 – 30 (com base no nível) e expande o raio da Lentidão, valores triplicados se a eliminação ocorrer enquanto sua ultimate estiver ativa."
     },
     "MysticGuard": {
       "source": "f140ce76cc59d64a",

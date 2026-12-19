@@ -630,8 +630,8 @@
       "text": "Şampiyonunun güçlendirilmiş normal saldırı etkisine sahip yeteneklerinden birini geliştirir; saldırıyı daha da güçlendirerek isabet ettiği hedeflere isabet etkilerini ikinci kez uygulamasını sağlar."
     },
     "DoubleTime": {
-      "source": "2b086abdb2afa256",
-      "text": "Bir rakip şampiyona 4 saniye içinde iki ayrı yetenekle hasar vermek, ikinci yeteneğin azami mananın %10'u kadar ilave büyü hasarı vermesini sağlar ve azami mananı kalıcı olarak 25 arttırır (hedef başına 4 saniye bekleme süresi)."
+      "source": "d55c1c4ff75a6f08",
+      "text": "Bir rakip şampiyona 4 saniye içinde iki ayrı yetenekle hasar vermek, ikinci yeteneğin azami mananın %10'u kadar ilave büyü hasarı vermesini sağlar ve azami mananı kalıcı olarak 25 arttırır. Azami mana artışı 4 saniyede en fazla bir kez gerçekleşebilir."
     },
     "EmpyreanPromise": {
       "source": "fded3ca3b6f262c4",
@@ -714,8 +714,8 @@
       "text": "Toplam saldırı menzilinin %75'inden daha uzaktan isabet eden rakiplere yapılan normal saldırılar %22 ilave saldırı gücü (+ %20 yetenek gücü) ilave fiziksel hasar verir."
     },
     "HeavyIsTheCrown": {
-      "source": "f318dbeec41e1ff1",
-      "text": "Çatışmaya girdikten 1,5 saniye sonra toplam hareket hızın artık %5 azalır. Karşılığında 10 ilave saldırı gücü ve 25 yetenek gücü kazanırsın; ilave saldırı gücün, yetenek gücün ve toplam saldırı hızın %10 artar. Hareket hızı azalması, 7 saniye çatışma dışında kaldıktan sonra kalkar. Bir rakip şampiyonu alt etmek bir Külfet yükü oluşturur. Her yük için ilave saldırı gücü, yetenek gücü ve toplam saldırı hızı %5 artar ve toplam hareket hızı azalması %2,5 artar. Hareket hızı azalması en fazla %50 olabilir. Katledildiğinde yüklerinin %50'sini kaybedersin."
+      "source": "d81ecbb978acd3e1",
+      "text": "Çatışmaya girdikten 1,5 saniye sonra toplam hareket hızın artık %5 azalır. Karşılığında 10 ilave saldırı gücü ve 25 yetenek gücü kazanırsın; ilave saldırı gücün, yetenek gücün ve toplam saldırı hızın %10 artar. Hareket hızı azalması, 7 saniye çatışma dışında kaldıktan sonra kalkar. Bir rakip şampiyonu alt etmek bir Külfet yükü oluşturur. Her yük için ilave saldırı gücü, yetenek gücü ve toplam saldırı hızı %5 artar ve toplam hareket hızı azalması %2,5 artar. Hareket hızı azalması en fazla %50 olabilir. Katledildiğinde yüklerinin %50'sini kaybedersin. Çatışmaya girince oluşan hareket hızı azalması 1,5 saniye boyunca kademeli olarak uygulanır ve bu sürede toplam yüzdeye ulaşır. Çatışmadan çıkınca kaybedilen hareket hızı aynı süre boyunca geri kazanılır."
     },
     "HextechSoul": {
       "source": "ed6effe65889d66d",
@@ -770,8 +770,8 @@
       "text": "Şampiyonunun atışa sahip yeteneklerinden birini geliştirir; yeteneğin atışı azami menzile ulaştığında veya yeniden kullanıldığında 0,25 saniye içinde ikiye bölünür. Bölünen atışların her biri birbirine zıt yönlerde dik olarak ilerler ve isabet ettiği rakiplere aynı etkileri uygular. Aynı kullanımdan aynı rakibe yapılan sonraki atış isabetleri %30 hasar verir. Yeniden kullanım, ilk kullanımdan 0,15 saniye sonra yapılabilir."
     },
     "MoshMonster": {
-      "source": "078b6c62218e25dc",
-      "text": "Ultini kullanmak, kullanım anında sana 300 – 750 (seviyeye bağlı olarak) ilave can kazandırır ve ulti etkinken 350 birim içindeki rakipleri %50 yavaşlatır. Ayrıca bir rakip şampiyonu alt etmek kazanılan ilave canı kalıcı olarak 15 – 30 (seviyeye bağlı olarak) arttırır ve yavaşlatmanın yarıçapını genişletir; alt etme ultin etkinken yapıldıysa bu artış üç katına çıkar."
+      "source": "d1d9c191357d6160",
+      "text": "Ultin süresince güçlenirsin; 300 – 750 (seviyeye bağlı olarak) ilave can kazanırsın ve 350 birim içindeki rakipleri %50 yavaşlatırsın. Ayrıca bir rakip şampiyonu alt etmek kazanılan ilave canı kalıcı olarak 15 – 30 (seviyeye bağlı olarak) arttırır ve yavaşlatmanın yarıçapını genişletir; alt etme ultin etkinken yapıldıysa bu artış üç katına çıkar."
     },
     "MysticGuard": {
       "source": "f140ce76cc59d64a",
