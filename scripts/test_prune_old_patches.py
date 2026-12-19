@@ -160,6 +160,47 @@ class PruneTests(unittest.TestCase):
         self.assertEqual(report["notInBigQuery"], 1)
         self.assertEqual(sorted(db.matches), ["g1"])
 
+    def test_compact_rewrites_each_match_table_and_retries_a_lock_timeout(self):
+        seen, failed = [], set()
+
+        def db(sql):
+            seen.append(sql)
+            if sql == p.DB_SIZE_SQL:
+                return "1000" if not any(s.startswith("vacuum") for s in seen) else "400"
+            if sql in (p.SIZES_SQL,):
+                return "{}"
+            if sql == p.WAL_SQL:
+                return "0"
+            if sql.startswith("vacuum") and "matches" in sql and "matches" not in failed:
+                failed.add("matches")
+                raise RuntimeError("psql exited 1: ERROR:  canceling statement due to lock timeout")
+            return ""
+
+        slept = []
+        report = p.compact(db, sleep=slept.append)
+        vacuums = [s for s in seen if s.startswith("vacuum")]
+        self.assertEqual(vacuums, ["vacuum (full, analyze) public.telemetry_participants",
+                                   "vacuum (full, analyze) public.telemetry_matches",
+                                   "vacuum (full, analyze) public.telemetry_matches",
+                                   "vacuum (full, analyze) public.telemetry_round_choices"])
+        self.assertEqual(report["tables"]["telemetry_matches"]["attempts"], 2)
+        self.assertEqual((report["databaseBefore"], report["databaseAfter"]), (1000, 400))
+        self.assertEqual(slept, [60])
+
+    def test_compact_stops_on_any_other_error(self):
+        def db(sql):
+            if sql.startswith("vacuum"):
+                raise RuntimeError("psql exited 1: ERROR:  could not extend file: No space left on device")
+            return "0" if sql in (p.DB_SIZE_SQL, p.WAL_SQL) else "{}"
+        with self.assertRaisesRegex(RuntimeError, "No space"):
+            p.compact(db, sleep=lambda s: None)
+
+    def test_psql_passes_extra_settings_before_the_statement(self):
+        argv = []
+        p.Psql("postgres://x", "psql", run=lambda a: argv.extend(a) or "",
+               settings=("set lock_timeout = '20s'",))("vacuum x")
+        self.assertLess(argv.index("set lock_timeout = '20s'"), argv.index("vacuum x"))
+
     def test_psql_sets_work_mem_so_sorts_stay_off_disk(self):
         argv = []
         p.Psql("postgres://x", "psql", run=lambda a: argv.extend(a) or "")("select 1")
