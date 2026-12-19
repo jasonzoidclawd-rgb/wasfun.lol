@@ -9156,5 +9156,346 @@
   "measure": "實戰或回放觀測：V140：拿小蜜蜂！！！＋祕術拳擊的艾希，大絕在冷卻中、蜂巢炸開後那 1 秒沒有普攻時，讀大絕剩餘冷卻在蜂群 4 跳前後的差，再扣掉經過的時間：約 5 = 全額、約 2 = 吃 40%、0 = 不觸發（剩不到 0.5 秒時看 MinCDR 下限，和 V89 一起看）",
   "patch": "26.24",
   "checked_at": "2026-12-18"
+ },
+ {
+  "id": "fytzjy-w-BG940VYSI-sivir-archmage-qe-haste",
+  "creator": "fytzjy",
+  "video_id": "w-BG940VYSI",
+  "url": "https://www.youtube.com/watch?v=w-BG940VYSI",
+  "t": "0:27",
+  "claim": "希維爾拿大法師要 Q、E 互相刷新，約需 350 技能急速（W 路線約 200）；再拿到土司和起司（E +100 急速）約 210 就夠。",
+  "champion": "sivir",
+  "augment": "archmage",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/abilities.json sivir stats.cooldown (Q 14-10, W 12, E 24-18); data/internal/cdragon-augment-latest.json ARAM_Archmage RefundPercent 0.3; ARAM_BreadAndCheese EAbilityHaste 100",
+    "note": "冷卻與退還比例 Riot 檔案都有；影片的 350 / 210 門檻是怎麼算出來的沒說。缺口兩個：大法師退的是基礎冷卻還是急速後的冷卻（待驗 V31），以及「隨機另一招」會不會抽到不在冷卻中的 W、R（V32 同一類），抽到就浪費一次。影片畫面沒有冷卻秒數，無法從影片算出比例。不另開待驗，併入 V31"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "退基礎冷卻",
+    "formula": "350 急速時放一次 Q（基礎 10 秒）退給 E 的秒數 = 0.3 × 10",
+    "expected": 3.0
+   },
+   {
+    "hypothesis": "退急速後冷卻",
+    "formula": "0.3 × 10 × 100 / (100 + 350)",
+    "expected": 0.67
+   }
+  ],
+  "measure": "實戰或回放觀測：同 V31：遇到拿大法師的希維爾，讀面板急速 H，E 在冷卻中時放 Q 且抽中 E，記 E 冷卻跳掉的秒數 S：S ÷ (0.3 × Q 基礎冷卻) = 1 退基礎、= 100/(100+H) 退急速後",
+  "patch": "26.24",
+  "checked_at": "2026-12-19"
+ },
+ {
+  "id": "fytzjy-w-BG940VYSI-sivir-q-crit-scaling",
+  "creator": "fytzjy",
+  "video_id": "w-BG940VYSI",
+  "url": "https://www.youtube.com/watch?v=w-BG940VYSI",
+  "t": "0:55",
+  "claim": "希維爾 Q 的傷害吃暴擊率，暴擊越高 Q 越痛，所以大法師希維爾出暴擊裝。",
+  "champion": "sivir",
+  "kind": "mechanic",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "python3 scripts/cdragon_formulas.py champion sivir --slot Q: SivirQ CritRatio 0.4, calculations CritScaling = CritRatio × mStat 8, PreCritDamage",
+    "note": "檔案有 CritScaling（0.4 × stat 8），stat 8 是暴擊率是我們的屬性代碼表讀出來的，CritScaling 怎麼乘到 PreCritDamage 檔案沒寫，所以方向相同但未驗證"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-19"
+ },
+ {
+  "id": "fytzjy-uQLx08u2Np0-wod-vamp-nerf-pbe",
+  "creator": "fytzjy",
+  "video_id": "uQLx08u2Np0",
+  "url": "https://www.youtube.com/watch?v=uQLx08u2Np0",
+  "t": "0:11",
+  "claim": "下個版本（27.1，PBE）命運武器再削：每次擊殺給的生命偷取降 40%、全能吸血降 60%；兩種屬性的裝備每次從 2.5% 變 1.5% 吸血、2.5% 變 1% 全能吸血，三種屬性的從 1.67% 變 1% / 0.67%。",
+  "augment": "weapon-of-destiny",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-pbe.json (17.1.8493427) vs cdragon-augment-latest.json (26.24) WeaponOfDestiny values UpgradeLifesteal 0.25→0.15, UpgradeOmnivamp 0.25→0.1; public/data/weapon-of-destiny.json goldValue 200, baselineGold 1000",
+    "note": "PBE 檔案的兩個值和影片的降幅一致（-40% / -60%）；每件數字是我們用 200 金平均分給裝備可升級屬性的規則（wiki）算的：2 種屬性 100/1000 × 0.25 = 2.5% → 1.5% / 1%，3 種 66.7/1000 × 0.25 = 1.67% → 1% / 0.67%，和影片相同。PBE 還沒上線，所以未驗證"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-19"
+ },
+ {
+  "id": "fytzjy-uQLx08u2Np0-big-shot-flat-ad-55-pbe",
+  "creator": "fytzjy",
+  "video_id": "uQLx08u2Np0",
+  "url": "https://www.youtube.com/watch?v=uQLx08u2Np0",
+  "t": "0:59",
+  "claim": "27.1 PBE：狂暴一擊拿掉 10% 額外物攻，固定物攻從 40 提高到 55。",
+  "augment": "big-shot",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-pbe.json BigShot values FlatAD 40→55; tooltip 不再有 @Calc_Bonus_AD@（26.24 的 {cdab7380} 0.1 仍在 formulas）",
+    "note": "PBE 檔案和影片一致；百分比物攻那一行從說明拿掉了，但 0.1 的公式欄位還留著，實際還算不算要等上線（缺口）"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-19"
+ },
+ {
+  "id": "fytzjy-uQLx08u2Np0-ok-boomerang-ratios-pbe",
+  "creator": "fytzjy",
+  "video_id": "uQLx08u2Np0",
+  "url": "https://www.youtube.com/watch?v=uQLx08u2Np0",
+  "t": "1:28",
+  "claim": "27.1 PBE：棒棒回力鏢額外物攻係數 30% → 35%、魔攻係數 20% → 25%。",
+  "augment": "ok-boomerang",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-pbe.json ARAM_OkBoomerang formulas Damage.1.Coefficient 0.3→0.35 (Stat 2, StatFormula 2), Damage.2.Coefficient 0.2→0.25",
+    "note": "PBE 檔案兩個係數和影片一致；Stat 2 / StatFormula 2 = 額外物攻是我們的屬性代碼表讀的。影片只說「回力鏢」，對到棒棒回力鏢是我們的判斷"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-19"
+ },
+ {
+  "id": "fytzjy-uQLx08u2Np0-riftmaker-pbe",
+  "creator": "fytzjy",
+  "video_id": "uQLx08u2Np0",
+  "url": "https://www.youtube.com/watch?v=uQLx08u2Np0",
+  "t": "1:11",
+  "claim": "27.1 PBE：裂隙製造者改成 300 生命＋常駐 10% 全能吸血（原本 350 生命＋15 技能急速），額外生命轉魔攻 2% → 2.5%，被動改成打英雄後每秒多一點真實傷害。",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-item-pbe.json 4633 / 224633 description vs cdragon-item-latest.json（350 Health + 15 Ability Haste → 300 Health + 10% Omnivamp；Void Infusion 2% → 2.5%；新被動 Infinity 每秒 +0.7% 真實傷害；4633 價格 3100 → 3200）",
+    "note": "PBE 檔案和影片一致；影片沒提 4633 漲價 100 金。PBE 還沒上線，所以未驗證"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-19"
+ },
+ {
+  "id": "fytzjy-uQLx08u2Np0-rise-window-8s-pbe",
+  "creator": "fytzjy",
+  "video_id": "uQLx08u2Np0",
+  "url": "https://www.youtube.com/watch?v=uQLx08u2Np0",
+  "t": "1:24",
+  "claim": "27.1 PBE：崛起（登峰造極境）擊殺後可以再放一次技能的時間從 5 秒延長到 8 秒。",
+  "augment": "rise",
+  "kind": "number",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json / cdragon-augment-pbe.json：兩邊都沒有 RISE 這張卡的條目",
+    "note": "缺口：我們的 CDragon 增幅檔沒有崛起，live 和 PBE 都查不到秒數，所以 5 → 8 秒對不了。27.1 的 Riot 公告或補上這張卡的檔案就能定案，不另開待驗"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "沒改（影片錯）",
+    "formula": "擊殺後再施放窗口",
+    "expected": 5.0
+   },
+   {
+    "hypothesis": "改成 8 秒（影片）",
+    "formula": "擊殺後再施放窗口",
+    "expected": 8.0
+   }
+  ],
+  "measure": "實戰或回放觀測：27.1 上線後，拿崛起的玩家用強化技能擊殺後，從擊殺到再施放提示消失的秒數：約 5 = 沒改、約 8 = 改了",
+  "patch": "26.24",
+  "checked_at": "2026-12-19"
+ },
+ {
+  "id": "fytzjy-uQLx08u2Np0-armor-mr-per-level-pbe",
+  "creator": "fytzjy",
+  "video_id": "uQLx08u2Np0",
+  "url": "https://www.youtube.com/watch?v=uQLx08u2Np0",
+  "t": "1:35",
+  "claim": "27.1 PBE：大混戰所有英雄每升一級多 1 點護甲和 1 點魔抗。",
+  "kind": "number",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-pbe.json vs cdragon-champion-latest.json base_stats：只有 10 隻英雄 armorPerLevel 有變（例：id 92 4.4 → 4.7），不是全體 +1；data/internal/champion-mode-balance.json 沒有 PBE 資料",
+    "note": "缺口：模式專屬的屬性調整不在英雄基礎屬性檔，我們也沒有 PBE 的模式平衡資料，所以檔案看不出全體 +1。27.1 的 Riot 公告能定案，不另開待驗"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "全體每級 +1（影片）",
+    "formula": "同一隻英雄沒買防具時，升一級護甲增加量 − 檔案 armorPerLevel",
+    "expected": 1.0
+   },
+   {
+    "hypothesis": "沒有全體調整",
+    "formula": "同上",
+    "expected": 0.0
+   }
+  ],
+  "measure": "實戰或回放觀測：27.1 上線後的回放，挑一隻沒買任何護甲、也沒有護甲增幅的英雄，讀升級前後面板護甲差，扣掉檔案的 armorPerLevel：約 1 = 有全體 +1、0 = 沒有",
+  "patch": "26.24",
+  "checked_at": "2026-12-19"
+ },
+ {
+  "id": "fytzjy-uQLx08u2Np0-zoe-passive-ap-pbe",
+  "creator": "fytzjy",
+  "video_id": "uQLx08u2Np0",
+  "url": "https://www.youtube.com/watch?v=uQLx08u2Np0",
+  "t": "1:41",
+  "claim": "27.1 PBE：大混戰專屬調整，柔依被動的魔攻係數從 20% 提高到 40%。",
+  "champion": "zoe",
+  "kind": "number",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-champion-pbe.json vs cdragon-champion-latest.json：柔依的技能數值沒有任何差異；data/internal/champion-mode-balance.json zoe mayhem 只有傷害倍率 1.1 / 0.95",
+    "note": "缺口：模式專屬的技能係數改動不在我們的 PBE 英雄檔，也沒有 PBE 模式平衡資料，所以 20% → 40% 對不了。27.1 Riot 公告能定案，不另開待驗"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "20%（沒改）",
+    "formula": "被動強化普攻傷害對同一目標，魔攻每多 100 的傷害增加量 ÷ 100",
+    "expected": 0.2
+   },
+   {
+    "hypothesis": "40%（影片）",
+    "formula": "同上",
+    "expected": 0.4
+   }
+  ],
+  "measure": "實戰或回放觀測：27.1 上線後，柔依被動那一下普攻的傷害跳字，兩次之間魔攻差 ΔAP、傷害差 ΔD（同一目標、扣掉抗性），ΔD ÷ ΔAP：約 0.2 = 沒改、約 0.4 = 改了",
+  "patch": "26.24",
+  "checked_at": "2026-12-19"
+ },
+ {
+  "id": "xianyanbao-DI-GqKDlHGU-gift-of-the-drowned",
+  "creator": "xianyanbao",
+  "video_id": "DI-GqKDlHGU",
+  "url": "https://www.youtube.com/watch?v=DI-GqKDlHGU",
+  "t": "1:03",
+  "claim": "溺者贈禮把額外生命換成穿甲，另外本身給穿甲、滿級 25 點（約兩件穿甲裝），所以泰隆沒穿甲時改買生命裝也能堆到上百穿甲。",
+  "champion": "talon",
+  "augment": "gift-of-the-drowned",
+  "kind": "mechanic",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "wiki",
+    "ref": "public/data/augments.json gift-of-the-drowned wikiDescription（每 1 額外生命 0.05 穿甲；另給 10-25 穿甲，依等級）",
+    "note": "wiki 和影片一致（滿級 25）；data/internal/cdragon-augment-latest.json 沒有這張卡的條目，Riot 檔案對不了（缺口）。照 wiki：要從生命換到 75 穿甲需 1500 額外生命"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-19"
+ },
+ {
+  "id": "xianyanbao-RuShY6fVN2g-tahm-mystic-punch-ethereal-q",
+  "creator": "xianyanbao",
+  "video_id": "RuShY6fVN2g",
+  "url": "https://www.youtube.com/watch?v=RuShY6fVN2g",
+  "t": "0:18",
+  "claim": "塔姆拿祕術拳擊＋幻影武器，再堆 150 技能急速，Q 打中就退自己的冷卻，可以幾乎無限 Q。",
+  "champion": "tahmkench",
+  "augment": "mystic-punch",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/abilities.json tahmkench Q cooldown 7-5; data/internal/cdragon-augment-latest.json ARAM_MysticPunch CooldownRefund 1.25, MinCDR 0.5; public/data/augments.json ethereal-weapon wikiDescription（技能套用攻擊特效，每目標 1 秒冷卻）",
+    "note": "150 急速時 Q 滿級冷卻 5 × 100/250 = 2 秒；缺口和 V47 同一類：祕術拳擊寫「普攻」命中，幻影武器讓技能套用的攻擊特效算不算。算的話每次 Q 打中英雄退 1.25 秒，剩約 0.75 秒，接近連放但不是無限。影片畫面沒有冷卻秒數，無法從影片算出比例。不另開待驗，併入 V47"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "技能套用的攻擊特效也觸發祕術拳擊",
+    "formula": "5 × 100/250 − 1.25",
+    "expected": 0.75
+   },
+   {
+    "hypothesis": "不觸發",
+    "formula": "5 × 100/250",
+    "expected": 2.0
+   }
+  ],
+  "measure": "實戰或回放觀測：同 V47：拿這兩張卡的塔姆，連續兩次 Q 都打中英雄、中間沒有普攻時，兩次施放間隔秒數：約 0.75 = 觸發、約 2 = 不觸發（另讀面板急速換算）",
+  "patch": "26.24",
+  "checked_at": "2026-12-19"
+ },
+ {
+  "id": "xianyanbao-RuShY6fVN2g-tahm-crimson-cobalt-ethereal",
+  "creator": "xianyanbao",
+  "video_id": "RuShY6fVN2g",
+  "url": "https://www.youtube.com/watch?v=RuShY6fVN2g",
+  "t": "0:24",
+  "claim": "塔姆拿幻影武器＋血色鈷石（強化 Q）也能做到一樣的無限 Q。",
+  "champion": "tahmkench",
+  "augment": "crimson-cobalt",
+  "kind": "interaction",
+  "status": "needs_test",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "data/internal/cdragon-augment-latest.json CrimsonCobalt Debuff_Duration 4, Calc_Cooldown_Refund 0.65（tooltip：Attacking a marked enemy consumes the mark）；public/data/augments.json crimson-cobalt wikiDescription（next basic attack on-hit）、ethereal-weapon",
+    "note": "血色鈷石要「攻擊」帶標記的敵人才消耗標記、退 Q 總冷卻的 65%。缺口三個：幻影武器讓 Q 套用的攻擊特效算不算「攻擊」；同一下 Q 先上標記還是先套攻擊特效（先套就消耗不到這一下的標記）；65% 是基礎還是急速後的總冷卻。影片畫面沒有冷卻秒數，無法從影片算出比例。待驗 V141"
+   }
+  ],
+  "predictions": [
+   {
+    "hypothesis": "Q 的攻擊特效會消耗標記，退急速後總冷卻 65%",
+    "formula": "150 急速時 Q 冷卻 2 秒，每次打中剩 2 × 0.35",
+    "expected": 0.7
+   },
+   {
+    "hypothesis": "技能攻擊特效不消耗標記（或同一下先套特效後上標記）",
+    "formula": "Q 冷卻不變",
+    "expected": 2.0
+   }
+  ],
+  "measure": "實戰或回放觀測：V141：拿幻影武器＋血色鈷石（Q）的塔姆，連續兩次 Q 都打中同一英雄、中間沒有普攻時，第二次 Q 打中後到下一次 Q 的間隔，除以面板 Q 冷卻：約 0.35 = 消耗標記、約 1 = 不消耗",
+  "patch": "26.24",
+  "checked_at": "2026-12-19"
+ },
+ {
+  "id": "pobe-PfRbPp_2DJc-wod-dominik-per-upgrade",
+  "creator": "pobe",
+  "video_id": "PfRbPp_2DJc",
+  "url": "https://www.youtube.com/watch?v=PfRbPp_2DJc",
+  "t": "0:01",
+  "claim": "命運武器做在多米尼克領主的致意上，每次升級多 1% 物理穿透（另加 2 物攻、1.67% 暴擊）。",
+  "champion": "jinx",
+  "augment": "weapon-of-destiny",
+  "kind": "number",
+  "status": "unverified",
+  "evidence": [
+   {
+    "source_kind": "riot_game_data",
+    "ref": "public/data/weapon-of-destiny.json（goldValue 200、baselineGold 1000、UpgradeAD 30、UpgradeArmorPenPercent 0.15、UpgradeCritChance 0.25）；data/internal/cdragon-item-latest.json 3036（35 物攻、35% 穿甲、25% 暴擊）；src/lib/augments/weapon-of-destiny.ts 平分規則（wiki）",
+    "note": "200 金平分給 3 種屬性：66.7/1000 × 0.15 = 1.0% 穿甲、× 30 = 2 物攻、× 0.25 = 1.67% 暴擊。影片 0:41 的裝備面板（從創作者影片讀到，未驗證）99 物攻 / 67% 穿甲 / 78.33% 暴擊，剛好是第 32 次升級：35 + 32 × 2 = 99、35 + 32 × 1 = 67、25 + 32 × 1.667 = 78.33，三個數字都對得上，是平分規則第 4 件對得上的裝備（前三件見 weapon-of-destiny.test.ts）。韓文由我們讀，無母語校對"
+   }
+  ],
+  "patch": "26.24",
+  "checked_at": "2026-12-19"
  }
 ]
