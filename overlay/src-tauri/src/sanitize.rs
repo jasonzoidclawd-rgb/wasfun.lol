@@ -3,6 +3,8 @@ use std::collections::HashMap;
 
 use sha2::{Digest, Sha256};
 
+use crate::stat_sample::StatSample;
+
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SafeMatchExport {
@@ -25,6 +27,10 @@ pub struct SafeMatchExport {
     /// upper-case code is copied; anything else is left out.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub platform_id: Option<String>,
+    /// The contributor's last stat panel reading of the game
+    /// (stat_sample.rs); only alongside `contributor_slot`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub contributor_final_stats: Option<StatSample>,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, Serialize)]
@@ -138,6 +144,10 @@ pub struct ContributorRound {
     /// not taken for round 1.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub champ_level: Option<u32>,
+    /// The contributor's stat panel when the overlay first saw this screen
+    /// (stat_sample.rs), with the items held then.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub live_stats: Option<StatSample>,
 }
 
 /// What turns the client's numeric ids into the site's slugs: champion id to
@@ -241,6 +251,7 @@ pub fn sanitize_match(
         participants,
         contributor_rounds,
         contributor_slot: None,
+        contributor_final_stats: None,
         platform_id: raw
             .get("platformId")
             .and_then(serde_json::Value::as_str)

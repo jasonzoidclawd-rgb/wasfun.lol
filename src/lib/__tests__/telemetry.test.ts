@@ -241,6 +241,58 @@ describe("parseBatch (server-side allowlist re-validation)", () => {
     }
   });
 
+  test("keeps the stat panel readings and drops a bad one without losing the round or the game", () => {
+    const round = { round: 1, offeredAugmentSlugs: ["a", "b", "c"], offsetSeconds: 180, ocrConfidence: 0.9 };
+    const reading = {
+      champLevel: 16,
+      gameSeconds: 912,
+      itemIds: [3031, 3036],
+      runeIds: [8008, 5005],
+      stats: { critChance: 1, critDamage: 230, attackDamage: 301.1235 },
+    };
+    const kept = parseBatch([
+      validMatch({
+        contributorSlot: "s0",
+        contributorRounds: [{ ...round, liveStats: reading }],
+        contributorFinalStats: { ...reading, gameSeconds: 1170, extra: "dropped" },
+      }),
+    ]);
+    expect(kept.ok).toBe(true);
+    if (kept.ok) {
+      expect(kept.matches[0].contributorRounds?.[0].liveStats).toEqual(reading);
+      expect(kept.matches[0].contributorFinalStats).toEqual({ ...reading, gameSeconds: 1170 });
+    }
+    const bad = [
+      { ...reading, champLevel: 31 },
+      { ...reading, gameSeconds: -1 },
+      { ...reading, gameSeconds: 1180 + 601 },
+      { ...reading, itemIds: [3031, "3036"] },
+      { ...reading, itemIds: Array.from({ length: 9 }, () => 3031) },
+      { ...reading, runeIds: [0] },
+      { ...reading, stats: {} },
+      { ...reading, stats: { critChance: "1" } },
+      { ...reading, stats: { critChance: Number.NaN } },
+      { ...reading, stats: { "crit chance": 1 } },
+      { ...reading, stats: Object.fromEntries(Array.from({ length: 49 }, (_, i) => [`stat${i}`, 1])) },
+      "reading",
+      null,
+    ];
+    for (const liveStats of bad) {
+      const result = parseBatch([
+        validMatch({ contributorSlot: "s0", contributorRounds: [{ ...round, liveStats }], contributorFinalStats: liveStats }),
+      ]);
+      expect(result.ok, JSON.stringify(liveStats)).toBe(true);
+      if (result.ok) {
+        expect("liveStats" in result.matches[0].contributorRounds![0], JSON.stringify(liveStats)).toBe(false);
+        expect("contributorFinalStats" in result.matches[0], JSON.stringify(liveStats)).toBe(false);
+      }
+    }
+    // A last reading with no row of the uploader's to join is not kept.
+    const unowned = parseBatch([validMatch({ contributorFinalStats: reading })]);
+    expect(unowned.ok).toBe(true);
+    if (unowned.ok) expect("contributorFinalStats" in unowned.matches[0]).toBe(false);
+  });
+
   test("keeps a server code and drops a bad one without losing the game", () => {
     const kept = parseBatch([validMatch({ platformId: "TW2" })]);
     expect(kept.ok).toBe(true);

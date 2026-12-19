@@ -1,4 +1,4 @@
-import type { SafeMatchExport, TierLetter } from "../contracts/telemetry";
+import type { SafeMatchExport, StatSample, TierLetter } from "../contracts/telemetry";
 
 // Server-side re-validation of an uploaded batch. The desktop collector
 // sanitizes before upload, but the server MUST NOT trust that — this rebuilds
@@ -166,6 +166,58 @@ function parseShownTiers(raw: unknown, offered: Offer): (TierLetter | null)[] | 
   return valid ? (raw as (TierLetter | null)[]) : null;
 }
 
+const STAT_KEY_PATTERN = /^[a-z][A-Za-z0-9]{1,39}$/;
+const MAX_SAMPLE_STATS = 48;
+const MAX_SAMPLE_ITEMS = 8;
+const MAX_SAMPLE_RUNES = 12;
+// The clock can run a little past the recorded length (the nexus falling).
+const SAMPLE_CLOCK_SLACK_SECONDS = 600;
+
+function wholeNumbers(raw: unknown, most: number, highest: number): number[] | undefined {
+  if (!Array.isArray(raw) || raw.length > most) return undefined;
+  return raw.every((id) => Number.isInteger(id) && id >= 1 && id <= highest) ? (raw as number[]) : undefined;
+}
+
+/**
+ * A stat panel reading, rebuilt field by field. A malformed one is dropped
+ * rather than costing its round or game: undefined when not sent or not usable.
+ */
+function parseStatSample(raw: unknown, durationSeconds: number): StatSample | undefined {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return undefined;
+  const r = raw as Record<string, unknown>;
+  const champLevel = parseRoundLevel(r.champLevel);
+  const itemIds = wholeNumbers(r.itemIds, MAX_SAMPLE_ITEMS, 999_999);
+  const runeIds = r.runeIds === undefined ? [] : wholeNumbers(r.runeIds, MAX_SAMPLE_RUNES, 99_999);
+  if (
+    champLevel === undefined ||
+    !Number.isInteger(r.gameSeconds) ||
+    (r.gameSeconds as number) < 0 ||
+    (r.gameSeconds as number) > durationSeconds + SAMPLE_CLOCK_SLACK_SECONDS ||
+    !itemIds ||
+    !runeIds ||
+    !r.stats ||
+    typeof r.stats !== "object" ||
+    Array.isArray(r.stats)
+  ) {
+    return undefined;
+  }
+  const entries = Object.entries(r.stats as Record<string, unknown>);
+  if (
+    entries.length === 0 ||
+    entries.length > MAX_SAMPLE_STATS ||
+    !entries.every(([key, value]) => STAT_KEY_PATTERN.test(key) && finiteInt(value) && Math.abs(value) <= 10_000_000)
+  ) {
+    return undefined;
+  }
+  return {
+    champLevel,
+    gameSeconds: r.gameSeconds as number,
+    itemIds,
+    ...(runeIds.length > 0 ? { runeIds } : {}),
+    stats: Object.fromEntries(entries) as Record<string, number>,
+  };
+}
+
 function parseContributorRounds(raw: unknown, durationSeconds: number): SafeMatchExport["contributorRounds"] | null {
   if (raw === undefined) return undefined;
   if (!Array.isArray(raw)) return null;
@@ -210,6 +262,7 @@ function parseContributorRounds(raw: unknown, durationSeconds: number): SafeMatc
     }
     seen.add(r.round as number);
     const champLevel = parseRoundLevel(r.champLevel);
+    const liveStats = parseStatSample(r.liveStats, durationSeconds);
     rounds.push({
       round: r.round as ContributorRound["round"],
       offeredAugmentSlugs: offered,
@@ -222,6 +275,7 @@ function parseContributorRounds(raw: unknown, durationSeconds: number): SafeMatc
       ...(shownTiers ? { shownTiers } : {}),
       ...(typeof r.tierVersion === "string" ? { tierVersion: r.tierVersion } : {}),
       ...(champLevel !== undefined ? { champLevel } : {}),
+      ...(liveStats ? { liveStats } : {}),
     });
   }
   return rounds;
@@ -293,6 +347,8 @@ function parseMatch(raw: unknown): SafeMatchExport | null {
     return null;
   }
 
+  const finalStats = parseStatSample(m.contributorFinalStats, m.durationSeconds);
+
   const match: SafeMatchExport = {
     schemaVersion: 1,
     gameHash: m.gameHash,
@@ -304,6 +360,8 @@ function parseMatch(raw: unknown): SafeMatchExport | null {
     participants: participants as SafeMatchExport["participants"],
     ...(contributorRounds ? { contributorRounds } : {}),
     ...(typeof m.contributorSlot === "string" ? { contributorSlot: m.contributorSlot } : {}),
+    // The last reading is stored on the uploader's own row, so it needs one.
+    ...(typeof m.contributorSlot === "string" && finalStats ? { contributorFinalStats: finalStats } : {}),
     ...(typeof m.platformId === "string" && PLATFORM_ID_PATTERN.test(m.platformId)
       ? { platformId: m.platformId }
       : {}),

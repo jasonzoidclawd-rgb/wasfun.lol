@@ -46,6 +46,7 @@ use crate::replay_stats::{
     pending_replays, read_metadata, replay_players, ReplayStatsAnswer, ReplayStatsGame,
     REPLAY_STATS_PATH,
 };
+use crate::stat_sample::StatSample;
 use crate::upload_queue::UploadQueue;
 
 /// Nobody plays more Mayhem games than this in a day; more is a broken client
@@ -248,11 +249,95 @@ fn shown_grades(
     fits.then_some(ShownGrades { tiers, version })
 }
 
+/// How old a stat reading may be and still count as "at this augment screen".
+const SAMPLE_FRESH_MS: i64 = 30_000;
+/// Two readings whose game clocks started within this of each other are one game's.
+const SAME_GAME_MS: i64 = 90_000;
+const MAX_GAME_SAMPLES: usize = 8;
+
+/// The newest stat reading of one game.
+#[derive(Clone, Debug)]
+struct GameSample {
+    /// When the game clock read zero, by this machine's clock.
+    started_ms: i64,
+    updated_ms: i64,
+    sample: StatSample,
+}
+
+#[derive(Clone, Debug)]
+struct ScreenSample {
+    screen: u8,
+    seen_ms: i64,
+    sample: StatSample,
+}
+
+/// The stat panel readings waiting for their game to be exported
+/// (stat_sample.rs): the newest of each recent game, and the one current when
+/// each augment screen was first seen. Memory only.
+#[derive(Default)]
+struct LiveStats {
+    games: Vec<GameSample>,
+    screens: Vec<ScreenSample>,
+}
+
+impl LiveStats {
+    fn note(&mut self, sample: StatSample, now_ms: i64) {
+        let started_ms = now_ms - i64::from(sample.game_seconds) * 1000;
+        match self.games.last_mut() {
+            Some(last) if (last.started_ms - started_ms).abs() < SAME_GAME_MS => {
+                last.updated_ms = now_ms;
+                last.sample = sample;
+            }
+            _ => {
+                self.games.push(GameSample { started_ms, updated_ms: now_ms, sample });
+                if self.games.len() > MAX_GAME_SAMPLES {
+                    self.games.remove(0);
+                }
+            }
+        }
+    }
+
+    /// Keeps the current reading for an augment screen seen for the first time.
+    fn note_screen(&mut self, screen: u8, now_ms: i64) {
+        self.screens.retain(|kept| now_ms - kept.seen_ms < SCREEN_RETENTION_MS);
+        let known = self
+            .screens
+            .iter()
+            .any(|kept| kept.screen == screen && now_ms - kept.seen_ms < 15 * 60 * 1000);
+        let fresh = self.games.last().filter(|game| now_ms - game.updated_ms <= SAMPLE_FRESH_MS);
+        if let (false, Some(game)) = (known, fresh) {
+            self.screens.push(ScreenSample { screen, seen_ms: now_ms, sample: game.sample.clone() });
+        }
+    }
+
+    /// Adds this game's readings to its export: one per round whose screen had
+    /// one, and the last one of the game on the contributor's own row.
+    fn attach(&self, export: &mut SafeMatchExport, start_epoch_ms: i64) {
+        let end = start_epoch_ms.saturating_add(export.duration_seconds as i64 * 1000);
+        for round in export.contributor_rounds.iter_mut().flatten() {
+            round.live_stats = self
+                .screens
+                .iter()
+                .find(|kept| kept.screen == round.round && (start_epoch_ms..=end).contains(&kept.seen_ms))
+                .map(|kept| kept.sample.clone());
+        }
+        if export.contributor_slot.is_some() {
+            // The game clock starts after the loading screen and before the game's length has passed.
+            export.contributor_final_stats = self
+                .games
+                .iter()
+                .find(|game| (start_epoch_ms - 60_000..end).contains(&game.started_ms))
+                .map(|game| game.sample.clone());
+        }
+    }
+}
+
 #[derive(Default)]
 struct CollectorRuntime {
     credentials: Option<LeagueClientCredentials>,
     puuid: Option<String>,
     picks: Vec<RecordedPick>,
+    live: LiveStats,
     /// Games from the history still to read, newest first.
     pending: VecDeque<String>,
     wide: WideRuntime,
@@ -747,6 +832,7 @@ fn rounds_for_game(
                 shown_tiers: pick.grades.as_ref().map(|grades| grades.tiers.clone()),
                 tier_version: pick.grades.as_ref().map(|grades| grades.version.clone()),
                 champ_level: pick.champ_level,
+                live_stats: None,
             })
         })
         .collect()
@@ -1129,8 +1215,13 @@ async fn read_pending_games(
         runtime.wide.add_players(&detail, 1);
         let hash = game_hash(&game_id);
         match export_game(&detail, catalog, puuid, &runtime.picks, state.account_linked()) {
-            Ok(export) => match state.reserve_export(&hash) {
-                Ok(true) => exports.push(export),
+            Ok(mut export) => match state.reserve_export(&hash) {
+                Ok(true) => {
+                    if let Some(start) = detail.get("gameCreation").and_then(serde_json::Value::as_i64) {
+                        runtime.live.attach(&mut export, start);
+                    }
+                    exports.push(export)
+                }
                 Ok(false) => {
                     runtime.pending.clear();
                     break;
@@ -1486,16 +1577,33 @@ pub async fn record_offer_screen(
         return Err("an offer is three cards with at most one unread".to_string());
     }
     let grades = shown_grades(&augment_slugs, shown_tiers, tier_version);
+    let now_ms = chrono::Utc::now().timestamp_millis();
+    let mut runtime = state.runtime.lock().await;
+    runtime.live.note_screen(screen, now_ms);
     record_offer(
-        &mut state.runtime.lock().await.picks,
+        &mut runtime.picks,
         screen,
         augment_slugs,
         ocr_confidence.clamp(0.0, 1.0),
-        chrono::Utc::now().timestamp_millis(),
+        now_ms,
         grades,
         champ_level.filter(|level| (1..=30).contains(level)),
     );
     Ok(())
+}
+
+/// The stat panel the game reported on this poll (stat_sample.rs), kept in
+/// memory for the game's export. Ignored until the player accepts the sharing
+/// terms.
+pub async fn note_live_stats(state: &CollectorState, sample: StatSample) {
+    if state.accepted() {
+        state
+            .runtime
+            .lock()
+            .await
+            .live
+            .note(sample, chrono::Utc::now().timestamp_millis());
+    }
 }
 
 #[cfg(test)]
@@ -1811,6 +1919,65 @@ mod tests {
         let serialized = serde_json::to_value(&rounds).unwrap();
         assert_eq!(serialized[0]["champLevel"], 3);
         assert!(serialized[1].get("champLevel").is_none());
+    }
+
+    fn reading(game_seconds: u32, crit_chance: f64) -> StatSample {
+        StatSample {
+            champ_level: 3,
+            game_seconds,
+            item_ids: vec![3031],
+            rune_ids: vec![],
+            stats: std::collections::BTreeMap::from([("critChance".to_string(), crit_chance)]),
+        }
+    }
+
+    #[test]
+    fn a_game_carries_the_stat_readings_of_its_screens_and_its_end() {
+        let mut live = LiveStats::default();
+        // The game before: its last reading belongs to that game only.
+        live.note(reading(900, 0.25), START - 600_000);
+        // This game's clock read zero 90 s after the game was created.
+        let zero = START + 90_000;
+        live.note(reading(88, 0.0), zero + 88_000);
+        live.note_screen(1, START + 180_000);
+        live.note(reading(900, 1.0), zero + 900_000);
+        // The next game has started before this one is exported.
+        live.note(reading(30, 0.5), START + 1_800_000);
+
+        let mut picks = Vec::new();
+        record_offer(&mut picks, 1, offer(["dropkick", "goliath", "eureka"]), 0.9, START + 180_000, None, Some(3));
+        record_offer(&mut picks, 2, offer(["heavy-hitter", "", "eureka"]), 0.8, START + 500_000, None, None);
+        let mut export = export_game(&detail(), &catalog(), "forbidden-puuid-1", &picks, false).unwrap();
+        live.attach(&mut export, START);
+
+        let rounds = export.contributor_rounds.clone().unwrap();
+        assert_eq!(rounds[0].live_stats, Some(reading(88, 0.0)));
+        // No reading was current when the second screen showed: unknown, not a guess.
+        assert_eq!(rounds[1].live_stats, None);
+        assert_eq!(export.contributor_final_stats, Some(reading(900, 1.0)));
+
+        let sent = serde_json::to_value(&export).unwrap();
+        assert_eq!(sent["contributorRounds"][0]["liveStats"]["stats"]["critChance"], 0.0);
+        assert!(sent["contributorRounds"][1].get("liveStats").is_none());
+        assert_eq!(sent["contributorFinalStats"]["gameSeconds"], 900);
+    }
+
+    #[test]
+    fn a_stale_reading_is_not_taken_for_a_screen_and_none_leaves_the_export_bare() {
+        let mut live = LiveStats::default();
+        live.note(reading(88, 0.0), START + 100_000);
+        live.note_screen(1, START + 100_000 + SAMPLE_FRESH_MS + 1);
+        assert!(live.screens.is_empty());
+
+        let mut export = export_game(&detail(), &catalog(), "forbidden-puuid-1", &[], true).unwrap();
+        LiveStats::default().attach(&mut export, START);
+        assert!(export.contributor_final_stats.is_none());
+        assert!(serde_json::to_value(&export).unwrap().get("contributorFinalStats").is_none());
+
+        // A game that names no row of the uploader's carries no reading either.
+        let mut other = export_game(&detail(), &catalog(), "someone-else", &[], false).unwrap();
+        live.attach(&mut other, START);
+        assert!(other.contributor_final_stats.is_none());
     }
 
     #[test]

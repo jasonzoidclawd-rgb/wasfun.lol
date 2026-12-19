@@ -1,4 +1,4 @@
-import type { SafeMatchExport } from "../contracts/telemetry";
+import type { SafeMatchExport, StatSample } from "../contracts/telemetry";
 
 // Pure projection of validated safe matches into the rows of the match store
 // (supabase/migrations/20261111_telemetry_match_store.sql). Nothing is dropped
@@ -51,6 +51,9 @@ export interface StoreParticipantRow {
   true_damage_to_champions?: number;
   // Same rule (migration 20261210_telemetry_spells_and_screen_level.sql).
   summoner_spell_ids?: number[];
+  // The uploader's last stat panel reading, on their own row only
+  // (migration 20261219_telemetry_live_stats.sql).
+  live_stats?: StatSample;
 }
 
 // Columns a row names only when its upload sent the number.
@@ -91,6 +94,8 @@ export interface StoreRoundRow {
   tier_version: string | null;
   // Only on rows that sent it (migration 20261210_telemetry_spells_and_screen_level.sql).
   champ_level?: number;
+  // Same rule (migration 20261219_telemetry_live_stats.sql).
+  live_stats?: StatSample;
 }
 
 export interface StoreRows {
@@ -143,6 +148,9 @@ export function toStoreRows(matches: SafeMatchExport[], batchId: string): StoreR
         champ_level: participant.stats.champLevel ?? null,
         ...sentOnly(participant.stats),
         ...(participant.spellIds ? { summoner_spell_ids: participant.spellIds } : {}),
+        ...(match.contributorFinalStats && participant.slot === match.contributorSlot
+          ? { live_stats: match.contributorFinalStats }
+          : {}),
       });
     }
     for (const round of match.contributorRounds ?? []) {
@@ -157,6 +165,7 @@ export function toStoreRows(matches: SafeMatchExport[], batchId: string): StoreR
         shown_tiers: round.shownTiers ? round.shownTiers.map((tier) => tier ?? "") : null,
         tier_version: round.tierVersion ?? null,
         ...(round.champLevel !== undefined ? { champ_level: round.champLevel } : {}),
+        ...(round.liveStats ? { live_stats: round.liveStats } : {}),
       });
     }
   }

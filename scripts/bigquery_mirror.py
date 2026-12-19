@@ -94,12 +94,13 @@ TABLES: dict[str, tuple[list[str], list[tuple[str, str, str]]]] = {
         ("game_hash", S, "REQUIRED"), ("slot", S, "REQUIRED"), ("team", I, "NULLABLE"),
         ("champion_slug", S, "NULLABLE"), ("augment_slugs", S, "REPEATED"), ("item_ids", I, "REPEATED"),
         ("won", B, "NULLABLE"), *[(c, I, "NULLABLE") for c in INT_PARTICIPANT],
-        ("summoner_spell_ids", I, "REPEATED")]),
+        ("summoner_spell_ids", I, "REPEATED"), ("live_stats", "JSON", "NULLABLE")]),
     "telemetry_round_choices": (["game_hash", "round"], [
         ("game_hash", S, "REQUIRED"), ("round", I, "REQUIRED"), ("offered_augment_slugs", S, "REPEATED"),
         ("rerolled_from", "JSON", "NULLABLE"), ("selected_augment_slug", S, "NULLABLE"),
         ("offset_seconds", I, "NULLABLE"), ("ocr_confidence", F, "NULLABLE"), ("shown_tiers", S, "REPEATED"),
-        ("shown_tiers_is_null", B, "NULLABLE"), ("tier_version", S, "NULLABLE")]),
+        ("shown_tiers_is_null", B, "NULLABLE"), ("tier_version", S, "NULLABLE"),
+        ("live_stats", "JSON", "NULLABLE")]),
     "ingested_games": (["game_hash"], [("game_hash", S, "REQUIRED"), ("batch_id", S, "NULLABLE"),
                                        ("ingested_at", T, "NULLABLE")]),
 }
